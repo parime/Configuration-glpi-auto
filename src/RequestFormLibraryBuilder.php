@@ -1407,8 +1407,8 @@ class RequestFormLibraryBuilder
 
     /**
      * Règle de validation d'une réponse (mécanisme natif « Valide si... » de GLPI, message d'erreur
-     * natif) : `['min_length', n]` ou `['regex', motif]`. GLPI ne contrôle pas une réponse vide
-     * d'une question facultative.
+     * natif) : `['min_length', n]`, `['regex', motif]` ou `['at_least', n]` (nombre). GLPI ne
+     * contrôle pas une réponse vide d'une question facultative, ni un nombre « 0 » (tenu pour vide).
      *
      * @param array{0: string, 1: int|string} $rule
      * @return array<string, mixed>

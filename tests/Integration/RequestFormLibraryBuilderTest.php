@@ -728,7 +728,9 @@ final class RequestFormLibraryBuilderTest extends TestCase
 
     /**
      * Licence logicielle : le nombre de licences est au moins 1 (validation native sur un nombre),
-     * et un renouvellement exige la date d'expiration.
+     * et un renouvellement exige la date d'expiration. GLPI ne contrôle pas une réponse « 0 »
+     * (tenue pour vide, `empty()` dans `AnswersHandler::validateAnswers()`) : la règle est éprouvée
+     * avec une valeur négative.
      */
     public function testSoftwareLicenseQuantityIsAtLeastOne(): void
     {
@@ -737,7 +739,8 @@ final class RequestFormLibraryBuilderTest extends TestCase
         $form = $this->form('software_license');
         $questions = $this->questions($form, $definition);
 
-        $this->submit($form, $this->mandatoryAnswers($definition, $questions, ['quantity' => '0']), false);
+        $this->assertSame('valid_if', $questions['quantity']->fields['validation_strategy']);
+        $this->submit($form, $this->mandatoryAnswers($definition, $questions, ['quantity' => '-1']), false);
         $ticket = $this->submit($form, $this->mandatoryAnswers($definition, $questions, ['quantity' => '3']));
         $this->assertStringEndsWith(' - 3', $ticket->fields['name'], 'Le nombre de licences figure dans le titre.');
 
