@@ -80,19 +80,20 @@ class ServiceCatalogBuilder
      */
     private const SERVICES = [
         // IT & SI
-        ['branch' => 'it', 'name' => "Installation ou mise à jour d'un logiciel", 'path' => ['Logiciels & Applications', 'Installation / Désinstallation'], 'smart' => true, 'smart_title' => true],
-        ['branch' => 'it', 'name' => 'Demande de licence logicielle', 'path' => ['Logiciels & Applications', 'Licences & Clés'], 'smart' => true, 'smart_title' => true],
-        ['branch' => 'it', 'name' => 'Signaler un bug ou dysfonctionnement logiciel', 'path' => ['Logiciels & Applications', 'Bug / Dysfonctionnement'], 'smart' => true, 'smart_title' => true],
-        ['branch' => 'it', 'name' => "Création d'un compte utilisateur", 'path' => ['Comptes & Identités', 'Onboarding / Création de compte'], 'smart' => true, 'smart_title' => true],
-        ['branch' => 'it', 'name' => 'Réinitialisation de mot de passe', 'path' => ['Comptes & Identités', 'Mot de passe & Réinitialisation'], 'smart' => true, 'smart_title' => true],
-        ['branch' => 'it', 'name' => "Désactivation d'un compte utilisateur", 'path' => ['Comptes & Identités', 'Offboarding / Suppression'], 'smart' => true, 'smart_title' => true],
+        // Issue #320 : construits par RequestFormLibraryBuilder (questions conditionnelles, validations, approbation).
+        ['branch' => 'it', 'name' => "Installation ou mise à jour d'un logiciel", 'path' => ['Logiciels & Applications', 'Installation / Désinstallation'], 'smart' => true, 'smart_title' => true, 'smart_conditional' => true],
+        ['branch' => 'it', 'name' => 'Demande de licence logicielle', 'path' => ['Logiciels & Applications', 'Licences & Clés'], 'smart' => true, 'smart_title' => true, 'smart_conditional' => true],
+        ['branch' => 'it', 'name' => 'Signaler un bug ou dysfonctionnement logiciel', 'path' => ['Logiciels & Applications', 'Bug / Dysfonctionnement'], 'smart' => true, 'smart_title' => true, 'smart_conditional' => true],
+        ['branch' => 'it', 'name' => "Création d'un compte utilisateur", 'path' => ['Comptes & Identités', 'Onboarding / Création de compte'], 'smart' => true, 'smart_title' => true, 'smart_conditional' => true],
+        ['branch' => 'it', 'name' => 'Réinitialisation de mot de passe', 'path' => ['Comptes & Identités', 'Mot de passe & Réinitialisation'], 'smart' => true, 'smart_title' => true, 'smart_conditional' => true],
+        ['branch' => 'it', 'name' => "Désactivation d'un compte utilisateur", 'path' => ['Comptes & Identités', 'Offboarding / Suppression'], 'smart' => true, 'smart_title' => true, 'smart_conditional' => true],
         ['branch' => 'it', 'name' => "Demande d'accès VPN", 'path' => ['Réseau & Connectivité', 'Accès Distant'], 'smart' => true, 'smart_title' => true, 'smart_conditional' => true],
         ['branch' => 'it', 'name' => "Demande d'accès Wifi", 'path' => ['Réseau & Connectivité', 'Wifi'], 'smart' => true, 'smart_title' => true, 'smart_conditional' => true],
-        ['branch' => 'it', 'name' => "Demande d'un nouvel écran", 'path' => ['Poste de travail', 'Écran & Affichage'], 'smart' => true, 'smart_title' => true],
+        ['branch' => 'it', 'name' => "Demande d'un nouvel écran", 'path' => ['Poste de travail', 'Écran & Affichage'], 'smart' => true, 'smart_title' => true, 'smart_conditional' => true],
         ['branch' => 'it', 'name' => "Demande d'un ordinateur portable", 'path' => ['Poste de travail', 'Portable'], 'smart' => true, 'smart_title' => true, 'smart_conditional' => true],
         ['branch' => 'it', 'name' => 'Demande de téléphone professionnel', 'path' => ['Téléphonie & VoIP', 'Smartphone & Flotte mobile'], 'smart' => true, 'smart_title' => true, 'smart_conditional' => true],
-        ['branch' => 'it', 'name' => "Demande de boîte mail ou d'alias", 'path' => ['Messagerie & Collaboration', 'Messagerie'], 'smart' => true, 'smart_title' => true],
-        ['branch' => 'it', 'name' => "Demande d'accès à un espace collaboratif d'équipe", 'path' => ['Messagerie & Collaboration', 'Collaboration'], 'smart' => true, 'smart_title' => true],
+        ['branch' => 'it', 'name' => "Demande de boîte mail ou d'alias", 'path' => ['Messagerie & Collaboration', 'Messagerie'], 'smart' => true, 'smart_title' => true, 'smart_conditional' => true],
+        ['branch' => 'it', 'name' => "Demande d'accès à un espace collaboratif d'équipe", 'path' => ['Messagerie & Collaboration', 'Collaboration'], 'smart' => true, 'smart_title' => true, 'smart_conditional' => true],
         // Issue #346 : construits par RequestFormLibraryBuilder (support infrastructure et application métier).
         ['branch' => 'it', 'name' => 'Accès à un dossier partagé', 'path' => ['Comptes & Identités', 'Droits, Rôles & Groupes AD'], 'smart' => true, 'smart_title' => true],
         ['branch' => 'it', 'name' => 'Compte bloqué ou session verrouillée', 'path' => ['Comptes & Identités', 'Mot de passe & Réinitialisation'], 'smart' => true, 'smart_title' => true, 'smart_conditional' => true],

@@ -66,6 +66,7 @@ use Glpi\Form\QuestionType\QuestionTypeItemDropdown;
 use Glpi\Form\QuestionType\QuestionTypeItemDropdownExtraDataConfig;
 use Glpi\Form\QuestionType\QuestionTypeItemExtraDataConfig;
 use Glpi\Form\QuestionType\QuestionTypeLongText;
+use Glpi\Form\QuestionType\QuestionTypeNumber;
 use Glpi\Form\QuestionType\QuestionTypeRadio;
 use Glpi\Form\QuestionType\QuestionTypeSelectableExtraDataConfig;
 use Glpi\Form\QuestionType\QuestionTypeShortText;
@@ -84,7 +85,8 @@ use User;
 /**
  * Issue #346 : formulaires du catalogue de services tirés de catégories de demandes récurrentes
  * (support infrastructure et application métier), décrits par des données plutôt que par autant de
- * builders copiés de `LaptopRequestFormBuilder`. Questions typées, questions conditionnelles
+ * builders copiés les uns des autres (issue #320 : les treize builders IT & SI qui restaient ont
+ * rejoint ce moteur, voir `workplaceDefinitions()`). Questions typées, questions conditionnelles
  * (`VISIBLE_IF` sur la clé d'une option), titre de ticket calculé (`FormTagProvider` +
  * `AnswerTagProvider`), catégorie ITIL, type de demande.
  *
@@ -140,6 +142,20 @@ class RequestFormLibraryBuilder
     /** Numéro ou référence : au moins un chiffre. */
     private const HAS_DIGIT = '/\d/u';
 
+    /** Adresse MAC : six paires hexadécimales séparées par « : » ou « - ». */
+    private const MAC_ADDRESS = '/^[0-9A-Fa-f]{2}([:-][0-9A-Fa-f]{2}){5}$/';
+
+    /** Adresse ou identifiant : sans espace. */
+    private const NO_SPACE = '/^\S+$/u';
+
+    /**
+     * Un formulaire créé par une version antérieure au suivi `ManagedForm` est repris si son
+     * `date_mod` ne dépasse pas sa `date_creation` de plus de cette durée (secondes) : l'éditeur de
+     * formulaires de GLPI passe toujours par `Form::update()`, qui force `date_mod`, alors que la
+     * construction par le plugin ne touche qu'aux sections, questions et destinations.
+     */
+    private const LEGACY_UNTOUCHED_WINDOW = 60;
+
     /** @var array<string, string> clé de définition => statut `ManagedForm::*` du dernier build() */
     private array $statuses = [];
 
@@ -151,8 +167,9 @@ class RequestFormLibraryBuilder
      * « appareil » dont la réponse devient un élément associé. `observers` : questions « Utilisateur »
      * dont la réponse devient observateur. `routes` : catégorie selon l'option choisie.
      * `questions` (une section « Votre demande ») ou `sections` (nom, aide, condition, questions).
-     * Types de question : short, long, radio, checkbox, dropdown, date, file, user, urgency,
-     * location, device, email. Conditions : `visible_if` [clé, option], `visible_if_not`,
+     * Types de question : short, long, number, radio, checkbox, dropdown, date, file, user,
+     * urgency, location, device, email. Validation (`validate`) : `['min_length', n]`,
+     * `['regex', motif]`, `['at_least', n]` (nombre). Conditions : `visible_if` [clé, option], `visible_if_not`,
      * `visible_if_any` [clé, [options]], `visible_if_contains` (case cochée),
      * `visible_if_at_least` [clé, valeur] (urgence).
      */
@@ -631,6 +648,421 @@ class RequestFormLibraryBuilder
                     ['key' => 'manager', 'type' => 'user', 'mandatory' => true, 'label' => __('Responsable qui valide la demande', 'configurationglpiauto')],
                 ],
             ],
+            ...self::workplaceDefinitions(),
+        ];
+    }
+
+    /**
+     * Issue #320, troisième lot : les treize formulaires IT & SI qui avaient chacun leur builder
+     * (`LaptopRequestFormBuilder`, `VpnAccessFormBuilder`...), revus question par question et
+     * décrits ici. Ils gagnent les conditions, les validations natives, l'urgence, l'approbation,
+     * les appareils associés et la mise à jour sans doublon du moteur commun. Mêmes noms de
+     * formulaires qu'avant : un formulaire créé par une version antérieure et jamais retouché dans
+     * GLPI est repris (voir `syncForm()`).
+     *
+     * @return array<string, array<string, mixed>>
+     */
+    private static function workplaceDefinitions(): array
+    {
+        return [
+            'software_install' => [
+                'name' => "Installation ou mise à jour d'un logiciel",
+                'description' => __("Faire installer, mettre à jour ou désinstaller un logiciel sur votre poste.", 'configurationglpiauto'),
+                'path' => ['Logiciels & Applications', 'Installation / Désinstallation'],
+                'request_type' => 'demand',
+                'title' => ['software', 'action'],
+                'items' => ['device'],
+                'questions' => [
+                    ['key' => 'software', 'type' => 'short', 'mandatory' => true, 'label' => __('Logiciel concerné', 'configurationglpiauto'),
+                        'help' => __('Nom du logiciel et éditeur si vous le connaissez.', 'configurationglpiauto')],
+                    ['key' => 'action', 'type' => 'radio', 'mandatory' => true, 'label' => __('Demande', 'configurationglpiauto'),
+                        'options' => ['1' => "Installation d'un nouveau logiciel", '2' => "Mise à jour d'un logiciel déjà installé", '3' => 'Désinstallation'], 'default' => '1'],
+                    ['key' => 'version', 'type' => 'short', 'mandatory' => false, 'label' => __('Version souhaitée (si connue)', 'configurationglpiauto'),
+                        'visible_if_any' => ['action', ['1', '2']]],
+                    ['key' => 'license', 'type' => 'radio', 'mandatory' => true, 'label' => __('Licence', 'configurationglpiauto'),
+                        'help' => __("Si une licence doit être achetée, le support vous orientera vers la demande de licence logicielle.", 'configurationglpiauto'),
+                        'options' => ['1' => 'Logiciel gratuit ou déjà sous licence', '2' => 'Licence à acheter', '3' => 'Je ne sais pas'],
+                        'visible_if' => ['action', '1']],
+                    ['key' => 'need', 'type' => 'long', 'mandatory' => true, 'validate' => self::JUSTIFICATION_RULE, 'label' => __('À quoi servira ce logiciel ?', 'configurationglpiauto'),
+                        'help' => __("Un logiciel déjà disponible dans l'entreprise peut répondre au besoin : le support vous le proposera.", 'configurationglpiauto'),
+                        'visible_if' => ['action', '1']],
+                    ['key' => 'device', 'type' => 'device', 'mandatory' => false, 'label' => __('Poste concerné', 'configurationglpiauto'),
+                        'help' => __("Choisissez-le parmi vos équipements ; sans réponse, le support retient votre poste principal.", 'configurationglpiauto')],
+                    ['key' => 'when', 'type' => 'radio', 'mandatory' => true, 'label' => __('Quand ?', 'configurationglpiauto'),
+                        'options' => ['1' => 'Dès que possible', '2' => 'À une date précise'], 'default' => '1'],
+                    ['key' => 'date', 'type' => 'date', 'mandatory' => true, 'label' => __('Date souhaitée', 'configurationglpiauto'),
+                        'visible_if' => ['when', '2']],
+                    ['key' => 'details', 'type' => 'long', 'mandatory' => false, 'label' => __('Précisions', 'configurationglpiauto')],
+                ],
+            ],
+            'software_license' => [
+                'name' => 'Demande de licence logicielle',
+                'description' => __("Obtenir une licence nouvelle ou supplémentaire, ou renouveler une licence qui expire. Votre responsable approuve l'achat.", 'configurationglpiauto'),
+                'path' => ['Logiciels & Applications', 'Licences & Clés'],
+                'request_type' => 'demand',
+                'title' => ['software', 'quantity'],
+                'approval' => 'manager',
+                'questions' => [
+                    ['key' => 'software', 'type' => 'short', 'mandatory' => true, 'label' => __('Logiciel concerné', 'configurationglpiauto'),
+                        'help' => __('Nom du logiciel et éditeur si vous le connaissez.', 'configurationglpiauto')],
+                    ['key' => 'kind', 'type' => 'radio', 'mandatory' => true, 'label' => __('Demande', 'configurationglpiauto'),
+                        'options' => ['1' => 'Nouvelle licence', '2' => 'Licence supplémentaire (poste ou utilisateur en plus)', '3' => "Renouvellement d'une licence qui expire"], 'default' => '1'],
+                    ['key' => 'expiry', 'type' => 'date', 'mandatory' => true, 'label' => __("Date d'expiration", 'configurationglpiauto'),
+                        'visible_if' => ['kind', '3']],
+                    ['key' => 'quantity', 'type' => 'number', 'mandatory' => true, 'label' => __('Nombre de licences', 'configurationglpiauto'),
+                        'default' => 1, 'validate' => ['at_least', 1]],
+                    ['key' => 'beneficiary', 'type' => 'radio', 'mandatory' => true, 'label' => __('Pour qui ?', 'configurationglpiauto'),
+                        'options' => ['1' => 'Pour moi', '2' => 'Pour un ou plusieurs collègues'], 'default' => '1'],
+                    ['key' => 'users', 'type' => 'long', 'mandatory' => true, 'label' => __('Utilisateurs concernés', 'configurationglpiauto'),
+                        'visible_if' => ['beneficiary', '2']],
+                    ['key' => 'manager', 'type' => 'user', 'mandatory' => true, 'label' => __("Responsable qui valide l'achat", 'configurationglpiauto'),
+                        'help' => __("La licence n'est commandée qu'après son approbation dans le ticket.", 'configurationglpiauto')],
+                    ['key' => 'reason', 'type' => 'long', 'mandatory' => true, 'label' => __('Justification', 'configurationglpiauto'),
+                        'validate' => self::JUSTIFICATION_RULE],
+                ],
+            ],
+            'software_bug' => [
+                'name' => 'Signaler un bug ou dysfonctionnement logiciel',
+                'description' => __("Un logiciel plante, affiche une erreur ou donne un résultat faux.", 'configurationglpiauto'),
+                'path' => ['Logiciels & Applications', 'Bug / Dysfonctionnement'],
+                'request_type' => 'incident',
+                'title' => ['software', 'symptom'],
+                'urgency' => 'urgency',
+                'items' => ['device'],
+                'questions' => [
+                    ['key' => 'software', 'type' => 'short', 'mandatory' => true, 'label' => __('Logiciel concerné', 'configurationglpiauto')],
+                    ['key' => 'symptom', 'type' => 'radio', 'mandatory' => true, 'label' => __('Symptôme', 'configurationglpiauto'),
+                        'options' => ['1' => 'Le logiciel ne démarre pas ou se ferme tout seul', '2' => "Message d'erreur", '3' => 'Résultat incorrect ou données manquantes',
+                            '4' => 'Lenteur', '5' => 'Autre']],
+                    ['key' => 'message', 'type' => 'long', 'mandatory' => true, 'label' => __("Message d'erreur affiché", 'configurationglpiauto'),
+                        'help' => __('Recopiez-le tel quel, ou joignez une capture ci-dessous.', 'configurationglpiauto'),
+                        'visible_if' => ['symptom', '2']],
+                    ['key' => 'since', 'type' => 'radio', 'mandatory' => true, 'label' => __('Depuis quand ?', 'configurationglpiauto'),
+                        'options' => ['1' => "Depuis aujourd'hui, sans changement connu", '2' => 'Depuis une mise à jour ou un changement récent', '3' => 'Depuis toujours ou depuis la première utilisation']],
+                    ['key' => 'change', 'type' => 'short', 'mandatory' => true, 'label' => __('Quel changement ?', 'configurationglpiauto'),
+                        'visible_if' => ['since', '2']],
+                    ['key' => 'steps', 'type' => 'long', 'mandatory' => true, 'validate' => self::JUSTIFICATION_RULE, 'label' => __('Comment reproduire le problème ?', 'configurationglpiauto'),
+                        'help' => __("Les étapes, dans l'ordre, jusqu'à l'erreur.", 'configurationglpiauto')],
+                    ['key' => 'device', 'type' => 'device', 'mandatory' => false, 'label' => __('Poste ou appareil concerné', 'configurationglpiauto')],
+                    ['key' => 'screenshot', 'type' => 'file', 'mandatory' => false, 'label' => __("Capture d'écran de l'erreur", 'configurationglpiauto')],
+                    ...self::urgencyQuestions(),
+                ],
+            ],
+            'user_account' => [
+                'name' => "Création d'un compte utilisateur",
+                'description' => __("Créer un compte nominatif, un compte pour un intervenant externe, un compte de service ou un compte partagé. Votre responsable approuve la demande ; pour l'arrivée complète d'une personne (poste, matériel, accès), utilisez « Arrivée d'un nouveau collaborateur ».", 'configurationglpiauto'),
+                'path' => ['Comptes & Identités', 'Onboarding / Création de compte'],
+                'request_type' => 'demand',
+                'title' => ['kind'],
+                'approval' => 'manager',
+                'observers' => ['owner'],
+                'questions' => [
+                    ['key' => 'kind', 'type' => 'radio', 'mandatory' => true, 'label' => __('Type de compte', 'configurationglpiauto'),
+                        'options' => ['1' => 'Compte nominatif (nouvelle personne)', '2' => 'Compte pour un prestataire ou un intervenant externe',
+                            '3' => 'Compte de service ou technique (application, tâche automatique)', '4' => 'Compte générique ou partagé (accueil, salle, atelier)'], 'default' => '1'],
+                    ['key' => 'person', 'type' => 'short', 'mandatory' => true, 'label' => __('Prénom et nom', 'configurationglpiauto'),
+                        'validate' => ['regex', self::FIRST_AND_LAST_NAME],
+                        'visible_if_any' => ['kind', ['1', '2']]],
+                    ['key' => 'job', 'type' => 'short', 'mandatory' => true, 'label' => __('Poste ou service', 'configurationglpiauto'),
+                        'visible_if' => ['kind', '1']],
+                    ['key' => 'company', 'type' => 'short', 'mandatory' => true, 'label' => __('Société du prestataire', 'configurationglpiauto'),
+                        'visible_if' => ['kind', '2']],
+                    ['key' => 'account_name', 'type' => 'short', 'mandatory' => true, 'label' => __('Nom souhaité du compte', 'configurationglpiauto'),
+                        'visible_if_any' => ['kind', ['3', '4']]],
+                    ['key' => 'purpose', 'type' => 'long', 'mandatory' => true, 'validate' => self::JUSTIFICATION_RULE, 'label' => __('Usage du compte', 'configurationglpiauto'),
+                        'help' => __("Un compte partagé ne permet pas de savoir qui a fait quoi : expliquez pourquoi un compte nominatif ne convient pas.", 'configurationglpiauto'),
+                        'visible_if_any' => ['kind', ['3', '4']]],
+                    ['key' => 'owner', 'type' => 'user', 'mandatory' => true, 'label' => __('Responsable du compte', 'configurationglpiauto'),
+                        'help' => __('Il répond des usages du compte et de la revue de ses droits.', 'configurationglpiauto'),
+                        'visible_if_any' => ['kind', ['3', '4']]],
+                    ['key' => 'start', 'type' => 'date', 'mandatory' => true, 'label' => __('Date de début', 'configurationglpiauto')],
+                    ['key' => 'duration', 'type' => 'radio', 'mandatory' => true, 'label' => __('Durée', 'configurationglpiauto'),
+                        'options' => ['1' => 'Permanente', '2' => 'Temporaire'], 'default' => '1'],
+                    ['key' => 'end', 'type' => 'date', 'mandatory' => true, 'label' => __('Date de fin', 'configurationglpiauto'),
+                        'help' => __('Le compte sera désactivé automatiquement à cette date.', 'configurationglpiauto'),
+                        'visible_if' => ['duration', '2']],
+                    ['key' => 'same_as', 'type' => 'user', 'mandatory' => false, 'label' => __("Mêmes accès qu'un collègue (facultatif)", 'configurationglpiauto')],
+                    ['key' => 'manager', 'type' => 'user', 'mandatory' => true, 'label' => __('Responsable qui valide la création', 'configurationglpiauto'),
+                        'help' => __("Le compte n'est créé qu'après son approbation dans le ticket.", 'configurationglpiauto')],
+                    ['key' => 'details', 'type' => 'long', 'mandatory' => false, 'label' => __('Précisions', 'configurationglpiauto')],
+                ],
+            ],
+            'password_reset' => [
+                'name' => 'Réinitialisation de mot de passe',
+                'description' => __("Mot de passe oublié, expiré ou peut-être connu d'un tiers : obtenir un nouveau mot de passe.", 'configurationglpiauto'),
+                'path' => ['Comptes & Identités', 'Mot de passe & Réinitialisation'],
+                'request_type' => 'incident',
+                'title' => ['account', 'motive'],
+                'urgency' => 'urgency',
+                'questions' => [
+                    ['key' => 'account', 'type' => 'user', 'mandatory' => true, 'label' => __('Compte utilisateur concerné', 'configurationglpiauto'),
+                        'help' => __("Pour un collègue, le support vérifie son identité avant de lui communiquer le nouveau mot de passe.", 'configurationglpiauto')],
+                    ['key' => 'scope', 'type' => 'radio', 'mandatory' => true, 'label' => __('Mot de passe de quoi ?', 'configurationglpiauto'),
+                        'options' => ['1' => 'Session Windows ou réseau', '2' => 'Messagerie', '3' => 'Application métier', '4' => 'Autre'], 'default' => '1'],
+                    ['key' => 'application', 'type' => 'short', 'mandatory' => true, 'label' => __('Quelle application ?', 'configurationglpiauto'),
+                        'visible_if_any' => ['scope', ['3', '4']]],
+                    ['key' => 'motive', 'type' => 'radio', 'mandatory' => true, 'label' => __('Motif', 'configurationglpiauto'),
+                        'options' => ['1' => 'Mot de passe oublié', '2' => 'Compte verrouillé après plusieurs essais', '3' => 'Mot de passe expiré',
+                            '4' => "Mot de passe peut-être connu d'un tiers"]],
+                    ['key' => 'compromise', 'type' => 'long', 'mandatory' => true, 'validate' => self::JUSTIFICATION_RULE, 'label' => __("Ce qui vous fait penser qu'il est connu d'un tiers", 'configurationglpiauto'),
+                        'help' => __("Si vous l'avez saisi sur un site inconnu ou après un e-mail douteux, signalez aussi l'incident via « Signaler un e-mail suspect ou un incident de sécurité ».", 'configurationglpiauto'),
+                        'visible_if' => ['motive', '4']],
+                    ['key' => 'contact', 'type' => 'radio', 'mandatory' => true, 'label' => __('Comment vous remettre le nouveau mot de passe ?', 'configurationglpiauto'),
+                        'options' => ['1' => 'Par téléphone', '2' => 'En personne, au support', '3' => 'Par mon responsable'], 'default' => '1'],
+                    ['key' => 'phone', 'type' => 'short', 'mandatory' => true, 'label' => __('Numéro de téléphone', 'configurationglpiauto'),
+                        'validate' => ['regex', self::HAS_DIGIT],
+                        'visible_if' => ['contact', '1']],
+                    ...self::urgencyQuestions(),
+                ],
+            ],
+            'account_deactivation' => [
+                'name' => "Désactivation d'un compte utilisateur",
+                'description' => __("Désactiver ou suspendre un compte : fin de mission, longue absence ou urgence de sécurité. Pour un départ complet (matériel, messagerie, fichiers), utilisez « Départ d'un collaborateur ».", 'configurationglpiauto'),
+                'path' => ['Comptes & Identités', 'Offboarding / Suppression'],
+                'request_type' => 'demand',
+                'title' => ['account', 'kind'],
+                'observers' => ['manager'],
+                'questions' => [
+                    ['key' => 'account', 'type' => 'user', 'mandatory' => true, 'label' => __('Compte à désactiver', 'configurationglpiauto')],
+                    ['key' => 'kind', 'type' => 'radio', 'mandatory' => true, 'label' => __('Demande', 'configurationglpiauto'),
+                        'options' => ['1' => 'Désactivation définitive (fin de contrat ou de mission)', '2' => 'Suspension temporaire (longue absence)',
+                            '3' => 'Désactivation immédiate pour raison de sécurité']],
+                    ['key' => 'date', 'type' => 'date', 'mandatory' => true, 'label' => __("Date de fin d'accès", 'configurationglpiauto'),
+                        'help' => __('Les accès sont fermés le soir de ce jour.', 'configurationglpiauto'),
+                        'visible_if_any' => ['kind', ['1', '2']]],
+                    ['key' => 'resume', 'type' => 'date', 'mandatory' => true, 'label' => __('Date de retour prévue', 'configurationglpiauto'),
+                        'visible_if' => ['kind', '2']],
+                    ['key' => 'security_reason', 'type' => 'long', 'mandatory' => true, 'validate' => self::JUSTIFICATION_RULE, 'label' => __('Motif', 'configurationglpiauto'),
+                        'help' => __("Le compte est désactivé dès réception ; signalez aussi l'incident via « Signaler un e-mail suspect ou un incident de sécurité ».", 'configurationglpiauto'),
+                        'visible_if' => ['kind', '3']],
+                    ['key' => 'mailbox', 'type' => 'radio', 'mandatory' => true, 'label' => __('Boîte mail', 'configurationglpiauto'),
+                        'options' => ['1' => 'Fermer', '2' => 'Rediriger vers un collègue', '3' => 'Conserver en lecture pendant trois mois'],
+                        'visible_if_not' => ['kind', '2']],
+                    ['key' => 'mail_delegate', 'type' => 'user', 'mandatory' => true, 'label' => __('Collègue qui reprend la messagerie', 'configurationglpiauto'),
+                        'visible_if_any' => ['mailbox', ['2', '3']]],
+                    ['key' => 'manager', 'type' => 'user', 'mandatory' => true, 'label' => __('Responsable hiérarchique', 'configurationglpiauto'),
+                        'help' => __('Il suit le ticket et confirme la demande si le support le juge nécessaire.', 'configurationglpiauto')],
+                    ['key' => 'details', 'type' => 'long', 'mandatory' => false, 'label' => __('Précisions', 'configurationglpiauto')],
+                ],
+            ],
+            'vpn_access' => [
+                'name' => "Demande d'accès VPN",
+                'description' => __("Accéder au réseau de l'entreprise depuis l'extérieur, pour vous, un collègue ou un prestataire. Votre responsable approuve la demande.", 'configurationglpiauto'),
+                'path' => ['Réseau & Connectivité', 'Accès Distant'],
+                'request_type' => 'demand',
+                'title' => ['resource', 'duration'],
+                'approval' => 'manager',
+                'observers' => ['colleague'],
+                'questions' => [
+                    ['key' => 'beneficiary', 'type' => 'radio', 'mandatory' => true, 'label' => __('Pour qui ?', 'configurationglpiauto'),
+                        'options' => ['1' => 'Pour moi', '2' => 'Pour un collègue', '3' => 'Pour un prestataire ou un intervenant externe'], 'default' => '1'],
+                    ['key' => 'colleague', 'type' => 'user', 'mandatory' => true, 'label' => __('Collègue concerné', 'configurationglpiauto'),
+                        'visible_if' => ['beneficiary', '2']],
+                    ['key' => 'external', 'type' => 'short', 'mandatory' => true, 'label' => __('Nom et société du prestataire', 'configurationglpiauto'),
+                        'visible_if' => ['beneficiary', '3']],
+                    ['key' => 'external_email', 'type' => 'email', 'mandatory' => true, 'label' => __('Adresse e-mail du prestataire', 'configurationglpiauto'),
+                        'help' => __('Les informations de connexion lui seront envoyées par le support.', 'configurationglpiauto'),
+                        'visible_if' => ['beneficiary', '3']],
+                    ['key' => 'resource', 'type' => 'short', 'mandatory' => true, 'label' => __('Réseau, serveur ou application à atteindre', 'configurationglpiauto'),
+                        'help' => __("L'accès est limité à ce qui est demandé.", 'configurationglpiauto')],
+                    ['key' => 'duration', 'type' => 'radio', 'mandatory' => true, 'label' => __("Durée d'accès", 'configurationglpiauto'),
+                        'options' => ['1' => 'Temporaire', '2' => 'Permanent']],
+                    ['key' => 'end', 'type' => 'date', 'mandatory' => true, 'label' => __("Date de fin d'accès", 'configurationglpiauto'),
+                        'visible_if' => ['duration', '1']],
+                    ['key' => 'device', 'type' => 'radio', 'mandatory' => true, 'label' => __('Depuis quel appareil ?', 'configurationglpiauto'),
+                        'options' => ['1' => "Un ordinateur fourni par l'entreprise", '2' => 'Un ordinateur personnel ou du prestataire'], 'default' => '1'],
+                    ['key' => 'device_reason', 'type' => 'long', 'mandatory' => true, 'validate' => self::JUSTIFICATION_RULE, 'label' => __("Pourquoi un appareil non géré par l'entreprise ?", 'configurationglpiauto'),
+                        'help' => __("Un accès depuis un appareil non géré est soumis à des règles particulières (antivirus, mises à jour, données).", 'configurationglpiauto'),
+                        'visible_if' => ['device', '2']],
+                    ['key' => 'manager', 'type' => 'user', 'mandatory' => true, 'label' => __("Responsable qui valide l'accès", 'configurationglpiauto'),
+                        'help' => __("L'accès n'est ouvert qu'après son approbation dans le ticket.", 'configurationglpiauto')],
+                    ['key' => 'reason', 'type' => 'long', 'mandatory' => true, 'label' => __('Justification', 'configurationglpiauto'),
+                        'validate' => self::JUSTIFICATION_RULE],
+                ],
+            ],
+            'wifi_access' => [
+                'name' => "Demande d'accès Wifi",
+                'description' => __('Connecter un collaborateur, un visiteur ou un équipement au réseau sans fil.', 'configurationglpiauto'),
+                'path' => ['Réseau & Connectivité', 'Wifi'],
+                'request_type' => 'demand',
+                'title' => ['kind'],
+                'items' => ['device'],
+                'location' => 'site',
+                'questions' => [
+                    ['key' => 'kind', 'type' => 'radio', 'mandatory' => true, 'label' => __("Type d'accès", 'configurationglpiauto'),
+                        'options' => ['1' => 'Accès permanent pour un collaborateur', '2' => 'Accès temporaire pour un visiteur',
+                            '3' => 'Accès pour un équipement (imprimante, écran, borne, objet connecté)'], 'default' => '1'],
+                    ['key' => 'device', 'type' => 'device', 'mandatory' => false, 'label' => __('Appareil à connecter', 'configurationglpiauto'),
+                        'help' => __("Choisissez-le parmi vos équipements ; s'il n'y figure pas, décrivez-le dans les précisions.", 'configurationglpiauto'),
+                        'visible_if' => ['kind', '1']],
+                    ['key' => 'visitor', 'type' => 'short', 'mandatory' => true, 'label' => __('Nom et société du visiteur', 'configurationglpiauto'),
+                        'visible_if' => ['kind', '2']],
+                    ['key' => 'visitors', 'type' => 'number', 'mandatory' => true, 'label' => __('Nombre de visiteurs', 'configurationglpiauto'),
+                        'default' => 1, 'validate' => ['at_least', 1], 'visible_if' => ['kind', '2']],
+                    ['key' => 'start', 'type' => 'date', 'mandatory' => true, 'label' => __("Date d'arrivée", 'configurationglpiauto'),
+                        'visible_if' => ['kind', '2']],
+                    ['key' => 'end', 'type' => 'date', 'mandatory' => true, 'label' => __("Date de fin d'accès", 'configurationglpiauto'),
+                        'visible_if' => ['kind', '2']],
+                    ['key' => 'equipment', 'type' => 'short', 'mandatory' => true, 'label' => __('Équipement (type, marque, modèle)', 'configurationglpiauto'),
+                        'visible_if' => ['kind', '3']],
+                    ['key' => 'mac', 'type' => 'short', 'mandatory' => false, 'label' => __('Adresse MAC (si connue)', 'configurationglpiauto'),
+                        'help' => __('Six paires de chiffres ou de lettres de A à F, par exemple A1:B2:C3:D4:E5:F6.', 'configurationglpiauto'),
+                        'validate' => ['regex', self::MAC_ADDRESS],
+                        'visible_if' => ['kind', '3']],
+                    ['key' => 'site', 'type' => 'location', 'mandatory' => false, 'label' => __('Site ou bâtiment', 'configurationglpiauto')],
+                    ['key' => 'details', 'type' => 'long', 'mandatory' => false, 'label' => __('Précisions', 'configurationglpiauto')],
+                ],
+            ],
+            'new_screen' => [
+                'name' => "Demande d'un nouvel écran",
+                'description' => __("Un premier écran, un écran supplémentaire ou le remplacement d'un écran défectueux.", 'configurationglpiauto'),
+                'path' => ['Poste de travail', 'Écran & Affichage'],
+                'request_type' => 'demand',
+                'title' => ['motive', 'count'],
+                'items' => ['current', 'workstation'],
+                'questions' => [
+                    ['key' => 'motive', 'type' => 'radio', 'mandatory' => true, 'label' => __('Motif de la demande', 'configurationglpiauto'),
+                        'options' => ['1' => 'Premier écran (poste sans écran)', '2' => 'Écran supplémentaire', '3' => "Remplacement d'un écran défectueux ou inadapté"]],
+                    ['key' => 'current', 'type' => 'device', 'mandatory' => true, 'label' => __('Écran à remplacer', 'configurationglpiauto'),
+                        'help' => __("Choisissez-le parmi vos équipements ; s'il n'y figure pas, décrivez-le dans les précisions.", 'configurationglpiauto'),
+                        'visible_if' => ['motive', '3']],
+                    ['key' => 'extra_reason', 'type' => 'long', 'mandatory' => true, 'validate' => self::JUSTIFICATION_RULE, 'label' => __('Pourquoi un écran supplémentaire ?', 'configurationglpiauto'),
+                        'visible_if' => ['motive', '2']],
+                    ['key' => 'count', 'type' => 'radio', 'mandatory' => true, 'label' => __("Nombre d'écrans", 'configurationglpiauto'),
+                        'options' => ['1' => 'Un écran', '2' => 'Deux écrans'], 'default' => '1'],
+                    ['key' => 'size', 'type' => 'radio', 'mandatory' => true, 'label' => __('Taille', 'configurationglpiauto'),
+                        'options' => ['1' => 'Standard (24 pouces)', '2' => 'Grand (27 pouces et plus)', '3' => 'Ultra-large ou spécifique'], 'default' => '1'],
+                    ['key' => 'size_details', 'type' => 'short', 'mandatory' => true, 'label' => __('Taille ou modèle souhaité', 'configurationglpiauto'),
+                        'visible_if' => ['size', '3']],
+                    ['key' => 'workstation', 'type' => 'device', 'mandatory' => false, 'label' => __("Poste auquel connecter l'écran", 'configurationglpiauto')],
+                    ['key' => 'details', 'type' => 'long', 'mandatory' => false, 'label' => __('Précisions', 'configurationglpiauto')],
+                ],
+            ],
+            'laptop' => [
+                'name' => "Demande d'un ordinateur portable",
+                'description' => __("Un premier poste, le remplacement d'un poste existant ou un poste supplémentaire. Votre responsable approuve la demande.", 'configurationglpiauto'),
+                'path' => ['Poste de travail', 'Portable'],
+                'request_type' => 'demand',
+                'title' => ['motive', 'model'],
+                'approval' => 'manager',
+                'items' => ['current'],
+                'questions' => [
+                    ['key' => 'motive', 'type' => 'radio', 'mandatory' => true, 'label' => __('Motif de la demande', 'configurationglpiauto'),
+                        'options' => ['1' => 'Premier équipement', '2' => "Remplacement d'un poste existant", '3' => 'Poste supplémentaire']],
+                    ['key' => 'current', 'type' => 'device', 'mandatory' => true, 'label' => __('Poste actuel à remplacer', 'configurationglpiauto'),
+                        'visible_if' => ['motive', '2']],
+                    ['key' => 'why', 'type' => 'radio', 'mandatory' => true, 'label' => __('Pourquoi le remplacer ?', 'configurationglpiauto'),
+                        'options' => ['1' => 'Panne ou lenteur', '2' => 'Trop ancien (fin de garantie)', '3' => 'Besoins nouveaux (logiciel, mobilité)'],
+                        'visible_if' => ['motive', '2']],
+                    ['key' => 'data', 'type' => 'radio', 'mandatory' => true, 'label' => __("Données à transférer depuis l'ancien poste ?", 'configurationglpiauto'),
+                        'options' => ['1' => 'Oui', '2' => 'Non, déjà sauvegardées ou sur le réseau'],
+                        'visible_if' => ['motive', '2']],
+                    ['key' => 'extra_reason', 'type' => 'long', 'mandatory' => true, 'validate' => self::JUSTIFICATION_RULE, 'label' => __('Pourquoi un poste supplémentaire ?', 'configurationglpiauto'),
+                        'visible_if' => ['motive', '3']],
+                    ['key' => 'model', 'type' => 'radio', 'mandatory' => true, 'label' => __('Modèle', 'configurationglpiauto'),
+                        'options' => ['1' => 'Standard (bureautique)', '2' => 'Performance (développement, graphisme, calcul)', '3' => 'Léger (déplacements fréquents)'], 'default' => '1'],
+                    ['key' => 'performance_reason', 'type' => 'long', 'mandatory' => true, 'validate' => self::JUSTIFICATION_RULE, 'label' => __('Quels logiciels exigent un poste performant ?', 'configurationglpiauto'),
+                        'visible_if' => ['model', '2']],
+                    ['key' => 'accessories', 'type' => 'checkbox', 'mandatory' => false, 'label' => __('Accessoires', 'configurationglpiauto'),
+                        'options' => ['1' => "Station d'accueil", '2' => 'Écran', '3' => 'Clavier et souris', '4' => 'Sacoche', '5' => 'Casque']],
+                    ['key' => 'date', 'type' => 'date', 'mandatory' => false, 'label' => __('Date souhaitée', 'configurationglpiauto'),
+                        'help' => __('Comptez deux à trois semaines pour la commande et la préparation.', 'configurationglpiauto')],
+                    ['key' => 'manager', 'type' => 'user', 'mandatory' => true, 'label' => __('Responsable qui valide la demande', 'configurationglpiauto')],
+                ],
+            ],
+            'professional_phone' => [
+                'name' => 'Demande de téléphone professionnel',
+                'description' => __("Un smartphone, un téléphone simple ou une ligne seule, en premier équipement ou en remplacement. Votre responsable approuve la demande.", 'configurationglpiauto'),
+                'path' => ['Téléphonie & VoIP', 'Smartphone & Flotte mobile'],
+                'request_type' => 'demand',
+                'title' => ['kind', 'motive'],
+                'approval' => 'manager',
+                'items' => ['current'],
+                'questions' => [
+                    ['key' => 'kind', 'type' => 'radio', 'mandatory' => true, 'label' => __("Type d'appareil souhaité", 'configurationglpiauto'),
+                        'options' => ['1' => 'Smartphone', '2' => 'Téléphone simple (appels et SMS)', '3' => 'Ligne seule (carte SIM pour un appareil existant)'], 'default' => '1'],
+                    ['key' => 'motive', 'type' => 'radio', 'mandatory' => true, 'label' => __('Motif de la demande', 'configurationglpiauto'),
+                        'options' => ['1' => 'Premier équipement', '2' => "Remplacement d'un appareil existant", '3' => 'Appareil supplémentaire']],
+                    ['key' => 'current', 'type' => 'device', 'mandatory' => true, 'label' => __('Appareil actuel à remplacer', 'configurationglpiauto'),
+                        'visible_if' => ['motive', '2']],
+                    ['key' => 'why', 'type' => 'radio', 'mandatory' => true, 'label' => __('Pourquoi le remplacer ?', 'configurationglpiauto'),
+                        'help' => __("Appareil perdu ou volé : signalez-le aussi via « Signaler un e-mail suspect ou un incident de sécurité », la ligne et les données doivent être bloquées.", 'configurationglpiauto'),
+                        'options' => ['1' => 'Panne ou batterie usée', '2' => 'Perdu ou volé', '3' => 'Trop ancien'],
+                        'visible_if' => ['motive', '2']],
+                    ['key' => 'keep_number', 'type' => 'radio', 'mandatory' => true, 'label' => __('Conserver le numéro actuel ?', 'configurationglpiauto'),
+                        'options' => ['1' => 'Oui', '2' => 'Non'], 'default' => '1',
+                        'visible_if' => ['motive', '2']],
+                    ['key' => 'usage', 'type' => 'checkbox', 'mandatory' => true, 'label' => __('Usages prévus', 'configurationglpiauto'),
+                        'options' => ['1' => 'Appels en France', '2' => "Appels et données à l'étranger", '3' => 'Données mobiles (internet)',
+                            '4' => 'Messagerie professionnelle sur le téléphone', '5' => 'Codes de sécurité (double authentification)']],
+                    ['key' => 'countries', 'type' => 'short', 'mandatory' => true, 'label' => __('Pays concernés', 'configurationglpiauto'),
+                        'visible_if_contains' => ['usage', '2']],
+                    ['key' => 'manager', 'type' => 'user', 'mandatory' => true, 'label' => __('Responsable qui valide la demande', 'configurationglpiauto')],
+                    ['key' => 'reason', 'type' => 'long', 'mandatory' => true, 'label' => __('Justification', 'configurationglpiauto'),
+                        'validate' => self::JUSTIFICATION_RULE],
+                ],
+            ],
+            'mailbox' => [
+                'name' => "Demande de boîte mail ou d'alias",
+                'description' => __("Une boîte mail nominative, un alias, une boîte partagée pour une équipe ou une liste de diffusion.", 'configurationglpiauto'),
+                'path' => ['Messagerie & Collaboration', 'Messagerie'],
+                'request_type' => 'demand',
+                'title' => ['kind', 'address'],
+                'observers' => ['person', 'owner'],
+                'questions' => [
+                    ['key' => 'kind', 'type' => 'radio', 'mandatory' => true, 'label' => __('Demande', 'configurationglpiauto'),
+                        'options' => ['1' => 'Nouvelle boîte mail nominative', '2' => 'Alias supplémentaire sur ma boîte', '3' => 'Boîte mail partagée (équipe, service)', '4' => 'Liste de diffusion']],
+                    ['key' => 'address', 'type' => 'short', 'mandatory' => true, 'label' => __('Adresse souhaitée', 'configurationglpiauto'),
+                        'help' => __('Sans espace ; la partie avant le @ suffit, par exemple « comptabilite ».', 'configurationglpiauto'),
+                        'validate' => ['regex', self::NO_SPACE]],
+                    ['key' => 'person', 'type' => 'user', 'mandatory' => true, 'label' => __('Pour qui ?', 'configurationglpiauto'),
+                        'visible_if' => ['kind', '1']],
+                    ['key' => 'members', 'type' => 'long', 'mandatory' => true, 'label' => __('Membres (noms ou adresses)', 'configurationglpiauto'),
+                        'visible_if_any' => ['kind', ['3', '4']]],
+                    ['key' => 'owner', 'type' => 'user', 'mandatory' => true, 'label' => __('Responsable de la boîte ou de la liste', 'configurationglpiauto'),
+                        'help' => __('Il valide les ajouts et retraits de membres.', 'configurationglpiauto'),
+                        'visible_if_any' => ['kind', ['3', '4']]],
+                    ['key' => 'send_as', 'type' => 'radio', 'mandatory' => true, 'label' => __('Les membres peuvent-ils envoyer au nom de la boîte ?', 'configurationglpiauto'),
+                        'options' => ['1' => 'Oui', '2' => 'Non, lecture seulement'],
+                        'visible_if' => ['kind', '3']],
+                    ['key' => 'external', 'type' => 'radio', 'mandatory' => true, 'label' => __("La liste reçoit-elle des messages de l'extérieur ?", 'configurationglpiauto'),
+                        'options' => ['1' => "Non, interne à l'entreprise", '2' => 'Oui'], 'default' => '1',
+                        'visible_if' => ['kind', '4']],
+                    ['key' => 'details', 'type' => 'long', 'mandatory' => false, 'label' => __('Précisions', 'configurationglpiauto')],
+                ],
+            ],
+            'team_space' => [
+                'name' => "Demande d'accès à un espace collaboratif d'équipe",
+                'description' => __("Rejoindre ou créer un espace d'équipe (documents partagés, canal de discussion), ou en retirer un accès. Le responsable de l'espace approuve la demande.", 'configurationglpiauto'),
+                'path' => ['Messagerie & Collaboration', 'Collaboration'],
+                'request_type' => 'demand',
+                'title' => ['space', 'kind'],
+                'approval' => 'owner',
+                'observers' => ['colleague'],
+                'questions' => [
+                    ['key' => 'kind', 'type' => 'radio', 'mandatory' => true, 'label' => __('Demande', 'configurationglpiauto'),
+                        'options' => ['1' => 'Rejoindre un espace existant', '2' => 'Créer un nouvel espace', '3' => 'Retirer un accès'], 'default' => '1'],
+                    ['key' => 'space', 'type' => 'short', 'mandatory' => true, 'label' => __("Nom de l'espace, de l'équipe ou du projet", 'configurationglpiauto')],
+                    ['key' => 'beneficiary', 'type' => 'radio', 'mandatory' => true, 'label' => __('Pour qui ?', 'configurationglpiauto'),
+                        'options' => ['1' => 'Pour moi', '2' => 'Pour un collègue'], 'default' => '1'],
+                    ['key' => 'colleague', 'type' => 'user', 'mandatory' => true, 'label' => __('Collègue concerné', 'configurationglpiauto'),
+                        'visible_if' => ['beneficiary', '2']],
+                    ['key' => 'access', 'type' => 'radio', 'mandatory' => true, 'label' => __("Niveau d'accès", 'configurationglpiauto'),
+                        'options' => ['1' => 'Lecture seule', '2' => 'Lecture et écriture', '3' => 'Gestion (ajout et retrait de membres)'],
+                        'visible_if_not' => ['kind', '3']],
+                    ['key' => 'guests', 'type' => 'radio', 'mandatory' => true, 'label' => __("Des personnes extérieures à l'entreprise y participeront-elles ?", 'configurationglpiauto'),
+                        'options' => ['1' => 'Non', '2' => 'Oui'], 'default' => '1',
+                        'visible_if' => ['kind', '2']],
+                    ['key' => 'guests_reason', 'type' => 'long', 'mandatory' => true, 'validate' => self::JUSTIFICATION_RULE, 'label' => __('Qui, et quels documents partagerez-vous avec elles ?', 'configurationglpiauto'),
+                        'visible_if' => ['guests', '2']],
+                    ['key' => 'end', 'type' => 'date', 'mandatory' => false, 'label' => __("Date de fin d'accès (si temporaire)", 'configurationglpiauto'),
+                        'visible_if_not' => ['kind', '3']],
+                    ['key' => 'owner', 'type' => 'user', 'mandatory' => true, 'label' => __("Responsable de l'espace (approbateur)", 'configurationglpiauto'),
+                        'help' => __("Pour un nouvel espace, la personne qui en sera responsable.", 'configurationglpiauto')],
+                    ['key' => 'reason', 'type' => 'long', 'mandatory' => true, 'label' => __('Justification', 'configurationglpiauto'),
+                        'validate' => self::JUSTIFICATION_RULE],
+                ],
+            ],
         ];
     }
 
@@ -705,7 +1137,7 @@ class RequestFormLibraryBuilder
 
     /**
      * @return array<string, string> clé de définition => `ManagedForm::CREATED`, `UPDATED`,
-     *         `UNCHANGED` ou `KEPT`, pour le dernier appel à build().
+     *         `ADOPTED`, `UNCHANGED` ou `KEPT`, pour le dernier appel à build().
      */
     public function getStatuses(): array
     {
@@ -809,8 +1241,17 @@ class RequestFormLibraryBuilder
         }
 
         if (Lookup::loadFirst($form, ['name' => $definition['name'], 'forms_categories_id' => $formCategoryId])) {
-            // Créé par une version précédente (ou à la main) : rien ne dit qu'il n'a pas été adapté.
-            return ManagedForm::KEPT;
+            // Créé par une version antérieure au suivi (ou à la main). Jamais enregistré dans
+            // l'éditeur de GLPI : repris et suivi désormais ; sinon rien ne dit ce qui a été adapté.
+            if (!empty($form->fields['is_deleted']) || !self::neverEditedInGlpi($form)) {
+                return ManagedForm::KEPT;
+            }
+            if (!$this->fillForm($form, $definition, $itilCategoryId, $routes)) {
+                return null;
+            }
+            ManagedForm::record($managedKey, (int) $form->getID(), $definitionHash);
+
+            return ManagedForm::ADOPTED;
         }
 
         $formId = $form->add([
@@ -831,6 +1272,21 @@ class RequestFormLibraryBuilder
         ManagedForm::record($managedKey, (int) $formId, $definitionHash);
 
         return ManagedForm::CREATED;
+    }
+
+    /**
+     * Vrai si le formulaire n'a jamais été enregistré dans l'éditeur de GLPI depuis sa création
+     * (voir `LEGACY_UNTOUCHED_WINDOW`).
+     */
+    private static function neverEditedInGlpi(Form $form): bool
+    {
+        $created = strtotime((string) $form->fields['date_creation']);
+        $modified = strtotime((string) $form->fields['date_mod']);
+        if ($created === false || $modified === false) {
+            return false;
+        }
+
+        return $modified - $created <= self::LEGACY_UNTOUCHED_WINDOW;
     }
 
     /**
@@ -967,6 +1423,7 @@ class RequestFormLibraryBuilder
             value_operator: match ($kind) {
                 'min_length' => ValueOperator::LENGTH_GREATER_THAN_OR_EQUALS->value,
                 'regex' => ValueOperator::MATCH_REGEX->value,
+                'at_least' => ValueOperator::GREATER_THAN_OR_EQUALS->value,
                 default => throw new \LogicException("Règle de validation inconnue : $kind"),
             },
             value: (string) $value,
@@ -1049,6 +1506,7 @@ class RequestFormLibraryBuilder
             'location' => QuestionTypeItemDropdown::class,
             'device' => QuestionTypeUserDevice::class,
             'email' => QuestionTypeEmail::class,
+            'number' => QuestionTypeNumber::class,
             default => throw new \LogicException("Type de question inconnu : $type"),
         };
     }
