@@ -2278,22 +2278,6 @@ msgstr ""
 "Service \"Foreign access request / business trip\" created (ticket title "
 "computed automatically)."
 
-#: front/wizard.php:844
-msgid ""
-"Service \"Demande de licence logicielle\" enrichi (titre de ticket calculé "
-"automatiquement)."
-msgstr ""
-"Service \"Software licence request\" enhanced (ticket title computed "
-"automatically)."
-
-#: front/wizard.php:847
-msgid ""
-"Service \"Demande d'accès VPN\" enrichi (question conditionnelle, titre de "
-"ticket calculé automatiquement)."
-msgstr ""
-"Service \"VPN access request\" enhanced (conditional question, ticket title "
-"computed automatically)."
-
 #: front/wizard.php:850
 msgid ""
 "Service \"Demande de badge d'accès\" enrichi (titre de ticket calculé "
@@ -2822,14 +2806,6 @@ msgstr "Affected user account"
 msgid "Motif"
 msgstr "Reason"
 
-#: src/TeamCollaborationSpaceFormBuilder.php:179
-msgid "Nom de l'équipe ou du projet"
-msgstr "Team or project name"
-
-#: src/TeamCollaborationSpaceFormBuilder.php:188
-msgid "Type d'accès souhaité"
-msgstr "Desired access type"
-
 #: src/LaptopRequestFormBuilder.php:209
 #: src/ProfessionalPhoneFormBuilder.php:221 src/NewScreenFormBuilder.php:226
 msgid "Motif de la demande"
@@ -2856,16 +2832,6 @@ msgstr "Related equipment (if already tracked)"
 msgid "Type d'accès"
 msgstr "Access type"
 
-#: src/WifiAccessFormBuilder.php:214
-msgid "Appareil ou nom du visiteur"
-msgstr "Device or visitor's name"
-
-#: src/WifiAccessFormBuilder.php:223
-#: src/UserAccountDeactivationFormBuilder.php:192
-#: src/VpnAccessFormBuilder.php:228
-msgid "Date de fin d'accès souhaitée"
-msgstr "Requested access end date"
-
 #: src/PreventiveMaintenanceFormBuilder.php:175
 #: src/CurativeMaintenanceFormBuilder.php:180
 msgid "Équipement ou installation concerné"
@@ -2886,10 +2852,6 @@ msgstr[1] "Fuel types"
 #: src/SoftwareInstallFormBuilder.php:180
 msgid "Logiciel concerné"
 msgstr "Software concerned"
-
-#: src/SoftwareLicenseFormBuilder.php:187
-msgid "Quantité de licences"
-msgstr "Number of licences"
 
 #: src/SoftwareLicenseFormBuilder.php:197
 msgid "Précisions"
@@ -2974,15 +2936,6 @@ msgstr "Item wanted"
 #: src/OfficeSuppliesFormBuilder.php:185 src/SupplyOrderFormBuilder.php:183
 msgid "Quantité"
 msgstr "Quantity"
-
-#: src/SoftwareBugFormBuilder.php:225
-msgid "Le problème vous empêche-t-il de travailler ?"
-msgstr "Does the problem prevent you from working?"
-
-#: src/SoftwareBugFormBuilder.php:240
-msgid "Poste ou appareil concerné (si le bug est lié à un poste précis)"
-msgstr ""
-"Related workstation or device (if the bug is tied to a specific machine)"
 
 #: src/SoftwareBugFormBuilder.php:252
 msgid "Capture d'écran de l'erreur"
@@ -3088,10 +3041,6 @@ msgstr "Date concerned"
 #: src/RemoteWorkFormBuilder.php:254
 msgid "Jour(s) souhaité(s)"
 msgstr "Desired day(s)"
-
-#: src/UserAccountDeactivationFormBuilder.php:183
-msgid "Nom de la personne concernée"
-msgstr "Name of the person concerned"
 
 #: src/WebsiteUpdateFormBuilder.php:184
 msgid "Page ou section concernée"
@@ -3249,10 +3198,6 @@ msgstr "Type of furniture concerned"
 msgid "Localisation du poste"
 msgstr "Workstation location"
 
-#: src/VpnAccessFormBuilder.php:195
-msgid "Réseau ou ressource à atteindre"
-msgstr "Network or resource to reach"
-
 #: src/VpnAccessFormBuilder.php:204
 msgid "Durée d'accès"
 msgstr "Access duration"
@@ -3281,10 +3226,6 @@ msgstr "Destination country"
 msgid "Motif / précisions"
 msgstr "Reason / details"
 
-#: src/MailboxRequestFormBuilder.php:193
-msgid "Adresse ou nom souhaité"
-msgstr "Desired address or name"
-
 #: src/SocialMediaPostFormBuilder.php:187
 msgid "Réseau(x) concerné(s)"
 msgstr "Network(s) concerned"
@@ -3304,10 +3245,6 @@ msgstr "Supporting document (invoice, purchase order...)"
 #: src/ProfessionalPhoneFormBuilder.php:209
 msgid "Type d'appareil souhaité"
 msgstr "Desired device type"
-
-#: src/ProfessionalPhoneFormBuilder.php:246
-msgid "Modèle actuel à remplacer"
-msgstr "Current model to replace"
 
 #: src/Audit/AuditWatchCron.php:45
 msgid ""
@@ -3493,18 +3430,6 @@ msgstr "Use the configuration wizard (States step) or create some manually."
 msgid "Destinataire et adresse"
 msgstr "Recipient and address"
 
-#: src/NewScreenFormBuilder.php:205
-msgid "Nombre d'écrans souhaités"
-msgstr "Number of screens wanted"
-
-#: src/NewScreenFormBuilder.php:217
-msgid "Taille souhaitée (ex : 24 pouces)"
-msgstr "Desired size (e.g. 24 inches)"
-
-#: src/NewScreenFormBuilder.php:249
-msgid "Poste auquel connecter l'écran (si déjà connu)"
-msgstr "Workstation the screen will be connected to (if already known)"
-
 #: src/InstrumentCalibrationFormBuilder.php:174
 msgid "Instrument concerné"
 msgstr "Instrument concerned"
@@ -3575,14 +3500,6 @@ msgstr "Item concerned"
 #: src/ItemReturnFormBuilder.php:216
 msgid "Photo du défaut ou preuve d'achat"
 msgstr "Photo of the defect or proof of purchase"
-
-#: src/UserAccountCreationFormBuilder.php:175
-msgid "Nom complet de la personne concernée"
-msgstr "Full name of the person concerned"
-
-#: src/UserAccountCreationFormBuilder.php:184
-msgid "Date d'arrivée souhaitée"
-msgstr "Desired arrival date"
 
 #: src/UserAccountCreationFormBuilder.php:198
 msgid "Poste ou service"
@@ -8124,3 +8041,291 @@ msgstr[1] ""
 
 #~ msgid "Numéro d'inventaire ou nom du poste actuel"
 #~ msgstr "Inventory number or name of the current workstation"
+
+msgid "Accessoires"
+msgstr "Accessories"
+
+msgid "Accéder au réseau de l'entreprise depuis l'extérieur, pour vous, un collègue ou un prestataire. Votre responsable approuve la demande."
+msgstr "Reach the company network from outside, for yourself, a colleague or a contractor. Your manager approves the request."
+
+msgid "Adresse MAC (si connue)"
+msgstr "MAC address (if known)"
+
+msgid "Adresse e-mail du prestataire"
+msgstr "Contractor's e-mail address"
+
+msgid "Adresse souhaitée"
+msgstr "Requested address"
+
+msgid "Appareil actuel à remplacer"
+msgstr "Current device to replace"
+
+msgid "Appareil perdu ou volé : signalez-le aussi via « Signaler un e-mail suspect ou un incident de sécurité », la ligne et les données doivent être bloquées."
+msgstr "Lost or stolen device: also report it through \"Report a suspicious e-mail or a security incident\", the line and the data must be blocked."
+
+msgid "Appareil à connecter"
+msgstr "Device to connect"
+
+msgid "Ce qui vous fait penser qu'il est connu d'un tiers"
+msgstr "What makes you think someone else knows it"
+
+msgid "Choisissez-le parmi vos équipements ; s'il n'y figure pas, décrivez-le dans les précisions."
+msgstr "Pick it among your devices; if it is not listed, describe it in the details."
+
+msgid "Choisissez-le parmi vos équipements ; sans réponse, le support retient votre poste principal."
+msgstr "Pick it among your devices; without an answer, support uses your main workstation."
+
+msgid "Comment reproduire le problème ?"
+msgstr "How to reproduce the problem?"
+
+msgid "Comment vous remettre le nouveau mot de passe ?"
+msgstr "How should the new password be handed to you?"
+
+msgid "Compte à désactiver"
+msgstr "Account to deactivate"
+
+msgid "Comptez deux à trois semaines pour la commande et la préparation."
+msgstr "Allow two to three weeks for ordering and preparation."
+
+msgid "Connecter un collaborateur, un visiteur ou un équipement au réseau sans fil."
+msgstr "Connect an employee, a visitor or a device to the wireless network."
+
+msgid "Conserver le numéro actuel ?"
+msgstr "Keep the current number?"
+
+msgid "Créer un compte nominatif, un compte pour un intervenant externe, un compte de service ou un compte partagé. Votre responsable approuve la demande ; pour l'arrivée complète d'une personne (poste, matériel, accès), utilisez « Arrivée d'un nouveau collaborateur »."
+msgstr "Create a named account, an account for an external contractor, a service account or a shared account. Your manager approves the request; for the full arrival of a person (job, equipment, access), use \"Arrival of a new employee\"."
+
+msgid "Date d'expiration"
+msgstr "Expiry date"
+
+msgid "Date de retour prévue"
+msgstr "Expected return date"
+
+msgid "Depuis quand ?"
+msgstr "Since when?"
+
+msgid "Depuis quel appareil ?"
+msgstr "From which device?"
+
+msgid "Des personnes extérieures à l'entreprise y participeront-elles ?"
+msgstr "Will people from outside the company take part?"
+
+msgid "Données à transférer depuis l'ancien poste ?"
+msgstr "Data to transfer from the old workstation?"
+
+msgid "Désactiver ou suspendre un compte : fin de mission, longue absence ou urgence de sécurité. Pour un départ complet (matériel, messagerie, fichiers), utilisez « Départ d'un collaborateur »."
+msgstr "Deactivate or suspend an account: end of assignment, long absence or security emergency. For a full departure (equipment, mailbox, files), use \"Departure of an employee\"."
+
+msgid "Faire installer, mettre à jour ou désinstaller un logiciel sur votre poste."
+msgstr "Have software installed, updated or removed on your workstation."
+
+msgid "Il répond des usages du compte et de la revue de ses droits."
+msgstr "They answer for how the account is used and for the review of its rights."
+
+msgid "Il suit le ticket et confirme la demande si le support le juge nécessaire."
+msgstr "They follow the ticket and confirm the request if support deems it necessary."
+
+msgid "Il valide les ajouts et retraits de membres."
+msgstr "They approve members being added or removed."
+
+msgid "L'accès est limité à ce qui est demandé."
+msgstr "Access is limited to what is requested."
+
+msgid "La licence n'est commandée qu'après son approbation dans le ticket."
+msgstr "The licence is only ordered after their approval in the ticket."
+
+msgid "La liste reçoit-elle des messages de l'extérieur ?"
+msgstr "Does the list receive messages from outside?"
+
+msgid "Le compte est désactivé dès réception ; signalez aussi l'incident via « Signaler un e-mail suspect ou un incident de sécurité »."
+msgstr "The account is deactivated on receipt; also report the incident through \"Report a suspicious e-mail or a security incident\"."
+
+msgid "Le compte n'est créé qu'après son approbation dans le ticket."
+msgstr "The account is only created after their approval in the ticket."
+
+msgid "Le compte sera désactivé automatiquement à cette date."
+msgstr "The account will be deactivated automatically on that date."
+
+msgid "Les informations de connexion lui seront envoyées par le support."
+msgstr "Support will send them the connection details."
+
+msgid "Les membres peuvent-ils envoyer au nom de la boîte ?"
+msgstr "Can members send on behalf of the mailbox?"
+
+msgid "Les étapes, dans l'ordre, jusqu'à l'erreur."
+msgstr "The steps, in order, up to the error."
+
+msgid "Licence"
+msgstr "Licence"
+
+msgid "Membres (noms ou adresses)"
+msgstr "Members (names or addresses)"
+
+msgid "Mot de passe de quoi ?"
+msgstr "Password for what?"
+
+msgid "Mot de passe oublié, expiré ou peut-être connu d'un tiers : obtenir un nouveau mot de passe."
+msgstr "Forgotten, expired or possibly compromised password: get a new password."
+
+msgid "Nom de l'espace, de l'équipe ou du projet"
+msgstr "Name of the space, team or project"
+
+msgid "Nom du logiciel et éditeur si vous le connaissez."
+msgstr "Software name and publisher if you know it."
+
+msgid "Nom et société du prestataire"
+msgstr "Contractor's name and company"
+
+msgid "Nom et société du visiteur"
+msgstr "Visitor's name and company"
+
+msgid "Nom souhaité du compte"
+msgstr "Requested account name"
+
+msgid "Nombre d'écrans"
+msgstr "Number of screens"
+
+msgid "Nombre de licences"
+msgstr "Number of licences"
+
+msgid "Nombre de visiteurs"
+msgstr "Number of visitors"
+
+msgid "Numéro de téléphone"
+msgstr "Phone number"
+
+msgid "Obtenir une licence nouvelle ou supplémentaire, ou renouveler une licence qui expire. Votre responsable approuve l'achat."
+msgstr "Get a new or additional licence, or renew a licence that is expiring. Your manager approves the purchase."
+
+msgid "Pays concernés"
+msgstr "Countries concerned"
+
+msgid "Poste auquel connecter l'écran"
+msgstr "Workstation to connect the screen to"
+
+msgid "Poste ou appareil concerné"
+msgstr "Workstation or device concerned"
+
+msgid "Pour un collègue, le support vérifie son identité avant de lui communiquer le nouveau mot de passe."
+msgstr "For a colleague, support checks their identity before giving them the new password."
+
+msgid "Pour un nouvel espace, la personne qui en sera responsable."
+msgstr "For a new space, the person who will be in charge of it."
+
+msgid "Pourquoi le remplacer ?"
+msgstr "Why replace it?"
+
+msgid "Pourquoi un appareil non géré par l'entreprise ?"
+msgstr "Why a device not managed by the company?"
+
+msgid "Pourquoi un poste supplémentaire ?"
+msgstr "Why an additional workstation?"
+
+msgid "Pourquoi un écran supplémentaire ?"
+msgstr "Why an additional screen?"
+
+msgid "Quand ?"
+msgstr "When?"
+
+msgid "Quel changement ?"
+msgstr "Which change?"
+
+msgid "Quels logiciels exigent un poste performant ?"
+msgstr "Which software requires a high-performance workstation?"
+
+msgid "Qui, et quels documents partagerez-vous avec elles ?"
+msgstr "Who, and which documents will you share with them?"
+
+msgid "Recopiez-le tel quel, ou joignez une capture ci-dessous."
+msgstr "Copy it as is, or attach a screenshot below."
+
+msgid "Rejoindre ou créer un espace d'équipe (documents partagés, canal de discussion), ou en retirer un accès. Le responsable de l'espace approuve la demande."
+msgstr "Join or create a team space (shared documents, chat channel), or remove an access to one. The space owner approves the request."
+
+msgid "Responsable de l'espace (approbateur)"
+msgstr "Space owner (approver)"
+
+msgid "Responsable de la boîte ou de la liste"
+msgstr "Owner of the mailbox or list"
+
+msgid "Responsable du compte"
+msgstr "Account owner"
+
+msgid "Responsable qui valide l'achat"
+msgstr "Manager who approves the purchase"
+
+msgid "Responsable qui valide la création"
+msgstr "Manager who approves the creation"
+
+msgid "Réseau, serveur ou application à atteindre"
+msgstr "Network, server or application to reach"
+
+msgid "Sans espace ; la partie avant le @ suffit, par exemple « comptabilite »."
+msgstr "No spaces; the part before the @ is enough, for example \"accounting\"."
+
+msgid "Si une licence doit être achetée, le support vous orientera vers la demande de licence logicielle."
+msgstr "If a licence must be bought, support will direct you to the software licence request."
+
+msgid "Si vous l'avez saisi sur un site inconnu ou après un e-mail douteux, signalez aussi l'incident via « Signaler un e-mail suspect ou un incident de sécurité »."
+msgstr "If you typed it on an unknown website or after a dubious e-mail, also report the incident through \"Report a suspicious e-mail or a security incident\"."
+
+msgid "Site ou bâtiment"
+msgstr "Site or building"
+
+msgid "Six paires de chiffres ou de lettres de A à F, par exemple A1:B2:C3:D4:E5:F6."
+msgstr "Six pairs of digits or letters from A to F, for example A1:B2:C3:D4:E5:F6."
+
+msgid "Société du prestataire"
+msgstr "Contractor's company"
+
+msgid "Taille"
+msgstr "Size"
+
+msgid "Taille ou modèle souhaité"
+msgstr "Requested size or model"
+
+msgid "Type de compte"
+msgstr "Account type"
+
+msgid "Un accès depuis un appareil non géré est soumis à des règles particulières (antivirus, mises à jour, données)."
+msgstr "Access from an unmanaged device is subject to specific rules (antivirus, updates, data)."
+
+msgid "Un compte partagé ne permet pas de savoir qui a fait quoi : expliquez pourquoi un compte nominatif ne convient pas."
+msgstr "A shared account does not tell who did what: explain why a named account is not suitable."
+
+msgid "Un logiciel déjà disponible dans l'entreprise peut répondre au besoin : le support vous le proposera."
+msgstr "Software already available in the company may meet the need: support will suggest it to you."
+
+msgid "Un logiciel plante, affiche une erreur ou donne un résultat faux."
+msgstr "Software crashes, shows an error or gives a wrong result."
+
+msgid "Un premier poste, le remplacement d'un poste existant ou un poste supplémentaire. Votre responsable approuve la demande."
+msgstr "A first workstation, the replacement of an existing one or an additional one. Your manager approves the request."
+
+msgid "Un premier écran, un écran supplémentaire ou le remplacement d'un écran défectueux."
+msgstr "A first screen, an additional screen or the replacement of a faulty screen."
+
+msgid "Un smartphone, un téléphone simple ou une ligne seule, en premier équipement ou en remplacement. Votre responsable approuve la demande."
+msgstr "A smartphone, a basic phone or a line only, as first equipment or as a replacement. Your manager approves the request."
+
+msgid "Une boîte mail nominative, un alias, une boîte partagée pour une équipe ou une liste de diffusion."
+msgstr "A named mailbox, an alias, a shared mailbox for a team or a distribution list."
+
+msgid "Usage du compte"
+msgstr "Purpose of the account"
+
+msgid "Usages prévus"
+msgstr "Intended uses"
+
+msgid "Version souhaitée (si connue)"
+msgstr "Requested version (if known)"
+
+msgid "À quoi servira ce logiciel ?"
+msgstr "What will this software be used for?"
+
+msgid "Écran à remplacer"
+msgstr "Screen to replace"
+
+msgid "Équipement (type, marque, modèle)"
+msgstr "Equipment (type, make, model)"

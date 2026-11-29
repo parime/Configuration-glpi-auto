@@ -31,8 +31,8 @@ use Glpi\Form\Section;
  * définition qui l'a produit et l'empreinte de sa structure telle qu'enregistrée juste après la
  * construction (nom, en-tête, description, sections, questions, conditions, destinations). Si la
  * structure actuelle diffère de celle enregistrée, quelqu'un l'a modifiée dans GLPI : le formulaire
- * est laissé tel quel. Un formulaire créé par une version antérieure (sans ligne) n'est jamais
- * repris : rien ne permet de savoir s'il a été retouché.
+ * est laissé tel quel. Un formulaire créé par une version antérieure (sans ligne) n'est repris que
+ * s'il n'a jamais été enregistré dans l'éditeur de GLPI (voir `RequestFormLibraryBuilder`).
  */
 final class ManagedForm
 {
@@ -46,6 +46,12 @@ final class ManagedForm
 
     /** Rien à faire : déjà à jour. */
     public const UNCHANGED = 'unchanged';
+
+    /**
+     * Le formulaire venait d'une version antérieure à ce suivi et n'avait jamais été enregistré
+     * dans l'éditeur de GLPI : reconstruit selon la définition actuelle et suivi désormais.
+     */
+    public const ADOPTED = 'adopted';
 
     /** Le formulaire a été retouché dans GLPI (ou précède ce suivi) : laissé tel quel. */
     public const KEPT = 'kept';

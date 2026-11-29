@@ -9,6 +9,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Catalogue de services : les treize formulaires IT & SI passent sur le moteur commun** (#320) :
+  « Installation ou mise à jour d'un logiciel », « Demande de licence logicielle », « Signaler un
+  bug ou dysfonctionnement logiciel », « Création d'un compte utilisateur », « Réinitialisation de
+  mot de passe », « Désactivation d'un compte utilisateur », « Demande d'accès VPN », « Demande
+  d'accès Wifi », « Demande d'un nouvel écran », « Demande d'un ordinateur portable », « Demande de
+  téléphone professionnel », « Demande de boîte mail ou d'alias » et « Demande d'accès à un espace
+  collaboratif d'équipe » sont désormais décrits par des données dans `RequestFormLibraryBuilder`
+  (leurs builders dédiés disparaissent) et revus question par question : questions affichées selon
+  les réponses (remplacement, prestataire, visiteur, compte partagé, mot de passe peut-être
+  compromis...), validations natives « Valide si... » (justifications, prénom et nom, numéro de
+  téléphone, adresse MAC, nombre de licences au moins 1), approbation du responsable pour les
+  achats et les accès, urgence et « qui est touché ? » sur les incidents, appareil choisi associé
+  au ticket, collègue bénéficiaire ou responsable en observateur, lieu du ticket pour le Wifi.
+- **Reprise des formulaires créés par les versions antérieures à 1.26.0** (#320) : un formulaire
+  du catalogue créé avant le suivi des formulaires et jamais enregistré dans l'éditeur de GLPI
+  (sa date de modification n'a pas bougé) est reconstruit selon la définition actuelle et suivi
+  désormais ; celui qui a été enregistré dans l'éditeur reste tel quel.
+
 ## [1.36.0] - 2026-11-27
 
 - Publiée dans le catalogue de la marketplace GLPI (`configurationglpiauto.xml`).

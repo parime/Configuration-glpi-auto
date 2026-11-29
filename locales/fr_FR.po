@@ -2335,22 +2335,6 @@ msgstr ""
 "Service \"Demande de droit d'accès / mission à l'étranger\" créé (titre de "
 "ticket calculé automatiquement)."
 
-#: front/wizard.php:844
-msgid ""
-"Service \"Demande de licence logicielle\" enrichi (titre de ticket calculé "
-"automatiquement)."
-msgstr ""
-"Service \"Demande de licence logicielle\" enrichi (titre de ticket calculé "
-"automatiquement)."
-
-#: front/wizard.php:847
-msgid ""
-"Service \"Demande d'accès VPN\" enrichi (question conditionnelle, titre de "
-"ticket calculé automatiquement)."
-msgstr ""
-"Service \"Demande d'accès VPN\" enrichi (question conditionnelle, titre de "
-"ticket calculé automatiquement)."
-
 #: front/wizard.php:850
 msgid ""
 "Service \"Demande de badge d'accès\" enrichi (titre de ticket calculé "
@@ -2887,14 +2871,6 @@ msgstr "Compte utilisateur concerné"
 msgid "Motif"
 msgstr "Motif"
 
-#: src/TeamCollaborationSpaceFormBuilder.php:179
-msgid "Nom de l'équipe ou du projet"
-msgstr "Nom de l'équipe ou du projet"
-
-#: src/TeamCollaborationSpaceFormBuilder.php:188
-msgid "Type d'accès souhaité"
-msgstr "Type d'accès souhaité"
-
 #: src/LaptopRequestFormBuilder.php:209
 #: src/ProfessionalPhoneFormBuilder.php:221 src/NewScreenFormBuilder.php:226
 msgid "Motif de la demande"
@@ -2921,16 +2897,6 @@ msgstr "Équipement concerné (si déjà référencé)"
 msgid "Type d'accès"
 msgstr "Type d'accès"
 
-#: src/WifiAccessFormBuilder.php:214
-msgid "Appareil ou nom du visiteur"
-msgstr "Appareil ou nom du visiteur"
-
-#: src/WifiAccessFormBuilder.php:223
-#: src/UserAccountDeactivationFormBuilder.php:192
-#: src/VpnAccessFormBuilder.php:228
-msgid "Date de fin d'accès souhaitée"
-msgstr "Date de fin d'accès souhaitée"
-
 #: src/PreventiveMaintenanceFormBuilder.php:175
 #: src/CurativeMaintenanceFormBuilder.php:180
 msgid "Équipement ou installation concerné"
@@ -2951,10 +2917,6 @@ msgstr[1] "Types de carburant"
 #: src/SoftwareInstallFormBuilder.php:180
 msgid "Logiciel concerné"
 msgstr "Logiciel concerné"
-
-#: src/SoftwareLicenseFormBuilder.php:187
-msgid "Quantité de licences"
-msgstr "Quantité de licences"
 
 #: src/SoftwareLicenseFormBuilder.php:197
 msgid "Précisions"
@@ -3039,14 +3001,6 @@ msgstr "Article souhaité"
 #: src/OfficeSuppliesFormBuilder.php:185 src/SupplyOrderFormBuilder.php:183
 msgid "Quantité"
 msgstr "Quantité"
-
-#: src/SoftwareBugFormBuilder.php:225
-msgid "Le problème vous empêche-t-il de travailler ?"
-msgstr "Le problème vous empêche-t-il de travailler ?"
-
-#: src/SoftwareBugFormBuilder.php:240
-msgid "Poste ou appareil concerné (si le bug est lié à un poste précis)"
-msgstr "Poste ou appareil concerné (si le bug est lié à un poste précis)"
 
 #: src/SoftwareBugFormBuilder.php:252
 msgid "Capture d'écran de l'erreur"
@@ -3152,10 +3106,6 @@ msgstr "Date concernée"
 #: src/RemoteWorkFormBuilder.php:254
 msgid "Jour(s) souhaité(s)"
 msgstr "Jour(s) souhaité(s)"
-
-#: src/UserAccountDeactivationFormBuilder.php:183
-msgid "Nom de la personne concernée"
-msgstr "Nom de la personne concernée"
 
 #: src/WebsiteUpdateFormBuilder.php:184
 msgid "Page ou section concernée"
@@ -3313,10 +3263,6 @@ msgstr "Type de mobilier concerné"
 msgid "Localisation du poste"
 msgstr "Localisation du poste"
 
-#: src/VpnAccessFormBuilder.php:195
-msgid "Réseau ou ressource à atteindre"
-msgstr "Réseau ou ressource à atteindre"
-
 #: src/VpnAccessFormBuilder.php:204
 msgid "Durée d'accès"
 msgstr "Durée d'accès"
@@ -3345,10 +3291,6 @@ msgstr "Pays de destination"
 msgid "Motif / précisions"
 msgstr "Motif / précisions"
 
-#: src/MailboxRequestFormBuilder.php:193
-msgid "Adresse ou nom souhaité"
-msgstr "Adresse ou nom souhaité"
-
 #: src/SocialMediaPostFormBuilder.php:187
 msgid "Réseau(x) concerné(s)"
 msgstr "Réseau(x) concerné(s)"
@@ -3368,10 +3310,6 @@ msgstr "Justificatif (facture, bon de commande...)"
 #: src/ProfessionalPhoneFormBuilder.php:209
 msgid "Type d'appareil souhaité"
 msgstr "Type d'appareil souhaité"
-
-#: src/ProfessionalPhoneFormBuilder.php:246
-msgid "Modèle actuel à remplacer"
-msgstr "Modèle actuel à remplacer"
 
 #: src/Audit/AuditWatchCron.php:45
 msgid ""
@@ -3574,18 +3512,6 @@ msgstr ""
 msgid "Destinataire et adresse"
 msgstr "Destinataire et adresse"
 
-#: src/NewScreenFormBuilder.php:205
-msgid "Nombre d'écrans souhaités"
-msgstr "Nombre d'écrans souhaités"
-
-#: src/NewScreenFormBuilder.php:217
-msgid "Taille souhaitée (ex : 24 pouces)"
-msgstr "Taille souhaitée (ex : 24 pouces)"
-
-#: src/NewScreenFormBuilder.php:249
-msgid "Poste auquel connecter l'écran (si déjà connu)"
-msgstr "Poste auquel connecter l'écran (si déjà connu)"
-
 #: src/InstrumentCalibrationFormBuilder.php:174
 msgid "Instrument concerné"
 msgstr "Instrument concerné"
@@ -3656,14 +3582,6 @@ msgstr "Article concerné"
 #: src/ItemReturnFormBuilder.php:216
 msgid "Photo du défaut ou preuve d'achat"
 msgstr "Photo du défaut ou preuve d'achat"
-
-#: src/UserAccountCreationFormBuilder.php:175
-msgid "Nom complet de la personne concernée"
-msgstr "Nom complet de la personne concernée"
-
-#: src/UserAccountCreationFormBuilder.php:184
-msgid "Date d'arrivée souhaitée"
-msgstr "Date d'arrivée souhaitée"
 
 #: src/UserAccountCreationFormBuilder.php:198
 msgid "Poste ou service"
@@ -8323,3 +8241,291 @@ msgstr[1] ""
 
 #~ msgid "Numéro d'inventaire ou nom du poste actuel"
 #~ msgstr "Numéro d'inventaire ou nom du poste actuel"
+
+msgid "Accessoires"
+msgstr "Accessoires"
+
+msgid "Accéder au réseau de l'entreprise depuis l'extérieur, pour vous, un collègue ou un prestataire. Votre responsable approuve la demande."
+msgstr "Accéder au réseau de l'entreprise depuis l'extérieur, pour vous, un collègue ou un prestataire. Votre responsable approuve la demande."
+
+msgid "Adresse MAC (si connue)"
+msgstr "Adresse MAC (si connue)"
+
+msgid "Adresse e-mail du prestataire"
+msgstr "Adresse e-mail du prestataire"
+
+msgid "Adresse souhaitée"
+msgstr "Adresse souhaitée"
+
+msgid "Appareil actuel à remplacer"
+msgstr "Appareil actuel à remplacer"
+
+msgid "Appareil perdu ou volé : signalez-le aussi via « Signaler un e-mail suspect ou un incident de sécurité », la ligne et les données doivent être bloquées."
+msgstr "Appareil perdu ou volé : signalez-le aussi via « Signaler un e-mail suspect ou un incident de sécurité », la ligne et les données doivent être bloquées."
+
+msgid "Appareil à connecter"
+msgstr "Appareil à connecter"
+
+msgid "Ce qui vous fait penser qu'il est connu d'un tiers"
+msgstr "Ce qui vous fait penser qu'il est connu d'un tiers"
+
+msgid "Choisissez-le parmi vos équipements ; s'il n'y figure pas, décrivez-le dans les précisions."
+msgstr "Choisissez-le parmi vos équipements ; s'il n'y figure pas, décrivez-le dans les précisions."
+
+msgid "Choisissez-le parmi vos équipements ; sans réponse, le support retient votre poste principal."
+msgstr "Choisissez-le parmi vos équipements ; sans réponse, le support retient votre poste principal."
+
+msgid "Comment reproduire le problème ?"
+msgstr "Comment reproduire le problème ?"
+
+msgid "Comment vous remettre le nouveau mot de passe ?"
+msgstr "Comment vous remettre le nouveau mot de passe ?"
+
+msgid "Compte à désactiver"
+msgstr "Compte à désactiver"
+
+msgid "Comptez deux à trois semaines pour la commande et la préparation."
+msgstr "Comptez deux à trois semaines pour la commande et la préparation."
+
+msgid "Connecter un collaborateur, un visiteur ou un équipement au réseau sans fil."
+msgstr "Connecter un collaborateur, un visiteur ou un équipement au réseau sans fil."
+
+msgid "Conserver le numéro actuel ?"
+msgstr "Conserver le numéro actuel ?"
+
+msgid "Créer un compte nominatif, un compte pour un intervenant externe, un compte de service ou un compte partagé. Votre responsable approuve la demande ; pour l'arrivée complète d'une personne (poste, matériel, accès), utilisez « Arrivée d'un nouveau collaborateur »."
+msgstr "Créer un compte nominatif, un compte pour un intervenant externe, un compte de service ou un compte partagé. Votre responsable approuve la demande ; pour l'arrivée complète d'une personne (poste, matériel, accès), utilisez « Arrivée d'un nouveau collaborateur »."
+
+msgid "Date d'expiration"
+msgstr "Date d'expiration"
+
+msgid "Date de retour prévue"
+msgstr "Date de retour prévue"
+
+msgid "Depuis quand ?"
+msgstr "Depuis quand ?"
+
+msgid "Depuis quel appareil ?"
+msgstr "Depuis quel appareil ?"
+
+msgid "Des personnes extérieures à l'entreprise y participeront-elles ?"
+msgstr "Des personnes extérieures à l'entreprise y participeront-elles ?"
+
+msgid "Données à transférer depuis l'ancien poste ?"
+msgstr "Données à transférer depuis l'ancien poste ?"
+
+msgid "Désactiver ou suspendre un compte : fin de mission, longue absence ou urgence de sécurité. Pour un départ complet (matériel, messagerie, fichiers), utilisez « Départ d'un collaborateur »."
+msgstr "Désactiver ou suspendre un compte : fin de mission, longue absence ou urgence de sécurité. Pour un départ complet (matériel, messagerie, fichiers), utilisez « Départ d'un collaborateur »."
+
+msgid "Faire installer, mettre à jour ou désinstaller un logiciel sur votre poste."
+msgstr "Faire installer, mettre à jour ou désinstaller un logiciel sur votre poste."
+
+msgid "Il répond des usages du compte et de la revue de ses droits."
+msgstr "Il répond des usages du compte et de la revue de ses droits."
+
+msgid "Il suit le ticket et confirme la demande si le support le juge nécessaire."
+msgstr "Il suit le ticket et confirme la demande si le support le juge nécessaire."
+
+msgid "Il valide les ajouts et retraits de membres."
+msgstr "Il valide les ajouts et retraits de membres."
+
+msgid "L'accès est limité à ce qui est demandé."
+msgstr "L'accès est limité à ce qui est demandé."
+
+msgid "La licence n'est commandée qu'après son approbation dans le ticket."
+msgstr "La licence n'est commandée qu'après son approbation dans le ticket."
+
+msgid "La liste reçoit-elle des messages de l'extérieur ?"
+msgstr "La liste reçoit-elle des messages de l'extérieur ?"
+
+msgid "Le compte est désactivé dès réception ; signalez aussi l'incident via « Signaler un e-mail suspect ou un incident de sécurité »."
+msgstr "Le compte est désactivé dès réception ; signalez aussi l'incident via « Signaler un e-mail suspect ou un incident de sécurité »."
+
+msgid "Le compte n'est créé qu'après son approbation dans le ticket."
+msgstr "Le compte n'est créé qu'après son approbation dans le ticket."
+
+msgid "Le compte sera désactivé automatiquement à cette date."
+msgstr "Le compte sera désactivé automatiquement à cette date."
+
+msgid "Les informations de connexion lui seront envoyées par le support."
+msgstr "Les informations de connexion lui seront envoyées par le support."
+
+msgid "Les membres peuvent-ils envoyer au nom de la boîte ?"
+msgstr "Les membres peuvent-ils envoyer au nom de la boîte ?"
+
+msgid "Les étapes, dans l'ordre, jusqu'à l'erreur."
+msgstr "Les étapes, dans l'ordre, jusqu'à l'erreur."
+
+msgid "Licence"
+msgstr "Licence"
+
+msgid "Membres (noms ou adresses)"
+msgstr "Membres (noms ou adresses)"
+
+msgid "Mot de passe de quoi ?"
+msgstr "Mot de passe de quoi ?"
+
+msgid "Mot de passe oublié, expiré ou peut-être connu d'un tiers : obtenir un nouveau mot de passe."
+msgstr "Mot de passe oublié, expiré ou peut-être connu d'un tiers : obtenir un nouveau mot de passe."
+
+msgid "Nom de l'espace, de l'équipe ou du projet"
+msgstr "Nom de l'espace, de l'équipe ou du projet"
+
+msgid "Nom du logiciel et éditeur si vous le connaissez."
+msgstr "Nom du logiciel et éditeur si vous le connaissez."
+
+msgid "Nom et société du prestataire"
+msgstr "Nom et société du prestataire"
+
+msgid "Nom et société du visiteur"
+msgstr "Nom et société du visiteur"
+
+msgid "Nom souhaité du compte"
+msgstr "Nom souhaité du compte"
+
+msgid "Nombre d'écrans"
+msgstr "Nombre d'écrans"
+
+msgid "Nombre de licences"
+msgstr "Nombre de licences"
+
+msgid "Nombre de visiteurs"
+msgstr "Nombre de visiteurs"
+
+msgid "Numéro de téléphone"
+msgstr "Numéro de téléphone"
+
+msgid "Obtenir une licence nouvelle ou supplémentaire, ou renouveler une licence qui expire. Votre responsable approuve l'achat."
+msgstr "Obtenir une licence nouvelle ou supplémentaire, ou renouveler une licence qui expire. Votre responsable approuve l'achat."
+
+msgid "Pays concernés"
+msgstr "Pays concernés"
+
+msgid "Poste auquel connecter l'écran"
+msgstr "Poste auquel connecter l'écran"
+
+msgid "Poste ou appareil concerné"
+msgstr "Poste ou appareil concerné"
+
+msgid "Pour un collègue, le support vérifie son identité avant de lui communiquer le nouveau mot de passe."
+msgstr "Pour un collègue, le support vérifie son identité avant de lui communiquer le nouveau mot de passe."
+
+msgid "Pour un nouvel espace, la personne qui en sera responsable."
+msgstr "Pour un nouvel espace, la personne qui en sera responsable."
+
+msgid "Pourquoi le remplacer ?"
+msgstr "Pourquoi le remplacer ?"
+
+msgid "Pourquoi un appareil non géré par l'entreprise ?"
+msgstr "Pourquoi un appareil non géré par l'entreprise ?"
+
+msgid "Pourquoi un poste supplémentaire ?"
+msgstr "Pourquoi un poste supplémentaire ?"
+
+msgid "Pourquoi un écran supplémentaire ?"
+msgstr "Pourquoi un écran supplémentaire ?"
+
+msgid "Quand ?"
+msgstr "Quand ?"
+
+msgid "Quel changement ?"
+msgstr "Quel changement ?"
+
+msgid "Quels logiciels exigent un poste performant ?"
+msgstr "Quels logiciels exigent un poste performant ?"
+
+msgid "Qui, et quels documents partagerez-vous avec elles ?"
+msgstr "Qui, et quels documents partagerez-vous avec elles ?"
+
+msgid "Recopiez-le tel quel, ou joignez une capture ci-dessous."
+msgstr "Recopiez-le tel quel, ou joignez une capture ci-dessous."
+
+msgid "Rejoindre ou créer un espace d'équipe (documents partagés, canal de discussion), ou en retirer un accès. Le responsable de l'espace approuve la demande."
+msgstr "Rejoindre ou créer un espace d'équipe (documents partagés, canal de discussion), ou en retirer un accès. Le responsable de l'espace approuve la demande."
+
+msgid "Responsable de l'espace (approbateur)"
+msgstr "Responsable de l'espace (approbateur)"
+
+msgid "Responsable de la boîte ou de la liste"
+msgstr "Responsable de la boîte ou de la liste"
+
+msgid "Responsable du compte"
+msgstr "Responsable du compte"
+
+msgid "Responsable qui valide l'achat"
+msgstr "Responsable qui valide l'achat"
+
+msgid "Responsable qui valide la création"
+msgstr "Responsable qui valide la création"
+
+msgid "Réseau, serveur ou application à atteindre"
+msgstr "Réseau, serveur ou application à atteindre"
+
+msgid "Sans espace ; la partie avant le @ suffit, par exemple « comptabilite »."
+msgstr "Sans espace ; la partie avant le @ suffit, par exemple « comptabilite »."
+
+msgid "Si une licence doit être achetée, le support vous orientera vers la demande de licence logicielle."
+msgstr "Si une licence doit être achetée, le support vous orientera vers la demande de licence logicielle."
+
+msgid "Si vous l'avez saisi sur un site inconnu ou après un e-mail douteux, signalez aussi l'incident via « Signaler un e-mail suspect ou un incident de sécurité »."
+msgstr "Si vous l'avez saisi sur un site inconnu ou après un e-mail douteux, signalez aussi l'incident via « Signaler un e-mail suspect ou un incident de sécurité »."
+
+msgid "Site ou bâtiment"
+msgstr "Site ou bâtiment"
+
+msgid "Six paires de chiffres ou de lettres de A à F, par exemple A1:B2:C3:D4:E5:F6."
+msgstr "Six paires de chiffres ou de lettres de A à F, par exemple A1:B2:C3:D4:E5:F6."
+
+msgid "Société du prestataire"
+msgstr "Société du prestataire"
+
+msgid "Taille"
+msgstr "Taille"
+
+msgid "Taille ou modèle souhaité"
+msgstr "Taille ou modèle souhaité"
+
+msgid "Type de compte"
+msgstr "Type de compte"
+
+msgid "Un accès depuis un appareil non géré est soumis à des règles particulières (antivirus, mises à jour, données)."
+msgstr "Un accès depuis un appareil non géré est soumis à des règles particulières (antivirus, mises à jour, données)."
+
+msgid "Un compte partagé ne permet pas de savoir qui a fait quoi : expliquez pourquoi un compte nominatif ne convient pas."
+msgstr "Un compte partagé ne permet pas de savoir qui a fait quoi : expliquez pourquoi un compte nominatif ne convient pas."
+
+msgid "Un logiciel déjà disponible dans l'entreprise peut répondre au besoin : le support vous le proposera."
+msgstr "Un logiciel déjà disponible dans l'entreprise peut répondre au besoin : le support vous le proposera."
+
+msgid "Un logiciel plante, affiche une erreur ou donne un résultat faux."
+msgstr "Un logiciel plante, affiche une erreur ou donne un résultat faux."
+
+msgid "Un premier poste, le remplacement d'un poste existant ou un poste supplémentaire. Votre responsable approuve la demande."
+msgstr "Un premier poste, le remplacement d'un poste existant ou un poste supplémentaire. Votre responsable approuve la demande."
+
+msgid "Un premier écran, un écran supplémentaire ou le remplacement d'un écran défectueux."
+msgstr "Un premier écran, un écran supplémentaire ou le remplacement d'un écran défectueux."
+
+msgid "Un smartphone, un téléphone simple ou une ligne seule, en premier équipement ou en remplacement. Votre responsable approuve la demande."
+msgstr "Un smartphone, un téléphone simple ou une ligne seule, en premier équipement ou en remplacement. Votre responsable approuve la demande."
+
+msgid "Une boîte mail nominative, un alias, une boîte partagée pour une équipe ou une liste de diffusion."
+msgstr "Une boîte mail nominative, un alias, une boîte partagée pour une équipe ou une liste de diffusion."
+
+msgid "Usage du compte"
+msgstr "Usage du compte"
+
+msgid "Usages prévus"
+msgstr "Usages prévus"
+
+msgid "Version souhaitée (si connue)"
+msgstr "Version souhaitée (si connue)"
+
+msgid "À quoi servira ce logiciel ?"
+msgstr "À quoi servira ce logiciel ?"
+
+msgid "Écran à remplacer"
+msgstr "Écran à remplacer"
+
+msgid "Équipement (type, marque, modèle)"
+msgstr "Équipement (type, marque, modèle)"

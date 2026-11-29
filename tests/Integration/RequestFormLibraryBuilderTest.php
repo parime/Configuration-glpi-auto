@@ -199,9 +199,25 @@ final class RequestFormLibraryBuilderTest extends TestCase
             'user' => ItemAnswer::of(User::class, 2),
             'file' => [$this->uploadedFile($item)],
             'urgency' => (string) ($question['default'] ?? 3),
+            'number' => (string) ($question['default'] ?? 2),
             'email' => 'expediteur@example.com',
-            default => 'Réponse de test PHPUnit 42',
+            default => self::textAnswer($question),
         };
+    }
+
+    /**
+     * Texte qui passe la validation native de la question : assez long, en deux mots, avec un
+     * chiffre ; sans espace si le motif l'exige (adresse, identifiant).
+     */
+    private static function textAnswer(array $question): string
+    {
+        $answer = 'Réponse de test PHPUnit 42';
+        [$kind, $rule] = $question['validate'] ?? [null, null];
+        if ($kind === 'regex' && !preg_match($rule, $answer)) {
+            $answer = 'reponse.phpunit42';
+        }
+
+        return $answer;
     }
 
     /**
@@ -321,7 +337,7 @@ final class RequestFormLibraryBuilderTest extends TestCase
     public function testEveryFormIsCreatedOnceAndRebuildingKeepsThem(): void
     {
         $total = count(RequestFormLibraryBuilder::getDefinitions());
-        $this->assertSame(18, $total);
+        $this->assertSame(31, $total);
         $this->assertSame($total, $this->build());
         $builder = $this->builder();
         $this->assertSame(
@@ -617,9 +633,152 @@ final class RequestFormLibraryBuilderTest extends TestCase
     }
 
     /**
+     * Portable : le poste remplacé est associé au ticket et le responsable approuve ; un premier
+     * équipement n'exige ni poste ni motif de remplacement ; un poste performant exige sa raison.
+     */
+    public function testLaptopReplacementLinksTheCurrentWorkstation(): void
+    {
+        $this->build();
+        $definition = RequestFormLibraryBuilder::getDefinitions()['laptop'];
+        $form = $this->form('laptop');
+        $questions = $this->questions($form, $definition);
+        $computerId = $this->addComputer();
+        $managerId = $this->otherUserId();
+
+        $raw = $this->mandatoryAnswers($definition, $questions, [
+            'motive' => ['2'],
+            'current' => Computer::class . '_' . $computerId,
+            'manager' => ItemAnswer::of(User::class, $managerId),
+        ]);
+        $this->assertArrayHasKey($questions['why']->getEndUserInputName(), $raw);
+        $ticket = $this->submit($form, $raw);
+        $this->assertTrue(
+            (new Item_Ticket())->getFromDBByCrit(['tickets_id' => $ticket->getID(), 'itemtype' => Computer::class, 'items_id' => $computerId]),
+            'Le poste remplacé est associé au ticket.'
+        );
+        $this->assertSame(1, countElementsInTable(TicketValidation::getTable(), [
+            'tickets_id' => $ticket->getID(),
+            'items_id_target' => $managerId,
+        ]), 'Approbation au nom du responsable.');
+
+        $raw = $this->mandatoryAnswers($definition, $questions, ['motive' => ['1']]);
+        $this->assertArrayNotHasKey($questions['current']->getEndUserInputName(), $raw);
+        $ticket = $this->submit($form, $raw);
+        $this->assertFalse(
+            (new Item_Ticket())->getFromDBByCrit(['tickets_id' => $ticket->getID(), 'itemtype' => Computer::class]),
+            'Aucun appareil associé pour un premier équipement.'
+        );
+
+        $raw = $this->mandatoryAnswers($definition, $questions, ['model' => ['2']]);
+        unset($raw[$questions['performance_reason']->getEndUserInputName()]);
+        $this->submit($form, $raw, false);
+    }
+
+    /**
+     * VPN : un accès temporaire exige sa date de fin, un accès pour un collègue le met en
+     * observateur, un accès pour un prestataire exige son adresse e-mail.
+     */
+    public function testVpnAccessFollowsTheBeneficiaryAndTheDuration(): void
+    {
+        $this->build();
+        $definition = RequestFormLibraryBuilder::getDefinitions()['vpn_access'];
+        $form = $this->form('vpn_access');
+        $questions = $this->questions($form, $definition);
+        $colleagueId = $this->otherUserId();
+
+        $raw = $this->mandatoryAnswers($definition, $questions, ['duration' => ['1']]);
+        unset($raw[$questions['end']->getEndUserInputName()]);
+        $this->submit($form, $raw, false);
+
+        $raw = $this->mandatoryAnswers($definition, $questions, ['duration' => ['2']]);
+        $this->assertArrayNotHasKey($questions['end']->getEndUserInputName(), $raw);
+        $this->submit($form, $raw);
+
+        $raw = $this->mandatoryAnswers($definition, $questions, ['beneficiary' => ['2'], 'colleague' => ItemAnswer::of(User::class, $colleagueId)]);
+        $this->assertTrue($this->isObserver($this->submit($form, $raw), $colleagueId), 'Le collègue bénéficiaire suit le ticket.');
+
+        $raw = $this->mandatoryAnswers($definition, $questions, ['beneficiary' => ['3']]);
+        $this->assertArrayHasKey($questions['external_email']->getEndUserInputName(), $raw);
+        unset($raw[$questions['external_email']->getEndUserInputName()]);
+        $this->submit($form, $raw, false);
+    }
+
+    /**
+     * Réinitialisation de mot de passe : incident, compte choisi dans GLPI, numéro de téléphone
+     * contrôlé, raison exigée pour un mot de passe peut-être compromis.
+     */
+    public function testPasswordResetIsAnIncidentAboutARealAccount(): void
+    {
+        $this->build();
+        $definition = RequestFormLibraryBuilder::getDefinitions()['password_reset'];
+        $form = $this->form('password_reset');
+        $questions = $this->questions($form, $definition);
+
+        $ticket = $this->submit($form, $this->mandatoryAnswers($definition, $questions, ['phone' => '06 12 34 56 78']));
+        $this->assertSame(Ticket::INCIDENT_TYPE, (int) $ticket->fields['type']);
+        $this->assertStringContainsString('glpi', $ticket->fields['name'], 'Le compte choisi figure dans le titre.');
+
+        $this->submit($form, $this->mandatoryAnswers($definition, $questions, ['phone' => 'poste du bureau']), false);
+
+        $raw = $this->mandatoryAnswers($definition, $questions, ['motive' => ['4']]);
+        $this->assertArrayHasKey($questions['compromise']->getEndUserInputName(), $raw);
+        unset($raw[$questions['compromise']->getEndUserInputName()]);
+        $this->submit($form, $raw, false);
+    }
+
+    /**
+     * Licence logicielle : le nombre de licences est au moins 1 (validation native sur un nombre),
+     * et un renouvellement exige la date d'expiration. GLPI ne contrôle pas une réponse « 0 »
+     * (tenue pour vide, `empty()` dans `AnswersHandler::validateAnswers()`) : la règle est éprouvée
+     * avec une valeur négative.
+     */
+    public function testSoftwareLicenseQuantityIsAtLeastOne(): void
+    {
+        $this->build();
+        $definition = RequestFormLibraryBuilder::getDefinitions()['software_license'];
+        $form = $this->form('software_license');
+        $questions = $this->questions($form, $definition);
+
+        $this->assertSame('valid_if', $questions['quantity']->fields['validation_strategy']);
+        $this->submit($form, $this->mandatoryAnswers($definition, $questions, ['quantity' => '-1']), false);
+        $ticket = $this->submit($form, $this->mandatoryAnswers($definition, $questions, ['quantity' => '3']));
+        $this->assertStringEndsWith(' - 3', $ticket->fields['name'], 'Le nombre de licences figure dans le titre.');
+
+        $raw = $this->mandatoryAnswers($definition, $questions, ['kind' => ['3']]);
+        unset($raw[$questions['expiry']->getEndUserInputName()]);
+        $this->submit($form, $raw, false);
+    }
+
+    /**
+     * Wifi : un visiteur exige ses dates, un équipement sa description et son adresse MAC bien
+     * formée (facultative : vide, elle n'est pas contrôlée), le site choisi devient le lieu.
+     */
+    public function testWifiAccessChecksTheMacAddressWhenGiven(): void
+    {
+        $this->build();
+        $definition = RequestFormLibraryBuilder::getDefinitions()['wifi_access'];
+        $form = $this->form('wifi_access');
+        $questions = $this->questions($form, $definition);
+        $locationId = (int) (new Location())->add(['name' => 'PHPUnit site wifi 320', 'entities_id' => 0, 'is_recursive' => 1]);
+        $this->itemsToDelete[] = [Location::class, $locationId];
+
+        $raw = $this->mandatoryAnswers($definition, $questions, ['kind' => ['2']]);
+        $this->assertArrayHasKey($questions['visitors']->getEndUserInputName(), $raw);
+        unset($raw[$questions['end']->getEndUserInputName()]);
+        $this->submit($form, $raw, false);
+
+        $equipment = ['kind' => ['3'], 'site' => ItemAnswer::of(Location::class, $locationId)];
+        $this->submit($form, $this->mandatoryAnswers($definition, $questions, $equipment + ['mac' => 'pas une adresse']), false);
+        $ticket = $this->submit($form, $this->mandatoryAnswers($definition, $questions, $equipment + ['mac' => 'A1:B2:C3:D4:E5:F6']));
+        $this->assertSame($locationId, (int) $ticket->fields['locations_id'], 'Le site devient le lieu du ticket.');
+        $this->submit($form, $this->mandatoryAnswers($definition, $questions, $equipment));
+    }
+
+    /**
      * Relancer l'assistant après une évolution de la définition : un formulaire intact est mis à
-     * jour sur place (même identifiant, pas de doublon), un formulaire retouché dans GLPI ou créé
-     * par une version précédente est laissé tel quel, un formulaire supprimé est recréé.
+     * jour sur place (même identifiant, pas de doublon), un formulaire retouché dans GLPI est laissé
+     * tel quel, un formulaire d'une version antérieure au suivi est repris s'il n'a jamais été
+     * enregistré dans l'éditeur, un formulaire supprimé est recréé.
      */
     public function testRebuildUpdatesUntouchedFormsAndKeepsModifiedOnes(): void
     {
@@ -643,8 +802,15 @@ final class RequestFormLibraryBuilderTest extends TestCase
         $job->update(['id' => $job->getID(), 'name' => 'Intitulé du poste (modifié)']);
         $outdated('arrival');
 
-        // Créé par une version précédente : pas de suivi.
+        // Créé par une version antérieure au suivi et enregistré depuis dans l'éditeur de GLPI
+        // (date_mod postérieure) : laissé tel quel.
         ManagedForm::forget(RequestFormLibraryBuilder::managedKey('locked_account'));
+        $edited = $this->form('locked_account');
+        $DB->update(Form::getTable(), ['date_mod' => date('Y-m-d H:i:s', strtotime($edited->fields['date_creation']) + 3600)], ['id' => $edited->getID()]);
+
+        // Créé par une version antérieure au suivi, jamais enregistré dans l'éditeur : repris.
+        ManagedForm::forget(RequestFormLibraryBuilder::managedKey('laptop'));
+        $legacy = $this->form('laptop');
 
         // Supprimé par un administrateur : recréé.
         $deleted = $this->form('admin_rights');
@@ -654,6 +820,10 @@ final class RequestFormLibraryBuilderTest extends TestCase
         $this->assertSame(ManagedForm::UPDATED, $statuses['data_restore']);
         $this->assertSame(ManagedForm::KEPT, $statuses['arrival']);
         $this->assertSame(ManagedForm::KEPT, $statuses['locked_account']);
+        $this->assertSame(ManagedForm::ADOPTED, $statuses['laptop']);
+        $this->assertSame((int) $legacy->getID(), (int) $this->form('laptop')->getID(), 'Repris sur place, sans doublon.');
+        $this->assertNotNull(ManagedForm::find(RequestFormLibraryBuilder::managedKey('laptop')), 'Suivi désormais.');
+        $this->assertNull(ManagedForm::find(RequestFormLibraryBuilder::managedKey('locked_account')));
         $this->assertSame(ManagedForm::CREATED, $statuses['admin_rights']);
         $this->assertSame(ManagedForm::UNCHANGED, $statuses['departure']);
 
