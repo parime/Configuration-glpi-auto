@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.37.0] - 2026-11-30
+
 ### Changed
 
 - **Catalogue de services : les treize formulaires IT & SI passent sur le moteur commun** (#320) :
