@@ -81,7 +81,7 @@
                   {% endif %}
                {% endif %}
                {% if pv.reason != 'disabled' %}
-                  <a href="{{ pv.release_url }}" target="_blank" rel="noopener noreferrer">{{ __('Voir les versions sur GitHub', 'configurationglpiauto') }}</a>
+                  <a href="{{ pv.release_url }}" target="_blank" rel="noopener noreferrer" class="text-decoration-underline">{{ __('Voir les versions sur GitHub', 'configurationglpiauto') }}</a>
                {% endif %}
             </div>
          {% elseif pv.checked_at %}

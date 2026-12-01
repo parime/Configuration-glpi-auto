@@ -85,6 +85,10 @@ final class Http
      */
     private static function getResponseWithGlpi12(string $url, array $headers, int $timeout): array
     {
+        // Garde répétée ici pour que l'analyse statique (cœur GLPI 11) sache que la classe existe.
+        if (!class_exists(\Glpi\Toolbox\HttpClient::class)) {
+            return self::getResponseWithGlpi11($url, $headers, $timeout);
+        }
         $options = [
             'headers'       => $headers,
             'timeout'       => $timeout,
