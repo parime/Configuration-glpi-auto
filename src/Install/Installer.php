@@ -202,6 +202,7 @@ final class Installer
                 `manufacturer_icons_enabled` tinyint NOT NULL DEFAULT 0,
                 `manufacturer_dictionary_enabled` tinyint NOT NULL DEFAULT 0,
                 `dropdown_unicity_enabled` tinyint NOT NULL DEFAULT 1,
+                `version_check` tinyint NOT NULL DEFAULT 1,
                 `software_dictionary_enabled` tinyint NOT NULL DEFAULT 1,
                 `os_dictionary_enabled` tinyint NOT NULL DEFAULT 1,
                 `virtual_printers_ignored` tinyint NOT NULL DEFAULT 1,
@@ -390,6 +391,10 @@ final class Installer
             // #298 : actif aussi sur une instance mise à jour : refuser un fabricant ou un modèle
             // en double n'enlève rien à personne, et c'est ce que l'administrateur attend.
             $migration->addField(self::CONFIGS_TABLE, 'dropdown_unicity_enabled', 'bool', ['value' => 1]);
+            // #498 : composant commun « Version du plugin » (vérification de la dernière version sur
+            // GitHub), activé par défaut comme dans les autres plugins ; désactivable sur la page de
+            // configuration pour un serveur sans accès à Internet.
+            $migration->addField(self::CONFIGS_TABLE, 'version_check', 'bool', ['value' => 1]);
             // #303 : coché par défaut, mais rien n'est créé avant que l'administrateur relance l'assistant.
             $migration->addField(self::CONFIGS_TABLE, 'software_dictionary_enabled', 'bool', ['value' => 1]);
             // #315 : cochés par défaut, rien n'est créé avant que l'administrateur relance l'assistant.
@@ -950,6 +955,7 @@ final class Installer
         \GlpiPlugin\Configurationglpiauto\StaffMovement::uninstall();
         \GlpiPlugin\Configurationglpiauto\SecurityCategories::uninstall();
         \GlpiPlugin\Configurationglpiauto\NotificationBrandingBuilder::uninstall();
+        \GlpiPlugin\Configurationglpiauto\PluginVersion::uninstall('configurationglpiauto');
 
         return true;
     }

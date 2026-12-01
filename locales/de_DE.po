@@ -8598,3 +8598,66 @@ msgstr "Zu ersetzender Bildschirm"
 
 msgid "Équipement (type, marque, modèle)"
 msgstr "Gerät (Typ, Marke, Modell)"
+
+msgid "Vérifier les nouvelles versions sur GitHub"
+msgstr "Auf GitHub nach neuen Versionen suchen"
+
+msgid "Lit la dernière version publiée sur GitHub au plus toutes les 12 heures, sans envoyer aucune information sur ce GLPI. À désactiver sur un serveur sans accès à Internet."
+msgstr "Liest höchstens alle 12 Stunden die neueste auf GitHub veröffentlichte Version, ohne Informationen über dieses GLPI zu senden. Auf einem Server ohne Internetzugang deaktivieren."
+
+msgid "la vérification est désactivée dans les réglages ci-dessous"
+msgstr "die Prüfung ist in den Einstellungen unten deaktiviert"
+
+msgid "GitHub est injoignable depuis le serveur GLPI (pas d'accès à Internet, proxy ou pare-feu)"
+msgstr "GitHub ist vom GLPI-Server aus nicht erreichbar (kein Internetzugang, Proxy oder Firewall)"
+
+msgid "la limite de requêtes de GitHub est atteinte, un nouvel essai sera fait d'ici une heure"
+msgstr "das Anfragelimit von GitHub ist erreicht, ein neuer Versuch erfolgt innerhalb einer Stunde"
+
+msgid "GitHub n'a pas répondu dans les 3 secondes"
+msgstr "GitHub hat nicht innerhalb von 3 Sekunden geantwortet"
+
+msgid "aucune version n'est encore publiée sur GitHub"
+msgstr "auf GitHub ist noch keine Version veröffentlicht"
+
+msgid "la réponse de GitHub est illisible"
+msgstr "die Antwort von GitHub konnte nicht gelesen werden"
+
+#, php-format
+msgid "Mise à jour disponible : %s"
+msgstr "Aktualisierung verfügbar: %s"
+
+msgid "Télécharger l'archive"
+msgstr "Archiv herunterladen"
+
+#, php-format
+msgid "La dernière vérification a échoué : %s."
+msgstr "Die letzte Prüfung ist fehlgeschlagen: %s."
+
+#, php-format
+msgid "Résultat de la dernière vérification réussie (%s) affiché."
+msgstr "Ergebnis der letzten erfolgreichen Prüfung (%s) angezeigt."
+
+#, php-format
+msgid "Raison : %s."
+msgstr "Grund: %s."
+
+#, php-format
+msgid "Dernière vérification réussie : %s."
+msgstr "Letzte erfolgreiche Prüfung: %s."
+
+msgid "Aucune vérification réussie pour l'instant."
+msgstr "Noch keine erfolgreiche Prüfung."
+
+msgid "Voir les versions sur GitHub"
+msgstr "Versionen auf GitHub ansehen"
+
+#, php-format
+msgid "Dernière vérification : %s (nouvelle vérification toutes les 12 heures)."
+msgstr "Zuletzt geprüft: %s (erneute Prüfung alle 12 Stunden)."
+
+msgid "Vérification des nouvelles versions enregistrée."
+msgstr "Prüfung auf neue Versionen gespeichert."
+
+msgid "Analyse continue de l'audit et rapport périodique."
+msgstr "Kontinuierliche Audit-Analyse und periodischer Bericht."

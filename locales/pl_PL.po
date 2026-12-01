@@ -8382,3 +8382,66 @@ msgstr "Monitor do wymiany"
 
 msgid "Équipement (type, marque, modèle)"
 msgstr "Urządzenie (typ, marka, model)"
+
+msgid "Vérifier les nouvelles versions sur GitHub"
+msgstr "Sprawdzaj nowe wersje w GitHub"
+
+msgid "Lit la dernière version publiée sur GitHub au plus toutes les 12 heures, sans envoyer aucune information sur ce GLPI. À désactiver sur un serveur sans accès à Internet."
+msgstr "Odczytuje najnowsze wydanie opublikowane w GitHub najwyżej co 12 godzin, bez wysyłania jakichkolwiek informacji o tym GLPI. Wyłącz na serwerze bez dostępu do Internetu."
+
+msgid "la vérification est désactivée dans les réglages ci-dessous"
+msgstr "sprawdzanie jest wyłączone w ustawieniach poniżej"
+
+msgid "GitHub est injoignable depuis le serveur GLPI (pas d'accès à Internet, proxy ou pare-feu)"
+msgstr "GitHub jest nieosiągalny z serwera GLPI (brak dostępu do Internetu, proxy lub zapora)"
+
+msgid "la limite de requêtes de GitHub est atteinte, un nouvel essai sera fait d'ici une heure"
+msgstr "osiągnięto limit zapytań GitHub, kolejna próba nastąpi w ciągu godziny"
+
+msgid "GitHub n'a pas répondu dans les 3 secondes"
+msgstr "GitHub nie odpowiedział w ciągu 3 sekund"
+
+msgid "aucune version n'est encore publiée sur GitHub"
+msgstr "w GitHub nie opublikowano jeszcze żadnego wydania"
+
+msgid "la réponse de GitHub est illisible"
+msgstr "nie udało się odczytać odpowiedzi GitHub"
+
+#, php-format
+msgid "Mise à jour disponible : %s"
+msgstr "Dostępna aktualizacja: %s"
+
+msgid "Télécharger l'archive"
+msgstr "Pobierz archiwum"
+
+#, php-format
+msgid "La dernière vérification a échoué : %s."
+msgstr "Ostatnie sprawdzenie nie powiodło się: %s."
+
+#, php-format
+msgid "Résultat de la dernière vérification réussie (%s) affiché."
+msgstr "Wyświetlono wynik ostatniego udanego sprawdzenia (%s)."
+
+#, php-format
+msgid "Raison : %s."
+msgstr "Powód: %s."
+
+#, php-format
+msgid "Dernière vérification réussie : %s."
+msgstr "Ostatnie udane sprawdzenie: %s."
+
+msgid "Aucune vérification réussie pour l'instant."
+msgstr "Brak udanego sprawdzenia."
+
+msgid "Voir les versions sur GitHub"
+msgstr "Zobacz wydania w GitHub"
+
+#, php-format
+msgid "Dernière vérification : %s (nouvelle vérification toutes les 12 heures)."
+msgstr "Ostatnio sprawdzono: %s (ponowne sprawdzenie co 12 godzin)."
+
+msgid "Vérification des nouvelles versions enregistrée."
+msgstr "Zapisano sprawdzanie nowych wersji."
+
+msgid "Analyse continue de l'audit et rapport périodique."
+msgstr "Ciągła analiza audytu i raport okresowy."

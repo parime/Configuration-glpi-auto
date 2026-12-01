@@ -9,6 +9,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Encadré « Version du plugin » : composant commun du modèle** (#498, parime/glpi-plugin-template#12).
+  L'onglet Général de la page de configuration affiche un badge « À jour », « Mise à jour
+  disponible : vX.Y.Z » (liens vers les notes de version et l'archive) ou « Dernière version
+  inconnue », avec la raison (GitHub injoignable, limite de requêtes atteinte, délai dépassé,
+  vérification désactivée) et la date de la dernière vérification réussie. Lecture côté serveur
+  avec un délai de 3 secondes, cache de 12 heures (dernier résultat réutilisé en cas d'échec),
+  en-tête `If-None-Match` (ETag) et proxy de GLPI. Nouvel interrupteur « Vérifier les nouvelles
+  versions sur GitHub » pour les serveurs hors ligne ; la vérification ne dépend plus de l'action
+  automatique « checkupdate » de GLPI.
+
 ## [1.37.0] - 2026-11-30
 
 - Publiée dans le catalogue de la marketplace GLPI (`configurationglpiauto.xml`).

@@ -24,6 +24,7 @@ use GlpiPlugin\Configurationglpiauto\Config;
 use GlpiPlugin\Configurationglpiauto\ConfigSettings;
 use GlpiPlugin\Configurationglpiauto\ConfigurationProfile;
 use GlpiPlugin\Configurationglpiauto\FuelType;
+use GlpiPlugin\Configurationglpiauto\PluginVersion;
 use GlpiPlugin\Configurationglpiauto\UsageTabs;
 use PHPUnit\Framework\TestCase;
 
@@ -137,6 +138,36 @@ final class NavigationTest extends TestCase
             $config = Config::getConfig();
             $this->assertSame(45, (int) $config->fields['audit_ghost_days']);
             $this->assertSame(3650, (int) $config->fields['audit_warranty_days'], 'borné à 10 ans');
+        } finally {
+            $config = Config::getConfig();
+            $config->update(['id' => $config->getID()] + $before);
+        }
+    }
+
+    /**
+     * #498 : interrupteur « Vérifier les nouvelles versions sur GitHub » de l'onglet Général ;
+     * désactivé, l'encadré « Version du plugin » donne la raison sans aucun appel à GitHub.
+     */
+    public function testVersionCheckCanBeDisabledFromTheGeneralTab(): void
+    {
+        $config = Config::getConfig();
+        $before = ['version_check' => $config->fields['version_check']];
+
+        try {
+            $tab = ConfigSettings::save(['save_version_check' => 1, 'version_check' => '0'], []);
+
+            $this->assertSame(ConfigSettings::TAB_GENERAL, $tab);
+            $this->assertSame(0, (int) Config::getConfig()->fields['version_check']);
+            $view = ConfigSettings::view(ConfigSettings::TAB_GENERAL);
+            $this->assertFalse($view['version_check']);
+            $this->assertSame(PluginVersion::STATE_UNKNOWN, $view['version']['state']);
+            $this->assertSame(PluginVersion::REASON_DISABLED, $view['version']['reason']);
+            $html = TemplateRenderer::getInstance()->render('@configurationglpiauto/config.html.twig', $view);
+            $this->assertStringContainsString('name="save_version_check"', $html);
+            $this->assertStringContainsString('id="cga-version-check"', $html);
+
+            ConfigSettings::save(['save_version_check' => 1, 'version_check' => '1'], []);
+            $this->assertSame(1, (int) Config::getConfig()->fields['version_check']);
         } finally {
             $config = Config::getConfig();
             $config->update(['id' => $config->getID()] + $before);
