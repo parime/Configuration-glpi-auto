@@ -239,6 +239,8 @@ class Config extends Compat\Base\ConfigBase
             'manufacturer_icons_enabled' => 1,
             'manufacturer_dictionary_enabled' => 1,
             'dropdown_unicity_enabled' => 1,
+            // #498 : composant commun « Version du plugin », désactivable pour un serveur hors ligne.
+            'version_check' => 1,
             'software_dictionary_enabled' => 1,
             'os_dictionary_enabled' => 1,
             'virtual_printers_ignored' => 1,
@@ -1073,67 +1075,5 @@ class Config extends Compat\Base\ConfigBase
         }
 
         return $clean;
-    }
-
-    /**
-     * Dernière version publiée sur GitHub (release la plus récente, hors pre-release), pour
-     * affichage à côté de la version installée en tête de l'assistant : permet de détecter
-     * immédiatement qu'un environnement tourne sur une version antérieure à celle publiée, sans
-     * comparer des fichiers un par un. Sur demande explicite de l'utilisateur (#153), même
-     * mécanisme que les plugins jumeaux assetsign-glpi et glpi-vulnerability-manager (confirmé en
-     * lisant directement `Config::getLatestGithubVersion()` d'assetsign-glpi avant d'écrire
-     * celle-ci, pas réinventé).
-     *
-     * Mise en cache 24h (même durée/mécanisme que `RSSFeed::getRSSFeed()` du cœur GLPI,
-     * `$GLPI_CACHE`) : l'API GitHub non authentifiée est limitée à 60 requêtes/heure par IP,
-     * largement insuffisant si appelée à chaque affichage de la page. Client HTTP du cœur GLPI
-     * (pas un appel HTTP direct), via `Compat\Http` (GLPI 11 et 12) : réutilise la gestion de
-     * proxy/timeout/erreurs déjà établie par le cœur GLPI pour ce type d'appel.
-     *
-     * Opt-in : aucun appel sortant tant que l'action automatique native « checkupdate » de GLPI
-     * (Configuration > Actions automatiques, désactivée par défaut) n'est pas activée : un
-     * administrateur qui refuse la vérification de mise à jour de GLPI lui-même refuse aussi
-     * celle-ci, sans réglage supplémentaire propre au plugin.
-     *
-     * @return string|null Numéro de version (sans le "v" du tag), ou null si l'appel a échoué
-     *         (pas de connexion, API GitHub indisponible...) ou si la vérification est désactivée.
-     */
-    public static function getLatestGithubVersion(): ?string
-    {
-        global $GLPI_CACHE;
-
-        $checkUpdate = new \CronTask();
-        if (!$checkUpdate->getFromDBbyName('CronTask', 'checkupdate') || (int) $checkUpdate->fields['state'] === \CronTask::STATE_DISABLE) {
-            return null;
-        }
-
-        $cacheKey = 'plugin_configurationglpiauto_latest_github_version';
-        $cached = $GLPI_CACHE->get($cacheKey);
-        if ($cached !== null) {
-            return $cached === '' ? null : $cached;
-        }
-
-        // Total request timeout (not only a connect timeout): on a network with no egress to
-        // github.com, a host that accepts the TCP connection but never answers would otherwise
-        // stall this wizard-page-render call indefinitely instead of failing after a few seconds.
-        try {
-            $json = Compat\Http::get('https://api.github.com/repos/parime/Configuration-glpi-auto/releases/latest', [
-                'headers' => ['User-Agent' => 'Configuration-glpi-auto-plugin'],
-                'timeout' => 5,
-            ]);
-        } catch (\Throwable) {
-            $json = '';
-        }
-        $version = null;
-        if (!empty($json)) {
-            $data = json_decode($json, true);
-            if (is_array($data) && !empty($data['tag_name']) && is_string($data['tag_name'])) {
-                $version = ltrim($data['tag_name'], 'v');
-            }
-        }
-
-        $GLPI_CACHE->set($cacheKey, $version ?? '', DAY_TIMESTAMP);
-
-        return $version;
     }
 }

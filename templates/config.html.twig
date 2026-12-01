@@ -42,6 +42,26 @@
 
 {% if tab == 'general' %}
    {% include '@configurationglpiauto/_plugin_version.html.twig' with {plugin_version: version} %}
+   {# Issue #498 : vérification désactivable pour un serveur sans accès à Internet. #}
+   <form method="post" action="{{ action }}" class="card card-body mb-3" id="cga-version-check-form">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="version_check" value="0">
+      <div class="d-flex flex-wrap align-items-center gap-3">
+         <div class="form-check form-switch mb-0">
+            <input type="checkbox" class="form-check-input" name="version_check" value="1" id="cga-version-check"
+                   {{ version_check ? 'checked' : '' }} {{ disabled }}>
+            <label class="form-check-label" for="cga-version-check">
+               <i class="ti ti-world-search me-1"></i>{{ __('Vérifier les nouvelles versions sur GitHub', 'configurationglpiauto') }}
+            </label>
+         </div>
+         {% if can_edit %}
+            <button type="submit" name="save_version_check" value="1" class="btn btn-sm btn-primary">
+               <i class="ti ti-device-floppy me-1"></i>{{ __('Enregistrer', 'configurationglpiauto') }}
+            </button>
+         {% endif %}
+      </div>
+      <div class="form-hint">{{ __('Lit la dernière version publiée sur GitHub au plus toutes les 12 heures, sans envoyer aucune information sur ce GLPI. À désactiver sur un serveur sans accès à Internet.', 'configurationglpiauto') }}</div>
+   </form>
    <div class="card">
       <div class="card-header">
          <h3 class="card-title"><i class="ti ti-adjustments me-2"></i>{{ __('Réglages gérés par GLPI', 'configurationglpiauto') }}</h3>
@@ -53,7 +73,7 @@
             <li class="mb-2"><i class="ti ti-bell me-1"></i><a href="{{ links.notifications }}" class="text-decoration-underline">{{ __('Notifications', 'configurationglpiauto') }}</a>
                <span class="text-muted small">{{ __('Modèle et destinataires du rapport d\'audit périodique.', 'configurationglpiauto') }}</span></li>
             <li><i class="ti ti-clock-cog me-1"></i><a href="{{ links.crontasks }}" class="text-decoration-underline">{{ __('Actions automatiques', 'configurationglpiauto') }}</a>
-               <span class="text-muted small">{{ __('Analyse continue de l\'audit, rapport périodique et vérification des nouvelles versions (checkupdate).', 'configurationglpiauto') }}</span></li>
+               <span class="text-muted small">{{ __('Analyse continue de l\'audit et rapport périodique.', 'configurationglpiauto') }}</span></li>
          </ul>
       </div>
    </div>

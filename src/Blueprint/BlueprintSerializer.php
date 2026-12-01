@@ -48,9 +48,16 @@ final class BlueprintSerializer
     /**
      * Purement propres à CETTE ligne `Config`/CETTE instance : jamais exportés, jamais réimportés
      * tels quels (un `id`/`configurationprofiles_id` importé référencerait une ligne qui n'existe
-     * pas forcément sur l'instance de destination).
+     * pas forcément sur l'instance de destination). `version_check` (#498) : choix propre à ce
+     * serveur (accès ou non à Internet), pas une configuration de GLPI à reproduire ailleurs.
      */
-    private const INSTANCE_SPECIFIC_FIELDS = ['id', 'configurationprofiles_id', 'date_creation', 'date_mod'];
+    private const INSTANCE_SPECIFIC_FIELDS = [
+        'id',
+        'configurationprofiles_id',
+        'date_creation',
+        'date_mod',
+        'version_check',
+    ];
 
     /**
      * @param array<string, mixed> $configFields `Config::getConfig()->fields` (ou toute ligne

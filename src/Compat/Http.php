@@ -59,4 +59,82 @@ final class Http
             'http_errors' => true,
         ] + ($resolve !== null ? ['curl' => [CURLOPT_RESOLVE => [sprintf('%s:%d:%s', $resolve['host'], $resolve['port'], $resolve['ip'])]]] : []))->getBody();
     }
+
+    /**
+     * GET dont le code HTTP (2xx à 5xx) est renvoyé tel quel, jamais levé en exception : utilisé
+     * par le composant commun « Version du plugin » (PluginVersion), qui doit distinguer une
+     * réponse 304 (ETag), 403/429 (limite de l'API GitHub) ou 404. Un échec réseau (nom inconnu,
+     * connexion refusée, délai dépassé) lève toujours une exception. Redirections jamais suivies,
+     * délai total borné.
+     *
+     * @param array<string, string> $headers
+     * @return array{status: int, body: string, headers: array<string, string>} en-têtes en minuscules
+     */
+    public static function getResponse(string $url, array $headers = [], int $timeout = 10): array
+    {
+        $timeout = max(1, $timeout);
+
+        return class_exists(\Glpi\Toolbox\HttpClient::class)
+            ? self::getResponseWithGlpi12($url, $headers, $timeout)
+            : self::getResponseWithGlpi11($url, $headers, $timeout);
+    }
+
+    /**
+     * @param array<string, string> $headers
+     * @return array{status: int, body: string, headers: array<string, string>}
+     */
+    private static function getResponseWithGlpi12(string $url, array $headers, int $timeout): array
+    {
+        $options = [
+            'headers'       => $headers,
+            'timeout'       => $timeout,
+            'max_duration'  => $timeout,
+            'max_redirects' => 0,
+        ];
+        try {
+            $response = (new \Glpi\Toolbox\HttpClient())->request('GET', $url, $options);
+        } catch (\Throwable $e) {
+            // Le client du cœur lève une exception pour toute réponse 3xx, 4xx ou 5xx, qui porte la
+            // réponse (HttpExceptionInterface de Symfony) ; sans réponse, c'est un échec réseau.
+            $response = method_exists($e, 'getResponse') ? $e->getResponse() : null;
+            if (!is_object($response) || !method_exists($response, 'getStatusCode')) {
+                throw $e;
+            }
+        }
+        $flat = [];
+        foreach ($response->getHeaders(false) as $name => $values) {
+            $flat[strtolower((string) $name)] = (string) ($values[0] ?? '');
+        }
+
+        return [
+            'status'  => (int) $response->getStatusCode(),
+            'body'    => (string) $response->getContent(false),
+            'headers' => $flat,
+        ];
+    }
+
+    /**
+     * @param array<string, string> $headers
+     * @return array{status: int, body: string, headers: array<string, string>}
+     */
+    private static function getResponseWithGlpi11(string $url, array $headers, int $timeout): array
+    {
+        $response = \Toolbox::getGuzzleClient(['timeout' => $timeout, 'connect_timeout' => $timeout])
+            ->request('GET', $url, [
+                'headers'         => $headers,
+                'timeout'         => $timeout,
+                'allow_redirects' => false,
+                'http_errors'     => false,
+            ]);
+        $flat = [];
+        foreach ($response->getHeaders() as $name => $values) {
+            $flat[strtolower((string) $name)] = (string) ($values[0] ?? '');
+        }
+
+        return [
+            'status'  => $response->getStatusCode(),
+            'body'    => (string) $response->getBody(),
+            'headers' => $flat,
+        ];
+    }
 }

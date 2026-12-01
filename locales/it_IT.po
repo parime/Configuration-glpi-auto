@@ -8522,3 +8522,66 @@ msgstr "Schermo da sostituire"
 
 msgid "Équipement (type, marque, modèle)"
 msgstr "Apparecchiatura (tipo, marca, modello)"
+
+msgid "Vérifier les nouvelles versions sur GitHub"
+msgstr "Verificare le nuove versioni su GitHub"
+
+msgid "Lit la dernière version publiée sur GitHub au plus toutes les 12 heures, sans envoyer aucune information sur ce GLPI. À désactiver sur un serveur sans accès à Internet."
+msgstr "Legge l'ultima versione pubblicata su GitHub al massimo ogni 12 ore, senza inviare alcuna informazione su questo GLPI. Disattivarlo su un server senza accesso a Internet."
+
+msgid "la vérification est désactivée dans les réglages ci-dessous"
+msgstr "la verifica è disattivata nelle impostazioni qui sotto"
+
+msgid "GitHub est injoignable depuis le serveur GLPI (pas d'accès à Internet, proxy ou pare-feu)"
+msgstr "GitHub non è raggiungibile dal server GLPI (nessun accesso a Internet, proxy o firewall)"
+
+msgid "la limite de requêtes de GitHub est atteinte, un nouvel essai sera fait d'ici une heure"
+msgstr "il limite di richieste di GitHub è stato raggiunto, un nuovo tentativo sarà fatto entro un'ora"
+
+msgid "GitHub n'a pas répondu dans les 3 secondes"
+msgstr "GitHub non ha risposto entro 3 secondi"
+
+msgid "aucune version n'est encore publiée sur GitHub"
+msgstr "nessuna versione è ancora pubblicata su GitHub"
+
+msgid "la réponse de GitHub est illisible"
+msgstr "non è stato possibile leggere la risposta di GitHub"
+
+#, php-format
+msgid "Mise à jour disponible : %s"
+msgstr "Aggiornamento disponibile: %s"
+
+msgid "Télécharger l'archive"
+msgstr "Scarica l'archivio"
+
+#, php-format
+msgid "La dernière vérification a échoué : %s."
+msgstr "L'ultima verifica non è riuscita: %s."
+
+#, php-format
+msgid "Résultat de la dernière vérification réussie (%s) affiché."
+msgstr "Viene mostrato il risultato dell'ultima verifica riuscita (%s)."
+
+#, php-format
+msgid "Raison : %s."
+msgstr "Motivo: %s."
+
+#, php-format
+msgid "Dernière vérification réussie : %s."
+msgstr "Ultima verifica riuscita: %s."
+
+msgid "Aucune vérification réussie pour l'instant."
+msgstr "Nessuna verifica riuscita finora."
+
+msgid "Voir les versions sur GitHub"
+msgstr "Vedi le versioni su GitHub"
+
+#, php-format
+msgid "Dernière vérification : %s (nouvelle vérification toutes les 12 heures)."
+msgstr "Ultima verifica: %s (nuova verifica ogni 12 ore)."
+
+msgid "Vérification des nouvelles versions enregistrée."
+msgstr "Controllo delle nuove versioni salvato."
+
+msgid "Analyse continue de l'audit et rapport périodique."
+msgstr "Analisi continua dell'audit e report periodico."

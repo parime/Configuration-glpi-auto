@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 22:59+0000\n"
+"POT-Creation-Date: 2026-12-01 22:39+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -451,7 +451,7 @@ msgid ""
 "Règles > Affectation d'un élément à une entité."
 msgstr ""
 
-#: templates/wizard.html.twig src/Audit/BlueprintDrift.php:179
+#: templates/wizard.html.twig src/Audit/BlueprintDrift.php:68
 #: src/Blueprint/FieldGroupLabel.php:44
 msgid "Calendrier"
 msgstr ""
@@ -649,7 +649,7 @@ msgstr ""
 msgid "Escalade automatique N2 → N3 (à l'échéance du SLA)"
 msgstr ""
 
-#: templates/wizard.html.twig src/Audit/BlueprintDrift.php:215
+#: templates/wizard.html.twig src/Audit/BlueprintDrift.php:69
 #: src/Audit/Checks/NoTicketCategoriesCheck.php:40
 msgid "Catégories de tickets"
 msgstr ""
@@ -806,7 +806,7 @@ msgid ""
 "fin + pays"
 msgstr ""
 
-#: templates/wizard.html.twig src/Audit/BlueprintDrift.php:240
+#: templates/wizard.html.twig src/Audit/BlueprintDrift.php:70
 #: src/Audit/Checks/MissingRecommendedStatesCheck.php:43
 #: src/Audit/Checks/NoStatesConfiguredCheck.php:41
 msgid "Statuts des éléments"
@@ -847,7 +847,7 @@ msgstr ""
 msgid "Remise (attribution)"
 msgstr ""
 
-#: templates/wizard.html.twig src/RequestFormLibraryBuilder.php:454
+#: templates/wizard.html.twig src/RequestFormLibraryBuilder.php:499
 msgid "Restitution"
 msgstr ""
 
@@ -1068,6 +1068,87 @@ msgid ""
 "Un seul modèle chacun (contrairement aux tickets) : par défaut, Self-Service "
 "n'a aucun droit sur les changements/problèmes, la distinction base/support "
 "ne s'applique pas."
+msgstr ""
+
+#: templates/wizard.html.twig
+msgid ""
+"Gestion des changements : groupe CAB, approbation des changements normaux et "
+"changements standard pré-approuvés"
+msgstr ""
+
+#: templates/wizard.html.twig
+msgid ""
+"Trois sortes de changements, comme le recommande ITIL : les changements "
+"normaux et urgents doivent être approuvés par le comité des changements "
+"(CAB) avant d'être réalisés ; les changements standard (courants, à faible "
+"risque, procédure connue) sont approuvés une fois pour toutes et se "
+"réalisent directement."
+msgstr ""
+
+#: templates/wizard.html.twig
+msgid ""
+"Votre profil ne peut pas modifier les règles métier pour les changements : "
+"cette option sera ignorée."
+msgstr ""
+
+#: templates/wizard.html.twig
+msgid "Groupe CAB"
+msgstr ""
+
+#: templates/wizard.html.twig
+msgid "Administration > Groupes"
+msgstr ""
+
+#: templates/wizard.html.twig
+msgid ""
+"Créé vide : ajoutez-y les personnes qui décident des changements ; un seul "
+"membre suffit pour répondre au nom du groupe."
+msgstr ""
+
+#: templates/wizard.html.twig
+msgid "Changement normal"
+msgstr ""
+
+#: templates/wizard.html.twig
+msgid "Approbation du CAB"
+msgstr ""
+
+#: templates/wizard.html.twig
+msgid ""
+"Catégorie et modèle : analyse d'impact, plan de déploiement et plan de "
+"retour arrière obligatoires."
+msgstr ""
+
+#: templates/wizard.html.twig
+msgid "Changement urgent"
+msgstr ""
+
+#: templates/wizard.html.twig
+msgid ""
+"Catégorie et modèle allégé : description et plan de retour arrière "
+"obligatoires."
+msgstr ""
+
+#: templates/wizard.html.twig
+msgid "Changement standard (pré-approuvé)"
+msgstr ""
+
+#: templates/wizard.html.twig
+msgid "Sans approbation"
+msgstr ""
+
+#: templates/wizard.html.twig
+msgid ""
+"Un petit catalogue de sous-catégories, chacune avec un modèle qui pré-"
+"remplit le titre, la description et les plans :"
+msgstr ""
+
+#: templates/wizard.html.twig
+msgid ""
+"Au quotidien, tout se passe dans Assistance > Changements : choisissez la "
+"catégorie du changement, le modèle se remplit, et une demande d'approbation "
+"part au groupe CAB pour un changement normal ou urgent. La règle reste "
+"modifiable dans Administration > Règles > Règles métier pour les changements."
 msgstr ""
 
 #: templates/wizard.html.twig
@@ -2594,6 +2675,34 @@ msgid "Le test n'a pas pu être lancé."
 msgstr ""
 
 #: templates/_plugin_version.html.twig
+msgid "la vérification est désactivée dans les réglages ci-dessous"
+msgstr ""
+
+#: templates/_plugin_version.html.twig
+msgid ""
+"GitHub est injoignable depuis le serveur GLPI (pas d'accès à Internet, proxy "
+"ou pare-feu)"
+msgstr ""
+
+#: templates/_plugin_version.html.twig
+msgid ""
+"la limite de requêtes de GitHub est atteinte, un nouvel essai sera fait "
+"d'ici une heure"
+msgstr ""
+
+#: templates/_plugin_version.html.twig
+msgid "GitHub n'a pas répondu dans les 3 secondes"
+msgstr ""
+
+#: templates/_plugin_version.html.twig
+msgid "aucune version n'est encore publiée sur GitHub"
+msgstr ""
+
+#: templates/_plugin_version.html.twig
+msgid "la réponse de GitHub est illisible"
+msgstr ""
+
+#: templates/_plugin_version.html.twig
 msgid "Version du plugin"
 msgstr ""
 
@@ -2606,15 +2715,12 @@ msgid "Dernière version sur GitHub"
 msgstr ""
 
 #: templates/_plugin_version.html.twig
-msgid "Mise à jour disponible"
-msgstr ""
-
-#: templates/_plugin_version.html.twig
-msgid "Notes de version"
-msgstr ""
-
-#: templates/_plugin_version.html.twig
 msgid "À jour"
+msgstr ""
+
+#: templates/_plugin_version.html.twig
+#, php-format
+msgid "Mise à jour disponible : %s"
 msgstr ""
 
 #: templates/_plugin_version.html.twig
@@ -2622,10 +2728,45 @@ msgid "Dernière version inconnue"
 msgstr ""
 
 #: templates/_plugin_version.html.twig
+msgid "Notes de version"
+msgstr ""
+
+#: templates/_plugin_version.html.twig
+msgid "Télécharger l'archive"
+msgstr ""
+
+#: templates/_plugin_version.html.twig
+#, php-format
+msgid "La dernière vérification a échoué : %s."
+msgstr ""
+
+#: templates/_plugin_version.html.twig
+#, php-format
+msgid "Résultat de la dernière vérification réussie (%s) affiché."
+msgstr ""
+
+#: templates/_plugin_version.html.twig
+#, php-format
+msgid "Raison : %s."
+msgstr ""
+
+#: templates/_plugin_version.html.twig
+#, php-format
+msgid "Dernière vérification réussie : %s."
+msgstr ""
+
+#: templates/_plugin_version.html.twig
+msgid "Aucune vérification réussie pour l'instant."
+msgstr ""
+
+#: templates/_plugin_version.html.twig
+msgid "Voir les versions sur GitHub"
+msgstr ""
+
+#: templates/_plugin_version.html.twig
+#, php-format
 msgid ""
-"La dernière version n'est lue sur GitHub que si l'action automatique "
-"« checkupdate » de GLPI est activée (Configuration > Actions automatiques) "
-"et que le serveur GLPI peut joindre github.com."
+"Dernière vérification : %s (nouvelle vérification toutes les 12 heures)."
 msgstr ""
 
 #: templates/import/_result.html.twig
@@ -2943,7 +3084,7 @@ msgstr ""
 msgid "Mensuel"
 msgstr ""
 
-#: templates/audit.html.twig templates/config.html.twig front/audit.php:107
+#: templates/audit.html.twig templates/config.html.twig front/audit.php:119
 msgid ""
 "Les notifications par e-mail de GLPI sont désactivées : activez-les dans "
 "Configuration > Notifications."
@@ -3272,7 +3413,8 @@ msgstr[1] ""
 msgid "Aucune fonctionnalité n'est activée dans cette configuration."
 msgstr ""
 
-#: templates/deploy.html.twig templates/audit/_blueprint_drift.html.twig
+#: templates/deploy.html.twig templates/config.html.twig
+#: templates/audit/_blueprint_drift.html.twig
 msgid "Écarts avec le dernier Blueprint appliqué"
 msgstr ""
 
@@ -3459,7 +3601,7 @@ msgid ""
 "réutiliser sur une autre instance de GLPI."
 msgstr ""
 
-#: templates/csv_import.html.twig
+#: templates/csv_import.html.twig src/RequestFormLibraryBuilder.php:962
 msgid "Modèle"
 msgstr ""
 
@@ -3781,6 +3923,21 @@ msgid ""
 msgstr ""
 
 #: templates/config.html.twig
+msgid "Vérifier les nouvelles versions sur GitHub"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Enregistrer"
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"Lit la dernière version publiée sur GitHub au plus toutes les 12 heures, "
+"sans envoyer aucune information sur ce GLPI. À désactiver sur un serveur "
+"sans accès à Internet."
+msgstr ""
+
+#: templates/config.html.twig
 msgid "Réglages gérés par GLPI"
 msgstr ""
 
@@ -3803,9 +3960,7 @@ msgid "Actions automatiques"
 msgstr ""
 
 #: templates/config.html.twig
-msgid ""
-"Analyse continue de l'audit, rapport périodique et vérification des "
-"nouvelles versions (checkupdate)."
+msgid "Analyse continue de l'audit et rapport périodique."
 msgstr ""
 
 #: templates/config.html.twig
@@ -3828,7 +3983,11 @@ msgid "Garanties qui expirent dans (jours)"
 msgstr ""
 
 #: templates/config.html.twig
-msgid "Enregistrer"
+msgid ""
+"Choisissez ce que l'audit compare au dernier Blueprint appliqué. La "
+"comparaison a lieu à chaque audit : à l'ouverture de la page d'audit, lors "
+"de la veille des constats critiques et avec le rapport périodique ci-"
+"dessous, dont elle suit la fréquence. Elle ne modifie rien."
 msgstr ""
 
 #: templates/config.html.twig
@@ -3839,7 +3998,7 @@ msgid ""
 "seulement les constats."
 msgstr ""
 
-#: templates/config.html.twig src/RequestFormLibraryBuilder.php:277
+#: templates/config.html.twig src/RequestFormLibraryBuilder.php:318
 msgid "Fréquence"
 msgstr ""
 
@@ -4100,7 +4259,7 @@ msgstr ""
 msgid "Ré-authentification avant les actions sensibles"
 msgstr ""
 
-#: templates/audit/_session_security.html.twig
+#: templates/audit/_session_security.html.twig src/Audit/BlueprintDrift.php:375
 msgid "Désactivée"
 msgstr ""
 
@@ -4170,7 +4329,7 @@ msgid "Réglage de GLPI"
 msgstr ""
 
 #: templates/audit/_session_security.html.twig
-#: templates/history_restore.html.twig src/RequestFormLibraryBuilder.php:260
+#: templates/history_restore.html.twig src/RequestFormLibraryBuilder.php:300
 msgid "Valeur actuelle"
 msgstr ""
 
@@ -4214,6 +4373,17 @@ msgstr ""
 
 #: templates/audit/_blueprint_drift.html.twig
 msgid ""
+"Compare les SLA, le calendrier, les catégories de tickets, les statuts et "
+"les règles d'affectation des SLA créés par le plugin à ce qu'ils sont "
+"aujourd'hui dans GLPI. Cette vérification ne modifie rien."
+msgstr ""
+
+#: templates/audit/_blueprint_drift.html.twig
+msgid "Choisir les éléments surveillés"
+msgstr ""
+
+#: templates/audit/_blueprint_drift.html.twig
+msgid ""
 "Aucun Blueprint n'a encore été appliqué avec l'assistant : il n'y a rien à "
 "comparer."
 msgstr ""
@@ -4245,7 +4415,7 @@ msgid "Écart"
 msgstr ""
 
 #: templates/audit/_blueprint_drift.html.twig
-#: src/RequestFormLibraryBuilder.php:241
+#: src/RequestFormLibraryBuilder.php:279
 msgid "Objet"
 msgstr ""
 
@@ -4255,6 +4425,38 @@ msgstr ""
 
 #: templates/audit/_blueprint_drift.html.twig
 msgid "Dans le Blueprint"
+msgstr ""
+
+#: templates/audit/_blueprint_drift.html.twig
+msgid "Actions"
+msgstr ""
+
+#: templates/audit/_blueprint_drift.html.twig
+msgid "Remettre la valeur du Blueprint, après aperçu et confirmation"
+msgstr ""
+
+#: templates/audit/_blueprint_drift.html.twig
+msgid "Réappliquer"
+msgstr ""
+
+#: templates/audit/_blueprint_drift.html.twig
+msgid "Garder la valeur de GLPI comme nouvelle référence du Blueprint"
+msgstr ""
+
+#: templates/audit/_blueprint_drift.html.twig
+msgid "Adopter"
+msgstr ""
+
+#: templates/audit/_blueprint_drift.html.twig
+msgid "Ouvrir dans GLPI"
+msgstr ""
+
+#: templates/audit/_blueprint_drift.html.twig
+msgid ""
+"Modification voulue : « Adopter » garde la valeur de GLPI comme référence "
+"(délais des SLA et OLA), sinon reportez-la dans l'assistant. Modification "
+"accidentelle : réappliquez le Blueprint. Un élément ajouté à la main n'est "
+"jamais supprimé ; une règle désactivée se réactive depuis sa fiche."
 msgstr ""
 
 #: templates/audit/_blueprint_drift.html.twig
@@ -4384,54 +4586,63 @@ msgstr ""
 msgid "Correction appliquée."
 msgstr ""
 
-#: front/audit.php:60
+#: front/audit.php:59
+msgid "Nouvelle valeur adoptée : elle devient la référence du Blueprint."
+msgstr ""
+
+#: front/audit.php:61
+msgid ""
+"Cet écart ne peut pas être adopté ici : reportez la valeur dans l'assistant."
+msgstr ""
+
+#: front/audit.php:72
 msgid ""
 "Ces réglages sont maintenant dans Configuration > Plugins > Configuration "
 "GLPI Auto."
 msgstr ""
 
-#: front/audit.php:74 src/ConfigSettings.php:166
+#: front/audit.php:86 src/ConfigSettings.php:193
 msgid "Activez d'abord le contrôle de fin de support."
 msgstr ""
 
-#: front/audit.php:76
+#: front/audit.php:88
 msgid ""
 "Mode hors ligne : aucun téléchargement. Importez un fichier endoflife.date à "
 "la place."
 msgstr ""
 
-#: front/audit.php:78
+#: front/audit.php:90
 msgid "Aucune correspondance : rien à télécharger."
 msgstr ""
 
-#: front/audit.php:82
+#: front/audit.php:94
 #, php-format
 msgid "Dates téléchargées pour %d produit(s)."
 msgstr ""
 
-#: front/audit.php:85
+#: front/audit.php:97
 #, php-format
 msgid ""
 "Téléchargement impossible pour : %s (produit inconnu d'endoflife.date ou "
 "site injoignable). Les dates déjà en cache sont gardées."
 msgstr ""
 
-#: front/audit.php:112
+#: front/audit.php:124
 msgid "Rapport d'audit mis en file d'envoi."
 msgstr ""
 
-#: front/audit.php:115
+#: front/audit.php:127
 msgid ""
 "Aucune notification active n'a pu envoyer le rapport : vérifiez la "
 "notification et ses destinataires."
 msgstr ""
 
-#: front/audit.php:124 src/Blueprint/FieldGroupLabel.php:60
+#: front/audit.php:136 src/Blueprint/FieldGroupLabel.php:60
 #: src/ConfigurationProfile.php:105 src/UsageTabs.php:46
 msgid "Audit de configuration"
 msgstr ""
 
-#: front/audit.php:166
+#: front/audit.php:178
 #, php-format
 msgid ""
 "%d nouveau constat critique détecté depuis la dernière vérification "
@@ -4521,11 +4732,11 @@ msgstr ""
 msgid "Identifiant d'origine"
 msgstr ""
 
-#: front/csvimport.php:220 src/ServiceCatalogBuilder.php:307
+#: front/csvimport.php:220 src/ServiceCatalogBuilder.php:308
 msgid "Titre"
 msgstr ""
 
-#: front/csvimport.php:221 src/ServiceCatalogBuilder.php:316
+#: front/csvimport.php:221 src/ServiceCatalogBuilder.php:317
 msgid "Description"
 msgstr ""
 
@@ -4594,7 +4805,10 @@ msgid "Incident"
 msgstr ""
 
 #: front/csvimport.php:246 front/jiraimport.php:200
-#: src/RequestFormLibraryBuilder.php:207 src/RequestFormLibraryBuilder.php:356
+#: src/RequestFormLibraryBuilder.php:241 src/RequestFormLibraryBuilder.php:400
+#: src/RequestFormLibraryBuilder.php:678 src/RequestFormLibraryBuilder.php:708
+#: src/RequestFormLibraryBuilder.php:827 src/RequestFormLibraryBuilder.php:1013
+#: src/RequestFormLibraryBuilder.php:1043
 msgid "Demande"
 msgstr ""
 
@@ -4743,164 +4957,164 @@ msgstr ""
 msgid "Exporter ce Blueprint"
 msgstr ""
 
-#: front/wizard.php:376
+#: front/wizard.php:364
 msgid "Dossier des palettes personnalisées inscriptible"
 msgstr ""
 
-#: front/wizard.php:378
+#: front/wizard.php:366
 #, php-format
 msgid ""
 "nécessaire à la palette personnalisée (étape 17) : vérifiez les droits sur %s"
 msgstr ""
 
-#: front/wizard.php:381
+#: front/wizard.php:369
 msgid "Dossier de cache GLPI inscriptible"
 msgstr ""
 
-#: front/wizard.php:383
+#: front/wizard.php:371
 #, php-format
 msgid ""
 "nécessaire au bon fonctionnement général de GLPI : vérifiez les droits sur %s"
 msgstr ""
 
-#: front/wizard.php:386
+#: front/wizard.php:374
 msgid "Extension GD ou Imagick disponible"
 msgstr ""
 
-#: front/wizard.php:388
+#: front/wizard.php:376
 msgid ""
 "utile pour valider les logos uploadés (étape 17) : ni l'une ni l'autre n'est "
 "chargée"
 msgstr ""
 
-#: front/wizard.php:898
+#: front/wizard.php:884
 msgid "Aucune entité à créer (mode mono-entité, ou arborescence vide)."
 msgstr ""
 
-#: front/wizard.php:899
+#: front/wizard.php:885
 #, php-format
 msgid "Structure créée : %s."
 msgstr ""
 
-#: front/wizard.php:901
+#: front/wizard.php:887
 msgid "Calendrier créé et assigné."
 msgstr ""
 
-#: front/wizard.php:905
+#: front/wizard.php:891
 #, php-format
 msgid ""
 "%d site(s) rattaché(s) à un calendrier dédié à leur pays (partagé entre "
 "sites du même pays)."
 msgstr ""
 
-#: front/wizard.php:910
+#: front/wizard.php:896
 msgid "SLA créés et assignés."
 msgstr ""
 
-#: front/wizard.php:913
+#: front/wizard.php:899
 msgid "OLA (engagements internes) créés et assignés."
 msgstr ""
 
-#: front/wizard.php:916
+#: front/wizard.php:902
 msgid "Groupes de support N1/N2/N3 créés, escalade automatique configurée."
 msgstr ""
 
-#: front/wizard.php:919
+#: front/wizard.php:905
 #, php-format
 msgid "%d client(s) avec des réglages personnalisés."
 msgstr ""
 
-#: front/wizard.php:922
+#: front/wizard.php:908
 #, php-format
 msgid "%d catégories de tickets créées."
 msgstr ""
 
-#: front/wizard.php:925
+#: front/wizard.php:911
 msgid "Actif personnalisé \"Véhicule\" créé (branche Flotte Automobile)."
 msgstr ""
 
-#: front/wizard.php:928
+#: front/wizard.php:914
 msgid "Actif personnalisé \"Serveur\" créé (branche IT & SI)."
 msgstr ""
 
-#: front/wizard.php:931
+#: front/wizard.php:917
 msgid "Actif personnalisé \"Local\" créé (branche Bâtiment)."
 msgstr ""
 
-#: front/wizard.php:934
+#: front/wizard.php:920
 msgid ""
 "Actif personnalisé \"Sécurité incendie & premiers secours\" créé (branche "
 "Bâtiment)."
 msgstr ""
 
-#: front/wizard.php:937
+#: front/wizard.php:923
 msgid ""
 "Actif personnalisé \"Sécurité physique\" créé (branche Sécurité & Protection "
 "des Personnes)."
 msgstr ""
 
-#: front/wizard.php:940
+#: front/wizard.php:926
 #, php-format
 msgid "%d services créés dans le catalogue."
 msgstr ""
 
-#: front/wizard.php:943
+#: front/wizard.php:929
 msgid ""
 "Service \"Demande de droit d'accès / mission à l'étranger\" créé (titre de "
 "ticket calculé automatiquement)."
 msgstr ""
 
-#: front/wizard.php:952
+#: front/wizard.php:932
 msgid ""
 "Service \"Demande de badge d'accès\" enrichi (titre de ticket calculé "
 "automatiquement)."
 msgstr ""
 
-#: front/wizard.php:955
+#: front/wizard.php:935
 msgid ""
 "Service \"Demande de congé ou absence\" enrichi (question conditionnelle, "
 "titre de ticket calculé automatiquement)."
 msgstr ""
 
-#: front/wizard.php:958
+#: front/wizard.php:938
 msgid ""
 "Service \"Déclarer une arrivée, un départ ou une mutation\" enrichi "
 "(question conditionnelle, titre de ticket calculé automatiquement)."
 msgstr ""
 
-#: front/wizard.php:961
+#: front/wizard.php:941
 msgid ""
 "Service \"Réservation ou problème d'équipement de salle de réunion\" enrichi "
 "(question conditionnelle)."
 msgstr ""
 
-#: front/wizard.php:964
+#: front/wizard.php:944
 #, php-format
 msgid ""
 "%d autres services du catalogue enrichis avec des questions ciblées et un "
 "titre de ticket calculé automatiquement."
 msgstr ""
 
-#: front/wizard.php:967
+#: front/wizard.php:947
 #, php-format
 msgid "%d statuts d'éléments créés."
 msgstr ""
 
-#: front/wizard.php:970
+#: front/wizard.php:950
 #, php-format
 msgid "%d raisons d'attente créées."
 msgstr ""
 
-#: front/wizard.php:973
+#: front/wizard.php:953
 msgid "Personnalisation graphique appliquée."
 msgstr ""
 
-#: front/wizard.php:976
+#: front/wizard.php:956
 #, php-format
 msgid "%d logo(s) d'entité appliqué(s)."
 msgstr ""
 
-#: front/wizard.php:981
+#: front/wizard.php:961
 #, php-format
 msgid ""
 "%d logo(s) trop volumineux pour être appliqué(s) : utilisez un fichier plus "
@@ -4908,29 +5122,29 @@ msgid ""
 "Configuration > Entités > onglet Général."
 msgstr ""
 
-#: front/wizard.php:986
+#: front/wizard.php:966
 #, php-format
 msgid "%d couleur(s) par client/site appliquée(s)."
 msgstr ""
 
-#: front/wizard.php:989
+#: front/wizard.php:969
 #, php-format
 msgid "%d modèle(s) de notification personnalisés."
 msgstr ""
 
-#: front/wizard.php:993
+#: front/wizard.php:973
 msgid "Palette GLPI personnalisée créée et définie par défaut."
 msgstr ""
 
-#: front/wizard.php:994
+#: front/wizard.php:974
 msgid "Palette GLPI native définie par défaut."
 msgstr ""
 
-#: front/wizard.php:997
+#: front/wizard.php:977
 msgid "Réglages généraux GLPI appliqués."
 msgstr ""
 
-#: front/wizard.php:1002
+#: front/wizard.php:982
 #, php-format
 msgid ""
 "Double authentification imposée à %d profil : chaque membre la configurera à "
@@ -4941,13 +5155,13 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: front/wizard.php:1011
+#: front/wizard.php:991
 msgid ""
 "Configuration SMTP appliquée. Testez l'envoi depuis Configuration > "
 "Notifications."
 msgstr ""
 
-#: front/wizard.php:1015
+#: front/wizard.php:995
 #, php-format
 msgid ""
 "Réception par e-mail : %1$d collecteur(s) créé(s), %2$d mis à jour, %3$d "
@@ -4955,250 +5169,258 @@ msgid ""
 "depuis Configuration > Collecteurs."
 msgstr ""
 
-#: front/wizard.php:1022
+#: front/wizard.php:1002
 #, php-format
 msgid "Réception par e-mail : %d règle(s) créée(s) ou mise(s) à jour."
 msgstr ""
 
-#: front/wizard.php:1026
+#: front/wizard.php:1006
 #, php-format
 msgid "Réception par e-mail : introuvable(s) dans GLPI, donc ignoré(s) : %s."
 msgstr ""
 
-#: front/wizard.php:1031
+#: front/wizard.php:1011
 msgid "Tableau de bord ITIL créé (Tableaux de bord > Tableau de bord ITIL)."
 msgstr ""
 
-#: front/wizard.php:1034
+#: front/wizard.php:1014
 msgid "Modèles de tickets créés et assignés aux profils."
 msgstr ""
 
-#: front/wizard.php:1037
+#: front/wizard.php:1017
 msgid "Champs masqués sur les formulaires de création en libre-service."
 msgstr ""
 
-#: front/wizard.php:1040
+#: front/wizard.php:1020
 #, php-format
 msgid "%d règle(s) de droits LDAP créées."
 msgstr ""
 
-#: front/wizard.php:1043
+#: front/wizard.php:1023
 #, php-format
 msgid "%d règle(s) de droits par fonction créées."
 msgstr ""
 
-#: front/wizard.php:1046
+#: front/wizard.php:1026
 #, php-format
 msgid "%d catégories de tâches créées."
 msgstr ""
 
-#: front/wizard.php:1049
+#: front/wizard.php:1029
 #, php-format
 msgid "%d gabarits de tâche créés."
 msgstr ""
 
-#: front/wizard.php:1052
+#: front/wizard.php:1032
 #, php-format
 msgid "%d gabarits de solution créés."
 msgstr ""
 
-#: front/wizard.php:1055
+#: front/wizard.php:1035
 #, php-format
 msgid "%d gabarits de suivis créés."
 msgstr ""
 
-#: front/wizard.php:1058
+#: front/wizard.php:1038
 #, php-format
 msgid "%d gabarits de validation créés."
 msgstr ""
 
-#: front/wizard.php:1061
+#: front/wizard.php:1041
 msgid "Modèles de changement et de problème créés et assignés aux profils."
 msgstr ""
 
-#: front/wizard.php:1064
+#: front/wizard.php:1045
+#, php-format
+msgid ""
+"Gestion des changements prête (%d élément(s) créé(s) : groupe CAB, "
+"catégories, modèles et règle d'approbation). Ajoutez les membres du CAB dans "
+"Administration > Groupes."
+msgstr ""
+
+#: front/wizard.php:1050
 #, php-format
 msgid "%d lieux créés."
 msgstr ""
 
-#: front/wizard.php:1067
+#: front/wizard.php:1053
 #, php-format
 msgid "%d fabricants créés."
 msgstr ""
 
-#: front/wizard.php:1070
+#: front/wizard.php:1056
 #, php-format
 msgid "%d règle(s) de dictionnaire fabricant créées."
 msgstr ""
 
-#: front/wizard.php:1073
+#: front/wizard.php:1059
 #, php-format
 msgid "%d règle(s) de dictionnaire des logiciels créées."
 msgstr ""
 
-#: front/wizard.php:1076
+#: front/wizard.php:1062
 #, php-format
 msgid ""
 "%d règle(s) de rattachement à l'entité (plage IP, tag) créées ou complétées."
 msgstr ""
 
-#: front/wizard.php:1079
+#: front/wizard.php:1065
 #, php-format
 msgid "%d règle(s) de catégorie de logiciels créées."
 msgstr ""
 
-#: front/wizard.php:1082
+#: front/wizard.php:1068
 #, php-format
 msgid "%d règle(s) de dictionnaire des systèmes d'exploitation créées."
 msgstr ""
 
-#: front/wizard.php:1085
+#: front/wizard.php:1071
 #, php-format
 msgid "%d règle(s) pour ignorer les imprimantes virtuelles créées."
 msgstr ""
 
-#: front/wizard.php:1088
+#: front/wizard.php:1074
 #, php-format
 msgid "%d règle(s) de dictionnaire des types d'ordinateur créées."
 msgstr ""
 
-#: front/wizard.php:1091
+#: front/wizard.php:1077
 #, php-format
 msgid "%d opérateurs téléphoniques créés."
 msgstr ""
 
-#: front/wizard.php:1094
+#: front/wizard.php:1080
 #, php-format
 msgid "%d types de matériel créés."
 msgstr ""
 
-#: front/wizard.php:1097
+#: front/wizard.php:1083
 #, php-format
 msgid "%d types de licence logicielle créés."
 msgstr ""
 
-#: front/wizard.php:1100
+#: front/wizard.php:1086
 #, php-format
 msgid "%d types de certificat créés."
 msgstr ""
 
-#: front/wizard.php:1103
+#: front/wizard.php:1089
 #, php-format
 msgid "%d modèles de tickets récurrents créés."
 msgstr ""
 
-#: front/wizard.php:1106
+#: front/wizard.php:1092
 #, php-format
 msgid "%d catégories de base de connaissances créées."
 msgstr ""
 
-#: front/wizard.php:1109
+#: front/wizard.php:1095
 #, php-format
 msgid "%d articles de FAQ créés."
 msgstr ""
 
-#: front/wizard.php:1112
+#: front/wizard.php:1098
 #, php-format
 msgid "%d rubriques de documents/criticités créées."
 msgstr ""
 
-#: front/wizard.php:1115
+#: front/wizard.php:1101
 #, php-format
 msgid "%d catégories/gabarits d'évènements de planning créés."
 msgstr ""
 
-#: front/wizard.php:1118
+#: front/wizard.php:1104
 #, php-format
 msgid "%d types de projet/tâche de projet/statuts de projet créés."
 msgstr ""
 
-#: front/wizard.php:1121
+#: front/wizard.php:1107
 #, php-format
 msgid "%d gabarits de tâches de projets créés."
 msgstr ""
 
-#: front/wizard.php:1124
+#: front/wizard.php:1110
 #, php-format
 msgid "%d modèle(s) de projet créés, structure de tâches incluse."
 msgstr ""
 
-#: front/wizard.php:1127
+#: front/wizard.php:1113
 #, php-format
 msgid "%d source(s) de demande traduites."
 msgstr ""
 
-#: front/wizard.php:1130
+#: front/wizard.php:1116
 #, php-format
 msgid "%d fiche(s) d'entité complétées avec leur adresse."
 msgstr ""
 
-#: front/wizard.php:1133
+#: front/wizard.php:1119
 #, php-format
 msgid "%d jour(s) férié(s) créés et rattachés au(x) calendrier(s) concerné(s)."
 msgstr ""
 
-#: front/wizard.php:1136
+#: front/wizard.php:1122
 #, php-format
 msgid "%d déclencheur(s) assetsign relié(s) aux statuts d'éléments."
 msgstr ""
 
-#: front/wizard.php:1139
+#: front/wizard.php:1125
 msgid "Enquête de satisfaction créée (plugin More satisfaction)."
 msgstr ""
 
-#: front/wizard.php:1142
+#: front/wizard.php:1128
 msgid "Groupe \"VIP\" créé et activé (plugin VIP)."
 msgstr ""
 
-#: front/wizard.php:1145
+#: front/wizard.php:1131
 msgid "Groupe \"RSSI\" créé et déclaré dans GRC Manager."
 msgstr ""
 
-#: front/wizard.php:1149
+#: front/wizard.php:1135
 #, php-format
 msgid "%d réglage(s) d'assetsign renseigné(s) (entreprise, lien de la charte)."
 msgstr ""
 
-#: front/wizard.php:1155
+#: front/wizard.php:1141
 #, php-format
 msgid ""
 "%d revue(s) périodique(s) activée(s) dans GRC Manager (tickets récurrents)."
 msgstr ""
 
-#: front/wizard.php:1161
+#: front/wizard.php:1147
 #, php-format
 msgid "%d risque(s) type(s) ajouté(s) au registre de GRC Manager, à évaluer."
 msgstr ""
 
-#: front/wizard.php:1166
+#: front/wizard.php:1152
 #, php-format
 msgid "%d tag(s) créé(s) (plugin Tag)."
 msgstr ""
 
-#: front/wizard.php:1169
+#: front/wizard.php:1155
 msgid "Règle de validation automatique (supérieur hiérarchique) créée."
 msgstr ""
 
-#: front/wizard.php:1172
+#: front/wizard.php:1158
 #, php-format
 msgid "%d catégories d'utilisateur créées."
 msgstr ""
 
-#: front/wizard.php:1175
+#: front/wizard.php:1161
 #, php-format
 msgid "%d règle(s) d'unicité de numéro de série créées."
 msgstr ""
 
-#: front/wizard.php:1178
+#: front/wizard.php:1164
 #, php-format
 msgid "%d flux RSS ajouté(s)."
 msgstr ""
 
-#: front/wizard.php:1181
+#: front/wizard.php:1167
 msgid "Clé d'enregistrement GLPI Network enregistrée."
 msgstr ""
 
-#: front/wizard.php:1188
+#: front/wizard.php:1174
 msgid "Assistant de configuration"
 msgstr ""
 
@@ -5214,28 +5436,19 @@ msgstr ""
 #: src/HeatingClimateFormBuilder.php:183
 #: src/InstrumentCalibrationFormBuilder.php:167
 #: src/InvoicePaymentFormBuilder.php:179 src/ItemReturnFormBuilder.php:188
-#: src/LaptopRequestFormBuilder.php:202 src/LeaveRequestFormBuilder.php:212
-#: src/MailboxRequestFormBuilder.php:174 src/MailPrintingFormBuilder.php:190
-#: src/MeetingRoomFormBuilder.php:233 src/NewScreenFormBuilder.php:198
-#: src/NonConformityFormBuilder.php:188 src/OfficeSuppliesFormBuilder.php:169
-#: src/PasswordResetFormBuilder.php:196
+#: src/LeaveRequestFormBuilder.php:212 src/MailPrintingFormBuilder.php:190
+#: src/MeetingRoomFormBuilder.php:233 src/NonConformityFormBuilder.php:188
+#: src/OfficeSuppliesFormBuilder.php:169
 #: src/PreventiveMaintenanceFormBuilder.php:168
-#: src/ProfessionalPhoneFormBuilder.php:202
 #: src/RecyclingRequestFormBuilder.php:179
 #: src/RelocationArchivingFormBuilder.php:174 src/RemoteWorkFormBuilder.php:201
-#: src/RequestFormLibraryBuilder.php:691 src/SocialMediaPostFormBuilder.php:180
-#: src/SoftwareBugFormBuilder.php:209 src/SoftwareInstallFormBuilder.php:173
-#: src/SoftwareLicenseFormBuilder.php:171 src/StaffMovementFormBuilder.php:195
-#: src/SupplyOrderFormBuilder.php:167
-#: src/TeamCollaborationSpaceFormBuilder.php:172
-#: src/TrainingRequestFormBuilder.php:175
-#: src/UserAccountCreationFormBuilder.php:168
-#: src/UserAccountDeactivationFormBuilder.php:176
+#: src/RequestFormLibraryBuilder.php:1172
+#: src/SocialMediaPostFormBuilder.php:180 src/StaffMovementFormBuilder.php:195
+#: src/SupplyOrderFormBuilder.php:167 src/TrainingRequestFormBuilder.php:175
 #: src/VehicleIncidentFormBuilder.php:277
 #: src/VehicleMaintenanceFormBuilder.php:216
-#: src/VideoSurveillanceFormBuilder.php:222 src/VpnAccessFormBuilder.php:188
-#: src/WaterLeakFormBuilder.php:182 src/WebsiteUpdateFormBuilder.php:177
-#: src/WifiAccessFormBuilder.php:183 src/WorkplaceSafetyFormBuilder.php:175
+#: src/VideoSurveillanceFormBuilder.php:222 src/WaterLeakFormBuilder.php:182
+#: src/WebsiteUpdateFormBuilder.php:177 src/WorkplaceSafetyFormBuilder.php:175
 msgid "Votre demande"
 msgstr ""
 
@@ -5244,11 +5457,12 @@ msgid "Pays de destination"
 msgstr ""
 
 #: src/AbroadMissionFormBuilder.php:270 src/LeaveRequestFormBuilder.php:242
+#: src/RequestFormLibraryBuilder.php:778
 msgid "Date de début"
 msgstr ""
 
 #: src/AbroadMissionFormBuilder.php:280 src/LeaveRequestFormBuilder.php:252
-#: src/RequestFormLibraryBuilder.php:213
+#: src/RequestFormLibraryBuilder.php:248 src/RequestFormLibraryBuilder.php:781
 msgid "Date de fin"
 msgstr ""
 
@@ -5274,7 +5488,9 @@ msgstr ""
 msgid "Date de début d'accès"
 msgstr ""
 
-#: src/AccessBadgeFormBuilder.php:202 src/RequestFormLibraryBuilder.php:498
+#: src/AccessBadgeFormBuilder.php:202 src/RequestFormLibraryBuilder.php:543
+#: src/RequestFormLibraryBuilder.php:830 src/RequestFormLibraryBuilder.php:870
+#: src/RequestFormLibraryBuilder.php:904
 msgid "Date de fin d'accès"
 msgstr ""
 
@@ -5458,8 +5674,21 @@ msgid ""
 "critiques"
 msgstr ""
 
-#: src/Audit/BlueprintDrift.php:168
+#: src/Audit/BlueprintDrift.php:71
+msgid "Règles d'affectation des SLA"
+msgstr ""
+
+#: src/Audit/BlueprintDrift.php:271
 msgid "Niveaux de service (SLA, OLA)"
+msgstr ""
+
+#: src/Audit/BlueprintDrift.php:375
+msgid "Active"
+msgstr ""
+
+#: src/Audit/BlueprintDrift.php:386
+#, php-format
+msgid "Niveau de service introuvable (#%d)"
 msgstr ""
 
 #: src/Audit/Checks/BlueprintDriftCheck.php:40
@@ -5469,6 +5698,17 @@ msgstr ""
 #: src/Audit/Checks/BlueprintDriftCheck.php:57
 msgid "La configuration s'écarte du dernier Blueprint appliqué"
 msgstr ""
+
+#: src/Audit/Checks/BlueprintDriftCheck.php:60
+#, php-format
+msgid ""
+"%d écart détecté (SLA, calendrier, catégories, statuts ou règles modifiés à "
+"la main)."
+msgid_plural ""
+"%d écarts détectés (SLA, calendrier, catégories, statuts ou règles modifiés "
+"à la main)."
+msgstr[0] ""
+msgstr[1] ""
 
 #: src/Audit/Checks/BlueprintDriftCheck.php:68
 msgid ""
@@ -6326,25 +6566,17 @@ msgstr ""
 #: src/HeatingClimateFormBuilder.php:211
 #: src/InstrumentCalibrationFormBuilder.php:192
 #: src/InvoicePaymentFormBuilder.php:216 src/ItemReturnFormBuilder.php:225
-#: src/LaptopRequestFormBuilder.php:250 src/MailboxRequestFormBuilder.php:202
-#: src/MailPrintingFormBuilder.php:232 src/NewScreenFormBuilder.php:238
-#: src/NonConformityFormBuilder.php:225 src/OfficeSuppliesFormBuilder.php:194
-#: src/PasswordResetFormBuilder.php:231
+#: src/MailPrintingFormBuilder.php:232 src/NonConformityFormBuilder.php:225
+#: src/OfficeSuppliesFormBuilder.php:194
 #: src/PreventiveMaintenanceFormBuilder.php:198
-#: src/ProfessionalPhoneFormBuilder.php:260
 #: src/RecyclingRequestFormBuilder.php:207
 #: src/RelocationArchivingFormBuilder.php:202 src/RemoteWorkFormBuilder.php:265
-#: src/SocialMediaPostFormBuilder.php:213 src/SoftwareBugFormBuilder.php:261
-#: src/SoftwareInstallFormBuilder.php:201 src/SupplyOrderFormBuilder.php:192
-#: src/TeamCollaborationSpaceFormBuilder.php:200
+#: src/SocialMediaPostFormBuilder.php:213 src/SupplyOrderFormBuilder.php:192
 #: src/TrainingRequestFormBuilder.php:205
-#: src/UserAccountCreationFormBuilder.php:207
-#: src/UserAccountDeactivationFormBuilder.php:218
 #: src/VehicleIncidentFormBuilder.php:375
 #: src/VehicleMaintenanceFormBuilder.php:258
 #: src/VideoSurveillanceFormBuilder.php:274 src/WaterLeakFormBuilder.php:210
-#: src/WebsiteUpdateFormBuilder.php:205 src/WifiAccessFormBuilder.php:239
-#: src/WorkplaceSafetyFormBuilder.php:194
+#: src/WebsiteUpdateFormBuilder.php:205 src/WorkplaceSafetyFormBuilder.php:194
 msgid "Précisions complémentaires"
 msgstr ""
 
@@ -6512,10 +6744,8 @@ msgstr ""
 
 #: src/CleanlinessRequestFormBuilder.php:194
 #: src/InvoicePaymentFormBuilder.php:195 src/ItemReturnFormBuilder.php:204
-#: src/MailboxRequestFormBuilder.php:181 src/MailPrintingFormBuilder.php:197
-#: src/MeetingRoomFormBuilder.php:240
+#: src/MailPrintingFormBuilder.php:197 src/MeetingRoomFormBuilder.php:240
 #: src/RelocationArchivingFormBuilder.php:181 src/RemoteWorkFormBuilder.php:208
-#: src/SoftwareInstallFormBuilder.php:189
 #: src/WorkplaceSafetyFormBuilder.php:182
 msgid "Type de demande"
 msgstr ""
@@ -6562,30 +6792,38 @@ msgstr ""
 msgid "Fin de support"
 msgstr ""
 
-#: src/ConfigSettings.php:119
+#: src/ConfigSettings.php:121
+msgid "Vérification des nouvelles versions enregistrée."
+msgstr ""
+
+#: src/ConfigSettings.php:134
 msgid "Contrôles du parc enregistrés."
 msgstr ""
 
-#: src/ConfigSettings.php:142
+#: src/ConfigSettings.php:146
+msgid "Éléments surveillés enregistrés."
+msgstr ""
+
+#: src/ConfigSettings.php:169
 msgid "Réglages du rapport d'audit enregistrés."
 msgstr ""
 
-#: src/ConfigSettings.php:157
+#: src/ConfigSettings.php:184
 msgid "Réglages de fin de support enregistrés."
 msgstr ""
 
-#: src/ConfigSettings.php:163
+#: src/ConfigSettings.php:190
 msgid ""
 "Correspondances proposées ajoutées : vérifiez-les avant de télécharger les "
 "dates."
 msgstr ""
 
-#: src/ConfigSettings.php:177
+#: src/ConfigSettings.php:204
 #, php-format
 msgid "%1$d cycle(s) importé(s) pour %2$s."
 msgstr ""
 
-#: src/ConfigSettings.php:179
+#: src/ConfigSettings.php:206
 msgid ""
 "Fichier refusé : choisissez le fichier JSON d'un produit endoflife.date (2 "
 "Mo au plus) et indiquez son identifiant, par exemple « windows »."
@@ -6723,55 +6961,65 @@ msgid ""
 msgstr ""
 
 #: src/DeploymentRights.php:67
-msgid "Créer des niveaux de service (SLM)"
+msgid "Gérer les règles métier pour les changements"
 msgstr ""
 
 #: src/DeploymentRights.php:69
-msgid "nécessaire aux SLA, OLA et à leurs niveaux d'escalade (étape SLA)"
+msgid ""
+"nécessaire à la gestion des changements (étape 12 : groupe CAB, changements "
+"standard et approbation des changements normaux)"
 msgstr ""
 
 #: src/DeploymentRights.php:72
-msgid "Créer des calendriers"
+msgid "Créer des niveaux de service (SLM)"
 msgstr ""
 
 #: src/DeploymentRights.php:74
-msgid "nécessaire aux horaires ouvrés et jours fériés (étape Calendrier)"
+msgid "nécessaire aux SLA, OLA et à leurs niveaux d'escalade (étape SLA)"
 msgstr ""
 
 #: src/DeploymentRights.php:77
-msgid "Gérer les règles d'affectation d'un élément à une entité"
+msgid "Créer des calendriers"
 msgstr ""
 
 #: src/DeploymentRights.php:79
+msgid "nécessaire aux horaires ouvrés et jours fériés (étape Calendrier)"
+msgstr ""
+
+#: src/DeploymentRights.php:82
+msgid "Gérer les règles d'affectation d'un élément à une entité"
+msgstr ""
+
+#: src/DeploymentRights.php:84
 msgid ""
 "nécessaire au rattachement des machines inventoriées par plage IP ou tag"
 msgstr ""
 
-#: src/DeploymentRights.php:82
+#: src/DeploymentRights.php:87
 msgid "Gérer les règles des collecteurs de courriels"
 msgstr ""
 
-#: src/DeploymentRights.php:84
+#: src/DeploymentRights.php:89
 msgid ""
 "nécessaire à l'étape Réception des tickets par e-mail (entité de chaque "
 "boîte, refus des réponses automatiques)"
 msgstr ""
 
-#: src/DeploymentRights.php:87
+#: src/DeploymentRights.php:92
 msgid "Gérer les dictionnaires et les catégories de logiciels"
 msgstr ""
 
-#: src/DeploymentRights.php:92
+#: src/DeploymentRights.php:97
 msgid ""
 "chaque dictionnaire (fabricants, logiciels, systèmes d'exploitation, "
 "imprimantes, types d'ordinateurs) est ignoré si le droit correspondant manque"
 msgstr ""
 
-#: src/DeploymentRights.php:95
+#: src/DeploymentRights.php:100
 msgid "Modifier la configuration d'assetsign"
 msgstr ""
 
-#: src/DeploymentRights.php:97
+#: src/DeploymentRights.php:102
 msgid "nécessaire pour relier les déclencheurs d'assetsign aux statuts créés"
 msgstr ""
 
@@ -6859,8 +7107,8 @@ msgid "Type demandé"
 msgstr ""
 
 #: src/FuelCardFormBuilder.php:262 src/FurnitureRequestFormBuilder.php:217
-#: src/PasswordResetFormBuilder.php:219 src/RequestFormLibraryBuilder.php:437
-#: src/UserAccountDeactivationFormBuilder.php:206
+#: src/RequestFormLibraryBuilder.php:482 src/RequestFormLibraryBuilder.php:804
+#: src/RequestFormLibraryBuilder.php:835
 msgid "Motif"
 msgstr ""
 
@@ -6967,15 +7215,6 @@ msgstr ""
 msgid "Étiquette importée de Jira"
 msgstr ""
 
-#: src/LaptopRequestFormBuilder.php:209 src/NewScreenFormBuilder.php:226
-#: src/ProfessionalPhoneFormBuilder.php:221
-msgid "Motif de la demande"
-msgstr ""
-
-#: src/LaptopRequestFormBuilder.php:236
-msgid "Poste actuel à remplacer"
-msgstr ""
-
 #: src/LeaveRequestFormBuilder.php:225
 msgid "Type de congé"
 msgstr ""
@@ -7002,7 +7241,8 @@ msgstr ""
 msgid "Salle souhaitée"
 msgstr ""
 
-#: src/MeetingRoomFormBuilder.php:299 src/RequestFormLibraryBuilder.php:297
+#: src/MeetingRoomFormBuilder.php:299 src/RequestFormLibraryBuilder.php:338
+#: src/RequestFormLibraryBuilder.php:693 src/RequestFormLibraryBuilder.php:968
 msgid "Date souhaitée"
 msgstr ""
 
@@ -7077,7 +7317,7 @@ msgstr ""
 msgid "Évolution depuis le rapport précédent"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:140 src/RequestFormLibraryBuilder.php:562
+#: src/NotificationTargetConfig.php:140 src/RequestFormLibraryBuilder.php:608
 msgid "Gravité"
 msgstr ""
 
@@ -7105,14 +7345,6 @@ msgstr ""
 msgid "Quantité"
 msgstr ""
 
-#: src/PasswordResetFormBuilder.php:204
-msgid "Compte utilisateur concerné"
-msgstr ""
-
-#: src/ProfessionalPhoneFormBuilder.php:209
-msgid "Type d'appareil souhaité"
-msgstr ""
-
 #: src/RecyclingRequestFormBuilder.php:186
 msgid "Type de déchet concerné"
 msgstr ""
@@ -7133,634 +7365,1119 @@ msgstr ""
 msgid "Jour(s) souhaité(s)"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:150
+#: src/RequestFormLibraryBuilder.php:181
 msgid ""
 "Ouvrir, modifier ou retirer l'accès à un dossier du réseau. Le responsable "
 "du dossier approuve la demande."
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:156
+#: src/RequestFormLibraryBuilder.php:187
 msgid "Dossier ou partage concerné"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:157
+#: src/RequestFormLibraryBuilder.php:188
 msgid "Chemin complet tel qu'affiché dans l'explorateur, ou nom du dossier."
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:158 src/WifiAccessFormBuilder.php:190
+#: src/RequestFormLibraryBuilder.php:189 src/RequestFormLibraryBuilder.php:892
 msgid "Type d'accès"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:160
+#: src/RequestFormLibraryBuilder.php:191
 msgid "Responsable du dossier (approbateur)"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:161
+#: src/RequestFormLibraryBuilder.php:192 src/RequestFormLibraryBuilder.php:1058
 msgid "Date de fin d'accès (si temporaire)"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:162 src/RequestFormLibraryBuilder.php:214
-#: src/RequestFormLibraryBuilder.php:262 src/RequestFormLibraryBuilder.php:346
-#: src/RequestFormLibraryBuilder.php:502 src/RequestFormLibraryBuilder.php:599
+#: src/RequestFormLibraryBuilder.php:193 src/RequestFormLibraryBuilder.php:249
+#: src/RequestFormLibraryBuilder.php:302 src/RequestFormLibraryBuilder.php:389
+#: src/RequestFormLibraryBuilder.php:547 src/RequestFormLibraryBuilder.php:645
+#: src/RequestFormLibraryBuilder.php:720 src/RequestFormLibraryBuilder.php:879
+#: src/RequestFormLibraryBuilder.php:1001
+#: src/RequestFormLibraryBuilder.php:1062
 msgid "Justification"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:167
+#: src/RequestFormLibraryBuilder.php:199
 msgid ""
 "Impossible de vous connecter à votre session, à la messagerie ou à une "
 "application."
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:172
+#: src/RequestFormLibraryBuilder.php:205
 msgid "Compte concerné"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:174
+#: src/RequestFormLibraryBuilder.php:207 src/RequestFormLibraryBuilder.php:802
 msgid "Quelle application ?"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:176
+#: src/RequestFormLibraryBuilder.php:209 src/RequestFormLibraryBuilder.php:737
 msgid "Message d'erreur affiché"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:181
+#: src/RequestFormLibraryBuilder.php:215
 msgid ""
 "Récupérer un fichier, un dossier, une boîte mail ou une base supprimés ou "
 "abîmés, à partir d'une sauvegarde."
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:187
+#: src/RequestFormLibraryBuilder.php:221
 msgid "Que faut-il restaurer ?"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:190
+#: src/RequestFormLibraryBuilder.php:224
 msgid "Emplacement (chemin, serveur, application)"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:191
+#: src/RequestFormLibraryBuilder.php:225
 msgid "Date de la version souhaitée"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:192 src/RequestFormLibraryBuilder.php:343
-#: src/RequestFormLibraryBuilder.php:564
+#: src/RequestFormLibraryBuilder.php:226 src/RequestFormLibraryBuilder.php:386
+#: src/RequestFormLibraryBuilder.php:610 src/RequestFormLibraryBuilder.php:1079
 msgid "Urgence"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:194
+#: src/RequestFormLibraryBuilder.php:228
 msgid "Quel travail est bloqué en attendant ?"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:195
+#: src/RequestFormLibraryBuilder.php:229 src/RequestFormLibraryBuilder.php:1082
 msgid "Aide le support à traiter les demandes urgentes en premier."
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:197
+#: src/RequestFormLibraryBuilder.php:231
 msgid "Précisions (noms de fichiers, cause de la perte)"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:202
+#: src/RequestFormLibraryBuilder.php:236
 msgid ""
 "Autoriser ou bloquer une clé USB, un disque externe ou un autre support "
 "amovible."
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:209
+#: src/RequestFormLibraryBuilder.php:243
 msgid "Périphérique (type, marque, numéro de série)"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:210 src/RequestFormLibraryBuilder.php:496
-#: src/RequestFormLibraryBuilder.php:595
+#: src/RequestFormLibraryBuilder.php:245 src/RequestFormLibraryBuilder.php:541
+#: src/RequestFormLibraryBuilder.php:641 src/RequestFormLibraryBuilder.php:779
 msgid "Durée"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:219
+#: src/RequestFormLibraryBuilder.php:255
 msgid "Une étiquette ou un code-barres ne s'imprime pas, ou mal."
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:224
+#: src/RequestFormLibraryBuilder.php:261
 msgid "Imprimante concernée (nom ou emplacement)"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:225
+#: src/RequestFormLibraryBuilder.php:262
 msgid "Application qui lance l'impression"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:226
+#: src/RequestFormLibraryBuilder.php:263
 msgid "Modèle d'étiquette"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:227
+#: src/RequestFormLibraryBuilder.php:264 src/RequestFormLibraryBuilder.php:734
 msgid "Symptôme"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:230
+#: src/RequestFormLibraryBuilder.php:267
 msgid "Photo ou exemple de l'étiquette"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:235
+#: src/RequestFormLibraryBuilder.php:273
 msgid ""
 "Transmettre une demande technique d'un client, d'un fournisseur ou d'un "
 "prestataire."
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:240
+#: src/RequestFormLibraryBuilder.php:278
 msgid "Partenaire"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:244
+#: src/RequestFormLibraryBuilder.php:282
 msgid "Échéance demandée par le partenaire"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:245
+#: src/RequestFormLibraryBuilder.php:283
 msgid "Demande qui revient chaque année ?"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:247
+#: src/RequestFormLibraryBuilder.php:285
 msgid "Demande du partenaire (pièce jointe)"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:248 src/RequestFormLibraryBuilder.php:329
-#: src/SoftwareLicenseFormBuilder.php:197
+#: src/RequestFormLibraryBuilder.php:286 src/RequestFormLibraryBuilder.php:372
+#: src/RequestFormLibraryBuilder.php:695 src/RequestFormLibraryBuilder.php:787
+#: src/RequestFormLibraryBuilder.php:845 src/RequestFormLibraryBuilder.php:913
+#: src/RequestFormLibraryBuilder.php:938 src/RequestFormLibraryBuilder.php:1031
 msgid "Précisions"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:253
+#: src/RequestFormLibraryBuilder.php:291
 msgid ""
 "Corriger une valeur erronée dans une application, après approbation d'un "
 "responsable."
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:259
+#: src/RequestFormLibraryBuilder.php:297
 msgid "Enregistrement concerné (numéro, référence)"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:261
+#: src/RequestFormLibraryBuilder.php:299
+msgid ""
+"Le numéro ou la référence tels qu'ils apparaissent dans l'application (au "
+"moins un chiffre)."
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:301
 msgid "Valeur attendue"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:263
+#: src/RequestFormLibraryBuilder.php:304
 msgid "Responsable qui valide la correction"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:264
+#: src/RequestFormLibraryBuilder.php:305
 msgid "La correction ne sera faite qu'après son approbation dans le ticket."
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:265
+#: src/RequestFormLibraryBuilder.php:306
 msgid "Capture d'écran ou fichier"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:270
+#: src/RequestFormLibraryBuilder.php:311
 msgid "Obtenir une extraction ponctuelle ou un rapport envoyé régulièrement."
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:275
+#: src/RequestFormLibraryBuilder.php:316
 msgid "Données souhaitées"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:276
+#: src/RequestFormLibraryBuilder.php:317
 msgid "Filtres (période, site, client, statut…)"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:279
+#: src/RequestFormLibraryBuilder.php:320
 msgid "Format"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:281
+#: src/RequestFormLibraryBuilder.php:322
 msgid "Destinataires"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:287
+#: src/RequestFormLibraryBuilder.php:328
 msgid ""
 "Proposer une amélioration ou une nouvelle fonction dans une application."
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:292
+#: src/RequestFormLibraryBuilder.php:333
 msgid "Application concernée"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:293
+#: src/RequestFormLibraryBuilder.php:334
 msgid "Besoin métier"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:294
+#: src/RequestFormLibraryBuilder.php:335
 msgid "Gain attendu (temps, erreurs évitées, chiffre)"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:295
+#: src/RequestFormLibraryBuilder.php:336 src/RequestFormLibraryBuilder.php:716
 msgid "Utilisateurs concernés"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:302
+#: src/RequestFormLibraryBuilder.php:343
 msgid ""
 "Un import, un échange avec un partenaire ou un traitement de nuit est en "
 "erreur."
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:307
+#: src/RequestFormLibraryBuilder.php:349
 msgid "Interface ou traitement (import, échange partenaire, lot de nuit…)"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:308
+#: src/RequestFormLibraryBuilder.php:350
 msgid "Date de l'erreur"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:309
+#: src/RequestFormLibraryBuilder.php:351
 msgid "Message d'erreur"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:310
+#: src/RequestFormLibraryBuilder.php:352
 msgid "Volume touché (commandes, lignes, fichiers)"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:311
+#: src/RequestFormLibraryBuilder.php:353
 msgid "Impact"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:313
+#: src/RequestFormLibraryBuilder.php:355
 msgid "Fichier ou journal"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:318
+#: src/RequestFormLibraryBuilder.php:361
 msgid ""
 "Préparer l'ouverture d'un site ou d'un entrepôt dans les applications de "
 "l'entreprise."
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:323
+#: src/RequestFormLibraryBuilder.php:366
 msgid "Nom du site ou de l'entrepôt"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:324
+#: src/RequestFormLibraryBuilder.php:367
 msgid "Date de démarrage"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:325
+#: src/RequestFormLibraryBuilder.php:368
 msgid "Paramétrage à prévoir"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:328
+#: src/RequestFormLibraryBuilder.php:371
 msgid "Responsable du site"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:334
+#: src/RequestFormLibraryBuilder.php:377
 msgid ""
 "Déstocker, transférer ou ajuster un grand nombre d'articles à partir d'un "
 "fichier, après approbation."
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:340 src/StaffMovementFormBuilder.php:211
+#: src/RequestFormLibraryBuilder.php:383 src/StaffMovementFormBuilder.php:211
 msgid "Type de mouvement"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:342
+#: src/RequestFormLibraryBuilder.php:385
 msgid "Fichier des articles et quantités"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:345
+#: src/RequestFormLibraryBuilder.php:388
 msgid "Responsable qui valide le mouvement"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:351
+#: src/RequestFormLibraryBuilder.php:395
 msgid "Créer un modèle d'étiquette ou modifier un modèle existant."
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:358
+#: src/RequestFormLibraryBuilder.php:402
 msgid "Modèle à modifier"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:360
+#: src/RequestFormLibraryBuilder.php:404
 msgid "Informations à faire figurer"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:361
+#: src/RequestFormLibraryBuilder.php:405
 msgid "Format (dimensions, imprimante)"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:362
+#: src/RequestFormLibraryBuilder.php:406
 msgid "Exemple ou maquette"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:369
+#: src/RequestFormLibraryBuilder.php:413
 msgid "Préparer le poste, le matériel et les accès d'une personne qui arrive."
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:377
+#: src/RequestFormLibraryBuilder.php:421
 msgid "Le nouveau collaborateur"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:379
+#: src/RequestFormLibraryBuilder.php:423 src/RequestFormLibraryBuilder.php:763
 msgid "Prénom et nom"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:380
+#: src/RequestFormLibraryBuilder.php:425
 msgid "Poste occupé"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:381
+#: src/RequestFormLibraryBuilder.php:426 src/RequestFormLibraryBuilder.php:902
 msgid "Date d'arrivée"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:382
+#: src/RequestFormLibraryBuilder.php:427
 msgid ""
 "Prévenez au moins une semaine avant : le matériel doit être commandé et "
 "préparé."
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:383 src/RequestFormLibraryBuilder.php:436
+#: src/RequestFormLibraryBuilder.php:428 src/RequestFormLibraryBuilder.php:481
+#: src/RequestFormLibraryBuilder.php:843
 msgid "Responsable hiérarchique"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:384
+#: src/RequestFormLibraryBuilder.php:429
 msgid "Il suit le ticket et reçoit les informations de connexion."
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:385
+#: src/RequestFormLibraryBuilder.php:430
 msgid "Type de contrat"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:387
+#: src/RequestFormLibraryBuilder.php:432
 msgid "Date de fin de contrat"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:388
+#: src/RequestFormLibraryBuilder.php:433
 msgid "Les comptes seront fermés automatiquement à cette date."
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:390
+#: src/RequestFormLibraryBuilder.php:435
 msgid "Site de travail"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:394
+#: src/RequestFormLibraryBuilder.php:439
 msgid "Matériel"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:396
+#: src/RequestFormLibraryBuilder.php:441
 msgid "Matériel nécessaire"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:399
+#: src/RequestFormLibraryBuilder.php:444
 msgid "Modèle de portable"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:402
+#: src/RequestFormLibraryBuilder.php:447
 msgid "Type de téléphone"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:408
+#: src/RequestFormLibraryBuilder.php:453
 msgid "Accès"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:410
+#: src/RequestFormLibraryBuilder.php:455
 msgid "Adresse e-mail"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:412
+#: src/RequestFormLibraryBuilder.php:457 src/RequestFormLibraryBuilder.php:784
 msgid "Mêmes accès qu'un collègue (facultatif)"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:413
+#: src/RequestFormLibraryBuilder.php:458
 msgid "Le support reprend ses groupes, dossiers partagés et applications."
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:414
+#: src/RequestFormLibraryBuilder.php:459
 msgid "Applications et dossiers partagés nécessaires"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:415
+#: src/RequestFormLibraryBuilder.php:460
 msgid "Accès à distance (VPN)"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:424
+#: src/RequestFormLibraryBuilder.php:469
 msgid ""
 "Prévenir le service informatique d'un départ : comptes à fermer, matériel à "
 "récupérer, données à conserver."
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:431
+#: src/RequestFormLibraryBuilder.php:476
 msgid "Le collaborateur"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:433
+#: src/RequestFormLibraryBuilder.php:478
 msgid "Collaborateur qui part"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:434
+#: src/RequestFormLibraryBuilder.php:479
 msgid "Dernier jour de présence"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:435
+#: src/RequestFormLibraryBuilder.php:480 src/RequestFormLibraryBuilder.php:831
 msgid "Les accès sont fermés le soir de ce jour."
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:440
+#: src/RequestFormLibraryBuilder.php:485
 msgid "Site ou entité de destination"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:441
+#: src/RequestFormLibraryBuilder.php:486
 msgid "Ses comptes sont alors déplacés, pas fermés."
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:446
+#: src/RequestFormLibraryBuilder.php:491
 msgid "Matériel à restituer"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:449
+#: src/RequestFormLibraryBuilder.php:494
 msgid "Matériel à récupérer"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:452
+#: src/RequestFormLibraryBuilder.php:497
 msgid "Autre matériel"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:460
+#: src/RequestFormLibraryBuilder.php:505
 msgid "Messagerie et fichiers"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:462
+#: src/RequestFormLibraryBuilder.php:507 src/RequestFormLibraryBuilder.php:838
 msgid "Boîte mail"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:464
+#: src/RequestFormLibraryBuilder.php:509 src/RequestFormLibraryBuilder.php:841
 msgid "Collègue qui reprend la messagerie"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:466
+#: src/RequestFormLibraryBuilder.php:511
 msgid "Fichiers personnels"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:468
+#: src/RequestFormLibraryBuilder.php:513
 msgid "Collègue qui reçoit les fichiers"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:470
+#: src/RequestFormLibraryBuilder.php:515
 msgid "Accès particuliers à retirer (applications, comptes partagés)"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:478
+#: src/RequestFormLibraryBuilder.php:523
 msgid ""
 "Obtenir un accès ou des droits supplémentaires dans une application. Votre "
 "responsable approuve la demande."
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:485
+#: src/RequestFormLibraryBuilder.php:530 src/RequestFormLibraryBuilder.php:714
+#: src/RequestFormLibraryBuilder.php:857 src/RequestFormLibraryBuilder.php:1018
+#: src/RequestFormLibraryBuilder.php:1046
 msgid "Pour qui ?"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:487
+#: src/RequestFormLibraryBuilder.php:532 src/RequestFormLibraryBuilder.php:859
+#: src/RequestFormLibraryBuilder.php:1048
 msgid "Collègue concerné"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:489
+#: src/RequestFormLibraryBuilder.php:534
 msgid "Application"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:490
+#: src/RequestFormLibraryBuilder.php:535
 msgid "Nom de l'application tel qu'il apparaît à l'écran."
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:491
+#: src/RequestFormLibraryBuilder.php:536 src/RequestFormLibraryBuilder.php:1050
 msgid "Niveau d'accès"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:493
+#: src/RequestFormLibraryBuilder.php:538
 msgid "Pourquoi un accès d'administration est-il nécessaire ?"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:495
+#: src/RequestFormLibraryBuilder.php:540
 msgid "Mêmes droits qu'un collègue (facultatif)"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:500
+#: src/RequestFormLibraryBuilder.php:545 src/RequestFormLibraryBuilder.php:877
 msgid "Responsable qui valide l'accès"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:501
+#: src/RequestFormLibraryBuilder.php:546 src/RequestFormLibraryBuilder.php:878
 msgid "L'accès n'est ouvert qu'après son approbation dans le ticket."
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:508
+#: src/RequestFormLibraryBuilder.php:554
 msgid ""
 "E-mail suspect, virus, compte piraté, appareil perdu ou données envoyées par "
 "erreur : signalez-le tout de suite, même en cas de doute."
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:525
+#: src/RequestFormLibraryBuilder.php:571
 msgid "Que se passe-t-il ?"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:526
+#: src/RequestFormLibraryBuilder.php:572
 msgid ""
 "Ne supprimez rien et n'éteignez pas votre poste : l'équipe sécurité peut en "
 "avoir besoin."
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:528
+#: src/RequestFormLibraryBuilder.php:574
 msgid "Ce que vous signalez"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:532
+#: src/RequestFormLibraryBuilder.php:578
 msgid "Ce que vous avez constaté"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:536 src/RequestFormLibraryBuilder.php:546
+#: src/RequestFormLibraryBuilder.php:582 src/RequestFormLibraryBuilder.php:592
 msgid "L'e-mail suspect"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:539
+#: src/RequestFormLibraryBuilder.php:585
 msgid "Adresse de l'expéditeur"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:540
+#: src/RequestFormLibraryBuilder.php:586
 msgid "Avez-vous cliqué sur un lien ou ouvert une pièce jointe ?"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:542
+#: src/RequestFormLibraryBuilder.php:588
 msgid "Avez-vous saisi un mot de passe ou un code ?"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:543
+#: src/RequestFormLibraryBuilder.php:589
 msgid ""
 "Si oui, changez tout de suite ce mot de passe, sur tous les sites où vous "
 "l'utilisez."
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:547
+#: src/RequestFormLibraryBuilder.php:593
 msgid ""
 "Enregistrez l'e-mail (fichier .eml ou .msg) ou faites une capture d'écran, "
 "puis joignez-le ici. Ne le transférez pas à vos collègues."
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:551
+#: src/RequestFormLibraryBuilder.php:597
 msgid "L'appareil"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:554
+#: src/RequestFormLibraryBuilder.php:600
 msgid "Appareil concerné"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:555
+#: src/RequestFormLibraryBuilder.php:601
 msgid ""
 "Choisissez-le parmi vos équipements ; s'il n'y figure pas, décrivez-le ci-"
 "dessous."
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:556
+#: src/RequestFormLibraryBuilder.php:602
 msgid "Appareil (s'il ne figure pas dans la liste)"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:557
+#: src/RequestFormLibraryBuilder.php:603
 msgid "Où et quand l'appareil a-t-il été perdu ou volé ?"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:566
+#: src/RequestFormLibraryBuilder.php:612 src/RequestFormLibraryBuilder.php:1081
 msgid "Qui est touché ?"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:569
+#: src/RequestFormLibraryBuilder.php:615
 msgid "Des données personnelles (clients, salariés) sont-elles concernées ?"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:570
+#: src/RequestFormLibraryBuilder.php:616
 msgid ""
 "Si oui, l'entreprise peut devoir prévenir l'autorité de protection des "
 "données dans les 72 heures."
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:580
+#: src/RequestFormLibraryBuilder.php:626
 msgid ""
 "Obtenir des droits d'administration sur un poste, un serveur ou une "
 "application, pour une durée limitée et après approbation."
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:587
+#: src/RequestFormLibraryBuilder.php:633
 msgid "Sur quoi ?"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:589 src/StaffMovementFormBuilder.php:247
+#: src/RequestFormLibraryBuilder.php:635 src/RequestFormLibraryBuilder.php:689
+#: src/StaffMovementFormBuilder.php:247
 msgid "Poste concerné"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:591
+#: src/RequestFormLibraryBuilder.php:637
 msgid "Nom du serveur ou de l'application"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:593
+#: src/RequestFormLibraryBuilder.php:639
 msgid "Pour quoi faire ?"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:597
+#: src/RequestFormLibraryBuilder.php:643
 msgid "Fin des droits"
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:600
+#: src/RequestFormLibraryBuilder.php:647
 msgid ""
 "Expliquez pourquoi l'intervention d'un technicien ne suffit pas : les droits "
 "d'administration sont accordés au plus juste et pour la durée la plus courte."
 msgstr ""
 
-#: src/RequestFormLibraryBuilder.php:601
+#: src/RequestFormLibraryBuilder.php:648 src/RequestFormLibraryBuilder.php:970
+#: src/RequestFormLibraryBuilder.php:1000
 msgid "Responsable qui valide la demande"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:670
+msgid ""
+"Faire installer, mettre à jour ou désinstaller un logiciel sur votre poste."
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:676 src/RequestFormLibraryBuilder.php:706
+#: src/RequestFormLibraryBuilder.php:733
+msgid "Logiciel concerné"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:677 src/RequestFormLibraryBuilder.php:707
+msgid "Nom du logiciel et éditeur si vous le connaissez."
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:680
+msgid "Version souhaitée (si connue)"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:682
+msgid "Licence"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:683
+msgid ""
+"Si une licence doit être achetée, le support vous orientera vers la demande "
+"de licence logicielle."
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:686
+msgid "À quoi servira ce logiciel ?"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:687
+msgid ""
+"Un logiciel déjà disponible dans l'entreprise peut répondre au besoin : le "
+"support vous le proposera."
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:690
+msgid ""
+"Choisissez-le parmi vos équipements ; sans réponse, le support retient votre "
+"poste principal."
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:691
+msgid "Quand ?"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:700
+msgid ""
+"Obtenir une licence nouvelle ou supplémentaire, ou renouveler une licence "
+"qui expire. Votre responsable approuve l'achat."
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:710
+msgid "Date d'expiration"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:712
+msgid "Nombre de licences"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:718
+msgid "Responsable qui valide l'achat"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:719
+msgid "La licence n'est commandée qu'après son approbation dans le ticket."
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:726
+msgid "Un logiciel plante, affiche une erreur ou donne un résultat faux."
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:738
+msgid "Recopiez-le tel quel, ou joignez une capture ci-dessous."
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:740
+msgid "Depuis quand ?"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:742
+msgid "Quel changement ?"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:744
+msgid "Comment reproduire le problème ?"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:745
+msgid "Les étapes, dans l'ordre, jusqu'à l'erreur."
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:746
+msgid "Poste ou appareil concerné"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:747
+msgid "Capture d'écran de l'erreur"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:753
+msgid ""
+"Créer un compte nominatif, un compte pour un intervenant externe, un compte "
+"de service ou un compte partagé. Votre responsable approuve la demande ; "
+"pour l'arrivée complète d'une personne (poste, matériel, accès), utilisez "
+"« Arrivée d'un nouveau collaborateur »."
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:760
+msgid "Type de compte"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:766
+msgid "Poste ou service"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:768
+msgid "Société du prestataire"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:770
+msgid "Nom souhaité du compte"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:772
+msgid "Usage du compte"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:773
+msgid ""
+"Un compte partagé ne permet pas de savoir qui a fait quoi : expliquez "
+"pourquoi un compte nominatif ne convient pas."
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:775
+msgid "Responsable du compte"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:776
+msgid "Il répond des usages du compte et de la revue de ses droits."
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:782
+msgid "Le compte sera désactivé automatiquement à cette date."
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:785
+msgid "Responsable qui valide la création"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:786
+msgid "Le compte n'est créé qu'après son approbation dans le ticket."
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:792
+msgid ""
+"Mot de passe oublié, expiré ou peut-être connu d'un tiers : obtenir un "
+"nouveau mot de passe."
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:798
+msgid "Compte utilisateur concerné"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:799
+msgid ""
+"Pour un collègue, le support vérifie son identité avant de lui communiquer "
+"le nouveau mot de passe."
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:800
+msgid "Mot de passe de quoi ?"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:807
+msgid "Ce qui vous fait penser qu'il est connu d'un tiers"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:808
+msgid ""
+"Si vous l'avez saisi sur un site inconnu ou après un e-mail douteux, "
+"signalez aussi l'incident via « Signaler un e-mail suspect ou un incident de "
+"sécurité »."
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:810
+msgid "Comment vous remettre le nouveau mot de passe ?"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:812
+msgid "Numéro de téléphone"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:820
+msgid ""
+"Désactiver ou suspendre un compte : fin de mission, longue absence ou "
+"urgence de sécurité. Pour un départ complet (matériel, messagerie, "
+"fichiers), utilisez « Départ d'un collaborateur »."
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:826
+msgid "Compte à désactiver"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:833
+msgid "Date de retour prévue"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:836
+msgid ""
+"Le compte est désactivé dès réception ; signalez aussi l'incident via "
+"« Signaler un e-mail suspect ou un incident de sécurité »."
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:844
+msgid ""
+"Il suit le ticket et confirme la demande si le support le juge nécessaire."
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:850
+msgid ""
+"Accéder au réseau de l'entreprise depuis l'extérieur, pour vous, un collègue "
+"ou un prestataire. Votre responsable approuve la demande."
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:861
+msgid "Nom et société du prestataire"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:863
+msgid "Adresse e-mail du prestataire"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:864
+msgid "Les informations de connexion lui seront envoyées par le support."
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:866
+msgid "Réseau, serveur ou application à atteindre"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:867
+msgid "L'accès est limité à ce qui est demandé."
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:868
+msgid "Durée d'accès"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:872
+msgid "Depuis quel appareil ?"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:874
+msgid "Pourquoi un appareil non géré par l'entreprise ?"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:875
+msgid ""
+"Un accès depuis un appareil non géré est soumis à des règles particulières "
+"(antivirus, mises à jour, données)."
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:885
+msgid ""
+"Connecter un collaborateur, un visiteur ou un équipement au réseau sans fil."
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:895
+msgid "Appareil à connecter"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:896 src/RequestFormLibraryBuilder.php:927
+msgid ""
+"Choisissez-le parmi vos équipements ; s'il n'y figure pas, décrivez-le dans "
+"les précisions."
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:898
+msgid "Nom et société du visiteur"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:900
+msgid "Nombre de visiteurs"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:906
+msgid "Équipement (type, marque, modèle)"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:908
+msgid "Adresse MAC (si connue)"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:909
+msgid ""
+"Six paires de chiffres ou de lettres de A à F, par exemple A1:B2:C3:D4:E5:F6."
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:912
+msgid "Site ou bâtiment"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:918
+msgid ""
+"Un premier écran, un écran supplémentaire ou le remplacement d'un écran "
+"défectueux."
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:924 src/RequestFormLibraryBuilder.php:950
+#: src/RequestFormLibraryBuilder.php:984
+msgid "Motif de la demande"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:926
+msgid "Écran à remplacer"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:929
+msgid "Pourquoi un écran supplémentaire ?"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:931
+msgid "Nombre d'écrans"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:933
+msgid "Taille"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:935
+msgid "Taille ou modèle souhaité"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:937
+msgid "Poste auquel connecter l'écran"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:943
+msgid ""
+"Un premier poste, le remplacement d'un poste existant ou un poste "
+"supplémentaire. Votre responsable approuve la demande."
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:952
+msgid "Poste actuel à remplacer"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:954 src/RequestFormLibraryBuilder.php:988
+msgid "Pourquoi le remplacer ?"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:957
+msgid "Données à transférer depuis l'ancien poste ?"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:960
+msgid "Pourquoi un poste supplémentaire ?"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:964
+msgid "Quels logiciels exigent un poste performant ?"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:966
+msgid "Accessoires"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:969
+msgid "Comptez deux à trois semaines pour la commande et la préparation."
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:975
+msgid ""
+"Un smartphone, un téléphone simple ou une ligne seule, en premier équipement "
+"ou en remplacement. Votre responsable approuve la demande."
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:982
+msgid "Type d'appareil souhaité"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:986
+msgid "Appareil actuel à remplacer"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:989
+msgid ""
+"Appareil perdu ou volé : signalez-le aussi via « Signaler un e-mail suspect "
+"ou un incident de sécurité », la ligne et les données doivent être bloquées."
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:992
+msgid "Conserver le numéro actuel ?"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:995
+msgid "Usages prévus"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:998
+msgid "Pays concernés"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:1007
+msgid ""
+"Une boîte mail nominative, un alias, une boîte partagée pour une équipe ou "
+"une liste de diffusion."
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:1015
+msgid "Adresse souhaitée"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:1016
+msgid ""
+"Sans espace ; la partie avant le @ suffit, par exemple « comptabilite »."
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:1020
+msgid "Membres (noms ou adresses)"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:1022
+msgid "Responsable de la boîte ou de la liste"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:1023
+msgid "Il valide les ajouts et retraits de membres."
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:1025
+msgid "Les membres peuvent-ils envoyer au nom de la boîte ?"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:1028
+msgid "La liste reçoit-elle des messages de l'extérieur ?"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:1036
+msgid ""
+"Rejoindre ou créer un espace d'équipe (documents partagés, canal de "
+"discussion), ou en retirer un accès. Le responsable de l'espace approuve la "
+"demande."
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:1045
+msgid "Nom de l'espace, de l'équipe ou du projet"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:1053
+msgid "Des personnes extérieures à l'entreprise y participeront-elles ?"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:1056
+msgid "Qui, et quels documents partagerez-vous avec elles ?"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:1060
+msgid "Responsable de l'espace (approbateur)"
+msgstr ""
+
+#: src/RequestFormLibraryBuilder.php:1061
+msgid "Pour un nouvel espace, la personne qui en sera responsable."
 msgstr ""
 
 #: src/SlaBuilder.php:120
@@ -7768,41 +8485,41 @@ msgstr ""
 msgid "Calendrier du niveau de service « %s »"
 msgstr ""
 
-#: src/SlaBuilder.php:157 src/SlaBuilder.php:425
+#: src/SlaBuilder.php:158 src/SlaBuilder.php:426
 #, php-format
 msgid "Prise en charge - %s"
 msgstr ""
 
-#: src/SlaBuilder.php:158 src/SlaBuilder.php:426
+#: src/SlaBuilder.php:159 src/SlaBuilder.php:427
 #, php-format
 msgid "Résolution - %s"
 msgstr ""
 
-#: src/SlaBuilder.php:161 src/SlaBuilder.php:432
+#: src/SlaBuilder.php:162 src/SlaBuilder.php:433
 #, php-format
 msgid "OLA prise en charge - %s"
 msgstr ""
 
-#: src/SlaBuilder.php:162 src/SlaBuilder.php:433
+#: src/SlaBuilder.php:163 src/SlaBuilder.php:434
 #, php-format
 msgid "OLA résolution - %s"
 msgstr ""
 
-#: src/SlaBuilder.php:189
+#: src/SlaBuilder.php:190
 msgid "Aucun (24h/24, 7j/7)"
 msgstr ""
 
-#: src/SlaBuilder.php:249
+#: src/SlaBuilder.php:250
 #, php-format
 msgid "SLA - %s"
 msgstr ""
 
-#: src/SlaBuilder.php:486
+#: src/SlaBuilder.php:487
 #, php-format
 msgid "Escalade - %s"
 msgstr ""
 
-#: src/SlaBuilder.php:497
+#: src/SlaBuilder.php:498
 #, php-format
 msgid "Escalade N3 - %s"
 msgstr ""
@@ -7813,15 +8530,6 @@ msgstr ""
 
 #: src/SocialMediaPostFormBuilder.php:199
 msgid "Date de publication souhaitée"
-msgstr ""
-
-#: src/SoftwareBugFormBuilder.php:216 src/SoftwareInstallFormBuilder.php:180
-#: src/SoftwareLicenseFormBuilder.php:178
-msgid "Logiciel concerné"
-msgstr ""
-
-#: src/SoftwareBugFormBuilder.php:252
-msgid "Capture d'écran de l'erreur"
 msgstr ""
 
 #: src/StaffMovementFormBuilder.php:202
@@ -7850,10 +8558,6 @@ msgstr ""
 
 #: src/UsageTabs.php:49
 msgid "Importer des tickets"
-msgstr ""
-
-#: src/UserAccountCreationFormBuilder.php:198
-msgid "Poste ou service"
 msgstr ""
 
 #: src/VehicleIncidentFormBuilder.php:308
@@ -7888,492 +8592,10 @@ msgstr ""
 msgid "Type de dysfonctionnement"
 msgstr ""
 
-#: src/VpnAccessFormBuilder.php:204
-msgid "Durée d'accès"
-msgstr ""
-
 #: src/WebsiteUpdateFormBuilder.php:184
 msgid "Page ou section concernée"
 msgstr ""
 
 #: src/WebsiteUpdateFormBuilder.php:193
 msgid "Type de modification"
-msgstr ""
-
-#: front/wizard.php:1072
-#, php-format
-msgid ""
-"Gestion des changements prête (%d élément(s) créé(s) : groupe CAB, "
-"catégories, modèles et règle d'approbation). Ajoutez les membres du CAB dans "
-"Administration > Groupes."
-msgstr ""
-
-#: src/DeploymentRights.php:67
-msgid "Gérer les règles métier pour les changements"
-msgstr ""
-
-#: src/DeploymentRights.php:69
-msgid ""
-"nécessaire à la gestion des changements (étape 12 : groupe CAB, changements "
-"standard et approbation des changements normaux)"
-msgstr ""
-
-#: templates/wizard.html.twig
-msgid "Administration > Groupes"
-msgstr ""
-
-#: templates/wizard.html.twig
-msgid "Approbation du CAB"
-msgstr ""
-
-#: templates/wizard.html.twig
-msgid ""
-"Au quotidien, tout se passe dans Assistance > Changements : choisissez la "
-"catégorie du changement, le modèle se remplit, et une demande d'approbation "
-"part au groupe CAB pour un changement normal ou urgent. La règle reste "
-"modifiable dans Administration > Règles > Règles métier pour les changements."
-msgstr ""
-
-#: templates/wizard.html.twig
-msgid ""
-"Catégorie et modèle : analyse d'impact, plan de déploiement et plan de "
-"retour arrière obligatoires."
-msgstr ""
-
-#: templates/wizard.html.twig
-msgid ""
-"Catégorie et modèle allégé : description et plan de retour arrière "
-"obligatoires."
-msgstr ""
-
-#: templates/wizard.html.twig
-msgid "Changement normal"
-msgstr ""
-
-#: templates/wizard.html.twig
-msgid "Changement standard (pré-approuvé)"
-msgstr ""
-
-#: templates/wizard.html.twig
-msgid "Changement urgent"
-msgstr ""
-
-#: templates/wizard.html.twig
-msgid ""
-"Créé vide : ajoutez-y les personnes qui décident des changements ; un seul "
-"membre suffit pour répondre au nom du groupe."
-msgstr ""
-
-#: templates/wizard.html.twig
-msgid ""
-"Gestion des changements : groupe CAB, approbation des changements normaux et "
-"changements standard pré-approuvés"
-msgstr ""
-
-#: templates/wizard.html.twig
-msgid "Groupe CAB"
-msgstr ""
-
-#: templates/wizard.html.twig
-msgid "Sans approbation"
-msgstr ""
-
-#: templates/wizard.html.twig
-msgid ""
-"Trois sortes de changements, comme le recommande ITIL : les changements "
-"normaux et urgents doivent être approuvés par le comité des changements "
-"(CAB) avant d'être réalisés ; les changements standard (courants, à faible "
-"risque, procédure connue) sont approuvés une fois pour toutes et se "
-"réalisent directement."
-msgstr ""
-
-#: templates/wizard.html.twig
-msgid ""
-"Un petit catalogue de sous-catégories, chacune avec un modèle qui pré-"
-"remplit le titre, la description et les plans :"
-msgstr ""
-
-#: templates/wizard.html.twig
-msgid ""
-"Votre profil ne peut pas modifier les règles métier pour les changements : "
-"cette option sera ignorée."
-msgstr ""
-
-#: front/audit.php:59
-msgid "Nouvelle valeur adoptée : elle devient la référence du Blueprint."
-msgstr ""
-
-#: front/audit.php:61
-msgid ""
-"Cet écart ne peut pas être adopté ici : reportez la valeur dans l'assistant."
-msgstr ""
-
-#: src/Audit/BlueprintDrift.php:71
-msgid "Règles d'affectation des SLA"
-msgstr ""
-
-#: src/Audit/BlueprintDrift.php:375
-msgid "Active"
-msgstr ""
-
-#: src/Audit/BlueprintDrift.php:386
-#, php-format
-msgid "Niveau de service introuvable (#%d)"
-msgstr ""
-
-#: src/Audit/Checks/BlueprintDriftCheck.php:60
-#, php-format
-msgid ""
-"%d écart détecté (SLA, calendrier, catégories, statuts ou règles modifiés à "
-"la main)."
-msgid_plural ""
-"%d écarts détectés (SLA, calendrier, catégories, statuts ou règles modifiés "
-"à la main)."
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/ConfigSettings.php:132
-msgid "Éléments surveillés enregistrés."
-msgstr ""
-
-#: templates/audit/_blueprint_drift.html.twig
-msgid "Actions"
-msgstr ""
-
-#: templates/audit/_blueprint_drift.html.twig
-msgid "Adopter"
-msgstr ""
-
-#: templates/audit/_blueprint_drift.html.twig
-msgid "Choisir les éléments surveillés"
-msgstr ""
-
-#: templates/audit/_blueprint_drift.html.twig
-msgid ""
-"Compare les SLA, le calendrier, les catégories de tickets, les statuts et "
-"les règles d'affectation des SLA créés par le plugin à ce qu'ils sont "
-"aujourd'hui dans GLPI. Cette vérification ne modifie rien."
-msgstr ""
-
-#: templates/audit/_blueprint_drift.html.twig
-msgid "Garder la valeur de GLPI comme nouvelle référence du Blueprint"
-msgstr ""
-
-#: templates/audit/_blueprint_drift.html.twig
-msgid ""
-"Modification voulue : « Adopter » garde la valeur de GLPI comme référence "
-"(délais des SLA et OLA), sinon reportez-la dans l'assistant. Modification "
-"accidentelle : réappliquez le Blueprint. Un élément ajouté à la main n'est "
-"jamais supprimé ; une règle désactivée se réactive depuis sa fiche."
-msgstr ""
-
-#: templates/audit/_blueprint_drift.html.twig
-msgid "Ouvrir dans GLPI"
-msgstr ""
-
-#: templates/audit/_blueprint_drift.html.twig
-msgid "Remettre la valeur du Blueprint, après aperçu et confirmation"
-msgstr ""
-
-#: templates/audit/_blueprint_drift.html.twig
-msgid "Réappliquer"
-msgstr ""
-
-#: templates/config.html.twig
-msgid ""
-"Choisissez ce que l'audit compare au dernier Blueprint appliqué. La "
-"comparaison a lieu à chaque audit : à l'ouverture de la page d'audit, lors "
-"de la veille des constats critiques et avec le rapport périodique ci-"
-"dessous, dont elle suit la fréquence. Elle ne modifie rien."
-msgstr ""
-
-msgid "Le numéro ou la référence tels qu'ils apparaissent dans l'application (au moins un chiffre)."
-msgstr ""
-
-msgid "Accessoires"
-msgstr ""
-
-msgid "Accéder au réseau de l'entreprise depuis l'extérieur, pour vous, un collègue ou un prestataire. Votre responsable approuve la demande."
-msgstr ""
-
-msgid "Adresse MAC (si connue)"
-msgstr ""
-
-msgid "Adresse e-mail du prestataire"
-msgstr ""
-
-msgid "Adresse souhaitée"
-msgstr ""
-
-msgid "Appareil actuel à remplacer"
-msgstr ""
-
-msgid "Appareil perdu ou volé : signalez-le aussi via « Signaler un e-mail suspect ou un incident de sécurité », la ligne et les données doivent être bloquées."
-msgstr ""
-
-msgid "Appareil à connecter"
-msgstr ""
-
-msgid "Ce qui vous fait penser qu'il est connu d'un tiers"
-msgstr ""
-
-msgid "Choisissez-le parmi vos équipements ; s'il n'y figure pas, décrivez-le dans les précisions."
-msgstr ""
-
-msgid "Choisissez-le parmi vos équipements ; sans réponse, le support retient votre poste principal."
-msgstr ""
-
-msgid "Comment reproduire le problème ?"
-msgstr ""
-
-msgid "Comment vous remettre le nouveau mot de passe ?"
-msgstr ""
-
-msgid "Compte à désactiver"
-msgstr ""
-
-msgid "Comptez deux à trois semaines pour la commande et la préparation."
-msgstr ""
-
-msgid "Connecter un collaborateur, un visiteur ou un équipement au réseau sans fil."
-msgstr ""
-
-msgid "Conserver le numéro actuel ?"
-msgstr ""
-
-msgid "Créer un compte nominatif, un compte pour un intervenant externe, un compte de service ou un compte partagé. Votre responsable approuve la demande ; pour l'arrivée complète d'une personne (poste, matériel, accès), utilisez « Arrivée d'un nouveau collaborateur »."
-msgstr ""
-
-msgid "Date d'expiration"
-msgstr ""
-
-msgid "Date de retour prévue"
-msgstr ""
-
-msgid "Depuis quand ?"
-msgstr ""
-
-msgid "Depuis quel appareil ?"
-msgstr ""
-
-msgid "Des personnes extérieures à l'entreprise y participeront-elles ?"
-msgstr ""
-
-msgid "Données à transférer depuis l'ancien poste ?"
-msgstr ""
-
-msgid "Désactiver ou suspendre un compte : fin de mission, longue absence ou urgence de sécurité. Pour un départ complet (matériel, messagerie, fichiers), utilisez « Départ d'un collaborateur »."
-msgstr ""
-
-msgid "Faire installer, mettre à jour ou désinstaller un logiciel sur votre poste."
-msgstr ""
-
-msgid "Il répond des usages du compte et de la revue de ses droits."
-msgstr ""
-
-msgid "Il suit le ticket et confirme la demande si le support le juge nécessaire."
-msgstr ""
-
-msgid "Il valide les ajouts et retraits de membres."
-msgstr ""
-
-msgid "L'accès est limité à ce qui est demandé."
-msgstr ""
-
-msgid "La licence n'est commandée qu'après son approbation dans le ticket."
-msgstr ""
-
-msgid "La liste reçoit-elle des messages de l'extérieur ?"
-msgstr ""
-
-msgid "Le compte est désactivé dès réception ; signalez aussi l'incident via « Signaler un e-mail suspect ou un incident de sécurité »."
-msgstr ""
-
-msgid "Le compte n'est créé qu'après son approbation dans le ticket."
-msgstr ""
-
-msgid "Le compte sera désactivé automatiquement à cette date."
-msgstr ""
-
-msgid "Les informations de connexion lui seront envoyées par le support."
-msgstr ""
-
-msgid "Les membres peuvent-ils envoyer au nom de la boîte ?"
-msgstr ""
-
-msgid "Les étapes, dans l'ordre, jusqu'à l'erreur."
-msgstr ""
-
-msgid "Licence"
-msgstr ""
-
-msgid "Membres (noms ou adresses)"
-msgstr ""
-
-msgid "Mot de passe de quoi ?"
-msgstr ""
-
-msgid "Mot de passe oublié, expiré ou peut-être connu d'un tiers : obtenir un nouveau mot de passe."
-msgstr ""
-
-msgid "Nom de l'espace, de l'équipe ou du projet"
-msgstr ""
-
-msgid "Nom du logiciel et éditeur si vous le connaissez."
-msgstr ""
-
-msgid "Nom et société du prestataire"
-msgstr ""
-
-msgid "Nom et société du visiteur"
-msgstr ""
-
-msgid "Nom souhaité du compte"
-msgstr ""
-
-msgid "Nombre d'écrans"
-msgstr ""
-
-msgid "Nombre de licences"
-msgstr ""
-
-msgid "Nombre de visiteurs"
-msgstr ""
-
-msgid "Numéro de téléphone"
-msgstr ""
-
-msgid "Obtenir une licence nouvelle ou supplémentaire, ou renouveler une licence qui expire. Votre responsable approuve l'achat."
-msgstr ""
-
-msgid "Pays concernés"
-msgstr ""
-
-msgid "Poste auquel connecter l'écran"
-msgstr ""
-
-msgid "Poste ou appareil concerné"
-msgstr ""
-
-msgid "Pour un collègue, le support vérifie son identité avant de lui communiquer le nouveau mot de passe."
-msgstr ""
-
-msgid "Pour un nouvel espace, la personne qui en sera responsable."
-msgstr ""
-
-msgid "Pourquoi le remplacer ?"
-msgstr ""
-
-msgid "Pourquoi un appareil non géré par l'entreprise ?"
-msgstr ""
-
-msgid "Pourquoi un poste supplémentaire ?"
-msgstr ""
-
-msgid "Pourquoi un écran supplémentaire ?"
-msgstr ""
-
-msgid "Quand ?"
-msgstr ""
-
-msgid "Quel changement ?"
-msgstr ""
-
-msgid "Quels logiciels exigent un poste performant ?"
-msgstr ""
-
-msgid "Qui, et quels documents partagerez-vous avec elles ?"
-msgstr ""
-
-msgid "Recopiez-le tel quel, ou joignez une capture ci-dessous."
-msgstr ""
-
-msgid "Rejoindre ou créer un espace d'équipe (documents partagés, canal de discussion), ou en retirer un accès. Le responsable de l'espace approuve la demande."
-msgstr ""
-
-msgid "Responsable de l'espace (approbateur)"
-msgstr ""
-
-msgid "Responsable de la boîte ou de la liste"
-msgstr ""
-
-msgid "Responsable du compte"
-msgstr ""
-
-msgid "Responsable qui valide l'achat"
-msgstr ""
-
-msgid "Responsable qui valide la création"
-msgstr ""
-
-msgid "Réseau, serveur ou application à atteindre"
-msgstr ""
-
-msgid "Sans espace ; la partie avant le @ suffit, par exemple « comptabilite »."
-msgstr ""
-
-msgid "Si une licence doit être achetée, le support vous orientera vers la demande de licence logicielle."
-msgstr ""
-
-msgid "Si vous l'avez saisi sur un site inconnu ou après un e-mail douteux, signalez aussi l'incident via « Signaler un e-mail suspect ou un incident de sécurité »."
-msgstr ""
-
-msgid "Site ou bâtiment"
-msgstr ""
-
-msgid "Six paires de chiffres ou de lettres de A à F, par exemple A1:B2:C3:D4:E5:F6."
-msgstr ""
-
-msgid "Société du prestataire"
-msgstr ""
-
-msgid "Taille"
-msgstr ""
-
-msgid "Taille ou modèle souhaité"
-msgstr ""
-
-msgid "Type de compte"
-msgstr ""
-
-msgid "Un accès depuis un appareil non géré est soumis à des règles particulières (antivirus, mises à jour, données)."
-msgstr ""
-
-msgid "Un compte partagé ne permet pas de savoir qui a fait quoi : expliquez pourquoi un compte nominatif ne convient pas."
-msgstr ""
-
-msgid "Un logiciel déjà disponible dans l'entreprise peut répondre au besoin : le support vous le proposera."
-msgstr ""
-
-msgid "Un logiciel plante, affiche une erreur ou donne un résultat faux."
-msgstr ""
-
-msgid "Un premier poste, le remplacement d'un poste existant ou un poste supplémentaire. Votre responsable approuve la demande."
-msgstr ""
-
-msgid "Un premier écran, un écran supplémentaire ou le remplacement d'un écran défectueux."
-msgstr ""
-
-msgid "Un smartphone, un téléphone simple ou une ligne seule, en premier équipement ou en remplacement. Votre responsable approuve la demande."
-msgstr ""
-
-msgid "Une boîte mail nominative, un alias, une boîte partagée pour une équipe ou une liste de diffusion."
-msgstr ""
-
-msgid "Usage du compte"
-msgstr ""
-
-msgid "Usages prévus"
-msgstr ""
-
-msgid "Version souhaitée (si connue)"
-msgstr ""
-
-msgid "À quoi servira ce logiciel ?"
-msgstr ""
-
-msgid "Écran à remplacer"
-msgstr ""
-
-msgid "Équipement (type, marque, modèle)"
 msgstr ""

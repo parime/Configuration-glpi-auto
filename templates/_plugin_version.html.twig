@@ -13,37 +13,80 @@
  # -------------------------------------------------------------------------
  #}
 
-{# Encadré « Version du plugin » (charte, section 9 bis), en tête de l'onglet Général de la page de
-   configuration (issue #495, auparavant en tête de l'assistant). plugin_version : {installed,
-   latest, update_available}, latest valant null quand la vérification est désactivée (action automatique
-   « checkupdate » de GLPI) ou que GitHub ne répond pas (Config::getLatestGithubVersion()). #}
+{# Encadré « Version du plugin » (charte section 9 bis), en tête de l'onglet Général de la page de
+   configuration (ConfigSettings::view(), issue #498). Reçoit le tableau de
+   PluginVersion::status() :
+   {% include '@configurationglpiauto/_plugin_version.html.twig' with {plugin_version: plugin_version} %} #}
 {% set pv = plugin_version %}
+{% set reasons = {
+   'disabled':         __('la vérification est désactivée dans les réglages ci-dessous', 'configurationglpiauto'),
+   'unreachable':      __('GitHub est injoignable depuis le serveur GLPI (pas d\'accès à Internet, proxy ou pare-feu)', 'configurationglpiauto'),
+   'rate_limited':     __('la limite de requêtes de GitHub est atteinte, un nouvel essai sera fait d\'ici une heure', 'configurationglpiauto'),
+   'timeout':          __('GitHub n\'a pas répondu dans les 3 secondes', 'configurationglpiauto'),
+   'no_release':       __('aucune version n\'est encore publiée sur GitHub', 'configurationglpiauto'),
+   'invalid_response': __('la réponse de GitHub est illisible', 'configurationglpiauto'),
+} %}
 <div class="card card-sm mb-3" id="configurationglpiauto-plugin-version">
    <div class="card-body d-flex align-items-start gap-3">
-      <i class="ti ti-brand-github fs-1 text-muted" aria-hidden="true"></i>
+      <i class="ti ti-brand-github fs-1 text-muted"></i>
       <div class="flex-fill">
          <div class="fw-bold mb-1">{{ __('Version du plugin', 'configurationglpiauto') }}</div>
          <div class="d-flex flex-wrap align-items-center gap-2">
             <span class="text-muted small">{{ __('Version installée', 'configurationglpiauto') }}</span>
-            <span class="badge bg-blue-subtle text-blue-emphasis"><i class="ti ti-package me-1"></i>v{{ pv.installed }}</span>
+            <span class="badge bg-blue-lt"><i class="ti ti-package me-1"></i>v{{ pv.installed }}</span>
             {% if pv.latest %}
                <span class="text-muted small">{{ __('Dernière version sur GitHub', 'configurationglpiauto') }}</span>
-               <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-tag me-1"></i>v{{ pv.latest }}</span>
-               {% if pv.update_available %}
-                  {% include '@configurationglpiauto/_badge.html.twig' with {kind: 'warning', label: __('Mise à jour disponible', 'configurationglpiauto')} %}
-                  <a href="https://github.com/parime/Configuration-glpi-auto/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-secondary">
-                     <i class="ti ti-notes me-1"></i>{{ __('Notes de version', 'configurationglpiauto') }}
-                  </a>
-               {% else %}
-                  {% include '@configurationglpiauto/_badge.html.twig' with {kind: 'ok', label: __('À jour', 'configurationglpiauto')} %}
-               {% endif %}
+               <span class="badge bg-secondary-lt"><i class="ti ti-tag me-1"></i>v{{ pv.latest }}</span>
+            {% endif %}
+
+            {% if pv.state == 'up_to_date' %}
+               {% include '@configurationglpiauto/_badge.html.twig' with {kind: 'ok', label: __('À jour', 'configurationglpiauto')} %}
+            {% elseif pv.state == 'update_available' %}
+               {% include '@configurationglpiauto/_badge.html.twig' with {
+                  kind: 'warning',
+                  label: __('Mise à jour disponible : %s', 'configurationglpiauto')|format('v' ~ pv.latest),
+               } %}
             {% else %}
                {% include '@configurationglpiauto/_badge.html.twig' with {kind: 'neutral', label: __('Dernière version inconnue', 'configurationglpiauto')} %}
             {% endif %}
          </div>
-         {% if not pv.latest %}
+
+         {% if pv.state == 'update_available' %}
+            <div class="mt-2 d-flex flex-wrap gap-2">
+               <a href="{{ pv.release_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-secondary">
+                  <i class="ti ti-notes me-1"></i>{{ __('Notes de version', 'configurationglpiauto') }}
+               </a>
+               {% if pv.download_url %}
+                  <a href="{{ pv.download_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-secondary">
+                     <i class="ti ti-download me-1"></i>{{ __('Télécharger l\'archive', 'configurationglpiauto') }}
+                  </a>
+               {% endif %}
+            </div>
+         {% endif %}
+
+         {% if pv.reason %}
             <div class="text-muted small mt-2">
-               <i class="ti ti-info-circle me-1"></i>{{ __('La dernière version n\'est lue sur GitHub que si l\'action automatique « checkupdate » de GLPI est activée (Configuration > Actions automatiques) et que le serveur GLPI peut joindre github.com.', 'configurationglpiauto') }}
+               <i class="ti ti-info-circle me-1"></i>
+               {% if pv.stale %}
+                  {{ __('La dernière vérification a échoué : %s.', 'configurationglpiauto')|format(reasons[pv.reason] ?? pv.reason) }}
+                  {{ __('Résultat de la dernière vérification réussie (%s) affiché.', 'configurationglpiauto')|format(pv.last_success|formatted_datetime) }}
+               {% else %}
+                  {{ __('Raison : %s.', 'configurationglpiauto')|format(reasons[pv.reason] ?? pv.reason) }}
+                  {% if pv.reason != 'disabled' %}
+                     {% if pv.last_success %}
+                        {{ __('Dernière vérification réussie : %s.', 'configurationglpiauto')|format(pv.last_success|formatted_datetime) }}
+                     {% else %}
+                        {{ __('Aucune vérification réussie pour l\'instant.', 'configurationglpiauto') }}
+                     {% endif %}
+                  {% endif %}
+               {% endif %}
+               {% if pv.reason != 'disabled' %}
+                  <a href="{{ pv.release_url }}" target="_blank" rel="noopener noreferrer">{{ __('Voir les versions sur GitHub', 'configurationglpiauto') }}</a>
+               {% endif %}
+            </div>
+         {% elseif pv.checked_at %}
+            <div class="text-muted small mt-2">
+               <i class="ti ti-clock me-1"></i>{{ __('Dernière vérification : %s (nouvelle vérification toutes les 12 heures).', 'configurationglpiauto')|format(pv.checked_at|formatted_datetime) }}
             </div>
          {% endif %}
       </div>

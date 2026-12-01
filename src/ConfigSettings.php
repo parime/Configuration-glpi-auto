@@ -82,7 +82,7 @@ final class ConfigSettings
     {
         return isset($post['save_park']) || isset($post['save_report'])
             || isset($post['save_eol']) || isset($post['suggest_eol']) || isset($post['import_eol'])
-            || isset($post['save_drift']);
+            || isset($post['save_drift']) || isset($post['save_version_check']);
     }
 
     /**
@@ -109,6 +109,20 @@ final class ConfigSettings
     public static function save(array $post, array $files): string
     {
         $config = Config::getConfig();
+
+        // Issue #498 : vérification des nouvelles versions sur GitHub (encadré « Version du plugin »),
+        // à désactiver sur un serveur sans accès à Internet.
+        if (isset($post['save_version_check'])) {
+            $config->update([
+                'id'            => $config->getID(),
+                'version_check' => empty($post['version_check']) ? 0 : 1,
+            ]);
+            Session::addMessageAfterRedirect(
+                __('Vérification des nouvelles versions enregistrée.', 'configurationglpiauto')
+            );
+
+            return self::TAB_GENERAL;
+        }
 
         // Issue #306 : délais des contrôles du parc (jours, 0 = contrôle désactivé).
         if (isset($post['save_park'])) {
@@ -218,19 +232,24 @@ final class ConfigSettings
         foreach (self::tabs() as $key => [$label, $icon]) {
             $tabs[] = ['key' => $key, 'label' => $label, 'icon' => $icon, 'url' => self::url($key), 'active' => $key === $tab];
         }
-        // Lue sur GitHub seulement pour l'onglet Général, qui l'affiche (cache de 24 h).
-        $latest = $tab === self::TAB_GENERAL ? Config::getLatestGithubVersion() : null;
+        // Issue #498 : composant commun « Version du plugin » (parime/glpi-plugin-template#12), lu
+        // seulement pour l'onglet Général qui l'affiche (cache de 12 h, délai de 3 s).
+        $versionCheck = !empty($config->fields['version_check']);
+        $version = $tab === self::TAB_GENERAL
+            ? (new PluginVersion(
+                'configurationglpiauto',
+                'parime/Configuration-glpi-auto',
+                PLUGIN_CONFIGURATIONGLPIAUTO_VERSION
+            ))->status($versionCheck)
+            : null;
 
         return [
             'tab'      => $tab,
             'tabs'     => $tabs,
             'action'   => FrontUrl::get('config.php'),
             'can_edit' => self::canEdit(),
-            'version'  => [
-                'installed'        => PLUGIN_CONFIGURATIONGLPIAUTO_VERSION,
-                'latest'           => $latest,
-                'update_available' => $latest !== null && version_compare(PLUGIN_CONFIGURATIONGLPIAUTO_VERSION, $latest, '<'),
-            ],
+            'version'  => $version,
+            'version_check' => $versionCheck,
             'links'    => [
                 // Liste des profils GLPI (onglet « Configuration GLPI Auto » de chaque profil).
                 'rights'        => \Toolbox::getItemTypeSearchURL(\Profile::class),
