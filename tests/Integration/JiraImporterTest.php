@@ -126,6 +126,8 @@ final class JiraImporterTest extends TestCase
     public function testPreviewThenImportThenReimportWithoutDuplicates(): void
     {
         $alex = $this->user('Alex', 'Phpunitimport');
+        // Technicien attribué : GLPI 11.0.x exige qu'il puisse se voir attribuer des tickets (#531).
+        SessionRights::grantActiveProfile($alex);
         $camille = $this->user('Camille', 'Phpunitimport', 'camille.' . $this->prefix . '@exemple.invalid');
         $issues = JiraCsvParser::parse($this->csv())['issues'];
         $importer = new JiraImporter();
