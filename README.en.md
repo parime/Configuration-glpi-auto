@@ -1,5 +1,11 @@
 # Configuration GLPI Auto
 
+[![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=parime_Configuration-glpi-auto&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=parime_Configuration-glpi-auto)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=parime_Configuration-glpi-auto&metric=coverage)](https://sonarcloud.io/summary/new_code?id=parime_Configuration-glpi-auto)
+[![Reliability](https://sonarcloud.io/api/project_badges/measure?project=parime_Configuration-glpi-auto&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=parime_Configuration-glpi-auto)
+[![Security](https://sonarcloud.io/api/project_badges/measure?project=parime_Configuration-glpi-auto&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=parime_Configuration-glpi-auto)
+[![Maintainability](https://sonarcloud.io/api/project_badges/measure?project=parime_Configuration-glpi-auto&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=parime_Configuration-glpi-auto)
+
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![PHP Version: 8.2+](https://img.shields.io/badge/PHP-8.2%2B-8892B0.svg)](https://php.net)
 [![GLPI Version: 11 & 12](https://img.shields.io/badge/GLPI-11%20%7C%2012-FF6B6B.svg)](https://glpi-project.org)
