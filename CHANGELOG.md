@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **CI : analyse SonarQube Cloud** (parime/glpi-plugin-security#62) : fiabilité, sécurité,
+  maintenabilité et couverture des tests unitaires, réglages dans `sonar-project.properties`,
+  badges qualité dans les README.
+
 ## [1.38.0] - 2026-12-02
 
 - Publiée dans le catalogue de la marketplace GLPI (`configurationglpiauto.xml`).
