@@ -15,6 +15,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   maintenabilité et couverture des tests unitaires, réglages dans `sonar-project.properties`,
   badges qualité dans les README.
 
+### Fixed
+
+- **CI de nouveau verte avec GLPI 11.0.x** (#531). PHPStan 2.4 signalait à tort le type de retour
+  de la détection de GRC Manager (plugin absent de l'analyse) : exception commentée. Les tests
+  suivent deux durcissements de GLPI 11.0.x : un technicien n'est attribué à un ticket que s'il
+  peut se voir attribuer des tickets dans l'entité (glpi-project/glpi#26375), et la réponse à une
+  question « Objet GLPI » d'un formulaire doit figurer parmi les objets visibles par l'utilisateur
+  (glpi-project/glpi#26639). Aucun changement du plugin : à l'import CSV ou Jira, un technicien
+  sans ce droit n'est plus attribué (règle de GLPI) ; les tâches planifiées, elles, ne sont pas
+  filtrées par GLPI et le plugin n'y crée aucun ticket.
+
 ## [1.38.0] - 2026-12-02
 
 - Publiée dans le catalogue de la marketplace GLPI (`configurationglpiauto.xml`).

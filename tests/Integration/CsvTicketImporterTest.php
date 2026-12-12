@@ -127,6 +127,8 @@ final class CsvTicketImporterTest extends TestCase
     {
         $p = $this->prefix;
         $alex = $this->add(User::class, ['name' => 'alex.phpunitcsv' . random_int(1000, 9999), 'firstname' => 'Alex', 'realname' => 'Phpunitcsv']);
+        // Technicien attribué : GLPI 11.0.x exige qu'il puisse se voir attribuer des tickets (#531).
+        SessionRights::grantActiveProfile($alex);
         $camille = $this->add(User::class, ['name' => 'camille.phpunitcsv' . random_int(1000, 9999), 'firstname' => 'Camille', 'realname' => 'Phpunitcsv']);
         (new UserEmail())->add(['users_id' => $camille, 'email' => "camille.$p@exemple.invalid"]);
         $category = $this->add(ITILCategory::class, ['name' => "Imprimantes $p", 'entities_id' => 0, 'is_recursive' => 1]);

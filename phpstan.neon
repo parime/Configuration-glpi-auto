@@ -111,6 +111,14 @@ parameters:
                 - src/GrcmanagerPeriodicReviewBuilder.php
                 - src/GrcmanagerRiskCatalogBuilder.php
         -
+            # Même cause (issue #531) : class_exists() vu toujours faux, PHPStan en déduit que
+            # reviewClass() ne renvoie jamais de nom de classe et demande de retirer `string` du type
+            # de retour. Faux à l'exécution dès que GRC Manager est installé. reportUnmatched: false :
+            # selon la version de PHPStan et du cœur analysé, l'erreur n'est pas toujours émise.
+            identifier: return.unusedType
+            path: src/GrcmanagerPeriodicReviewBuilder.php
+            reportUnmatched: false
+        -
             # LocationBuilder/RuleRightBuilder : `is_array($node['children'] ?? null)` reste une
             # garde légitime avant de descendre récursivement dans un arbre reconstruit depuis
             # `Config::getEntityTree()` (JSON stocké en base, potentiellement écrit par une version

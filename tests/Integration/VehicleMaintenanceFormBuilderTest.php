@@ -139,6 +139,8 @@ final class VehicleMaintenanceFormBuilderTest extends TestCase
         $answers = $provider->getAnswers($rawPostAnswers);
 
         $handler = AnswersHandler::getInstance();
+        // Droits du type d'objet créé par le test, relus comme après une reconnexion (#531).
+        SessionRights::reload();
         $validation = $handler->validateAnswers($form, $answers);
         $this->assertTrue(
             $validation->isValid(),
