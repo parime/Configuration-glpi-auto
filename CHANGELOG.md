@@ -37,6 +37,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- **Contrôles de sécurité communs v1.15.0** : règles Semgrep sur les exports CSV (formules
+  neutralisées) et sur la liste d'adresses autorisées de GLPI pour les appels HTTP sortants ;
+  analyse SonarQube Cloud par le même workflow commun ; `sonar-project.properties` exclu de
+  l'archive publiée.
 - **Journal CSV des imports protégé contre l'injection de formules** : le journal téléchargeable
   des imports CSV et Jira reprend des données importées. Toute cellule qui commence par `=`, `+`,
   `-`, `@`, une tabulation ou un retour chariot est désormais préfixée d'une apostrophe (règle

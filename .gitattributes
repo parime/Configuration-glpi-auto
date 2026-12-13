@@ -38,3 +38,4 @@
 /phpstan.glpi12.neon export-ignore
 /phpunit.xml export-ignore
 /.glpi-security-exceptions export-ignore
+/sonar-project.properties export-ignore
