@@ -31,7 +31,11 @@ require_once __DIR__ . '/../../src/Compat/Http.php';
  */
 final class HttpAllowlistTest extends TestCase
 {
-    private const REFUSED = 'https://allowlist.example.test:8443/x';
+    /** Refusée par la liste par défaut (protocole hors liste). */
+    private const REFUSED = 'ftp://allowlist.example.test/x';
+
+    /** Liste restreinte d'un administrateur fictif. */
+    private const ONLY = ['#^https://only\.example\.test/#'];
 
     public static function setUpBeforeClass(): void
     {
@@ -41,10 +45,28 @@ final class HttpAllowlistTest extends TestCase
         require_once __DIR__ . '/fixtures/glpi-url-stubs.php';
     }
 
-    public function testAllowlistDecides(): void
+    public function testAllowlistDecidesOnSchemeAndHostNotPort(): void
     {
         $this->assertFalse(Http::isAllowedByGlpi(self::REFUSED));
         $this->assertTrue(Http::isAllowedByGlpi('https://allowlist.example.test/x'));
+        $this->assertTrue(Http::isAllowedByGlpi('https://allowlist.example.test:8443/x'));
+        $this->assertTrue(Http::isAllowedByGlpi('https://compte:secret@allowlist.example.test:2376/x'));
+
+        $this->assertTrue(Http::isAllowedByGlpi('https://only.example.test/x', self::ONLY));
+        $this->assertTrue(Http::isAllowedByGlpi('https://only.example.test:9443/x', self::ONLY));
+        $this->assertFalse(Http::isAllowedByGlpi('https://other.example.test/x', self::ONLY));
+        $this->assertFalse(Http::isAllowedByGlpi('https://other.example.test:9443/x', self::ONLY));
+        $this->assertFalse(Http::isAllowedByGlpi('http://only.example.test/x', self::ONLY));
+    }
+
+    public function testNormalizedCopyDropsPortAndCredentialsOnly(): void
+    {
+        $this->assertSame(
+            'https://[2001:db8::1]/api/v2?q=1',
+            Http::forAllowlist('https://compte:secret@[2001:db8::1]:8443/api/v2?q=1#ancre')
+        );
+        $this->assertSame('http://allowlist.example.test', Http::forAllowlist('http://allowlist.example.test:80'));
+        $this->assertSame('pas une adresse', Http::forAllowlist('pas une adresse'));
     }
 
     public function testRefusedBeforeAnyNetworkAccess(): void
@@ -55,20 +77,20 @@ final class HttpAllowlistTest extends TestCase
             $this->codeOf(static fn () => Http::get(self::REFUSED . '?a=1', ['query' => ['q' => 'fictif']]))
         );
         $this->assertSame(Http::ERROR_URL_NOT_ALLOWED, $this->codeOf(static fn () => Http::getResponse(self::REFUSED)));
-        $this->assertSame(0, $this->codeOf(static fn () => Http::assertAllowedByGlpi('https://allowlist.example.test/x')));
+        $this->assertSame(0, $this->codeOf(static fn () => Http::assertAllowedByGlpi('https://allowlist.example.test:8443/x')));
     }
 
     public function testRedirectTargets(): void
     {
         $this->assertSame(Http::ERROR_URL_NOT_ALLOWED, $this->codeOf(static fn () => Http::assertRedirectAllowed(self::REFUSED)));
-        foreach (['http://127.0.0.1/', 'http://10.1.2.3/metadata', 'http://169.254.169.254/latest', 'http://nom-inconnu.invalid/'] as $refused) {
+        foreach (['http://127.0.0.1/', 'http://10.1.2.3:8080/metadata', 'http://169.254.169.254/latest', 'http://nom-inconnu.invalid/'] as $refused) {
             $this->assertSame(
                 Http::ERROR_REDIRECT_INTERNAL,
                 $this->codeOf(static fn () => Http::assertRedirectAllowed($refused)),
                 $refused
             );
         }
-        $this->assertSame(0, $this->codeOf(static fn () => Http::assertRedirectAllowed('https://93.184.215.14/page')));
+        $this->assertSame(0, $this->codeOf(static fn () => Http::assertRedirectAllowed('https://93.184.215.14:8443/page')));
     }
 
     private function codeOf(callable $call): int

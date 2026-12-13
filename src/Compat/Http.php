@@ -21,7 +21,8 @@ namespace GlpiPlugin\Configurationglpiauto\Compat;
  * Outgoing HTTP GET through GLPI core's own client, on GLPI 11 (Toolbox::getGuzzleClient()) and
  * GLPI 12 (Glpi\Toolbox\HttpClient, which replaced it) alike: both honour GLPI's proxy settings.
  *
- * GLPI 11 : toute adresse (et toute cible de redirection) doit aussi être admise par la liste
+ * GLPI 11 : toute adresse (et toute cible de redirection) doit aussi être admise, protocole et hôte
+ * (port non contrôlé, voir forAllowlist()), par la liste
  * GLPI_SERVERSIDE_URL_ALLOWLIST de l'administrateur (Toolbox::isUrlSafe(), la règle du cœur pour
  * les webhooks, flux RSS et calendriers externes), en plus des protections propres à chaque appel.
  * GLPI 12 a retiré cette liste et Toolbox::isUrlSafe() : son client applique à la place les
@@ -36,12 +37,40 @@ final class Http
     public const ERROR_REDIRECT_INTERNAL = 1002;
 
     /**
-     * L'adresse est-elle admise par la liste GLPI_SERVERSIDE_URL_ALLOWLIST (GLPI 11) ? Toujours
-     * vrai en GLPI 12, qui n'a plus cette liste (voir la description de la classe).
+     * L'adresse est-elle admise par la liste GLPI_SERVERSIDE_URL_ALLOWLIST (GLPI 11) ? Protocole,
+     * hôte, chemin et requête sont contrôlés ; le port et les identifiants ne le sont pas (voir
+     * forAllowlist()). Toujours vrai en GLPI 12, qui n'a plus cette liste.
+     *
+     * @param list<string>|null $allowlist null : liste de GLPI (constante)
      */
-    public static function isAllowedByGlpi(string $url): bool
+    public static function isAllowedByGlpi(string $url, ?array $allowlist = null): bool
     {
-        return !method_exists(\Toolbox::class, 'isUrlSafe') || \Toolbox::isUrlSafe($url);
+        if (!method_exists(\Toolbox::class, 'isUrlSafe')) {
+            return true;
+        }
+        $normalized = self::forAllowlist($url);
+
+        return $allowlist === null
+            ? \Toolbox::isUrlSafe($normalized)
+            : \Toolbox::isUrlSafe($normalized, $allowlist);
+    }
+
+    /**
+     * Copie de l'adresse soumise à la liste de GLPI : scheme://hôte[/chemin][?requête], sans port
+     * ni identifiants (crochets d'une adresse IPv6 conservés). La liste par défaut de GLPI 11
+     * refuse tout port explicite : la contrôler telle quelle couperait les connecteurs existants
+     * (serveur Jira ou de géocodage sur un port dédié). La requête réelle garde l'adresse complète.
+     */
+    public static function forAllowlist(string $url): string
+    {
+        $parts = parse_url($url);
+        if (!is_array($parts) || !isset($parts['scheme'], $parts['host'])) {
+            return $url;
+        }
+
+        return $parts['scheme'] . '://' . $parts['host']
+            . ($parts['path'] ?? '')
+            . (isset($parts['query']) ? '?' . $parts['query'] : '');
     }
 
     /**
@@ -74,7 +103,10 @@ final class Http
 
         self::assertAllowedByGlpi($url);
         $host = trim((string) parse_url($url, PHP_URL_HOST), '[]');
-        $ips = filter_var($host, FILTER_VALIDATE_IP) !== false ? [$host] : (gethostbynamel($host) ?: []);
+        $ips = [$host];
+        if (filter_var($host, FILTER_VALIDATE_IP) === false) {
+            $ips = gethostbynamel($host) ?: [];
+        }
         $public = $host !== '' && ($ips !== [] || !empty($CFG_GLPI['proxy_name']));
         foreach ($ips as $ip) {
             $public = $public && filter_var(
@@ -106,9 +138,11 @@ final class Http
         $timeout = $options['timeout'] ?? 5;
         $followRedirects = $options['follow_redirects'] ?? true;
         $resolve = $options['resolve'] ?? null;
-        self::assertAllowedByGlpi(
-            $query === [] ? $url : $url . (str_contains($url, '?') ? '&' : '?') . http_build_query($query)
-        );
+        $fullUrl = $url;
+        if ($query !== []) {
+            $fullUrl .= (str_contains($url, '?') ? '&' : '?') . http_build_query($query);
+        }
+        self::assertAllowedByGlpi($fullUrl);
 
         if (class_exists(\Glpi\Toolbox\HttpClient::class)) {
             return (new \Glpi\Toolbox\HttpClient($options['context'] ?? null))->get($url, [

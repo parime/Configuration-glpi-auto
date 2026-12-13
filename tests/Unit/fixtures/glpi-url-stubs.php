@@ -17,16 +17,25 @@
 declare(strict_types=1);
 
 // Doublures minimales du cœur GLPI 11 pour les tests unitaires de Compat\Http (sans GLPI) :
-// Toolbox::isUrlSafe() avec une liste fictive qui refuse un port explicite, comme la liste par
-// défaut de GLPI 11, et __() qui renvoie le texte source. Jamais chargées si GLPI est présent.
+// Toolbox::isUrlSafe() avec une liste par défaut fictive qui, comme celle de GLPI 11, refuse
+// un port explicite, et __() qui renvoie le texte source. Jamais chargées si GLPI est présent.
 // Exclues de PHPStan (le vrai cœur GLPI sert à l'analyse).
 
 if (!class_exists('Toolbox', false)) {
     final class Toolbox
     {
-        public static function isUrlSafe(string $url): bool
-        {
-            return preg_match('~^https?://[a-z0-9.\-]+(/[^\s]*)?(\?[^\s]*)?$~i', $url) === 1;
+        /** @param list<string> $allowlist */
+        public static function isUrlSafe(
+            string $url,
+            array $allowlist = ['~^(http|https|feed)://[a-z0-9.\-]+(/[^\s]*)?(\?[^\s]*)?$~i']
+        ): bool {
+            foreach ($allowlist as $regex) {
+                if (preg_match($regex, $url) === 1) {
+                    return true;
+                }
+            }
+
+            return false;
         }
     }
 }
