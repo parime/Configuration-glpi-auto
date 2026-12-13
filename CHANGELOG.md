@@ -21,6 +21,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `ajax/`, `hook.php` et `setup.php` pour la sécurité, hors calcul de couverture (points d'entrée
   HTTP exercés par les tests de bout en bout, pas par PHPUnit). Sans `SONAR_TOKEN`, le job reste
   vert avec un avis.
+- **Code : socle commun des formulaires du catalogue de services.** Les 36 builders de formulaires
+  (fuite d'eau, badge, véhicule, congés...) répétaient le même déroulé (conditions d'activation,
+  catégorie ITIL, catégorie de formulaire, création idempotente, section, destination ticket) :
+  il est regroupé dans `AbstractCatalogFormBuilder`, chaque builder ne décrit plus que ses questions
+  et son titre de ticket. Formulaires créés strictement identiques ; environ 6 000 lignes en moins
+  et nettement moins de code dupliqué signalé par SonarQube Cloud.
 
 ### Fixed
 
