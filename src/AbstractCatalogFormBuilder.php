@@ -255,7 +255,7 @@ abstract class AbstractCatalogFormBuilder
     /**
      * extra_data d'une question à choix (liste, cases, boutons radio).
      *
-     * @param array<string, string> $options libellés indexés par valeur
+     * @param array<int|string, string> $options libellés indexés par valeur
      */
     protected static function selectableExtraData(array $options): string
     {
