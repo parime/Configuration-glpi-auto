@@ -17,28 +17,12 @@
 
 namespace GlpiPlugin\Configurationglpiauto;
 
-use Glpi\Form\Category as FormCategory;
-use Glpi\Form\Destination\CommonITILField\ContentField;
-use Glpi\Form\Destination\CommonITILField\ITILActorFieldStrategy;
-use Glpi\Form\Destination\CommonITILField\ITILCategoryField;
-use Glpi\Form\Destination\CommonITILField\ITILCategoryFieldConfig;
-use Glpi\Form\Destination\CommonITILField\ITILCategoryFieldStrategy;
 use Glpi\Form\Destination\CommonITILField\ObserverField;
-use Glpi\Form\Destination\CommonITILField\ObserverFieldConfig;
-use Glpi\Form\Destination\CommonITILField\SimpleValueConfig;
-use Glpi\Form\Destination\CommonITILField\TitleField;
-use Glpi\Form\Destination\FormDestination;
-use Glpi\Form\Destination\FormDestinationTicket;
 use Glpi\Form\Form;
 use Glpi\Form\Question;
 use Glpi\Form\QuestionType\QuestionTypeDateTime;
-use Glpi\Form\QuestionType\QuestionTypeDateTimeExtraDataConfig;
 use Glpi\Form\QuestionType\QuestionTypeLongText;
 use Glpi\Form\QuestionType\QuestionTypeShortText;
-use Glpi\Form\Section;
-use Glpi\Form\Tag\AnswerTagProvider;
-use Glpi\Form\Tag\FormTagProvider;
-use ITILCategory;
 
 /**
  * Part of generalizing issue #207's smart-form pattern to the full catalog (explicit maintainer
@@ -56,157 +40,35 @@ use ITILCategory;
  * docblock for the full reasoning. A training request is a budget/planning decision managers
  * routinely need visibility into, without this plugin having to ask who that manager is.
  */
-class TrainingRequestFormBuilder
+class TrainingRequestFormBuilder extends AbstractCatalogFormBuilder
 {
-    private const FORM_NAME = 'Demande de formation';
+    protected const FORM_NAME = 'Demande de formation';
 
-    private const BRANCH_KEY = 'rh';
+    protected const BRANCH_KEY = 'rh';
 
-    private const CATEGORY_PATH = ['Formation & Montée en compétences'];
+    protected const CATEGORY_PATH = ['Formation & Montée en compétences'];
 
     // Same icon `ServiceCatalogBuilder::BRANCH_ILLUSTRATIONS['rh']` already gave this branch's
     // other forms.
-    private const ILLUSTRATION = 'group';
-
-    public function build(Config $config): bool
-    {
-        if (empty($config->fields['service_catalog_enabled'])) {
-            return false;
-        }
-
-        if (!in_array(self::BRANCH_KEY, $config->getCategoryBranches(), true)) {
-            return false;
-        }
-
-        $branchLookup = [];
-        foreach (CategoryBuilder::getCategoriesPreview() as $branch) {
-            $branchLookup[$branch['key']] = $branch;
-        }
-        $branch = $branchLookup[self::BRANCH_KEY] ?? null;
-        if ($branch === null) {
-            return false;
-        }
-
-        $itilCategoryId = $this->resolveItilCategoryId($branch);
-        if ($itilCategoryId === null) {
-            return false;
-        }
-
-        $formCategoryId = $this->getOrCreateFormCategory($branch);
-
-        return $this->getOrCreateForm($formCategoryId, $itilCategoryId);
-    }
-
-    private function resolveItilCategoryId(array $branch): ?int
-    {
-        $item = new ITILCategory();
-        if (!Lookup::loadFirst($item, ['name' => $branch['name'], 'itilcategories_id' => 0])) {
-            return null;
-        }
-        $parentId = (int) $item->getID();
-
-        foreach (self::CATEGORY_PATH as $name) {
-            if (!Lookup::loadFirst($item, ['name' => $name, 'itilcategories_id' => $parentId])) {
-                return null;
-            }
-            $parentId = (int) $item->getID();
-        }
-
-        return $parentId;
-    }
-
-    private function getOrCreateFormCategory(array $branch): int
-    {
-        $item = new FormCategory();
-        $name = $branch['icon'] . ' ' . $branch['name'];
-        if (!Lookup::loadFirst($item, ['name' => $name, 'forms_categories_id' => 0])) {
-            $id = $item->add([
-                'name' => $name,
-                'forms_categories_id' => 0,
-                'illustration' => '',
-            ]);
-            $item->getFromDB($id);
-        }
-
-        return (int) $item->getID();
-    }
-
-    private function getOrCreateForm(int $formCategoryId, int $itilCategoryId): bool
-    {
-        $form = new Form();
-        if (Lookup::loadFirst($form, ['name' => self::FORM_NAME, 'forms_categories_id' => $formCategoryId])) {
-            return true;
-        }
-
-        $formId = $form->add([
-            'name' => self::FORM_NAME,
-            'forms_categories_id' => $formCategoryId,
-            'entities_id' => 0,
-            'is_recursive' => 1,
-            'is_active' => 1,
-            'illustration' => self::ILLUSTRATION,
-        ]);
-        if (!$formId) {
-            return false;
-        }
-        $form->getFromDB($formId);
-
-        $questions = $this->addQuestions($form);
-        if ($questions === null) {
-            return false;
-        }
-
-        $this->configureDestination($form, $itilCategoryId, $questions);
-
-        return true;
-    }
+    protected const ILLUSTRATION = 'group';
 
     /**
      * @return array{intitule: Question, periode: Question, precisions: Question}|null
      */
-    private function addQuestions(Form $form): ?array
+    protected function addQuestions(Form $form, Config $config): ?array
     {
-        $section = new Section();
-        if (!Lookup::loadFirst($section, ['forms_forms_id' => $form->getID()])) {
+        $sectionId = self::renameRequestSection($form);
+        if ($sectionId === null) {
             return null;
         }
-        $section->update([
-            'id' => $section->getID(),
-            'name' => __('Votre demande', 'configurationglpiauto'),
-        ]);
-        $sectionId = (int) $section->getID();
 
-        $intitule = new Question();
-        $intitule->add([
-            'forms_sections_id' => $sectionId,
-            'name' => __('Intitulé de la formation souhaitée', 'configurationglpiauto'),
-            'type' => QuestionTypeShortText::class,
-            'is_mandatory' => 1,
-            'vertical_rank' => 0,
+        $intitule = self::addQuestion($sectionId, __('Intitulé de la formation souhaitée', 'configurationglpiauto'), QuestionTypeShortText::class, true, 0);
+
+        $periode = self::addQuestion($sectionId, __('Période souhaitée', 'configurationglpiauto'), QuestionTypeDateTime::class, true, 1, [
+            'extra_data' => self::dateExtraData(),
         ]);
 
-        $periode = new Question();
-        $periode->add([
-            'forms_sections_id' => $sectionId,
-            'name' => __('Période souhaitée', 'configurationglpiauto'),
-            'type' => QuestionTypeDateTime::class,
-            'is_mandatory' => 1,
-            'vertical_rank' => 1,
-            'extra_data' => json_encode((new QuestionTypeDateTimeExtraDataConfig(
-                is_default_value_current_time: false,
-                is_date_enabled: true,
-                is_time_enabled: false,
-            ))->jsonSerialize()),
-        ]);
-
-        $precisions = new Question();
-        $precisions->add([
-            'forms_sections_id' => $sectionId,
-            'name' => __('Précisions complémentaires', 'configurationglpiauto'),
-            'type' => QuestionTypeLongText::class,
-            'is_mandatory' => 0,
-            'vertical_rank' => 2,
-        ]);
+        $precisions = self::addQuestion($sectionId, __('Précisions complémentaires', 'configurationglpiauto'), QuestionTypeLongText::class, false, 2);
 
         if (!$intitule->getID() || !$periode->getID() || !$precisions->getID()) {
             return null;
@@ -215,38 +77,14 @@ class TrainingRequestFormBuilder
         return ['intitule' => $intitule, 'periode' => $periode, 'precisions' => $precisions];
     }
 
-    /**
-     * @param array{intitule: Question, periode: Question, precisions: Question} $questions
-     */
-    private function configureDestination(Form $form, int $itilCategoryId, array $questions): void
+    protected function configureDestination(Form $form, int $itilCategoryId, array $questions): void
     {
-        $destination = new FormDestination();
-        if (!Lookup::loadFirst($destination, ['forms_forms_id' => $form->getID(), 'itemtype' => FormDestinationTicket::class])) {
-            return;
-        }
-
-        $answerProvider = new AnswerTagProvider();
-        $formProvider = new FormTagProvider();
-
         // "<Nom du formulaire> - <intitulé>"
-        $titleValue = $formProvider->getTagForForm($form)->html
-            . ' - ' . $answerProvider->getTagForQuestion($questions['intitule'])->html;
+        $titleValue = self::formTag($form)
+            . ' - ' . self::answerTag($questions['intitule']);
 
-        $config = [
-            ITILCategoryField::getKey() => (new ITILCategoryFieldConfig(
-                strategy: ITILCategoryFieldStrategy::SPECIFIC_VALUE,
-                specific_itilcategory_id: $itilCategoryId,
-            ))->jsonSerialize(),
-            TitleField::getKey() => (new SimpleValueConfig($titleValue))->jsonSerialize(),
-            ContentField::getAutoConfigKey() => 1,
-            ObserverField::getKey() => (new ObserverFieldConfig(
-                strategies: [ITILActorFieldStrategy::FORM_FILLER_SUPERVISOR],
-            ))->jsonSerialize(),
-        ];
-
-        $destination->update([
-            'id' => $destination->getID(),
-            'config' => json_encode($config),
+        self::saveTicketDestination($form, $itilCategoryId, $titleValue, [
+            ObserverField::getKey() => self::supervisorAsObserver(),
         ]);
     }
 }

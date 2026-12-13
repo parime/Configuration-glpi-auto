@@ -17,37 +17,18 @@
 
 namespace GlpiPlugin\Configurationglpiauto;
 
-use Glpi\Asset\AssetDefinition;
-use Glpi\Form\Category as FormCategory;
 use Glpi\Form\Condition\ConditionData;
 use Glpi\Form\Condition\Type as ConditionType;
 use Glpi\Form\Condition\ValueOperator;
 use Glpi\Form\Condition\VisibilityStrategy;
 use Glpi\Form\Destination\CommonITILField\AssociatedItemsField;
-use Glpi\Form\Destination\CommonITILField\AssociatedItemsFieldConfig;
-use Glpi\Form\Destination\CommonITILField\AssociatedItemsFieldStrategy;
-use Glpi\Form\Destination\CommonITILField\ContentField;
-use Glpi\Form\Destination\CommonITILField\ITILCategoryField;
-use Glpi\Form\Destination\CommonITILField\ITILCategoryFieldConfig;
-use Glpi\Form\Destination\CommonITILField\ITILCategoryFieldStrategy;
-use Glpi\Form\Destination\CommonITILField\SimpleValueConfig;
-use Glpi\Form\Destination\CommonITILField\TitleField;
-use Glpi\Form\Destination\FormDestination;
-use Glpi\Form\Destination\FormDestinationTicket;
 use Glpi\Form\Form;
 use Glpi\Form\Question;
 use Glpi\Form\QuestionType\QuestionTypeDateTime;
-use Glpi\Form\QuestionType\QuestionTypeDateTimeExtraDataConfig;
 use Glpi\Form\QuestionType\QuestionTypeItem;
-use Glpi\Form\QuestionType\QuestionTypeItemExtraDataConfig;
 use Glpi\Form\QuestionType\QuestionTypeLongText;
 use Glpi\Form\QuestionType\QuestionTypeRadio;
-use Glpi\Form\QuestionType\QuestionTypeSelectableExtraDataConfig;
 use Glpi\Form\QuestionType\QuestionTypeShortText;
-use Glpi\Form\Section;
-use Glpi\Form\Tag\AnswerTagProvider;
-use Glpi\Form\Tag\FormTagProvider;
-use ITILCategory;
 
 /**
  * One of the ~6 service-catalog upgrades for issue #207 : "Réservation ou problème d'équipement de
@@ -87,13 +68,13 @@ use ITILCategory;
  * same reasoning the class docblock above already gives for keeping the title untouched by either
  * conditional branch.
  */
-class MeetingRoomFormBuilder
+class MeetingRoomFormBuilder extends AbstractCatalogFormBuilder
 {
-    private const FORM_NAME = "Réservation ou problème d'équipement de salle de réunion";
+    protected const FORM_NAME = "Réservation ou problème d'équipement de salle de réunion";
 
-    private const BRANCH_KEY = 'batiment';
+    protected const BRANCH_KEY = 'batiment';
 
-    private const CATEGORY_PATH = ['Salles de réunion & Équipements'];
+    protected const CATEGORY_PATH = ['Salles de réunion & Équipements'];
 
     // Matches `BuildingAssetBuilder::SYSTEM_NAME` - resolved by name rather than shared code, same
     // convention as `VehicleIncidentFormBuilder`'s identical-shaped constant for `Vehicule`.
@@ -101,7 +82,7 @@ class MeetingRoomFormBuilder
 
     // Same icon `ServiceCatalogBuilder::BRANCH_ILLUSTRATIONS['batiment']` already gave this
     // branch's other forms.
-    private const ILLUSTRATION = 'building';
+    protected const ILLUSTRATION = 'building';
 
     private const TYPE_OPTIONS = [
         '1' => 'Réservation de salle',
@@ -112,138 +93,18 @@ class MeetingRoomFormBuilder
 
     private const PROBLEM_OPTION_KEY = '2';
 
-    public function build(Config $config): bool
-    {
-        if (empty($config->fields['service_catalog_enabled'])) {
-            return false;
-        }
-
-        if (!in_array(self::BRANCH_KEY, $config->getCategoryBranches(), true)) {
-            return false;
-        }
-
-        $branchLookup = [];
-        foreach (CategoryBuilder::getCategoriesPreview() as $branch) {
-            $branchLookup[$branch['key']] = $branch;
-        }
-        $branch = $branchLookup[self::BRANCH_KEY] ?? null;
-        if ($branch === null) {
-            return false;
-        }
-
-        $itilCategoryId = $this->resolveItilCategoryId($branch);
-        if ($itilCategoryId === null) {
-            return false;
-        }
-
-        $formCategoryId = $this->getOrCreateFormCategory($branch);
-
-        return $this->getOrCreateForm($formCategoryId, $itilCategoryId);
-    }
-
-    private function resolveItilCategoryId(array $branch): ?int
-    {
-        $item = new ITILCategory();
-        if (!Lookup::loadFirst($item, ['name' => $branch['name'], 'itilcategories_id' => 0])) {
-            return null;
-        }
-        $parentId = (int) $item->getID();
-
-        foreach (self::CATEGORY_PATH as $name) {
-            if (!Lookup::loadFirst($item, ['name' => $name, 'itilcategories_id' => $parentId])) {
-                return null;
-            }
-            $parentId = (int) $item->getID();
-        }
-
-        return $parentId;
-    }
-
-    private function getOrCreateFormCategory(array $branch): int
-    {
-        $item = new FormCategory();
-        $name = $branch['icon'] . ' ' . $branch['name'];
-        if (!Lookup::loadFirst($item, ['name' => $name, 'forms_categories_id' => 0])) {
-            $id = $item->add([
-                'name' => $name,
-                'forms_categories_id' => 0,
-                'illustration' => '',
-            ]);
-            $item->getFromDB($id);
-        }
-
-        return (int) $item->getID();
-    }
-
-    private function getOrCreateForm(int $formCategoryId, int $itilCategoryId): bool
-    {
-        $form = new Form();
-        if (Lookup::loadFirst($form, ['name' => self::FORM_NAME, 'forms_categories_id' => $formCategoryId])) {
-            return true;
-        }
-
-        $formId = $form->add([
-            'name' => self::FORM_NAME,
-            'forms_categories_id' => $formCategoryId,
-            'entities_id' => 0,
-            'is_recursive' => 1,
-            'is_active' => 1,
-            'illustration' => self::ILLUSTRATION,
-        ]);
-        if (!$formId) {
-            return false;
-        }
-        $form->getFromDB($formId);
-
-        $questions = $this->addQuestions($form);
-        if ($questions === null) {
-            return false;
-        }
-
-        $this->configureDestination($form, $itilCategoryId, $questions);
-
-        return true;
-    }
-
-    /**
-     * Same lookup pattern as `VehicleIncidentFormBuilder::resolveVehicleItemtype()` - see that
-     * class's docblock.
-     */
-    private function resolveRoomItemtype(): ?string
-    {
-        $definition = new AssetDefinition();
-        if (!Lookup::loadFirst($definition, ['system_name' => self::ROOM_ASSET_SYSTEM_NAME])) {
-            return null;
-        }
-
-        return $definition->getAssetClassName();
-    }
-
     /**
      * @return array{type: Question}|null
      */
-    private function addQuestions(Form $form): ?array
+    protected function addQuestions(Form $form, Config $config): ?array
     {
-        $section = new Section();
-        if (!Lookup::loadFirst($section, ['forms_forms_id' => $form->getID()])) {
+        $sectionId = self::renameRequestSection($form);
+        if ($sectionId === null) {
             return null;
         }
-        $section->update([
-            'id' => $section->getID(),
-            'name' => __('Votre demande', 'configurationglpiauto'),
-        ]);
-        $sectionId = (int) $section->getID();
 
-        $type = new Question();
-        $type->add([
-            'forms_sections_id' => $sectionId,
-            'name' => __('Type de demande', 'configurationglpiauto'),
-            'type' => QuestionTypeRadio::class,
-            'is_mandatory' => 1,
-            'vertical_rank' => 0,
-            'extra_data' => json_encode((new QuestionTypeSelectableExtraDataConfig(
-                options: self::TYPE_OPTIONS,
-            ))->jsonSerialize()),
+        $type = self::addQuestion($sectionId, __('Type de demande', 'configurationglpiauto'), QuestionTypeRadio::class, true, 0, [
+            'extra_data' => self::selectableExtraData(self::TYPE_OPTIONS),
         ]);
         if (!$type->getID()) {
             return null;
@@ -264,7 +125,7 @@ class MeetingRoomFormBuilder
             value: self::PROBLEM_OPTION_KEY,
         );
 
-        $roomItemtype = $this->resolveRoomItemtype();
+        $roomItemtype = self::resolveAssetItemtype(self::ROOM_ASSET_SYSTEM_NAME);
 
         // Was a free-text ShortText: replaced with QuestionTypeItem(Local), see class docblock.
         $salle = new Question();
@@ -274,12 +135,7 @@ class MeetingRoomFormBuilder
             'type' => QuestionTypeItem::class,
             'is_mandatory' => 1,
             'vertical_rank' => 1,
-            'extra_data' => json_encode((new QuestionTypeItemExtraDataConfig(
-                itemtype: $roomItemtype,
-                root_items_id: 0,
-                subtree_depth: 0,
-                selectable_tree_root: false,
-            ))->jsonSerialize()),
+            'extra_data' => self::itemExtraData($roomItemtype),
             'visibility_strategy' => VisibilityStrategy::VISIBLE_IF->value,
             'conditions' => json_encode([$reservationCondition->jsonSerialize()]),
         ] : [
@@ -293,40 +149,18 @@ class MeetingRoomFormBuilder
             'conditions' => json_encode([$reservationCondition->jsonSerialize()]),
         ]);
 
-        $dateSouhaitee = new Question();
-        $dateSouhaitee->add([
-            'forms_sections_id' => $sectionId,
-            'name' => __('Date souhaitée', 'configurationglpiauto'),
-            'type' => QuestionTypeDateTime::class,
-            'is_mandatory' => 1,
-            'vertical_rank' => 2,
-            'extra_data' => json_encode((new QuestionTypeDateTimeExtraDataConfig(
-                is_default_value_current_time: false,
-                is_date_enabled: true,
-                is_time_enabled: false,
-            ))->jsonSerialize()),
+        $dateSouhaitee = self::addQuestion($sectionId, __('Date souhaitée', 'configurationglpiauto'), QuestionTypeDateTime::class, true, 2, [
+            'extra_data' => self::dateExtraData(),
             'visibility_strategy' => VisibilityStrategy::VISIBLE_IF->value,
             'conditions' => json_encode([$reservationCondition->jsonSerialize()]),
         ]);
 
-        $equipement = new Question();
-        $equipement->add([
-            'forms_sections_id' => $sectionId,
-            'name' => __('Équipement concerné', 'configurationglpiauto'),
-            'type' => QuestionTypeShortText::class,
-            'is_mandatory' => 1,
-            'vertical_rank' => 3,
+        $equipement = self::addQuestion($sectionId, __('Équipement concerné', 'configurationglpiauto'), QuestionTypeShortText::class, true, 3, [
             'visibility_strategy' => VisibilityStrategy::VISIBLE_IF->value,
             'conditions' => json_encode([$problemCondition->jsonSerialize()]),
         ]);
 
-        $descriptionProbleme = new Question();
-        $descriptionProbleme->add([
-            'forms_sections_id' => $sectionId,
-            'name' => __('Description du problème', 'configurationglpiauto'),
-            'type' => QuestionTypeLongText::class,
-            'is_mandatory' => 1,
-            'vertical_rank' => 4,
+        $descriptionProbleme = self::addQuestion($sectionId, __('Description du problème', 'configurationglpiauto'), QuestionTypeLongText::class, true, 4, [
             'visibility_strategy' => VisibilityStrategy::VISIBLE_IF->value,
             'conditions' => json_encode([$problemCondition->jsonSerialize()]),
         ]);
@@ -341,41 +175,17 @@ class MeetingRoomFormBuilder
         return ['type' => $type];
     }
 
-    /**
-     * @param array{type: Question} $questions
-     */
-    private function configureDestination(Form $form, int $itilCategoryId, array $questions): void
+    protected function configureDestination(Form $form, int $itilCategoryId, array $questions): void
     {
-        $destination = new FormDestination();
-        if (!Lookup::loadFirst($destination, ['forms_forms_id' => $form->getID(), 'itemtype' => FormDestinationTicket::class])) {
-            return;
-        }
-
-        $answerProvider = new AnswerTagProvider();
-        $formProvider = new FormTagProvider();
-
         // "<Nom du formulaire> - <type>"
-        $titleValue = $formProvider->getTagForForm($form)->html
-            . ' - ' . $answerProvider->getTagForQuestion($questions['type'])->html;
+        $titleValue = self::formTag($form)
+            . ' - ' . self::answerTag($questions['type']);
 
-        $config = [
-            ITILCategoryField::getKey() => (new ITILCategoryFieldConfig(
-                strategy: ITILCategoryFieldStrategy::SPECIFIC_VALUE,
-                specific_itilcategory_id: $itilCategoryId,
-            ))->jsonSerialize(),
-            TitleField::getKey() => (new SimpleValueConfig($titleValue))->jsonSerialize(),
-            ContentField::getAutoConfigKey() => 1,
+        self::saveTicketDestination($form, $itilCategoryId, $titleValue, [
             // "salle" is the only QuestionTypeItem/QuestionTypeUserDevice question on this form -
             // a no-op on the "Problème d'équipement" branch (never answered), a real linked room
             // asset on the "Réservation" branch.
-            AssociatedItemsField::getKey() => (new AssociatedItemsFieldConfig(
-                strategies: [AssociatedItemsFieldStrategy::LAST_VALID_ANSWER],
-            ))->jsonSerialize(),
-        ];
-
-        $destination->update([
-            'id' => $destination->getID(),
-            'config' => json_encode($config),
+            AssociatedItemsField::getKey() => self::lastAnswerAssociatedItems(),
         ]);
     }
 }
