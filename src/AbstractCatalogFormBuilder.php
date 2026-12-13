@@ -73,7 +73,11 @@ abstract class AbstractCatalogFormBuilder
     /** Clé de la branche du catalogue (voir `CategoryBuilder::getCategoriesPreview()`) : à redéfinir. */
     protected const BRANCH_KEY = '';
 
-    /** Chemin de la catégorie ITIL sous la catégorie racine de la branche : à redéfinir. */
+    /**
+     * Chemin de la catégorie ITIL sous la catégorie racine de la branche : à redéfinir.
+     *
+     * @var array<int, string>
+     */
     protected const CATEGORY_PATH = [];
 
     /** Illustration native de GLPI affichée sur la tuile du formulaire : à redéfinir. */
