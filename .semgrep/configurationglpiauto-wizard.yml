@@ -55,6 +55,9 @@ rules:
       include: ["/src/**/*.php"]
       exclude:
         - /src/Install/Installer.php
+        # Socle commun des cinq builders ci-dessous (#536) : abstrait, appelé seulement par eux, eux-mêmes
+        # lancés par front/wizard.php sous $canUpdateCoreConfig (droit natif « config » UPDATE).
+        - /src/AbstractAssetBuilder.php
         - /src/PhysicalSecurityAssetBuilder.php
         - /src/FireSafetyAssetBuilder.php
         - /src/BuildingAssetBuilder.php
