@@ -38,6 +38,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   donne un profil sur une entité aux membres d'un groupe de l'annuaire, couvert à 11 %) : règles
   écrites, effet réel dans le moteur de règles de GLPI (le bon groupe reçoit le bon profil sur la
   bonne entité, un autre groupe rien), cas sans création et idempotence.
+- **Tests : rapport d'audit périodique par e-mail.** Nouveau test d'intégration de la tâche
+  `AuditReportCron` et de la cible `NotificationTargetConfig` (non couvertes) : adresses
+  supplémentaires (seules les valides), balises du modèle conformes au rapport, mise en file du
+  rapport et mémorisation des statuts, rien d'envoyé quand les notifications sont désactivées.
 
 ### Fixed
 
