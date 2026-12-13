@@ -36,6 +36,7 @@ final class HttpAllowlistTest extends TestCase
 
     protected function setUp(): void
     {
+        // @phpstan-ignore function.alreadyNarrowedType (toujours vrai en GLPI 11, faux en GLPI 12)
         if (!method_exists(\Toolbox::class, 'isUrlSafe')) {
             $this->markTestSkipped('GLPI 12 : liste GLPI_SERVERSIDE_URL_ALLOWLIST retirée du cœur.');
         }
