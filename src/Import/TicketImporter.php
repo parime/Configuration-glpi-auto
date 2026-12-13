@@ -19,6 +19,7 @@ namespace GlpiPlugin\Configurationglpiauto\Import;
 
 use CommonITILActor;
 use CommonITILObject;
+use GlpiPlugin\Configurationglpiauto\CsvCell;
 use ITILFollowup;
 use ITILSolution;
 use SolutionType;
@@ -213,7 +214,7 @@ abstract class TicketImporter
         $handle = fopen($log, 'w');
         if ($handle !== false) {
             fwrite($handle, "\xEF\xBB\xBF");
-            fputcsv($handle, [__('Date', 'configurationglpiauto'), __('Message', 'configurationglpiauto')], ';', '"', '');
+            fputcsv($handle, CsvCell::neutralizeRow([__('Date', 'configurationglpiauto'), __('Message', 'configurationglpiauto')]), ';', '"', '');
             fclose($handle);
         }
         $_SESSION[static::SESSION_KEY]['job'] = $options + [
@@ -334,7 +335,7 @@ abstract class TicketImporter
             return;
         }
         foreach ($messages as $message) {
-            fputcsv($handle, [date('Y-m-d H:i:s'), $message], ';', '"', '');
+            fputcsv($handle, CsvCell::neutralizeRow([date('Y-m-d H:i:s'), $message]), ';', '"', '');
         }
         fclose($handle);
     }

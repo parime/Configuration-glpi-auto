@@ -15,6 +15,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   maintenabilité et couverture des tests unitaires, réglages dans `sonar-project.properties`,
   badges qualité dans les README.
 
+### Security
+
+- **Journal CSV des imports protégé contre l'injection de formules** : le journal téléchargeable
+  des imports CSV et Jira reprend des données importées. Toute cellule qui commence par `=`, `+`,
+  `-`, `@`, une tabulation ou un retour chariot est désormais préfixée d'une apostrophe (règle
+  OWASP), les nombres restant tels quels. Un seul utilitaire, `CsvCell::neutralizeRow()`, sert à
+  toute écriture CSV du plugin, en-têtes compris.
+- **Liste d'adresses autorisées de GLPI respectée par les appels sortants** (GLPI 11) : import Jira
+  par API, géocodage, jours fériés, fin de vie des logiciels et version publiée du plugin refusent
+  désormais toute adresse que `Toolbox::isUrlSafe()` rejette (constante
+  `GLPI_SERVERSIDE_URL_ALLOWLIST`, la même que pour les webhooks, flux RSS et calendriers externes
+  du cœur), avant tout accès réseau et en plus des protections existantes. Les redirections
+  suivies (jours fériés, fin de vie) repassent ce contrôle et ne peuvent mener vers une adresse
+  interne. GLPI 12 n'a plus cette liste : son client applique les contextes de
+  `GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS`. **Changement de comportement** : la
+  liste par défaut de GLPI 11 refuse une adresse avec un port explicite
+  (`https://jira.exemple.invalid:8443`) ou un identifiant (`utilisateur@`). Pour un serveur Jira
+  ou de géocodage sur un port dédié, l'administrateur ajoute une expression régulière à
+  `GLPI_SERVERSIDE_URL_ALLOWLIST` dans `config/local_define.php`, par exemple
+  `'#^https://jira\.exemple\.invalid:8443/#'` en plus des entrées par défaut.
+
 ### Fixed
 
 - **CI de nouveau verte avec GLPI 11.0.x** (#531). PHPStan 2.4 signalait à tort le type de retour

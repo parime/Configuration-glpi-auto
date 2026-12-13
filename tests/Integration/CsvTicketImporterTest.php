@@ -281,6 +281,34 @@ final class CsvTicketImporterTest extends TestCase
         }
     }
 
+    /**
+     * Le journal CSV téléchargeable reprend des données importées (titres, identifiants, erreurs) :
+     * aucune cellule ne doit pouvoir être évaluée comme formule par un tableur.
+     */
+    public function testJournalCellsAreNeutralizedAgainstFormulas(): void
+    {
+        CsvTicketImporter::startJob(
+            ['status_map' => [], 'type_map' => [], 'import_labels' => false, 'project_map' => [], 'qualify_security' => false],
+            1
+        );
+        $log = CsvTicketImporter::logFile();
+        $this->assertNotSame('', $log);
+        $append = new \ReflectionMethod(CsvTicketImporter::class, 'appendLog');
+        $append->invoke(null, $log, ['=HYPERLINK("https://exemple.invalid","x")', '@SUM(A1)', 'Ligne fictive 7']);
+
+        $handle = fopen($log, 'r');
+        $this->assertNotFalse($handle);
+        fgetcsv($handle, null, ';', '"', '');
+        $messages = [];
+        while (($row = fgetcsv($handle, null, ';', '"', '')) !== false) {
+            $messages[] = (string) ($row[1] ?? '');
+        }
+        fclose($handle);
+        CsvTicketImporter::abandonJob();
+
+        $this->assertSame(['\'=HYPERLINK("https://exemple.invalid","x")', "'@SUM(A1)", 'Ligne fictive 7'], $messages);
+    }
+
     public function testProfilesAreSavedExportedAndImported(): void
     {
         $name = 'Modèle ' . $this->prefix;

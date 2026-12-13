@@ -20,9 +20,74 @@ namespace GlpiPlugin\Configurationglpiauto\Compat;
 /**
  * Outgoing HTTP GET through GLPI core's own client, on GLPI 11 (Toolbox::getGuzzleClient()) and
  * GLPI 12 (Glpi\Toolbox\HttpClient, which replaced it) alike: both honour GLPI's proxy settings.
+ *
+ * GLPI 11 : toute adresse (et toute cible de redirection) doit aussi être admise par la liste
+ * GLPI_SERVERSIDE_URL_ALLOWLIST de l'administrateur (Toolbox::isUrlSafe(), la règle du cœur pour
+ * les webhooks, flux RSS et calendriers externes), en plus des protections propres à chaque appel.
+ * GLPI 12 a retiré cette liste et Toolbox::isUrlSafe() : son client applique à la place les
+ * contextes de GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS, redirections comprises.
  */
 final class Http
 {
+    /** Code de l'exception levée pour une adresse refusée par GLPI_SERVERSIDE_URL_ALLOWLIST. */
+    public const ERROR_URL_NOT_ALLOWED = 1001;
+
+    /** Code de l'exception levée pour une redirection vers une adresse interne. */
+    public const ERROR_REDIRECT_INTERNAL = 1002;
+
+    /**
+     * L'adresse est-elle admise par la liste GLPI_SERVERSIDE_URL_ALLOWLIST (GLPI 11) ? Toujours
+     * vrai en GLPI 12, qui n'a plus cette liste (voir la description de la classe).
+     */
+    public static function isAllowedByGlpi(string $url): bool
+    {
+        return !method_exists(\Toolbox::class, 'isUrlSafe') || \Toolbox::isUrlSafe($url);
+    }
+
+    /**
+     * Refuse, avant tout accès réseau (même DNS), une adresse que GLPI interdit.
+     *
+     * @throws \RuntimeException code ERROR_URL_NOT_ALLOWED
+     */
+    public static function assertAllowedByGlpi(string $url): void
+    {
+        if (!self::isAllowedByGlpi($url)) {
+            throw new \RuntimeException(
+                // Message du cœur GLPI (traduit dans toutes ses langues), le même que pour un flux
+                // RSS ou un calendrier externe refusé.
+                sprintf(__('URL "%s" is not considered safe and cannot be fetched from GLPI server.'), $url),
+                self::ERROR_URL_NOT_ALLOWED
+            );
+        }
+    }
+
+    /**
+     * Cible d'une redirection (GLPI 11) : mêmes contrôles qu'une adresse de départ, et jamais une
+     * adresse interne (boucle locale, réseau privé, lien local, adresse réservée). Un nom que le
+     * serveur ne sait pas résoudre n'est accepté que derrière le proxy de GLPI, qui le résout.
+     *
+     * @throws \RuntimeException code ERROR_URL_NOT_ALLOWED ou ERROR_REDIRECT_INTERNAL
+     */
+    public static function assertRedirectAllowed(string $url): void
+    {
+        global $CFG_GLPI;
+
+        self::assertAllowedByGlpi($url);
+        $host = trim((string) parse_url($url, PHP_URL_HOST), '[]');
+        $ips = filter_var($host, FILTER_VALIDATE_IP) !== false ? [$host] : (gethostbynamel($host) ?: []);
+        $public = $host !== '' && ($ips !== [] || !empty($CFG_GLPI['proxy_name']));
+        foreach ($ips as $ip) {
+            $public = $public && filter_var(
+                $ip,
+                FILTER_VALIDATE_IP,
+                FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE
+            ) !== false;
+        }
+        if (!$public) {
+            throw new \RuntimeException('Redirect to an internal address refused.', self::ERROR_REDIRECT_INTERNAL);
+        }
+    }
+
     /**
      * @param array{query?: array<string, scalar>, headers?: array<string, string>, timeout?: int, follow_redirects?: bool, resolve?: array{host: string, port: int, ip: string}, context?: class-string<\CommonGLPI>} $options
      *        `follow_redirects` defaults to true; set it to false where a redirect could reopen an
@@ -41,6 +106,9 @@ final class Http
         $timeout = $options['timeout'] ?? 5;
         $followRedirects = $options['follow_redirects'] ?? true;
         $resolve = $options['resolve'] ?? null;
+        self::assertAllowedByGlpi(
+            $query === [] ? $url : $url . (str_contains($url, '?') ? '&' : '?') . http_build_query($query)
+        );
 
         if (class_exists(\Glpi\Toolbox\HttpClient::class)) {
             return (new \Glpi\Toolbox\HttpClient($options['context'] ?? null))->get($url, [
@@ -55,7 +123,14 @@ final class Http
             'query' => $query,
             'headers' => $headers,
             'timeout' => $timeout,
-            'allow_redirects' => $followRedirects,
+            // Chaque cible de redirection repasse les contrôles (liste de GLPI, adresse interne).
+            'allow_redirects' => $followRedirects ? [
+                'max'         => 5,
+                'protocols'   => ['http', 'https'],
+                'on_redirect' => static function (mixed $request, mixed $response, mixed $uri): void {
+                    self::assertRedirectAllowed((string) $uri);
+                },
+            ] : false,
             'http_errors' => true,
         ] + ($resolve !== null ? ['curl' => [CURLOPT_RESOLVE => [sprintf('%s:%d:%s', $resolve['host'], $resolve['port'], $resolve['ip'])]]] : []))->getBody();
     }
@@ -72,6 +147,7 @@ final class Http
      */
     public static function getResponse(string $url, array $headers = [], int $timeout = 10): array
     {
+        self::assertAllowedByGlpi($url);
         $timeout = max(1, $timeout);
 
         return class_exists(\Glpi\Toolbox\HttpClient::class)
