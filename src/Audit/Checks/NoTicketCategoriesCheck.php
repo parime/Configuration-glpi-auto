@@ -17,7 +17,6 @@
 
 namespace GlpiPlugin\Configurationglpiauto\Audit\Checks;
 
-use GlpiPlugin\Configurationglpiauto\Audit\AuditCheckInterface;
 use GlpiPlugin\Configurationglpiauto\Audit\AuditFinding;
 
 /**
@@ -28,8 +27,10 @@ use GlpiPlugin\Configurationglpiauto\Audit\AuditFinding;
  * et l'arborescence des catégories dépendent entièrement de l'organisation (voir `CategoryBuilder`,
  * qui les rend entièrement paramétrables plutôt que d'imposer une liste).
  */
-final class NoTicketCategoriesCheck implements AuditCheckInterface
+final class NoTicketCategoriesCheck extends AbstractEmptyTableCheck
 {
+    protected const TABLE = 'glpi_itilcategories';
+
     public function getKey(): string
     {
         return 'no_ticket_categories_configured';
@@ -40,40 +41,19 @@ final class NoTicketCategoriesCheck implements AuditCheckInterface
         return __('Catégories de tickets', 'configurationglpiauto');
     }
 
-    public function analyze(): array
+    protected function emptyTableFinding(): AuditFinding
     {
-        global $DB;
-
-        $count = $DB->request(['COUNT' => 'c', 'FROM' => 'glpi_itilcategories'])->current()['c'];
-
-        if ((int) $count > 0) {
-            return [];
-        }
-
-        return [new AuditFinding(
-            checkKey: $this->getKey(),
-            domain: $this->getDomain(),
-            severity: AuditFinding::SEVERITY_INFO,
-            title: __('Aucune catégorie de ticket n\'est configurée', 'configurationglpiauto'),
-            description: __(
+        return $this->finding(
+            AuditFinding::SEVERITY_INFO,
+            __('Aucune catégorie de ticket n\'est configurée', 'configurationglpiauto'),
+            __(
                 'Les tickets ne peuvent pas être classifiés ni routés automatiquement vers la bonne équipe sans au moins une catégorie.',
                 'configurationglpiauto'
             ),
-            recommendation: __(
+            __(
                 'Utilisez l\'assistant de configuration (étape Catégories de tickets) ou créez-en manuellement.',
                 'configurationglpiauto'
             ),
-            fixable: false
-        )];
-    }
-
-    public function canFix(): bool
-    {
-        return false;
-    }
-
-    public function fix(): void
-    {
-        throw new \LogicException(self::class . ' cannot be auto-fixed.');
+        );
     }
 }

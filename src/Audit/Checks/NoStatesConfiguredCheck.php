@@ -17,7 +17,6 @@
 
 namespace GlpiPlugin\Configurationglpiauto\Audit\Checks;
 
-use GlpiPlugin\Configurationglpiauto\Audit\AuditCheckInterface;
 use GlpiPlugin\Configurationglpiauto\Audit\AuditFinding;
 
 /**
@@ -29,8 +28,10 @@ use GlpiPlugin\Configurationglpiauto\Audit\AuditFinding;
  * le catalogue proposé par `StateBuilder` est une liste de départ à valider par un humain, jamais
  * une injection automatique silencieuse par ce constat).
  */
-final class NoStatesConfiguredCheck implements AuditCheckInterface
+final class NoStatesConfiguredCheck extends AbstractEmptyTableCheck
 {
+    protected const TABLE = 'glpi_states';
+
     public function getKey(): string
     {
         return 'no_states_configured';
@@ -41,40 +42,19 @@ final class NoStatesConfiguredCheck implements AuditCheckInterface
         return __('Statuts des éléments', 'configurationglpiauto');
     }
 
-    public function analyze(): array
+    protected function emptyTableFinding(): AuditFinding
     {
-        global $DB;
-
-        $count = $DB->request(['COUNT' => 'c', 'FROM' => 'glpi_states'])->current()['c'];
-
-        if ((int) $count > 0) {
-            return [];
-        }
-
-        return [new AuditFinding(
-            checkKey: $this->getKey(),
-            domain: $this->getDomain(),
-            severity: AuditFinding::SEVERITY_WARNING,
-            title: __('Aucun statut d\'élément n\'est défini', 'configurationglpiauto'),
-            description: __(
+        return $this->finding(
+            AuditFinding::SEVERITY_WARNING,
+            __('Aucun statut d\'élément n\'est défini', 'configurationglpiauto'),
+            __(
                 'Le parc ne peut pas exprimer "en stock", "attribué", "en panne"... sans au moins un statut.',
                 'configurationglpiauto'
             ),
-            recommendation: __(
+            __(
                 'Utilisez l\'assistant de configuration (étape Statuts) ou créez-en manuellement.',
                 'configurationglpiauto'
             ),
-            fixable: false
-        )];
-    }
-
-    public function canFix(): bool
-    {
-        return false;
-    }
-
-    public function fix(): void
-    {
-        throw new \LogicException(self::class . ' cannot be auto-fixed.');
+        );
     }
 }

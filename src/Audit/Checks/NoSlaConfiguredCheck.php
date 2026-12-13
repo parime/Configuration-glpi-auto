@@ -17,7 +17,6 @@
 
 namespace GlpiPlugin\Configurationglpiauto\Audit\Checks;
 
-use GlpiPlugin\Configurationglpiauto\Audit\AuditCheckInterface;
 use GlpiPlugin\Configurationglpiauto\Audit\AuditFinding;
 
 /**
@@ -27,8 +26,10 @@ use GlpiPlugin\Configurationglpiauto\Audit\AuditFinding;
  * l'organisation, pas une valeur générique que ce plugin pourrait proposer à la place d'un humain
  * (voir `SlaBuilder`, qui les rend entièrement paramétrables plutôt que d'imposer des délais).
  */
-final class NoSlaConfiguredCheck implements AuditCheckInterface
+final class NoSlaConfiguredCheck extends AbstractEmptyTableCheck
 {
+    protected const TABLE = 'glpi_slas';
+
     public function getKey(): string
     {
         return 'no_sla_configured';
@@ -39,40 +40,19 @@ final class NoSlaConfiguredCheck implements AuditCheckInterface
         return __('SLA', 'configurationglpiauto');
     }
 
-    public function analyze(): array
+    protected function emptyTableFinding(): AuditFinding
     {
-        global $DB;
-
-        $count = $DB->request(['COUNT' => 'c', 'FROM' => 'glpi_slas'])->current()['c'];
-
-        if ((int) $count > 0) {
-            return [];
-        }
-
-        return [new AuditFinding(
-            checkKey: $this->getKey(),
-            domain: $this->getDomain(),
-            severity: AuditFinding::SEVERITY_INFO,
-            title: __('Aucun SLA n\'est configuré', 'configurationglpiauto'),
-            description: __(
+        return $this->finding(
+            AuditFinding::SEVERITY_INFO,
+            __('Aucun SLA n\'est configuré', 'configurationglpiauto'),
+            __(
                 'Aucun engagement de délai (temps de résolution, escalade...) n\'est suivi sur les tickets.',
                 'configurationglpiauto'
             ),
-            recommendation: __(
+            __(
                 'Définissez au moins un SLA via l\'assistant de configuration si des engagements de délai s\'appliquent.',
                 'configurationglpiauto'
             ),
-            fixable: false
-        )];
-    }
-
-    public function canFix(): bool
-    {
-        return false;
-    }
-
-    public function fix(): void
-    {
-        throw new \LogicException(self::class . ' cannot be auto-fixed.');
+        );
     }
 }
