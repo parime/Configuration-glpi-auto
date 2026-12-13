@@ -19,6 +19,8 @@ parameters:
     excludePaths:
         analyseAndScan:
             - vendor/*
+            # Doublures du cœur pour les tests unitaires sans GLPI : le vrai cœur sert à l'analyse.
+            - tests/Unit/fixtures/glpi-url-stubs.php
         # Classes parentes de compatibilité : leur branche GLPI 12 (propriétés typées) n'est
         # jamais déclarée face au cœur GLPI 11 qui sert à l'analyse, et PHPStan refuse d'ignorer
         # l'erreur « should not have a native type » qu'il y voit. Toujours scannées (les classes

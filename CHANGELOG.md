@@ -22,6 +22,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   HTTP exercés par les tests de bout en bout, pas par PHPUnit). Sans `SONAR_TOKEN`, le job reste
   vert avec un avis.
 
+### Security
+
+- **Journal CSV des imports protégé contre l'injection de formules** : le journal téléchargeable
+  des imports CSV et Jira reprend des données importées. Toute cellule qui commence par `=`, `+`,
+  `-`, `@`, une tabulation ou un retour chariot est désormais préfixée d'une apostrophe (règle
+  OWASP), les nombres restant tels quels. Un seul utilitaire, `CsvCell::neutralizeRow()`, sert à
+  toute écriture CSV du plugin, en-têtes compris.
+- **Appels sortants : le plugin respecte la liste GLPI_SERVERSIDE_URL_ALLOWLIST de GLPI 11
+  (protocole et hôte ; le port n'est pas contrôlé, pour ne pas couper les connecteurs
+  existants)** : import Jira par API, géocodage, jours fériés, fin de vie des logiciels et version
+  publiée du plugin refusent désormais, avant tout accès réseau, une adresse que
+  `Toolbox::isUrlSafe()` rejette (la même liste que pour les webhooks, flux RSS et calendriers
+  externes du cœur), en plus des protections existantes. Les redirections suivies (jours fériés,
+  fin de vie) repassent ce contrôle et ne peuvent mener vers une adresse interne. GLPI 12 n'a plus
+  cette liste : son client applique les contextes de
+  `GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS`.
+
 ### Fixed
 
 - **CI de nouveau verte avec GLPI 11.0.x** (#531). PHPStan 2.4 signalait à tort le type de retour
