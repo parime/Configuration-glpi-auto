@@ -17,7 +17,6 @@
 
 namespace GlpiPlugin\Configurationglpiauto;
 
-use Glpi\Asset\AssetDefinition;
 use Glpi\Asset\Capacity\AllowedInGlobalSearchCapacity;
 use Glpi\Asset\Capacity\HasContractsCapacity;
 use Glpi\Asset\Capacity\HasDocumentsCapacity;
@@ -26,7 +25,6 @@ use Glpi\Asset\Capacity\HasInfocomCapacity;
 use Glpi\Asset\Capacity\HasLinksCapacity;
 use Glpi\Asset\Capacity\HasNotepadCapacity;
 use Glpi\Asset\Capacity\IsReservableCapacity;
-use Glpi\Asset\CustomFieldDefinition;
 use Glpi\Asset\CustomFieldType\DateType;
 use Glpi\Asset\CustomFieldType\DropdownType;
 use Glpi\Asset\CustomFieldType\StringType;
@@ -85,12 +83,12 @@ use Glpi\Asset\CustomFieldType\StringType;
  * native `serial` column would have been eligible instead, but the user explicitly chose to keep
  * the clearer "Immatriculation" label over gaining server-side uniqueness.
  */
-class VehicleAssetBuilder
+class VehicleAssetBuilder extends AbstractAssetBuilder
 {
-    private const SYSTEM_NAME = 'Vehicule';
-    private const LABEL = 'Véhicule';
+    protected const SYSTEM_NAME = 'Vehicule';
+    protected const LABEL = 'Véhicule';
 
-    private const CAPACITIES = [
+    protected const CAPACITIES = [
         HasInfocomCapacity::class,
         HasContractsCapacity::class,
         HasDocumentsCapacity::class,
@@ -101,7 +99,7 @@ class VehicleAssetBuilder
         IsReservableCapacity::class,
     ];
 
-    private const FIELDS = [
+    protected const FIELDS = [
         [
             'system_name' => 'immatriculation',
             'label' => 'Immatriculation',
@@ -133,7 +131,7 @@ class VehicleAssetBuilder
     // (`AssetDefinition`'s own standard fields, confirmed in GLPI core: distinct from
     // `type_carburant` above, which is this class's own extra custom field). Real fleet-management
     // categories, not vehicle models/brands (that's `Manufacturer`/`AssetModel`'s job).
-    private const TYPES = [
+    protected const TYPES = [
         'Voiture',
         'Utilitaire léger',
         'Poids lourd',
@@ -142,67 +140,12 @@ class VehicleAssetBuilder
         'Engin de chantier',
     ];
 
-    private const DEFAULT_RIGHTS_PROFILES = ['Super-Admin', 'Admin'];
-
-    public function build(Config $config): int
+    // Indépendant de l'existence de la définition : une mise à jour qui ajoute un type de carburant
+    // profite aussi à une instance configurée avec une version antérieure (même raisonnement que
+    // ManufacturerDictionaryBuilder::addMissingCriteria()).
+    protected function seedPrerequisites(): void
     {
-        if (!in_array('flotte', $config->getCategoryBranches(), true)) {
-            return 0;
-        }
-
-        // Independent of whether the definition below already exists: an upgrade that adds new
-        // fuel types to the const list should still benefit an admin who ran the wizard before,
-        // same reasoning as ManufacturerDictionaryBuilder::addMissingCriteria().
         $this->seedFuelTypes();
-
-        $definition = new AssetDefinition();
-        $isNew = !Lookup::loadFirst($definition, ['system_name' => self::SYSTEM_NAME]);
-
-        if ($isNew) {
-            $capacities = array_map(static fn (string $class): array => ['name' => $class], self::CAPACITIES);
-
-            $definitionId = (int) $definition->add([
-                'system_name' => self::SYSTEM_NAME,
-                'label' => self::LABEL,
-                'is_active' => 1,
-                'capacities' => $capacities,
-                'profiles' => $this->getDefaultProfileRights(),
-                'comment' => 'Type d\'actif cree automatiquement par Configuration GLPI Auto pour la gestion de flotte automobile.',
-            ]);
-            $definition->getFromDB($definitionId);
-
-            foreach (self::FIELDS as $field) {
-                $input = [
-                    'assets_assetdefinitions_id' => $definitionId,
-                    'system_name' => $field['system_name'],
-                    'label' => $field['label'],
-                    'type' => $field['type'],
-                ];
-                if (isset($field['itemtype'])) {
-                    $input['itemtype'] = $field['itemtype'];
-                }
-                if (isset($field['field_options'])) {
-                    $input['field_options'] = $field['field_options'];
-                }
-                (new CustomFieldDefinition())->add($input);
-            }
-        }
-
-        // Same "independent of whether the definition itself is new" reasoning as
-        // seedFuelTypes() above: an upgrade that adds a new vehicle type to the const list
-        // should still reach an admin who ran the wizard on an earlier version.
-        $this->seedTypes($definition);
-
-        // Real bug found by testing VehicleIncidentFormBuilder's real submission path (not by
-        // reading the code) : without this, `AssociatedItemsField` on a form's `QuestionTypeItem`
-        // question pointing at this asset silently links nothing to the resulting ticket, no error
-        // anywhere: see this method's own class docblock for the full root cause. Idempotent and
-        // additive-only (`AssetDefinition::syncProfilesRights()` only appends missing profile ids),
-        // so safe to call unconditionally on every run, including retroactively for a definition
-        // created by an earlier version of this plugin that predates this fix.
-        $this->syncHelpdeskItemTypeProfiles($definition);
-
-        return $isNew ? 1 : 0;
     }
 
     private function seedFuelTypes(): void
@@ -215,107 +158,10 @@ class VehicleAssetBuilder
         }
     }
 
-    /**
-     * Seeds `self::TYPES` into the definition's own auto-generated "type" dropdown
-     * (`Glpi\CustomAsset\VehiculeAssetType`, resolved dynamically: GLPI 11 generates one such
-     * class per custom asset definition, sharing the single `glpi_assets_assettypes` table
-     * discriminated by `assets_assetdefinitions_id`, confirmed via `DESCRIBE`). Not the same field
-     * as `type_carburant` (a `FuelType` dropdown custom field further above): this is the
-     * standard "type" field GLPI attaches to every custom asset definition, independent of
-     * anything this class explicitly declared in `self::FIELDS`.
-     */
-    private function seedTypes(AssetDefinition $definition): void
+    protected const COMMENT = 'Type d\'actif cree automatiquement par Configuration GLPI Auto pour la gestion de flotte automobile.';
+
+    protected function isEnabled(Config $config): bool
     {
-        $itemtype = $definition->getAssetTypeClassName();
-        $definitionId = (int) $definition->getID();
-
-        foreach (self::TYPES as $name) {
-            $item = new $itemtype();
-            $crit = ['name' => $name, 'assets_assetdefinitions_id' => $definitionId];
-            if (!Lookup::loadFirst($item, $crit)) {
-                $item->add($crit);
-            }
-        }
-    }
-
-    /**
-     * `helpdesk_item_type` (`glpi_profiles`, a per-profile serialized array, distinct from the CRUD
-     * `profiles` rights `getDefaultProfileRights()` grants on the asset registry itself) gates
-     * `CommonITILObject::getAllTypesForHelpdesk()` - the list `AssociatedItemsFieldStrategy::
-     * isValidAnswer()` checks a `QuestionTypeItem` answer's itemtype against before linking it to a
-     * ticket. GLPI's own "add a new asset definition" admin form has a dedicated per-profile checkbox
-     * for exactly this (`AssetDefinition::getExtraProfilesFields()`/`syncProfilesRights()`,
-     * `_profiles_extra[helpdesk_item_type]` input): creating the definition programmatically, as
-     * every builder in this plugin does, skips that checkbox entirely, leaving every profile's list
-     * untouched (empty for this class, on a fresh instance). All existing profiles, not just the ones
-     * with CRUD rights on the asset itself : anyone who can create a ticket (including a plain
-     * "Self-Service" requester, the actual audience of this plugin's own service-catalog forms) needs
-     * to be ABLE to pick the resulting vehicle from the dropdown, or the association silently never
-     * happens - the exact bug this method exists to prevent.
-     *
-     * @return int[]
-     */
-    private function getAllProfileIds(): array
-    {
-        global $DB;
-
-        $ids = [];
-        foreach ($DB->request(['FROM' => 'glpi_profiles', 'FIELDS' => ['id']]) as $row) {
-            $ids[] = (int) $row['id'];
-        }
-
-        return $ids;
-    }
-
-    private function syncHelpdeskItemTypeProfiles(AssetDefinition $definition): void
-    {
-        if ($this->isHelpdeskItemTypeAlreadySynced($definition)) {
-            return;
-        }
-
-        $definition->update([
-            'id' => $definition->getID(),
-            '_profiles_extra' => ['helpdesk_item_type' => $this->getAllProfileIds()],
-        ]);
-    }
-
-    /**
-     * Real fix (found while auditing this session's own test DB) : calling
-     * `AssetDefinition::update()` unconditionally on every run: even though the write itself is
-     * additive-only and idempotent: has a very expensive side effect confirmed live: GLPI core
-     * resyncs `DropdownVisibility` for the custom asset type against every existing dropdown
-     * (`State` among others) on every `update()` call, without checking for already-existing
-     * rows, leaving thousands of duplicate rows behind after repeated wizard runs (confirmed:
-     * 6552 duplicate rows out of 6678 total on this project's own dev instance). Skipping the
-     * call entirely once every profile is already synced avoids ever re-triggering that resync.
-     */
-    private function isHelpdeskItemTypeAlreadySynced(AssetDefinition $definition): bool
-    {
-        global $DB;
-
-        $customObjectClass = $definition->getCustomObjectClassName();
-        foreach ($DB->request(['FROM' => 'glpi_profiles', 'FIELDS' => ['id', 'helpdesk_item_type']]) as $row) {
-            if (!in_array($customObjectClass, importArrayFromDB($row['helpdesk_item_type']), true)) {
-                return false;
-            }
-        }
-
-        return true;
-    }
-
-    /**
-     * @return array<int, int>
-     */
-    private function getDefaultProfileRights(): array
-    {
-        global $DB;
-
-        $rights = [];
-        $it = $DB->request(['FROM' => 'glpi_profiles', 'WHERE' => ['name' => self::DEFAULT_RIGHTS_PROFILES]]);
-        foreach ($it as $row) {
-            $rights[(int) $row['id']] = ALLSTANDARDRIGHT;
-        }
-
-        return $rights;
+        return in_array('flotte', $config->getCategoryBranches(), true);
     }
 }

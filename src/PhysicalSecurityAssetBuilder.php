@@ -17,7 +17,6 @@
 
 namespace GlpiPlugin\Configurationglpiauto;
 
-use Glpi\Asset\AssetDefinition;
 use Glpi\Asset\Capacity\AllowedInGlobalSearchCapacity;
 use Glpi\Asset\Capacity\HasContractsCapacity;
 use Glpi\Asset\Capacity\HasDocumentsCapacity;
@@ -25,7 +24,6 @@ use Glpi\Asset\Capacity\HasHistoryCapacity;
 use Glpi\Asset\Capacity\HasInfocomCapacity;
 use Glpi\Asset\Capacity\HasLinksCapacity;
 use Glpi\Asset\Capacity\HasNotepadCapacity;
-use Glpi\Asset\CustomFieldDefinition;
 use Glpi\Asset\CustomFieldType\DateType;
 use Glpi\Asset\CustomFieldType\StringType;
 
@@ -80,13 +78,13 @@ use Glpi\Asset\CustomFieldType\StringType;
  * device: that's `ServerAssetBuilder`'s job if an organisation wants to inventory the network side
  * of the same hardware.
  */
-class PhysicalSecurityAssetBuilder
+class PhysicalSecurityAssetBuilder extends AbstractAssetBuilder
 {
-    private const SYSTEM_NAME = 'SecuritePhysique';
+    protected const SYSTEM_NAME = 'SecuritePhysique';
 
-    private const LABEL = 'Sécurité physique';
+    protected const LABEL = 'Sécurité physique';
 
-    private const CAPACITIES = [
+    protected const CAPACITIES = [
         HasInfocomCapacity::class,
         HasContractsCapacity::class,
         HasDocumentsCapacity::class,
@@ -96,7 +94,7 @@ class PhysicalSecurityAssetBuilder
         AllowedInGlobalSearchCapacity::class,
     ];
 
-    private const FIELDS = [
+    protected const FIELDS = [
         ['system_name' => 'zone_couverte', 'label' => 'Zone couverte', 'type' => StringType::class],
         ['system_name' => 'date_derniere_maintenance', 'label' => 'Date de dernière maintenance / vérification', 'type' => DateType::class],
     ];
@@ -104,7 +102,7 @@ class PhysicalSecurityAssetBuilder
     // Seeds the *native* "type" dropdown every custom asset definition automatically gets (same
     // mechanism as VehicleAssetBuilder's own TYPES: see that class's seedTypes() docblock). Each
     // entry maps to a named ISO 27001 Annex A.7 control: see class docblock.
-    private const TYPES = [
+    protected const TYPES = [
         'Caméra de vidéosurveillance',
         "Centrale d'alarme intrusion",
         'Détecteur de mouvement',
@@ -113,7 +111,7 @@ class PhysicalSecurityAssetBuilder
         'Interphone / Vidéophone',
     ];
 
-    private const TYPE_ICONS = [
+    protected const TYPE_ICONS = [
         'Caméra de vidéosurveillance' => '📹',
         "Centrale d'alarme intrusion" => '🚨',
         'Détecteur de mouvement' => '🚶',
@@ -122,160 +120,17 @@ class PhysicalSecurityAssetBuilder
         'Interphone / Vidéophone' => '📞',
     ];
 
-    private const DEFAULT_RIGHTS_PROFILES = ['Super-Admin', 'Admin'];
+    protected const COMMENT = 'Type d\'actif cree automatiquement par Configuration GLPI Auto pour le suivi des '
+        . 'equipements de securite physique du batiment (ISO 27001 Annexe A.7) : videosurveillance, '
+        . 'alarme intrusion, controle d\'acces.';
 
-    public function build(Config $config): int
+    protected function isEnabled(Config $config): bool
     {
-        if (!in_array('securite', $config->getCategoryBranches(), true) || empty($config->fields['physical_security_assets_enabled'])) {
-            return 0;
-        }
-
-        $withIcons = !empty($config->fields['physical_security_asset_icons_enabled']);
-
-        $definition = new AssetDefinition();
-        $isNew = !Lookup::loadFirst($definition, ['system_name' => self::SYSTEM_NAME]);
-
-        if ($isNew) {
-            $capacities = array_map(static fn (string $class): array => ['name' => $class], self::CAPACITIES);
-
-            $definitionId = (int) $definition->add([
-                'system_name' => self::SYSTEM_NAME,
-                'label' => self::LABEL,
-                'is_active' => 1,
-                'capacities' => $capacities,
-                'profiles' => $this->getDefaultProfileRights(),
-                'comment' => 'Type d\'actif cree automatiquement par Configuration GLPI Auto pour le suivi des '
-                    . 'equipements de securite physique du batiment (ISO 27001 Annexe A.7) : videosurveillance, '
-                    . 'alarme intrusion, controle d\'acces.',
-            ]);
-            $definition->getFromDB($definitionId);
-
-            foreach (self::FIELDS as $field) {
-                (new CustomFieldDefinition())->add([
-                    'assets_assetdefinitions_id' => $definitionId,
-                    'system_name' => $field['system_name'],
-                    'label' => $field['label'],
-                    'type' => $field['type'],
-                ]);
-            }
-        }
-
-        $this->seedTypes($definition, $withIcons);
-
-        // Real bug found by testing MeetingRoomFormBuilder's real submission path (not by reading
-        // the code) : without this, `AssociatedItemsField` on a form's `QuestionTypeItem` question
-        // pointing at this asset silently links nothing to the resulting ticket, no error anywhere -
-        // see `VehicleAssetBuilder::syncHelpdeskItemTypeProfiles()`'s docblock for the full root
-        // cause. Idempotent and additive-only, safe to call unconditionally on every run.
-        $this->syncHelpdeskItemTypeProfiles($definition);
-
-        return $isNew ? 1 : 0;
+        return in_array('securite', $config->getCategoryBranches(), true) && !empty($config->fields['physical_security_assets_enabled']);
     }
 
-    /**
-     * @return array{types: array<int, string>, fields: array<int, string>}
-     */
-    public static function getPreview(): array
+    protected function withTypeIcons(Config $config): bool
     {
-        return [
-            'types' => self::TYPES,
-            'fields' => array_column(self::FIELDS, 'label'),
-        ];
-    }
-
-    /**
-     * Same mechanism as `VehicleAssetBuilder::seedTypes()` - see that class's docblock, and
-     * `FireSafetyAssetBuilder::seedTypes()` for why the icon is baked directly into `name` here
-     * instead of via `Translations::applyIcon()`/`DropdownTranslation` (breaks GLPI's own `Search`
-     * on the resulting asset list: root-caused live against `glpi_assets_assettypes` being a table
-     * shared across every `AssetDefinition`, not a dedicated one).
-     */
-    private function seedTypes(AssetDefinition $definition, bool $withIcons): void
-    {
-        $itemtype = $definition->getAssetTypeClassName();
-        $definitionId = (int) $definition->getID();
-
-        foreach (self::TYPES as $name) {
-            $iconVariant = !empty(self::TYPE_ICONS[$name]) ? trim(self::TYPE_ICONS[$name] . ' ' . $name) : $name;
-            $displayName = $withIcons ? $iconVariant : $name;
-
-            // Matches either the bare or icon-prefixed name regardless of *this* run's own
-            // withIcons value: otherwise toggling the option off after a prior run left an
-            // icon-prefixed row behind would miss it here and create a bare-name duplicate instead
-            // of updating it (reproduced live before adding this).
-            $item = new $itemtype();
-            $crit = ['assets_assetdefinitions_id' => $definitionId, 'name' => [$name, $iconVariant]];
-            if (!Lookup::loadFirst($item, $crit)) {
-                $item->add(['assets_assetdefinitions_id' => $definitionId, 'name' => $displayName]);
-            } elseif ($item->fields['name'] !== $displayName) {
-                $item->update(['id' => $item->getID(), 'name' => $displayName]);
-            }
-        }
-    }
-
-    /**
-     * See `VehicleAssetBuilder::getAllProfileIds()`'s docblock for the full root cause this exists
-     * to fix.
-     *
-     * @return int[]
-     */
-    private function getAllProfileIds(): array
-    {
-        global $DB;
-
-        $ids = [];
-        foreach ($DB->request(['FROM' => 'glpi_profiles', 'FIELDS' => ['id']]) as $row) {
-            $ids[] = (int) $row['id'];
-        }
-
-        return $ids;
-    }
-
-    private function syncHelpdeskItemTypeProfiles(AssetDefinition $definition): void
-    {
-        if ($this->isHelpdeskItemTypeAlreadySynced($definition)) {
-            return;
-        }
-
-        $definition->update([
-            'id' => $definition->getID(),
-            '_profiles_extra' => ['helpdesk_item_type' => $this->getAllProfileIds()],
-        ]);
-    }
-
-    /**
-     * See `VehicleAssetBuilder::isHelpdeskItemTypeAlreadySynced()`'s own docblock for the full
-     * root cause this exists to fix: calling `AssetDefinition::update()` unconditionally on every
-     * run triggers a GLPI-core `DropdownVisibility` resync with no duplicate check, leaving
-     * thousands of stale rows behind after repeated wizard runs.
-     */
-    private function isHelpdeskItemTypeAlreadySynced(AssetDefinition $definition): bool
-    {
-        global $DB;
-
-        $customObjectClass = $definition->getCustomObjectClassName();
-        foreach ($DB->request(['FROM' => 'glpi_profiles', 'FIELDS' => ['id', 'helpdesk_item_type']]) as $row) {
-            if (!in_array($customObjectClass, importArrayFromDB($row['helpdesk_item_type']), true)) {
-                return false;
-            }
-        }
-
-        return true;
-    }
-
-    /**
-     * @return array<int, int>
-     */
-    private function getDefaultProfileRights(): array
-    {
-        global $DB;
-
-        $rights = [];
-        $it = $DB->request(['FROM' => 'glpi_profiles', 'WHERE' => ['name' => self::DEFAULT_RIGHTS_PROFILES]]);
-        foreach ($it as $row) {
-            $rights[(int) $row['id']] = ALLSTANDARDRIGHT;
-        }
-
-        return $rights;
+        return !empty($config->fields['physical_security_asset_icons_enabled']);
     }
 }

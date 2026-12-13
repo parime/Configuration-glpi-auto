@@ -17,7 +17,6 @@
 
 namespace GlpiPlugin\Configurationglpiauto;
 
-use Glpi\Asset\AssetDefinition;
 use Glpi\Asset\Capacity\AllowedInGlobalSearchCapacity;
 use Glpi\Asset\Capacity\HasContractsCapacity;
 use Glpi\Asset\Capacity\HasDocumentsCapacity;
@@ -26,7 +25,6 @@ use Glpi\Asset\Capacity\HasInfocomCapacity;
 use Glpi\Asset\Capacity\HasLinksCapacity;
 use Glpi\Asset\Capacity\HasNotepadCapacity;
 use Glpi\Asset\Capacity\IsReservableCapacity;
-use Glpi\Asset\CustomFieldDefinition;
 use Glpi\Asset\CustomFieldType\NumberType;
 use Glpi\Asset\CustomFieldType\StringType;
 
@@ -54,12 +52,12 @@ use Glpi\Asset\CustomFieldType\StringType;
  * réunion, Entrepôt, Local technique... : a small enough, self-evident set that a dropdown would
  * add ceremony without real benefit, unlike `type_carburant`'s fixed physical-world vocabulary).
  */
-class BuildingAssetBuilder
+class BuildingAssetBuilder extends AbstractAssetBuilder
 {
-    private const SYSTEM_NAME = 'Local';
-    private const LABEL = 'Local';
+    protected const SYSTEM_NAME = 'Local';
+    protected const LABEL = 'Local';
 
-    private const CAPACITIES = [
+    protected const CAPACITIES = [
         HasInfocomCapacity::class,
         HasContractsCapacity::class,
         HasDocumentsCapacity::class,
@@ -70,7 +68,7 @@ class BuildingAssetBuilder
         IsReservableCapacity::class,
     ];
 
-    private const FIELDS = [
+    protected const FIELDS = [
         ['system_name' => 'surface_m2', 'label' => 'Surface (m²)', 'type' => NumberType::class],
         ['system_name' => 'capacite_personnes', 'label' => 'Capacité (personnes)', 'type' => NumberType::class],
         ['system_name' => 'type_local', 'label' => 'Type de local', 'type' => StringType::class],
@@ -82,7 +80,7 @@ class BuildingAssetBuilder
     // (added later, on explicit user request, after `type_local` already shipped): an admin who
     // already relies on the free-text field keeps it untouched; this just also populates the
     // native dropdown GLPI attaches to every custom asset regardless of whether this class uses it.
-    private const TYPES = [
+    protected const TYPES = [
         'Bureau',
         'Salle de réunion',
         'Entrepôt',
@@ -92,134 +90,11 @@ class BuildingAssetBuilder
         'Boutique / Point de vente',
     ];
 
-    private const DEFAULT_RIGHTS_PROFILES = ['Super-Admin', 'Admin'];
+    protected const COMMENT = 'Type d\'actif cree automatiquement par Configuration GLPI Auto pour suivre '
+        . 'un local (bureau, salle...) comme un actif a part entiere : contrats, documents, reservation.';
 
-    public function build(Config $config): int
+    protected function isEnabled(Config $config): bool
     {
-        if (!in_array('batiment', $config->getCategoryBranches(), true)) {
-            return 0;
-        }
-
-        $definition = new AssetDefinition();
-        $isNew = !Lookup::loadFirst($definition, ['system_name' => self::SYSTEM_NAME]);
-
-        if ($isNew) {
-            $capacities = array_map(static fn (string $class): array => ['name' => $class], self::CAPACITIES);
-
-            $definitionId = (int) $definition->add([
-                'system_name' => self::SYSTEM_NAME,
-                'label' => self::LABEL,
-                'is_active' => 1,
-                'capacities' => $capacities,
-                'profiles' => $this->getDefaultProfileRights(),
-                'comment' => 'Type d\'actif cree automatiquement par Configuration GLPI Auto pour suivre '
-                    . 'un local (bureau, salle...) comme un actif a part entiere : contrats, documents, reservation.',
-            ]);
-            $definition->getFromDB($definitionId);
-
-            foreach (self::FIELDS as $field) {
-                (new CustomFieldDefinition())->add([
-                    'assets_assetdefinitions_id' => $definitionId,
-                    'system_name' => $field['system_name'],
-                    'label' => $field['label'],
-                    'type' => $field['type'],
-                ]);
-            }
-        }
-
-        $this->seedTypes($definition);
-
-        // Real bug found by testing MeetingRoomFormBuilder's real submission path (not by reading
-        // the code) : without this, `AssociatedItemsField` on a form's `QuestionTypeItem` question
-        // pointing at this asset silently links nothing to the resulting ticket, no error anywhere -
-        // see `VehicleAssetBuilder::syncHelpdeskItemTypeProfiles()`'s docblock for the full root
-        // cause (same fix, same mechanism, this plugin's own second custom asset to hit it).
-        // Idempotent and additive-only, safe to call unconditionally on every run.
-        $this->syncHelpdeskItemTypeProfiles($definition);
-
-        return $isNew ? 1 : 0;
-    }
-
-    /**
-     * Same mechanism as `VehicleAssetBuilder::seedTypes()` - see that class's docblock.
-     */
-    private function seedTypes(AssetDefinition $definition): void
-    {
-        $itemtype = $definition->getAssetTypeClassName();
-        $definitionId = (int) $definition->getID();
-
-        foreach (self::TYPES as $name) {
-            $item = new $itemtype();
-            $crit = ['name' => $name, 'assets_assetdefinitions_id' => $definitionId];
-            if (!Lookup::loadFirst($item, $crit)) {
-                $item->add($crit);
-            }
-        }
-    }
-
-    /**
-     * See `VehicleAssetBuilder::getAllProfileIds()`'s docblock for the full root cause this exists
-     * to fix.
-     *
-     * @return int[]
-     */
-    private function getAllProfileIds(): array
-    {
-        global $DB;
-
-        $ids = [];
-        foreach ($DB->request(['FROM' => 'glpi_profiles', 'FIELDS' => ['id']]) as $row) {
-            $ids[] = (int) $row['id'];
-        }
-
-        return $ids;
-    }
-
-    private function syncHelpdeskItemTypeProfiles(AssetDefinition $definition): void
-    {
-        if ($this->isHelpdeskItemTypeAlreadySynced($definition)) {
-            return;
-        }
-
-        $definition->update([
-            'id' => $definition->getID(),
-            '_profiles_extra' => ['helpdesk_item_type' => $this->getAllProfileIds()],
-        ]);
-    }
-
-    /**
-     * See `VehicleAssetBuilder::isHelpdeskItemTypeAlreadySynced()`'s own docblock for the full
-     * root cause this exists to fix: calling `AssetDefinition::update()` unconditionally on every
-     * run triggers a GLPI-core `DropdownVisibility` resync with no duplicate check, leaving
-     * thousands of stale rows behind after repeated wizard runs.
-     */
-    private function isHelpdeskItemTypeAlreadySynced(AssetDefinition $definition): bool
-    {
-        global $DB;
-
-        $customObjectClass = $definition->getCustomObjectClassName();
-        foreach ($DB->request(['FROM' => 'glpi_profiles', 'FIELDS' => ['id', 'helpdesk_item_type']]) as $row) {
-            if (!in_array($customObjectClass, importArrayFromDB($row['helpdesk_item_type']), true)) {
-                return false;
-            }
-        }
-
-        return true;
-    }
-
-    /**
-     * @return array<int, int>
-     */
-    private function getDefaultProfileRights(): array
-    {
-        global $DB;
-
-        $rights = [];
-        $it = $DB->request(['FROM' => 'glpi_profiles', 'WHERE' => ['name' => self::DEFAULT_RIGHTS_PROFILES]]);
-        foreach ($it as $row) {
-            $rights[(int) $row['id']] = ALLSTANDARDRIGHT;
-        }
-
-        return $rights;
+        return in_array('batiment', $config->getCategoryBranches(), true);
     }
 }

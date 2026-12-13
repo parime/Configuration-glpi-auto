@@ -17,7 +17,6 @@
 
 namespace GlpiPlugin\Configurationglpiauto\Audit\Checks;
 
-use GlpiPlugin\Configurationglpiauto\Audit\AuditCheckInterface;
 use GlpiPlugin\Configurationglpiauto\Audit\AuditFinding;
 
 /**
@@ -27,8 +26,10 @@ use GlpiPlugin\Configurationglpiauto\Audit\AuditFinding;
  * l'organisation, ce plugin ne peut pas les deviner (voir `CalendarBuilder`, qui les rend
  * configurables un par un plutôt que d'imposer un calendrier générique).
  */
-final class NoActiveCalendarCheck implements AuditCheckInterface
+final class NoActiveCalendarCheck extends AbstractEmptyTableCheck
 {
+    protected const TABLE = 'glpi_calendars';
+
     public function getKey(): string
     {
         return 'no_active_calendar';
@@ -39,40 +40,19 @@ final class NoActiveCalendarCheck implements AuditCheckInterface
         return __('Calendriers', 'configurationglpiauto');
     }
 
-    public function analyze(): array
+    protected function emptyTableFinding(): AuditFinding
     {
-        global $DB;
-
-        $count = $DB->request(['COUNT' => 'c', 'FROM' => 'glpi_calendars'])->current()['c'];
-
-        if ((int) $count > 0) {
-            return [];
-        }
-
-        return [new AuditFinding(
-            checkKey: $this->getKey(),
-            domain: $this->getDomain(),
-            severity: AuditFinding::SEVERITY_WARNING,
-            title: __('Aucun calendrier n\'est configuré', 'configurationglpiauto'),
-            description: __(
+        return $this->finding(
+            AuditFinding::SEVERITY_WARNING,
+            __('Aucun calendrier n\'est configuré', 'configurationglpiauto'),
+            __(
                 'Les échéances SLA/OLA (heures ouvrées) ne peuvent pas être calculées sans calendrier.',
                 'configurationglpiauto'
             ),
-            recommendation: __(
+            __(
                 'Créez au moins un calendrier via l\'assistant de configuration ou manuellement.',
                 'configurationglpiauto'
             ),
-            fixable: false
-        )];
-    }
-
-    public function canFix(): bool
-    {
-        return false;
-    }
-
-    public function fix(): void
-    {
-        throw new \LogicException(self::class . ' cannot be auto-fixed.');
+        );
     }
 }
