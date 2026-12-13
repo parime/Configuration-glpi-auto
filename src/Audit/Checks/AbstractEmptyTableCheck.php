@@ -15,7 +15,6 @@
  * -------------------------------------------------------------------------
  */
 
-
 namespace GlpiPlugin\Configurationglpiauto\Audit\Checks;
 
 use GlpiPlugin\Configurationglpiauto\Audit\AuditCheckInterface;
