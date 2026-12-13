@@ -31,6 +31,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   incendie et sécurité physique partagent `AbstractAssetBuilder` (création de la définition, droits
   complets pour les seuls profils Super-Admin et Admin, types, association aux tickets) ; chaque
   builder ne déclare plus que ses constantes et sa condition d'activation. Comportement inchangé.
+  De même, les quatre contrôles d'audit « rien n'est configuré » (calendriers, SLA, statuts,
+  catégories de tickets) partagent `AbstractEmptyTableCheck`, qui compte avec la fonction native
+  `countElementsInTable()` de GLPI.
 
 ### Security
 
