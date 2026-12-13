@@ -34,6 +34,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   De même, les quatre contrôles d'audit « rien n'est configuré » (calendriers, SLA, statuts,
   catégories de tickets) partagent `AbstractEmptyTableCheck`, qui compte avec la fonction native
   `countElementsInTable()` de GLPI.
+- **Tests : règles d'habilitation LDAP.** Nouveau test d'intégration de `RuleRightBuilder` (code qui
+  donne un profil sur une entité aux membres d'un groupe de l'annuaire, couvert à 11 %) : règles
+  écrites, effet réel dans le moteur de règles de GLPI (le bon groupe reçoit le bon profil sur la
+  bonne entité, un autre groupe rien), cas sans création et idempotence.
 
 ### Fixed
 
