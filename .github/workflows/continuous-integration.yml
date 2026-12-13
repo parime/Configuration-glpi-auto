@@ -510,10 +510,19 @@ jobs:
           docker exec glpi php bin/console plugin:install configurationglpiauto --username=glpi --no-interaction
           docker exec glpi php bin/console plugin:activate configurationglpiauto --no-interaction
 
-      - name: "Suite d'intégration sur GLPI 12"
+      # Couverture des tests d'intégration pour SonarQube Cloud (job sonar plus bas) : l'image
+      # glpi/glpi n'embarque aucun pilote de couverture. pcov (et non Xdebug) se compile en quelques
+      # secondes avec la chaîne déjà présente dans l'image, même recette qu'assetsign-glpi. Root
+      # nécessaire pour écrire dans le dossier des extensions PHP.
+      - name: "Installe pcov (couverture de code)"
+        run: docker exec -u root glpi sh -c "pecl install pcov"
+
+      - name: "Suite d'intégration sur GLPI 12 (avec couverture)"
         # Dépendances de dev APRÈS toutes les commandes console : elles embarquent leur propre
         # symfony/console, incompatible avec celui de GLPI 12 (collision d'autoload constatée en
         # local, la console GLPI planterait).
+        # phpunit.xml lance les suites unitaire et d'intégration : le rapport clover couvre les
+        # deux. memory_limit relevé : pcov garde en mémoire les lignes exécutées de toute la suite.
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -521,8 +530,21 @@ jobs:
             export COMPOSER_HOME=/tmp/composer-home
             cd /var/www/glpi/plugins/configurationglpiauto
             php /tmp/composer.phar install --no-interaction --prefer-dist
-            php vendor/bin/phpunit
+            php -d extension=pcov.so -d memory_limit=1G vendor/bin/phpunit --coverage-clover /tmp/configurationglpiauto-clover.xml
           '
+
+      - name: "Récupère le rapport de couverture (clover)"
+        if: ${{ !cancelled() }}
+        run: docker cp glpi:/tmp/configurationglpiauto-clover.xml coverage-clover.xml || echo "::warning::rapport de couverture absent"
+
+      - name: "Publie le rapport de couverture pour SonarQube Cloud"
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2 (SHA pinned, cf. Semgrep github-actions-mutable-action-tag)
+        with:
+          name: coverage-integration-configurationglpiauto
+          path: coverage-clover.xml
+          if-no-files-found: ignore
+          retention-days: 3
 
       - name: "PHPStan contre les sources de GLPI 12 (méthodes du cœur supprimées)"
         run: docker exec glpi sh -c 'cd /var/www/glpi/plugins/configurationglpiauto && php vendor/bin/phpstan analyse -c phpstan.glpi12.neon --no-progress --memory-limit=2G'
@@ -564,6 +586,24 @@ jobs:
               php /p/.github/scripts/compat-smoke.php /g /p || status=1
           done
           exit $status
+
+  # Analyse SonarQube Cloud (parime/glpi-plugin-security#62) : fiabilité, sécurité,
+  # maintenabilité, doublons et couverture. Le workflow commun lance lui-même les tests unitaires
+  # (pcov) et reprend le rapport clover des suites unitaire et d'intégration du job glpi12 (vrai
+  # GLPI), d'où `needs`. Réglages : sonar-project.properties. Sans secret SONAR_TOKEN (PR d'un
+  # fork, Dependabot), le job passe en vert avec un avis, sans analyse. Pas d'analyse des
+  # étiquettes ni de l'exécution nocturne : seules les branches et les PR intéressent la barrière.
+  sonar:
+    needs: glpi12
+    if: ${{ !cancelled() && github.event_name != 'schedule' && !startsWith(github.ref, 'refs/tags/') }}
+    # Commit de fusion de parime/glpi-plugin-security#63 sur main.
+    uses: parime/glpi-plugin-security/.github/workflows/sonar.yml@11989527bd72f39814e1655c37c52b65d6724e25
+    secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+    with:
+      unit-command: vendor/bin/phpunit -c phpunit.xml.dist
+      coverage-artifacts: coverage-integration-*
+      coverage-source-root: /var/www/glpi/plugins/configurationglpiauto
 
   quality-gate:
     name: "Quality Gate"

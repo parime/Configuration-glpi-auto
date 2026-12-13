@@ -14,6 +14,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **CI : analyse SonarQube Cloud** (parime/glpi-plugin-security#62) : fiabilité, sécurité,
   maintenabilité et couverture des tests unitaires, réglages dans `sonar-project.properties`,
   badges qualité dans les README.
+- **CI : couverture des tests d'intégration transmise à SonarQube Cloud.** La suite PHPUnit du job
+  GLPI 12 (vrai GLPI, suites unitaire et d'intégration) tourne avec pcov et publie son rapport
+  clover ; l'analyse SonarQube Cloud passe dans `continuous-integration.yml`, après ce job, et
+  reprend ce rapport (le workflow `sonar.yml` séparé disparaît). L'analyse couvre aussi `front/`,
+  `ajax/`, `hook.php` et `setup.php` pour la sécurité, hors calcul de couverture (points d'entrée
+  HTTP exercés par les tests de bout en bout, pas par PHPUnit). Sans `SONAR_TOKEN`, le job reste
+  vert avec un avis.
 
 ### Fixed
 
