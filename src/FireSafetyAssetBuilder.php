@@ -17,7 +17,6 @@
 
 namespace GlpiPlugin\Configurationglpiauto;
 
-use Glpi\Asset\AssetDefinition;
 use Glpi\Asset\Capacity\AllowedInGlobalSearchCapacity;
 use Glpi\Asset\Capacity\HasContractsCapacity;
 use Glpi\Asset\Capacity\HasDocumentsCapacity;
@@ -25,7 +24,6 @@ use Glpi\Asset\Capacity\HasHistoryCapacity;
 use Glpi\Asset\Capacity\HasInfocomCapacity;
 use Glpi\Asset\Capacity\HasLinksCapacity;
 use Glpi\Asset\Capacity\HasNotepadCapacity;
-use Glpi\Asset\CustomFieldDefinition;
 use Glpi\Asset\CustomFieldType\DateType;
 
 /**
@@ -71,13 +69,13 @@ use Glpi\Asset\CustomFieldType\DateType;
  * compliance-tracking set as `VehicleAssetBuilder`: financial/warranty info, contracts (maintenance),
  * documents (inspection certificates), history, notes, global search.
  */
-class FireSafetyAssetBuilder
+class FireSafetyAssetBuilder extends AbstractAssetBuilder
 {
-    private const SYSTEM_NAME = 'SecuriteIncendieSecours';
+    protected const SYSTEM_NAME = 'SecuriteIncendieSecours';
 
-    private const LABEL = 'Sécurité incendie & premiers secours';
+    protected const LABEL = 'Sécurité incendie & premiers secours';
 
-    private const CAPACITIES = [
+    protected const CAPACITIES = [
         HasInfocomCapacity::class,
         HasContractsCapacity::class,
         HasDocumentsCapacity::class,
@@ -87,7 +85,7 @@ class FireSafetyAssetBuilder
         AllowedInGlobalSearchCapacity::class,
     ];
 
-    private const FIELDS = [
+    protected const FIELDS = [
         ['system_name' => 'date_verification_periodique', 'label' => 'Date de vérification périodique', 'type' => DateType::class],
     ];
 
@@ -95,7 +93,7 @@ class FireSafetyAssetBuilder
     // mechanism as VehicleAssetBuilder's own TYPES: see that class's seedTypes() docblock).
     // "Défibrillateur automatisé externe (DAE)" folded in here rather than a second builder : see
     // class docblock.
-    private const TYPES = [
+    protected const TYPES = [
         'Extincteur',
         "Robinet d'incendie armé (RIA)",
         'Système de désenfumage',
@@ -104,7 +102,7 @@ class FireSafetyAssetBuilder
         'Défibrillateur automatisé externe (DAE)',
     ];
 
-    private const TYPE_ICONS = [
+    protected const TYPE_ICONS = [
         'Extincteur' => '🧯',
         "Robinet d'incendie armé (RIA)" => '🚰',
         'Système de désenfumage' => '💨',
@@ -113,165 +111,16 @@ class FireSafetyAssetBuilder
         'Défibrillateur automatisé externe (DAE)' => '❤️',
     ];
 
-    private const DEFAULT_RIGHTS_PROFILES = ['Super-Admin', 'Admin'];
+    protected const COMMENT = 'Type d\'actif cree automatiquement par Configuration GLPI Auto pour le suivi des '
+        . 'equipements de securite incendie et de premiers secours (extincteurs, RIA, DAE...).';
 
-    public function build(Config $config): int
+    protected function isEnabled(Config $config): bool
     {
-        if (!in_array('batiment', $config->getCategoryBranches(), true) || empty($config->fields['fire_safety_assets_enabled'])) {
-            return 0;
-        }
-
-        $withIcons = !empty($config->fields['fire_safety_asset_icons_enabled']);
-
-        $definition = new AssetDefinition();
-        $isNew = !Lookup::loadFirst($definition, ['system_name' => self::SYSTEM_NAME]);
-
-        if ($isNew) {
-            $capacities = array_map(static fn (string $class): array => ['name' => $class], self::CAPACITIES);
-
-            $definitionId = (int) $definition->add([
-                'system_name' => self::SYSTEM_NAME,
-                'label' => self::LABEL,
-                'is_active' => 1,
-                'capacities' => $capacities,
-                'profiles' => $this->getDefaultProfileRights(),
-                'comment' => 'Type d\'actif cree automatiquement par Configuration GLPI Auto pour le suivi des '
-                    . 'equipements de securite incendie et de premiers secours (extincteurs, RIA, DAE...).',
-            ]);
-            $definition->getFromDB($definitionId);
-
-            foreach (self::FIELDS as $field) {
-                (new CustomFieldDefinition())->add([
-                    'assets_assetdefinitions_id' => $definitionId,
-                    'system_name' => $field['system_name'],
-                    'label' => $field['label'],
-                    'type' => $field['type'],
-                ]);
-            }
-        }
-
-        $this->seedTypes($definition, $withIcons);
-
-        // Real bug found by testing MeetingRoomFormBuilder's real submission path (not by reading
-        // the code) : without this, `AssociatedItemsField` on a form's `QuestionTypeItem` question
-        // pointing at this asset silently links nothing to the resulting ticket, no error anywhere -
-        // see `VehicleAssetBuilder::syncHelpdeskItemTypeProfiles()`'s docblock for the full root
-        // cause. Idempotent and additive-only, safe to call unconditionally on every run.
-        $this->syncHelpdeskItemTypeProfiles($definition);
-
-        return $isNew ? 1 : 0;
+        return in_array('batiment', $config->getCategoryBranches(), true) && !empty($config->fields['fire_safety_assets_enabled']);
     }
 
-    /**
-     * @return array{types: array<int, string>, fields: array<int, string>}
-     */
-    public static function getPreview(): array
+    protected function withTypeIcons(Config $config): bool
     {
-        return [
-            'types' => self::TYPES,
-            'fields' => array_column(self::FIELDS, 'label'),
-        ];
-    }
-
-    /**
-     * Same mechanism as `VehicleAssetBuilder::seedTypes()` - see that class's docblock. Icons are
-     * baked directly into `name` rather than via `Translations::applyIcon()`/`DropdownTranslation`
-     * (unlike ~20 other builders, e.g. `CategoryBuilder`): confirmed live that this dropdown's real
-     * table (`glpi_assets_assettypes`) is *shared* across every `AssetDefinition` in the instance
-     * (scoped by `assets_assetdefinitions_id`), not a dedicated table of its own like
-     * `glpi_itilcategories` - a `DropdownTranslation` row on it made GLPI's own `Search`/
-     * `SQLProvider` emit a `glpi_assets_assettypes_trans_name` column with no matching JOIN,
-     * breaking with "Unknown column" on *every* view of the resulting asset list, not just this
-     * dropdown: reproduced and root-caused this way rather than assumed. Looked up by definition +
-     * either the bare or icon-prefixed name so toggling the icon option on/off later stays
-     * idempotent instead of creating a duplicate row.
-     */
-    private function seedTypes(AssetDefinition $definition, bool $withIcons): void
-    {
-        $itemtype = $definition->getAssetTypeClassName();
-        $definitionId = (int) $definition->getID();
-
-        foreach (self::TYPES as $name) {
-            $iconVariant = !empty(self::TYPE_ICONS[$name]) ? trim(self::TYPE_ICONS[$name] . ' ' . $name) : $name;
-            $displayName = $withIcons ? $iconVariant : $name;
-
-            // Matches either the bare or icon-prefixed name regardless of *this* run's own
-            // withIcons value: otherwise toggling the option off after a prior run left an
-            // icon-prefixed row behind would miss it here and create a bare-name duplicate instead
-            // of updating it (reproduced live before adding this).
-            $item = new $itemtype();
-            $crit = ['assets_assetdefinitions_id' => $definitionId, 'name' => [$name, $iconVariant]];
-            if (!Lookup::loadFirst($item, $crit)) {
-                $item->add(['assets_assetdefinitions_id' => $definitionId, 'name' => $displayName]);
-            } elseif ($item->fields['name'] !== $displayName) {
-                $item->update(['id' => $item->getID(), 'name' => $displayName]);
-            }
-        }
-    }
-
-    /**
-     * See `VehicleAssetBuilder::getAllProfileIds()`'s docblock for the full root cause this exists
-     * to fix.
-     *
-     * @return int[]
-     */
-    private function getAllProfileIds(): array
-    {
-        global $DB;
-
-        $ids = [];
-        foreach ($DB->request(['FROM' => 'glpi_profiles', 'FIELDS' => ['id']]) as $row) {
-            $ids[] = (int) $row['id'];
-        }
-
-        return $ids;
-    }
-
-    private function syncHelpdeskItemTypeProfiles(AssetDefinition $definition): void
-    {
-        if ($this->isHelpdeskItemTypeAlreadySynced($definition)) {
-            return;
-        }
-
-        $definition->update([
-            'id' => $definition->getID(),
-            '_profiles_extra' => ['helpdesk_item_type' => $this->getAllProfileIds()],
-        ]);
-    }
-
-    /**
-     * See `VehicleAssetBuilder::isHelpdeskItemTypeAlreadySynced()`'s own docblock for the full
-     * root cause this exists to fix: calling `AssetDefinition::update()` unconditionally on every
-     * run triggers a GLPI-core `DropdownVisibility` resync with no duplicate check, leaving
-     * thousands of stale rows behind after repeated wizard runs.
-     */
-    private function isHelpdeskItemTypeAlreadySynced(AssetDefinition $definition): bool
-    {
-        global $DB;
-
-        $customObjectClass = $definition->getCustomObjectClassName();
-        foreach ($DB->request(['FROM' => 'glpi_profiles', 'FIELDS' => ['id', 'helpdesk_item_type']]) as $row) {
-            if (!in_array($customObjectClass, importArrayFromDB($row['helpdesk_item_type']), true)) {
-                return false;
-            }
-        }
-
-        return true;
-    }
-
-    /**
-     * @return array<int, int>
-     */
-    private function getDefaultProfileRights(): array
-    {
-        global $DB;
-
-        $rights = [];
-        $it = $DB->request(['FROM' => 'glpi_profiles', 'WHERE' => ['name' => self::DEFAULT_RIGHTS_PROFILES]]);
-        foreach ($it as $row) {
-            $rights[(int) $row['id']] = ALLSTANDARDRIGHT;
-        }
-
-        return $rights;
+        return !empty($config->fields['fire_safety_asset_icons_enabled']);
     }
 }

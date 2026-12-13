@@ -27,6 +27,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   il est regroupé dans `AbstractCatalogFormBuilder`, chaque builder ne décrit plus que ses questions
   et son titre de ticket. Formulaires créés strictement identiques ; environ 6 000 lignes en moins
   et nettement moins de code dupliqué signalé par SonarQube Cloud.
+- **Code : socle commun des types d'actifs personnalisés.** Véhicule, serveur, local, sécurité
+  incendie et sécurité physique partagent `AbstractAssetBuilder` (création de la définition, droits
+  complets pour les seuls profils Super-Admin et Admin, types, association aux tickets) ; chaque
+  builder ne déclare plus que ses constantes et sa condition d'activation. Comportement inchangé.
 
 ### Fixed
 
