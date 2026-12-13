@@ -90,14 +90,6 @@ parameters:
                 - src/ServiceCatalogBuilder.php
                 - src/SlaBuilder.php
         -
-            # Même nature que nullCoalesce.offset ci-dessus (`empty($ICONS[$name] ?? ...)`-style
-            # gardes sur des tableaux constants d'icônes) : légitime contre un futur désalignement
-            # entre deux constantes censées partager les mêmes clés.
-            identifier: empty.offset
-            paths:
-                - src/FireSafetyAssetBuilder.php
-                - src/PhysicalSecurityAssetBuilder.php
-        -
             # RequestTypeTranslationBuilder::ICONS/TRANSLATIONS sont deux constantes déclarées
             # séparément mais censées rester synchronisées (mêmes clés) : la garde `!== ''` protège
             # contre un futur désalignement (une entrée ajoutée à l'une sans l'autre), PHPStan ne
