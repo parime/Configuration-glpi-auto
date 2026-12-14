@@ -11,6 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- CI : gettext et les autres paquets sont installés même quand un dépôt tiers du runner GitHub
+  (packages.microsoft.com, 403 sur Ubuntu 26.04) fait échouer `apt-get update` ; contrôles communs
+  passés à v1.15.1 (même correctif dans les tests d'intégration).
 - **CI : analyse SonarQube Cloud** (parime/glpi-plugin-security#62) : fiabilité, sécurité,
   maintenabilité et couverture des tests unitaires, réglages dans `sonar-project.properties`,
   badges qualité dans les README.

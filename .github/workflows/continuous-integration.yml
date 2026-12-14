@@ -191,7 +191,7 @@ jobs:
 
       - name: "Install gettext"
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends gettext
+          sudo apt-get update -qq || true; sudo apt-get install -y --no-install-recommends gettext
 
       - name: "Regenerate .pot from current code"
         run: |
@@ -435,7 +435,7 @@ jobs:
 
       - name: "Install xmllint"
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends libxml2-utils
+          sudo apt-get update -qq || true; sudo apt-get install -y --no-install-recommends libxml2-utils
 
       - name: "Validate XML files"
         run: |
@@ -597,7 +597,7 @@ jobs:
     needs: glpi12
     if: ${{ !cancelled() && github.event_name != 'schedule' && !startsWith(github.ref, 'refs/tags/') }}
     # Commit de fusion de parime/glpi-plugin-security#63 sur main.
-    uses: parime/glpi-plugin-security/.github/workflows/sonar.yml@v1.15.0
+    uses: parime/glpi-plugin-security/.github/workflows/sonar.yml@v1.15.1
     secrets:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
     with:
