@@ -597,7 +597,7 @@ jobs:
     needs: glpi12
     if: ${{ !cancelled() && github.event_name != 'schedule' && !startsWith(github.ref, 'refs/tags/') }}
     # Commit de fusion de parime/glpi-plugin-security#63 sur main.
-    uses: parime/glpi-plugin-security/.github/workflows/sonar.yml@v1.15.1
+    uses: parime/glpi-plugin-security/.github/workflows/sonar.yml@v1.15.2
     secrets:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
     with:
