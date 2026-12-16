@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.39.0] - 2026-12-16
 
+- Publiée dans le catalogue de la marketplace GLPI (`configurationglpiauto.xml`).
+
 ### Changed
 
 - CI : gettext et les autres paquets sont installés même quand un dépôt tiers du runner GitHub
