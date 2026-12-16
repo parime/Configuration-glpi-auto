@@ -203,6 +203,11 @@ final class JiraApiClient
     private static function describe(\Throwable $e): string
     {
         $message = $e->getMessage();
+        // Adresse (ou cible de redirection) refusée par la liste GLPI_SERVERSIDE_URL_ALLOWLIST avant
+        // tout appel réseau : message du cœur GLPI, traduit, qui cite l'adresse (jamais le jeton).
+        if ($e->getCode() === \GlpiPlugin\Configurationglpiauto\Compat\Http::ERROR_URL_NOT_ALLOWED) {
+            return $message;
+        }
         // GLPI 12 : appel vers un réseau privé refusé (voir JiraConnection).
         if (str_contains($message, 'is blocked for')) {
             return 'api_private_network';

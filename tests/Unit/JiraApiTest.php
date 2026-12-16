@@ -249,6 +249,17 @@ final class JiraApiTest extends TestCase
             $blocked->fetch('http://jira.lan', 'datacenter', '', 't', 'x')['errors'][0]['message'],
             'GLPI 12 refuse le réseau privé : message dédié.'
         );
+        $refused = new JiraApiClient(static function (): string {
+            throw new \RuntimeException(
+                'URL "https://hors-liste.test" is not considered safe and cannot be fetched from GLPI server.',
+                \GlpiPlugin\Configurationglpiauto\Compat\Http::ERROR_URL_NOT_ALLOWED
+            );
+        });
+        $this->assertSame(
+            'URL "https://hors-liste.test" is not considered safe and cannot be fetched from GLPI server.',
+            $refused->fetch('https://hors-liste.test', 'datacenter', '', 'secret-tok', 'x')['errors'][0]['message'],
+            'Refus de la liste GLPI_SERVERSIDE_URL_ALLOWLIST : message du cœur, pas « injoignable ».'
+        );
         $notJira = new JiraApiClient(static fn (): string => '<html>login</html>');
         $this->assertSame('api_unexpected', $notJira->fetch('https://j.test', 'datacenter', '', 't', 'x')['errors'][0]['message']);
     }

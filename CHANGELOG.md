@@ -61,6 +61,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Import Jira par l'API : refus de la liste d'adresses de GLPI affiché.** Une adresse refusée par
+  `GLPI_SERVERSIDE_URL_ALLOWLIST` affichait « Jira injoignable » ; la page montre désormais le message
+  du cœur GLPI qui cite l'adresse refusée (la requête était déjà bloquée avant tout appel réseau).
+
 - **CI de nouveau verte avec GLPI 11.0.x** (#531). PHPStan 2.4 signalait à tort le type de retour
   de la détection de GRC Manager (plugin absent de l'analyse) : exception commentée. Les tests
   suivent deux durcissements de GLPI 11.0.x : un technicien n'est attribué à un ticket que s'il
