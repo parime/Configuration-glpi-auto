@@ -26,6 +26,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Les cases à cocher de la configuration sont normalisées en 1/0 par une seule liste au lieu d'un
   bloc recopié par champ. Les cartes du tableau de bord ITIL sont décrites par une table. Mêmes
   règles, mêmes tickets, mêmes valeurs enregistrées ; tests ajoutés pour chacun de ces points.
+- **Code dupliqué réduit (#529), formulaires du catalogue.** La question « Précisions
+  complémentaires », la vérification que chaque question a été créée et le titre de ticket
+  « <formulaire> - <réponse> », recopiés dans une trentaine de builders, deviennent des méthodes
+  d'`AbstractCatalogFormBuilder`. Les quatre formulaires « lieu et nature du problème »
+  (électricité, chauffage et climatisation, pause et restauration, fuite d'eau) partagent
+  `AbstractLocationNatureFormBuilder`. Mêmes questions, mêmes rangs, mêmes destinations.
 
 ## [1.39.0] - 2026-12-16
 
