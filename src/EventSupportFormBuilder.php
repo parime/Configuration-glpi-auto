@@ -21,7 +21,6 @@ use Glpi\Form\Form;
 use Glpi\Form\Question;
 use Glpi\Form\QuestionType\QuestionTypeCheckbox;
 use Glpi\Form\QuestionType\QuestionTypeDateTime;
-use Glpi\Form\QuestionType\QuestionTypeLongText;
 use Glpi\Form\QuestionType\QuestionTypeShortText;
 
 /**
@@ -80,9 +79,9 @@ class EventSupportFormBuilder extends AbstractCatalogFormBuilder
             'extra_data' => self::selectableExtraData(self::TYPE_SUPPORT_OPTIONS),
         ]);
 
-        $precisions = self::addQuestion($sectionId, __('Précisions complémentaires', 'configurationglpiauto'), QuestionTypeLongText::class, false, 3);
+        $precisions = self::addPrecisionsQuestion($sectionId, 3);
 
-        if (!$nomEvenement->getID() || !$dateEvenement->getID() || !$typeSupport->getID() || !$precisions->getID()) {
+        if (!self::allCreated($nomEvenement, $dateEvenement, $typeSupport, $precisions)) {
             return null;
         }
 
@@ -91,10 +90,6 @@ class EventSupportFormBuilder extends AbstractCatalogFormBuilder
 
     protected function configureDestination(Form $form, int $itilCategoryId, array $questions): void
     {
-        // "<Nom du formulaire> - <nomEvenement>"
-        $titleValue = self::formTag($form)
-            . ' - ' . self::answerTag($questions['nomEvenement']);
-
-        self::saveTicketDestination($form, $itilCategoryId, $titleValue);
+        self::saveDestinationTitledBy($form, $itilCategoryId, $questions['nomEvenement']);
     }
 }

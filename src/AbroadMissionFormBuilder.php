@@ -135,7 +135,7 @@ class AbroadMissionFormBuilder extends AbstractCatalogFormBuilder
 
         $motif = self::addQuestion($sectionId, __('Motif / précisions', 'configurationglpiauto'), QuestionTypeLongText::class, false, 3);
 
-        if (!$pays->getID() || !$debut->getID() || !$fin->getID() || !$motif->getID()) {
+        if (!self::allCreated($pays, $debut, $fin, $motif)) {
             return null;
         }
 

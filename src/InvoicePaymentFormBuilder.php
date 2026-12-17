@@ -20,7 +20,6 @@ namespace GlpiPlugin\Configurationglpiauto;
 use Glpi\Form\Form;
 use Glpi\Form\Question;
 use Glpi\Form\QuestionType\QuestionTypeFile;
-use Glpi\Form\QuestionType\QuestionTypeLongText;
 use Glpi\Form\QuestionType\QuestionTypeRadio;
 use Glpi\Form\QuestionType\QuestionTypeShortText;
 
@@ -76,9 +75,9 @@ class InvoicePaymentFormBuilder extends AbstractCatalogFormBuilder
 
         $justificatif = self::addQuestion($sectionId, __('Justificatif (facture, bon de commande...)', 'configurationglpiauto'), QuestionTypeFile::class, false, 2);
 
-        $precisions = self::addQuestion($sectionId, __('Précisions complémentaires', 'configurationglpiauto'), QuestionTypeLongText::class, false, 3);
+        $precisions = self::addPrecisionsQuestion($sectionId, 3);
 
-        if (!$reference->getID() || !$type->getID() || !$justificatif->getID() || !$precisions->getID()) {
+        if (!self::allCreated($reference, $type, $justificatif, $precisions)) {
             return null;
         }
 
@@ -87,10 +86,6 @@ class InvoicePaymentFormBuilder extends AbstractCatalogFormBuilder
 
     protected function configureDestination(Form $form, int $itilCategoryId, array $questions): void
     {
-        // "<Nom du formulaire> - <référence>"
-        $titleValue = self::formTag($form)
-            . ' - ' . self::answerTag($questions['reference']);
-
-        self::saveTicketDestination($form, $itilCategoryId, $titleValue);
+        self::saveDestinationTitledBy($form, $itilCategoryId, $questions['reference']);
     }
 }

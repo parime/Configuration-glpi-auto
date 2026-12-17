@@ -17,12 +17,6 @@
 
 namespace GlpiPlugin\Configurationglpiauto;
 
-use Glpi\Form\Form;
-use Glpi\Form\Question;
-use Glpi\Form\QuestionType\QuestionTypeLongText;
-use Glpi\Form\QuestionType\QuestionTypeRadio;
-use Glpi\Form\QuestionType\QuestionTypeShortText;
-
 /**
  * One of the service-catalog upgrades generalizing issue #207's pattern to the full catalog (per
  * the plugin owner's explicit request to extend the six-service pilot everywhere) : "Signaler un
@@ -39,7 +33,7 @@ use Glpi\Form\QuestionType\QuestionTypeShortText;
  * `<span>` markup). Also adds the "Précisions complémentaires" free-text field every class in this
  * generalization wave adds, replacing the generic Description these smart forms no longer have.
  */
-class BreakRoomFormBuilder extends AbstractCatalogFormBuilder
+class BreakRoomFormBuilder extends AbstractLocationNatureFormBuilder
 {
     protected const FORM_NAME = 'Signaler un problème lié à la pause ou à la restauration';
 
@@ -51,43 +45,14 @@ class BreakRoomFormBuilder extends AbstractCatalogFormBuilder
     // this branch's other forms.
     protected const ILLUSTRATION = 'inventory';
 
-    private const NATURE_OPTIONS = [
+    protected const NATURE_OPTIONS = [
         '1' => 'Distributeur ou machine en panne',
         '2' => "Propreté de l'espace",
         '3' => 'Autre',
     ];
 
-    /**
-     * @return array{localisation: Question, nature: Question}|null
-     */
-    protected function addQuestions(Form $form, Config $config): ?array
+    protected function locationLabel(): string
     {
-        $sectionId = self::renameRequestSection($form);
-        if ($sectionId === null) {
-            return null;
-        }
-
-        $localisation = self::addQuestion($sectionId, __('Espace concerné', 'configurationglpiauto'), QuestionTypeShortText::class, true, 0);
-
-        $nature = self::addQuestion($sectionId, __('Nature du problème', 'configurationglpiauto'), QuestionTypeRadio::class, true, 1, [
-            'extra_data' => self::selectableExtraData(self::NATURE_OPTIONS),
-        ]);
-
-        $precisions = self::addQuestion($sectionId, __('Précisions complémentaires', 'configurationglpiauto'), QuestionTypeLongText::class, false, 2);
-
-        if (!$localisation->getID() || !$nature->getID() || !$precisions->getID()) {
-            return null;
-        }
-
-        return ['localisation' => $localisation, 'nature' => $nature];
-    }
-
-    protected function configureDestination(Form $form, int $itilCategoryId, array $questions): void
-    {
-        // "<Nom du formulaire> - <localisation>"
-        $titleValue = self::formTag($form)
-            . ' - ' . self::answerTag($questions['localisation']);
-
-        self::saveTicketDestination($form, $itilCategoryId, $titleValue);
+        return __('Espace concerné', 'configurationglpiauto');
     }
 }

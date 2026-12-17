@@ -25,7 +25,6 @@ use Glpi\Form\Destination\CommonITILField\ObserverField;
 use Glpi\Form\Form;
 use Glpi\Form\Question;
 use Glpi\Form\QuestionType\QuestionTypeDateTime;
-use Glpi\Form\QuestionType\QuestionTypeLongText;
 use Glpi\Form\QuestionType\QuestionTypeRadio;
 use Glpi\Form\QuestionType\QuestionTypeShortText;
 
@@ -120,9 +119,9 @@ class RemoteWorkFormBuilder extends AbstractCatalogFormBuilder
             'conditions' => json_encode([$regulierCondition->jsonSerialize()]),
         ]);
 
-        $precisions = self::addQuestion($sectionId, __('Précisions complémentaires', 'configurationglpiauto'), QuestionTypeLongText::class, false, 3);
+        $precisions = self::addPrecisionsQuestion($sectionId, 3);
 
-        if (!$datePonctuel->getID() || !$joursReguliers->getID() || !$precisions->getID()) {
+        if (!self::allCreated($datePonctuel, $joursReguliers, $precisions)) {
             return null;
         }
 
@@ -131,11 +130,7 @@ class RemoteWorkFormBuilder extends AbstractCatalogFormBuilder
 
     protected function configureDestination(Form $form, int $itilCategoryId, array $questions): void
     {
-        // "<Nom du formulaire> - <type>"
-        $titleValue = self::formTag($form)
-            . ' - ' . self::answerTag($questions['type']);
-
-        self::saveTicketDestination($form, $itilCategoryId, $titleValue, [
+        self::saveDestinationTitledBy($form, $itilCategoryId, $questions['type'], [
             ObserverField::getKey() => self::supervisorAsObserver(),
         ]);
     }

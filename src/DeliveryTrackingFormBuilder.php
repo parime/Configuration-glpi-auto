@@ -19,7 +19,6 @@ namespace GlpiPlugin\Configurationglpiauto;
 
 use Glpi\Form\Form;
 use Glpi\Form\Question;
-use Glpi\Form\QuestionType\QuestionTypeLongText;
 use Glpi\Form\QuestionType\QuestionTypeShortText;
 
 /**
@@ -59,9 +58,9 @@ class DeliveryTrackingFormBuilder extends AbstractCatalogFormBuilder
 
         $reference = self::addQuestion($sectionId, __('Numéro de commande ou de bon de livraison', 'configurationglpiauto'), QuestionTypeShortText::class, true, 0);
 
-        $precisions = self::addQuestion($sectionId, __('Précisions complémentaires', 'configurationglpiauto'), QuestionTypeLongText::class, false, 1);
+        $precisions = self::addPrecisionsQuestion($sectionId, 1);
 
-        if (!$reference->getID() || !$precisions->getID()) {
+        if (!self::allCreated($reference, $precisions)) {
             return null;
         }
 
@@ -70,10 +69,6 @@ class DeliveryTrackingFormBuilder extends AbstractCatalogFormBuilder
 
     protected function configureDestination(Form $form, int $itilCategoryId, array $questions): void
     {
-        // "<Nom du formulaire> - <référence>"
-        $titleValue = self::formTag($form)
-            . ' - ' . self::answerTag($questions['reference']);
-
-        self::saveTicketDestination($form, $itilCategoryId, $titleValue);
+        self::saveDestinationTitledBy($form, $itilCategoryId, $questions['reference']);
     }
 }

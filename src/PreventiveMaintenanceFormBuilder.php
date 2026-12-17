@@ -20,7 +20,6 @@ namespace GlpiPlugin\Configurationglpiauto;
 use Glpi\Form\Form;
 use Glpi\Form\Question;
 use Glpi\Form\QuestionType\QuestionTypeDateTime;
-use Glpi\Form\QuestionType\QuestionTypeLongText;
 use Glpi\Form\QuestionType\QuestionTypeShortText;
 
 /**
@@ -63,9 +62,9 @@ class PreventiveMaintenanceFormBuilder extends AbstractCatalogFormBuilder
             'extra_data' => self::dateExtraData(),
         ]);
 
-        $precisions = self::addQuestion($sectionId, __('Précisions complémentaires', 'configurationglpiauto'), QuestionTypeLongText::class, false, 2);
+        $precisions = self::addPrecisionsQuestion($sectionId, 2);
 
-        if (!$equipement->getID() || !$periode->getID() || !$precisions->getID()) {
+        if (!self::allCreated($equipement, $periode, $precisions)) {
             return null;
         }
 
@@ -74,10 +73,6 @@ class PreventiveMaintenanceFormBuilder extends AbstractCatalogFormBuilder
 
     protected function configureDestination(Form $form, int $itilCategoryId, array $questions): void
     {
-        // "<Nom du formulaire> - <équipement>"
-        $titleValue = self::formTag($form)
-            . ' - ' . self::answerTag($questions['equipement']);
-
-        self::saveTicketDestination($form, $itilCategoryId, $titleValue);
+        self::saveDestinationTitledBy($form, $itilCategoryId, $questions['equipement']);
     }
 }

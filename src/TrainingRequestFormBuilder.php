@@ -21,7 +21,6 @@ use Glpi\Form\Destination\CommonITILField\ObserverField;
 use Glpi\Form\Form;
 use Glpi\Form\Question;
 use Glpi\Form\QuestionType\QuestionTypeDateTime;
-use Glpi\Form\QuestionType\QuestionTypeLongText;
 use Glpi\Form\QuestionType\QuestionTypeShortText;
 
 /**
@@ -68,9 +67,9 @@ class TrainingRequestFormBuilder extends AbstractCatalogFormBuilder
             'extra_data' => self::dateExtraData(),
         ]);
 
-        $precisions = self::addQuestion($sectionId, __('Précisions complémentaires', 'configurationglpiauto'), QuestionTypeLongText::class, false, 2);
+        $precisions = self::addPrecisionsQuestion($sectionId, 2);
 
-        if (!$intitule->getID() || !$periode->getID() || !$precisions->getID()) {
+        if (!self::allCreated($intitule, $periode, $precisions)) {
             return null;
         }
 
@@ -79,11 +78,7 @@ class TrainingRequestFormBuilder extends AbstractCatalogFormBuilder
 
     protected function configureDestination(Form $form, int $itilCategoryId, array $questions): void
     {
-        // "<Nom du formulaire> - <intitulé>"
-        $titleValue = self::formTag($form)
-            . ' - ' . self::answerTag($questions['intitule']);
-
-        self::saveTicketDestination($form, $itilCategoryId, $titleValue, [
+        self::saveDestinationTitledBy($form, $itilCategoryId, $questions['intitule'], [
             ObserverField::getKey() => self::supervisorAsObserver(),
         ]);
     }

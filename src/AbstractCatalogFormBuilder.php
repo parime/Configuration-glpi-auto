@@ -38,6 +38,7 @@ use Glpi\Form\Question;
 use Glpi\Form\QuestionType\QuestionTypeDateTimeExtraDataConfig;
 use Glpi\Form\QuestionType\QuestionTypeItem;
 use Glpi\Form\QuestionType\QuestionTypeItemExtraDataConfig;
+use Glpi\Form\QuestionType\QuestionTypeLongText;
 use Glpi\Form\QuestionType\QuestionTypeSelectableExtraDataConfig;
 use Glpi\Form\QuestionType\QuestionTypeShortText;
 use Glpi\Form\Section;
@@ -230,6 +231,28 @@ abstract class AbstractCatalogFormBuilder
     }
 
     /**
+     * Dernière question des formulaires du catalogue : « Précisions complémentaires », texte libre
+     * facultatif qui remplace le champ Description générique (#529 : autrefois recopiée dans
+     * chaque builder).
+     */
+    protected static function addPrecisionsQuestion(int $sectionId, int $rank): Question
+    {
+        return self::addQuestion($sectionId, __('Précisions complémentaires', 'configurationglpiauto'), QuestionTypeLongText::class, false, $rank);
+    }
+
+    /** Vrai si chacune des questions a bien été créée (identifiant non nul). */
+    protected static function allCreated(Question ...$questions): bool
+    {
+        foreach ($questions as $question) {
+            if (!$question->getID()) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /**
      * extra_data d'une question à choix (liste, cases, boutons radio).
      *
      * @param array<int|string, string> $options libellés indexés par valeur
@@ -376,5 +399,16 @@ abstract class AbstractCatalogFormBuilder
             'id' => $destination->getID(),
             'config' => json_encode($config),
         ]);
+    }
+
+    /**
+     * Destination ticket dont le titre est « <nom du formulaire> - <réponse à $question> », le
+     * titre calculé le plus courant du catalogue (#529).
+     *
+     * @param array<string, mixed> $fields configurations supplémentaires indexées par clé de champ
+     */
+    protected static function saveDestinationTitledBy(Form $form, int $itilCategoryId, Question $question, array $fields = []): void
+    {
+        self::saveTicketDestination($form, $itilCategoryId, self::formTag($form) . ' - ' . self::answerTag($question), $fields);
     }
 }

@@ -21,7 +21,6 @@ use Glpi\Form\Destination\CommonITILField\AssociatedItemsField;
 use Glpi\Form\Destination\CommonITILField\RequestTypeField;
 use Glpi\Form\Form;
 use Glpi\Form\Question;
-use Glpi\Form\QuestionType\QuestionTypeLongText;
 use Glpi\Form\QuestionType\QuestionTypeRadio;
 use Ticket;
 
@@ -85,9 +84,9 @@ class VehicleMaintenanceFormBuilder extends AbstractCatalogFormBuilder
             'extra_data' => self::selectableExtraData(self::TYPE_OPTIONS),
         ]);
 
-        $precisions = self::addQuestion($sectionId, __('Précisions complémentaires', 'configurationglpiauto'), QuestionTypeLongText::class, false, 2);
+        $precisions = self::addPrecisionsQuestion($sectionId, 2);
 
-        if (!$vehicule->getID() || !$type->getID() || !$precisions->getID()) {
+        if (!self::allCreated($vehicule, $type, $precisions)) {
             return null;
         }
 
@@ -96,11 +95,7 @@ class VehicleMaintenanceFormBuilder extends AbstractCatalogFormBuilder
 
     protected function configureDestination(Form $form, int $itilCategoryId, array $questions): void
     {
-        // "<Nom du formulaire> - <vehicule>"
-        $titleValue = self::formTag($form)
-            . ' - ' . self::answerTag($questions['vehicule']);
-
-        self::saveTicketDestination($form, $itilCategoryId, $titleValue, [
+        self::saveDestinationTitledBy($form, $itilCategoryId, $questions['vehicule'], [
             AssociatedItemsField::getKey() => self::lastAnswerAssociatedItems(),
             RequestTypeField::getKey() => self::fixedRequestType(Ticket::DEMAND_TYPE),
         ]);

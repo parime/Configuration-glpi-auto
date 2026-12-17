@@ -17,12 +17,6 @@
 
 namespace GlpiPlugin\Configurationglpiauto;
 
-use Glpi\Form\Form;
-use Glpi\Form\Question;
-use Glpi\Form\QuestionType\QuestionTypeLongText;
-use Glpi\Form\QuestionType\QuestionTypeRadio;
-use Glpi\Form\QuestionType\QuestionTypeShortText;
-
 /**
  * One of the service-catalog upgrades generalizing issue #207's pattern (pioneered by
  * `AccessBadgeFormBuilder`/`MeetingRoomFormBuilder`/`VpnAccessFormBuilder`) to the rest of the
@@ -43,7 +37,7 @@ use Glpi\Form\QuestionType\QuestionTypeShortText;
  * Computed title only references the always-visible `localisation` answer - "<form name> -
  * <localisation>", tag-built via `AnswerTagProvider`/`FormTagProvider`, never hand-written markup.
  */
-class WaterLeakFormBuilder extends AbstractCatalogFormBuilder
+class WaterLeakFormBuilder extends AbstractLocationNatureFormBuilder
 {
     protected const FORM_NAME = "Signaler une fuite d'eau ou un problème sanitaire";
 
@@ -55,43 +49,14 @@ class WaterLeakFormBuilder extends AbstractCatalogFormBuilder
     // branch's other forms.
     protected const ILLUSTRATION = 'building';
 
-    private const NATURE_OPTIONS = [
+    protected const NATURE_OPTIONS = [
         '1' => "Fuite d'eau active",
         '2' => 'Sanitaire hors service',
         '3' => 'Autre problème',
     ];
 
-    /**
-     * @return array{localisation: Question, nature: Question}|null
-     */
-    protected function addQuestions(Form $form, Config $config): ?array
+    protected function locationLabel(): string
     {
-        $sectionId = self::renameRequestSection($form);
-        if ($sectionId === null) {
-            return null;
-        }
-
-        $localisation = self::addQuestion($sectionId, __('Localisation précise', 'configurationglpiauto'), QuestionTypeShortText::class, true, 0);
-
-        $nature = self::addQuestion($sectionId, __('Nature du problème', 'configurationglpiauto'), QuestionTypeRadio::class, true, 1, [
-            'extra_data' => self::selectableExtraData(self::NATURE_OPTIONS),
-        ]);
-
-        $precisions = self::addQuestion($sectionId, __('Précisions complémentaires', 'configurationglpiauto'), QuestionTypeLongText::class, false, 2);
-
-        if (!$localisation->getID() || !$nature->getID() || !$precisions->getID()) {
-            return null;
-        }
-
-        return ['localisation' => $localisation, 'nature' => $nature];
-    }
-
-    protected function configureDestination(Form $form, int $itilCategoryId, array $questions): void
-    {
-        // "<Nom du formulaire> - <localisation>"
-        $titleValue = self::formTag($form)
-            . ' - ' . self::answerTag($questions['localisation']);
-
-        self::saveTicketDestination($form, $itilCategoryId, $titleValue);
+        return __('Localisation précise', 'configurationglpiauto');
     }
 }

@@ -71,7 +71,7 @@ class AccessBadgeFormBuilder extends AbstractCatalogFormBuilder
             'extra_data' => $dateExtraData,
         ]);
 
-        if (!$zone->getID() || !$debut->getID() || !$fin->getID()) {
+        if (!self::allCreated($zone, $debut, $fin)) {
             return null;
         }
 

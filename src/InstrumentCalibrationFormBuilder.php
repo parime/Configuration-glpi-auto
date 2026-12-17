@@ -19,7 +19,6 @@ namespace GlpiPlugin\Configurationglpiauto;
 
 use Glpi\Form\Form;
 use Glpi\Form\Question;
-use Glpi\Form\QuestionType\QuestionTypeLongText;
 use Glpi\Form\QuestionType\QuestionTypeShortText;
 
 /**
@@ -61,9 +60,9 @@ class InstrumentCalibrationFormBuilder extends AbstractCatalogFormBuilder
 
         $reference = self::addQuestion($sectionId, __('Référence ou numéro de série', 'configurationglpiauto'), QuestionTypeShortText::class, false, 1);
 
-        $precisions = self::addQuestion($sectionId, __('Précisions complémentaires', 'configurationglpiauto'), QuestionTypeLongText::class, false, 2);
+        $precisions = self::addPrecisionsQuestion($sectionId, 2);
 
-        if (!$instrument->getID() || !$reference->getID() || !$precisions->getID()) {
+        if (!self::allCreated($instrument, $reference, $precisions)) {
             return null;
         }
 
@@ -72,10 +71,6 @@ class InstrumentCalibrationFormBuilder extends AbstractCatalogFormBuilder
 
     protected function configureDestination(Form $form, int $itilCategoryId, array $questions): void
     {
-        // "<Nom du formulaire> - <instrument>"
-        $titleValue = self::formTag($form)
-            . ' - ' . self::answerTag($questions['instrument']);
-
-        self::saveTicketDestination($form, $itilCategoryId, $titleValue);
+        self::saveDestinationTitledBy($form, $itilCategoryId, $questions['instrument']);
     }
 }
