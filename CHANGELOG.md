@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Code dupliqué réduit (#529), catalogues de données.** Les textes des gabarits de suivi, de
+  solution et de tâche, les modèles et libellés des notifications personnalisées et les définitions
+  du catalogue de formulaires de demande passent dans `src/Data/`, des classes sans logique lues
+  par les builders inchangés. La formule d'appel Twig (« Bonjour <nom>, » en six langues), recopiée
+  dans deux builders, est partagée par `TemplateGreeting`. `src/Data/` est exclu de la seule
+  détection de duplication de SonarQube Cloud (justification dans `sonar-project.properties`).
+  Aucun changement de comportement : mêmes gabarits, mêmes traductions, mêmes formulaires.
+
 ## [1.39.0] - 2026-12-16
 
 - Publiée dans le catalogue de la marketplace GLPI (`configurationglpiauto.xml`).
