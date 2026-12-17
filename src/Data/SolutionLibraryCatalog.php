@@ -14,6 +14,7 @@
  * (at your option) any later version. See LICENSE for the full text.
  * -------------------------------------------------------------------------
  */
+
 namespace GlpiPlugin\Configurationglpiauto\Data;
 
 use GlpiPlugin\Configurationglpiauto\TemplateGreeting;
