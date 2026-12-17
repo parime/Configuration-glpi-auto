@@ -196,6 +196,33 @@ final class ParkAudit
         return $value === null || $value === '' ? '-' : (string) Html::convDate(substr($value, 0, 10));
     }
 
+    /**
+     * Correction commune des contrôles du parc (#529) : un seul ticket, lié à chaque matériel qui
+     * n'a pas déjà un ticket ouvert de ce contrôle (titre commençant par $prefix), puis le message
+     * de fin. Rien n'est modifié sur les matériels.
+     *
+     * @param iterable<array{itemtype: string, row: array<string, mixed>}> $items
+     * @param callable(array): string $describe ligne du ticket pour un matériel
+     */
+    public static function openGroupedTicket(iterable $items, string $prefix, callable $describe, string $intro, string $outro): void
+    {
+        $toLink = [];
+        $lines = [];
+        foreach ($items as $item) {
+            if (self::openTicketFor($item['itemtype'], (int) $item['row']['id'], $prefix) !== null) {
+                continue;
+            }
+            $toLink[] = ['itemtype' => $item['itemtype'], 'items_id' => (int) $item['row']['id']];
+            $lines[] = $describe($item);
+        }
+        if ($toLink === []) {
+            self::reportCreated(0);
+            return;
+        }
+        $html = self::ticketContent($intro, $lines, $outro);
+        self::reportCreated(self::openTicket($prefix . ' (' . date('Y-m-d') . ')', $html, $toLink, 0) > 0 ? 1 : 0);
+    }
+
     /** Message de fin de correction (nombre de tickets ouverts). */
     public static function reportCreated(int $created): void
     {

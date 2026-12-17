@@ -221,6 +221,31 @@ class CategoryBuilder
         return self::CATEGORIES;
     }
 
+    /**
+     * Catégorie ITIL au bout de $path (noms successifs) sous la racine $branchName de l'arbre
+     * construit par build(), ou null si une étape manque (branche décochée, catégorie renommée).
+     * Partagé par le catalogue de services et les formulaires de demande (#529).
+     *
+     * @param iterable<string> $path
+     */
+    public static function findItilCategoryId(string $branchName, iterable $path): ?int
+    {
+        $item = new ITILCategory();
+        if (!Lookup::loadFirst($item, ['name' => $branchName, 'itilcategories_id' => 0])) {
+            return null;
+        }
+        $parentId = (int) $item->getID();
+
+        foreach ($path as $name) {
+            if (!Lookup::loadFirst($item, ['name' => $name, 'itilcategories_id' => $parentId])) {
+                return null;
+            }
+            $parentId = (int) $item->getID();
+        }
+
+        return $parentId;
+    }
+
     private function buildNode(array $node, int $parentId, bool $withIcons): int
     {
         $item = new ITILCategory();

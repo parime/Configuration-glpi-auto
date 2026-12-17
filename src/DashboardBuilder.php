@@ -44,53 +44,52 @@ final class DashboardBuilder
 {
     private const KEY = 'configuration-glpi-auto-itil-dashboard';
 
+    /**
+     * Cartes du tableau de bord : identifiant de carte native GLPI, puis position et taille dans la
+     * grille (x, y, largeur, hauteur).
+     */
+    private const CARDS = [
+        ['bn_count_tickets_late', 0, 0, 3, 2],
+        ['ticket_evolution', 3, 0, 12, 6],
+        ['top_ticket_ITILCategory', 15, 0, 6, 6],
+        ['bn_count_tickets_expired_by_tech', 0, 6, 12, 4],
+        ['bn_count_tickets_expired_by_tech_group', 12, 6, 12, 4],
+    ];
+
     public function build(): bool
     {
         if ((new Dashboard())->getFromDB(self::KEY)) {
             return false;
         }
 
-        $items = [
-            [
-                'gridstack_id' => 'cga-itil-1',
-                'card_id' => 'bn_count_tickets_late',
-                'x' => 0, 'y' => 0, 'width' => 3, 'height' => 2,
-                'card_options' => [],
-            ],
-            [
-                'gridstack_id' => 'cga-itil-2',
-                'card_id' => 'ticket_evolution',
-                'x' => 3, 'y' => 0, 'width' => 12, 'height' => 6,
-                'card_options' => [],
-            ],
-            [
-                'gridstack_id' => 'cga-itil-3',
-                'card_id' => 'top_ticket_ITILCategory',
-                'x' => 15, 'y' => 0, 'width' => 6, 'height' => 6,
-                'card_options' => [],
-            ],
-            [
-                'gridstack_id' => 'cga-itil-4',
-                'card_id' => 'bn_count_tickets_expired_by_tech',
-                'x' => 0, 'y' => 6, 'width' => 12, 'height' => 4,
-                'card_options' => [],
-            ],
-            [
-                'gridstack_id' => 'cga-itil-5',
-                'card_id' => 'bn_count_tickets_expired_by_tech_group',
-                'x' => 12, 'y' => 6, 'width' => 12, 'height' => 4,
-                'card_options' => [],
-            ],
-        ];
-
         // Titre technique fixe (jamais traduit) pour que Toolbox::slugify() reproduise toujours
         // self::KEY, quelle que soit la langue active au moment de la création : voir la docblock
         // de cette classe. Renommé juste après vers le nom affiché réellement traduit, sans
         // toucher à la clé déjà enregistrée (Dashboard::saveTitle() ne modifie que `name`).
         $dashboard = new Dashboard();
-        $dashboard->saveNew('Configuration GLPI Auto - ITIL Dashboard', 'core', $items);
+        $dashboard->saveNew('Configuration GLPI Auto - ITIL Dashboard', 'core', self::items());
         $dashboard->saveTitle(__('Tableau de bord ITIL', 'configurationglpiauto'));
 
         return true;
+    }
+
+    /**
+     * Éléments passés à `Dashboard::saveNew()`, numérotés `cga-itil-1` à `cga-itil-5`.
+     *
+     * @return list<array{gridstack_id: string, card_id: string, x: int, y: int, width: int, height: int, card_options: array}>
+     */
+    public static function items(): array
+    {
+        $items = [];
+        foreach (self::CARDS as $index => [$cardId, $x, $y, $width, $height]) {
+            $items[] = [
+                'gridstack_id' => 'cga-itil-' . ($index + 1),
+                'card_id' => $cardId,
+                'x' => $x, 'y' => $y, 'width' => $width, 'height' => $height,
+                'card_options' => [],
+            ];
+        }
+
+        return $items;
     }
 }

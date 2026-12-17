@@ -195,4 +195,25 @@ final class CategoryBuilderTest extends TestCase
             'Disabling icons must update the existing translation row back to the bare name.'
         );
     }
+
+    /**
+     * #529 : la recherche par chemin partagée par le catalogue de services et les formulaires de
+     * demande (autrefois recopiée dans trois classes) suit l'arbre construit.
+     */
+    public function testFindItilCategoryIdWalksTheBuiltTree(): void
+    {
+        (new CategoryBuilder())->build($this->buildConfig(true, [self::BRANCH_KEY]));
+
+        $root = new ITILCategory();
+        $this->assertTrue($root->getFromDBByCrit(['name' => self::BRANCH_NAME, 'itilcategories_id' => 0]));
+        $child = new ITILCategory();
+        $this->assertTrue($child->getFromDBByCrit(['name' => self::CHILD_NAME, 'itilcategories_id' => $root->getID()]));
+
+        $this->assertSame((int) $root->getID(), CategoryBuilder::findItilCategoryId(self::BRANCH_NAME, []));
+        $this->assertSame((int) $child->getID(), CategoryBuilder::findItilCategoryId(self::BRANCH_NAME, [self::CHILD_NAME]));
+        $this->assertNull(CategoryBuilder::findItilCategoryId(self::BRANCH_NAME, ['Catégorie absente']));
+        $this->assertNull(CategoryBuilder::findItilCategoryId('Branche absente', [self::CHILD_NAME]));
+        // Une étape trouvée ailleurs dans l'arbre ne suffit pas : chaque nom est cherché sous le précédent.
+        $this->assertNull(CategoryBuilder::findItilCategoryId(self::BRANCH_NAME, [self::CHILD_NAME, self::CHILD_NAME]));
+    }
 }

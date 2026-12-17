@@ -28,7 +28,6 @@ use Glpi\Form\Question;
 use Glpi\Form\QuestionType\QuestionTypeLongText;
 use Glpi\Form\QuestionType\QuestionTypeShortText;
 use Glpi\Form\Section;
-use ITILCategory;
 
 /**
  * Builds a self-service Service Catalog (GLPI 11's native `Glpi\Form\Form`/`Question` system -
@@ -218,7 +217,7 @@ class ServiceCatalogBuilder
             if (!isset($formCategoryIds[$service['branch']])) {
                 continue;
             }
-            $itilCategoryId = $this->resolveItilCategoryId($branchLookup[$service['branch']], $service['path']);
+            $itilCategoryId = CategoryBuilder::findItilCategoryId($branchLookup[$service['branch']]['name'], $service['path']);
             if ($itilCategoryId === null) {
                 continue;
             }
@@ -252,28 +251,6 @@ class ServiceCatalogBuilder
         }
 
         return (int) $item->getID();
-    }
-
-    /**
-     * Walks $path (1 or 2 names) starting from $branch's own root `ITILCategory` - the same tree
-     * `CategoryBuilder` already built. Returns null (skip the service) if any step isn't found.
-     */
-    private function resolveItilCategoryId(array $branch, array $path): ?int
-    {
-        $item = new ITILCategory();
-        if (!Lookup::loadFirst($item, ['name' => $branch['name'], 'itilcategories_id' => 0])) {
-            return null;
-        }
-        $parentId = (int) $item->getID();
-
-        foreach ($path as $name) {
-            if (!Lookup::loadFirst($item, ['name' => $name, 'itilcategories_id' => $parentId])) {
-                return null;
-            }
-            $parentId = (int) $item->getID();
-        }
-
-        return $parentId;
     }
 
     private function getOrCreateServiceForm(string $name, int $formCategoryId, int $itilCategoryId, string $illustration): void

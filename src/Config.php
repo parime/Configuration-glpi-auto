@@ -90,6 +90,16 @@ class Config extends Compat\Base\ConfigBase
         '1' => ['tto_hours' => 24, 'ttr_hours' => 72],
     ];
 
+    /**
+     * Cases à cocher de l'assistant, enregistrées en 1 ou 0 par prepareInput() quand elles sont
+     * envoyées (#529 : une seule liste au lieu d'un bloc `if` recopié par champ).
+     */
+    private const BOOLEAN_FIELDS = [
+        'calendar_enabled', 'calendar_lunch_break_enabled', 'branding_enabled', 'sla_enabled', 'sla_astreinte', 'sla_escalation_enabled', 'ola_enabled', 'category_enabled', 'category_icons_enabled', 'state_enabled', 'state_icons_enabled', 'ticket_template_enabled', 'helpdesk_form_hide_fields', 'service_catalog_enabled', 'abroad_mission_form_enabled', 'wait_reasons_enabled', 'ldap_rights_enabled',
+        'general_ui_enabled', 'notifications_enabled', 'financial_info_enabled', 'project_task_states_enabled', 'satisfaction_survey_enabled', 'committee_validation_enabled', 'dashboard_enabled', 'audit_watch_enabled', 'audit_report_only_on_change', 'inventory_enabled', 'twofa_enforcement_enabled', 'audit_eol_enabled', 'audit_eol_offline',
+        'task_categories_enabled', 'task_templates_enabled', 'solution_library_enabled', 'solution_type_icons_enabled', 'followup_library_enabled', 'validation_templates_enabled', 'change_problem_templates_enabled', 'locations_enabled', 'manufacturers_enabled', 'manufacturer_icons_enabled', 'kb_categories_enabled', 'kb_faq_enabled', 'project_taxonomy_enabled', 'project_taxonomy_icons_enabled', 'project_task_templates_enabled', 'entity_logos_enabled', 'wait_reason_icons_enabled', 'escalation_enabled', 'escalation_includes_n0', 'escalation_auto_n1_n2', 'escalation_auto_n2_n3', 'support_tier_icons_enabled', 'ticket_template_icons_enabled', 'task_template_icons_enabled', 'solution_template_icons_enabled', 'followup_library_icons_enabled', 'validation_template_icons_enabled', 'change_problem_template_icons_enabled', 'project_task_template_icons_enabled', 'custom_palette_enabled', 'document_management_enabled', 'document_management_icons_enabled', 'planning_events_enabled', 'planning_events_icons_enabled', 'branding_per_client_enabled', 'notification_branding_enabled', 'manufacturer_dictionary_enabled', 'dropdown_unicity_enabled', 'software_dictionary_enabled', 'os_dictionary_enabled', 'virtual_printers_ignored', 'software_categories_enabled', 'entity_inventory_rules_enabled', 'location_geocoding_enabled', 'project_templates_enabled', 'request_type_translations_enabled', 'entity_native_address_enabled', 'user_categories_enabled', 'user_category_icons_enabled', 'field_unicity_enabled', 'rss_feeds_enabled', 'line_operators_enabled', 'asset_types_enabled', 'asset_type_icons_enabled', 'software_license_types_enabled', 'software_license_type_icons_enabled', 'certificate_types_enabled', 'certificate_type_icons_enabled', 'recurring_ticket_library_enabled', 'country_holidays_enabled', 'satisfaction_plugin_survey_enabled', 'vip_group_enabled', 'tag_library_enabled', 'assetsign_triggers_enabled', 'grcmanager_ciso_group_enabled', 'grcmanager_periodic_reviews_enabled', 'grcmanager_risk_catalog_enabled', 'grcmanager_ai_risks_enabled', 'assetsign_setup_enabled', 'validation_supervisor_routing_enabled', 'change_management_enabled', 'fire_safety_assets_enabled', 'fire_safety_asset_icons_enabled', 'physical_security_assets_enabled', 'physical_security_asset_icons_enabled', 'request_type_icons_enabled', 'mail_collectors_enabled', 'mail_reject_auto_replies', 'mail_reject_x_auto_response_suppress',
+    ];
+
     public static function getTable($classname = null)
     {
         return 'glpi_plugin_configurationglpiauto_configs';
@@ -578,10 +588,6 @@ class Config extends Compat\Base\ConfigBase
             $input['mail_allowed_domains'] = implode(', ', MailCollectorBuilder::parseDomains((string) $input['mail_allowed_domains']));
         }
 
-        if (isset($input['calendar_enabled'])) {
-            $input['calendar_enabled'] = !empty($input['calendar_enabled']) ? 1 : 0;
-        }
-
         if (isset($input['calendar_day'])) {
             $input['calendar_days'] = json_encode(array_values(array_map('intval', (array) $input['calendar_day'])));
             unset($input['calendar_day']);
@@ -612,10 +618,6 @@ class Config extends Compat\Base\ConfigBase
             $input['calendar_end'] = $this->sanitizeTimeString((string) $input['calendar_end']);
         }
 
-        if (isset($input['calendar_lunch_break_enabled'])) {
-            $input['calendar_lunch_break_enabled'] = !empty($input['calendar_lunch_break_enabled']) ? 1 : 0;
-        }
-
         if (isset($input['calendar_lunch_begin'])) {
             $input['calendar_lunch_begin'] = $this->sanitizeTimeString((string) $input['calendar_lunch_begin']);
         }
@@ -624,16 +626,8 @@ class Config extends Compat\Base\ConfigBase
             $input['calendar_lunch_end'] = $this->sanitizeTimeString((string) $input['calendar_lunch_end']);
         }
 
-        if (isset($input['branding_enabled'])) {
-            $input['branding_enabled'] = !empty($input['branding_enabled']) ? 1 : 0;
-        }
-
         if (isset($input['branding_primary_color']) && !preg_match('/^#[0-9a-fA-F]{6}$/', $input['branding_primary_color'])) {
             $input['branding_primary_color'] = '#206bc4';
-        }
-
-        if (isset($input['sla_enabled'])) {
-            $input['sla_enabled'] = !empty($input['sla_enabled']) ? 1 : 0;
         }
 
         if (isset($input['sla_tiers'])) {
@@ -648,22 +642,10 @@ class Config extends Compat\Base\ConfigBase
             $input['sla_tiers'] = json_encode($this->sanitizeSlaTiers(is_array($tiers) ? $tiers : [], self::DEFAULT_SLA_TIERS));
         }
 
-        if (isset($input['sla_astreinte'])) {
-            $input['sla_astreinte'] = !empty($input['sla_astreinte']) ? 1 : 0;
-        }
-
-        if (isset($input['sla_escalation_enabled'])) {
-            $input['sla_escalation_enabled'] = !empty($input['sla_escalation_enabled']) ? 1 : 0;
-        }
-
         if (isset($input['sla_escalation_threshold_percent'])) {
             // Below 50%: escalating before half the delay has even elapsed is noise, not an
             // early warning. Above 95%: leaves no meaningful time to act before breach.
             $input['sla_escalation_threshold_percent'] = max(50, min(95, (int) $input['sla_escalation_threshold_percent']));
-        }
-
-        if (isset($input['ola_enabled'])) {
-            $input['ola_enabled'] = !empty($input['ola_enabled']) ? 1 : 0;
         }
 
         if (isset($input['ola_tiers'])) {
@@ -671,10 +653,6 @@ class Config extends Compat\Base\ConfigBase
                 ? $input['ola_tiers']
                 : (is_string($input['ola_tiers']) ? json_decode($input['ola_tiers'], true) : null);
             $input['ola_tiers'] = json_encode($this->sanitizeSlaTiers(is_array($tiers) ? $tiers : [], self::DEFAULT_OLA_TIERS));
-        }
-
-        if (isset($input['category_enabled'])) {
-            $input['category_enabled'] = !empty($input['category_enabled']) ? 1 : 0;
         }
 
         if (isset($input['category_branches'])) {
@@ -691,14 +669,6 @@ class Config extends Compat\Base\ConfigBase
                 self::CATEGORY_BRANCH_KEYS,
                 is_array($branches) ? $branches : []
             )));
-        }
-
-        if (isset($input['category_icons_enabled'])) {
-            $input['category_icons_enabled'] = !empty($input['category_icons_enabled']) ? 1 : 0;
-        }
-
-        if (isset($input['state_enabled'])) {
-            $input['state_enabled'] = !empty($input['state_enabled']) ? 1 : 0;
         }
 
         if (isset($input['state_names'])) {
@@ -744,46 +714,12 @@ class Config extends Compat\Base\ConfigBase
             $input['twofa_profiles'] = json_encode(TwoFactorBuilder::normalizeProfileNames($input['twofa_profiles']));
         }
 
-        if (isset($input['state_icons_enabled'])) {
-            $input['state_icons_enabled'] = !empty($input['state_icons_enabled']) ? 1 : 0;
-        }
-
-        foreach (['general_ui_enabled', 'notifications_enabled', 'financial_info_enabled', 'project_task_states_enabled', 'satisfaction_survey_enabled', 'committee_validation_enabled', 'dashboard_enabled', 'audit_watch_enabled', 'audit_report_only_on_change', 'inventory_enabled', 'twofa_enforcement_enabled', 'audit_eol_enabled', 'audit_eol_offline'] as $field) {
-            if (isset($input[$field])) {
-                $input[$field] = !empty($input[$field]) ? 1 : 0;
-            }
-        }
-
         // Issue #468 : liste blanche des familles surveillées, enregistrée en JSON.
         if (isset($input['audit_drift_objects'])) {
             $input['audit_drift_objects'] = json_encode(array_values(array_intersect(
                 \GlpiPlugin\Configurationglpiauto\Audit\BlueprintDrift::OBJECTS,
                 is_array($input['audit_drift_objects']) ? array_map('strval', $input['audit_drift_objects']) : []
             )));
-        }
-
-        if (isset($input['ticket_template_enabled'])) {
-            $input['ticket_template_enabled'] = !empty($input['ticket_template_enabled']) ? 1 : 0;
-        }
-
-        if (isset($input['helpdesk_form_hide_fields'])) {
-            $input['helpdesk_form_hide_fields'] = !empty($input['helpdesk_form_hide_fields']) ? 1 : 0;
-        }
-
-        if (isset($input['service_catalog_enabled'])) {
-            $input['service_catalog_enabled'] = !empty($input['service_catalog_enabled']) ? 1 : 0;
-        }
-
-        if (isset($input['abroad_mission_form_enabled'])) {
-            $input['abroad_mission_form_enabled'] = !empty($input['abroad_mission_form_enabled']) ? 1 : 0;
-        }
-
-        if (isset($input['wait_reasons_enabled'])) {
-            $input['wait_reasons_enabled'] = !empty($input['wait_reasons_enabled']) ? 1 : 0;
-        }
-
-        if (isset($input['ldap_rights_enabled'])) {
-            $input['ldap_rights_enabled'] = !empty($input['ldap_rights_enabled']) ? 1 : 0;
         }
 
         if (isset($input['ldap_rights_group_template'])) {
@@ -823,7 +759,7 @@ class Config extends Compat\Base\ConfigBase
             $input['native_palette'] = '';
         }
 
-        foreach (['task_categories_enabled', 'task_templates_enabled', 'solution_library_enabled', 'solution_type_icons_enabled', 'followup_library_enabled', 'validation_templates_enabled', 'change_problem_templates_enabled', 'locations_enabled', 'manufacturers_enabled', 'manufacturer_icons_enabled', 'kb_categories_enabled', 'kb_faq_enabled', 'project_taxonomy_enabled', 'project_taxonomy_icons_enabled', 'project_task_templates_enabled', 'entity_logos_enabled', 'wait_reason_icons_enabled', 'escalation_enabled', 'escalation_includes_n0', 'escalation_auto_n1_n2', 'escalation_auto_n2_n3', 'support_tier_icons_enabled', 'ticket_template_icons_enabled', 'task_template_icons_enabled', 'solution_template_icons_enabled', 'followup_library_icons_enabled', 'validation_template_icons_enabled', 'change_problem_template_icons_enabled', 'project_task_template_icons_enabled', 'custom_palette_enabled', 'document_management_enabled', 'document_management_icons_enabled', 'planning_events_enabled', 'planning_events_icons_enabled', 'branding_per_client_enabled', 'notification_branding_enabled', 'manufacturer_dictionary_enabled', 'dropdown_unicity_enabled', 'software_dictionary_enabled', 'os_dictionary_enabled', 'virtual_printers_ignored', 'software_categories_enabled', 'entity_inventory_rules_enabled', 'location_geocoding_enabled', 'project_templates_enabled', 'request_type_translations_enabled', 'entity_native_address_enabled', 'user_categories_enabled', 'user_category_icons_enabled', 'field_unicity_enabled', 'rss_feeds_enabled', 'line_operators_enabled', 'asset_types_enabled', 'asset_type_icons_enabled', 'software_license_types_enabled', 'software_license_type_icons_enabled', 'certificate_types_enabled', 'certificate_type_icons_enabled', 'recurring_ticket_library_enabled', 'country_holidays_enabled', 'satisfaction_plugin_survey_enabled', 'vip_group_enabled', 'tag_library_enabled', 'assetsign_triggers_enabled', 'grcmanager_ciso_group_enabled', 'grcmanager_periodic_reviews_enabled', 'grcmanager_risk_catalog_enabled', 'grcmanager_ai_risks_enabled', 'assetsign_setup_enabled', 'validation_supervisor_routing_enabled', 'change_management_enabled', 'fire_safety_assets_enabled', 'fire_safety_asset_icons_enabled', 'physical_security_assets_enabled', 'physical_security_asset_icons_enabled', 'request_type_icons_enabled', 'mail_collectors_enabled', 'mail_reject_auto_replies', 'mail_reject_x_auto_response_suppress'] as $field) {
+        foreach (self::BOOLEAN_FIELDS as $field) {
             if (isset($input[$field])) {
                 $input[$field] = !empty($input[$field]) ? 1 : 0;
             }

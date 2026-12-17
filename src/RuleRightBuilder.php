@@ -186,8 +186,37 @@ class RuleRightBuilder
 
     private function createRule(int $entityId, string $entityName, string $groupName, int $profileId): void
     {
-        $ruleName = sprintf('Droits LDAP - %s (entité #%d)', $entityName, $entityId);
+        $this->createGroupRule(sprintf('Droits LDAP - %s (entité #%d)', $entityName, $entityId), $groupName, [
+            'entities_id' => $entityId,
+            'profiles_id' => $profileId,
+            '_entities_id_default' => $entityId,
+            '_profiles_id_default' => $profileId,
+        ]);
+    }
 
+    /**
+     * Same shape as createRule() above, minus every `entities_id`/`_entities_id_default` action -
+     * confirmed in `RuleRight::executeActions()` that omitting the entity action entirely (not
+     * setting it to some placeholder value) is what routes this rule into the entity-independent
+     * `rules_rights` accumulator rather than `rules_entities_rights`.
+     */
+    private function createFunctionRule(string $groupName, int $profileId): void
+    {
+        $this->createGroupRule(sprintf('Droits LDAP: fonction %s', $groupName), $groupName, [
+            'profiles_id' => $profileId,
+            '_profiles_id_default' => $profileId,
+        ]);
+    }
+
+    /**
+     * Règle d'habilitation commune aux deux variantes ci-dessus (#529) : déclenchée par
+     * l'appartenance au groupe, puis une action « assigner » par champ de $assignments, dans
+     * l'ordre donné. Rien n'est créé si une règle du même nom existe déjà.
+     *
+     * @param array<string, int> $assignments champ de l'action => valeur assignée
+     */
+    private function createGroupRule(string $ruleName, string $groupName, array $assignments): void
+    {
         $rule = new RuleRight();
         if (Lookup::loadFirst($rule, ['name' => $ruleName])) {
             return;
@@ -204,97 +233,22 @@ class RuleRightBuilder
             'is_active' => 1,
         ]);
 
-        (new RuleCriteria())->add([
-            'rules_id' => $rulesId,
-            'criteria' => '_groups_id',
-            'condition' => Rule::PATTERN_CONTAIN,
-            'pattern' => $groupName,
-        ]);
-
-        (new RuleCriteria())->add([
-            'rules_id' => $rulesId,
-            'criteria' => 'memberof',
-            'condition' => Rule::PATTERN_CONTAIN,
-            'pattern' => $groupName,
-        ]);
-
-        (new RuleAction())->add([
-            'rules_id' => $rulesId,
-            'action_type' => 'assign',
-            'field' => 'entities_id',
-            'value' => $entityId,
-        ]);
-
-        (new RuleAction())->add([
-            'rules_id' => $rulesId,
-            'action_type' => 'assign',
-            'field' => 'profiles_id',
-            'value' => $profileId,
-        ]);
-
-        (new RuleAction())->add([
-            'rules_id' => $rulesId,
-            'action_type' => 'assign',
-            'field' => '_entities_id_default',
-            'value' => $entityId,
-        ]);
-
-        (new RuleAction())->add([
-            'rules_id' => $rulesId,
-            'action_type' => 'assign',
-            'field' => '_profiles_id_default',
-            'value' => $profileId,
-        ]);
-    }
-
-    /**
-     * Same shape as createRule() above, minus every `entities_id`/`_entities_id_default` action -
-     * confirmed in `RuleRight::executeActions()` that omitting the entity action entirely (not
-     * setting it to some placeholder value) is what routes this rule into the entity-independent
-     * `rules_rights` accumulator rather than `rules_entities_rights`.
-     */
-    private function createFunctionRule(string $groupName, int $profileId): void
-    {
-        $ruleName = sprintf('Droits LDAP: fonction %s', $groupName);
-
-        $rule = new RuleRight();
-        if (Lookup::loadFirst($rule, ['name' => $ruleName])) {
-            return;
+        foreach (['_groups_id', 'memberof'] as $criteria) {
+            (new RuleCriteria())->add([
+                'rules_id' => $rulesId,
+                'criteria' => $criteria,
+                'condition' => Rule::PATTERN_CONTAIN,
+                'pattern' => $groupName,
+            ]);
         }
 
-        $rulesId = $rule->add([
-            'name' => $ruleName,
-            'sub_type' => RuleRight::class,
-            'match' => Rule::OR_MATCHING,
-            'is_active' => 1,
-        ]);
-
-        (new RuleCriteria())->add([
-            'rules_id' => $rulesId,
-            'criteria' => '_groups_id',
-            'condition' => Rule::PATTERN_CONTAIN,
-            'pattern' => $groupName,
-        ]);
-
-        (new RuleCriteria())->add([
-            'rules_id' => $rulesId,
-            'criteria' => 'memberof',
-            'condition' => Rule::PATTERN_CONTAIN,
-            'pattern' => $groupName,
-        ]);
-
-        (new RuleAction())->add([
-            'rules_id' => $rulesId,
-            'action_type' => 'assign',
-            'field' => 'profiles_id',
-            'value' => $profileId,
-        ]);
-
-        (new RuleAction())->add([
-            'rules_id' => $rulesId,
-            'action_type' => 'assign',
-            'field' => '_profiles_id_default',
-            'value' => $profileId,
-        ]);
+        foreach ($assignments as $field => $value) {
+            (new RuleAction())->add([
+                'rules_id' => $rulesId,
+                'action_type' => 'assign',
+                'field' => $field,
+                'value' => $value,
+            ]);
+        }
     }
 }
