@@ -579,9 +579,8 @@ final class Translations
      * than looked up from a shared `MAP`: template bodies are full paragraphs, not short recurring
      * words, so a giant central map keyed by huge strings would be fragile (one whitespace
      * difference and the lookup silently misses) for no real reuse benefit: the *only* piece that
-     * does repeat across templates (the "Bonjour"-style greeting Twig prefix) is already factored
-     * out as a `GREETING_EN`/`_DE`/`_IT`/`_ES`/`_PT` constant in each builder, same "small local
-     * duplication" convention as the French `GREETING` constant it mirrors.
+     * does repeat across templates (the "Bonjour"-style greeting Twig prefix) is shared by
+     * `TemplateGreeting` (#529), one constant per language.
      *
      * @param array<string, string> $translations Language code
      *        (`en_GB`/`de_DE`/`it_IT`/`es_ES`/`pt_BR`) => full translated content. No `fr_FR` key:
