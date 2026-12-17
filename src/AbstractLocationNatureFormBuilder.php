@@ -31,7 +31,7 @@ use Glpi\Form\QuestionType\QuestionTypeShortText;
  */
 abstract class AbstractLocationNatureFormBuilder extends AbstractCatalogFormBuilder
 {
-    /** @var array<string, string> options de la question « Nature du problème », par valeur */
+    /** @var array<int|string, string> options de la question « Nature du problème », par valeur */
     protected const NATURE_OPTIONS = [];
 
     /** Libellé traduit de la question de lieu. */
