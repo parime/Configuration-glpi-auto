@@ -524,4 +524,25 @@ final class ConfigTest extends TestCase
 
         $this->assertSame($addResult, $updateResult);
     }
+
+    /**
+     * #529 : les cases à cocher, autrefois normalisées par un bloc `if` recopié pour chacune, le
+     * sont par une seule liste. Chaque champ de l'ancien code reste normalisé en 1/0 (valeur vide,
+     * « 0 », « on », « 1 »), un champ absent n'est pas ajouté, un champ hors liste n'est pas touché.
+     */
+    public function testEveryCheckboxIsStillNormalizedToOneOrZero(): void
+    {
+        $formerlyOneBlockEach = ['calendar_enabled', 'calendar_lunch_break_enabled', 'branding_enabled', 'sla_enabled', 'sla_astreinte', 'sla_escalation_enabled', 'ola_enabled', 'category_enabled', 'category_icons_enabled', 'state_enabled', 'state_icons_enabled', 'ticket_template_enabled', 'helpdesk_form_hide_fields', 'service_catalog_enabled', 'abroad_mission_form_enabled', 'wait_reasons_enabled', 'ldap_rights_enabled'];
+        $sampleFromTheFormerLists = ['general_ui_enabled', 'audit_eol_offline', 'task_categories_enabled', 'notification_branding_enabled', 'mail_reject_x_auto_response_suppress'];
+
+        foreach (array_merge($formerlyOneBlockEach, $sampleFromTheFormerLists) as $field) {
+            foreach (['' => 0, '0' => 0, 'on' => 1, '1' => 1] as $submitted => $expected) {
+                $input = (new Config())->prepareInputForUpdate([$field => (string) $submitted]);
+                $this->assertSame($expected, $input[$field], sprintf('%s = "%s"', $field, $submitted));
+            }
+        }
+
+        $input = (new Config())->prepareInputForUpdate(['calendar_name' => 'Horaires']);
+        $this->assertSame(['calendar_name' => 'Horaires'], $input);
+    }
 }

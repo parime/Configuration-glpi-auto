@@ -43,7 +43,6 @@ use Glpi\Form\QuestionType\QuestionTypeShortText;
 use Glpi\Form\Section;
 use Glpi\Form\Tag\AnswerTagProvider;
 use Glpi\Form\Tag\FormTagProvider;
-use ITILCategory;
 
 /**
  * Socle commun des formulaires « intelligents » du catalogue de services (issues #207 et #208) :
@@ -108,7 +107,7 @@ abstract class AbstractCatalogFormBuilder
             return false;
         }
 
-        $itilCategoryId = $this->resolveItilCategoryId($branch);
+        $itilCategoryId = CategoryBuilder::findItilCategoryId($branch['name'], static::CATEGORY_PATH);
         if ($itilCategoryId === null) {
             return false;
         }
@@ -131,28 +130,6 @@ abstract class AbstractCatalogFormBuilder
      * @param array $questions questions renvoyées par addQuestions()
      */
     abstract protected function configureDestination(Form $form, int $itilCategoryId, array $questions): void;
-
-    /**
-     * Parcourt CATEGORY_PATH depuis la catégorie ITIL racine de la branche, celle que
-     * `CategoryBuilder` a créée et que `ServiceCatalogBuilder` résout de la même façon.
-     */
-    private function resolveItilCategoryId(array $branch): ?int
-    {
-        $item = new ITILCategory();
-        if (!Lookup::loadFirst($item, ['name' => $branch['name'], 'itilcategories_id' => 0])) {
-            return null;
-        }
-        $parentId = (int) $item->getID();
-
-        foreach (static::CATEGORY_PATH as $name) {
-            if (!Lookup::loadFirst($item, ['name' => $name, 'itilcategories_id' => $parentId])) {
-                return null;
-            }
-            $parentId = (int) $item->getID();
-        }
-
-        return $parentId;
-    }
 
     /**
      * Même catégorie de formulaires (« <icône> <nom de la branche> ») que celle de

@@ -18,6 +18,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   dans deux builders, est partagée par `TemplateGreeting`. `src/Data/` est exclu de la seule
   détection de duplication de SonarQube Cloud (justification dans `sonar-project.properties`).
   Aucun changement de comportement : mêmes gabarits, mêmes traductions, mêmes formulaires.
+- **Code dupliqué réduit (#529), code partagé.** La recherche d'une catégorie ITIL par son chemin,
+  recopiée dans le catalogue de services, le catalogue de formulaires et la base des formulaires
+  du catalogue, devient `CategoryBuilder::findItilCategoryId()`. Les règles d'habilitation LDAP
+  par entité et par fonction passent par une seule méthode. Les corrections « Créer les tickets »
+  des contrôles de garantie et de matériels incomplets partagent `ParkAudit::openGroupedTicket()`.
+  Les cases à cocher de la configuration sont normalisées en 1/0 par une seule liste au lieu d'un
+  bloc recopié par champ. Les cartes du tableau de bord ITIL sont décrites par une table. Mêmes
+  règles, mêmes tickets, mêmes valeurs enregistrées ; tests ajoutés pour chacun de ces points.
 
 ## [1.39.0] - 2026-12-16
 

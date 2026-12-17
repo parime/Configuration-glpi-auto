@@ -77,7 +77,6 @@ use Glpi\Form\Section;
 use Glpi\Form\Tag\AnswerTagProvider;
 use Glpi\Form\Tag\FormTagProvider;
 use GlpiPlugin\Configurationglpiauto\Data\RequestFormLibraryCatalog;
-use ITILCategory;
 use Location;
 use Ramsey\Uuid\Uuid;
 use Ticket;
@@ -181,13 +180,13 @@ class RequestFormLibraryBuilder
 
         $count = 0;
         foreach (self::definitions() as $key => $definition) {
-            $itilCategoryId = $this->resolveItilCategoryId($branch, $definition['path']);
+            $itilCategoryId = CategoryBuilder::findItilCategoryId($branch['name'], $definition['path']);
             if ($itilCategoryId === null) {
                 continue;
             }
             $routes = [];
             foreach ($definition['routes']['paths'] ?? [] as $option => $path) {
-                $routes[(string) $option] = $this->resolveItilCategoryId($branch, $path) ?? $itilCategoryId;
+                $routes[(string) $option] = CategoryBuilder::findItilCategoryId($branch['name'], $path) ?? $itilCategoryId;
             }
             $rubricId = $definition['path'][0] === self::BUSINESS_APPLICATION ? $businessRubricId : $formCategoryId;
             $status = $this->syncForm($key, $definition, $rubricId, $itilCategoryId, $routes);
@@ -242,23 +241,6 @@ class RequestFormLibraryBuilder
     public static function managedKey(string $key): string
     {
         return self::MANAGED_PREFIX . $key;
-    }
-
-    private function resolveItilCategoryId(array $branch, array $path): ?int
-    {
-        $item = new ITILCategory();
-        if (!Lookup::loadFirst($item, ['name' => $branch['name'], 'itilcategories_id' => 0])) {
-            return null;
-        }
-        $parentId = (int) $item->getID();
-        foreach ($path as $name) {
-            if (!Lookup::loadFirst($item, ['name' => $name, 'itilcategories_id' => $parentId])) {
-                return null;
-            }
-            $parentId = (int) $item->getID();
-        }
-
-        return $parentId;
     }
 
     private function getOrCreateFormCategory(string $name, int $parentId, string $illustration): int
