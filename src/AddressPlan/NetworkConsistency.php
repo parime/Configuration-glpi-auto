@@ -24,7 +24,10 @@ namespace GlpiPlugin\Configurationglpiauto\AddressPlan;
 final class NetworkConsistency
 {
     /** Adresses jamais signalées : boucle locale, non attribuée, lien local. */
-    private const IGNORED_RANGES = ['127.0.0.0/8', '0.0.0.0/8', '169.254.0.0/16', '::1/128', '::/128', 'fe80::/10'];
+    private const IGNORED_RANGES = [
+        '127.0.0.0/8', '0.0.0.0/8', '169.254.0.0/16', // NOSONAR plages réservées comparées, jamais contactées
+        '::1/128', '::/128', 'fe80::/10',
+    ];
 
     public static function isIgnorable(string $address): bool
     {
