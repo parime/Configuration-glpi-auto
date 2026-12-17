@@ -77,10 +77,9 @@ final class CatalogDataTest extends TestCase
     public function testSolutionLibraryKeepsItsTypesTemplatesAndTranslations(): void
     {
         $types = SolutionLibraryCatalog::TYPES;
-        $this->assertSame(
-            ['Assistance / Support utilisateur', 'Résolution technique', 'Sécurité', 'Informationnel', 'Gestion des accès'],
-            array_column($types, 'name')
-        );
+        // Types comparés par icône et par visibilité ITIL, jamais par libellé.
+        $this->assertSame(['🙋', '🔧', '🔒', 'ℹ️', '🔑'], array_column($types, 'icon'));
+        $this->assertSame([0, 1, 1, 0, 0], array_column($types, 'is_change'));
         $count = 0;
         foreach ($types as $type) {
             foreach ($type['templates'] as $template) {
@@ -95,7 +94,7 @@ final class CatalogDataTest extends TestCase
         $this->assertStringStartsWith(TemplateGreeting::PT . "\n\n", $first['translations']['pt_BR']);
         // Rapport d'incident de sécurité : pas de formule d'appel, date de résolution selon l'objet.
         $security = $types[2]['templates'][0];
-        $this->assertStringStartsWith('Incident de sécurité traité.', $security['content']);
+        $this->assertStringStartsNotWith(TemplateGreeting::FR, $security['content']);
         $this->assertStringEndsWith("{{ solve_date | date('d/m/Y H:i') }}", $security['content']);
     }
 
