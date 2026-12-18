@@ -19,7 +19,6 @@ namespace GlpiPlugin\Configurationglpiauto;
 
 use Glpi\Form\Form;
 use Glpi\Form\Question;
-use Glpi\Form\QuestionType\QuestionTypeLongText;
 use Glpi\Form\QuestionType\QuestionTypeRadio;
 use Glpi\Form\QuestionType\QuestionTypeShortText;
 
@@ -73,9 +72,9 @@ class CleanlinessRequestFormBuilder extends AbstractCatalogFormBuilder
             'extra_data' => self::selectableExtraData(self::TYPE_OPTIONS),
         ]);
 
-        $precisions = self::addQuestion($sectionId, __('Précisions complémentaires', 'configurationglpiauto'), QuestionTypeLongText::class, false, 2);
+        $precisions = self::addPrecisionsQuestion($sectionId, 2);
 
-        if (!$localisation->getID() || !$type->getID() || !$precisions->getID()) {
+        if (!self::allCreated($localisation, $type, $precisions)) {
             return null;
         }
 
@@ -84,10 +83,6 @@ class CleanlinessRequestFormBuilder extends AbstractCatalogFormBuilder
 
     protected function configureDestination(Form $form, int $itilCategoryId, array $questions): void
     {
-        // "<Nom du formulaire> - <localisation>"
-        $titleValue = self::formTag($form)
-            . ' - ' . self::answerTag($questions['localisation']);
-
-        self::saveTicketDestination($form, $itilCategoryId, $titleValue);
+        self::saveDestinationTitledBy($form, $itilCategoryId, $questions['localisation']);
     }
 }

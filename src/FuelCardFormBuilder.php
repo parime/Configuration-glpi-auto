@@ -21,7 +21,6 @@ use Glpi\Form\Destination\CommonITILField\AssociatedItemsField;
 use Glpi\Form\Destination\CommonITILField\RequestTypeField;
 use Glpi\Form\Form;
 use Glpi\Form\Question;
-use Glpi\Form\QuestionType\QuestionTypeLongText;
 use Glpi\Form\QuestionType\QuestionTypeRadio;
 use Ticket;
 
@@ -93,9 +92,9 @@ class FuelCardFormBuilder extends AbstractCatalogFormBuilder
             'extra_data' => self::selectableExtraData(self::MOTIF_OPTIONS),
         ]);
 
-        $precisions = self::addQuestion($sectionId, __('Précisions complémentaires', 'configurationglpiauto'), QuestionTypeLongText::class, false, 3);
+        $precisions = self::addPrecisionsQuestion($sectionId, 3);
 
-        if (!$vehicule->getID() || !$type->getID() || !$motif->getID() || !$precisions->getID()) {
+        if (!self::allCreated($vehicule, $type, $motif, $precisions)) {
             return null;
         }
 

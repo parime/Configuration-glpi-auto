@@ -23,7 +23,6 @@ use Glpi\Form\Condition\ValueOperator;
 use Glpi\Form\Condition\VisibilityStrategy;
 use Glpi\Form\Form;
 use Glpi\Form\Question;
-use Glpi\Form\QuestionType\QuestionTypeLongText;
 use Glpi\Form\QuestionType\QuestionTypeRadio;
 use Glpi\Form\QuestionType\QuestionTypeShortText;
 
@@ -100,9 +99,9 @@ class MailPrintingFormBuilder extends AbstractCatalogFormBuilder
             'conditions' => json_encode([$mailCondition->jsonSerialize()]),
         ]);
 
-        $precisions = self::addQuestion($sectionId, __('Précisions complémentaires', 'configurationglpiauto'), QuestionTypeLongText::class, false, 2);
+        $precisions = self::addPrecisionsQuestion($sectionId, 2);
 
-        if (!$destinataire->getID() || !$precisions->getID()) {
+        if (!self::allCreated($destinataire, $precisions)) {
             return null;
         }
 
@@ -111,10 +110,6 @@ class MailPrintingFormBuilder extends AbstractCatalogFormBuilder
 
     protected function configureDestination(Form $form, int $itilCategoryId, array $questions): void
     {
-        // "<Nom du formulaire> - <type>"
-        $titleValue = self::formTag($form)
-            . ' - ' . self::answerTag($questions['type']);
-
-        self::saveTicketDestination($form, $itilCategoryId, $titleValue);
+        self::saveDestinationTitledBy($form, $itilCategoryId, $questions['type']);
     }
 }

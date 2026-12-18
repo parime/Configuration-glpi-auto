@@ -19,7 +19,6 @@ namespace GlpiPlugin\Configurationglpiauto;
 
 use Glpi\Form\Form;
 use Glpi\Form\Question;
-use Glpi\Form\QuestionType\QuestionTypeLongText;
 use Glpi\Form\QuestionType\QuestionTypeRadio;
 use Glpi\Form\QuestionType\QuestionTypeShortText;
 
@@ -69,9 +68,9 @@ class RelocationArchivingFormBuilder extends AbstractCatalogFormBuilder
 
         $localisation = self::addQuestion($sectionId, __("Localisation concernée (départ et/ou arrivée)", 'configurationglpiauto'), QuestionTypeShortText::class, true, 1);
 
-        $precisions = self::addQuestion($sectionId, __('Précisions complémentaires', 'configurationglpiauto'), QuestionTypeLongText::class, false, 2);
+        $precisions = self::addPrecisionsQuestion($sectionId, 2);
 
-        if (!$type->getID() || !$localisation->getID() || !$precisions->getID()) {
+        if (!self::allCreated($type, $localisation, $precisions)) {
             return null;
         }
 
@@ -80,10 +79,6 @@ class RelocationArchivingFormBuilder extends AbstractCatalogFormBuilder
 
     protected function configureDestination(Form $form, int $itilCategoryId, array $questions): void
     {
-        // "<Nom du formulaire> - <type>"
-        $titleValue = self::formTag($form)
-            . ' - ' . self::answerTag($questions['type']);
-
-        self::saveTicketDestination($form, $itilCategoryId, $titleValue);
+        self::saveDestinationTitledBy($form, $itilCategoryId, $questions['type']);
     }
 }

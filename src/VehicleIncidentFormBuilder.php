@@ -163,7 +163,7 @@ class VehicleIncidentFormBuilder extends AbstractCatalogFormBuilder
 
         $photos = self::addQuestion($sectionId, __('Photos des dommages', 'configurationglpiauto'), QuestionTypeFile::class, false, 5);
 
-        $precisions = self::addQuestion($sectionId, __('Précisions complémentaires', 'configurationglpiauto'), QuestionTypeLongText::class, false, 6);
+        $precisions = self::addPrecisionsQuestion($sectionId, 6);
 
         // $tiers est déjà vérifié plus haut (retour anticipé juste après sa création, nécessaire
         // avant de lire $tiers->fields['uuid']) : le revérifier ici serait toujours faux (PHPStan

@@ -21,7 +21,6 @@ use Glpi\Form\Form;
 use Glpi\Form\Question;
 use Glpi\Form\QuestionType\QuestionTypeCheckbox;
 use Glpi\Form\QuestionType\QuestionTypeDateTime;
-use Glpi\Form\QuestionType\QuestionTypeLongText;
 
 /**
  * One of the service-catalog upgrades generalizing issue #207's pattern to the full catalog (per
@@ -76,9 +75,9 @@ class SocialMediaPostFormBuilder extends AbstractCatalogFormBuilder
             'extra_data' => self::dateExtraData(),
         ]);
 
-        $precisions = self::addQuestion($sectionId, __('Précisions complémentaires', 'configurationglpiauto'), QuestionTypeLongText::class, false, 2);
+        $precisions = self::addPrecisionsQuestion($sectionId, 2);
 
-        if (!$reseaux->getID() || !$datePublication->getID() || !$precisions->getID()) {
+        if (!self::allCreated($reseaux, $datePublication, $precisions)) {
             return null;
         }
 
@@ -87,10 +86,6 @@ class SocialMediaPostFormBuilder extends AbstractCatalogFormBuilder
 
     protected function configureDestination(Form $form, int $itilCategoryId, array $questions): void
     {
-        // "<Nom du formulaire> - <réseaux>"
-        $titleValue = self::formTag($form)
-            . ' - ' . self::answerTag($questions['reseaux']);
-
-        self::saveTicketDestination($form, $itilCategoryId, $titleValue);
+        self::saveDestinationTitledBy($form, $itilCategoryId, $questions['reseaux']);
     }
 }

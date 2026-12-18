@@ -19,7 +19,6 @@ namespace GlpiPlugin\Configurationglpiauto;
 
 use Glpi\Form\Form;
 use Glpi\Form\Question;
-use Glpi\Form\QuestionType\QuestionTypeLongText;
 use Glpi\Form\QuestionType\QuestionTypeRadio;
 use Glpi\Form\QuestionType\QuestionTypeShortText;
 
@@ -88,9 +87,9 @@ class FurnitureRequestFormBuilder extends AbstractCatalogFormBuilder
             'extra_data' => self::selectableExtraData(self::MOTIF_OPTIONS),
         ]);
 
-        $precisions = self::addQuestion($sectionId, __('Précisions complémentaires', 'configurationglpiauto'), QuestionTypeLongText::class, false, 3);
+        $precisions = self::addPrecisionsQuestion($sectionId, 3);
 
-        if (!$typeMobilier->getID() || !$localisation->getID() || !$motif->getID() || !$precisions->getID()) {
+        if (!self::allCreated($typeMobilier, $localisation, $motif, $precisions)) {
             return null;
         }
 
@@ -99,10 +98,6 @@ class FurnitureRequestFormBuilder extends AbstractCatalogFormBuilder
 
     protected function configureDestination(Form $form, int $itilCategoryId, array $questions): void
     {
-        // "<Nom du formulaire> - <typeMobilier>"
-        $titleValue = self::formTag($form)
-            . ' - ' . self::answerTag($questions['typeMobilier']);
-
-        self::saveTicketDestination($form, $itilCategoryId, $titleValue);
+        self::saveDestinationTitledBy($form, $itilCategoryId, $questions['typeMobilier']);
     }
 }

@@ -20,7 +20,6 @@ namespace GlpiPlugin\Configurationglpiauto;
 use Glpi\Form\Form;
 use Glpi\Form\Question;
 use Glpi\Form\QuestionType\QuestionTypeFile;
-use Glpi\Form\QuestionType\QuestionTypeLongText;
 use Glpi\Form\QuestionType\QuestionTypeShortText;
 
 /**
@@ -65,9 +64,9 @@ class ContractReviewFormBuilder extends AbstractCatalogFormBuilder
 
         $document = self::addQuestion($sectionId, __('Document à faire relire ou signer', 'configurationglpiauto'), QuestionTypeFile::class, false, 1);
 
-        $precisions = self::addQuestion($sectionId, __('Précisions complémentaires', 'configurationglpiauto'), QuestionTypeLongText::class, false, 2);
+        $precisions = self::addPrecisionsQuestion($sectionId, 2);
 
-        if (!$typeContrat->getID() || !$document->getID() || !$precisions->getID()) {
+        if (!self::allCreated($typeContrat, $document, $precisions)) {
             return null;
         }
 
@@ -76,10 +75,6 @@ class ContractReviewFormBuilder extends AbstractCatalogFormBuilder
 
     protected function configureDestination(Form $form, int $itilCategoryId, array $questions): void
     {
-        // "<Nom du formulaire> - <typeContrat>"
-        $titleValue = self::formTag($form)
-            . ' - ' . self::answerTag($questions['typeContrat']);
-
-        self::saveTicketDestination($form, $itilCategoryId, $titleValue);
+        self::saveDestinationTitledBy($form, $itilCategoryId, $questions['typeContrat']);
     }
 }

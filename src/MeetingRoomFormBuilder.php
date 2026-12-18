@@ -177,11 +177,7 @@ class MeetingRoomFormBuilder extends AbstractCatalogFormBuilder
 
     protected function configureDestination(Form $form, int $itilCategoryId, array $questions): void
     {
-        // "<Nom du formulaire> - <type>"
-        $titleValue = self::formTag($form)
-            . ' - ' . self::answerTag($questions['type']);
-
-        self::saveTicketDestination($form, $itilCategoryId, $titleValue, [
+        self::saveDestinationTitledBy($form, $itilCategoryId, $questions['type'], [
             // "salle" is the only QuestionTypeItem/QuestionTypeUserDevice question on this form -
             // a no-op on the "Problème d'équipement" branch (never answered), a real linked room
             // asset on the "Réservation" branch.

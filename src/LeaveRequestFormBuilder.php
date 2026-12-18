@@ -133,7 +133,7 @@ class LeaveRequestFormBuilder extends AbstractCatalogFormBuilder
             'conditions' => json_encode([$sickLeaveCondition->jsonSerialize()]),
         ]);
 
-        if (!$debut->getID() || !$fin->getID() || !$justificatif->getID()) {
+        if (!self::allCreated($debut, $fin, $justificatif)) {
             return null;
         }
 

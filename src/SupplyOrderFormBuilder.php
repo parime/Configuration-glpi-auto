@@ -19,7 +19,6 @@ namespace GlpiPlugin\Configurationglpiauto;
 
 use Glpi\Form\Form;
 use Glpi\Form\Question;
-use Glpi\Form\QuestionType\QuestionTypeLongText;
 use Glpi\Form\QuestionType\QuestionTypeNumber;
 use Glpi\Form\QuestionType\QuestionTypeShortText;
 
@@ -61,9 +60,9 @@ class SupplyOrderFormBuilder extends AbstractCatalogFormBuilder
 
         $quantite = self::addQuestion($sectionId, __('Quantité', 'configurationglpiauto'), QuestionTypeNumber::class, true, 1);
 
-        $precisions = self::addQuestion($sectionId, __('Précisions complémentaires', 'configurationglpiauto'), QuestionTypeLongText::class, false, 2);
+        $precisions = self::addPrecisionsQuestion($sectionId, 2);
 
-        if (!$article->getID() || !$quantite->getID() || !$precisions->getID()) {
+        if (!self::allCreated($article, $quantite, $precisions)) {
             return null;
         }
 

@@ -122,7 +122,7 @@ class StaffMovementFormBuilder extends AbstractCatalogFormBuilder
             'extra_data' => self::dateExtraData(),
         ]);
 
-        if (!$nom->getID() || !$poste->getID() || !$effet->getID()) {
+        if (!self::allCreated($nom, $poste, $effet)) {
             return null;
         }
 

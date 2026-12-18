@@ -19,7 +19,6 @@ namespace GlpiPlugin\Configurationglpiauto;
 
 use Glpi\Form\Form;
 use Glpi\Form\Question;
-use Glpi\Form\QuestionType\QuestionTypeLongText;
 use Glpi\Form\QuestionType\QuestionTypeNumber;
 use Glpi\Form\QuestionType\QuestionTypeShortText;
 
@@ -63,9 +62,9 @@ class OfficeSuppliesFormBuilder extends AbstractCatalogFormBuilder
 
         $quantite = self::addQuestion($sectionId, __('Quantité', 'configurationglpiauto'), QuestionTypeNumber::class, true, 1);
 
-        $precisions = self::addQuestion($sectionId, __('Précisions complémentaires', 'configurationglpiauto'), QuestionTypeLongText::class, false, 2);
+        $precisions = self::addPrecisionsQuestion($sectionId, 2);
 
-        if (!$article->getID() || !$quantite->getID() || !$precisions->getID()) {
+        if (!self::allCreated($article, $quantite, $precisions)) {
             return null;
         }
 
@@ -74,10 +73,6 @@ class OfficeSuppliesFormBuilder extends AbstractCatalogFormBuilder
 
     protected function configureDestination(Form $form, int $itilCategoryId, array $questions): void
     {
-        // "<Nom du formulaire> - <article>"
-        $titleValue = self::formTag($form)
-            . ' - ' . self::answerTag($questions['article']);
-
-        self::saveTicketDestination($form, $itilCategoryId, $titleValue);
+        self::saveDestinationTitledBy($form, $itilCategoryId, $questions['article']);
     }
 }

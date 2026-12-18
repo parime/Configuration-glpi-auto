@@ -19,7 +19,6 @@ namespace GlpiPlugin\Configurationglpiauto;
 
 use Glpi\Form\Form;
 use Glpi\Form\Question;
-use Glpi\Form\QuestionType\QuestionTypeLongText;
 use Glpi\Form\QuestionType\QuestionTypeRadio;
 use Glpi\Form\QuestionType\QuestionTypeShortText;
 
@@ -74,9 +73,9 @@ class RecyclingRequestFormBuilder extends AbstractCatalogFormBuilder
 
         $localisation = self::addQuestion($sectionId, __('Localisation à collecter', 'configurationglpiauto'), QuestionTypeShortText::class, true, 1);
 
-        $precisions = self::addQuestion($sectionId, __('Précisions complémentaires', 'configurationglpiauto'), QuestionTypeLongText::class, false, 2);
+        $precisions = self::addPrecisionsQuestion($sectionId, 2);
 
-        if (!$typeDechet->getID() || !$localisation->getID() || !$precisions->getID()) {
+        if (!self::allCreated($typeDechet, $localisation, $precisions)) {
             return null;
         }
 
@@ -85,10 +84,6 @@ class RecyclingRequestFormBuilder extends AbstractCatalogFormBuilder
 
     protected function configureDestination(Form $form, int $itilCategoryId, array $questions): void
     {
-        // "<Nom du formulaire> - <typeDechet>"
-        $titleValue = self::formTag($form)
-            . ' - ' . self::answerTag($questions['typeDechet']);
-
-        self::saveTicketDestination($form, $itilCategoryId, $titleValue);
+        self::saveDestinationTitledBy($form, $itilCategoryId, $questions['typeDechet']);
     }
 }

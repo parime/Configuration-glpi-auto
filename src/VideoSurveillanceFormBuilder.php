@@ -22,7 +22,6 @@ use Glpi\Form\Destination\CommonITILField\RequestTypeField;
 use Glpi\Form\Form;
 use Glpi\Form\Question;
 use Glpi\Form\QuestionType\QuestionTypeItem;
-use Glpi\Form\QuestionType\QuestionTypeLongText;
 use Glpi\Form\QuestionType\QuestionTypeRadio;
 use Glpi\Form\QuestionType\QuestionTypeShortText;
 use Ticket;
@@ -118,9 +117,9 @@ class VideoSurveillanceFormBuilder extends AbstractCatalogFormBuilder
             }
         }
 
-        $precisions = self::addQuestion($sectionId, __('Précisions complémentaires', 'configurationglpiauto'), QuestionTypeLongText::class, false, 3);
+        $precisions = self::addPrecisionsQuestion($sectionId, 3);
 
-        if (!$localisation->getID() || !$type->getID() || !$precisions->getID()) {
+        if (!self::allCreated($localisation, $type, $precisions)) {
             return null;
         }
 
@@ -129,11 +128,7 @@ class VideoSurveillanceFormBuilder extends AbstractCatalogFormBuilder
 
     protected function configureDestination(Form $form, int $itilCategoryId, array $questions): void
     {
-        // "<Nom du formulaire> - <localisation>"
-        $titleValue = self::formTag($form)
-            . ' - ' . self::answerTag($questions['localisation']);
-
-        self::saveTicketDestination($form, $itilCategoryId, $titleValue, [
+        self::saveDestinationTitledBy($form, $itilCategoryId, $questions['localisation'], [
             AssociatedItemsField::getKey() => self::lastAnswerAssociatedItems(),
             RequestTypeField::getKey() => self::fixedRequestType(Ticket::INCIDENT_TYPE),
         ]);

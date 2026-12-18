@@ -21,7 +21,6 @@ use Glpi\Form\Destination\CommonITILField\RequestTypeField;
 use Glpi\Form\Form;
 use Glpi\Form\Question;
 use Glpi\Form\QuestionType\QuestionTypeFile;
-use Glpi\Form\QuestionType\QuestionTypeLongText;
 use Glpi\Form\QuestionType\QuestionTypeRadio;
 use Glpi\Form\QuestionType\QuestionTypeShortText;
 use Ticket;
@@ -83,9 +82,9 @@ class NonConformityFormBuilder extends AbstractCatalogFormBuilder
 
         $preuve = self::addQuestion($sectionId, __('Photo ou preuve documentaire', 'configurationglpiauto'), QuestionTypeFile::class, false, 2);
 
-        $precisions = self::addQuestion($sectionId, __('Précisions complémentaires', 'configurationglpiauto'), QuestionTypeLongText::class, false, 3);
+        $precisions = self::addPrecisionsQuestion($sectionId, 3);
 
-        if (!$type->getID() || !$domaine->getID() || !$preuve->getID() || !$precisions->getID()) {
+        if (!self::allCreated($type, $domaine, $preuve, $precisions)) {
             return null;
         }
 
@@ -94,11 +93,7 @@ class NonConformityFormBuilder extends AbstractCatalogFormBuilder
 
     protected function configureDestination(Form $form, int $itilCategoryId, array $questions): void
     {
-        // "<Nom du formulaire> - <type>"
-        $titleValue = self::formTag($form)
-            . ' - ' . self::answerTag($questions['type']);
-
-        self::saveTicketDestination($form, $itilCategoryId, $titleValue, [
+        self::saveDestinationTitledBy($form, $itilCategoryId, $questions['type'], [
             RequestTypeField::getKey() => self::fixedRequestType(Ticket::INCIDENT_TYPE),
         ]);
     }
