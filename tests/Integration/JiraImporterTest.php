@@ -179,6 +179,41 @@ final class JiraImporterTest extends TestCase
     }
 
     /**
+     * Issue #533 : un technicien reconnu mais sans droit d'attribution dans l'entité est signalé
+     * dans l'aperçu ; s'il n'est pas attribué au ticket créé, un avertissement le dit (ligne,
+     * technicien). Messages comparés sur leurs valeurs seulement : la CI est en anglais.
+     */
+    public function testTechnicianNotAssignedByGlpiIsReported(): void
+    {
+        $p = $this->prefix;
+        $alex = $this->user('Alex', 'Phpunitimport');
+        SessionRights::grantActiveProfile($alex);
+        $dana = $this->user('Dana', 'Phpunitsansdroit');
+        $csv = "Summary,Issue key,Issue Type,Status,Priority,Assignee,Reporter,Created\n"
+            . "Poste lent,$p-1,Bug,Open,Medium,Dana Phpunitsansdroit,,24/Oct/26 3:15 PM\n"
+            . "Badge perdu,$p-2,Bug,Open,Medium,Alex Phpunitimport,,24/Oct/26 3:20 PM\n";
+        $issues = JiraCsvParser::parse($csv)['issues'];
+        $importer = new JiraImporter();
+
+        $preview = $importer->preview($issues, 0);
+        $this->assertSame($dana, $preview['people_found']['Dana Phpunitsansdroit']);
+        $this->assertSame(['Dana Phpunitsansdroit'], $preview['people_unassignable'], 'Alex a le droit, Dana non.');
+        $this->assertSame([], $importer->preview($issues)['people_unassignable'], 'Sans entité choisie : rien à signaler.');
+
+        $result = $importer->import($issues, $preview['statuses'], $preview['types'], 0);
+        $this->assertSame(2, $result['created']);
+        $this->assertSame([], $result['errors']);
+        $this->assertSame($alex, $this->actor($importer->findTicket("$p-2"), CommonITILActor::ASSIGN));
+        $danaAssigned = $this->actor($importer->findTicket("$p-1"), CommonITILActor::ASSIGN) === $dana;
+        // GLPI antérieur à glpi-project/glpi#26375 : Dana est attribuée, rien à signaler.
+        $this->assertCount($danaAssigned ? 0 : 1, $result['warnings']);
+        foreach ($result['warnings'] as $warning) {
+            $this->assertStringContainsString("$p-1", $warning);
+            $this->assertStringContainsString('Dana Phpunitsansdroit', $warning);
+        }
+    }
+
+    /**
      * Un ticket importé puis supprimé dans GLPI : le réimport recrée le ticket. Sa correspondance
      * restée en place (jira_key unique) faisait échouer tout l'import.
      */
