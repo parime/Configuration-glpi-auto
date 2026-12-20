@@ -760,7 +760,9 @@ abstract class TicketImporter
      */
     public static function assignmentRightEnforced(): bool
     {
-        return method_exists(CommonITILObject::class, 'isActorEligible');
+        // Réflexion plutôt que method_exists() : PHPStan juge ce dernier toujours vrai avec le GLPI
+        // de la CI, alors que la méthode manque dans les versions publiées jusqu'à 11.0.14.
+        return (new \ReflectionClass(CommonITILObject::class))->hasMethod('isActorEligible');
     }
 
     /**
@@ -780,7 +782,8 @@ abstract class TicketImporter
      * dans le résultat et le journal (identifiant de la ligne, technicien, raison).
      *
      * @param array<string, mixed> $issue
-     * @param array{warnings: list<string>} $result
+     * @param array{created: int, updated: int, attachments: int, labels: int, security: int, errors: list<string>,
+     *     warnings: list<string>, log: list<string>} $result
      */
     private function reportUnassigned(int $ticketsId, array $issue, int $entitiesId, array &$result): void
     {
