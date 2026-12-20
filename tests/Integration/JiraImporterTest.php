@@ -219,6 +219,50 @@ final class JiraImporterTest extends TestCase
     }
 
     /**
+     * Issue #533 : droit d'attribution lu sur le profil de l'utilisateur dans l'entité, et
+     * technicien remplacé à la création du ticket (ici par une règle métier) signalé avec sa ligne.
+     */
+    public function testTechnicianReplacedAtCreationIsReported(): void
+    {
+        $p = $this->prefix;
+        $alex = $this->user('Alex', 'Phpunitimport');
+        SessionRights::grantActiveProfile($alex);
+        $dana = $this->user('Dana', 'Phpunitremplacee');
+        SessionRights::grantActiveProfile($dana);
+        $this->assertTrue(JiraImporter::canBeAssigned($alex, 0));
+        $this->assertFalse(JiraImporter::canBeAssigned($this->user('Eli', 'Phpunitsansprofil'), 0));
+
+        $rule = new \RuleTicket();
+        $rulesId = (int) $rule->add([
+            'name' => "PHPUnit $p", 'sub_type' => \RuleTicket::class, 'match' => 'AND', 'is_active' => 1,
+            'condition' => \RuleTicket::ONADD, 'entities_id' => 0, 'is_recursive' => 1, 'ranking' => 0,
+        ]);
+        (new \RuleCriteria())->add([
+            'rules_id' => $rulesId, 'criteria' => 'name', 'condition' => \Rule::PATTERN_CONTAIN, 'pattern' => "Regle $p",
+        ]);
+        (new \RuleAction())->add([
+            'rules_id' => $rulesId, 'action_type' => 'assign', 'field' => '_users_id_assign', 'value' => $alex,
+        ]);
+        try {
+            $csv = "Summary,Issue key,Issue Type,Status,Priority,Assignee,Reporter,Created\n"
+                . "Regle $p,$p-1,Bug,Open,Medium,Dana Phpunitremplacee,,24/Oct/26 3:15 PM\n";
+            $issues = JiraCsvParser::parse($csv)['issues'];
+            $importer = new JiraImporter();
+            $preview = $importer->preview($issues, 0);
+            $this->assertSame([], $preview['people_unassignable'], 'Dana a le droit : rien à signaler avant l\'import.');
+
+            $result = $importer->import($issues, $preview['statuses'], $preview['types'], 0);
+            $ticketsId = $importer->findTicket("$p-1");
+            $this->assertSame($alex, $this->actor($ticketsId, CommonITILActor::ASSIGN), 'Technicien de la règle.');
+            $this->assertCount(1, $result['warnings']);
+            $this->assertStringContainsString("$p-1", $result['warnings'][0]);
+            $this->assertStringContainsString('Dana Phpunitremplacee', $result['warnings'][0]);
+        } finally {
+            $rule->delete(['id' => $rulesId], true);
+        }
+    }
+
+    /**
      * Un ticket importé puis supprimé dans GLPI : le réimport recrée le ticket. Sa correspondance
      * restée en place (jira_key unique) faisait échouer tout l'import.
      */
