@@ -197,7 +197,11 @@ final class JiraImporterTest extends TestCase
 
         $preview = $importer->preview($issues, 0);
         $this->assertSame($dana, $preview['people_found']['Dana Phpunitsansdroit']);
-        $this->assertSame(['Dana Phpunitsansdroit'], $preview['people_unassignable'], 'Alex a le droit, Dana non.');
+        $this->assertSame(
+            JiraImporter::assignmentRightEnforced() ? ['Dana Phpunitsansdroit'] : [],
+            $preview['people_unassignable'],
+            'Alex a le droit, Dana non ; rien à signaler si GLPI ne vérifie pas ce droit.'
+        );
         $this->assertSame([], $importer->preview($issues)['people_unassignable'], 'Sans entité choisie : rien à signaler.');
 
         $result = $importer->import($issues, $preview['statuses'], $preview['types'], 0);
@@ -206,6 +210,7 @@ final class JiraImporterTest extends TestCase
         $this->assertSame($alex, $this->actor($importer->findTicket("$p-2"), CommonITILActor::ASSIGN));
         $danaAssigned = $this->actor($importer->findTicket("$p-1"), CommonITILActor::ASSIGN) === $dana;
         // GLPI antérieur à glpi-project/glpi#26375 : Dana est attribuée, rien à signaler.
+        $this->assertSame(!JiraImporter::assignmentRightEnforced(), $danaAssigned);
         $this->assertCount($danaAssigned ? 0 : 1, $result['warnings']);
         foreach ($result['warnings'] as $warning) {
             $this->assertStringContainsString("$p-1", $warning);

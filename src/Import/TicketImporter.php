@@ -562,7 +562,8 @@ abstract class TicketImporter
             // Issue #533 : technicien reconnu, mais que GLPI n'attribuera pas (droit manquant).
             $assignee = (string) $issue['assignee'];
             if (
-                $assignee !== '' && $entitiesId >= 0 && !in_array($assignee, $unassignable, true)
+                $assignee !== '' && $entitiesId >= 0 && self::assignmentRightEnforced()
+                && !in_array($assignee, $unassignable, true)
                 && ($usersId = $this->resolveUser($assignee, (string) ($issue['assignee_email'] ?? ''))) > 0
                 && !self::canBeAssigned($usersId, $entitiesId)
             ) {
@@ -754,6 +755,15 @@ abstract class TicketImporter
     }
 
     /**
+     * Issue #533 : la version de GLPI applique-t-elle glpi-project/glpi#26375 (fusionnée après
+     * GLPI 11.0.14) ? Détectée par la méthode qu'elle ajoute, plutôt que par un numéro de version.
+     */
+    public static function assignmentRightEnforced(): bool
+    {
+        return method_exists(CommonITILObject::class, 'isActorEligible');
+    }
+
+    /**
      * Issue #533 : depuis glpi-project/glpi#26375 (GLPI 11.0.x), GLPI n'attribue un technicien que
      * s'il peut se voir attribuer des tickets dans l'entité (droit « Être en charge » ou « Voler »),
      * comme dans la liste des techniciens du formulaire, et l'écarte sinon sans message. Pas de
@@ -789,7 +799,7 @@ abstract class TicketImporter
             __('%1$s : technicien « %2$s » non attribué par GLPI : %3$s', 'configurationglpiauto'),
             (string) $issue['key'],
             $name,
-            self::canBeAssigned($usersId, $entitiesId)
+            !self::assignmentRightEnforced() || self::canBeAssigned($usersId, $entitiesId)
                 ? __('écarté à la création du ticket (règle métier ou réglage de GLPI)', 'configurationglpiauto')
                 : __('reconnu, mais sans droit d\'attribution dans l\'entité (droit « Être en charge » du profil)', 'configurationglpiauto')
         );
