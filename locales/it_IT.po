@@ -8585,3 +8585,20 @@ msgstr "Controllo delle nuove versioni salvato."
 
 msgid "Analyse continue de l'audit et rapport périodique."
 msgstr "Analisi continua dell'audit e report periodico."
+
+#, php-format
+msgid "%1$s : technicien « %2$s » non attribué par GLPI : %3$s"
+msgstr "%1$s: tecnico «%2$s» non assegnato da GLPI: %3$s"
+
+msgid "écarté à la création du ticket (règle métier ou réglage de GLPI)"
+msgstr "scartato alla creazione del ticket (regola di business o impostazione di GLPI)"
+
+msgid "reconnu, mais sans droit d'attribution dans l'entité (droit « Être en charge » du profil)"
+msgstr "riconosciuto, ma senza diritto di assegnazione nell'entità (diritto «Essere responsabile» del profilo)"
+
+msgid "Reconnus, mais sans droit d'attribution dans l'entité (droit « Être en charge » du profil) : GLPI ne les attribuera pas et le ticket sera importé sans technicien. Donnez-leur un profil de technicien dans l'entité avant l'import pour les garder :"
+msgstr "Riconosciuti, ma senza diritto di assegnazione nell'entità (diritto «Essere responsabile» del profilo): GLPI non li assegnerà e il ticket sarà importato senza tecnico. Assegnate loro un profilo di tecnico nell'entità prima dell'importazione per mantenerli:"
+
+#, php-format
+msgid "%d technicien(s) non attribué(s)"
+msgstr "%d tecnico/i non assegnato/i"

@@ -9,6 +9,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Import CSV et Jira : technicien non attribué par GLPI signalé (#533).** Avec
+  glpi-project/glpi#26375 (fusionnée après GLPI 11.0.14), GLPI n'attribue un technicien que s'il a
+  le droit de se voir attribuer des tickets dans l'entité (« Être en charge » ou « Voler »), et
+  l'écarte sinon sans message. Sur un GLPI qui applique cette règle (détectée dans le code de
+  GLPI, pas par le numéro de version), l'aperçu liste les techniciens reconnus mais sans ce droit
+  (« reconnus, mais sans droit d'attribution dans l'entité »), avec le conseil de leur donner un
+  profil de technicien avant l'import. Après la création d'un ticket, le technicien demandé et celui retenu
+  sont comparés : un écart est affiché en avertissement dans le résultat, compté pendant l'import
+  et écrit dans le journal CSV (identifiant de la ligne, technicien, raison). Aucun contournement
+  de la règle de GLPI, qui est un correctif de sécurité.
+
 ### Changed
 
 - **Code dupliqué réduit (#529), catalogues de données.** Les textes des gabarits de suivi, de

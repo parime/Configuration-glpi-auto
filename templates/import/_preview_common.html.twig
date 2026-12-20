@@ -66,6 +66,10 @@
       <div class="alert alert-warning py-2">{{ __('%d pièce(s) jointe(s) écartée(s) : trop volumineuses (10 Mo par fichier, 200 Mo en tout), hors de l\'adresse de Jira ou illisibles.', 'configurationglpiauto')|format(preview.attachments_skipped) }}</div>
    {% endif %}
 {% endif %}
+{# Issue #533 : techniciens reconnus que GLPI n'attribuera pas (droit manquant dans l'entité). #}
+{% if preview.people_unassignable|default([]) is not empty %}
+   <div class="alert alert-warning py-2"><i class="ti ti-user-exclamation me-1"></i>{{ __('Reconnus, mais sans droit d\'attribution dans l\'entité (droit « Être en charge » du profil) : GLPI ne les attribuera pas et le ticket sera importé sans technicien. Donnez-leur un profil de technicien dans l\'entité avant l\'import pour les garder :', 'configurationglpiauto') }} {{ preview.people_unassignable|join(', ') }}</div>
+{% endif %}
 {% if preview.people_missing is not empty %}
    <div class="alert alert-warning py-2">{{ __('Inconnues (aucun compte créé ; le ticket sera importé sans elles, leurs commentaires gardent leur nom) :', 'configurationglpiauto') }} {{ preview.people_missing|join(', ') }}</div>
 {% endif %}

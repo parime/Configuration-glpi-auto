@@ -8599,3 +8599,31 @@ msgstr ""
 #: src/WebsiteUpdateFormBuilder.php:193
 msgid "Type de modification"
 msgstr ""
+
+#: src/Import/TicketImporter.php
+#, php-format
+msgid "%1$s : technicien « %2$s » non attribué par GLPI : %3$s"
+msgstr ""
+
+#: src/Import/TicketImporter.php
+msgid "écarté à la création du ticket (règle métier ou réglage de GLPI)"
+msgstr ""
+
+#: src/Import/TicketImporter.php
+msgid ""
+"reconnu, mais sans droit d'attribution dans l'entité (droit « Être en "
+"charge » du profil)"
+msgstr ""
+
+#: templates/import/_preview_common.html.twig
+msgid ""
+"Reconnus, mais sans droit d'attribution dans l'entité (droit « Être en "
+"charge » du profil) : GLPI ne les attribuera pas et le ticket sera importé "
+"sans technicien. Donnez-leur un profil de technicien dans l'entité avant "
+"l'import pour les garder :"
+msgstr ""
+
+#: templates/import/_run.html.twig
+#, php-format
+msgid "%d technicien(s) non attribué(s)"
+msgstr ""

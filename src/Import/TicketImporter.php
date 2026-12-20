@@ -222,7 +222,10 @@ abstract class TicketImporter
             'total'   => $total,
             'log'     => $log,
             'started' => date('Y-m-d H:i:s'),
-            'result'  => ['created' => 0, 'updated' => 0, 'attachments' => 0, 'labels' => 0, 'security' => 0, 'errors' => []],
+            'result'  => [
+                'created' => 0, 'updated' => 0, 'attachments' => 0, 'labels' => 0, 'security' => 0, 'errors' => [],
+                'warnings' => [],
+            ],
         ];
     }
 
@@ -264,11 +267,12 @@ abstract class TicketImporter
             (bool) $job['qualify_security'],
             (array) ($job['value_maps'] ?? [])
         );
-        static::appendLog((string) $job['log'], array_merge($result['log'], $result['errors']));
+        static::appendLog((string) $job['log'], array_merge($result['log'], $result['warnings'], $result['errors']));
         foreach (['created', 'updated', 'attachments', 'labels', 'security'] as $counter) {
             $job['result'][$counter] += $result[$counter];
         }
         $job['result']['errors'] = array_merge($job['result']['errors'], $result['errors']);
+        $job['result']['warnings'] = array_merge((array) ($job['result']['warnings'] ?? []), $result['warnings']);
         $job['cursor'] = min((int) $job['total'], $cursor + self::BATCH_SIZE);
         $_SESSION[static::SESSION_KEY]['job'] = $job;
         if ($job['cursor'] < (int) $job['total']) {
@@ -534,12 +538,14 @@ abstract class TicketImporter
      * @param list<array<string, mixed>> $issues
      * @return array{summary: array<string, array<string, int>>, statuses: array<string, int|string>,
      *     types: array<string, int>, people_found: array<string, int>, people_missing: list<string>,
+     *     people_unassignable: list<string>,
      *     already_imported: int, total: int, attachments: int, attachments_skipped: int,
      *     labels: array<string, int>, tags_available: bool, security_count: int, security_available: bool,
      *     subjects: list<array{word: string, count: int, examples: list<string>, forms: list<array{name: string, url: string}>}>}
      */
-    public function preview(array $issues): array
+    public function preview(array $issues, ?int $entitiesId = null): array
     {
+        $entitiesId ??= static::pendingEntity();
         $summary = TicketMapping::summarize($issues);
         $statuses = [];
         foreach (array_keys($summary['statuses']) as $status) {
@@ -551,7 +557,18 @@ abstract class TicketImporter
         }
         $found = [];
         $missing = [];
+        $unassignable = [];
         foreach ($issues as $issue) {
+            // Issue #533 : technicien reconnu, mais que GLPI n'attribuera pas (droit manquant).
+            $assignee = (string) $issue['assignee'];
+            if (
+                $assignee !== '' && $entitiesId >= 0 && self::assignmentRightEnforced()
+                && !in_array($assignee, $unassignable, true)
+                && ($usersId = $this->resolveUser($assignee, (string) ($issue['assignee_email'] ?? ''))) > 0
+                && !self::canBeAssigned($usersId, $entitiesId)
+            ) {
+                $unassignable[] = $assignee;
+            }
             foreach ([['reporter', 'reporter_email'], ['assignee', 'assignee_email']] as [$name, $email]) {
                 $label = (string) $issue[$name];
                 if ($label === '' || isset($found[$label]) || in_array($label, $missing, true)) {
@@ -566,6 +583,7 @@ abstract class TicketImporter
             }
         }
         sort($missing);
+        sort($unassignable);
 
         return [
             'summary'          => $summary,
@@ -573,6 +591,7 @@ abstract class TicketImporter
             'types'            => $types,
             'people_found'     => $found,
             'people_missing'   => $missing,
+            'people_unassignable' => $unassignable,
             'already_imported' => count(array_filter(
                 $issues,
                 fn (array $issue): bool => $this->findTicket((string) $issue['key']) > 0
@@ -615,7 +634,7 @@ abstract class TicketImporter
      *     valeurs choisies dans l'aperçu, « priority » (valeur => 1 à 5) et « category » (valeur =>
      *     catégorie GLPI) ; une valeur absente garde le comportement par défaut
      * @return array{created: int, updated: int, attachments: int, labels: int, security: int, errors: list<string>,
-     *     log: list<string>}
+     *     warnings: list<string>, log: list<string>}
      */
     public function import(
         array $issues,
@@ -631,7 +650,7 @@ abstract class TicketImporter
 
         $result = [
             'created' => 0, 'updated' => 0, 'attachments' => 0, 'labels' => 0, 'security' => 0,
-            'errors'  => [], 'log' => [],
+            'errors'  => [], 'warnings' => [], 'log' => [],
         ];
         $importLabels = $importLabels && self::tagsAvailable();
         $qualifySecurity = $qualifySecurity && self::securityAvailable();
@@ -680,6 +699,7 @@ abstract class TicketImporter
                 $result['attachments'] += $this->addAttachments($ticketsId, $issue, $attachmentsDir);
                 $result['labels'] += $importLabels ? $this->addLabels($ticketsId, $issue, $entitiesId, $result) : 0;
                 $result['log'][] = sprintf(__('%1$s : ticket %2$d créé', 'configurationglpiauto'), $key, $ticketsId);
+                $this->reportUnassigned($ticketsId, $issue, $entity, $result);
                 $this->qualifyIfSecurity($qualifySecurity, $ticketsId, $issue, $result);
             }
         } finally {
@@ -731,6 +751,60 @@ abstract class TicketImporter
             $key,
             $ticketsId,
             $incidentsId
+        );
+    }
+
+    /**
+     * Issue #533 : la version de GLPI applique-t-elle glpi-project/glpi#26375 (fusionnée après
+     * GLPI 11.0.14) ? Détectée par la méthode qu'elle ajoute, plutôt que par un numéro de version.
+     */
+    public static function assignmentRightEnforced(): bool
+    {
+        // Réflexion plutôt que method_exists() : PHPStan juge ce dernier toujours vrai avec le GLPI
+        // de la CI, alors que la méthode manque dans les versions publiées jusqu'à 11.0.14.
+        return (new \ReflectionClass(CommonITILObject::class))->hasMethod('isActorEligible');
+    }
+
+    /**
+     * Issue #533 : depuis glpi-project/glpi#26375 (GLPI 11.0.x), GLPI n'attribue un technicien que
+     * s'il peut se voir attribuer des tickets dans l'entité (droit « Être en charge » ou « Voler »),
+     * comme dans la liste des techniciens du formulaire, et l'écarte sinon sans message. Pas de
+     * contournement : c'est un correctif de sécurité de GLPI.
+     */
+    public static function canBeAssigned(int $usersId, int $entitiesId): bool
+    {
+        return \Profile::haveUserRight($usersId, Ticket::$rightname, Ticket::OWN, $entitiesId)
+            || \Profile::haveUserRight($usersId, Ticket::$rightname, Ticket::STEAL, $entitiesId);
+    }
+
+    /**
+     * Issue #533 : technicien du fichier reconnu, demandé, mais absent du ticket créé : avertissement
+     * dans le résultat et le journal (identifiant de la ligne, technicien, raison).
+     *
+     * @param array<string, mixed> $issue
+     * @param array{created: int, updated: int, attachments: int, labels: int, security: int, errors: list<string>,
+     *     warnings: list<string>, log: list<string>} $result
+     */
+    private function reportUnassigned(int $ticketsId, array $issue, int $entitiesId, array &$result): void
+    {
+        $name = (string) $issue['assignee'];
+        $usersId = $name === '' ? 0 : $this->resolveUser($name, (string) ($issue['assignee_email'] ?? ''));
+        if (
+            $usersId <= 0 || countElementsInTable(\Ticket_User::getTable(), [
+                'tickets_id' => $ticketsId,
+                'users_id'   => $usersId,
+                'type'       => CommonITILActor::ASSIGN,
+            ]) > 0
+        ) {
+            return;
+        }
+        $result['warnings'][] = sprintf(
+            __('%1$s : technicien « %2$s » non attribué par GLPI : %3$s', 'configurationglpiauto'),
+            (string) $issue['key'],
+            $name,
+            !self::assignmentRightEnforced() || self::canBeAssigned($usersId, $entitiesId)
+                ? __('écarté à la création du ticket (règle métier ou réglage de GLPI)', 'configurationglpiauto')
+                : __('reconnu, mais sans droit d\'attribution dans l\'entité (droit « Être en charge » du profil)', 'configurationglpiauto')
         );
     }
 
