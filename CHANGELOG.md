@@ -19,17 +19,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   installe ; la session est mise à jour, le menu apparaît sans se reconnecter. Une mise à jour ne
   réécrit plus aucun droit déjà présent, et n'en retire aucun.
 
-## [1.41.1] - 2026-12-21
+## [1.42.0] - 2026-12-21
 
 - Publiée dans le catalogue de la marketplace GLPI (`configurationglpiauto.xml`).
-
-### Fixed
-
-- **Historique : « Restaurer la sélection » ne remet plus à zéro les champs non cochés (#558).**
-  Seuls les champs cochés sont désormais écrits ; les autres gardent leur valeur actuelle au lieu
-  de revenir à leur valeur par défaut. « Tout restaurer » ne change pas. Sans champ coché, rien
-  n'est modifié et un message le signale. La sauvegarde automatique prise avant la restauration
-  est conservée, la restauration reste annulable.
 
 ### Added
 
@@ -46,6 +38,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `php bin/console plugins:configurationglpiauto:audit [--format=json] [--fail-on=warning]`
     lance l'audit en lecture seule ; `--fail-on` rend le code de sortie 1 dès un constat de la
     gravité choisie.
+
+## [1.41.1] - 2026-12-21
+
+- Publiée dans le catalogue de la marketplace GLPI (`configurationglpiauto.xml`).
+
+### Fixed
+
+- **Historique : « Restaurer la sélection » ne remet plus à zéro les champs non cochés (#558).**
+  Seuls les champs cochés sont désormais écrits ; les autres gardent leur valeur actuelle au lieu
+  de revenir à leur valeur par défaut. « Tout restaurer » ne change pas. Sans champ coché, rien
+  n'est modifié et un message le signale. La sauvegarde automatique prise avant la restauration
+  est conservée, la restauration reste annulable.
 
 ## [1.41.0] - 2026-12-21
 
