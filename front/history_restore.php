@@ -58,12 +58,14 @@ if (isset($_POST['restore_all']) || isset($_POST['restore_selected']) || isset($
         ? array_map('strval', (array) ($_POST['fields'] ?? []))
         : null;
 
-    $config = Config::getConfig();
     // La restauration est elle-même un changement réel de Config : elle laisse donc elle aussi une
     // trace automatique, permettant d'annuler la restauration comme n'importe quel autre changement.
-    ConfigHistory::captureAutomatic($config);
-    $fields = BlueprintSerializer::import($decoded, Config::getDefaults(), $onlyFields);
-    $config->update($fields + ['id' => $config->getID()]);
+    // Issue #558 : « Restaurer la sélection » n'écrit que les champs cochés, les autres gardent leur
+    // valeur actuelle.
+    if (ConfigHistory::restoreBlueprint($decoded, $onlyFields) === 0) {
+        Session::addMessageAfterRedirect(__('Aucun champ sélectionné : rien n\'a été restauré.', 'configurationglpiauto'), false, WARNING);
+        Html::back();
+    }
 
     // Issue #338 : enchaîne directement sur le récapitulatif du déploiement.
     if (isset($_POST['restore_and_deploy'])) {

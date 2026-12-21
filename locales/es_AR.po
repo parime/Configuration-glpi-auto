@@ -8676,3 +8676,6 @@ msgstr "Ticket con el tiempo de resolución superado"
 
 msgid "Ouvrir le ticket"
 msgstr "Abrir el ticket"
+
+msgid "Aucun champ sélectionné : rien n'a été restauré."
+msgstr "Ningún campo seleccionado: no se ha restaurado nada."

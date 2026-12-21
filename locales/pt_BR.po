@@ -8592,3 +8592,6 @@ msgstr "Chamado atrasado no tempo de solução"
 
 msgid "Ouvrir le ticket"
 msgstr "Abrir o chamado"
+
+msgid "Aucun champ sélectionné : rien n'a été restauré."
+msgstr "Nenhum campo selecionado: nada foi restaurado."

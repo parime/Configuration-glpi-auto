@@ -8665,3 +8665,6 @@ msgstr "Ticket in ritardo sul tempo di risoluzione"
 
 msgid "Ouvrir le ticket"
 msgstr "Apri il ticket"
+
+msgid "Aucun champ sélectionné : rien n'a été restauré."
+msgstr "Nessun campo selezionato: non è stato ripristinato nulla."

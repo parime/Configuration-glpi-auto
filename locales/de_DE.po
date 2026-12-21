@@ -8741,3 +8741,6 @@ msgstr "Ticket mit überschrittener Lösungszeit"
 
 msgid "Ouvrir le ticket"
 msgstr "Ticket öffnen"
+
+msgid "Aucun champ sélectionné : rien n'a été restauré."
+msgstr "Kein Feld ausgewählt: Es wurde nichts wiederhergestellt."
