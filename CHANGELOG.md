@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.40.0] - 2026-12-21
+
 ### Added
 
 - **Import CSV et Jira : technicien non attribué par GLPI signalé (#533).** Avec
