@@ -21,7 +21,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - un webhook du même nom déjà présent n'est jamais modifié.
 
   Les messages Teams (carte adaptative) et Mattermost (texte Markdown) suivent la documentation
-  officielle de ces outils ; le SIEM reçoit le JSON complet et signé de GLPI. Il faut le droit
+  officielle de ces outils ; le SIEM reçoit le JSON complet et signé de GLPI. Chaque valeur
+  du ticket (titre, statut, entité, priorité) est encodée en JSON : un titre de ticket ne peut ni
+  casser le message ni y ajouter de champ, et le lien vers le ticket ne contient que son numéro. Il faut le droit
   de modifier la configuration générale de GLPI.
 
 ### Changed

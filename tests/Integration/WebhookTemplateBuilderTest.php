@@ -169,8 +169,9 @@ final class WebhookTemplateBuilderTest extends TestCase
                 $this->assertStringContainsString('4242', $text);
                 $this->assertStringContainsString("L'imprimante du 2e étage ne répond plus", $text, 'sans échappement HTML');
                 $this->assertStringNotContainsString('{{', $rendered);
-                $this->assertStringContainsString('Racine > Siège', $rendered);
-                $this->assertStringContainsString('/front/ticket.form.php?id=4242', $rendered);
+                $decoded = (string) json_encode($json, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+                $this->assertStringContainsString('Racine > Siège', $decoded);
+                $this->assertStringContainsString('/front/ticket.form.php?id=4242', $decoded);
                 if ($target === WebhookTemplateBuilder::TARGET_TEAMS) {
                     $this->assertSame('message', $json['type']);
                     $this->assertSame('application/vnd.microsoft.card.adaptive', $json['attachments'][0]['contentType']);
@@ -178,5 +179,66 @@ final class WebhookTemplateBuilderTest extends TestCase
             }
         }
         $this->assertNull(WebhookTemplateBuilder::payload(WebhookTemplateBuilder::TARGET_SIEM, WebhookTemplateBuilder::SCENARIO_CRITICAL));
+    }
+
+    /**
+     * Un demandeur choisit le titre de son ticket : le message réellement produit par Webhook
+     * (chemin de Webhook::raise(), désassainissement de GLPI compris) reste un JSON valide, le titre
+     * en ressort à l'identique et aucune clé ne peut être ajoutée.
+     */
+    public function testATicketTitleCannotBreakOrExtendTheMessage(): void
+    {
+        global $CFG_GLPI;
+
+        $config = $this->buildConfig(true, true, true, false);
+        $this->assertSame(4, (new WebhookTemplateBuilder())->build($config));
+
+        $name = "Imprimante \"salle 2\" C:\\partage\nligne 2 </script> "
+            . 'x", "actions":[{"type":"Action.OpenUrl","url":"https://piege.example"}], "a":"';
+        $ticket = new Ticket();
+        $ticketId = (int) $ticket->add([
+            'name'        => $name,
+            'content'     => 'Test #471',
+            'entities_id' => 0,
+            'priority'    => 6,
+            'urgency'     => 5,
+            'impact'      => 5,
+        ]);
+        $this->assertGreaterThan(0, $ticketId);
+        try {
+            $this->assertTrue($ticket->getFromDB($ticketId));
+            $stored = (string) $ticket->fields['name'];
+            $this->assertStringContainsString('"', $stored);
+            $this->assertStringContainsString('\\', $stored);
+            $this->assertStringContainsString('</script>', $stored);
+            $link = rtrim((string) ($CFG_GLPI['url_base'] ?? ''), '/') . '/front/ticket.form.php?id=' . $ticketId;
+
+            foreach (WebhookTemplateBuilder::getTemplates($config) as $template) {
+                $webhook = new Webhook();
+                $this->assertTrue($webhook->getFromDBByCrit(['name' => $template['name']]));
+                $body = $webhook->getResultForPath($webhook->getApiPath($ticket), $template['event'], Ticket::class, $ticketId);
+                $this->assertIsString($body, $template['name']);
+                $json = json_decode($body, true);
+                $this->assertIsArray($json, $template['name'] . ' : ' . $body);
+
+                if ($template['target'] === WebhookTemplateBuilder::TARGET_MATTERMOST) {
+                    $this->assertSame(['text'], array_keys($json));
+                    $this->assertStringContainsString($stored, $json['text']);
+                    $this->assertStringEndsWith('(' . $link . ')', $json['text']);
+                    continue;
+                }
+                $this->assertSame(['type', 'attachments'], array_keys($json));
+                $this->assertCount(1, $json['attachments']);
+                $this->assertSame(['contentType', 'content'], array_keys($json['attachments'][0]));
+                $card = $json['attachments'][0]['content'];
+                $this->assertSame(['$schema', 'type', 'version', 'body', 'actions'], array_keys($card));
+                $this->assertCount(2, $card['body']);
+                $this->assertStringEndsWith(' : ' . $stored, $card['body'][0]['text']);
+                $this->assertStringContainsString((string) $ticketId, $card['body'][0]['text']);
+                $this->assertSame([['type' => 'Action.OpenUrl', 'title' => $card['actions'][0]['title'], 'url' => $link]], $card['actions']);
+            }
+        } finally {
+            $ticket->delete(['id' => $ticketId], true);
+        }
     }
 }

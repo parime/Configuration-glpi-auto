@@ -220,8 +220,10 @@ class WebhookTemplateBuilder
     /**
      * Charge utile (gabarit Twig de GLPI) ; null pour le SIEM, qui reçoit le JSON complet de GLPI.
      *
-     * Les jetons `@@...@@` sont remplacés après json_encode() par des expressions Twig, pour que
-     * leurs guillemets simples ne soient pas échappés. `|raw` : la sortie est du JSON, pas du HTML.
+     * Les jetons `@@...@@` sont remplacés après json_encode() : chaque chaîne qui en contient devient
+     * une expression Twig encodée en JSON (filtre json_encode, autorisé par le bac à sable des
+     * webhooks, TemplateManager::getSecurityPolicy() de GLPI 11 et 12). `|raw` : la sortie est du
+     * JSON, pas du HTML.
      */
     public static function payload(string $target, string $scenario): ?string
     {
@@ -276,15 +278,55 @@ class WebhookTemplateBuilder
             ];
         }
 
-        $json = json_encode($body, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+        $json = (string) json_encode($body, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
 
-        return strtr((string) $json, [
-            '@@ID@@'       => '{{ item.id }}',
-            '@@NAME@@'     => '{{ item.name|raw }}',
-            '@@PRIORITY@@' => '{{ ' . self::priorityMap() . '[item.priority]|default(item.priority)|raw }}',
-            '@@STATUS@@'   => '{{ item.status.name|raw }}',
-            '@@ENTITY@@'   => '{{ item.entity.completename|raw }}',
-        ]);
+        // Chaque chaîne JSON qui contient un jeton devient UNE expression Twig, guillemets compris,
+        // encodée par le filtre json_encode : un titre de ticket ne peut ni fermer la chaîne, ni
+        // ajouter de clé (guillemet, barre oblique inverse, retour à la ligne, caractère de contrôle).
+        return (string) preg_replace_callback(
+            '/"((?:[^"\\\\]|\\\\.)*)"/u',
+            static function (array $match): string {
+                if (!str_contains($match[1], '@@')) {
+                    return $match[0];
+                }
+                $text = (string) json_decode($match[0]);
+                $parts = preg_split('/(@@[A-Z]+@@)/', $text, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY) ?: [];
+                $expression = array_map(
+                    static fn (string $part): string => self::tokenExpression($part) ?? self::twigString($part),
+                    $parts
+                );
+
+                return '{{ (' . implode(' ~ ', $expression) . ')|json_encode|raw }}';
+            },
+            $json
+        );
+    }
+
+    /**
+     * Expression Twig d'un jeton, null pour un texte fixe.
+     *
+     * Webhook::getWebhookBody() (GLPI 11 et 12) remplace chaque `"` des données de l'API par `\"`
+     * avant le rendu : `replace` le défait, pour que json_encode reçoive le texte d'origine.
+     * L'identifiant passe par `abs` : le lien vers le ticket ne contient qu'un nombre.
+     */
+    private static function tokenExpression(string $part): ?string
+    {
+        $raw = static fn (string $value): string => '(' . $value . "|replace({'\\\\\"': '\"'}))";
+
+        return match ($part) {
+            '@@ID@@'       => '(item.id|abs)',
+            '@@NAME@@'     => $raw('item.name'),
+            '@@STATUS@@'   => $raw('item.status.name'),
+            '@@ENTITY@@'   => $raw('item.entity.completename'),
+            '@@PRIORITY@@' => '(' . self::priorityMap() . '[item.priority]|default(item.priority))',
+            default        => null,
+        };
+    }
+
+    /** Littéral Twig entre guillemets simples. */
+    private static function twigString(string $text): string
+    {
+        return "'" . strtr($text, ['\\' => '\\\\', "'" => "\\'"]) . "'";
     }
 
     /** Libellés des priorités en littéral Twig ({1: '...', ...}), dans la langue de l'administrateur. */
@@ -292,8 +334,7 @@ class WebhookTemplateBuilder
     {
         $pairs = [];
         foreach (range(1, 6) as $priority) {
-            $label = str_replace(['\\', "'", '"'], ['', "\\'", ''], (string) CommonITILObject::getPriorityName($priority));
-            $pairs[] = $priority . ": '" . $label . "'";
+            $pairs[] = $priority . ': ' . self::twigString((string) CommonITILObject::getPriorityName($priority));
         }
 
         return '{' . implode(', ', $pairs) . '}';
