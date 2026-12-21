@@ -73,19 +73,34 @@ final class AuditReportCronTest extends TestCase
         $this->assertNotSame('', AuditReportCron::cronInfo(AuditReportCron::TASK_NAME)['description']);
     }
 
-    public function testNothingIsSentWhileNotificationsAreOff(): void
+    /**
+     * Notifications coupées : GLPI accepte l'événement sans mettre de courriel en file ; l'état du
+     * rapport est tout de même gardé pour la comparaison suivante. La tâche planifiée, sans
+     * l'option « seulement si changement », émet le rapport à chaque passage.
+     */
+    public function testWithNotificationsOffNoMailIsQueuedAndTheTaskStillRuns(): void
     {
-        global $CFG_GLPI;
+        global $CFG_GLPI, $DB;
 
         $CFG_GLPI['use_notifications'] = 0;
-        $before = (string) Config::getConfig()->fields['audit_report_state'];
+        $config = Config::getConfig();
+        $onlyOnChange = (int) ($config->fields['audit_report_only_on_change'] ?? 0);
+        try {
+            $DB->update(Config::getTable(), ['audit_report_only_on_change' => 0], ['id' => $config->getID()]);
+            $this->assertTrue(AuditReportCron::run(false));
+            $this->assertSame(0, countElementsInTable(QueuedNotification::getTable(), [
+                'id'       => ['>', $this->lastQueued],
+                'itemtype' => Config::class,
+            ]));
+            $state = json_decode((string) Config::getConfig()->fields['audit_report_state'], true);
+            $this->assertIsArray($state);
 
-        $this->assertFalse(AuditReportCron::run(true));
-        $this->assertSame($before, (string) Config::getConfig()->fields['audit_report_state']);
-
-        $task = new CronTask();
-        $this->assertTrue($task->getFromDBbyName(AuditReportCron::class, AuditReportCron::TASK_NAME));
-        $this->assertSame(0, AuditReportCron::cronAuditreport($task));
+            $task = new CronTask();
+            $this->assertTrue($task->getFromDBbyName(AuditReportCron::class, AuditReportCron::TASK_NAME));
+            $this->assertSame(1, AuditReportCron::cronAuditreport($task));
+        } finally {
+            $DB->update(Config::getTable(), ['audit_report_only_on_change' => $onlyOnChange], ['id' => $config->getID()]);
+        }
     }
 
     public function testTheReportIsQueuedAndItsStateKeptForTheNextComparison(): void

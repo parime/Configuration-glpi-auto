@@ -52,8 +52,9 @@ final class SatisfactionSurveyBuilderTest extends TestCase
             . '`number` int NOT NULL DEFAULT 0, `default_value` int NOT NULL DEFAULT 0');
         $this->activatePluginStub('satisfaction');
 
-        $this->assertSame(1, (new SatisfactionSurveyBuilder())->build($this->buildConfig(true)));
-        $this->assertSame(1, (new SatisfactionSurveyBuilder())->build($this->buildConfig(true)));
+        $first = (new SatisfactionSurveyBuilder())->build($this->buildConfig(true));
+        $again = (new SatisfactionSurveyBuilder())->build($this->buildConfig(true));
+        $this->assertSame([1, 1], [$first, $again]);
 
         $surveys = iterator_to_array($DB->request(['FROM' => 'glpi_plugin_satisfaction_surveys']));
         $this->assertCount(1, $surveys, 'assistant rejoué : pas de seconde enquête');
@@ -64,8 +65,8 @@ final class SatisfactionSurveyBuilderTest extends TestCase
             'WHERE' => ['plugin_satisfaction_surveys_id' => (int) $survey['id']],
             'ORDER' => 'id',
         ]));
-        $this->assertSame(['note', 'yesno', 'textarea'], array_values(array_column($questions, 'type')));
-        $this->assertSame([5, 1, 2], array_map('intval', array_values(array_column($questions, 'number'))));
+        $this->assertSame(['note', 'yesno', 'textarea'], array_column($questions, 'type'));
+        $this->assertSame([5, 1, 2], array_map('intval', array_column($questions, 'number')));
     }
 
     private function buildConfig(bool $enabled): Config

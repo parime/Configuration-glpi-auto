@@ -302,17 +302,17 @@ final class BlueprintDriftTest extends TestCase
         }
         $stateId = (int) $state->getID();
         try {
-            $this->assertTrue($config->update([
-                'id'                  => $config->getID(),
+            // Écrit tel quel (le formulaire attend des listes, pas du JSON) et relu par le contrôle.
+            $DB->update(Config::getTable(), [
                 'state_enabled'       => 1,
                 'state_names'         => json_encode([$name]),
                 'audit_drift_objects' => json_encode(['states']),
-            ]));
-            $check = new BlueprintDriftCheck();
-            $this->assertSame([], $check->analyze(), 'statut présent : aucun écart');
+            ], ['id' => $config->getID()]);
+            $this->assertSame(['states'], Config::getConfig()->getDriftObjects());
+            $this->assertSame([], (new BlueprintDriftCheck())->analyze(), 'statut présent : aucun écart');
 
             $DB->update(State::getTable(), ['name' => $name . ' (PHPUnit)'], ['id' => $stateId]);
-            $findings = $check->analyze();
+            $findings = (new BlueprintDriftCheck())->analyze();
             $this->assertCount(1, $findings);
             $this->assertSame('blueprint_drift', $findings[0]->checkKey);
             $this->assertStringContainsString('1', $findings[0]->description);
@@ -323,7 +323,7 @@ final class BlueprintDriftTest extends TestCase
             if ($createdId > 0) {
                 $state->delete(['id' => $createdId], true);
             }
-            $config->update(['id' => $config->getID()] + $saved);
+            $DB->update(Config::getTable(), $saved, ['id' => $config->getID()]);
         }
     }
 }

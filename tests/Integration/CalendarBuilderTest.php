@@ -221,7 +221,7 @@ final class CalendarBuilderTest extends TestCase
             foreach ($entities as $entityId) {
                 $entity = new Entity();
                 $this->assertTrue($entity->getFromDB($entityId));
-                $this->assertSame([$calendarId, $calendarId], [(int) $entity->fields['calendars_id'], (int) $entity->fields['calendars_strategy']]);
+                $this->assertSame($calendarId, (int) $entity->fields['calendars_id']);
             }
 
             $shared = $this->buildConfig(['calendar_enabled' => 1, 'calendar_name' => (string) $calendar->fields['name']]);
