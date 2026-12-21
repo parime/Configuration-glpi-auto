@@ -8169,6 +8169,697 @@ msgstr[1] ""
 "%d diferencias detectadas (SLA, calendario, categorías, estados o reglas "
 "modificados a mano)."
 
+msgid "Accessoires"
+msgstr "Accesorios"
+
+msgid ""
+"Accéder au réseau de l'entreprise depuis l'extérieur, pour vous, un collègue "
+"ou un prestataire. Votre responsable approuve la demande."
+msgstr ""
+"Acceder a la red de la empresa desde el exterior, para usted, un compañero o "
+"un proveedor. Su responsable aprueba la solicitud."
+
+msgid "Adresse MAC (si connue)"
+msgstr "Dirección MAC (si se conoce)"
+
+msgid "Adresse e-mail du prestataire"
+msgstr "Correo electrónico del proveedor"
+
+msgid "Adresse souhaitée"
+msgstr "Dirección deseada"
+
+msgid "Appareil actuel à remplacer"
+msgstr "Dispositivo actual a sustituir"
+
+msgid ""
+"Appareil perdu ou volé : signalez-le aussi via « Signaler un e-mail suspect "
+"ou un incident de sécurité », la ligne et les données doivent être bloquées."
+msgstr ""
+"Dispositivo perdido o robado: notifíquelo también mediante «Notificar un "
+"correo sospechoso o un incidente de seguridad»; la línea y los datos deben "
+"bloquearse."
+
+msgid "Appareil à connecter"
+msgstr "Dispositivo a conectar"
+
+msgid "Ce qui vous fait penser qu'il est connu d'un tiers"
+msgstr "Qué le hace pensar que un tercero lo conoce"
+
+msgid ""
+"Choisissez-le parmi vos équipements ; s'il n'y figure pas, décrivez-le dans "
+"les précisions."
+msgstr "Elíjalo entre sus equipos; si no aparece, descríbalo en los detalles."
+
+msgid ""
+"Choisissez-le parmi vos équipements ; sans réponse, le support retient votre "
+"poste principal."
+msgstr ""
+"Elíjalo entre sus equipos; sin respuesta, el soporte toma su puesto "
+"principal."
+
+msgid "Comment reproduire le problème ?"
+msgstr "¿Cómo reproducir el problema?"
+
+msgid "Comment vous remettre le nouveau mot de passe ?"
+msgstr "¿Cómo entregarle la nueva contraseña?"
+
+msgid "Compte à désactiver"
+msgstr "Cuenta a desactivar"
+
+msgid "Comptez deux à trois semaines pour la commande et la préparation."
+msgstr "Cuente con dos o tres semanas para el pedido y la preparación."
+
+msgid ""
+"Connecter un collaborateur, un visiteur ou un équipement au réseau sans fil."
+msgstr "Conectar a un empleado, un visitante o un equipo a la red inalámbrica."
+
+msgid "Conserver le numéro actuel ?"
+msgstr "¿Conservar el número actual?"
+
+msgid ""
+"Créer un compte nominatif, un compte pour un intervenant externe, un compte "
+"de service ou un compte partagé. Votre responsable approuve la demande ; "
+"pour l'arrivée complète d'une personne (poste, matériel, accès), utilisez "
+"« Arrivée d'un nouveau collaborateur »."
+msgstr ""
+"Crear una cuenta nominativa, una cuenta para un externo, una cuenta de "
+"servicio o una cuenta compartida. Su responsable aprueba la solicitud; para "
+"la llegada completa de una persona (puesto, material, accesos), use «Llegada "
+"de un nuevo empleado»."
+
+msgid "Date d'expiration"
+msgstr "Fecha de vencimiento"
+
+msgid "Date de retour prévue"
+msgstr "Fecha prevista de regreso"
+
+msgid "Depuis quand ?"
+msgstr "¿Desde cuándo?"
+
+msgid "Depuis quel appareil ?"
+msgstr "¿Desde qué dispositivo?"
+
+msgid "Des personnes extérieures à l'entreprise y participeront-elles ?"
+msgstr "¿Participarán personas externas a la empresa?"
+
+msgid "Données à transférer depuis l'ancien poste ?"
+msgstr "¿Datos que transferir desde el puesto antiguo?"
+
+msgid ""
+"Désactiver ou suspendre un compte : fin de mission, longue absence ou "
+"urgence de sécurité. Pour un départ complet (matériel, messagerie, "
+"fichiers), utilisez « Départ d'un collaborateur »."
+msgstr ""
+"Desactivar o suspender una cuenta: fin de misión, ausencia prolongada o "
+"urgencia de seguridad. Para una salida completa (material, correo, "
+"archivos), use «Salida de un empleado»."
+
+msgid ""
+"Faire installer, mettre à jour ou désinstaller un logiciel sur votre poste."
+msgstr "Instalar, actualizar o desinstalar un programa en su puesto."
+
+msgid "Il répond des usages du compte et de la revue de ses droits."
+msgstr "Responde del uso de la cuenta y de la revisión de sus derechos."
+
+msgid ""
+"Il suit le ticket et confirme la demande si le support le juge nécessaire."
+msgstr ""
+"Sigue el ticket y confirma la solicitud si el soporte lo considera necesario."
+
+msgid "Il valide les ajouts et retraits de membres."
+msgstr "Valida las altas y bajas de miembros."
+
+msgid "L'accès est limité à ce qui est demandé."
+msgstr "El acceso se limita a lo solicitado."
+
+msgid "La licence n'est commandée qu'après son approbation dans le ticket."
+msgstr "La licencia solo se pide tras su aprobación en el ticket."
+
+msgid "La liste reçoit-elle des messages de l'extérieur ?"
+msgstr "¿La lista recibe mensajes del exterior?"
+
+msgid ""
+"Le compte est désactivé dès réception ; signalez aussi l'incident via "
+"« Signaler un e-mail suspect ou un incident de sécurité »."
+msgstr ""
+"La cuenta se desactiva al recibir la solicitud; notifique también el "
+"incidente mediante «Notificar un correo sospechoso o un incidente de "
+"seguridad»."
+
+msgid "Le compte n'est créé qu'après son approbation dans le ticket."
+msgstr "La cuenta solo se crea tras su aprobación en el ticket."
+
+msgid "Le compte sera désactivé automatiquement à cette date."
+msgstr "La cuenta se desactivará automáticamente en esa fecha."
+
+msgid "Les informations de connexion lui seront envoyées par le support."
+msgstr "El soporte le enviará los datos de conexión."
+
+msgid "Les membres peuvent-ils envoyer au nom de la boîte ?"
+msgstr "¿Pueden los miembros enviar en nombre del buzón?"
+
+msgid "Les étapes, dans l'ordre, jusqu'à l'erreur."
+msgstr "Los pasos, en orden, hasta el error."
+
+msgid "Licence"
+msgstr "Licencia"
+
+msgid "Membres (noms ou adresses)"
+msgstr "Miembros (nombres o direcciones)"
+
+msgid "Mot de passe de quoi ?"
+msgstr "¿Contraseña de qué?"
+
+msgid ""
+"Mot de passe oublié, expiré ou peut-être connu d'un tiers : obtenir un "
+"nouveau mot de passe."
+msgstr ""
+"Contraseña olvidada, caducada o quizá conocida por un tercero: obtener una "
+"nueva contraseña."
+
+msgid "Nom de l'espace, de l'équipe ou du projet"
+msgstr "Nombre del espacio, del equipo o del proyecto"
+
+msgid "Nom du logiciel et éditeur si vous le connaissez."
+msgstr "Nombre del programa y editor si lo conoce."
+
+msgid "Nom et société du prestataire"
+msgstr "Nombre y empresa del proveedor"
+
+msgid "Nom et société du visiteur"
+msgstr "Nombre y empresa del visitante"
+
+msgid "Nom souhaité du compte"
+msgstr "Nombre deseado de la cuenta"
+
+msgid "Nombre d'écrans"
+msgstr "Número de pantallas"
+
+msgid "Nombre de licences"
+msgstr "Número de licencias"
+
+msgid "Nombre de visiteurs"
+msgstr "Número de visitantes"
+
+msgid "Numéro de téléphone"
+msgstr "Número de teléfono"
+
+msgid ""
+"Obtenir une licence nouvelle ou supplémentaire, ou renouveler une licence "
+"qui expire. Votre responsable approuve l'achat."
+msgstr ""
+"Obtener una licencia nueva o adicional, o renovar una licencia que caduca. "
+"Su responsable aprueba la compra."
+
+msgid "Pays concernés"
+msgstr "Países afectados"
+
+msgid "Poste auquel connecter l'écran"
+msgstr "Puesto al que conectar la pantalla"
+
+msgid "Poste ou appareil concerné"
+msgstr "Puesto o dispositivo afectado"
+
+msgid ""
+"Pour un collègue, le support vérifie son identité avant de lui communiquer "
+"le nouveau mot de passe."
+msgstr ""
+"Para un compañero, el soporte verifica su identidad antes de comunicarle la "
+"nueva contraseña."
+
+msgid "Pour un nouvel espace, la personne qui en sera responsable."
+msgstr "Para un espacio nuevo, la persona que será responsable."
+
+msgid "Pourquoi le remplacer ?"
+msgstr "¿Por qué sustituirlo?"
+
+msgid "Pourquoi un appareil non géré par l'entreprise ?"
+msgstr "¿Por qué un dispositivo no gestionado por la empresa?"
+
+msgid "Pourquoi un poste supplémentaire ?"
+msgstr "¿Por qué un puesto adicional?"
+
+msgid "Pourquoi un écran supplémentaire ?"
+msgstr "¿Por qué una pantalla adicional?"
+
+msgid "Quand ?"
+msgstr "¿Cuándo?"
+
+msgid "Quel changement ?"
+msgstr "¿Qué cambio?"
+
+msgid "Quels logiciels exigent un poste performant ?"
+msgstr "¿Qué programas exigen un puesto potente?"
+
+msgid "Qui, et quels documents partagerez-vous avec elles ?"
+msgstr "¿Quiénes, y qué documentos compartirá con ellas?"
+
+msgid "Recopiez-le tel quel, ou joignez une capture ci-dessous."
+msgstr "Cópielo tal cual o adjunte una captura más abajo."
+
+msgid ""
+"Rejoindre ou créer un espace d'équipe (documents partagés, canal de "
+"discussion), ou en retirer un accès. Le responsable de l'espace approuve la "
+"demande."
+msgstr ""
+"Unirse a un espacio de equipo o crearlo (documentos compartidos, canal de "
+"conversación), o retirar un acceso. El responsable del espacio aprueba la "
+"solicitud."
+
+msgid "Responsable de l'espace (approbateur)"
+msgstr "Responsable del espacio (aprobador)"
+
+msgid "Responsable de la boîte ou de la liste"
+msgstr "Responsable del buzón o de la lista"
+
+msgid "Responsable du compte"
+msgstr "Responsable de la cuenta"
+
+msgid "Responsable qui valide l'achat"
+msgstr "Responsable que aprueba la compra"
+
+msgid "Responsable qui valide la création"
+msgstr "Responsable que aprueba la creación"
+
+msgid "Réseau, serveur ou application à atteindre"
+msgstr "Red, servidor o aplicación a la que acceder"
+
+msgid ""
+"Sans espace ; la partie avant le @ suffit, par exemple « comptabilite »."
+msgstr ""
+"Sin espacios; basta la parte anterior a la @, por ejemplo «contabilidad»."
+
+msgid ""
+"Si une licence doit être achetée, le support vous orientera vers la demande "
+"de licence logicielle."
+msgstr ""
+"Si hay que comprar una licencia, el soporte le remitirá a la solicitud de "
+"licencia de software."
+
+msgid ""
+"Si vous l'avez saisi sur un site inconnu ou après un e-mail douteux, "
+"signalez aussi l'incident via « Signaler un e-mail suspect ou un incident de "
+"sécurité »."
+msgstr ""
+"Si la introdujo en un sitio desconocido o tras un correo dudoso, notifique "
+"también el incidente mediante «Notificar un correo sospechoso o un incidente "
+"de seguridad»."
+
+msgid "Site ou bâtiment"
+msgstr "Sitio o edificio"
+
+msgid ""
+"Six paires de chiffres ou de lettres de A à F, par exemple A1:B2:C3:D4:E5:F6."
+msgstr "Seis pares de cifras o letras de A a F, por ejemplo A1:B2:C3:D4:E5:F6."
+
+msgid "Société du prestataire"
+msgstr "Empresa del proveedor"
+
+msgid "Taille"
+msgstr "Tamaño"
+
+msgid "Taille ou modèle souhaité"
+msgstr "Tamaño o modelo deseado"
+
+msgid "Type de compte"
+msgstr "Tipo de cuenta"
+
+msgid ""
+"Un accès depuis un appareil non géré est soumis à des règles particulières "
+"(antivirus, mises à jour, données)."
+msgstr ""
+"El acceso desde un dispositivo no gestionado está sujeto a reglas "
+"particulares (antivirus, actualizaciones, datos)."
+
+msgid ""
+"Un compte partagé ne permet pas de savoir qui a fait quoi : expliquez "
+"pourquoi un compte nominatif ne convient pas."
+msgstr ""
+"Una cuenta compartida no permite saber quién hizo qué: explique por qué una "
+"cuenta nominativa no sirve."
+
+msgid ""
+"Un logiciel déjà disponible dans l'entreprise peut répondre au besoin : le "
+"support vous le proposera."
+msgstr ""
+"Un programa ya disponible en la empresa puede cubrir la necesidad: el "
+"soporte se lo propondrá."
+
+msgid "Un logiciel plante, affiche une erreur ou donne un résultat faux."
+msgstr "Un programa se bloquea, muestra un error o da un resultado erróneo."
+
+msgid ""
+"Un premier poste, le remplacement d'un poste existant ou un poste "
+"supplémentaire. Votre responsable approuve la demande."
+msgstr ""
+"Un primer puesto, la sustitución de un puesto existente o un puesto "
+"adicional. Su responsable aprueba la solicitud."
+
+msgid ""
+"Un premier écran, un écran supplémentaire ou le remplacement d'un écran "
+"défectueux."
+msgstr ""
+"Una primera pantalla, una pantalla adicional o la sustitución de una "
+"pantalla defectuosa."
+
+msgid ""
+"Un smartphone, un téléphone simple ou une ligne seule, en premier équipement "
+"ou en remplacement. Votre responsable approuve la demande."
+msgstr ""
+"Un smartphone, un teléfono sencillo o solo una línea, como primer equipo o "
+"como sustitución. Su responsable aprueba la solicitud."
+
+msgid ""
+"Une boîte mail nominative, un alias, une boîte partagée pour une équipe ou "
+"une liste de diffusion."
+msgstr ""
+"Un buzón nominativo, un alias, un buzón compartido para un equipo o una "
+"lista de distribución."
+
+msgid "Usage du compte"
+msgstr "Uso de la cuenta"
+
+msgid "Usages prévus"
+msgstr "Usos previstos"
+
+msgid "Version souhaitée (si connue)"
+msgstr "Versión deseada (si se conoce)"
+
+msgid "À quoi servira ce logiciel ?"
+msgstr "¿Para qué servirá este programa?"
+
+msgid "Écran à remplacer"
+msgstr "Pantalla a sustituir"
+
+msgid "Équipement (type, marque, modèle)"
+msgstr "Equipo (tipo, marca, modelo)"
+
+msgid "Vérifier les nouvelles versions sur GitHub"
+msgstr "Buscar nuevas versiones en GitHub"
+
+msgid ""
+"Lit la dernière version publiée sur GitHub au plus toutes les 12 heures, "
+"sans envoyer aucune information sur ce GLPI. À désactiver sur un serveur "
+"sans accès à Internet."
+msgstr ""
+"Lee la última versión publicada en GitHub como máximo cada 12 horas, sin "
+"enviar ninguna información sobre este GLPI. Desactívelo en un servidor sin "
+"acceso a Internet."
+
+msgid "la vérification est désactivée dans les réglages ci-dessous"
+msgstr "la verificación está desactivada en los ajustes de abajo"
+
+msgid ""
+"GitHub est injoignable depuis le serveur GLPI (pas d'accès à Internet, proxy "
+"ou pare-feu)"
+msgstr ""
+"No se puede acceder a GitHub desde el servidor GLPI (sin acceso a Internet, "
+"proxy o cortafuegos)"
+
+msgid ""
+"la limite de requêtes de GitHub est atteinte, un nouvel essai sera fait "
+"d'ici une heure"
+msgstr ""
+"se ha alcanzado el límite de solicitudes de GitHub, se hará un nuevo intento "
+"dentro de una hora"
+
+msgid "GitHub n'a pas répondu dans les 3 secondes"
+msgstr "GitHub no respondió en 3 segundos"
+
+msgid "aucune version n'est encore publiée sur GitHub"
+msgstr "todavía no hay ninguna versión publicada en GitHub"
+
+msgid "la réponse de GitHub est illisible"
+msgstr "no se pudo leer la respuesta de GitHub"
+
+#, php-format
+msgid "Mise à jour disponible : %s"
+msgstr "Actualización disponible: %s"
+
+msgid "Télécharger l'archive"
+msgstr "Descargar el archivo"
+
+#, php-format
+msgid "La dernière vérification a échoué : %s."
+msgstr "La última verificación falló: %s."
+
+#, php-format
+msgid "Résultat de la dernière vérification réussie (%s) affiché."
+msgstr "Se muestra el resultado de la última verificación correcta (%s)."
+
+#, php-format
+msgid "Raison : %s."
+msgstr "Motivo: %s."
+
+#, php-format
+msgid "Dernière vérification réussie : %s."
+msgstr "Última verificación correcta: %s."
+
+msgid "Aucune vérification réussie pour l'instant."
+msgstr "Todavía no hay ninguna verificación correcta."
+
+msgid "Voir les versions sur GitHub"
+msgstr "Ver las versiones en GitHub"
+
+#, php-format
+msgid ""
+"Dernière vérification : %s (nouvelle vérification toutes les 12 heures)."
+msgstr "Última verificación: %s (se verifica de nuevo cada 12 horas)."
+
+msgid "Vérification des nouvelles versions enregistrée."
+msgstr "Comprobación de nuevas versiones guardada."
+
+msgid "Analyse continue de l'audit et rapport périodique."
+msgstr "Análisis continuo de la auditoría e informe periódico."
+
+#, php-format
+msgid "%1$s : technicien « %2$s » non attribué par GLPI : %3$s"
+msgstr "%1$s: técnico «%2$s» no asignado por GLPI: %3$s"
+
+msgid "écarté à la création du ticket (règle métier ou réglage de GLPI)"
+msgstr "descartado al crear el ticket (regla de negocio o ajuste de GLPI)"
+
+msgid ""
+"reconnu, mais sans droit d'attribution dans l'entité (droit « Être en "
+"charge » du profil)"
+msgstr ""
+"reconocido, pero sin derecho de asignación en la entidad (derecho «Estar a "
+"cargo» del perfil)"
+
+msgid ""
+"Reconnus, mais sans droit d'attribution dans l'entité (droit « Être en "
+"charge » du profil) : GLPI ne les attribuera pas et le ticket sera importé "
+"sans technicien. Donnez-leur un profil de technicien dans l'entité avant "
+"l'import pour les garder :"
+msgstr ""
+"Reconocidos, pero sin derecho de asignación en la entidad (derecho «Estar a "
+"cargo» del perfil): GLPI no los asignará y el ticket se importará sin "
+"técnico. Asígneles un perfil de técnico en la entidad antes de la "
+"importación para conservarlos:"
+
+#, php-format
+msgid "%d technicien(s) non attribué(s)"
+msgstr "%d técnico(s) no asignado(s)"
+
+msgid ""
+"Préparer des webhooks d'alerte (Teams, Mattermost, SIEM), créés désactivés"
+msgstr ""
+"Preparar webhooks de alerta (Teams, Mattermost, SIEM), creados desactivados"
+
+msgid ""
+"Rien n'est envoyé à l'extérieur : chaque webhook est créé désactivé, avec "
+"une adresse d'exemple. Dans Configuration > Webhooks, collez l'adresse "
+"fournie par l'outil de destination, puis activez le webhook. GLPI génère et "
+"chiffre lui-même la clé de signature. Un webhook du même nom déjà présent "
+"n'est jamais modifié."
+msgstr ""
+"No se envía nada al exterior: cada webhook se crea desactivado, con una "
+"dirección de ejemplo. En Configuración > Webhooks, pegue la dirección "
+"proporcionada por la herramienta de destino y active el webhook. GLPI genera "
+"y cifra él mismo la clave de firma. Un webhook existente con el mismo nombre "
+"nunca se modifica."
+
+msgid ""
+"Il faut le droit de modifier la configuration générale de GLPI pour créer "
+"des webhooks."
+msgstr ""
+"Necesita el derecho de modificar la configuración general de GLPI para crear "
+"webhooks."
+
+msgid "Destinataires à préparer :"
+msgstr "Destinatarios que preparar:"
+
+msgid "Deux webhooks par destinataire, filtrés sur les tickets :"
+msgstr "Dos webhooks por destinatario, filtrados sobre los tickets:"
+
+#, php-format
+msgid ""
+"%d modèle(s) de webhook prêt(s), désactivé(s) : renseignez leur adresse dans "
+"Configuration > Webhooks avant de les activer."
+msgstr ""
+"%d plantilla(s) de webhook lista(s), desactivada(s): indique su dirección en "
+"Configuración > Webhooks antes de activarlas."
+
+msgid "Microsoft Teams (application Workflows)"
+msgstr "Microsoft Teams (aplicación Workflows)"
+
+msgid "Mattermost (webhook entrant)"
+msgstr "Mattermost (webhook entrante)"
+
+msgid "SIEM ou collecteur de journaux (JSON signé de GLPI)"
+msgstr "SIEM o recolector de registros (JSON firmado de GLPI)"
+
+msgid "Nouveau ticket de priorité très haute ou majeure"
+msgstr "Nuevo ticket de prioridad muy alta o mayor"
+
+msgid "Ticket modifié alors que son temps de résolution est dépassé"
+msgstr "Ticket modificado cuando su tiempo de resolución está superado"
+
+#, php-format
+msgid "%s : nouveau ticket critique"
+msgstr "%s: nuevo ticket crítico"
+
+#, php-format
+msgid "%s : ticket en retard sur le temps de résolution"
+msgstr "%s: ticket con el tiempo de resolución superado"
+
+msgid ""
+"Dans Teams, ajoutez au canal le flux Workflows « Send webhook alerts to a "
+"channel » et collez ici l'adresse qu'il fournit."
+msgstr ""
+"En Teams, añada al canal el flujo de Workflows «Send webhook alerts to a "
+"channel» y pegue aquí la dirección que proporciona."
+
+msgid ""
+"Dans Mattermost, créez un webhook entrant (Intégrations > Webhooks entrants) "
+"et collez ici son adresse."
+msgstr ""
+"En Mattermost, cree un webhook entrante (Integraciones > Webhooks entrantes) "
+"y pegue aquí su dirección."
+
+msgid ""
+"Collez ici l'adresse de réception HTTPS de votre SIEM. Il peut vérifier l'en-"
+"tête X-GLPI-signature avec le secret de l'onglet Sécurité."
+msgstr ""
+"Pegue aquí la dirección HTTPS de recepción de su SIEM. Puede verificar la "
+"cabecera X-GLPI-signature con el secreto de la pestaña Seguridad."
+
+msgid ""
+"Modèle créé désactivé par Configuration GLPI Auto : rien n'est envoyé tant "
+"que vous ne remplacez pas l'adresse d'exemple et n'activez pas le webhook."
+msgstr ""
+"Plantilla creada desactivada por Configuration GLPI Auto: no se envía nada "
+"mientras no sustituya la dirección de ejemplo y active el webhook."
+
+msgid "Ticket critique"
+msgstr "Ticket crítico"
+
+msgid "Ticket en retard sur le temps de résolution"
+msgstr "Ticket con el tiempo de resolución superado"
+
+msgid "Ouvrir le ticket"
+msgstr "Abrir el ticket"
+
+msgid "Le plugin Configuration GLPI Auto n'est pas activé."
+msgstr "El plugin Configuration GLPI Auto no está activado."
+
+msgid "Exporter la configuration actuelle en Blueprint JSON"
+msgstr "Exportar la configuración actual como Blueprint JSON"
+
+msgid "Fichier à écrire (sortie standard par défaut)"
+msgstr "Archivo que escribir (salida estándar por defecto)"
+
+msgid "Nom du Blueprint"
+msgstr "Nombre del Blueprint"
+
+msgid "Champs à exporter, séparés par des virgules (tous par défaut)"
+msgstr "Campos que exportar, separados por comas (todos por defecto)"
+
+msgid "Remplacer le fichier s'il existe déjà"
+msgstr "Reemplazar el archivo si ya existe"
+
+#, php-format
+msgid "Le fichier %s existe déjà : ajoutez --force pour le remplacer."
+msgstr "El archivo %s ya existe: añada --force para reemplazarlo."
+
+#, php-format
+msgid "Impossible d'écrire le fichier %s."
+msgstr "No se puede escribir el archivo %s."
+
+#, php-format
+msgid "Blueprint exporté dans %1$s (%2$d champs)."
+msgstr "Blueprint exportado a %1$s (%2$d campos)."
+
+msgid "Appliquer un Blueprint JSON à la configuration (simulation par défaut)"
+msgstr "Aplicar un Blueprint JSON a la configuración (simulación por defecto)"
+
+msgid "Écrire réellement la configuration (sans cette option : simulation)"
+msgstr "Escribir realmente la configuración (sin esta opción: simulación)"
+
+msgid "Champs à appliquer, séparés par des virgules (tous par défaut)"
+msgstr "Campos que aplicar, separados por comas (todos por defecto)"
+
+msgid "Format de sortie : text ou json"
+msgstr "Formato de salida: text o json"
+
+#, php-format
+msgid "Impossible de lire le fichier %s."
+msgstr "No se puede leer el archivo %s."
+
+msgid "La configuration n'a pas pu être mise à jour."
+msgstr "No se pudo actualizar la configuración."
+
+msgid "Aucun écart : la configuration correspond déjà au Blueprint."
+msgstr "Ninguna diferencia: la configuración ya corresponde al Blueprint."
+
+msgid "Champ"
+msgstr "Campo"
+
+msgid "Valeur du Blueprint"
+msgstr "Valor del Blueprint"
+
+#, php-format
+msgid ""
+"%d champ(s) mis à jour. L'état précédent est sauvegardé dans l'historique ; "
+"déployez ensuite depuis la page « Déployer » du plugin."
+msgstr ""
+"%d campo(s) actualizado(s). El estado anterior se guarda en el historial; "
+"despliegue después desde la página «Desplegar» del plugin."
+
+#, php-format
+msgid ""
+"Simulation : %d champ(s) seraient modifiés. Relancez avec --write pour "
+"appliquer."
+msgstr ""
+"Simulación: se modificarían %d campo(s). Vuelva a ejecutar con --write para "
+"aplicar."
+
+msgid "Lancer l'audit de configuration (lecture seule)"
+msgstr "Ejecutar la auditoría de configuración (solo lectura)"
+
+msgid ""
+"Code de sortie 1 dès un constat de cette gravité : none, info, warning ou "
+"critical"
+msgstr ""
+"Código de salida 1 en cuanto un hallazgo tenga esta gravedad: none, info, "
+"warning o critical"
+
+msgid "Aucun constat : la configuration respecte toutes les vérifications."
+msgstr "Ningún hallazgo: la configuración supera todas las comprobaciones."
+
+msgid "Vérification"
+msgstr "Comprobación"
+
+#, php-format
+msgid ""
+"%1$d constat(s) : %2$d critique(s), %3$d avertissement(s), %4$d "
+"information(s)."
+msgstr ""
+"%1$d hallazgo(s): %2$d crítico(s), %3$d advertencia(s), %4$d información(es)."
+
+msgid "Aucun champ sélectionné : rien n'a été restauré."
+msgstr "Ningún campo seleccionado: no se ha restaurado nada."
+
 #~ msgid "Blueprint appliqué. Vérifiez chaque étape avant de valider."
 #~ msgstr "Blueprint aplicado. Revise cada paso antes de confirmar."
 
@@ -8245,437 +8936,3 @@ msgstr[1] ""
 
 #~ msgid "Numéro d'inventaire ou nom du poste actuel"
 #~ msgstr "Número de inventario o nombre del puesto actual"
-
-msgid "Accessoires"
-msgstr "Accesorios"
-
-msgid "Accéder au réseau de l'entreprise depuis l'extérieur, pour vous, un collègue ou un prestataire. Votre responsable approuve la demande."
-msgstr "Acceder a la red de la empresa desde el exterior, para usted, un compañero o un proveedor. Su responsable aprueba la solicitud."
-
-msgid "Adresse MAC (si connue)"
-msgstr "Dirección MAC (si se conoce)"
-
-msgid "Adresse e-mail du prestataire"
-msgstr "Correo electrónico del proveedor"
-
-msgid "Adresse souhaitée"
-msgstr "Dirección deseada"
-
-msgid "Appareil actuel à remplacer"
-msgstr "Dispositivo actual a sustituir"
-
-msgid "Appareil perdu ou volé : signalez-le aussi via « Signaler un e-mail suspect ou un incident de sécurité », la ligne et les données doivent être bloquées."
-msgstr "Dispositivo perdido o robado: notifíquelo también mediante «Notificar un correo sospechoso o un incidente de seguridad»; la línea y los datos deben bloquearse."
-
-msgid "Appareil à connecter"
-msgstr "Dispositivo a conectar"
-
-msgid "Ce qui vous fait penser qu'il est connu d'un tiers"
-msgstr "Qué le hace pensar que un tercero lo conoce"
-
-msgid "Choisissez-le parmi vos équipements ; s'il n'y figure pas, décrivez-le dans les précisions."
-msgstr "Elíjalo entre sus equipos; si no aparece, descríbalo en los detalles."
-
-msgid "Choisissez-le parmi vos équipements ; sans réponse, le support retient votre poste principal."
-msgstr "Elíjalo entre sus equipos; sin respuesta, el soporte toma su puesto principal."
-
-msgid "Comment reproduire le problème ?"
-msgstr "¿Cómo reproducir el problema?"
-
-msgid "Comment vous remettre le nouveau mot de passe ?"
-msgstr "¿Cómo entregarle la nueva contraseña?"
-
-msgid "Compte à désactiver"
-msgstr "Cuenta a desactivar"
-
-msgid "Comptez deux à trois semaines pour la commande et la préparation."
-msgstr "Cuente con dos o tres semanas para el pedido y la preparación."
-
-msgid "Connecter un collaborateur, un visiteur ou un équipement au réseau sans fil."
-msgstr "Conectar a un empleado, un visitante o un equipo a la red inalámbrica."
-
-msgid "Conserver le numéro actuel ?"
-msgstr "¿Conservar el número actual?"
-
-msgid "Créer un compte nominatif, un compte pour un intervenant externe, un compte de service ou un compte partagé. Votre responsable approuve la demande ; pour l'arrivée complète d'une personne (poste, matériel, accès), utilisez « Arrivée d'un nouveau collaborateur »."
-msgstr "Crear una cuenta nominativa, una cuenta para un externo, una cuenta de servicio o una cuenta compartida. Su responsable aprueba la solicitud; para la llegada completa de una persona (puesto, material, accesos), use «Llegada de un nuevo empleado»."
-
-msgid "Date d'expiration"
-msgstr "Fecha de vencimiento"
-
-msgid "Date de retour prévue"
-msgstr "Fecha prevista de regreso"
-
-msgid "Depuis quand ?"
-msgstr "¿Desde cuándo?"
-
-msgid "Depuis quel appareil ?"
-msgstr "¿Desde qué dispositivo?"
-
-msgid "Des personnes extérieures à l'entreprise y participeront-elles ?"
-msgstr "¿Participarán personas externas a la empresa?"
-
-msgid "Données à transférer depuis l'ancien poste ?"
-msgstr "¿Datos que transferir desde el puesto antiguo?"
-
-msgid "Désactiver ou suspendre un compte : fin de mission, longue absence ou urgence de sécurité. Pour un départ complet (matériel, messagerie, fichiers), utilisez « Départ d'un collaborateur »."
-msgstr "Desactivar o suspender una cuenta: fin de misión, ausencia prolongada o urgencia de seguridad. Para una salida completa (material, correo, archivos), use «Salida de un empleado»."
-
-msgid "Faire installer, mettre à jour ou désinstaller un logiciel sur votre poste."
-msgstr "Instalar, actualizar o desinstalar un programa en su puesto."
-
-msgid "Il répond des usages du compte et de la revue de ses droits."
-msgstr "Responde del uso de la cuenta y de la revisión de sus derechos."
-
-msgid "Il suit le ticket et confirme la demande si le support le juge nécessaire."
-msgstr "Sigue el ticket y confirma la solicitud si el soporte lo considera necesario."
-
-msgid "Il valide les ajouts et retraits de membres."
-msgstr "Valida las altas y bajas de miembros."
-
-msgid "L'accès est limité à ce qui est demandé."
-msgstr "El acceso se limita a lo solicitado."
-
-msgid "La licence n'est commandée qu'après son approbation dans le ticket."
-msgstr "La licencia solo se pide tras su aprobación en el ticket."
-
-msgid "La liste reçoit-elle des messages de l'extérieur ?"
-msgstr "¿La lista recibe mensajes del exterior?"
-
-msgid "Le compte est désactivé dès réception ; signalez aussi l'incident via « Signaler un e-mail suspect ou un incident de sécurité »."
-msgstr "La cuenta se desactiva al recibir la solicitud; notifique también el incidente mediante «Notificar un correo sospechoso o un incidente de seguridad»."
-
-msgid "Le compte n'est créé qu'après son approbation dans le ticket."
-msgstr "La cuenta solo se crea tras su aprobación en el ticket."
-
-msgid "Le compte sera désactivé automatiquement à cette date."
-msgstr "La cuenta se desactivará automáticamente en esa fecha."
-
-msgid "Les informations de connexion lui seront envoyées par le support."
-msgstr "El soporte le enviará los datos de conexión."
-
-msgid "Les membres peuvent-ils envoyer au nom de la boîte ?"
-msgstr "¿Pueden los miembros enviar en nombre del buzón?"
-
-msgid "Les étapes, dans l'ordre, jusqu'à l'erreur."
-msgstr "Los pasos, en orden, hasta el error."
-
-msgid "Licence"
-msgstr "Licencia"
-
-msgid "Membres (noms ou adresses)"
-msgstr "Miembros (nombres o direcciones)"
-
-msgid "Mot de passe de quoi ?"
-msgstr "¿Contraseña de qué?"
-
-msgid "Mot de passe oublié, expiré ou peut-être connu d'un tiers : obtenir un nouveau mot de passe."
-msgstr "Contraseña olvidada, caducada o quizá conocida por un tercero: obtener una nueva contraseña."
-
-msgid "Nom de l'espace, de l'équipe ou du projet"
-msgstr "Nombre del espacio, del equipo o del proyecto"
-
-msgid "Nom du logiciel et éditeur si vous le connaissez."
-msgstr "Nombre del programa y editor si lo conoce."
-
-msgid "Nom et société du prestataire"
-msgstr "Nombre y empresa del proveedor"
-
-msgid "Nom et société du visiteur"
-msgstr "Nombre y empresa del visitante"
-
-msgid "Nom souhaité du compte"
-msgstr "Nombre deseado de la cuenta"
-
-msgid "Nombre d'écrans"
-msgstr "Número de pantallas"
-
-msgid "Nombre de licences"
-msgstr "Número de licencias"
-
-msgid "Nombre de visiteurs"
-msgstr "Número de visitantes"
-
-msgid "Numéro de téléphone"
-msgstr "Número de teléfono"
-
-msgid "Obtenir une licence nouvelle ou supplémentaire, ou renouveler une licence qui expire. Votre responsable approuve l'achat."
-msgstr "Obtener una licencia nueva o adicional, o renovar una licencia que caduca. Su responsable aprueba la compra."
-
-msgid "Pays concernés"
-msgstr "Países afectados"
-
-msgid "Poste auquel connecter l'écran"
-msgstr "Puesto al que conectar la pantalla"
-
-msgid "Poste ou appareil concerné"
-msgstr "Puesto o dispositivo afectado"
-
-msgid "Pour un collègue, le support vérifie son identité avant de lui communiquer le nouveau mot de passe."
-msgstr "Para un compañero, el soporte verifica su identidad antes de comunicarle la nueva contraseña."
-
-msgid "Pour un nouvel espace, la personne qui en sera responsable."
-msgstr "Para un espacio nuevo, la persona que será responsable."
-
-msgid "Pourquoi le remplacer ?"
-msgstr "¿Por qué sustituirlo?"
-
-msgid "Pourquoi un appareil non géré par l'entreprise ?"
-msgstr "¿Por qué un dispositivo no gestionado por la empresa?"
-
-msgid "Pourquoi un poste supplémentaire ?"
-msgstr "¿Por qué un puesto adicional?"
-
-msgid "Pourquoi un écran supplémentaire ?"
-msgstr "¿Por qué una pantalla adicional?"
-
-msgid "Quand ?"
-msgstr "¿Cuándo?"
-
-msgid "Quel changement ?"
-msgstr "¿Qué cambio?"
-
-msgid "Quels logiciels exigent un poste performant ?"
-msgstr "¿Qué programas exigen un puesto potente?"
-
-msgid "Qui, et quels documents partagerez-vous avec elles ?"
-msgstr "¿Quiénes, y qué documentos compartirá con ellas?"
-
-msgid "Recopiez-le tel quel, ou joignez une capture ci-dessous."
-msgstr "Cópielo tal cual o adjunte una captura más abajo."
-
-msgid "Rejoindre ou créer un espace d'équipe (documents partagés, canal de discussion), ou en retirer un accès. Le responsable de l'espace approuve la demande."
-msgstr "Unirse a un espacio de equipo o crearlo (documentos compartidos, canal de conversación), o retirar un acceso. El responsable del espacio aprueba la solicitud."
-
-msgid "Responsable de l'espace (approbateur)"
-msgstr "Responsable del espacio (aprobador)"
-
-msgid "Responsable de la boîte ou de la liste"
-msgstr "Responsable del buzón o de la lista"
-
-msgid "Responsable du compte"
-msgstr "Responsable de la cuenta"
-
-msgid "Responsable qui valide l'achat"
-msgstr "Responsable que aprueba la compra"
-
-msgid "Responsable qui valide la création"
-msgstr "Responsable que aprueba la creación"
-
-msgid "Réseau, serveur ou application à atteindre"
-msgstr "Red, servidor o aplicación a la que acceder"
-
-msgid "Sans espace ; la partie avant le @ suffit, par exemple « comptabilite »."
-msgstr "Sin espacios; basta la parte anterior a la @, por ejemplo «contabilidad»."
-
-msgid "Si une licence doit être achetée, le support vous orientera vers la demande de licence logicielle."
-msgstr "Si hay que comprar una licencia, el soporte le remitirá a la solicitud de licencia de software."
-
-msgid "Si vous l'avez saisi sur un site inconnu ou après un e-mail douteux, signalez aussi l'incident via « Signaler un e-mail suspect ou un incident de sécurité »."
-msgstr "Si la introdujo en un sitio desconocido o tras un correo dudoso, notifique también el incidente mediante «Notificar un correo sospechoso o un incidente de seguridad»."
-
-msgid "Site ou bâtiment"
-msgstr "Sitio o edificio"
-
-msgid "Six paires de chiffres ou de lettres de A à F, par exemple A1:B2:C3:D4:E5:F6."
-msgstr "Seis pares de cifras o letras de A a F, por ejemplo A1:B2:C3:D4:E5:F6."
-
-msgid "Société du prestataire"
-msgstr "Empresa del proveedor"
-
-msgid "Taille"
-msgstr "Tamaño"
-
-msgid "Taille ou modèle souhaité"
-msgstr "Tamaño o modelo deseado"
-
-msgid "Type de compte"
-msgstr "Tipo de cuenta"
-
-msgid "Un accès depuis un appareil non géré est soumis à des règles particulières (antivirus, mises à jour, données)."
-msgstr "El acceso desde un dispositivo no gestionado está sujeto a reglas particulares (antivirus, actualizaciones, datos)."
-
-msgid "Un compte partagé ne permet pas de savoir qui a fait quoi : expliquez pourquoi un compte nominatif ne convient pas."
-msgstr "Una cuenta compartida no permite saber quién hizo qué: explique por qué una cuenta nominativa no sirve."
-
-msgid "Un logiciel déjà disponible dans l'entreprise peut répondre au besoin : le support vous le proposera."
-msgstr "Un programa ya disponible en la empresa puede cubrir la necesidad: el soporte se lo propondrá."
-
-msgid "Un logiciel plante, affiche une erreur ou donne un résultat faux."
-msgstr "Un programa se bloquea, muestra un error o da un resultado erróneo."
-
-msgid "Un premier poste, le remplacement d'un poste existant ou un poste supplémentaire. Votre responsable approuve la demande."
-msgstr "Un primer puesto, la sustitución de un puesto existente o un puesto adicional. Su responsable aprueba la solicitud."
-
-msgid "Un premier écran, un écran supplémentaire ou le remplacement d'un écran défectueux."
-msgstr "Una primera pantalla, una pantalla adicional o la sustitución de una pantalla defectuosa."
-
-msgid "Un smartphone, un téléphone simple ou une ligne seule, en premier équipement ou en remplacement. Votre responsable approuve la demande."
-msgstr "Un smartphone, un teléfono sencillo o solo una línea, como primer equipo o como sustitución. Su responsable aprueba la solicitud."
-
-msgid "Une boîte mail nominative, un alias, une boîte partagée pour une équipe ou une liste de diffusion."
-msgstr "Un buzón nominativo, un alias, un buzón compartido para un equipo o una lista de distribución."
-
-msgid "Usage du compte"
-msgstr "Uso de la cuenta"
-
-msgid "Usages prévus"
-msgstr "Usos previstos"
-
-msgid "Version souhaitée (si connue)"
-msgstr "Versión deseada (si se conoce)"
-
-msgid "À quoi servira ce logiciel ?"
-msgstr "¿Para qué servirá este programa?"
-
-msgid "Écran à remplacer"
-msgstr "Pantalla a sustituir"
-
-msgid "Équipement (type, marque, modèle)"
-msgstr "Equipo (tipo, marca, modelo)"
-
-msgid "Vérifier les nouvelles versions sur GitHub"
-msgstr "Buscar nuevas versiones en GitHub"
-
-msgid "Lit la dernière version publiée sur GitHub au plus toutes les 12 heures, sans envoyer aucune information sur ce GLPI. À désactiver sur un serveur sans accès à Internet."
-msgstr "Lee la última versión publicada en GitHub como máximo cada 12 horas, sin enviar ninguna información sobre este GLPI. Desactívelo en un servidor sin acceso a Internet."
-
-msgid "la vérification est désactivée dans les réglages ci-dessous"
-msgstr "la verificación está desactivada en los ajustes de abajo"
-
-msgid "GitHub est injoignable depuis le serveur GLPI (pas d'accès à Internet, proxy ou pare-feu)"
-msgstr "No se puede acceder a GitHub desde el servidor GLPI (sin acceso a Internet, proxy o cortafuegos)"
-
-msgid "la limite de requêtes de GitHub est atteinte, un nouvel essai sera fait d'ici une heure"
-msgstr "se ha alcanzado el límite de solicitudes de GitHub, se hará un nuevo intento dentro de una hora"
-
-msgid "GitHub n'a pas répondu dans les 3 secondes"
-msgstr "GitHub no respondió en 3 segundos"
-
-msgid "aucune version n'est encore publiée sur GitHub"
-msgstr "todavía no hay ninguna versión publicada en GitHub"
-
-msgid "la réponse de GitHub est illisible"
-msgstr "no se pudo leer la respuesta de GitHub"
-
-#, php-format
-msgid "Mise à jour disponible : %s"
-msgstr "Actualización disponible: %s"
-
-msgid "Télécharger l'archive"
-msgstr "Descargar el archivo"
-
-#, php-format
-msgid "La dernière vérification a échoué : %s."
-msgstr "La última verificación falló: %s."
-
-#, php-format
-msgid "Résultat de la dernière vérification réussie (%s) affiché."
-msgstr "Se muestra el resultado de la última verificación correcta (%s)."
-
-#, php-format
-msgid "Raison : %s."
-msgstr "Motivo: %s."
-
-#, php-format
-msgid "Dernière vérification réussie : %s."
-msgstr "Última verificación correcta: %s."
-
-msgid "Aucune vérification réussie pour l'instant."
-msgstr "Todavía no hay ninguna verificación correcta."
-
-msgid "Voir les versions sur GitHub"
-msgstr "Ver las versiones en GitHub"
-
-#, php-format
-msgid "Dernière vérification : %s (nouvelle vérification toutes les 12 heures)."
-msgstr "Última verificación: %s (se verifica de nuevo cada 12 horas)."
-
-msgid "Vérification des nouvelles versions enregistrée."
-msgstr "Comprobación de nuevas versiones guardada."
-
-msgid "Analyse continue de l'audit et rapport périodique."
-msgstr "Análisis continuo de la auditoría e informe periódico."
-
-#, php-format
-msgid "%1$s : technicien « %2$s » non attribué par GLPI : %3$s"
-msgstr "%1$s: técnico «%2$s» no asignado por GLPI: %3$s"
-
-msgid "écarté à la création du ticket (règle métier ou réglage de GLPI)"
-msgstr "descartado al crear el ticket (regla de negocio o ajuste de GLPI)"
-
-msgid "reconnu, mais sans droit d'attribution dans l'entité (droit « Être en charge » du profil)"
-msgstr "reconocido, pero sin derecho de asignación en la entidad (derecho «Estar a cargo» del perfil)"
-
-msgid "Reconnus, mais sans droit d'attribution dans l'entité (droit « Être en charge » du profil) : GLPI ne les attribuera pas et le ticket sera importé sans technicien. Donnez-leur un profil de technicien dans l'entité avant l'import pour les garder :"
-msgstr "Reconocidos, pero sin derecho de asignación en la entidad (derecho «Estar a cargo» del perfil): GLPI no los asignará y el ticket se importará sin técnico. Asígneles un perfil de técnico en la entidad antes de la importación para conservarlos:"
-
-#, php-format
-msgid "%d technicien(s) non attribué(s)"
-msgstr "%d técnico(s) no asignado(s)"
-
-msgid "Préparer des webhooks d'alerte (Teams, Mattermost, SIEM), créés désactivés"
-msgstr "Preparar webhooks de alerta (Teams, Mattermost, SIEM), creados desactivados"
-
-msgid "Rien n'est envoyé à l'extérieur : chaque webhook est créé désactivé, avec une adresse d'exemple. Dans Configuration > Webhooks, collez l'adresse fournie par l'outil de destination, puis activez le webhook. GLPI génère et chiffre lui-même la clé de signature. Un webhook du même nom déjà présent n'est jamais modifié."
-msgstr "No se envía nada al exterior: cada webhook se crea desactivado, con una dirección de ejemplo. En Configuración > Webhooks, pegue la dirección proporcionada por la herramienta de destino y active el webhook. GLPI genera y cifra él mismo la clave de firma. Un webhook existente con el mismo nombre nunca se modifica."
-
-msgid "Il faut le droit de modifier la configuration générale de GLPI pour créer des webhooks."
-msgstr "Necesita el derecho de modificar la configuración general de GLPI para crear webhooks."
-
-msgid "Destinataires à préparer :"
-msgstr "Destinatarios que preparar:"
-
-msgid "Deux webhooks par destinataire, filtrés sur les tickets :"
-msgstr "Dos webhooks por destinatario, filtrados sobre los tickets:"
-
-#, php-format
-msgid "%d modèle(s) de webhook prêt(s), désactivé(s) : renseignez leur adresse dans Configuration > Webhooks avant de les activer."
-msgstr "%d plantilla(s) de webhook lista(s), desactivada(s): indique su dirección en Configuración > Webhooks antes de activarlas."
-
-msgid "Microsoft Teams (application Workflows)"
-msgstr "Microsoft Teams (aplicación Workflows)"
-
-msgid "Mattermost (webhook entrant)"
-msgstr "Mattermost (webhook entrante)"
-
-msgid "SIEM ou collecteur de journaux (JSON signé de GLPI)"
-msgstr "SIEM o recolector de registros (JSON firmado de GLPI)"
-
-msgid "Nouveau ticket de priorité très haute ou majeure"
-msgstr "Nuevo ticket de prioridad muy alta o mayor"
-
-msgid "Ticket modifié alors que son temps de résolution est dépassé"
-msgstr "Ticket modificado cuando su tiempo de resolución está superado"
-
-#, php-format
-msgid "%s : nouveau ticket critique"
-msgstr "%s: nuevo ticket crítico"
-
-#, php-format
-msgid "%s : ticket en retard sur le temps de résolution"
-msgstr "%s: ticket con el tiempo de resolución superado"
-
-msgid "Dans Teams, ajoutez au canal le flux Workflows « Send webhook alerts to a channel » et collez ici l'adresse qu'il fournit."
-msgstr "En Teams, añada al canal el flujo de Workflows «Send webhook alerts to a channel» y pegue aquí la dirección que proporciona."
-
-msgid "Dans Mattermost, créez un webhook entrant (Intégrations > Webhooks entrants) et collez ici son adresse."
-msgstr "En Mattermost, cree un webhook entrante (Integraciones > Webhooks entrantes) y pegue aquí su dirección."
-
-msgid "Collez ici l'adresse de réception HTTPS de votre SIEM. Il peut vérifier l'en-tête X-GLPI-signature avec le secret de l'onglet Sécurité."
-msgstr "Pegue aquí la dirección HTTPS de recepción de su SIEM. Puede verificar la cabecera X-GLPI-signature con el secreto de la pestaña Seguridad."
-
-msgid "Modèle créé désactivé par Configuration GLPI Auto : rien n'est envoyé tant que vous ne remplacez pas l'adresse d'exemple et n'activez pas le webhook."
-msgstr "Plantilla creada desactivada por Configuration GLPI Auto: no se envía nada mientras no sustituya la dirección de ejemplo y active el webhook."
-
-msgid "Ticket critique"
-msgstr "Ticket crítico"
-
-msgid "Ticket en retard sur le temps de résolution"
-msgstr "Ticket con el tiempo de resolución superado"
-
-msgid "Ouvrir le ticket"
-msgstr "Abrir el ticket"
-
-msgid "Aucun champ sélectionné : rien n'a été restauré."
-msgstr "Ningún campo seleccionado: no se ha restaurado nada."
