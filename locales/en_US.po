@@ -7968,6 +7968,690 @@ msgstr[1] ""
 "%d differences found (SLAs, calendar, categories, statuses or rules changed "
 "by hand)."
 
+msgid "Accessoires"
+msgstr "Accessories"
+
+msgid ""
+"Accéder au réseau de l'entreprise depuis l'extérieur, pour vous, un collègue "
+"ou un prestataire. Votre responsable approuve la demande."
+msgstr ""
+"Reach the company network from outside, for yourself, a colleague or a "
+"contractor. Your manager approves the request."
+
+msgid "Adresse MAC (si connue)"
+msgstr "MAC address (if known)"
+
+msgid "Adresse e-mail du prestataire"
+msgstr "Contractor's e-mail address"
+
+msgid "Adresse souhaitée"
+msgstr "Requested address"
+
+msgid "Appareil actuel à remplacer"
+msgstr "Current device to replace"
+
+msgid ""
+"Appareil perdu ou volé : signalez-le aussi via « Signaler un e-mail suspect "
+"ou un incident de sécurité », la ligne et les données doivent être bloquées."
+msgstr ""
+"Lost or stolen device: also report it through \"Report a suspicious e-mail "
+"or a security incident\", the line and the data must be blocked."
+
+msgid "Appareil à connecter"
+msgstr "Device to connect"
+
+msgid "Ce qui vous fait penser qu'il est connu d'un tiers"
+msgstr "What makes you think someone else knows it"
+
+msgid ""
+"Choisissez-le parmi vos équipements ; s'il n'y figure pas, décrivez-le dans "
+"les précisions."
+msgstr ""
+"Pick it among your devices; if it is not listed, describe it in the details."
+
+msgid ""
+"Choisissez-le parmi vos équipements ; sans réponse, le support retient votre "
+"poste principal."
+msgstr ""
+"Pick it among your devices; without an answer, support uses your main "
+"workstation."
+
+msgid "Comment reproduire le problème ?"
+msgstr "How to reproduce the problem?"
+
+msgid "Comment vous remettre le nouveau mot de passe ?"
+msgstr "How should the new password be handed to you?"
+
+msgid "Compte à désactiver"
+msgstr "Account to deactivate"
+
+msgid "Comptez deux à trois semaines pour la commande et la préparation."
+msgstr "Allow two to three weeks for ordering and preparation."
+
+msgid ""
+"Connecter un collaborateur, un visiteur ou un équipement au réseau sans fil."
+msgstr "Connect an employee, a visitor or a device to the wireless network."
+
+msgid "Conserver le numéro actuel ?"
+msgstr "Keep the current number?"
+
+msgid ""
+"Créer un compte nominatif, un compte pour un intervenant externe, un compte "
+"de service ou un compte partagé. Votre responsable approuve la demande ; "
+"pour l'arrivée complète d'une personne (poste, matériel, accès), utilisez "
+"« Arrivée d'un nouveau collaborateur »."
+msgstr ""
+"Create a named account, an account for an external contractor, a service "
+"account or a shared account. Your manager approves the request; for the full "
+"arrival of a person (job, equipment, access), use \"Arrival of a new "
+"employee\"."
+
+msgid "Date d'expiration"
+msgstr "Expiry date"
+
+msgid "Date de retour prévue"
+msgstr "Expected return date"
+
+msgid "Depuis quand ?"
+msgstr "Since when?"
+
+msgid "Depuis quel appareil ?"
+msgstr "From which device?"
+
+msgid "Des personnes extérieures à l'entreprise y participeront-elles ?"
+msgstr "Will people from outside the company take part?"
+
+msgid "Données à transférer depuis l'ancien poste ?"
+msgstr "Data to transfer from the old workstation?"
+
+msgid ""
+"Désactiver ou suspendre un compte : fin de mission, longue absence ou "
+"urgence de sécurité. Pour un départ complet (matériel, messagerie, "
+"fichiers), utilisez « Départ d'un collaborateur »."
+msgstr ""
+"Deactivate or suspend an account: end of assignment, long absence or "
+"security emergency. For a full departure (equipment, mailbox, files), use "
+"\"Departure of an employee\"."
+
+msgid ""
+"Faire installer, mettre à jour ou désinstaller un logiciel sur votre poste."
+msgstr "Have software installed, updated or removed on your workstation."
+
+msgid "Il répond des usages du compte et de la revue de ses droits."
+msgstr ""
+"They answer for how the account is used and for the review of its rights."
+
+msgid ""
+"Il suit le ticket et confirme la demande si le support le juge nécessaire."
+msgstr ""
+"They follow the ticket and confirm the request if support deems it necessary."
+
+msgid "Il valide les ajouts et retraits de membres."
+msgstr "They approve members being added or removed."
+
+msgid "L'accès est limité à ce qui est demandé."
+msgstr "Access is limited to what is requested."
+
+msgid "La licence n'est commandée qu'après son approbation dans le ticket."
+msgstr "The licence is only ordered after their approval in the ticket."
+
+msgid "La liste reçoit-elle des messages de l'extérieur ?"
+msgstr "Does the list receive messages from outside?"
+
+msgid ""
+"Le compte est désactivé dès réception ; signalez aussi l'incident via "
+"« Signaler un e-mail suspect ou un incident de sécurité »."
+msgstr ""
+"The account is deactivated on receipt; also report the incident through "
+"\"Report a suspicious e-mail or a security incident\"."
+
+msgid "Le compte n'est créé qu'après son approbation dans le ticket."
+msgstr "The account is only created after their approval in the ticket."
+
+msgid "Le compte sera désactivé automatiquement à cette date."
+msgstr "The account will be deactivated automatically on that date."
+
+msgid "Les informations de connexion lui seront envoyées par le support."
+msgstr "Support will send them the connection details."
+
+msgid "Les membres peuvent-ils envoyer au nom de la boîte ?"
+msgstr "Can members send on behalf of the mailbox?"
+
+msgid "Les étapes, dans l'ordre, jusqu'à l'erreur."
+msgstr "The steps, in order, up to the error."
+
+msgid "Licence"
+msgstr "Licence"
+
+msgid "Membres (noms ou adresses)"
+msgstr "Members (names or addresses)"
+
+msgid "Mot de passe de quoi ?"
+msgstr "Password for what?"
+
+msgid ""
+"Mot de passe oublié, expiré ou peut-être connu d'un tiers : obtenir un "
+"nouveau mot de passe."
+msgstr ""
+"Forgotten, expired or possibly compromised password: get a new password."
+
+msgid "Nom de l'espace, de l'équipe ou du projet"
+msgstr "Name of the space, team or project"
+
+msgid "Nom du logiciel et éditeur si vous le connaissez."
+msgstr "Software name and publisher if you know it."
+
+msgid "Nom et société du prestataire"
+msgstr "Contractor's name and company"
+
+msgid "Nom et société du visiteur"
+msgstr "Visitor's name and company"
+
+msgid "Nom souhaité du compte"
+msgstr "Requested account name"
+
+msgid "Nombre d'écrans"
+msgstr "Number of screens"
+
+msgid "Nombre de licences"
+msgstr "Number of licences"
+
+msgid "Nombre de visiteurs"
+msgstr "Number of visitors"
+
+msgid "Numéro de téléphone"
+msgstr "Phone number"
+
+msgid ""
+"Obtenir une licence nouvelle ou supplémentaire, ou renouveler une licence "
+"qui expire. Votre responsable approuve l'achat."
+msgstr ""
+"Get a new or additional licence, or renew a licence that is expiring. Your "
+"manager approves the purchase."
+
+msgid "Pays concernés"
+msgstr "Countries concerned"
+
+msgid "Poste auquel connecter l'écran"
+msgstr "Workstation to connect the screen to"
+
+msgid "Poste ou appareil concerné"
+msgstr "Workstation or device concerned"
+
+msgid ""
+"Pour un collègue, le support vérifie son identité avant de lui communiquer "
+"le nouveau mot de passe."
+msgstr ""
+"For a colleague, support checks their identity before giving them the new "
+"password."
+
+msgid "Pour un nouvel espace, la personne qui en sera responsable."
+msgstr "For a new space, the person who will be in charge of it."
+
+msgid "Pourquoi le remplacer ?"
+msgstr "Why replace it?"
+
+msgid "Pourquoi un appareil non géré par l'entreprise ?"
+msgstr "Why a device not managed by the company?"
+
+msgid "Pourquoi un poste supplémentaire ?"
+msgstr "Why an additional workstation?"
+
+msgid "Pourquoi un écran supplémentaire ?"
+msgstr "Why an additional screen?"
+
+msgid "Quand ?"
+msgstr "When?"
+
+msgid "Quel changement ?"
+msgstr "Which change?"
+
+msgid "Quels logiciels exigent un poste performant ?"
+msgstr "Which software requires a high-performance workstation?"
+
+msgid "Qui, et quels documents partagerez-vous avec elles ?"
+msgstr "Who, and which documents will you share with them?"
+
+msgid "Recopiez-le tel quel, ou joignez une capture ci-dessous."
+msgstr "Copy it as is, or attach a screenshot below."
+
+msgid ""
+"Rejoindre ou créer un espace d'équipe (documents partagés, canal de "
+"discussion), ou en retirer un accès. Le responsable de l'espace approuve la "
+"demande."
+msgstr ""
+"Join or create a team space (shared documents, chat channel), or remove an "
+"access to one. The space owner approves the request."
+
+msgid "Responsable de l'espace (approbateur)"
+msgstr "Space owner (approver)"
+
+msgid "Responsable de la boîte ou de la liste"
+msgstr "Owner of the mailbox or list"
+
+msgid "Responsable du compte"
+msgstr "Account owner"
+
+msgid "Responsable qui valide l'achat"
+msgstr "Manager who approves the purchase"
+
+msgid "Responsable qui valide la création"
+msgstr "Manager who approves the creation"
+
+msgid "Réseau, serveur ou application à atteindre"
+msgstr "Network, server or application to reach"
+
+msgid ""
+"Sans espace ; la partie avant le @ suffit, par exemple « comptabilite »."
+msgstr ""
+"No spaces; the part before the @ is enough, for example \"accounting\"."
+
+msgid ""
+"Si une licence doit être achetée, le support vous orientera vers la demande "
+"de licence logicielle."
+msgstr ""
+"If a licence must be bought, support will direct you to the software licence "
+"request."
+
+msgid ""
+"Si vous l'avez saisi sur un site inconnu ou après un e-mail douteux, "
+"signalez aussi l'incident via « Signaler un e-mail suspect ou un incident de "
+"sécurité »."
+msgstr ""
+"If you typed it on an unknown website or after a dubious e-mail, also report "
+"the incident through \"Report a suspicious e-mail or a security incident\"."
+
+msgid "Site ou bâtiment"
+msgstr "Site or building"
+
+msgid ""
+"Six paires de chiffres ou de lettres de A à F, par exemple A1:B2:C3:D4:E5:F6."
+msgstr ""
+"Six pairs of digits or letters from A to F, for example A1:B2:C3:D4:E5:F6."
+
+msgid "Société du prestataire"
+msgstr "Contractor's company"
+
+msgid "Taille"
+msgstr "Size"
+
+msgid "Taille ou modèle souhaité"
+msgstr "Requested size or model"
+
+msgid "Type de compte"
+msgstr "Account type"
+
+msgid ""
+"Un accès depuis un appareil non géré est soumis à des règles particulières "
+"(antivirus, mises à jour, données)."
+msgstr ""
+"Access from an unmanaged device is subject to specific rules (antivirus, "
+"updates, data)."
+
+msgid ""
+"Un compte partagé ne permet pas de savoir qui a fait quoi : expliquez "
+"pourquoi un compte nominatif ne convient pas."
+msgstr ""
+"A shared account does not tell who did what: explain why a named account is "
+"not suitable."
+
+msgid ""
+"Un logiciel déjà disponible dans l'entreprise peut répondre au besoin : le "
+"support vous le proposera."
+msgstr ""
+"Software already available in the company may meet the need: support will "
+"suggest it to you."
+
+msgid "Un logiciel plante, affiche une erreur ou donne un résultat faux."
+msgstr "Software crashes, shows an error or gives a wrong result."
+
+msgid ""
+"Un premier poste, le remplacement d'un poste existant ou un poste "
+"supplémentaire. Votre responsable approuve la demande."
+msgstr ""
+"A first workstation, the replacement of an existing one or an additional "
+"one. Your manager approves the request."
+
+msgid ""
+"Un premier écran, un écran supplémentaire ou le remplacement d'un écran "
+"défectueux."
+msgstr ""
+"A first screen, an additional screen or the replacement of a faulty screen."
+
+msgid ""
+"Un smartphone, un téléphone simple ou une ligne seule, en premier équipement "
+"ou en remplacement. Votre responsable approuve la demande."
+msgstr ""
+"A smartphone, a basic phone or a line only, as first equipment or as a "
+"replacement. Your manager approves the request."
+
+msgid ""
+"Une boîte mail nominative, un alias, une boîte partagée pour une équipe ou "
+"une liste de diffusion."
+msgstr ""
+"A named mailbox, an alias, a shared mailbox for a team or a distribution "
+"list."
+
+msgid "Usage du compte"
+msgstr "Purpose of the account"
+
+msgid "Usages prévus"
+msgstr "Intended uses"
+
+msgid "Version souhaitée (si connue)"
+msgstr "Requested version (if known)"
+
+msgid "À quoi servira ce logiciel ?"
+msgstr "What will this software be used for?"
+
+msgid "Écran à remplacer"
+msgstr "Screen to replace"
+
+msgid "Équipement (type, marque, modèle)"
+msgstr "Equipment (type, make, model)"
+
+msgid "Vérifier les nouvelles versions sur GitHub"
+msgstr "Check for new versions on GitHub"
+
+msgid ""
+"Lit la dernière version publiée sur GitHub au plus toutes les 12 heures, "
+"sans envoyer aucune information sur ce GLPI. À désactiver sur un serveur "
+"sans accès à Internet."
+msgstr ""
+"Reads the latest release published on GitHub at most every 12 hours, without "
+"sending any information about this GLPI. Turn it off on a server without "
+"Internet access."
+
+msgid "la vérification est désactivée dans les réglages ci-dessous"
+msgstr "the check is turned off in the settings below"
+
+msgid ""
+"GitHub est injoignable depuis le serveur GLPI (pas d'accès à Internet, proxy "
+"ou pare-feu)"
+msgstr ""
+"GitHub cannot be reached from the GLPI server (no Internet access, proxy or "
+"firewall)"
+
+msgid ""
+"la limite de requêtes de GitHub est atteinte, un nouvel essai sera fait "
+"d'ici une heure"
+msgstr ""
+"the GitHub request limit is reached, a new attempt will be made within an "
+"hour"
+
+msgid "GitHub n'a pas répondu dans les 3 secondes"
+msgstr "GitHub did not answer within 3 seconds"
+
+msgid "aucune version n'est encore publiée sur GitHub"
+msgstr "no release is published on GitHub yet"
+
+msgid "la réponse de GitHub est illisible"
+msgstr "the answer from GitHub could not be read"
+
+#, php-format
+msgid "Mise à jour disponible : %s"
+msgstr "Update available: %s"
+
+msgid "Télécharger l'archive"
+msgstr "Download the archive"
+
+#, php-format
+msgid "La dernière vérification a échoué : %s."
+msgstr "Last check failed: %s."
+
+#, php-format
+msgid "Résultat de la dernière vérification réussie (%s) affiché."
+msgstr "Result of the last successful check (%s) shown."
+
+#, php-format
+msgid "Raison : %s."
+msgstr "Reason: %s."
+
+#, php-format
+msgid "Dernière vérification réussie : %s."
+msgstr "Last successful check: %s."
+
+msgid "Aucune vérification réussie pour l'instant."
+msgstr "No successful check yet."
+
+msgid "Voir les versions sur GitHub"
+msgstr "See the releases on GitHub"
+
+#, php-format
+msgid ""
+"Dernière vérification : %s (nouvelle vérification toutes les 12 heures)."
+msgstr "Last checked: %s (checked again every 12 hours)."
+
+msgid "Vérification des nouvelles versions enregistrée."
+msgstr "New version check saved."
+
+msgid "Analyse continue de l'audit et rapport périodique."
+msgstr "Continuous audit analysis and periodic report."
+
+#, php-format
+msgid "%1$s : technicien « %2$s » non attribué par GLPI : %3$s"
+msgstr "%1$s: technician \"%2$s\" not assigned by GLPI: %3$s"
+
+msgid "écarté à la création du ticket (règle métier ou réglage de GLPI)"
+msgstr "removed when the ticket was created (business rule or GLPI setting)"
+
+msgid ""
+"reconnu, mais sans droit d'attribution dans l'entité (droit « Être en "
+"charge » du profil)"
+msgstr ""
+"recognised, but not allowed to be assigned tickets in the entity (\"Be in "
+"charge\" profile right)"
+
+msgid ""
+"Reconnus, mais sans droit d'attribution dans l'entité (droit « Être en "
+"charge » du profil) : GLPI ne les attribuera pas et le ticket sera importé "
+"sans technicien. Donnez-leur un profil de technicien dans l'entité avant "
+"l'import pour les garder :"
+msgstr ""
+"Recognised, but not allowed to be assigned tickets in the entity (\"Be in "
+"charge\" profile right): GLPI will not assign them and the ticket will be "
+"imported without a technician. Give them a technician profile in the entity "
+"before the import to keep them:"
+
+#, php-format
+msgid "%d technicien(s) non attribué(s)"
+msgstr "%d technician(s) not assigned"
+
+msgid ""
+"Préparer des webhooks d'alerte (Teams, Mattermost, SIEM), créés désactivés"
+msgstr "Prepare alert webhooks (Teams, Mattermost, SIEM), created disabled"
+
+msgid ""
+"Rien n'est envoyé à l'extérieur : chaque webhook est créé désactivé, avec "
+"une adresse d'exemple. Dans Configuration > Webhooks, collez l'adresse "
+"fournie par l'outil de destination, puis activez le webhook. GLPI génère et "
+"chiffre lui-même la clé de signature. Un webhook du même nom déjà présent "
+"n'est jamais modifié."
+msgstr ""
+"Nothing is sent outside: each webhook is created disabled, with an example "
+"address. In Setup > Webhooks, paste the address provided by the destination "
+"tool, then enable the webhook. GLPI generates and encrypts the signing key "
+"itself. An existing webhook with the same name is never changed."
+
+msgid ""
+"Il faut le droit de modifier la configuration générale de GLPI pour créer "
+"des webhooks."
+msgstr ""
+"You need the right to update the general GLPI configuration to create "
+"webhooks."
+
+msgid "Destinataires à préparer :"
+msgstr "Recipients to prepare:"
+
+msgid "Deux webhooks par destinataire, filtrés sur les tickets :"
+msgstr "Two webhooks per recipient, filtered on tickets:"
+
+#, php-format
+msgid ""
+"%d modèle(s) de webhook prêt(s), désactivé(s) : renseignez leur adresse dans "
+"Configuration > Webhooks avant de les activer."
+msgstr ""
+"%d webhook template(s) ready, disabled: enter their address in Setup > "
+"Webhooks before enabling them."
+
+msgid "Microsoft Teams (application Workflows)"
+msgstr "Microsoft Teams (Workflows app)"
+
+msgid "Mattermost (webhook entrant)"
+msgstr "Mattermost (incoming webhook)"
+
+msgid "SIEM ou collecteur de journaux (JSON signé de GLPI)"
+msgstr "SIEM or log collector (signed GLPI JSON)"
+
+msgid "Nouveau ticket de priorité très haute ou majeure"
+msgstr "New ticket with very high or major priority"
+
+msgid "Ticket modifié alors que son temps de résolution est dépassé"
+msgstr "Ticket updated while its time to resolve is exceeded"
+
+#, php-format
+msgid "%s : nouveau ticket critique"
+msgstr "%s: new critical ticket"
+
+#, php-format
+msgid "%s : ticket en retard sur le temps de résolution"
+msgstr "%s: ticket late on its time to resolve"
+
+msgid ""
+"Dans Teams, ajoutez au canal le flux Workflows « Send webhook alerts to a "
+"channel » et collez ici l'adresse qu'il fournit."
+msgstr ""
+"In Teams, add the Workflows flow “Send webhook alerts to a channel” to the "
+"channel and paste here the address it provides."
+
+msgid ""
+"Dans Mattermost, créez un webhook entrant (Intégrations > Webhooks entrants) "
+"et collez ici son adresse."
+msgstr ""
+"In Mattermost, create an incoming webhook (Integrations > Incoming Webhooks) "
+"and paste its address here."
+
+msgid ""
+"Collez ici l'adresse de réception HTTPS de votre SIEM. Il peut vérifier l'en-"
+"tête X-GLPI-signature avec le secret de l'onglet Sécurité."
+msgstr ""
+"Paste here the HTTPS receiving address of your SIEM. It can check the X-GLPI-"
+"signature header with the secret of the Security tab."
+
+msgid ""
+"Modèle créé désactivé par Configuration GLPI Auto : rien n'est envoyé tant "
+"que vous ne remplacez pas l'adresse d'exemple et n'activez pas le webhook."
+msgstr ""
+"Template created disabled by Configuration GLPI Auto: nothing is sent until "
+"you replace the example address and enable the webhook."
+
+msgid "Ticket critique"
+msgstr "Critical ticket"
+
+msgid "Ticket en retard sur le temps de résolution"
+msgstr "Ticket late on its time to resolve"
+
+msgid "Ouvrir le ticket"
+msgstr "Open the ticket"
+
+msgid "Le plugin Configuration GLPI Auto n'est pas activé."
+msgstr "The Configuration GLPI Auto plugin is not enabled."
+
+msgid "Exporter la configuration actuelle en Blueprint JSON"
+msgstr "Export the current configuration as a JSON Blueprint"
+
+msgid "Fichier à écrire (sortie standard par défaut)"
+msgstr "File to write (standard output by default)"
+
+msgid "Nom du Blueprint"
+msgstr "Blueprint name"
+
+msgid "Champs à exporter, séparés par des virgules (tous par défaut)"
+msgstr "Fields to export, comma-separated (all by default)"
+
+msgid "Remplacer le fichier s'il existe déjà"
+msgstr "Replace the file if it already exists"
+
+#, php-format
+msgid "Le fichier %s existe déjà : ajoutez --force pour le remplacer."
+msgstr "The file %s already exists: add --force to replace it."
+
+#, php-format
+msgid "Impossible d'écrire le fichier %s."
+msgstr "Unable to write the file %s."
+
+#, php-format
+msgid "Blueprint exporté dans %1$s (%2$d champs)."
+msgstr "Blueprint exported to %1$s (%2$d fields)."
+
+msgid "Appliquer un Blueprint JSON à la configuration (simulation par défaut)"
+msgstr "Apply a JSON Blueprint to the configuration (dry run by default)"
+
+msgid "Écrire réellement la configuration (sans cette option : simulation)"
+msgstr "Actually write the configuration (without this option: dry run)"
+
+msgid "Champs à appliquer, séparés par des virgules (tous par défaut)"
+msgstr "Fields to apply, comma-separated (all by default)"
+
+msgid "Format de sortie : text ou json"
+msgstr "Output format: text or json"
+
+#, php-format
+msgid "Impossible de lire le fichier %s."
+msgstr "Unable to read the file %s."
+
+msgid "La configuration n'a pas pu être mise à jour."
+msgstr "The configuration could not be updated."
+
+msgid "Aucun écart : la configuration correspond déjà au Blueprint."
+msgstr "No difference: the configuration already matches the Blueprint."
+
+msgid "Champ"
+msgstr "Field"
+
+msgid "Valeur du Blueprint"
+msgstr "Blueprint value"
+
+#, php-format
+msgid ""
+"%d champ(s) mis à jour. L'état précédent est sauvegardé dans l'historique ; "
+"déployez ensuite depuis la page « Déployer » du plugin."
+msgstr ""
+"%d field(s) updated. The previous state is saved in the history; then deploy "
+"from the plugin's “Deploy” page."
+
+#, php-format
+msgid ""
+"Simulation : %d champ(s) seraient modifiés. Relancez avec --write pour "
+"appliquer."
+msgstr ""
+"Dry run: %d field(s) would be changed. Run again with --write to apply."
+
+msgid "Lancer l'audit de configuration (lecture seule)"
+msgstr "Run the configuration audit (read-only)"
+
+msgid ""
+"Code de sortie 1 dès un constat de cette gravité : none, info, warning ou "
+"critical"
+msgstr ""
+"Exit code 1 as soon as a finding has this severity: none, info, warning or "
+"critical"
+
+msgid "Aucun constat : la configuration respecte toutes les vérifications."
+msgstr "No finding: the configuration passes every check."
+
+msgid "Vérification"
+msgstr "Check"
+
+#, php-format
+msgid ""
+"%1$d constat(s) : %2$d critique(s), %3$d avertissement(s), %4$d "
+"information(s)."
+msgstr "%1$d finding(s): %2$d critical, %3$d warning(s), %4$d information(s)."
+
+msgid "Aucun champ sélectionné : rien n'a été restauré."
+msgstr "No field selected: nothing was restored."
+
 #~ msgid "Blueprint appliqué. Vérifiez chaque étape avant de valider."
 #~ msgstr "Blueprint applied. Review each step before confirming."
 
@@ -8041,516 +8725,3 @@ msgstr[1] ""
 
 #~ msgid "Numéro d'inventaire ou nom du poste actuel"
 #~ msgstr "Inventory number or name of the current workstation"
-
-msgid "Accessoires"
-msgstr "Accessories"
-
-msgid "Accéder au réseau de l'entreprise depuis l'extérieur, pour vous, un collègue ou un prestataire. Votre responsable approuve la demande."
-msgstr "Reach the company network from outside, for yourself, a colleague or a contractor. Your manager approves the request."
-
-msgid "Adresse MAC (si connue)"
-msgstr "MAC address (if known)"
-
-msgid "Adresse e-mail du prestataire"
-msgstr "Contractor's e-mail address"
-
-msgid "Adresse souhaitée"
-msgstr "Requested address"
-
-msgid "Appareil actuel à remplacer"
-msgstr "Current device to replace"
-
-msgid "Appareil perdu ou volé : signalez-le aussi via « Signaler un e-mail suspect ou un incident de sécurité », la ligne et les données doivent être bloquées."
-msgstr "Lost or stolen device: also report it through \"Report a suspicious e-mail or a security incident\", the line and the data must be blocked."
-
-msgid "Appareil à connecter"
-msgstr "Device to connect"
-
-msgid "Ce qui vous fait penser qu'il est connu d'un tiers"
-msgstr "What makes you think someone else knows it"
-
-msgid "Choisissez-le parmi vos équipements ; s'il n'y figure pas, décrivez-le dans les précisions."
-msgstr "Pick it among your devices; if it is not listed, describe it in the details."
-
-msgid "Choisissez-le parmi vos équipements ; sans réponse, le support retient votre poste principal."
-msgstr "Pick it among your devices; without an answer, support uses your main workstation."
-
-msgid "Comment reproduire le problème ?"
-msgstr "How to reproduce the problem?"
-
-msgid "Comment vous remettre le nouveau mot de passe ?"
-msgstr "How should the new password be handed to you?"
-
-msgid "Compte à désactiver"
-msgstr "Account to deactivate"
-
-msgid "Comptez deux à trois semaines pour la commande et la préparation."
-msgstr "Allow two to three weeks for ordering and preparation."
-
-msgid "Connecter un collaborateur, un visiteur ou un équipement au réseau sans fil."
-msgstr "Connect an employee, a visitor or a device to the wireless network."
-
-msgid "Conserver le numéro actuel ?"
-msgstr "Keep the current number?"
-
-msgid "Créer un compte nominatif, un compte pour un intervenant externe, un compte de service ou un compte partagé. Votre responsable approuve la demande ; pour l'arrivée complète d'une personne (poste, matériel, accès), utilisez « Arrivée d'un nouveau collaborateur »."
-msgstr "Create a named account, an account for an external contractor, a service account or a shared account. Your manager approves the request; for the full arrival of a person (job, equipment, access), use \"Arrival of a new employee\"."
-
-msgid "Date d'expiration"
-msgstr "Expiry date"
-
-msgid "Date de retour prévue"
-msgstr "Expected return date"
-
-msgid "Depuis quand ?"
-msgstr "Since when?"
-
-msgid "Depuis quel appareil ?"
-msgstr "From which device?"
-
-msgid "Des personnes extérieures à l'entreprise y participeront-elles ?"
-msgstr "Will people from outside the company take part?"
-
-msgid "Données à transférer depuis l'ancien poste ?"
-msgstr "Data to transfer from the old workstation?"
-
-msgid "Désactiver ou suspendre un compte : fin de mission, longue absence ou urgence de sécurité. Pour un départ complet (matériel, messagerie, fichiers), utilisez « Départ d'un collaborateur »."
-msgstr "Deactivate or suspend an account: end of assignment, long absence or security emergency. For a full departure (equipment, mailbox, files), use \"Departure of an employee\"."
-
-msgid "Faire installer, mettre à jour ou désinstaller un logiciel sur votre poste."
-msgstr "Have software installed, updated or removed on your workstation."
-
-msgid "Il répond des usages du compte et de la revue de ses droits."
-msgstr "They answer for how the account is used and for the review of its rights."
-
-msgid "Il suit le ticket et confirme la demande si le support le juge nécessaire."
-msgstr "They follow the ticket and confirm the request if support deems it necessary."
-
-msgid "Il valide les ajouts et retraits de membres."
-msgstr "They approve members being added or removed."
-
-msgid "L'accès est limité à ce qui est demandé."
-msgstr "Access is limited to what is requested."
-
-msgid "La licence n'est commandée qu'après son approbation dans le ticket."
-msgstr "The licence is only ordered after their approval in the ticket."
-
-msgid "La liste reçoit-elle des messages de l'extérieur ?"
-msgstr "Does the list receive messages from outside?"
-
-msgid "Le compte est désactivé dès réception ; signalez aussi l'incident via « Signaler un e-mail suspect ou un incident de sécurité »."
-msgstr "The account is deactivated on receipt; also report the incident through \"Report a suspicious e-mail or a security incident\"."
-
-msgid "Le compte n'est créé qu'après son approbation dans le ticket."
-msgstr "The account is only created after their approval in the ticket."
-
-msgid "Le compte sera désactivé automatiquement à cette date."
-msgstr "The account will be deactivated automatically on that date."
-
-msgid "Les informations de connexion lui seront envoyées par le support."
-msgstr "Support will send them the connection details."
-
-msgid "Les membres peuvent-ils envoyer au nom de la boîte ?"
-msgstr "Can members send on behalf of the mailbox?"
-
-msgid "Les étapes, dans l'ordre, jusqu'à l'erreur."
-msgstr "The steps, in order, up to the error."
-
-msgid "Licence"
-msgstr "Licence"
-
-msgid "Membres (noms ou adresses)"
-msgstr "Members (names or addresses)"
-
-msgid "Mot de passe de quoi ?"
-msgstr "Password for what?"
-
-msgid "Mot de passe oublié, expiré ou peut-être connu d'un tiers : obtenir un nouveau mot de passe."
-msgstr "Forgotten, expired or possibly compromised password: get a new password."
-
-msgid "Nom de l'espace, de l'équipe ou du projet"
-msgstr "Name of the space, team or project"
-
-msgid "Nom du logiciel et éditeur si vous le connaissez."
-msgstr "Software name and publisher if you know it."
-
-msgid "Nom et société du prestataire"
-msgstr "Contractor's name and company"
-
-msgid "Nom et société du visiteur"
-msgstr "Visitor's name and company"
-
-msgid "Nom souhaité du compte"
-msgstr "Requested account name"
-
-msgid "Nombre d'écrans"
-msgstr "Number of screens"
-
-msgid "Nombre de licences"
-msgstr "Number of licences"
-
-msgid "Nombre de visiteurs"
-msgstr "Number of visitors"
-
-msgid "Numéro de téléphone"
-msgstr "Phone number"
-
-msgid "Obtenir une licence nouvelle ou supplémentaire, ou renouveler une licence qui expire. Votre responsable approuve l'achat."
-msgstr "Get a new or additional licence, or renew a licence that is expiring. Your manager approves the purchase."
-
-msgid "Pays concernés"
-msgstr "Countries concerned"
-
-msgid "Poste auquel connecter l'écran"
-msgstr "Workstation to connect the screen to"
-
-msgid "Poste ou appareil concerné"
-msgstr "Workstation or device concerned"
-
-msgid "Pour un collègue, le support vérifie son identité avant de lui communiquer le nouveau mot de passe."
-msgstr "For a colleague, support checks their identity before giving them the new password."
-
-msgid "Pour un nouvel espace, la personne qui en sera responsable."
-msgstr "For a new space, the person who will be in charge of it."
-
-msgid "Pourquoi le remplacer ?"
-msgstr "Why replace it?"
-
-msgid "Pourquoi un appareil non géré par l'entreprise ?"
-msgstr "Why a device not managed by the company?"
-
-msgid "Pourquoi un poste supplémentaire ?"
-msgstr "Why an additional workstation?"
-
-msgid "Pourquoi un écran supplémentaire ?"
-msgstr "Why an additional screen?"
-
-msgid "Quand ?"
-msgstr "When?"
-
-msgid "Quel changement ?"
-msgstr "Which change?"
-
-msgid "Quels logiciels exigent un poste performant ?"
-msgstr "Which software requires a high-performance workstation?"
-
-msgid "Qui, et quels documents partagerez-vous avec elles ?"
-msgstr "Who, and which documents will you share with them?"
-
-msgid "Recopiez-le tel quel, ou joignez une capture ci-dessous."
-msgstr "Copy it as is, or attach a screenshot below."
-
-msgid "Rejoindre ou créer un espace d'équipe (documents partagés, canal de discussion), ou en retirer un accès. Le responsable de l'espace approuve la demande."
-msgstr "Join or create a team space (shared documents, chat channel), or remove an access to one. The space owner approves the request."
-
-msgid "Responsable de l'espace (approbateur)"
-msgstr "Space owner (approver)"
-
-msgid "Responsable de la boîte ou de la liste"
-msgstr "Owner of the mailbox or list"
-
-msgid "Responsable du compte"
-msgstr "Account owner"
-
-msgid "Responsable qui valide l'achat"
-msgstr "Manager who approves the purchase"
-
-msgid "Responsable qui valide la création"
-msgstr "Manager who approves the creation"
-
-msgid "Réseau, serveur ou application à atteindre"
-msgstr "Network, server or application to reach"
-
-msgid "Sans espace ; la partie avant le @ suffit, par exemple « comptabilite »."
-msgstr "No spaces; the part before the @ is enough, for example \"accounting\"."
-
-msgid "Si une licence doit être achetée, le support vous orientera vers la demande de licence logicielle."
-msgstr "If a licence must be bought, support will direct you to the software licence request."
-
-msgid "Si vous l'avez saisi sur un site inconnu ou après un e-mail douteux, signalez aussi l'incident via « Signaler un e-mail suspect ou un incident de sécurité »."
-msgstr "If you typed it on an unknown website or after a dubious e-mail, also report the incident through \"Report a suspicious e-mail or a security incident\"."
-
-msgid "Site ou bâtiment"
-msgstr "Site or building"
-
-msgid "Six paires de chiffres ou de lettres de A à F, par exemple A1:B2:C3:D4:E5:F6."
-msgstr "Six pairs of digits or letters from A to F, for example A1:B2:C3:D4:E5:F6."
-
-msgid "Société du prestataire"
-msgstr "Contractor's company"
-
-msgid "Taille"
-msgstr "Size"
-
-msgid "Taille ou modèle souhaité"
-msgstr "Requested size or model"
-
-msgid "Type de compte"
-msgstr "Account type"
-
-msgid "Un accès depuis un appareil non géré est soumis à des règles particulières (antivirus, mises à jour, données)."
-msgstr "Access from an unmanaged device is subject to specific rules (antivirus, updates, data)."
-
-msgid "Un compte partagé ne permet pas de savoir qui a fait quoi : expliquez pourquoi un compte nominatif ne convient pas."
-msgstr "A shared account does not tell who did what: explain why a named account is not suitable."
-
-msgid "Un logiciel déjà disponible dans l'entreprise peut répondre au besoin : le support vous le proposera."
-msgstr "Software already available in the company may meet the need: support will suggest it to you."
-
-msgid "Un logiciel plante, affiche une erreur ou donne un résultat faux."
-msgstr "Software crashes, shows an error or gives a wrong result."
-
-msgid "Un premier poste, le remplacement d'un poste existant ou un poste supplémentaire. Votre responsable approuve la demande."
-msgstr "A first workstation, the replacement of an existing one or an additional one. Your manager approves the request."
-
-msgid "Un premier écran, un écran supplémentaire ou le remplacement d'un écran défectueux."
-msgstr "A first screen, an additional screen or the replacement of a faulty screen."
-
-msgid "Un smartphone, un téléphone simple ou une ligne seule, en premier équipement ou en remplacement. Votre responsable approuve la demande."
-msgstr "A smartphone, a basic phone or a line only, as first equipment or as a replacement. Your manager approves the request."
-
-msgid "Une boîte mail nominative, un alias, une boîte partagée pour une équipe ou une liste de diffusion."
-msgstr "A named mailbox, an alias, a shared mailbox for a team or a distribution list."
-
-msgid "Usage du compte"
-msgstr "Purpose of the account"
-
-msgid "Usages prévus"
-msgstr "Intended uses"
-
-msgid "Version souhaitée (si connue)"
-msgstr "Requested version (if known)"
-
-msgid "À quoi servira ce logiciel ?"
-msgstr "What will this software be used for?"
-
-msgid "Écran à remplacer"
-msgstr "Screen to replace"
-
-msgid "Équipement (type, marque, modèle)"
-msgstr "Equipment (type, make, model)"
-
-msgid "Vérifier les nouvelles versions sur GitHub"
-msgstr "Check for new versions on GitHub"
-
-msgid "Lit la dernière version publiée sur GitHub au plus toutes les 12 heures, sans envoyer aucune information sur ce GLPI. À désactiver sur un serveur sans accès à Internet."
-msgstr "Reads the latest release published on GitHub at most every 12 hours, without sending any information about this GLPI. Turn it off on a server without Internet access."
-
-msgid "la vérification est désactivée dans les réglages ci-dessous"
-msgstr "the check is turned off in the settings below"
-
-msgid "GitHub est injoignable depuis le serveur GLPI (pas d'accès à Internet, proxy ou pare-feu)"
-msgstr "GitHub cannot be reached from the GLPI server (no Internet access, proxy or firewall)"
-
-msgid "la limite de requêtes de GitHub est atteinte, un nouvel essai sera fait d'ici une heure"
-msgstr "the GitHub request limit is reached, a new attempt will be made within an hour"
-
-msgid "GitHub n'a pas répondu dans les 3 secondes"
-msgstr "GitHub did not answer within 3 seconds"
-
-msgid "aucune version n'est encore publiée sur GitHub"
-msgstr "no release is published on GitHub yet"
-
-msgid "la réponse de GitHub est illisible"
-msgstr "the answer from GitHub could not be read"
-
-#, php-format
-msgid "Mise à jour disponible : %s"
-msgstr "Update available: %s"
-
-msgid "Télécharger l'archive"
-msgstr "Download the archive"
-
-#, php-format
-msgid "La dernière vérification a échoué : %s."
-msgstr "Last check failed: %s."
-
-#, php-format
-msgid "Résultat de la dernière vérification réussie (%s) affiché."
-msgstr "Result of the last successful check (%s) shown."
-
-#, php-format
-msgid "Raison : %s."
-msgstr "Reason: %s."
-
-#, php-format
-msgid "Dernière vérification réussie : %s."
-msgstr "Last successful check: %s."
-
-msgid "Aucune vérification réussie pour l'instant."
-msgstr "No successful check yet."
-
-msgid "Voir les versions sur GitHub"
-msgstr "See the releases on GitHub"
-
-#, php-format
-msgid "Dernière vérification : %s (nouvelle vérification toutes les 12 heures)."
-msgstr "Last checked: %s (checked again every 12 hours)."
-
-msgid "Vérification des nouvelles versions enregistrée."
-msgstr "New version check saved."
-
-msgid "Analyse continue de l'audit et rapport périodique."
-msgstr "Continuous audit analysis and periodic report."
-
-#, php-format
-msgid "%1$s : technicien « %2$s » non attribué par GLPI : %3$s"
-msgstr "%1$s: technician \"%2$s\" not assigned by GLPI: %3$s"
-
-msgid "écarté à la création du ticket (règle métier ou réglage de GLPI)"
-msgstr "removed when the ticket was created (business rule or GLPI setting)"
-
-msgid "reconnu, mais sans droit d'attribution dans l'entité (droit « Être en charge » du profil)"
-msgstr "recognised, but not allowed to be assigned tickets in the entity (\"Be in charge\" profile right)"
-
-msgid "Reconnus, mais sans droit d'attribution dans l'entité (droit « Être en charge » du profil) : GLPI ne les attribuera pas et le ticket sera importé sans technicien. Donnez-leur un profil de technicien dans l'entité avant l'import pour les garder :"
-msgstr "Recognised, but not allowed to be assigned tickets in the entity (\"Be in charge\" profile right): GLPI will not assign them and the ticket will be imported without a technician. Give them a technician profile in the entity before the import to keep them:"
-
-#, php-format
-msgid "%d technicien(s) non attribué(s)"
-msgstr "%d technician(s) not assigned"
-
-msgid "Préparer des webhooks d'alerte (Teams, Mattermost, SIEM), créés désactivés"
-msgstr "Prepare alert webhooks (Teams, Mattermost, SIEM), created disabled"
-
-msgid "Rien n'est envoyé à l'extérieur : chaque webhook est créé désactivé, avec une adresse d'exemple. Dans Configuration > Webhooks, collez l'adresse fournie par l'outil de destination, puis activez le webhook. GLPI génère et chiffre lui-même la clé de signature. Un webhook du même nom déjà présent n'est jamais modifié."
-msgstr "Nothing is sent outside: each webhook is created disabled, with an example address. In Setup > Webhooks, paste the address provided by the destination tool, then enable the webhook. GLPI generates and encrypts the signing key itself. An existing webhook with the same name is never changed."
-
-msgid "Il faut le droit de modifier la configuration générale de GLPI pour créer des webhooks."
-msgstr "You need the right to update the general GLPI configuration to create webhooks."
-
-msgid "Destinataires à préparer :"
-msgstr "Recipients to prepare:"
-
-msgid "Deux webhooks par destinataire, filtrés sur les tickets :"
-msgstr "Two webhooks per recipient, filtered on tickets:"
-
-#, php-format
-msgid "%d modèle(s) de webhook prêt(s), désactivé(s) : renseignez leur adresse dans Configuration > Webhooks avant de les activer."
-msgstr "%d webhook template(s) ready, disabled: enter their address in Setup > Webhooks before enabling them."
-
-msgid "Microsoft Teams (application Workflows)"
-msgstr "Microsoft Teams (Workflows app)"
-
-msgid "Mattermost (webhook entrant)"
-msgstr "Mattermost (incoming webhook)"
-
-msgid "SIEM ou collecteur de journaux (JSON signé de GLPI)"
-msgstr "SIEM or log collector (signed GLPI JSON)"
-
-msgid "Nouveau ticket de priorité très haute ou majeure"
-msgstr "New ticket with very high or major priority"
-
-msgid "Ticket modifié alors que son temps de résolution est dépassé"
-msgstr "Ticket updated while its time to resolve is exceeded"
-
-#, php-format
-msgid "%s : nouveau ticket critique"
-msgstr "%s: new critical ticket"
-
-#, php-format
-msgid "%s : ticket en retard sur le temps de résolution"
-msgstr "%s: ticket late on its time to resolve"
-
-msgid "Dans Teams, ajoutez au canal le flux Workflows « Send webhook alerts to a channel » et collez ici l'adresse qu'il fournit."
-msgstr "In Teams, add the Workflows flow “Send webhook alerts to a channel” to the channel and paste here the address it provides."
-
-msgid "Dans Mattermost, créez un webhook entrant (Intégrations > Webhooks entrants) et collez ici son adresse."
-msgstr "In Mattermost, create an incoming webhook (Integrations > Incoming Webhooks) and paste its address here."
-
-msgid "Collez ici l'adresse de réception HTTPS de votre SIEM. Il peut vérifier l'en-tête X-GLPI-signature avec le secret de l'onglet Sécurité."
-msgstr "Paste here the HTTPS receiving address of your SIEM. It can check the X-GLPI-signature header with the secret of the Security tab."
-
-msgid "Modèle créé désactivé par Configuration GLPI Auto : rien n'est envoyé tant que vous ne remplacez pas l'adresse d'exemple et n'activez pas le webhook."
-msgstr "Template created disabled by Configuration GLPI Auto: nothing is sent until you replace the example address and enable the webhook."
-
-msgid "Ticket critique"
-msgstr "Critical ticket"
-
-msgid "Ticket en retard sur le temps de résolution"
-msgstr "Ticket late on its time to resolve"
-
-msgid "Ouvrir le ticket"
-msgstr "Open the ticket"
-
-msgid "Le plugin Configuration GLPI Auto n'est pas activé."
-msgstr "The Configuration GLPI Auto plugin is not enabled."
-
-msgid "Exporter la configuration actuelle en Blueprint JSON"
-msgstr "Export the current configuration as a JSON Blueprint"
-
-msgid "Fichier à écrire (sortie standard par défaut)"
-msgstr "File to write (standard output by default)"
-
-msgid "Nom du Blueprint"
-msgstr "Blueprint name"
-
-msgid "Champs à exporter, séparés par des virgules (tous par défaut)"
-msgstr "Fields to export, comma-separated (all by default)"
-
-msgid "Remplacer le fichier s'il existe déjà"
-msgstr "Replace the file if it already exists"
-
-#, php-format
-msgid "Le fichier %s existe déjà : ajoutez --force pour le remplacer."
-msgstr "The file %s already exists: add --force to replace it."
-
-#, php-format
-msgid "Impossible d'écrire le fichier %s."
-msgstr "Unable to write the file %s."
-
-#, php-format
-msgid "Blueprint exporté dans %1$s (%2$d champs)."
-msgstr "Blueprint exported to %1$s (%2$d fields)."
-
-msgid "Appliquer un Blueprint JSON à la configuration (simulation par défaut)"
-msgstr "Apply a JSON Blueprint to the configuration (dry run by default)"
-
-msgid "Écrire réellement la configuration (sans cette option : simulation)"
-msgstr "Actually write the configuration (without this option: dry run)"
-
-msgid "Champs à appliquer, séparés par des virgules (tous par défaut)"
-msgstr "Fields to apply, comma-separated (all by default)"
-
-msgid "Format de sortie : text ou json"
-msgstr "Output format: text or json"
-
-#, php-format
-msgid "Impossible de lire le fichier %s."
-msgstr "Unable to read the file %s."
-
-msgid "La configuration n'a pas pu être mise à jour."
-msgstr "The configuration could not be updated."
-
-msgid "Aucun écart : la configuration correspond déjà au Blueprint."
-msgstr "No difference: the configuration already matches the Blueprint."
-
-msgid "Champ"
-msgstr "Field"
-
-msgid "Valeur du Blueprint"
-msgstr "Blueprint value"
-
-#, php-format
-msgid "%d champ(s) mis à jour. L'état précédent est sauvegardé dans l'historique ; déployez ensuite depuis la page « Déployer » du plugin."
-msgstr "%d field(s) updated. The previous state is saved in the history; then deploy from the plugin's “Deploy” page."
-
-#, php-format
-msgid "Simulation : %d champ(s) seraient modifiés. Relancez avec --write pour appliquer."
-msgstr "Dry run: %d field(s) would be changed. Run again with --write to apply."
-
-msgid "Lancer l'audit de configuration (lecture seule)"
-msgstr "Run the configuration audit (read-only)"
-
-msgid "Code de sortie 1 dès un constat de cette gravité : none, info, warning ou critical"
-msgstr "Exit code 1 as soon as a finding has this severity: none, info, warning or critical"
-
-msgid "Aucun constat : la configuration respecte toutes les vérifications."
-msgstr "No finding: the configuration passes every check."
-
-msgid "Vérification"
-msgstr "Check"
-
-#, php-format
-msgid "%1$d constat(s) : %2$d critique(s), %3$d avertissement(s), %4$d information(s)."
-msgstr "%1$d finding(s): %2$d critical, %3$d warning(s), %4$d information(s)."

@@ -108,6 +108,30 @@ final class ConfigHistory extends Compat\Base\ConfigHistoryBase implements Defau
     }
 
     /**
+     * Restaure un Blueprint (entrée d'historique ou profil) dans la configuration, depuis
+     * front/history_restore.php. Avec `$onlyFields` (« Restaurer la sélection »), seuls les champs
+     * cochés sont écrits et les autres gardent leur valeur actuelle (issue #558). L'état courant est
+     * d'abord sauvegardé, la restauration reste donc elle-même annulable. Aucun champ à écrire :
+     * rien n'est sauvegardé ni modifié.
+     *
+     * @param array<string, mixed> $decodedJson
+     * @param list<string>|null    $onlyFields
+     * @return int Nombre de champs écrits.
+     */
+    public static function restoreBlueprint(array $decodedJson, ?array $onlyFields = null): int
+    {
+        $fields = BlueprintSerializer::fieldsToRestore($decodedJson, Config::getDefaults(), $onlyFields);
+        if ($fields === []) {
+            return 0;
+        }
+        $config = Config::getConfig();
+        self::captureAutomatic($config);
+        $config->update($fields + ['id' => $config->getID()]);
+
+        return count($fields);
+    }
+
+    /**
      * Appelé juste avant chaque écrasement réel de la ligne `Config` vivante (front/wizard.php à
      * l'étape "finish", front/profile.form.php à l'action `apply_snapshot`, front/history_restore.php
      * à l'action `restore`): capture l'état COURANT (avant écrasement), jamais l'état qui va être
