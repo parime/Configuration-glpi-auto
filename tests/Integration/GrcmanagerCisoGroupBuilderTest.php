@@ -28,6 +28,47 @@ use PHPUnit\Framework\TestCase;
  */
 final class GrcmanagerCisoGroupBuilderTest extends TestCase
 {
+    use ThirdPartyPluginStub;
+
+    protected function tearDown(): void
+    {
+        $this->removeThirdPartyStubs();
+    }
+
+    /**
+     * GRC Manager marqué actif le temps du test (la CI ne l'installe pas) : le groupe RSSI est
+     * créé ou repris et déclaré, jamais à la place d'un groupe déjà choisi.
+     */
+    public function testTheCisoGroupIsDeclaredWhenGrcmanagerIsActive(): void
+    {
+        if (GrcmanagerCisoGroupBuilder::isGrcmanagerActive()) {
+            $this->markTestSkipped('GRC Manager est vraiment actif : cas couvert par le test suivant.');
+        }
+        $this->activatePluginStub('grcmanager');
+        $before = $this->cisoGroupId();
+        $group = new \Group();
+        $existed = $group->getFromDBByCrit(['name' => GrcmanagerCisoGroupBuilder::GROUP_NAME, 'entities_id' => 0]);
+        try {
+            \Config::setConfigurationValues(GrcmanagerCisoGroupBuilder::CONFIG_CONTEXT, [
+                GrcmanagerCisoGroupBuilder::CONFIG_KEY => 0,
+            ]);
+            $this->assertSame(1, (new GrcmanagerCisoGroupBuilder())->build($this->buildConfig(true)));
+            $this->assertTrue($group->getFromDB($this->cisoGroupId()));
+            $this->assertSame(GrcmanagerCisoGroupBuilder::GROUP_NAME, $group->fields['name']);
+            $this->assertSame(1, (int) $group->fields['is_recursive']);
+
+            $this->assertSame(0, (new GrcmanagerCisoGroupBuilder())->build($this->buildConfig(true)), 'déjà choisi');
+            $this->assertSame((int) $group->getID(), $this->cisoGroupId());
+        } finally {
+            \Config::setConfigurationValues(GrcmanagerCisoGroupBuilder::CONFIG_CONTEXT, [
+                GrcmanagerCisoGroupBuilder::CONFIG_KEY => $before,
+            ]);
+            if (!$existed && $group->getFromDBByCrit(['name' => GrcmanagerCisoGroupBuilder::GROUP_NAME, 'entities_id' => 0])) {
+                $group->delete(['id' => $group->getID()], true);
+            }
+        }
+    }
+
     private function buildConfig(bool $enabled): Config
     {
         $config = new Config();

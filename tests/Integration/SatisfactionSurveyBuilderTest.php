@@ -29,6 +29,46 @@ use PHPUnit\Framework\TestCase;
  */
 final class SatisfactionSurveyBuilderTest extends TestCase
 {
+    use ThirdPartyPluginStub;
+
+    protected function tearDown(): void
+    {
+        $this->removeThirdPartyStubs();
+    }
+
+    /**
+     * Plugin Satisfaction marqué actif, tables réduites aux colonnes écrites ici : une enquête et
+     * ses trois questions, une seule fois même si l'assistant est rejoué.
+     */
+    public function testTheStandardSurveyIsCreatedOnceWithItsQuestions(): void
+    {
+        global $DB;
+
+        $this->createStubTable('glpi_plugin_satisfaction_surveys', '`name` varchar(255) NOT NULL DEFAULT \'\', '
+            . '`comment` text, `entities_id` int unsigned NOT NULL DEFAULT 0, '
+            . '`is_recursive` tinyint NOT NULL DEFAULT 0, `is_active` tinyint NOT NULL DEFAULT 0');
+        $this->createStubTable('glpi_plugin_satisfaction_surveyquestions', '`plugin_satisfaction_surveys_id` int unsigned '
+            . 'NOT NULL DEFAULT 0, `name` text, `type` varchar(32) NOT NULL DEFAULT \'\', '
+            . '`number` int NOT NULL DEFAULT 0, `default_value` int NOT NULL DEFAULT 0');
+        $this->activatePluginStub('satisfaction');
+
+        $first = (new SatisfactionSurveyBuilder())->build($this->buildConfig(true));
+        $again = (new SatisfactionSurveyBuilder())->build($this->buildConfig(true));
+        $this->assertSame([1, 1], [$first, $again]);
+
+        $surveys = iterator_to_array($DB->request(['FROM' => 'glpi_plugin_satisfaction_surveys']));
+        $this->assertCount(1, $surveys, 'assistant rejoué : pas de seconde enquête');
+        $survey = reset($surveys);
+        $this->assertSame([0, 1, 1], [(int) $survey['entities_id'], (int) $survey['is_recursive'], (int) $survey['is_active']]);
+        $questions = iterator_to_array($DB->request([
+            'FROM'  => 'glpi_plugin_satisfaction_surveyquestions',
+            'WHERE' => ['plugin_satisfaction_surveys_id' => (int) $survey['id']],
+            'ORDER' => 'id',
+        ]));
+        $this->assertSame(['note', 'yesno', 'textarea'], array_column($questions, 'type'));
+        $this->assertSame([5, 1, 2], array_map('intval', array_column($questions, 'number')));
+    }
+
     private function buildConfig(bool $enabled): Config
     {
         $config = new Config();

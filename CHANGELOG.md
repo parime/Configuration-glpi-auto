@@ -17,7 +17,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   réseaux IP et adresses hors de tout réseau déclaré, écarts au Blueprint sur les SLA (délai
   modifié, niveau ajouté ou manquant) et sur les statuts, données et destinataires de la
   notification du rapport d'audit périodique, réglages de session risqués et sessions anciennes
-  d'un compte sans privilège.
+  d'un compte sans privilège. Puis : rapport d'audit périodique envoyé ou non selon les
+  notifications, déclencheurs d'assetsign reliés aux statuts, groupe VIP, enquête de
+  satisfaction et groupe RSSI de GRC Manager (plugins tiers simulés le temps du test),
+  calendrier propre à un client et son attribution aux entités, constats d'écart au Blueprint
+  et de logiciels en double.
 
 ## [1.40.0] - 2026-12-21
 

@@ -23,6 +23,7 @@ use GlpiPlugin\Configurationglpiauto\Audit\BlueprintDrift;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\BlueprintDriftCheck;
 use GlpiPlugin\Configurationglpiauto\CalendarBuilder;
 use GlpiPlugin\Configurationglpiauto\Config;
+use GlpiPlugin\Configurationglpiauto\ConfigHistory;
 use GlpiPlugin\Configurationglpiauto\Lookup;
 use GlpiPlugin\Configurationglpiauto\SlaBuilder;
 use GlpiPlugin\Configurationglpiauto\StateBuilder;
@@ -278,6 +279,67 @@ final class BlueprintDriftTest extends TestCase
             $DB->update(State::getTable(), ['name' => $name], ['id' => $stateId]);
             if ($createdId > 0) {
                 $state->delete(['id' => $createdId], true);
+            }
+        }
+    }
+
+    /**
+     * Contrôle d'audit sur la configuration enregistrée : un écart donne un seul constat, avec le
+     * lien vers la liste des écarts ; sans écart, aucun constat. Configuration remise à la fin.
+     */
+    public function testCheckReportsTheDriftOfTheSavedConfiguration(): void
+    {
+        global $DB;
+
+        $name = StateBuilder::getStateNames()[0];
+        $config = Config::getConfig();
+        $fields = ['state_enabled', 'state_names', 'audit_drift_objects'];
+        $saved = array_intersect_key($config->fields, array_flip($fields));
+        $state = new State();
+        $createdId = 0;
+        if (!Lookup::loadFirst($state, ['name' => $name])) {
+            $createdId = (int) $state->add(['name' => $name, 'entities_id' => 0, 'is_recursive' => 1]);
+            $this->assertTrue($state->getFromDB($createdId));
+        }
+        $stateId = (int) $state->getID();
+        $historyId = 0;
+        try {
+            // Écrit tel quel (le formulaire attend des listes, pas du JSON) et relu par le contrôle.
+            $DB->update(Config::getTable(), [
+                'state_enabled'       => 1,
+                'state_names'         => json_encode([$name]),
+                'audit_drift_objects' => json_encode(['states']),
+            ], ['id' => $config->getID()]);
+            $this->assertSame(['states'], Config::getConfig()->getDriftObjects());
+            // Le contrôle ne compare qu'après une première application du Blueprint (historique).
+            if (!BlueprintDrift::wasApplied()) {
+                $DB->insert(ConfigHistory::getTable(), [
+                    'is_manual'     => 0,
+                    'label'         => 'PHPUnit Blueprint appliqué',
+                    'snapshot'      => '{}',
+                    'date_creation' => '2026-12-01 10:00:00',
+                ]);
+                $historyId = (int) $DB->insertId();
+            }
+            $this->assertCount(0, (new BlueprintDriftCheck())->analyze(), 'statut présent : aucun écart');
+
+            $DB->update(State::getTable(), ['name' => $name . ' (PHPUnit)'], ['id' => $stateId]);
+            $findings = (new BlueprintDriftCheck())->analyze();
+            $this->assertCount(1, $findings);
+            foreach ($findings as $finding) {
+                $this->assertSame('blueprint_drift', $finding->checkKey);
+                $this->assertStringContainsString('1', $finding->description);
+                $this->assertCount(1, $finding->links);
+                $this->assertStringContainsString('audit.php#blueprint-drift', implode('', $finding->links));
+            }
+        } finally {
+            $DB->update(State::getTable(), ['name' => $name], ['id' => $stateId]);
+            if ($createdId > 0) {
+                $state->delete(['id' => $createdId], true);
+            }
+            $DB->update(Config::getTable(), $saved, ['id' => $config->getID()]);
+            if ($historyId > 0) {
+                $DB->delete(ConfigHistory::getTable(), ['id' => $historyId]);
             }
         }
     }
