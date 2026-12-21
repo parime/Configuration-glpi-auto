@@ -126,6 +126,22 @@ class CountryHolidayBuilder
     private const HOLIDAY_REFERENCE_YEAR = 2026;
 
     /**
+     * Source of the holidays of one country and year: Nager.Date when null. The tests pass a fake
+     * list, so the year comparison and the filters are checked without the network.
+     *
+     * @var (callable(string, int): ?array)|null
+     */
+    private $fetcher;
+
+    /**
+     * @param (callable(string, int): ?array)|null $fetcher Fake source for the tests; null in production.
+     */
+    public function __construct(?callable $fetcher = null)
+    {
+        $this->fetcher = $fetcher;
+    }
+
+    /**
      * Canonical French display name per ISO code, for the "(Pays)" suffix on a created holiday's
      * name: kept separate from `COUNTRY_CODES` (which maps every recognized synonym to a code)
      * so the label is always the one proper spelling regardless of which synonym the admin typed.
@@ -188,8 +204,9 @@ class CountryHolidayBuilder
      */
     private function buildForCountry(string $isoCode, array $calendarIds): int
     {
-        $yearA = $this->fetchHolidays($isoCode, (int) date('Y'));
-        $yearB = $this->fetchHolidays($isoCode, (int) date('Y') + 1);
+        $fetch = $this->fetcher ?? $this->fetchHolidays(...);
+        $yearA = $fetch($isoCode, (int) date('Y'));
+        $yearB = $fetch($isoCode, (int) date('Y') + 1);
         if ($yearA === null || $yearB === null) {
             return 0;
         }

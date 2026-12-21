@@ -23,10 +23,16 @@ use GlpiPlugin\Configurationglpiauto\Audit\BlueprintDrift;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\BlueprintDriftCheck;
 use GlpiPlugin\Configurationglpiauto\CalendarBuilder;
 use GlpiPlugin\Configurationglpiauto\Config;
+use GlpiPlugin\Configurationglpiauto\Lookup;
+use GlpiPlugin\Configurationglpiauto\SlaBuilder;
+use GlpiPlugin\Configurationglpiauto\StateBuilder;
 use PHPUnit\Framework\TestCase;
 use Rule;
 use RuleAction;
 use RuleTicket;
+use SLA;
+use SLM;
+use State;
 
 /**
  * Issue #468 : calendrier modifié à la main après application du Blueprint. Les SLA, catégories et
@@ -158,5 +164,121 @@ final class BlueprintDriftTest extends TestCase
 
         $this->assertSame('blueprint_drift', $check->getKey());
         $this->assertFalse($check->canFix());
+    }
+
+    /**
+     * SLM « SLA standard » écarté le temps du test (renommé puis remis) : l'instance de test est
+     * partagée. Absent, il est signalé seul ; présent, chaque niveau est comparé aux paliers :
+     * délai conforme ignoré, délai modifié proposé à l'adoption, niveau ajouté à la main signalé
+     * sans réapplication, niveaux manquants signalés.
+     */
+    public function testSlaDriftComparesEachAgreementWithTheTiers(): void
+    {
+        global $DB;
+
+        $config = $this->buildConfig();
+        $config->fields['calendar_enabled'] = 0;
+        $config->fields['sla_enabled'] = 1;
+        $config->fields['ola_enabled'] = 0;
+        $config->fields['sla_tiers'] = json_encode(['5' => ['tto_hours' => 3, 'ttr_hours' => 24]]);
+        $config->fields['audit_drift_objects'] = json_encode(['sla']);
+        $expected = SlaBuilder::expectedAgreements($config);
+        [$tto] = array_values(array_filter($expected, static fn (array $e): bool => $e[4] === 5 && $e[1] === SLM::TTO));
+        [$ttr] = array_values(array_filter($expected, static fn (array $e): bool => $e[4] === 5 && $e[1] === SLM::TTR));
+
+        $shared = new SLM();
+        $sharedId = Lookup::loadFirst($shared, ['name' => SlaBuilder::SLM_NAME]) ? (int) $shared->getID() : 0;
+        if ($sharedId > 0) {
+            $DB->update(SLM::getTable(), ['name' => SlaBuilder::SLM_NAME . ' (PHPUnit)'], ['id' => $sharedId]);
+        }
+        $slmId = 0;
+        try {
+            $drift = BlueprintDrift::detect($config);
+            $this->assertSame(
+                [['sla', BlueprintDrift::REMOVED, SlaBuilder::SLM_NAME]],
+                array_map(static fn (array $i): array => [$i['key'], $i['change'], $i['item']], $drift)
+            );
+
+            $slmId = (int) (new SLM())->add([
+                'name'         => SlaBuilder::SLM_NAME,
+                'entities_id'  => 0,
+                'is_recursive' => 1,
+                'calendars_id' => 0,
+            ]);
+            $this->assertGreaterThan(0, $slmId);
+            $agreement = static fn (string $name, int $type, int $number, string $unit): int => (int) (new SLA())->add([
+                'name'            => $name,
+                'slms_id'         => $slmId,
+                'entities_id'     => 0,
+                'is_recursive'    => 1,
+                'type'            => $type,
+                'number_time'     => $number,
+                'definition_time' => $unit,
+            ]);
+            $agreement($tto[2], SLM::TTO, 3, 'hour');
+            $agreement($ttr[2], SLM::TTR, 2, 'day');
+            $agreement('PHPUnit niveau ajouté à la main', SLM::TTO, 30, 'minute');
+
+            $byName = array_column(BlueprintDrift::detect($config), null, 'item');
+            $this->assertArrayNotHasKey($tto[2], $byName, 'délai conforme');
+            $this->assertSame(BlueprintDrift::MODIFIED, $byName[$ttr[2]]['change']);
+            $this->assertSame('sla:ttr:5:48', $byName[$ttr[2]]['adopt'], 'deux jours = 48 heures');
+            $this->assertNotEmpty($byName[$ttr[2]]['link']);
+            $this->assertSame(BlueprintDrift::ADDED, $byName['PHPUnit niveau ajouté à la main']['change']);
+            $this->assertFalse($byName['PHPUnit niveau ajouté à la main']['reapply']);
+            $this->assertNull($byName['PHPUnit niveau ajouté à la main']['adopt']);
+            $removed = array_filter($byName, static fn (array $i): bool => $i['change'] === BlueprintDrift::REMOVED);
+            $this->assertCount(count($expected) - 2, $removed, 'les autres niveaux attendus manquent');
+        } finally {
+            if ($slmId > 0) {
+                foreach ((new SLA())->find(['slms_id' => $slmId]) as $row) {
+                    (new SLA())->delete(['id' => $row['id']], true);
+                }
+                (new SLM())->delete(['id' => $slmId], true);
+            }
+            if ($sharedId > 0) {
+                $DB->update(SLM::getTable(), ['name' => SlaBuilder::SLM_NAME], ['id' => $sharedId]);
+            }
+        }
+    }
+
+    /**
+     * Statut choisi dans l'assistant puis supprimé ou renommé à la main : signalé comme retiré ;
+     * présent : rien à signaler. Le statut partagé éventuel est renommé le temps du test.
+     */
+    public function testMissingSelectedStateIsReported(): void
+    {
+        global $DB;
+
+        $name = StateBuilder::getStateNames()[0];
+        $config = $this->buildConfig();
+        $config->fields['calendar_enabled'] = 0;
+        $config->fields['state_enabled'] = 1;
+        $config->fields['state_names'] = json_encode([$name, 'PHPUnit statut inconnu']);
+        $config->fields['audit_drift_objects'] = json_encode(['states']);
+        $this->assertSame([$name], $config->getStateNames(), 'nom inconnu ignoré');
+
+        $state = new State();
+        $createdId = 0;
+        if (!Lookup::loadFirst($state, ['name' => $name])) {
+            $createdId = (int) $state->add(['name' => $name, 'entities_id' => 0, 'is_recursive' => 1]);
+            $this->assertTrue($state->getFromDB($createdId));
+        }
+        $stateId = (int) $state->getID();
+        try {
+            $this->assertSame([], BlueprintDrift::detect($config));
+
+            $DB->update(State::getTable(), ['name' => $name . ' (PHPUnit)'], ['id' => $stateId]);
+            $drift = BlueprintDrift::detect($config);
+            $this->assertSame(
+                [['states', BlueprintDrift::REMOVED, $name, $name]],
+                array_map(static fn (array $i): array => [$i['key'], $i['change'], $i['item'], $i['expected']], $drift)
+            );
+        } finally {
+            $DB->update(State::getTable(), ['name' => $name], ['id' => $stateId]);
+            if ($createdId > 0) {
+                $state->delete(['id' => $createdId], true);
+            }
+        }
     }
 }

@@ -9,6 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Tests (#551)** : nouveaux tests d'intégration sur la logique encore non couverte : jours
+  fériés par pays (jours fixes et nationaux seulement, pas de doublon quand l'assistant est
+  rejoué ; source de données remplaçable pour ne plus dépendre du réseau), chevauchement de
+  réseaux IP et adresses hors de tout réseau déclaré, écarts au Blueprint sur les SLA (délai
+  modifié, niveau ajouté ou manquant) et sur les statuts, données et destinataires de la
+  notification du rapport d'audit périodique.
+
 ## [1.40.0] - 2026-12-21
 
 - Publiée dans le catalogue de la marketplace GLPI (`configurationglpiauto.xml`).
