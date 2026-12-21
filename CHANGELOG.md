@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.41.1] - 2026-12-21
 
+- Publiée dans le catalogue de la marketplace GLPI (`configurationglpiauto.xml`).
+
 ### Fixed
 
 - **Historique : « Restaurer la sélection » ne remet plus à zéro les champs non cochés (#558).**
