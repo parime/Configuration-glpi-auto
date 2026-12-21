@@ -23,7 +23,7 @@ use GlpiPlugin\Configurationglpiauto\ConfigHistory;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Issue #558 : « Restaurer la sélection » (front/history_restore.php, via ConfigHistory::restore())
+ * Issue #558 : « Restaurer la sélection » (front/history_restore.php, via ConfigHistory::restoreBlueprint())
  * n'écrit que les champs cochés ; les autres gardent leur valeur actuelle au lieu de revenir à leur
  * valeur par défaut. Les trois champs touchés de la vraie ligne `Config` sont remis à leur valeur
  * d'origine dans tearDown(), et les sauvegardes automatiques créées ici sont supprimées.
@@ -83,7 +83,7 @@ final class ConfigHistoryRestoreTest extends TestCase
 
     public function testRestoringOneFieldLeavesTheOthersUnchanged(): void
     {
-        $this->assertSame(1, ConfigHistory::restore(self::blueprint(), ['calendar_begin']));
+        $this->assertSame(1, ConfigHistory::restoreBlueprint(self::blueprint(), ['calendar_begin']));
 
         $current = self::current();
         $this->assertSame('09:30', substr((string) $current['calendar_begin'], 0, 5));
@@ -99,7 +99,7 @@ final class ConfigHistoryRestoreTest extends TestCase
 
     public function testNoSelectedFieldWritesNothing(): void
     {
-        $this->assertSame(0, ConfigHistory::restore(self::blueprint(), []));
+        $this->assertSame(0, ConfigHistory::restoreBlueprint(self::blueprint(), []));
 
         $this->assertSame('07:15', substr((string) self::current()['calendar_begin'], 0, 5));
         $this->assertSame(0, countElementsInTable(ConfigHistory::getTable(), ['id' => ['>', $this->lastHistoryId]]));
@@ -107,7 +107,7 @@ final class ConfigHistoryRestoreTest extends TestCase
 
     public function testRestoringEverythingStillWritesEveryField(): void
     {
-        $this->assertGreaterThan(3, ConfigHistory::restore(self::blueprint()));
+        $this->assertGreaterThan(3, ConfigHistory::restoreBlueprint(self::blueprint()));
 
         $current = self::current();
         $this->assertSame('09:30', substr((string) $current['calendar_begin'], 0, 5));

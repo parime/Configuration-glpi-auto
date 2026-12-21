@@ -118,7 +118,7 @@ final class ConfigHistory extends Compat\Base\ConfigHistoryBase implements Defau
      * @param list<string>|null    $onlyFields
      * @return int Nombre de champs écrits.
      */
-    public static function restore(array $decodedJson, ?array $onlyFields = null): int
+    public static function restoreBlueprint(array $decodedJson, ?array $onlyFields = null): int
     {
         $fields = BlueprintSerializer::fieldsToRestore($decodedJson, Config::getDefaults(), $onlyFields);
         if ($fields === []) {

@@ -62,7 +62,7 @@ if (isset($_POST['restore_all']) || isset($_POST['restore_selected']) || isset($
     // trace automatique, permettant d'annuler la restauration comme n'importe quel autre changement.
     // Issue #558 : « Restaurer la sélection » n'écrit que les champs cochés, les autres gardent leur
     // valeur actuelle.
-    if (ConfigHistory::restore($decoded, $onlyFields) === 0) {
+    if (ConfigHistory::restoreBlueprint($decoded, $onlyFields) === 0) {
         Session::addMessageAfterRedirect(__('Aucun champ sélectionné : rien n\'a été restauré.', 'configurationglpiauto'), false, WARNING);
         Html::back();
     }
