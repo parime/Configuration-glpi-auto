@@ -185,6 +185,10 @@ final class Installer
                 `mail_reject_auto_replies` tinyint NOT NULL DEFAULT 1,
                 `mail_reject_x_auto_response_suppress` tinyint NOT NULL DEFAULT 0,
                 `mail_allowed_domains` varchar(255) NOT NULL DEFAULT '',
+                `webhook_templates_enabled` tinyint NOT NULL DEFAULT 0,
+                `webhook_teams_enabled` tinyint NOT NULL DEFAULT 1,
+                `webhook_mattermost_enabled` tinyint NOT NULL DEFAULT 1,
+                `webhook_siem_enabled` tinyint NOT NULL DEFAULT 1,
                 `task_categories_enabled` tinyint NOT NULL DEFAULT 0,
                 `task_templates_enabled` tinyint NOT NULL DEFAULT 0,
                 `task_template_icons_enabled` tinyint NOT NULL DEFAULT 0,
@@ -503,6 +507,11 @@ final class Installer
             $migration->addField(self::CONFIGS_TABLE, 'mail_reject_auto_replies', 'bool', ['value' => 1]);
             $migration->addField(self::CONFIGS_TABLE, 'mail_reject_x_auto_response_suppress', 'bool', ['value' => 0]);
             $migration->addField(self::CONFIGS_TABLE, 'mail_allowed_domains', 'string', ['value' => '']);
+            // Issue #471 : modèles de webhooks natifs (Teams, Mattermost, SIEM), créés désactivés.
+            $migration->addField(self::CONFIGS_TABLE, 'webhook_templates_enabled', 'bool', ['value' => 0]);
+            $migration->addField(self::CONFIGS_TABLE, 'webhook_teams_enabled', 'bool', ['value' => 1]);
+            $migration->addField(self::CONFIGS_TABLE, 'webhook_mattermost_enabled', 'bool', ['value' => 1]);
+            $migration->addField(self::CONFIGS_TABLE, 'webhook_siem_enabled', 'bool', ['value' => 1]);
         }
 
         // Flat CommonDropdown table, GLPI has no native "fuel type" concept: same minimal shape

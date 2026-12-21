@@ -8602,3 +8602,66 @@ msgstr "Riconosciuti, ma senza diritto di assegnazione nell'entità (diritto «E
 #, php-format
 msgid "%d technicien(s) non attribué(s)"
 msgstr "%d tecnico/i non assegnato/i"
+
+msgid "Préparer des webhooks d'alerte (Teams, Mattermost, SIEM), créés désactivés"
+msgstr "Preparare webhook di allerta (Teams, Mattermost, SIEM), creati disattivati"
+
+msgid "Rien n'est envoyé à l'extérieur : chaque webhook est créé désactivé, avec une adresse d'exemple. Dans Configuration > Webhooks, collez l'adresse fournie par l'outil de destination, puis activez le webhook. GLPI génère et chiffre lui-même la clé de signature. Un webhook du même nom déjà présent n'est jamais modifié."
+msgstr "Nulla viene inviato all'esterno: ogni webhook è creato disattivato, con un indirizzo di esempio. In Configurazione > Webhook, incolla l'indirizzo fornito dallo strumento di destinazione, poi attiva il webhook. GLPI genera e cifra da sé la chiave di firma. Un webhook esistente con lo stesso nome non viene mai modificato."
+
+msgid "Il faut le droit de modifier la configuration générale de GLPI pour créer des webhooks."
+msgstr "Serve il diritto di modificare la configurazione generale di GLPI per creare webhook."
+
+msgid "Destinataires à préparer :"
+msgstr "Destinatari da preparare:"
+
+msgid "Deux webhooks par destinataire, filtrés sur les tickets :"
+msgstr "Due webhook per destinatario, filtrati sui ticket:"
+
+#, php-format
+msgid "%d modèle(s) de webhook prêt(s), désactivé(s) : renseignez leur adresse dans Configuration > Webhooks avant de les activer."
+msgstr "%d modello/i di webhook pronto/i, disattivato/i: inserisci il loro indirizzo in Configurazione > Webhook prima di attivarli."
+
+msgid "Microsoft Teams (application Workflows)"
+msgstr "Microsoft Teams (app Workflows)"
+
+msgid "Mattermost (webhook entrant)"
+msgstr "Mattermost (webhook in entrata)"
+
+msgid "SIEM ou collecteur de journaux (JSON signé de GLPI)"
+msgstr "SIEM o raccoglitore di log (JSON firmato di GLPI)"
+
+msgid "Nouveau ticket de priorité très haute ou majeure"
+msgstr "Nuovo ticket con priorità molto alta o massima"
+
+msgid "Ticket modifié alors que son temps de résolution est dépassé"
+msgstr "Ticket modificato mentre il tempo di risoluzione è superato"
+
+#, php-format
+msgid "%s : nouveau ticket critique"
+msgstr "%s: nuovo ticket critico"
+
+#, php-format
+msgid "%s : ticket en retard sur le temps de résolution"
+msgstr "%s: ticket in ritardo sul tempo di risoluzione"
+
+msgid "Dans Teams, ajoutez au canal le flux Workflows « Send webhook alerts to a channel » et collez ici l'adresse qu'il fournit."
+msgstr "In Teams, aggiungi al canale il flusso Workflows «Send webhook alerts to a channel» e incolla qui l'indirizzo che fornisce."
+
+msgid "Dans Mattermost, créez un webhook entrant (Intégrations > Webhooks entrants) et collez ici son adresse."
+msgstr "In Mattermost, crea un webhook in entrata (Integrazioni > Webhook in entrata) e incolla qui il suo indirizzo."
+
+msgid "Collez ici l'adresse de réception HTTPS de votre SIEM. Il peut vérifier l'en-tête X-GLPI-signature avec le secret de l'onglet Sécurité."
+msgstr "Incolla qui l'indirizzo HTTPS di ricezione del tuo SIEM. Può verificare l'intestazione X-GLPI-signature con il segreto della scheda Sicurezza."
+
+msgid "Modèle créé désactivé par Configuration GLPI Auto : rien n'est envoyé tant que vous ne remplacez pas l'adresse d'exemple et n'activez pas le webhook."
+msgstr "Modello creato disattivato da Configuration GLPI Auto: nulla viene inviato finché non sostituisci l'indirizzo di esempio e non attivi il webhook."
+
+msgid "Ticket critique"
+msgstr "Ticket critico"
+
+msgid "Ticket en retard sur le temps de résolution"
+msgstr "Ticket in ritardo sul tempo di risoluzione"
+
+msgid "Ouvrir le ticket"
+msgstr "Apri il ticket"

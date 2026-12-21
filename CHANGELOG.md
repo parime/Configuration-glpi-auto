@@ -9,6 +9,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Webhooks d'alerte prêts à l'emploi (#471)** : à l'étape « Général & Outils », l'assistant peut
+  préparer des webhooks natifs de GLPI (Configuration > Webhooks) pour Microsoft Teams (application
+  Workflows), Mattermost et un SIEM. Deux webhooks par destinataire, filtrés sur les tickets :
+  nouveau ticket de priorité très haute ou majeure, et ticket modifié alors que son temps de
+  résolution est dépassé. Rien ne part à l'extérieur par défaut :
+  - chaque webhook est créé désactivé, avec une adresse d'exemple jamais résolue (`.invalid`) ;
+  - GLPI génère et chiffre lui-même la clé de signature ;
+  - un webhook du même nom déjà présent n'est jamais modifié.
+
+  Les messages Teams (carte adaptative) et Mattermost (texte Markdown) suivent la documentation
+  officielle de ces outils ; le SIEM reçoit le JSON complet et signé de GLPI. Chaque valeur
+  du ticket (titre, statut, entité, priorité) est encodée en JSON : un titre de ticket ne peut ni
+  casser le message ni y ajouter de champ, et le lien vers le ticket ne contient que son numéro. Il faut le droit
+  de modifier la configuration générale de GLPI.
+
 ### Changed
 
 - **Tests (#551)** : nouveaux tests d'intégration sur la logique encore non couverte : jours

@@ -1488,6 +1488,36 @@
           </ul>
         </div>
 
+        {# Issue #471 : modèles de webhooks natifs de GLPI, créés désactivés (WebhookTemplateBuilder). #}
+        <div class="form-check form-switch mb-2">
+          <input type="hidden" name="webhook_templates_enabled" value="0">
+          <input type="checkbox" name="webhook_templates_enabled" value="1" class="form-check-input" id="cga-webhook-templates-enabled" {{ config.webhook_templates_enabled|default(0) ? 'checked' : '' }} {{ can_create_webhooks ? '' : 'disabled' }}>
+          <label class="form-check-label" for="cga-webhook-templates-enabled"><i class="ti ti-webhook me-1"></i>{{ __('Préparer des webhooks d\'alerte (Teams, Mattermost, SIEM), créés désactivés', 'configurationglpiauto') }}</label>
+        </div>
+        <div id="cga-webhook-templates-fields" style="display: none;" class="mb-3">
+          <div class="alert alert-info py-2 small mb-2">
+            <i class="ti ti-shield-lock me-1"></i>{{ __('Rien n\'est envoyé à l\'extérieur : chaque webhook est créé désactivé, avec une adresse d\'exemple. Dans Configuration > Webhooks, collez l\'adresse fournie par l\'outil de destination, puis activez le webhook. GLPI génère et chiffre lui-même la clé de signature. Un webhook du même nom déjà présent n\'est jamais modifié.', 'configurationglpiauto') }}
+          </div>
+          {% if not can_create_webhooks %}
+            <p class="text-warning small mb-2"><i class="ti ti-lock me-1"></i>{{ __('Il faut le droit de modifier la configuration générale de GLPI pour créer des webhooks.', 'configurationglpiauto') }}</p>
+          {% endif %}
+          <p class="text-muted small mb-1">{{ __('Destinataires à préparer :', 'configurationglpiauto') }}</p>
+          {% for target, label in webhook_targets_preview %}
+            {% set field = 'webhook_' ~ target ~ '_enabled' %}
+            <div class="form-check ms-2">
+              <input type="hidden" name="{{ field }}" value="0">
+              <input type="checkbox" name="{{ field }}" value="1" class="form-check-input" id="cga-{{ field|replace({'_': '-'}) }}" {{ attribute(config, field)|default(0) ? 'checked' : '' }}>
+              <label class="form-check-label" for="cga-{{ field|replace({'_': '-'}) }}">{{ label }}</label>
+            </div>
+          {% endfor %}
+          <p class="text-muted small mb-1 mt-2">{{ __('Deux webhooks par destinataire, filtrés sur les tickets :', 'configurationglpiauto') }}</p>
+          <ul class="mb-0 small">
+            {% for label in webhook_scenarios_preview %}
+              <li>{{ label }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+
         <div class="form-check form-switch mb-2">
           <input type="hidden" name="kb_categories_enabled" value="0">
           <input type="checkbox" name="kb_categories_enabled" value="1" class="form-check-input" id="cga-kb-categories-enabled" {{ config.kb_categories_enabled|default(0) ? 'checked' : '' }}>
@@ -3206,6 +3236,7 @@
   wireIconsToggle('cga-user-category-icons-enabled', '.cga-user-category-icon');
   var fieldUnicityEnabledInput = wireSimpleToggle('cga-field-unicity-enabled', 'cga-field-unicity-fields');
   var rssFeedsEnabledInput = wireSimpleToggle('cga-rss-feeds-enabled', 'cga-rss-feeds-fields');
+  wireSimpleToggle('cga-webhook-templates-enabled', 'cga-webhook-templates-fields');
   var kbCategoriesEnabledInput = document.getElementById('cga-kb-categories-enabled');
   var kbCategoriesFields = document.getElementById('cga-kb-categories-fields');
   function toggleKbCategoriesFields() {
