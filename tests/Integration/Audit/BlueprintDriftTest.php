@@ -281,4 +281,49 @@ final class BlueprintDriftTest extends TestCase
             }
         }
     }
+
+    /**
+     * Contrôle d'audit sur la configuration enregistrée : un écart donne un seul constat, avec le
+     * lien vers la liste des écarts ; sans écart, aucun constat. Configuration remise à la fin.
+     */
+    public function testCheckReportsTheDriftOfTheSavedConfiguration(): void
+    {
+        global $DB;
+
+        $name = StateBuilder::getStateNames()[0];
+        $config = Config::getConfig();
+        $fields = ['state_enabled', 'state_names', 'audit_drift_objects'];
+        $saved = array_intersect_key($config->fields, array_flip($fields));
+        $state = new State();
+        $createdId = 0;
+        if (!Lookup::loadFirst($state, ['name' => $name])) {
+            $createdId = (int) $state->add(['name' => $name, 'entities_id' => 0, 'is_recursive' => 1]);
+            $this->assertTrue($state->getFromDB($createdId));
+        }
+        $stateId = (int) $state->getID();
+        try {
+            $this->assertTrue($config->update([
+                'id'                  => $config->getID(),
+                'state_enabled'       => 1,
+                'state_names'         => json_encode([$name]),
+                'audit_drift_objects' => json_encode(['states']),
+            ]));
+            $check = new BlueprintDriftCheck();
+            $this->assertSame([], $check->analyze(), 'statut présent : aucun écart');
+
+            $DB->update(State::getTable(), ['name' => $name . ' (PHPUnit)'], ['id' => $stateId]);
+            $findings = $check->analyze();
+            $this->assertCount(1, $findings);
+            $this->assertSame('blueprint_drift', $findings[0]->checkKey);
+            $this->assertStringContainsString('1', $findings[0]->description);
+            $this->assertCount(1, $findings[0]->links);
+            $this->assertStringContainsString('audit.php#blueprint-dri', (string) array_values($findings[0]->links)[0]);
+        } finally {
+            $DB->update(State::getTable(), ['name' => $name], ['id' => $stateId]);
+            if ($createdId > 0) {
+                $state->delete(['id' => $createdId], true);
+            }
+            $config->update(['id' => $config->getID()] + $saved);
+        }
+    }
 }

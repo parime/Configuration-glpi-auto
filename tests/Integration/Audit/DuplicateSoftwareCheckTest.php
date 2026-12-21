@@ -18,6 +18,7 @@
 namespace GlpiPlugin\Configurationglpiauto\Tests\Integration\Audit;
 
 use Computer;
+use GlpiPlugin\Configurationglpiauto\Audit\AuditFinding;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\DuplicateSoftwareCheck;
 use GlpiPlugin\Configurationglpiauto\Config;
 use GlpiPlugin\Configurationglpiauto\SoftwareMerger;
@@ -110,7 +111,19 @@ final class DuplicateSoftwareCheckTest extends TestCase
         $this->assertSame([$twin], array_column($group[0]['duplicates'], 'id'));
         $this->assertSame(3, $group[0]['installations'], 'aperçu : installations à reporter');
 
-        (new DuplicateSoftwareCheck())->fix();
+        // Constat de l'audit : proposé à la fusion, le logiciel et son éditeur cités.
+        $check = new DuplicateSoftwareCheck();
+        $this->assertTrue($check->canFix());
+        $findings = array_values(array_filter(
+            $check->analyze(),
+            static fn (AuditFinding $f): bool => str_contains($f->description, $name)
+        ));
+        $this->assertCount(1, $findings);
+        $this->assertSame(AuditFinding::SEVERITY_WARNING, $findings[0]->severity);
+        $this->assertTrue($findings[0]->fixable);
+        $this->assertStringContainsString('PHPUnit Editeur ' . $this->suffix, $findings[0]->description);
+
+        $check->fix();
 
         $this->assertFalse((new Software())->getFromDB($twin), 'doublon supprimé');
         $this->assertSame(["$keep:1.0"], self::installed($both), 'une seule ligne quand les deux étaient installées');

@@ -19,6 +19,7 @@ namespace GlpiPlugin\Configurationglpiauto\Tests\Integration;
 
 use Calendar;
 use CalendarSegment;
+use Entity;
 use GlpiPlugin\Configurationglpiauto\CalendarBuilder;
 use GlpiPlugin\Configurationglpiauto\Config;
 use PHPUnit\Framework\TestCase;
@@ -172,5 +173,71 @@ final class CalendarBuilderTest extends TestCase
 
         $this->assertNull($result);
         $this->assertFalse((new Calendar())->getFromDBByCrit(['name' => self::CALENDAR_NAME]));
+    }
+
+    /**
+     * Calendrier propre à un client (MSP) : rien s'il est désactivé ; sinon nommé d'après le
+     * client, avec la pause déjeuner, puis attribué aux entités, une par une ou par
+     * correspondance entité => calendrier. Le calendrier partagé se retrouve par son nom.
+     */
+    public function testClientCalendarIsNamedAfterTheClientAndAssignedToItsEntities(): void
+    {
+        $builder = new CalendarBuilder();
+        $client = 'PHPUnit client ' . random_int(1000, 9999);
+        $this->assertNull($builder->buildFromOverride($client, ['enabled' => false, 'days' => [1], 'begin' => '08:00', 'end' => '18:00']));
+
+        $entities = [];
+        $calendarId = 0;
+        try {
+            $calendarId = (int) $builder->buildFromOverride($client, [
+                'enabled'           => true,
+                'days'              => [1, 3],
+                'begin'             => '09:00',
+                'end'               => '17:00',
+                'lunchBreakEnabled' => true,
+                'lunchBegin'        => '12:00',
+                'lunchEnd'          => '13:00',
+            ]);
+            $this->assertGreaterThan(0, $calendarId);
+            $calendar = new Calendar();
+            $this->assertTrue($calendar->getFromDB($calendarId));
+            $this->assertStringContainsString($client, (string) $calendar->fields['name']);
+            $this->assertSame([0, 1], [(int) $calendar->fields['entities_id'], (int) $calendar->fields['is_recursive']]);
+            $ranges = [];
+            foreach ((new CalendarSegment())->find(['calendars_id' => $calendarId], ['day', 'begin']) as $row) {
+                $ranges[] = $row['day'] . ' ' . $row['begin'] . '-' . $row['end'];
+            }
+            $this->assertSame([
+                '1 09:00:00-12:00:00', '1 13:00:00-17:00:00',
+                '3 09:00:00-12:00:00', '3 13:00:00-17:00:00',
+            ], $ranges, 'deux plages par jour autour de la pause');
+
+            foreach (['A', 'B'] as $suffix) {
+                $entities[$suffix] = (int) (new Entity())->add(['name' => $client . ' ' . $suffix, 'entities_id' => 0]);
+                $this->assertGreaterThan(0, $entities[$suffix]);
+            }
+            $builder->assignToEntities($calendarId, [$entities['A']]);
+            $builder->assignMap([$entities['B'] => $calendarId]);
+            foreach ($entities as $entityId) {
+                $entity = new Entity();
+                $this->assertTrue($entity->getFromDB($entityId));
+                $this->assertSame([$calendarId, $calendarId], [(int) $entity->fields['calendars_id'], (int) $entity->fields['calendars_strategy']]);
+            }
+
+            $shared = $this->buildConfig(['calendar_enabled' => 1, 'calendar_name' => (string) $calendar->fields['name']]);
+            $this->assertSame($calendarId, CalendarBuilder::findShared($shared));
+            $this->assertNull(CalendarBuilder::findShared($this->buildConfig(['calendar_enabled' => 0])));
+            $this->assertNull(CalendarBuilder::findShared($this->buildConfig([
+                'calendar_enabled' => 1,
+                'calendar_name'    => $client . ' inconnu',
+            ])));
+        } finally {
+            foreach ($entities as $entityId) {
+                (new Entity())->delete(['id' => $entityId], true);
+            }
+            if ($calendarId > 0) {
+                (new Calendar())->delete(['id' => $calendarId], true);
+            }
+        }
     }
 }
