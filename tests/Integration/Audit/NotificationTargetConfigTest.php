@@ -78,8 +78,10 @@ final class NotificationTargetConfigTest extends TestCase
         $this->assertSame((string) $expected['counts']['critical'], $data['##audit.critical##']);
         $this->assertStringEndsWith('/plugins/configurationglpiauto/front/audit.php', $data['##audit.url##']);
         $this->assertNotSame('', $data['##audit.action##']);
-        $this->assertCount(count($expected['problems']), $data['problems']);
-        foreach ($data['problems'] as $problem) {
+        /** @var list<array<string, string>> $problems */
+        $problems = $data['problems'];
+        $this->assertCount(count($expected['problems']), $problems);
+        foreach ($problems as $problem) {
             $this->assertSame(
                 ['##problem.severity##', '##problem.domain##', '##problem.title##', '##problem.recommendation##'],
                 array_keys($problem)

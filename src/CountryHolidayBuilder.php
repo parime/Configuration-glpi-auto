@@ -205,7 +205,9 @@ class CountryHolidayBuilder
     private function buildForCountry(string $isoCode, array $calendarIds): int
     {
         $fetch = $this->fetcher ?? $this->fetchHolidays(...);
+        /** @var array<int, array{date: string, localName: string, global: bool}>|null $yearA */
         $yearA = $fetch($isoCode, (int) date('Y'));
+        /** @var array<int, array{date: string, localName: string, global: bool}>|null $yearB */
         $yearB = $fetch($isoCode, (int) date('Y') + 1);
         if ($yearA === null || $yearB === null) {
             return 0;
