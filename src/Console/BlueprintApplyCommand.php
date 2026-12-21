@@ -72,7 +72,13 @@ final class BlueprintApplyCommand extends AbstractCgaCommand
         try {
             $format = CliReport::format($input->getOption('format'));
             $defaults = Config::getDefaults();
-            $fields = BlueprintSerializer::import($decoded, $defaults, CliReport::fields($input->getOption('fields'), $defaults));
+            $only = CliReport::fields($input->getOption('fields'), $defaults);
+            $fields = BlueprintSerializer::import($decoded, $defaults, $only);
+            if ($only !== null) {
+                // import() remet les autres champs à leur valeur par défaut : seuls les champs
+                // demandés sont comparés et écrits, le reste de la configuration est conservé.
+                $fields = array_intersect_key($fields, array_flip($only));
+            }
         } catch (InvalidArgumentException $e) {
             $output->writeln('<error>' . $e->getMessage() . '</error>');
 
