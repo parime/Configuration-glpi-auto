@@ -9,6 +9,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Commandes console (#469)** : la configuration se versionne et se déploie depuis une chaîne
+  d'intégration continue, avec les classes de commande de GLPI 11 et 12 :
+  - `php bin/console plugins:configurationglpiauto:blueprint:export [--output=fichier.json]
+    [--fields=a,b] [--force]` exporte la configuration en Blueprint JSON (même format que la page
+    « Profils et Blueprints ») ;
+  - `php bin/console plugins:configurationglpiauto:blueprint:apply fichier.json [--fields=a,b]
+    [--format=json] [--write]` liste les écarts avec la configuration. **Simulation par défaut** :
+    rien n'est écrit sans `--write`. Avec `--write`, l'état précédent est sauvegardé dans
+    l'historique, comme pour une restauration ; le déploiement dans GLPI reste relu dans la page
+    « Déployer » ;
+  - `php bin/console plugins:configurationglpiauto:audit [--format=json] [--fail-on=warning]`
+    lance l'audit en lecture seule ; `--fail-on` rend le code de sortie 1 dès un constat de la
+    gravité choisie.
+
 ## [1.41.0] - 2026-12-21
 
 ### Added

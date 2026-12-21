@@ -8665,3 +8665,85 @@ msgstr "Ticket in ritardo sul tempo di risoluzione"
 
 msgid "Ouvrir le ticket"
 msgstr "Apri il ticket"
+
+msgid "Le plugin Configuration GLPI Auto n'est pas activé."
+msgstr "Il plugin Configuration GLPI Auto non è attivato."
+
+msgid "Exporter la configuration actuelle en Blueprint JSON"
+msgstr "Esporta la configurazione attuale come Blueprint JSON"
+
+msgid "Fichier à écrire (sortie standard par défaut)"
+msgstr "File da scrivere (output standard per impostazione predefinita)"
+
+msgid "Nom du Blueprint"
+msgstr "Nome del Blueprint"
+
+msgid "Champs à exporter, séparés par des virgules (tous par défaut)"
+msgstr "Campi da esportare, separati da virgole (tutti per impostazione predefinita)"
+
+msgid "Remplacer le fichier s'il existe déjà"
+msgstr "Sostituisci il file se esiste già"
+
+#, php-format
+msgid "Le fichier %s existe déjà : ajoutez --force pour le remplacer."
+msgstr "Il file %s esiste già: aggiungere --force per sostituirlo."
+
+#, php-format
+msgid "Impossible d'écrire le fichier %s."
+msgstr "Impossibile scrivere il file %s."
+
+#, php-format
+msgid "Blueprint exporté dans %1$s (%2$d champs)."
+msgstr "Blueprint esportato in %1$s (%2$d campi)."
+
+msgid "Appliquer un Blueprint JSON à la configuration (simulation par défaut)"
+msgstr "Applica un Blueprint JSON alla configurazione (simulazione per impostazione predefinita)"
+
+msgid "Écrire réellement la configuration (sans cette option : simulation)"
+msgstr "Scrivi realmente la configurazione (senza questa opzione: simulazione)"
+
+msgid "Champs à appliquer, séparés par des virgules (tous par défaut)"
+msgstr "Campi da applicare, separati da virgole (tutti per impostazione predefinita)"
+
+msgid "Format de sortie : text ou json"
+msgstr "Formato di output: text o json"
+
+#, php-format
+msgid "Impossible de lire le fichier %s."
+msgstr "Impossibile leggere il file %s."
+
+msgid "La configuration n'a pas pu être mise à jour."
+msgstr "Impossibile aggiornare la configurazione."
+
+msgid "Aucun écart : la configuration correspond déjà au Blueprint."
+msgstr "Nessuna differenza: la configurazione corrisponde già al Blueprint."
+
+msgid "Champ"
+msgstr "Campo"
+
+msgid "Valeur du Blueprint"
+msgstr "Valore del Blueprint"
+
+#, php-format
+msgid "%d champ(s) mis à jour. L'état précédent est sauvegardé dans l'historique ; déployez ensuite depuis la page « Déployer » du plugin."
+msgstr "%d campo/i aggiornato/i. Lo stato precedente è salvato nella cronologia; distribuire poi dalla pagina «Distribuisci» del plugin."
+
+#, php-format
+msgid "Simulation : %d champ(s) seraient modifiés. Relancez avec --write pour appliquer."
+msgstr "Simulazione: %d campo/i verrebbero modificati. Rieseguire con --write per applicare."
+
+msgid "Lancer l'audit de configuration (lecture seule)"
+msgstr "Esegui l'audit della configurazione (sola lettura)"
+
+msgid "Code de sortie 1 dès un constat de cette gravité : none, info, warning ou critical"
+msgstr "Codice di uscita 1 non appena un rilievo ha questa gravità: none, info, warning o critical"
+
+msgid "Aucun constat : la configuration respecte toutes les vérifications."
+msgstr "Nessun rilievo: la configurazione supera tutti i controlli."
+
+msgid "Vérification"
+msgstr "Controllo"
+
+#, php-format
+msgid "%1$d constat(s) : %2$d critique(s), %3$d avertissement(s), %4$d information(s)."
+msgstr "%1$d rilievo/i: %2$d critico/i, %3$d avviso/i, %4$d informazione/i."
