@@ -17,6 +17,7 @@
 
 namespace GlpiPlugin\Configurationglpiauto\Tests\Integration;
 
+use GlpiPlugin\Configurationglpiauto\Install\InitialRights;
 use GlpiPlugin\Configurationglpiauto\Profile;
 use Migration;
 use PHPUnit\Framework\TestCase;
@@ -44,7 +45,8 @@ final class ProfileTest extends TestCase
             $this->assertSame($profileCount, $count, "Exactly one '$right' row per real profile: no duplicate from running install() twice.");
         }
 
-        $superAdmin = $DB->request(['FROM' => \Profile::getTable(), 'WHERE' => ['name' => 'Super-Admin']])->current();
+        // Issue #563: the Super-Admin is the profile with id 4, even renamed.
+        $superAdmin = ['id' => InitialRights::SUPER_ADMIN_PROFILE];
         foreach ([Profile::RIGHT_PROFILE, Profile::RIGHT_CONFIG] as $right) {
             $row = $DB->request(['FROM' => ProfileRight::getTable(), 'WHERE' => ['profiles_id' => $superAdmin['id'], 'name' => $right]])->current();
             $this->assertSame(ALLSTANDARDRIGHT, (int) $row['rights']);
@@ -66,7 +68,8 @@ final class ProfileTest extends TestCase
             Profile::install(new Migration('1.0.0'));
         }
 
-        $superAdmin = $DB->request(['FROM' => \Profile::getTable(), 'WHERE' => ['name' => 'Super-Admin']])->current();
+        // Issue #563: the Super-Admin is the profile with id 4, even renamed.
+        $superAdmin = ['id' => InitialRights::SUPER_ADMIN_PROFILE];
         foreach ([Profile::RIGHT_PROFILE, Profile::RIGHT_CONFIG] as $right) {
             $row = $DB->request(['FROM' => ProfileRight::getTable(), 'WHERE' => ['profiles_id' => $superAdmin['id'], 'name' => $right]])->current();
             $this->assertNotNull($row, "install() must recreate the '$right' row after uninstall().");

@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Corrigé
+
+- **Droits du plugin à l'installation** (#563, règle de glpi-plugin-template) : les droits étaient
+  accordés, à l'installation et à chaque mise à jour, au profil trouvé par son nom « Super-Admin ».
+  Un profil renommé ne recevait rien, et un Super-Admin volontairement restreint retrouvait tous ses
+  droits à la mise à jour suivante. Désormais, chaque droit est accordé à sa création seulement, au
+  profil d'id 4 (le Super-Admin livré par GLPI, même renommé) et au profil actif de la personne qui
+  installe ; la session est mise à jour, le menu apparaît sans se reconnecter. Une mise à jour ne
+  réécrit plus aucun droit déjà présent, et n'en retire aucun.
+
 ## [1.41.1] - 2026-12-21
 
 - Publiée dans le catalogue de la marketplace GLPI (`configurationglpiauto.xml`).

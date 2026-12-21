@@ -18,6 +18,7 @@
 namespace GlpiPlugin\Configurationglpiauto;
 
 use Glpi\Application\View\TemplateRenderer;
+use GlpiPlugin\Configurationglpiauto\Install\InitialRights;
 
 /**
  * Declares this plugin's rights in GLPI's standard profile matrix (Administration > Profils).
@@ -41,10 +42,18 @@ class Profile extends \CommonGLPI
     {
         global $DB;
 
+        // Issue #563 (rule of glpi-plugin-template): a right is granted only when it is created,
+        // never rewritten afterwards. Before, every install/update granted it to the profile named
+        // "Super-Admin": nothing for a renamed profile, and a restricted Super-Admin was reset.
+        $created = [];
+        foreach (self::ALL_RIGHTS as $right) {
+            $created[$right] = countElementsInTable(\ProfileRight::getTable(), ['name' => $right]) === 0;
+        }
+
         // \ProfileRight::addProfileRights() does a raw INSERT per profile with no existence
         // check: fine on a first install, but fatals with a duplicate-key error if install()
         // ever runs again (e.g. plugin:install --force, or a future version bump). Insert only
-        // the missing profile/right pairs instead, same fix already applied on remise-glpi.
+        // the missing profile/right pairs instead (rights 0), same fix already applied on remise-glpi.
         $existing = [];
         foreach ($DB->request(['FROM' => \ProfileRight::getTable(), 'WHERE' => ['name' => self::ALL_RIGHTS]]) as $row) {
             $existing[$row['profiles_id'] . '|' . $row['name']] = true;
@@ -61,11 +70,8 @@ class Profile extends \CommonGLPI
             }
         }
 
-        // Grants full rights to the "Super-Admin" profile so the plugin is usable immediately
-        // after install. updateProfileRights() IS idempotent, unlike addProfileRights() above.
-        $rows = $DB->request(['FROM' => \Profile::getTable(), 'WHERE' => ['name' => 'Super-Admin']]);
-        foreach ($rows as $row) {
-            \ProfileRight::updateProfileRights((int) $row['id'], array_fill_keys(self::ALL_RIGHTS, ALLSTANDARDRIGHT));
+        foreach (array_keys(array_filter($created)) as $right) {
+            InitialRights::grant($right, ALLSTANDARDRIGHT);
         }
     }
 
