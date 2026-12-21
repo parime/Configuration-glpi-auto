@@ -16,7 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   rejoué ; source de données remplaçable pour ne plus dépendre du réseau), chevauchement de
   réseaux IP et adresses hors de tout réseau déclaré, écarts au Blueprint sur les SLA (délai
   modifié, niveau ajouté ou manquant) et sur les statuts, données et destinataires de la
-  notification du rapport d'audit périodique.
+  notification du rapport d'audit périodique, réglages de session risqués et sessions anciennes
+  d'un compte sans privilège.
 
 ## [1.40.0] - 2026-12-21
 

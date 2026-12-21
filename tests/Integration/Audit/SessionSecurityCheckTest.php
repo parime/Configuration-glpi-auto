@@ -23,6 +23,7 @@ use GlpiPlugin\Configurationglpiauto\Audit\Checks\SessionSecurityCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\SessionSecurity;
 use GlpiPlugin\Configurationglpiauto\Compat\GlpiVersion;
 use PHPUnit\Framework\TestCase;
+use CronTask;
 use Profile;
 use Profile_User;
 use User;
@@ -125,5 +126,84 @@ final class SessionSecurityCheckTest extends TestCase
         $this->assertSame(AuditFinding::SEVERITY_WARNING, $reported->severity);
         $this->assertStringContainsString('id=' . $this->userId, $reported->links[self::USER_NAME]);
         $this->assertStringContainsString('forcetab=User$5', $reported->links[self::USER_NAME]);
+    }
+
+    /**
+     * Réglages risqués (nettoyage des sessions arrêté, historique non conservé, « Se souvenir de
+     * moi » trop long) et session de plus de sept jours d'un compte sans privilège : chacun donne
+     * son constat. Les réglages sont changés en mémoire ou remis à la fin.
+     */
+    public function testRiskySettingsAndOldSessionsAreReported(): void
+    {
+        global $CFG_GLPI, $DB;
+
+        if (!SessionSecurity::isAvailable()) {
+            $this->markTestSkipped('Session tracking only exists from GLPI 12.');
+        }
+
+        $plainId = (int) (new User())->add(['name' => self::USER_NAME . '-plain', 'is_active' => 1, 'authtype' => 1]);
+        $this->assertGreaterThan(0, $plainId);
+        $tenDaysAgo = date('Y-m-d H:i:s', time() - (SessionSecurity::OLD_SESSION_DAYS + 3) * 86400);
+        $this->assertTrue((bool) $DB->insert(SessionSecurity::TABLE, [
+            'users_id'          => $plainId,
+            'login_session_uid' => self::SESSION_UID,
+            'session_file'      => 'sess_' . self::SESSION_UID,
+            'ip_address'        => '192.0.2.11',
+            'user_agent'        => 'Fictitious browser',
+            'auth_type'         => 1,
+            'created_at'        => $tenDaysAgo,
+            'last_activity_at'  => $tenDaysAgo,
+        ]));
+
+        $savedConfig = [
+            'login_remember_time'          => $CFG_GLPI['login_remember_time'] ?? null,
+            'login_history_retention_days' => $CFG_GLPI['login_history_retention_days'] ?? null,
+        ];
+        $cron = new CronTask();
+        $cronFound = $cron->getFromDBbyName(CronTask::class, 'session');
+        $savedState = $cronFound ? (int) $cron->fields['state'] : null;
+        try {
+            $CFG_GLPI['login_remember_time'] = (SessionSecurity::REMEMBER_MAX_DAYS + 23) * 86400;
+            $CFG_GLPI['login_history_retention_days'] = 0;
+            if ($cronFound) {
+                $DB->update(CronTask::getTable(), ['state' => CronTask::STATE_DISABLE], ['id' => $cron->getID()]);
+            }
+
+            $findings = (new SessionSecurityCheck())->analyze();
+            $bySeverity = [];
+            foreach ($findings as $finding) {
+                $bySeverity[$finding->severity][] = $finding;
+            }
+            $remember = array_values(array_filter(
+                $bySeverity[AuditFinding::SEVERITY_INFO] ?? [],
+                static fn (AuditFinding $f): bool => $f->links === [] && str_contains($f->description, '30')
+            ));
+            $this->assertCount(1, $remember, 'durée de « Se souvenir de moi » en jours dans le constat');
+            $old = array_values(array_filter(
+                $findings,
+                static fn (AuditFinding $f): bool => isset($f->links[self::USER_NAME . '-plain'])
+            ));
+            $this->assertCount(1, $old, 'session de plus de sept jours d\'un compte sans privilège');
+            $this->assertSame(AuditFinding::SEVERITY_INFO, $old[0]->severity);
+            $this->assertStringContainsString(self::USER_NAME . '-plain', $old[0]->description);
+            $this->assertGreaterThanOrEqual(
+                $cronFound ? 2 : 1,
+                count($bySeverity[AuditFinding::SEVERITY_WARNING] ?? []),
+                'nettoyage des sessions arrêté et historique non conservé'
+            );
+        } finally {
+            foreach ($savedConfig as $key => $value) {
+                if ($value === null) {
+                    unset($CFG_GLPI[$key]);
+                } else {
+                    $CFG_GLPI[$key] = $value;
+                }
+            }
+            if ($savedState !== null) {
+                $DB->update(CronTask::getTable(), ['state' => $savedState], ['id' => $cron->getID()]);
+            }
+            $DB->delete(SessionSecurity::TABLE, ['users_id' => $plainId]);
+            (new User())->delete(['id' => $plainId], true);
+        }
     }
 }
