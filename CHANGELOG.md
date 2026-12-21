@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Corrigé
+### Fixed
 
 - **Droits du plugin à l'installation** (#563, règle de glpi-plugin-template) : les droits étaient
   accordés, à l'installation et à chaque mise à jour, au profil trouvé par son nom « Super-Admin ».

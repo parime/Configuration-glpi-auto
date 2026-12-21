@@ -66,6 +66,17 @@ final class InitialRightsTest extends TestCase
         return $rights;
     }
 
+    /**
+     * Session of a person installing the plugin: installing requires the core "config" UPDATE right,
+     * which is also what lets ProfileRight grant rights the session does not hold yet.
+     *
+     * @return array<string, int|string>
+     */
+    private static function installerSession(): array
+    {
+        return ['id' => self::ADMIN_PROFILE, 'interface' => 'central', 'config' => READ | UPDATE];
+    }
+
     /** Database where the plugin was never installed (rolled back after the test). */
     private static function forgetRights(): void
     {
@@ -76,7 +87,7 @@ final class InitialRightsTest extends TestCase
     public function testFirstInstallFromTheInterfaceGrantsSuperAdminAndTheInstallerOnly(): void
     {
         self::forgetRights();
-        $_SESSION['glpiactiveprofile'] = ['id' => self::ADMIN_PROFILE];
+        $_SESSION['glpiactiveprofile'] = self::installerSession();
 
         Profile::install(new Migration('1.0.0'));
 
@@ -121,7 +132,7 @@ final class InitialRightsTest extends TestCase
         Profile::install(new Migration('1.0.0'));
         $DB->update('glpi_profilerights', ['rights' => READ], ['name' => self::RIGHTS, 'profiles_id' => InitialRights::SUPER_ADMIN_PROFILE]);
         $before = array_map(self::rightsOf(...), self::RIGHTS);
-        $_SESSION['glpiactiveprofile'] = ['id' => self::ADMIN_PROFILE];
+        $_SESSION['glpiactiveprofile'] = self::installerSession();
 
         Profile::install(new Migration('1.0.0'));
 
