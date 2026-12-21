@@ -8627,3 +8627,104 @@ msgstr ""
 #, php-format
 msgid "%d technicien(s) non attribué(s)"
 msgstr ""
+
+#: templates/wizard.html.twig
+msgid ""
+"Préparer des webhooks d'alerte (Teams, Mattermost, SIEM), créés désactivés"
+msgstr ""
+
+#: templates/wizard.html.twig
+msgid ""
+"Rien n'est envoyé à l'extérieur : chaque webhook est créé désactivé, avec "
+"une adresse d'exemple. Dans Configuration > Webhooks, collez l'adresse "
+"fournie par l'outil de destination, puis activez le webhook. GLPI génère et "
+"chiffre lui-même la clé de signature. Un webhook du même nom déjà présent "
+"n'est jamais modifié."
+msgstr ""
+
+#: templates/wizard.html.twig
+msgid ""
+"Il faut le droit de modifier la configuration générale de GLPI pour créer "
+"des webhooks."
+msgstr ""
+
+#: templates/wizard.html.twig
+msgid "Destinataires à préparer :"
+msgstr ""
+
+#: templates/wizard.html.twig
+msgid "Deux webhooks par destinataire, filtrés sur les tickets :"
+msgstr ""
+
+#: front/wizard.php:1171
+#, php-format
+msgid ""
+"%d modèle(s) de webhook prêt(s), désactivé(s) : renseignez leur adresse dans "
+"Configuration > Webhooks avant de les activer."
+msgstr ""
+
+#: src/WebhookTemplateBuilder.php:153
+msgid "Microsoft Teams (application Workflows)"
+msgstr ""
+
+#: src/WebhookTemplateBuilder.php:154
+msgid "Mattermost (webhook entrant)"
+msgstr ""
+
+#: src/WebhookTemplateBuilder.php:155
+msgid "SIEM ou collecteur de journaux (JSON signé de GLPI)"
+msgstr ""
+
+#: src/WebhookTemplateBuilder.php:167
+msgid "Nouveau ticket de priorité très haute ou majeure"
+msgstr ""
+
+#: src/WebhookTemplateBuilder.php:168
+msgid "Ticket modifié alors que son temps de résolution est dépassé"
+msgstr ""
+
+#: src/WebhookTemplateBuilder.php:182
+#, php-format
+msgid "%s : nouveau ticket critique"
+msgstr ""
+
+#: src/WebhookTemplateBuilder.php:183
+#, php-format
+msgid "%s : ticket en retard sur le temps de résolution"
+msgstr ""
+
+#: src/WebhookTemplateBuilder.php:191
+msgid ""
+"Dans Teams, ajoutez au canal le flux Workflows « Send webhook alerts to a "
+"channel » et collez ici l'adresse qu'il fournit."
+msgstr ""
+
+#: src/WebhookTemplateBuilder.php:192
+msgid ""
+"Dans Mattermost, créez un webhook entrant (Intégrations > Webhooks entrants) "
+"et collez ici son adresse."
+msgstr ""
+
+#: src/WebhookTemplateBuilder.php:193
+msgid ""
+"Collez ici l'adresse de réception HTTPS de votre SIEM. Il peut vérifier l'en-"
+"tête X-GLPI-signature avec le secret de l'onglet Sécurité."
+msgstr ""
+
+#: src/WebhookTemplateBuilder.php:196
+msgid ""
+"Modèle créé désactivé par Configuration GLPI Auto : rien n'est envoyé tant "
+"que vous ne remplacez pas l'adresse d'exemple et n'activez pas le webhook."
+msgstr ""
+
+#: src/WebhookTemplateBuilder.php:233
+msgid "Ticket critique"
+msgstr ""
+
+#: src/WebhookTemplateBuilder.php:234
+msgid "Ticket en retard sur le temps de résolution"
+msgstr ""
+
+#: src/WebhookTemplateBuilder.php:248 src/WebhookTemplateBuilder.php:270
+msgid "Ouvrir le ticket"
+msgstr ""
