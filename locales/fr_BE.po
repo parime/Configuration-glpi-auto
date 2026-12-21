@@ -8672,3 +8672,6 @@ msgstr "Ticket en retard sur le temps de résolution"
 
 msgid "Ouvrir le ticket"
 msgstr "Ouvrir le ticket"
+
+msgid "Aucun champ sélectionné : rien n'a été restauré."
+msgstr "Aucun champ sélectionné : rien n'a été restauré."

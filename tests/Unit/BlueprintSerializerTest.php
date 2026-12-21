@@ -290,4 +290,23 @@ final class BlueprintSerializerTest extends TestCase
 
         $this->assertSame(['entity_mode' => 'multi'], $filtered['config']);
     }
+    /**
+     * Issue #558 : « Restaurer la sélection » n'écrit que les champs cochés ; « Tout restaurer »
+     * garde le comportement de import().
+     */
+    public function testFieldsToRestoreKeepsOnlyTheSelectedFields(): void
+    {
+        $blueprint = BlueprintSerializer::export(self::SAMPLE_CONFIG_FIELDS, 'Mon profil', '1.4.0');
+        $defaults = ['entity_mode' => 'mono', 'state_enabled' => 0, 'branding_primary_color' => '#206bc4'];
+
+        $this->assertSame(
+            ['branding_primary_color' => '#123456'],
+            BlueprintSerializer::fieldsToRestore($blueprint, $defaults, ['branding_primary_color'])
+        );
+        $this->assertSame([], BlueprintSerializer::fieldsToRestore($blueprint, $defaults, []));
+        $this->assertSame(
+            BlueprintSerializer::import($blueprint, $defaults),
+            BlueprintSerializer::fieldsToRestore($blueprint, $defaults)
+        );
+    }
 }

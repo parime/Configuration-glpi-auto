@@ -152,6 +152,24 @@ final class BlueprintSerializer
     }
 
     /**
+     * Issue #558 : champs à écrire pour une restauration. `import()` complète toujours les champs
+     * absents ou non demandés avec leur valeur par défaut ; avec `$onlyFields`, seuls les champs
+     * demandés sont gardés, pour que les autres conservent leur valeur actuelle au lieu d'être
+     * remis à zéro. Sans `$onlyFields` (« Tout restaurer »), le résultat de `import()` est inchangé.
+     *
+     * @param array<string, mixed> $decodedJson
+     * @param array<string, mixed> $currentDefaults
+     * @param list<string>|null    $onlyFields
+     * @return array<string, mixed>
+     */
+    public static function fieldsToRestore(array $decodedJson, array $currentDefaults, ?array $onlyFields = null): array
+    {
+        $fields = self::import($decodedJson, $currentDefaults, $onlyFields);
+
+        return $onlyFields === null ? $fields : array_intersect_key($fields, array_flip($onlyFields));
+    }
+
+    /**
      * Rollback sélectif par champ (issue #114), plutôt qu'une notion de "module" inventée : compare
      * l'état actuel de `Config` à un instantané déjà complété par `import()`, champ par champ, pour
      * n'afficher/ne cocher que ce qui a réellement changé.

@@ -8472,3 +8472,6 @@ msgstr "Ticket late on its time to resolve"
 
 msgid "Ouvrir le ticket"
 msgstr "Open the ticket"
+
+msgid "Aucun champ sélectionné : rien n'a été restauré."
+msgstr "No field selected: nothing was restored."

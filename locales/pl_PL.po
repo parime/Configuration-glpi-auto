@@ -8525,3 +8525,6 @@ msgstr "Zgłoszenie z przekroczonym czasem rozwiązania"
 
 msgid "Ouvrir le ticket"
 msgstr "Otwórz zgłoszenie"
+
+msgid "Aucun champ sélectionné : rien n'a été restauré."
+msgstr "Nie wybrano żadnego pola: nic nie zostało przywrócone."
