@@ -23,6 +23,7 @@ use GlpiPlugin\Configurationglpiauto\Audit\BlueprintDrift;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\BlueprintDriftCheck;
 use GlpiPlugin\Configurationglpiauto\CalendarBuilder;
 use GlpiPlugin\Configurationglpiauto\Config;
+use GlpiPlugin\Configurationglpiauto\ConfigHistory;
 use GlpiPlugin\Configurationglpiauto\Lookup;
 use GlpiPlugin\Configurationglpiauto\SlaBuilder;
 use GlpiPlugin\Configurationglpiauto\StateBuilder;
@@ -301,6 +302,7 @@ final class BlueprintDriftTest extends TestCase
             $this->assertTrue($state->getFromDB($createdId));
         }
         $stateId = (int) $state->getID();
+        $historyId = 0;
         try {
             // Écrit tel quel (le formulaire attend des listes, pas du JSON) et relu par le contrôle.
             $DB->update(Config::getTable(), [
@@ -309,21 +311,36 @@ final class BlueprintDriftTest extends TestCase
                 'audit_drift_objects' => json_encode(['states']),
             ], ['id' => $config->getID()]);
             $this->assertSame(['states'], Config::getConfig()->getDriftObjects());
-            $this->assertSame([], (new BlueprintDriftCheck())->analyze(), 'statut présent : aucun écart');
+            // Le contrôle ne compare qu'après une première application du Blueprint (historique).
+            if (!BlueprintDrift::wasApplied()) {
+                $DB->insert(ConfigHistory::getTable(), [
+                    'is_manual'     => 0,
+                    'label'         => 'PHPUnit Blueprint appliqué',
+                    'snapshot'      => '{}',
+                    'date_creation' => '2026-12-01 10:00:00',
+                ]);
+                $historyId = (int) $DB->insertId();
+            }
+            $this->assertCount(0, (new BlueprintDriftCheck())->analyze(), 'statut présent : aucun écart');
 
             $DB->update(State::getTable(), ['name' => $name . ' (PHPUnit)'], ['id' => $stateId]);
             $findings = (new BlueprintDriftCheck())->analyze();
             $this->assertCount(1, $findings);
-            $this->assertSame('blueprint_drift', $findings[0]->checkKey);
-            $this->assertStringContainsString('1', $findings[0]->description);
-            $this->assertCount(1, $findings[0]->links);
-            $this->assertStringContainsString('audit.php#blueprint-dri', (string) array_values($findings[0]->links)[0]);
+            foreach ($findings as $finding) {
+                $this->assertSame('blueprint_drift', $finding->checkKey);
+                $this->assertStringContainsString('1', $finding->description);
+                $this->assertCount(1, $finding->links);
+                $this->assertStringContainsString('audit.php#blueprint-drift', implode('', $finding->links));
+            }
         } finally {
             $DB->update(State::getTable(), ['name' => $name], ['id' => $stateId]);
             if ($createdId > 0) {
                 $state->delete(['id' => $createdId], true);
             }
             $DB->update(Config::getTable(), $saved, ['id' => $config->getID()]);
+            if ($historyId > 0) {
+                $DB->delete(ConfigHistory::getTable(), ['id' => $historyId]);
+            }
         }
     }
 }
