@@ -68,7 +68,7 @@ final class CliReport
         if ($option === null || trim($option) === '') {
             return null;
         }
-        $fields = array_values(array_unique(array_filter(array_map('trim', explode(',', $option)), 'strlen')));
+        $fields = array_values(array_unique(array_filter(array_map('trim', explode(',', $option)), static fn (string $field): bool => $field !== '')));
         $unknown = array_diff($fields, array_keys($knownFields));
         if ($unknown !== []) {
             throw new InvalidArgumentException(sprintf('Champ(s) inconnu(s) : %s.', implode(', ', $unknown)));
