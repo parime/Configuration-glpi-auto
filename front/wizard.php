@@ -123,6 +123,7 @@ use GlpiPlugin\Configurationglpiauto\VideoSurveillanceFormBuilder;
 use GlpiPlugin\Configurationglpiauto\VipBuilder;
 use GlpiPlugin\Configurationglpiauto\WaitReasonBuilder;
 use GlpiPlugin\Configurationglpiauto\WaterLeakFormBuilder;
+use GlpiPlugin\Configurationglpiauto\WebhookTemplateBuilder;
 use GlpiPlugin\Configurationglpiauto\WebsiteUpdateFormBuilder;
 use GlpiPlugin\Configurationglpiauto\WorkplaceSafetyFormBuilder;
 
@@ -749,6 +750,8 @@ if (isset($_POST['finish'])) {
     // FieldUnicity::$rightname is the native 'config' right (instance-wide uniqueness rules).
     $fieldUnicityRulesCreated = $canUpdateCoreConfig ? (new FieldUnicityBuilder())->build($config) : 0;
     $rssFeedsCreated = (new RSSFeedBuilder())->build($config);
+    // Issue #471 : Webhook::$rightname est le droit natif 'config' (création = modification).
+    $webhookTemplatesCreated = $canUpdateCoreConfig ? (new WebhookTemplateBuilder())->build($config) : 0;
     // Never stored in $config (our own table has no field-level encryption): read straight from
     // POST, forwarded directly to GLPI core's own encrypted config store.
     $marketplaceRegistrationSaved = $canUpdateCoreConfig ? (new MarketplaceBuilder())->build((string) ($_POST['glpi_network_registration_key'] ?? '')) : 0;
@@ -1163,6 +1166,12 @@ if (isset($_POST['finish'])) {
     if ($rssFeedsCreated > 0) {
         $messages[] = sprintf(__('%d flux RSS ajouté(s).', 'configurationglpiauto'), $rssFeedsCreated);
     }
+    if ($webhookTemplatesCreated > 0) {
+        $messages[] = sprintf(
+            __('%d modèle(s) de webhook prêt(s), désactivé(s) : renseignez leur adresse dans Configuration > Webhooks avant de les activer.', 'configurationglpiauto'),
+            $webhookTemplatesCreated
+        );
+    }
     if ($marketplaceRegistrationSaved > 0) {
         $messages[] = __('Clé d\'enregistrement GLPI Network enregistrée.', 'configurationglpiauto');
     }
@@ -1251,6 +1260,9 @@ foreach (Config::PRIORITY_LEVELS as $priority) {
     'user_categories_preview' => UserCategoryBuilder::getCategoriesPreview(),
     'field_unicity_rules_preview' => FieldUnicityBuilder::getRulesPreview(),
     'rss_feeds_preview' => RSSFeedBuilder::getFeedsPreview(),
+    'webhook_targets_preview' => WebhookTemplateBuilder::getTargetsPreview(),
+    'webhook_scenarios_preview' => WebhookTemplateBuilder::getScenariosPreview(),
+    'can_create_webhooks' => Session::haveRight('config', UPDATE),
     'faq_articles_preview' => FaqBuilder::getArticlesPreview(),
     'marketplace_recommended_plugins' => MarketplaceBuilder::getRecommendedPluginsPreview(),
     // Read straight from GLPI core's own encrypted store, matching the native "Enregistrement"
