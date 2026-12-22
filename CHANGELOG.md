@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.42.1] - 2026-12-22
 
+- Publiée dans le catalogue de la marketplace GLPI (`configurationglpiauto.xml`).
+
 ### Fixed
 
 - **Droits du plugin à l'installation** (#563, règle de glpi-plugin-template) : les droits étaient
