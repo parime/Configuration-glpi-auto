@@ -100,10 +100,13 @@ parameters:
             # GRC Manager, plugin facultatif, n'est pas chargé pour l'analyse : PHPStan voit ses
             # classes inexistantes et class_exists() toujours faux. À l'exécution, c'est vrai dès que
             # le plugin est installé (nouveau nom depuis GRC Manager 2.17, ancien avant).
+            # reportUnmatched: false : selon la version de PHPStan et du cœur analysé, l'erreur n'est
+            # pas toujours émise pour chaque fichier (CI de main rouge le 21/12 sur le premier).
             identifier: function.impossibleType
             paths:
                 - src/GrcmanagerPeriodicReviewBuilder.php
                 - src/GrcmanagerRiskCatalogBuilder.php
+            reportUnmatched: false
         -
             # Même cause (issue #531) : class_exists() vu toujours faux, PHPStan en déduit que
             # reviewClass() ne renvoie jamais de nom de classe et demande de retirer `string` du type
