@@ -9,6 +9,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.42.3] - 2026-12-23
+
+### Fixed
+
+- **Archive publiée sans consignes des assistants de code** : `AGENTS.md`, destiné aux assistants
+  de code qui travaillent sur le dépôt, est un fichier de développement ; il est exclu de l'archive
+  (`export-ignore`). Aucun changement du plugin.
+
+### Security
+
+- **Contrôles de sécurité communs v1.15.4** : le contrôle de l'archive publiée refuse aussi les
+  consignes destinées aux assistants de code (`AGENTS.md`, `CLAUDE.md`, `.cursorrules`).
+
 ## [1.42.2] - 2026-12-23
 
 ### Security
