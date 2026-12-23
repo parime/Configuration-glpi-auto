@@ -26,6 +26,7 @@ use Glpi\Form\Destination\FormDestination;
 use Glpi\Form\EndUserInputNameProvider;
 use Glpi\Form\Form;
 use Glpi\Form\Question;
+use Glpi\Form\QuestionType\QuestionTypeUserDevice;
 use Glpi\Form\Section;
 use GlpiPlugin\Configurationglpiauto\CategoryBuilder;
 use GlpiPlugin\Configurationglpiauto\Config;
@@ -35,6 +36,7 @@ use Item_Ticket;
 use ITILCategory;
 use Location;
 use PHPUnit\Framework\TestCase;
+use Session;
 use Ticket;
 use Ticket_User;
 use TicketValidation;
@@ -326,12 +328,33 @@ final class RequestFormLibraryBuilderTest extends TestCase
         ]) === 1;
     }
 
+    /**
+     * Poste attribué à l'utilisateur connecté : la question « User devices » n'accepte que ses
+     * appareils (glpi-project/glpi#26846). GLPI garde la liste de ces appareils pour la requête ;
+     * un test en crée en cours de processus, la liste est donc oubliée comme le fait le cœur entre
+     * ses tests (GLPI 11.0.12 n'a pas cette liste).
+     */
     private function addComputer(): int
     {
-        $id = (int) (new Computer())->add(['name' => 'PHPUnit poste 320', 'entities_id' => 0, 'users_id' => 2]);
+        $id = (int) (new Computer())->add([
+            'name' => 'PHPUnit poste 320',
+            'entities_id' => 0,
+            'users_id' => (int) Session::getLoginUserID(),
+        ]);
         $this->itemsToDelete[] = [Computer::class, $id];
+        self::callIfExists(QuestionTypeUserDevice::class, 'resetSelectableDevicesKeysCache');
 
         return $id;
+    }
+
+    /**
+     * Appelle une méthode statique que seules certaines versions de GLPI déclarent.
+     */
+    private static function callIfExists(string $class, string $method): void
+    {
+        if (method_exists($class, $method)) {
+            $class::$method();
+        }
     }
 
     public function testEveryFormIsCreatedOnceAndRebuildingKeepsThem(): void

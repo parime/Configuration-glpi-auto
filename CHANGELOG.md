@@ -9,6 +9,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **Date et auteur des suivis importés (CSV, Jira)** : avec la prochaine version corrective de
+  GLPI 11.0 (glpi-project/glpi#26858), un suivi ajouté par une personne connectée prend sa date et
+  son auteur, et non ceux fournis. Les importeurs CSV et Jira auraient daté chaque commentaire
+  importé du jour de l'import, à son nom. Ils posent désormais `keep_input_author`, le moyen prévu
+  par GLPI pour du code serveur qui reprend l'auteur et la date d'origine ; rien ne change en
+  GLPI 11.0.12.
+- **Tests des formulaires avec la question « User devices »** (glpi-project/glpi#26846) : GLPI
+  n'accepte plus qu'un appareil de la personne qui répond. Le poste de test lui est attribué et
+  la liste de ses appareils, gardée par GLPI pour la requête, est recalculée après sa création.
+
 ## [1.42.1] - 2026-12-22
 
 - Publiée dans le catalogue de la marketplace GLPI (`configurationglpiauto.xml`).
