@@ -6,27 +6,83 @@
     <logo>https://raw.githubusercontent.com/parime/Configuration-glpi-auto/main/misc/logos/logo.png</logo>
     <description>
         <short>
-            <fr>Plugin GLPI pour la configuration automatique d'instances GLPI selon les bonnes pratiques</fr>
-            <en>GLPI plugin for automatic configuration of GLPI instances according to best practices</en>
+            <fr>Passez d’un GLPI vierge à une plateforme de service prête à l’emploi grâce à un assistant guidé, puis gardez-la sûre avec un audit de configuration continu.</fr>
+            <en>Turn a blank GLPI into a ready-to-use service platform with a guided wizard, then keep it secure with continuous configuration auditing.</en>
         </short>
         <long>
             <fr>
-                Configuration GLPI Auto est un plugin révolutionnaire qui transforme une installation vierge de GLPI 
-                en une plateforme opérationnelle en quelques clics. Grâce à un assistant graphique intuitif, 
-                l'administrateur peut configurer automatiquement les entités, SLA, calendriers, catalogues de services, 
-                actifs personnalisés, personnalisation graphique, étiquettes et bien plus.
-                
-                Le plugin propose plusieurs profils prédéfinis (PME, ETI, Grande entreprise, MSP, ISO 27001, ITIL) 
-                et permet une configuration personnalisée selon les besoins spécifiques.
+Une installation GLPI neuve est une page blanche : aucune entité, aucun calendrier, aucun SLA, aucune catégorie, aucun formulaire. Configuration GLPI Auto vous pose des questions sur votre organisation et construit la configuration qui va avec. Rien n’est créé dans GLPI avant que vous ayez validé le récapitulatif final.
+
+Compatible GLPI 11 et 12, PHP 8.2 et plus.
+
+**Démarrer vite, sans rien oublier**
+
+- Assistant en 20 étapes avec aperçu en direct, ou mode express qui applique les réglages recommandés en un clic.
+- Profils de départ : installation simple, plusieurs sites ou services, MSP avec plusieurs clients, ou personnalisé. En multi-site et en MSP, entités, SLA et identité visuelle se règlent par site ou par client.
+- Entités, lieux, calendriers et jours fériés par pays, SLA et OLA avec escalade entre niveaux de support, statuts et raisons d’attente avec relance.
+- Catégories ITIL et catalogue de services en libre-service : plus de 30 formulaires natifs GLPI (informatique, services généraux, RH, véhicules) qui routent chaque demande vers la bonne catégorie.
+- Modèles de tickets, gabarits de tâches, solutions, suivis et validations, gestion des changements ITIL, réception des tickets par e-mail, webhooks d’alerte.
+
+**Un parc propre et cohérent**
+
+- Dictionnaires de logiciels, systèmes et imprimantes, fusion des doublons dans les intitulés.
+- Types d’actifs personnalisés : véhicule, serveur, local, sécurité incendie, sécurité physique.
+- Plan d’adressage collé depuis un tableur : VLAN et réseaux IP créés, incohérences signalées.
+
+**Une configuration qui reste sûre**
+
+- Audit de l’instance : comptes par défaut, mots de passe, comptes à privilèges sans double authentification, sessions, fin de support du matériel et des systèmes, et d’autres.
+- Note de durcissement en pourcentage, historique et comparaison entre deux audits, correction en un clic quand le bon réglage est sans ambiguïté, rapport périodique par e-mail.
+- Configuration exportée en Blueprint JSON, réappliquée sur une autre instance ou en ligne de commande, écarts au Blueprint signalés, historique avec restauration.
+
+**Reprendre l’existant**
+
+- Import de tickets depuis Jira (export CSV ou API REST, Cloud et Data Center) ou depuis n’importe quel fichier CSV : aperçu à blanc, correspondance des statuts et des types, réimport sans doublon.
+
+**Avec nos autres plugins**
+
+- AssetSign : déclencheurs de fiches de remise et de restitution reliés aux statuts créés.
+- Inventaire Docker : connexions Portainer, WUD, Harbor et Kubernetes déclarées et testées.
+- GRC Manager : revues périodiques, catalogue de risques et groupe RSSI préparés.
+
+Logiciel libre (GPL), auto-hébergé. Interface en 7 langues. Le plugin ne modifie jamais un réglage existant sans que vous l’ayez choisi.
             </fr>
             <en>
-                Configuration GLPI Auto is a revolutionary plugin that transforms a fresh GLPI installation 
-                into an operational platform in just a few clicks. Through an intuitive graphical wizard, 
-                the administrator can automatically configure entities, SLAs, calendars, service catalogs, 
-                custom assets, graphic customization, labels, and much more.
-                
-                The plugin offers several predefined profiles (SME, ETI, Large enterprise, MSP, ISO 27001, ITIL) 
-                and allows customized configuration according to specific needs.
+A fresh GLPI installation is a blank page: no entities, no calendar, no SLAs, no categories, no forms. Configuration GLPI Auto asks you questions about your organization and builds the matching configuration. Nothing is created in GLPI before you confirm the final summary.
+
+Compatible with GLPI 11 and 12, PHP 8.2 and later.
+
+**Start fast, forget nothing**
+
+- 20-step wizard with a live preview, or an express mode that applies the recommended settings in one click.
+- Starting profiles: simple installation, several sites or departments, MSP with several customers, or custom. For multi-site and MSP, entities, SLAs and branding are set per site or per customer.
+- Entities, locations, calendars and public holidays per country, SLAs and OLAs with escalation between support levels, statuses and pending reasons with reminders.
+- ITIL categories and a self-service catalog: more than 30 native GLPI forms (IT, facilities, HR, vehicles) that route each request to the right category.
+- Ticket templates, task, solution, followup and validation templates, ITIL change management, ticket reception by e-mail, alert webhooks.
+
+**A clean, consistent inventory**
+
+- Software, operating system and printer dictionaries, merging of duplicate dropdown entries.
+- Custom asset types: vehicle, server, premises, fire safety, physical security.
+- Address plan pasted from a spreadsheet: VLANs and IP networks created, inconsistencies reported.
+
+**A configuration that stays secure**
+
+- Instance audit: default accounts, passwords, privileged accounts without two-factor authentication, sessions, end of support of hardware and systems, and more.
+- Hardening score as a percentage, history and comparison between two audits, one-click fix when the right setting is unambiguous, periodic e-mail report.
+- Configuration exported as a JSON Blueprint, applied again on another instance or from the command line, Blueprint drift reported, history with restore.
+
+**Bring your history along**
+
+- Ticket import from Jira (CSV export or REST API, Cloud and Data Center) or from any CSV file: dry-run preview, status and type mapping, re-import without duplicates.
+
+**With our other plugins**
+
+- AssetSign: handover and return form triggers linked to the created statuses.
+- Docker Inventory: Portainer, WUD, Harbor and Kubernetes connections declared and tested.
+- GRC Manager: periodic reviews, risk catalogue and CISO group prepared.
+
+Free software (GPL), self-hosted. Interface in 7 languages. The plugin never changes an existing setting unless you chose to.
             </en>
         </long>
     </description>
@@ -327,301 +383,6 @@
             <compatibility>~12.0</compatibility>
             <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v1.4.0/configuration-glpi-auto-1.4.0.zip</download_url>
         </version>
-        <version>
-            <num>1.3.2</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v1.3.2/configuration-glpi-auto-1.3.2.zip</download_url>
-        </version>
-        <version>
-            <num>1.3.1</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v1.3.1/configuration-glpi-auto-1.3.1.zip</download_url>
-        </version>
-        <version>
-            <num>1.3.0</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v1.3.0/configuration-glpi-auto-1.3.0.zip</download_url>
-        </version>
-        <version>
-            <num>1.2.0</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v1.2.0/configuration-glpi-auto-1.2.0.zip</download_url>
-        </version>
-        <version>
-            <num>1.1.1</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v1.1.1/configuration-glpi-auto-1.1.1.zip</download_url>
-        </version>
-        <version>
-            <num>1.1.0</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v1.1.0/configuration-glpi-auto-1.1.0.zip</download_url>
-        </version>
-        <version>
-            <num>1.0.0</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v1.0.0/configuration-glpi-auto-1.0.0.zip</download_url>
-        </version>
-        <version>
-            <num>0.71.0</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.71.0/configuration-glpi-auto-0.71.0.zip</download_url>
-        </version>
-        <version>
-            <num>0.70.0</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.70.0/configuration-glpi-auto-0.70.0.zip</download_url>
-        </version>
-        <version>
-            <num>0.69.0</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.69.0/configuration-glpi-auto-0.69.0.zip</download_url>
-        </version>
-        <version>
-            <num>0.68.1</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.68.1/configuration-glpi-auto-0.68.1.zip</download_url>
-        </version>
-        <version>
-            <num>0.68.0</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.68.0/configuration-glpi-auto-0.68.0.zip</download_url>
-        </version>
-        <version>
-            <num>0.67.1</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.67.1/configuration-glpi-auto-0.67.1.zip</download_url>
-        </version>
-        <version>
-            <num>0.67.0</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.67.0/configuration-glpi-auto-0.67.0.zip</download_url>
-        </version>
-        <version>
-            <num>0.66.1</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.66.1/configuration-glpi-auto-0.66.1.zip</download_url>
-        </version>
-        <version>
-            <num>0.66.0</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.66.0/configuration-glpi-auto-0.66.0.zip</download_url>
-        </version>
-        <version>
-            <num>0.65.1</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.65.1/configuration-glpi-auto-0.65.1.zip</download_url>
-        </version>
-        <version>
-            <num>0.62.0</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.62.0/configuration-glpi-auto-0.62.0.zip</download_url>
-        </version>
-        <version>
-            <num>0.61.1</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.61.1/configuration-glpi-auto-0.61.1.zip</download_url>
-        </version>
-        <version>
-            <num>0.61.0</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.61.0/configuration-glpi-auto-0.61.0.zip</download_url>
-        </version>
-        <version>
-            <num>0.60.0</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.60.0/configuration-glpi-auto-0.60.0.zip</download_url>
-        </version>
-        <version>
-            <num>0.59.0</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.59.0/configuration-glpi-auto-0.59.0.zip</download_url>
-        </version>
-        <version>
-            <num>0.58.0</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.58.0/configuration-glpi-auto-0.58.0.zip</download_url>
-        </version>
-        <version>
-            <num>0.57.0</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.57.0/configuration-glpi-auto-0.57.0.zip</download_url>
-        </version>
-        <version>
-            <num>0.56.0</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.56.0/configuration-glpi-auto-0.56.0.zip</download_url>
-        </version>
-        <version>
-            <num>0.55.1</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.55.1/configuration-glpi-auto-0.55.1.zip</download_url>
-        </version>
-        <version>
-            <num>0.55.0</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.55.0/configuration-glpi-auto-0.55.0.zip</download_url>
-        </version>
-        <version>
-            <num>0.54.1</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.54.1/configuration-glpi-auto-0.54.1.zip</download_url>
-        </version>
-        <version>
-            <num>0.54.0</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.54.0/configuration-glpi-auto-0.54.0.zip</download_url>
-        </version>
-        <version>
-            <num>0.53.0</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.53.0/configuration-glpi-auto-0.53.0.zip</download_url>
-        </version>
-        <version>
-            <num>0.52.0</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.52.0/configuration-glpi-auto-0.52.0.zip</download_url>
-        </version>
-        <version>
-            <num>0.51.0</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.51.0/configuration-glpi-auto-0.51.0.zip</download_url>
-        </version>
-        <version>
-            <num>0.50.0</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.50.0/configuration-glpi-auto-0.50.0.zip</download_url>
-        </version>
-        <version>
-            <num>0.49.0</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.49.0/configuration-glpi-auto-0.49.0.zip</download_url>
-        </version>
-        <version>
-            <num>0.48.0</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.48.0/configuration-glpi-auto-0.48.0.zip</download_url>
-        </version>
-        <version>
-            <num>0.47.0</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.47.0/configuration-glpi-auto-0.47.0.zip</download_url>
-        </version>
-        <version>
-            <num>0.46.0</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.46.0/configuration-glpi-auto-0.46.0.zip</download_url>
-        </version>
-        <version>
-            <num>0.45.0</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.45.0/configuration-glpi-auto-0.45.0.zip</download_url>
-        </version>
-        <version>
-            <num>0.44.0</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.44.0/configuration-glpi-auto-0.44.0.zip</download_url>
-        </version>
-        <version>
-            <num>0.43.0</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.43.0/configuration-glpi-auto-0.43.0.zip</download_url>
-        </version>
-        <version>
-            <num>0.42.0</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.42.0/configuration-glpi-auto-0.42.0.zip</download_url>
-        </version>
-        <version>
-            <num>0.41.0</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.41.0/configuration-glpi-auto-0.41.0.zip</download_url>
-        </version>
-        <version>
-            <num>0.40.0</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.40.0/configuration-glpi-auto-0.40.0.zip</download_url>
-        </version>
-        <version>
-            <num>0.39.0</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.39.0/configuration-glpi-auto-0.39.0.zip</download_url>
-        </version>
-        <version>
-            <num>0.38.0</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.38.0/configuration-glpi-auto-0.38.0.zip</download_url>
-        </version>
-        <version>
-            <num>0.37.0</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.37.0/configuration-glpi-auto-0.37.0.zip</download_url>
-        </version>
-        <version>
-            <num>0.36.0</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.36.0/configuration-glpi-auto-0.36.0.zip</download_url>
-        </version>
-        <version>
-            <num>0.35.0</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.35.0/configuration-glpi-auto-0.35.0.zip</download_url>
-        </version>
-        <version>
-            <num>0.34.0</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.34.0/configuration-glpi-auto-0.34.0.zip</download_url>
-        </version>
-        <version>
-            <num>0.33.0</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.33.0/configuration-glpi-auto-0.33.0.zip</download_url>
-        </version>
-        <version>
-            <num>0.32.0</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.32.0/configuration-glpi-auto-0.32.0.zip</download_url>
-        </version>
-        <version>
-            <num>0.31.1</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.31.1/configuration-glpi-auto-0.31.1.zip</download_url>
-        </version>
-        <version>
-            <num>0.31.0</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.31.0/configuration-glpi-auto-0.31.0.zip</download_url>
-        </version>
-        <version>
-            <num>0.30.1</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.30.1/configuration-glpi-auto-0.30.1.zip</download_url>
-        </version>
-        <version>
-            <num>0.30.0</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.30.0/configuration-glpi-auto-0.30.0.zip</download_url>
-        </version>
-        <version>
-            <num>0.29.0</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.29.0/configuration-glpi-auto-0.29.0.zip</download_url>
-        </version>
-        <version>
-            <num>0.28.0</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.28.0/configuration-glpi-auto-0.28.0.zip</download_url>
-        </version>
-        <version>
-            <num>0.27.0</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.27.0/configuration-glpi-auto-0.27.0.zip</download_url>
-        </version>
-        <version>
-            <num>0.26.0</num>
-            <compatibility>=11.0.0</compatibility>
-            <download_url>https://github.com/parime/Configuration-glpi-auto/releases/download/v0.26.0/configuration-glpi-auto-0.26.0.zip</download_url>
-        </version>
     </versions>
     <langs>
         <lang>fr_FR</lang>
@@ -640,19 +401,37 @@
     <tags>
         <fr>
             <tag>configuration</tag>
+            <tag>assistant</tag>
             <tag>automatisation</tag>
-            <tag>wizard</tag>
-            <tag>GLPI</tag>
             <tag>ITIL</tag>
-            <tag>ISO27001</tag>
+            <tag>SLA</tag>
+            <tag>catalogue de services</tag>
+            <tag>formulaires</tag>
+            <tag>audit de configuration</tag>
+            <tag>durcissement</tag>
+            <tag>double authentification</tag>
+            <tag>import Jira</tag>
+            <tag>import CSV</tag>
+            <tag>MSP</tag>
+            <tag>entités</tag>
+            <tag>bonnes pratiques</tag>
         </fr>
         <en>
             <tag>configuration</tag>
-            <tag>automation</tag>
             <tag>wizard</tag>
-            <tag>GLPI</tag>
+            <tag>automation</tag>
             <tag>ITIL</tag>
-            <tag>ISO27001</tag>
+            <tag>SLA</tag>
+            <tag>service catalog</tag>
+            <tag>forms</tag>
+            <tag>configuration audit</tag>
+            <tag>hardening</tag>
+            <tag>two-factor auth</tag>
+            <tag>Jira import</tag>
+            <tag>CSV import</tag>
+            <tag>MSP</tag>
+            <tag>entities</tag>
+            <tag>best practices</tag>
         </en>
     </tags>
     <screenshots>

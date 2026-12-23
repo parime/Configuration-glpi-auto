@@ -9,6 +9,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Documentation
+
+- **Présentation du plugin revue** (catalogue des plugins GLPI et README). La description longue
+  du catalogue s'affichait en bloc de code à police fixe (lignes indentées lues comme du code par
+  le rendu Markdown), avec des apostrophes visibles en `&#039;` : elle est réécrite sans
+  indentation, en sections avec de vraies listes, apostrophes typographiques. Le texte suit les
+  fonctions réelles (audit et note de durcissement, Blueprint et ligne de commande, plan
+  d'adressage, import Jira et CSV, catalogue de formulaires, plugins compagnons) et perd
+  « révolutionnaire » et « et bien plus ». Mots-clés : 15 par langue, alignés FR/EN. README :
+  nouvelle accroche, « Pour qui ? », 7 langues (le polonais manquait), l'anglais annonçait 19
+  étapes au lieu de 20.
+
 ## [1.42.3] - 2026-12-23
 
 - Publiée dans le catalogue de la marketplace GLPI (`configurationglpiauto.xml`).
