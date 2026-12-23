@@ -1170,7 +1170,7 @@ abstract class TicketImporter
                 $input['date'] = $date;
                 $input['date_creation'] = $date;
             }
-            (new ITILFollowup())->add($input);
+            $this->importedFollowup()->add($input);
             if ($date !== null && ($last === null || $date > $last)) {
                 $last = $date;
             }
@@ -1178,6 +1178,21 @@ abstract class TicketImporter
         if ($last !== null) {
             $DB->update(self::TABLE, ['last_comment_date' => $last], ['source' => $this->source(), 'tickets_id' => $ticketsId]);
         }
+    }
+
+    /**
+     * Suivi dont l'auteur et la date viennent de la source importée. Après GLPI 11.0.12
+     * (glpi-project/glpi#26858), ces champs sont recalculés depuis l'utilisateur connecté, sauf si
+     * l'appelant serveur pose `keep_input_author` ; GLPI 11.0.12, sans cette propriété, les garde.
+     */
+    private function importedFollowup(): ITILFollowup
+    {
+        $followup = new ITILFollowup();
+        if (property_exists($followup, 'keep_input_author')) {
+            $followup->keep_input_author = true;
+        }
+
+        return $followup;
     }
 
     /**
