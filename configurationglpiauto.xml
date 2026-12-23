@@ -18,7 +18,7 @@ Compatible GLPI 11 et 12, PHP 8.2 et plus.
 **Démarrer vite, sans rien oublier**
 
 - Assistant en 20 étapes avec aperçu en direct, ou mode express qui applique les réglages recommandés en un clic.
-- Profils de départ : installation simple, plusieurs sites ou services, MSP avec plusieurs clients, ou personnalisé.
+- Profils de départ : installation simple, plusieurs sites ou services, MSP avec plusieurs clients, ou personnalisé. En multi-site et en MSP, entités, SLA et identité visuelle se règlent par site ou par client.
 - Entités, lieux, calendriers et jours fériés par pays, SLA et OLA avec escalade entre niveaux de support, statuts et raisons d’attente avec relance.
 - Catégories ITIL et catalogue de services en libre-service : plus de 30 formulaires natifs GLPI (informatique, services généraux, RH, véhicules) qui routent chaque demande vers la bonne catégorie.
 - Modèles de tickets, gabarits de tâches, solutions, suivis et validations, gestion des changements ITIL, réception des tickets par e-mail, webhooks d’alerte.
@@ -45,7 +45,7 @@ Compatible GLPI 11 et 12, PHP 8.2 et plus.
 - Inventaire Docker : connexions Portainer, WUD, Harbor et Kubernetes déclarées et testées.
 - GRC Manager : revues périodiques, catalogue de risques et groupe RSSI préparés.
 
-Interface en 7 langues. Le plugin ne modifie jamais un réglage existant sans que vous l’ayez choisi.
+Logiciel libre (GPL), auto-hébergé. Interface en 7 langues. Le plugin ne modifie jamais un réglage existant sans que vous l’ayez choisi.
             </fr>
             <en>
 A fresh GLPI installation is a blank page: no entities, no calendar, no SLAs, no categories, no forms. Configuration GLPI Auto asks you questions about your organization and builds the matching configuration. Nothing is created in GLPI before you confirm the final summary.
@@ -55,7 +55,7 @@ Compatible with GLPI 11 and 12, PHP 8.2 and later.
 **Start fast, forget nothing**
 
 - 20-step wizard with a live preview, or an express mode that applies the recommended settings in one click.
-- Starting profiles: simple installation, several sites or departments, MSP with several customers, or custom.
+- Starting profiles: simple installation, several sites or departments, MSP with several customers, or custom. For multi-site and MSP, entities, SLAs and branding are set per site or per customer.
 - Entities, locations, calendars and public holidays per country, SLAs and OLAs with escalation between support levels, statuses and pending reasons with reminders.
 - ITIL categories and a self-service catalog: more than 30 native GLPI forms (IT, facilities, HR, vehicles) that route each request to the right category.
 - Ticket templates, task, solution, followup and validation templates, ITIL change management, ticket reception by e-mail, alert webhooks.
@@ -82,7 +82,7 @@ Compatible with GLPI 11 and 12, PHP 8.2 and later.
 - Docker Inventory: Portainer, WUD, Harbor and Kubernetes connections declared and tested.
 - GRC Manager: periodic reviews, risk catalogue and CISO group prepared.
 
-Interface in 7 languages. The plugin never changes an existing setting unless you chose to.
+Free software (GPL), self-hosted. Interface in 7 languages. The plugin never changes an existing setting unless you chose to.
             </en>
         </long>
     </description>
