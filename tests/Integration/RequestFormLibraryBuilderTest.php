@@ -342,11 +342,19 @@ final class RequestFormLibraryBuilderTest extends TestCase
             'users_id' => (int) Session::getLoginUserID(),
         ]);
         $this->itemsToDelete[] = [Computer::class, $id];
-        if (method_exists(QuestionTypeUserDevice::class, 'resetSelectableDevicesKeysCache')) {
-            QuestionTypeUserDevice::resetSelectableDevicesKeysCache();
-        }
+        self::callIfExists(QuestionTypeUserDevice::class, 'resetSelectableDevicesKeysCache');
 
         return $id;
+    }
+
+    /**
+     * Appelle une méthode statique que seules certaines versions de GLPI déclarent.
+     */
+    private static function callIfExists(string $class, string $method): void
+    {
+        if (method_exists($class, $method)) {
+            $class::$method();
+        }
     }
 
     public function testEveryFormIsCreatedOnceAndRebuildingKeepsThem(): void

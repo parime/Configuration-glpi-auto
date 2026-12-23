@@ -1188,11 +1188,19 @@ abstract class TicketImporter
     private function importedFollowup(): ITILFollowup
     {
         $followup = new ITILFollowup();
-        if (property_exists($followup, 'keep_input_author')) {
-            $followup->keep_input_author = true;
-        }
+        self::enableIfSupported($followup, 'keep_input_author');
 
         return $followup;
+    }
+
+    /**
+     * Pose à vrai une propriété publique que seules certaines versions de GLPI déclarent.
+     */
+    private static function enableIfSupported(object $item, string $property): void
+    {
+        if (property_exists($item, $property)) {
+            $item->{$property} = true;
+        }
     }
 
     /**
