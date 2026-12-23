@@ -9,15 +9,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.42.2] - 2026-12-23
+
+### Security
+
+- **Contrôles de sécurité communs v1.15.3** : l'archive publiée est contrôlée aussi pour les
+  documents et scripts internes (`composer.lock` de dev, `CHARTE.md`, `tools/`, brouillons sous
+  `docs/`), et un contrôle dans un vrai GLPI vérifie que tout secret chiffré par GLPIKey est déclaré
+  à GLPI (rechiffré par `php bin/console security:change_key`).
+
 ### Fixed
 
-- **Date et auteur des suivis importés (CSV, Jira)** : avec la prochaine version corrective de
+- **Date et auteur des suivis importés (CSV, Jira)** (#569) : avec la prochaine version corrective de
   GLPI 11.0 (glpi-project/glpi#26858), un suivi ajouté par une personne connectée prend sa date et
   son auteur, et non ceux fournis. Les importeurs CSV et Jira auraient daté chaque commentaire
   importé du jour de l'import, à son nom. Ils posent désormais `keep_input_author`, le moyen prévu
   par GLPI pour du code serveur qui reprend l'auteur et la date d'origine ; rien ne change en
   GLPI 11.0.12.
-- **Tests des formulaires avec la question « User devices »** (glpi-project/glpi#26846) : GLPI
+- **Tests des formulaires avec la question « User devices »** (#569, glpi-project/glpi#26846) : GLPI
   n'accepte plus qu'un appareil de la personne qui répond. Le poste de test lui est attribué et
   la liste de ses appareils, gardée par GLPI pour la requête, est recalculée après sa création.
 
