@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.42.2] - 2026-12-23
 
+- Publiée dans le catalogue de la marketplace GLPI (`configurationglpiauto.xml`).
+
 ### Security
 
 - **Contrôles de sécurité communs v1.15.3** : l'archive publiée est contrôlée aussi pour les
