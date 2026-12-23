@@ -4,9 +4,9 @@
 
 🇫🇷 **Français** | [🇬🇧 English](README.en.md)
 
-<p align="center"><strong>Une instance GLPI neuve, configurée selon les bonnes pratiques ITIL/ISO 27001, en 20 étapes guidées plutôt qu'en jours de réglages manuels.</strong></p>
+<p align="center"><strong>Passez d'un GLPI vierge à une plateforme de service prête à l'emploi grâce à un assistant guidé, puis gardez-la sûre avec un audit de configuration continu.</strong></p>
 
-Configuration GLPI Auto est un plugin pour GLPI qui vise a transformer une installation vierge en une plateforme operationnelle en quelques clics.
+**Pour qui ?** L'administrateur qui installe GLPI pour la première fois, l'équipe qui doit déployer la même configuration sur plusieurs sites ou clients (MSP), et celle qui veut vérifier qu'une instance existante reste bien réglée.
 
 Une installation GLPI neuve est une page blanche : aucune entité, aucun calendrier, aucun SLA, aucune catégorie de ticket, aucun modèle. Tout configurer correctement à la main, en respectant les bonnes pratiques ITIL et les exigences ISO 27001, prend typiquement plusieurs jours à un administrateur qui découvre GLPI, avec le risque d'oublier un réglage important (escalade SLA, classification documentaire, droits par site...). Ce plugin condense ce travail en un assistant guidé de 20 étapes : vous répondez à des questions sur votre organisation, l'assistant construit la configuration correspondante, et rien n'est créé dans GLPI avant que vous ne validiez le récapitulatif final.
 
@@ -47,6 +47,7 @@ Choisissez votre rôle : chaque parcours tient en quelques étapes, avec les men
 - **Un mode express pour les pressés** : un seul clic à l'étape 1 applique directement les réglages recommandés du profil choisi, sans parcourir les 19 étapes suivantes une à une : pour une installation simple, une instance GLPI opérationnelle en quelques secondes.
 - **Pensé multi-site et MSP dès le départ** : la même arborescence d'entités, les mêmes SLA et la même personnalisation graphique peuvent être différenciés par site ou par client, sans jongler entre plusieurs installations GLPI séparées.
 - **Conformité ISO 27001 intégrée** : rubriques documentaires et niveaux de criticité de la base de connaissances sont proposés dès l'assistant, pas ajoutés après coup en fouillant la documentation GLPI.
+- **Une instance qui reste propre après l'installation** : l'audit de configuration note le durcissement de l'instance en pourcentage, compare deux audits, corrige en un clic ce qui est sans ambiguïté et envoie un rapport périodique ; la configuration s'exporte en Blueprint JSON, se réapplique ailleurs ou en ligne de commande, et les écarts sont signalés.
 - **Zéro donnée orpheline** : chaque réglage proposé (catégories, statuts, modèles...) est directement utilisable : le catalogue de services généré à l'étape 7 route déjà automatiquement vers la bonne catégorie créée à l'étape 6, par exemple.
 
 ## Aperçu
@@ -117,7 +118,16 @@ Toutes les autres captures d'écran (les 20 étapes en détail) sont dans le [tu
   correspondance des colonnes proposee d'apres les en-tetes et enregistrable comme modele
   (export/import JSON), apercu a blanc avec correspondance des statuts, types, priorites et
   categories, commentaires et pieces jointes, reimport sans doublon par identifiant d'origine
-- Interface traduite en 6 langues (francais, anglais, allemand, italien, espagnol, portugais du Bresil)
+- Note de durcissement en %, historique et comparaison de deux audits, fin de support du materiel et
+  des systemes, sessions actives et re-authentification
+- Configuration exportee en Blueprint JSON et reappliquee sur une autre instance, depuis la page
+  « Profils et Blueprints » ou en ligne de commande (`bin/console`), ecarts au Blueprint signales,
+  historique des configurations appliquees avec restauration
+- Plan d'adressage colle depuis un tableur ou importe en CSV : VLAN et reseaux IP crees, controles
+  de coherence
+- Fusion des doublons dans les intitules (modeles, types, systemes, logiciels)
+- Interface traduite en 7 langues (francais, anglais, allemand, italien, espagnol, polonais,
+  portugais)
 
 ## Prerequis
 

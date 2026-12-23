@@ -4,16 +4,16 @@
 
 [🇫🇷 Français](README.md) | 🇬🇧 **English**
 
-<p align="center"><strong>A brand-new GLPI instance, configured to ITIL/ISO 27001 best practices, in 19 guided steps instead of days of manual tweaking.</strong></p>
+<p align="center"><strong>Turn a blank GLPI into a ready-to-use service platform with a guided wizard, then keep it secure with continuous configuration auditing.</strong></p>
 
-Configuration GLPI Auto is a GLPI plugin that aims to turn a blank installation into an operational platform in just a few clicks.
+**Who is it for?** The administrator installing GLPI for the first time, the team that must roll out the same configuration to several sites or customers (MSP), and the one that wants to check that an existing instance stays properly set up.
 
 A fresh GLPI install is a blank page: no entities, no calendar, no SLAs, no ticket categories, no templates. Configuring all of that correctly by hand, while following ITIL best practices and ISO 27001 requirements, typically takes a newcomer administrator several days, with the risk of missing something important (SLA escalation, document classification, per-site rights...). This plugin condenses that work into a guided 20-step wizard: you answer questions about your organization, the wizard builds the matching configuration, and nothing is created in GLPI until you confirm the final summary.
 
 > See [CHANGELOG.md](CHANGELOG.md) for the release history (the "Latest Release" badge above
 > shows the most recent one) and [ROADMAP.md](ROADMAP.md) for what's planned.
 
-📖 **[See the full tutorial](docs/TUTORIAL.md)**: all 19 wizard steps, one screenshot per step
+📖 **[See the full tutorial](docs/TUTORIAL.md)**: all 20 wizard steps, one screenshot per step
 (available in French and English).
 
 ## Where to start?
@@ -46,6 +46,7 @@ Pick your role: each guide is a few steps, with the exact menus ([all guides](do
 - **An express mode for the impatient**: a single click at step 1 applies the chosen profile's recommended settings directly, without going through the following 19 steps one by one: for a simple installation, an operational GLPI instance in a few seconds.
 - **Built for multi-site and MSP from the start**: the same entity tree, the same SLAs and the same visual customization can be differentiated per site or per client, without juggling several separate GLPI installations.
 - **ISO 27001 compliance built in**: knowledge base document topics and criticality levels are offered right in the wizard, not bolted on afterwards by digging through GLPI's documentation.
+- **An instance that stays clean after installation**: the configuration audit scores the instance's hardening as a percentage, compares two audits, fixes in one click what is unambiguous and sends a periodic report; the configuration is exported as a JSON Blueprint, applied again elsewhere or from the command line, and drift is reported.
 - **No orphaned data**: every setting the wizard proposes (categories, statuses, templates...) is immediately usable: the service catalog generated in step 7 already routes automatically to the right category created in step 6, for example.
 
 ## Screenshots
@@ -115,7 +116,16 @@ All other screenshots (all 20 steps in detail) are in the [tutorial](docs/TUTORI
   suggested from the headers and savable as a template (JSON export/import), dry-run preview with
   status, type, priority and category mappings, comments and attachments, re-import without
   duplicates by original identifier
-- Interface translated into 6 languages (French, English, German, Italian, Spanish, Brazilian Portuguese)
+- Hardening score as a %, history and comparison of two audits, end of support of hardware and
+  systems, active sessions and re-authentication
+- Configuration exported as a JSON Blueprint and applied again on another instance, from the
+  "Profiles and Blueprints" page or from the command line (`bin/console`), Blueprint drift
+  reported, history of applied configurations with restore
+- Address plan pasted from a spreadsheet or imported as CSV: VLANs and IP networks created,
+  consistency checks
+- Merging of duplicate dropdown entries (models, types, operating systems, software)
+- Interface translated into 7 languages (French, English, German, Italian, Spanish, Polish,
+  Portuguese)
 
 ## Requirements
 
