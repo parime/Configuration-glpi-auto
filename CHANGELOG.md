@@ -39,7 +39,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Couvre la page de connexion (comptes locaux, LDAP, messagerie) ; SSO, CAS, certificat, jeton
   d'API et cookie « Se souvenir de moi » ne sont jamais bloqués. Déblocage manuel depuis la liste
   des identifiants bloqués ou depuis le nouvel onglet « Essais de connexion » de la fiche de
-  l'utilisateur, réservé au droit de modifier la configuration de GLPI ; blocages, connexions
+  l'utilisateur, réservé au droit de modifier la configuration de GLPI et au droit de modification
+  du plugin ; blocages, connexions
   refusées et déblocages sont écrits dans le journal des événements du cœur. Le contrôle d'audit
   signale la protection désactivée, un niveau de journalisation qui ne garde pas les échecs, les
   identifiants qui ont cumulé des échecs ces 7 derniers jours (nombre d'adresses IP, identifiants
