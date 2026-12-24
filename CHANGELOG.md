@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.43.0] - 2026-12-25
+
 ### Added
 
 - **Audit : contrôle « Versions de GLPI et des plugins »** (#582). La version de GLPI installée est
