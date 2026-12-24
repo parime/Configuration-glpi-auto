@@ -54,11 +54,11 @@ Choisissez votre rôle : chaque parcours tient en quelques étapes, avec les men
 
 **Le choix du profil de départ** : quatre profils prédéfinis pré-remplissent les 19 étapes suivantes avec des valeurs adaptées à votre organisation, ajustables ensuite à volonté ; un mode express applique directement les réglages recommandés sans repasser par chaque étape :
 
-![Étape 1 : Choix du profil](docs/screenshots/01-profil.png)
+![Étape 1 : choix du profil et mode express](docs/screenshots/catalogue/01-assistant-profil-et-mode-express.png)
 
 **La structure d'entités, avec aperçu en direct** : mono-site, multi-site ou MSP : l'arborescence se construit à gauche, l'aperçu à droite se met à jour à chaque changement, avant tout enregistrement :
 
-![Étape 2 : Structure des entités](docs/screenshots/02-entites.png)
+![Étape 2 : structure des entités et aperçu en direct](docs/screenshots/catalogue/02-structure-des-entites-apercu.png)
 
 Toutes les autres captures d'écran (les 20 étapes en détail) sont dans le [tutoriel](docs/TUTORIAL.md).
 
