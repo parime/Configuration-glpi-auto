@@ -18,9 +18,14 @@ permissions:
 
 jobs:
   security:
-    uses: parime/glpi-plugin-security/.github/workflows/plugin-security.yml@v1.15.5
+    uses: parime/glpi-plugin-security/.github/workflows/plugin-security.yml@v1.15.6
     with:
       plugin-key: configurationglpiauto
+      # Contrôles lourds (vrai GLPI : onglets et notifications, intégration en français, mise à
+      # jour, parcours des pages) seulement si la PR touche autre chose que la documentation : liste
+      # blanche commune @documentation (.md de la racine, docs/, captures, fragments de CHANGELOG,
+      # fiche du catalogue configurationglpiauto.xml). Tout autre fichier, push, lancement manuel : tout tourne.
+      heavy-paths: '@documentation'
       charter-mode: error
       seed-command: php plugins/configurationglpiauto/tests/security/setup.php && php plugins/configurationglpiauto/tests/security/setup.php fleet
       translated-assertions-mode: error
