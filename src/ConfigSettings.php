@@ -22,6 +22,7 @@ use GlpiPlugin\Configurationglpiauto\Audit\AuditReportCron;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\EndOfLifeCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\EndOfLife\EndOfLifeCache;
 use GlpiPlugin\Configurationglpiauto\Audit\EndOfLife\EndOfLifeMapping;
+use GlpiPlugin\Configurationglpiauto\Audit\SoftwareVersions;
 use Notification;
 use Session;
 
@@ -130,6 +131,7 @@ final class ConfigSettings
                 'id'                  => $config->getID(),
                 'audit_ghost_days'    => max(0, min(3650, (int) ($post['audit_ghost_days'] ?? 30))),
                 'audit_warranty_days' => max(0, min(3650, (int) ($post['audit_warranty_days'] ?? 30))),
+                'audit_versions_gap'  => SoftwareVersions::threshold($post['audit_versions_gap'] ?? 3),
             ]);
             Session::addMessageAfterRedirect(__('Contrôles du parc enregistrés.', 'configurationglpiauto'));
 
@@ -259,6 +261,7 @@ final class ConfigSettings
             'park'     => [
                 'ghost_days'    => (int) ($config->fields['audit_ghost_days'] ?? 30),
                 'warranty_days' => (int) ($config->fields['audit_warranty_days'] ?? 30),
+                'versions_gap'  => SoftwareVersions::threshold($config->fields['audit_versions_gap'] ?? 3),
             ],
             'drift'    => [
                 'labels'  => \GlpiPlugin\Configurationglpiauto\Audit\BlueprintDrift::objectLabels(),

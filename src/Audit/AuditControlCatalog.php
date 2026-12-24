@@ -39,6 +39,7 @@ final class AuditControlCatalog
         'privileged_accounts_review'       => self::WEIGHT_SECURITY,
         'session_security'                 => self::WEIGHT_SECURITY,
         'end_of_life'                      => self::WEIGHT_SECURITY,
+        'software_versions'                => self::WEIGHT_SECURITY,
         'notifications_disabled'           => self::WEIGHT_OPERATIONS,
         'default_admin_email'              => self::WEIGHT_OPERATIONS,
         'ghost_assets'                     => self::WEIGHT_OPERATIONS,
@@ -94,6 +95,7 @@ final class AuditControlCatalog
             'dictionary_rules'                 => __('Dictionnaires d\'inventaire', 'configurationglpiauto'),
             'mail_collectors'                  => __('Collecteurs de messagerie', 'configurationglpiauto'),
             'blueprint_drift'                  => __('Conformité au dernier Blueprint appliqué', 'configurationglpiauto'),
+            'software_versions'                => __('Versions de GLPI et des plugins', 'configurationglpiauto'),
         ];
 
         return $labels[$key] ?? $key;
@@ -118,6 +120,9 @@ final class AuditControlCatalog
         }
         if (array_key_exists('audit_eol_enabled', $configFields) && empty($configFields['audit_eol_enabled'])) {
             $keys[] = 'end_of_life';
+        }
+        if ((int) ($configFields['audit_versions_gap'] ?? SoftwareVersions::DEFAULT_GAP) === 0) {
+            $keys[] = 'software_versions';
         }
         if (!$sessionTracking) {
             $keys[] = 'session_security';

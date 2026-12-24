@@ -268,6 +268,7 @@ class Config extends Compat\Base\ConfigBase
             'audit_eol_offline' => 0,
             'audit_eol_days' => 180,
             'audit_eol_mapping' => '',
+            'audit_versions_gap' => 3,
             'kb_categories_enabled' => 1,
             'kb_faq_enabled' => 1,
             'document_management_enabled' => 1,
@@ -713,6 +714,10 @@ class Config extends Compat\Base\ConfigBase
         }
         if (isset($input['audit_eol_days'])) {
             $input['audit_eol_days'] = max(0, min(3650, (int) $input['audit_eol_days']));
+        }
+        // Issue #582 : seuil d'écart de versions borné (0 = contrôle désactivé).
+        if (isset($input['audit_versions_gap'])) {
+            $input['audit_versions_gap'] = \GlpiPlugin\Configurationglpiauto\Audit\SoftwareVersions::threshold($input['audit_versions_gap']);
         }
 
         // Issue #464 : profils retenus pour la double authentification, en JSON de noms.

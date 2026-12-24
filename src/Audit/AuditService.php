@@ -38,6 +38,7 @@ use GlpiPlugin\Configurationglpiauto\Audit\Checks\NotificationsDisabledCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\PrivilegedAccountsReviewCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\PrivilegedAccountsWithout2faCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\SessionSecurityCheck;
+use GlpiPlugin\Configurationglpiauto\Audit\Checks\SoftwareVersionsCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\UncategorizedSoftwareCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\WarrantyCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\WeakPasswordPolicyCheck;
@@ -86,6 +87,8 @@ final class AuditService
             MailCollectorCheck::class,
             // Issue #468 : écarts avec le dernier Blueprint appliqué.
             BlueprintDriftCheck::class,
+            // Issue #582 : versions de GLPI et des plugins en retard (données locales du cœur).
+            SoftwareVersionsCheck::class,
         ];
     }
 
