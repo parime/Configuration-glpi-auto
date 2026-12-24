@@ -25,6 +25,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   la base. Le contrôle compte dans la note de durcissement (poids sécurité) et figure dans le
   rapport périodique, l'historique, la comparaison des audits et la sortie JSON de la commande
   d'audit, comme les autres.
+- **Audit : contrôle « Essais de connexion échoués »** (#579). Le journal des événements de GLPI
+  (service « login ») est lu sur 7 jours, quelle que soit la langue dans laquelle le cœur a noté
+  chaque échec. Sont signalés un niveau de journalisation trop bas pour que les échecs soient notés,
+  les comptes qui cumulent au moins 10 échecs (critique pour un compte à privilèges), les adresses
+  IP qui en cumulent au moins 20, les attaques réparties (un compte essayé depuis 5 adresses ou
+  plus) et l'état de la protection ci-dessous. Poids sécurité dans la note de durcissement, repris
+  par le rapport périodique et la commande d'audit.
+- **Protection facultative contre les essais répétés de mot de passe** (#579), désactivée par
+  défaut, réglée dans le nouvel onglet « Connexions » de la page du plugin : blocage temporaire d'un
+  compte ou d'une adresse IP après N échecs (5 en 15 minutes par défaut), durée doublée à chaque
+  récidive dans les 24 heures (24 heures au plus), même règle pour les demandes de réinitialisation
+  du mot de passe, adresses et réseaux de confiance, proxys inverses déclarés pour lire la vraie
+  adresse (l'en-tête X-Forwarded-For n'est jamais cru sans eux). L'activation est refusée tant
+  qu'aucun compte d'administration actif n'est exclu du blocage (compte de secours). Liste des
+  blocages en cours avec déblocage manuel, purge, notification facultative à l'administrateur
+  quand un compte à privilèges est bloqué, trace de chaque blocage dans le journal des événements.
+  Issue de secours sans interface : commande `php bin/console
+  plugins:configurationglpiauto:loginguard --unblock-all --disable`, ou constante
+  `PLUGIN_CONFIGURATIONGLPIAUTO_LOGINGUARD_OFF` dans `config/local_define.php`. Rien n'est envoyé à
+  l'extérieur.
 
 ### Changed
 

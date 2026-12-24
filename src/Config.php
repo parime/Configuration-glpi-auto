@@ -269,6 +269,16 @@ class Config extends Compat\Base\ConfigBase
             'audit_eol_days' => 180,
             'audit_eol_mapping' => '',
             'audit_versions_gap' => 3,
+            // Issue #579 : protection des connexions, désactivée par défaut.
+            'loginguard_enabled' => 0,
+            'loginguard_threshold' => 5,
+            'loginguard_window' => 15,
+            'loginguard_duration' => 15,
+            'loginguard_password_reset' => 1,
+            'loginguard_notify' => 0,
+            'loginguard_trusted' => '',
+            'loginguard_proxies' => '',
+            'loginguard_excluded' => '',
             'kb_categories_enabled' => 1,
             'kb_faq_enabled' => 1,
             'document_management_enabled' => 1,
@@ -718,6 +728,28 @@ class Config extends Compat\Base\ConfigBase
         // Issue #582 : seuil d'écart de versions borné (0 = contrôle désactivé).
         if (isset($input['audit_versions_gap'])) {
             $input['audit_versions_gap'] = \GlpiPlugin\Configurationglpiauto\Audit\SoftwareVersions::threshold($input['audit_versions_gap']);
+        }
+
+        // Issue #579 : réglages de la protection des connexions bornés, listes rangées (entrées
+        // valides seulement).
+        foreach (['loginguard_trusted', 'loginguard_proxies'] as $field) {
+            if (isset($input[$field])) {
+                $input[$field] = \GlpiPlugin\Configurationglpiauto\LoginGuard\Networks::normalize((string) $input[$field]);
+            }
+        }
+        if (isset($input['loginguard_excluded'])) {
+            $input['loginguard_excluded'] = implode("\n", \GlpiPlugin\Configurationglpiauto\LoginGuard\LoginGuardPolicy::parseLogins((string) $input['loginguard_excluded']));
+        }
+        foreach (
+            [
+                'loginguard_threshold' => [\GlpiPlugin\Configurationglpiauto\LoginGuard\LoginGuardPolicy::DEFAULT_THRESHOLD, 3, 100],
+                'loginguard_window'    => [\GlpiPlugin\Configurationglpiauto\LoginGuard\LoginGuardPolicy::DEFAULT_WINDOW, 1, 1440],
+                'loginguard_duration'  => [\GlpiPlugin\Configurationglpiauto\LoginGuard\LoginGuardPolicy::DEFAULT_DURATION, 1, \GlpiPlugin\Configurationglpiauto\LoginGuard\LoginGuardPolicy::MAX_BLOCK_MINUTES],
+            ] as $field => [$default, $min, $max]
+        ) {
+            if (isset($input[$field])) {
+                $input[$field] = \GlpiPlugin\Configurationglpiauto\LoginGuard\LoginGuardPolicy::bounded($input[$field], $default, $min, $max);
+            }
         }
 
         // Issue #464 : profils retenus pour la double authentification, en JSON de noms.

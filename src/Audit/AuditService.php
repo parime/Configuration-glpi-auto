@@ -25,6 +25,7 @@ use GlpiPlugin\Configurationglpiauto\Audit\Checks\DuplicateDropdownsCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\DuplicateSoftwareCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\EndOfLifeCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\EntitiesWithoutAddressCheck;
+use GlpiPlugin\Configurationglpiauto\Audit\Checks\FailedLoginsCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\GhostAssetsCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\IncompleteAssetsCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\MailCollectorCheck;
@@ -89,6 +90,8 @@ final class AuditService
             BlueprintDriftCheck::class,
             // Issue #582 : versions de GLPI et des plugins en retard (données locales du cœur).
             SoftwareVersionsCheck::class,
+            // Issue #579 : essais de connexion échoués (journal des événements) et protection.
+            FailedLoginsCheck::class,
         ];
     }
 

@@ -26,6 +26,8 @@ use GlpiPlugin\Configurationglpiauto\Audit\AuditWatchCron;
 use GlpiPlugin\Configurationglpiauto\Config;
 use GlpiPlugin\Configurationglpiauto\ConfigHistory;
 use GlpiPlugin\Configurationglpiauto\ConfigurationProfile;
+use GlpiPlugin\Configurationglpiauto\LoginGuard\LoginGuard;
+use GlpiPlugin\Configurationglpiauto\LoginGuard\LoginGuardCron;
 use GlpiPlugin\Configurationglpiauto\Lookup;
 use GlpiPlugin\Configurationglpiauto\NotificationTargetConfig;
 use GlpiPlugin\Configurationglpiauto\PluginTemplate;
@@ -219,6 +221,15 @@ final class Installer
                 `audit_eol_days` int NOT NULL DEFAULT 180,
                 `audit_eol_mapping` text,
                 `audit_versions_gap` int NOT NULL DEFAULT 3,
+                `loginguard_enabled` tinyint NOT NULL DEFAULT 0,
+                `loginguard_threshold` int NOT NULL DEFAULT 5,
+                `loginguard_window` int NOT NULL DEFAULT 15,
+                `loginguard_duration` int NOT NULL DEFAULT 15,
+                `loginguard_password_reset` tinyint NOT NULL DEFAULT 1,
+                `loginguard_notify` tinyint NOT NULL DEFAULT 0,
+                `loginguard_trusted` text,
+                `loginguard_proxies` text,
+                `loginguard_excluded` text,
                 `audit_drift_objects` text,
                 `kb_categories_enabled` tinyint NOT NULL DEFAULT 0,
                 `kb_faq_enabled` tinyint NOT NULL DEFAULT 0,
@@ -419,6 +430,16 @@ final class Installer
             $migration->addField(self::CONFIGS_TABLE, 'audit_eol_mapping', 'text');
             // #582 : écart (en versions publiées) qui rend critique le retard de GLPI ou d'un plugin, 0 = contrôle désactivé.
             $migration->addField(self::CONFIGS_TABLE, 'audit_versions_gap', 'integer', ['value' => 3]);
+            // #579 : protection facultative contre les essais répétés de mot de passe, désactivée.
+            $migration->addField(self::CONFIGS_TABLE, 'loginguard_enabled', 'bool', ['value' => 0]);
+            $migration->addField(self::CONFIGS_TABLE, 'loginguard_threshold', 'integer', ['value' => 5]);
+            $migration->addField(self::CONFIGS_TABLE, 'loginguard_window', 'integer', ['value' => 15]);
+            $migration->addField(self::CONFIGS_TABLE, 'loginguard_duration', 'integer', ['value' => 15]);
+            $migration->addField(self::CONFIGS_TABLE, 'loginguard_password_reset', 'bool', ['value' => 1]);
+            $migration->addField(self::CONFIGS_TABLE, 'loginguard_notify', 'bool', ['value' => 0]);
+            $migration->addField(self::CONFIGS_TABLE, 'loginguard_trusted', 'text');
+            $migration->addField(self::CONFIGS_TABLE, 'loginguard_proxies', 'text');
+            $migration->addField(self::CONFIGS_TABLE, 'loginguard_excluded', 'text');
             // #468 : familles comparées au dernier Blueprint appliqué (vide = toutes).
             $migration->addField(self::CONFIGS_TABLE, 'audit_drift_objects', 'text');
             $migration->addField(self::CONFIGS_TABLE, 'kb_categories_enabled', 'bool', ['value' => 0]);
@@ -804,6 +825,11 @@ final class Installer
             }
         }
 
+        // Issue #579 : essais de connexion notés et blocages de la protection des connexions.
+        if (!$this->installLoginGuardTables()) {
+            return false;
+        }
+
         // Issue #466 : historique des audits (note de durcissement et statut de chaque contrôle).
         if (!$DB->tableExists(\GlpiPlugin\Configurationglpiauto\Audit\AuditHistory::TABLE)) {
             $charset   = DBConnection::getDefaultCharset();
@@ -882,6 +908,14 @@ final class Installer
             'mode'  => CronTask::MODE_INTERNAL,
         ]);
         $this->seedAuditReportNotification();
+
+        // Issue #579 : purge quotidienne des essais notés par la protection des connexions (tables du
+        // plugin seulement, vides tant que la protection n'est pas activée).
+        CronTask::register(LoginGuardCron::class, LoginGuardCron::TASK_NAME, DAY_TIMESTAMP, [
+            'state' => CronTask::STATE_WAITING,
+            'mode'  => CronTask::MODE_INTERNAL,
+        ]);
+        $this->seedLoginBlockedNotification();
 
         // grcmanager #362 : identifiants des gabarits et catégories d'arrivée et de départ déjà
         // créés par une version antérieure (lus par assetsign).
@@ -962,6 +996,8 @@ final class Installer
         $DB->doQuery("DROP TABLE IF EXISTS `" . self::EOL_CACHE_TABLE . "`");
         $DB->doQuery("DROP TABLE IF EXISTS `" . self::MANAGED_FORMS_TABLE . "`");
         $DB->doQuery("DROP TABLE IF EXISTS `" . \GlpiPlugin\Configurationglpiauto\Audit\AuditHistory::TABLE . "`");
+        $DB->doQuery("DROP TABLE IF EXISTS `" . LoginGuard::ATTEMPTS_TABLE . "`");
+        $DB->doQuery("DROP TABLE IF EXISTS `" . LoginGuard::BLOCKS_TABLE . "`");
 
         Profile::uninstall();
         \GlpiPlugin\Configurationglpiauto\StaffMovement::uninstall();
@@ -1050,6 +1086,126 @@ final class Installer
                 'notifications_id' => $notificationId,
             ]);
         }
+    }
+
+    /**
+     * Issue #579 : essais notés (échecs de connexion, demandes de réinitialisation du mot de passe)
+     * et blocages en cours ou récents de la protection des connexions.
+     */
+    private function installLoginGuardTables(): bool
+    {
+        global $DB;
+
+        $charset   = DBConnection::getDefaultCharset();
+        $collation = DBConnection::getDefaultCollation();
+        $keySign   = DBConnection::getDefaultPrimaryKeySignOption();
+
+        $tables = [
+            LoginGuard::ATTEMPTS_TABLE => "CREATE TABLE `" . LoginGuard::ATTEMPTS_TABLE . "` (
+                `id` int {$keySign} NOT NULL AUTO_INCREMENT,
+                `kind` varchar(16) NOT NULL DEFAULT 'login',
+                `login` varchar(255) NOT NULL DEFAULT '',
+                `ip` varchar(45) NOT NULL DEFAULT '',
+                `date_creation` timestamp NULL DEFAULT NULL,
+                PRIMARY KEY (`id`),
+                KEY `login` (`kind`, `login`, `date_creation`),
+                KEY `ip` (`kind`, `ip`, `date_creation`),
+                KEY `date_creation` (`date_creation`)
+            ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}",
+            LoginGuard::BLOCKS_TABLE => "CREATE TABLE `" . LoginGuard::BLOCKS_TABLE . "` (
+                `id` int {$keySign} NOT NULL AUTO_INCREMENT,
+                `scope` varchar(16) NOT NULL DEFAULT 'ip',
+                `value` varchar(255) NOT NULL DEFAULT '',
+                `failures` int NOT NULL DEFAULT 0,
+                `strikes` int NOT NULL DEFAULT 0,
+                `blocked_until` timestamp NULL DEFAULT NULL,
+                `date_creation` timestamp NULL DEFAULT NULL,
+                `date_mod` timestamp NULL DEFAULT NULL,
+                PRIMARY KEY (`id`),
+                UNIQUE KEY `scope_value` (`scope`, `value`),
+                KEY `blocked_until` (`blocked_until`),
+                KEY `date_mod` (`date_mod`)
+            ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}",
+        ];
+        foreach ($tables as $table => $query) {
+            if ($DB->tableExists($table)) {
+                continue;
+            }
+            if (!$DB->doQuery($query)) {
+                \Toolbox::logInFile('sql-errors', sprintf("[configurationglpiauto] %s: %s\n", $table, $DB->error()));
+
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /**
+     * Issue #579 : notification « Compte à privilèges bloqué » + modèle (FR par défaut, EN),
+     * destinataire par défaut l'administrateur GLPI. Elle ne part que si l'administrateur coche
+     * l'option dans la protection des connexions. Idempotent, comme le rapport d'audit.
+     */
+    private function seedLoginBlockedNotification(): void
+    {
+        global $DB;
+
+        $exists = $DB->request([
+            'FROM'  => 'glpi_notifications',
+            'WHERE' => ['itemtype' => Config::class, 'event' => LoginGuard::EVENT],
+        ])->count() > 0;
+        if ($exists) {
+            return;
+        }
+
+        $templateId = (new NotificationTemplate())->add([
+            'name'     => 'Configuration GLPI Auto - Compte à privilèges bloqué',
+            'itemtype' => Config::class,
+            'comment'  => 'Envoyé par la protection des connexions quand un compte à privilèges est bloqué (issue #579).',
+        ]);
+
+        $translations = [
+            '' => [
+                'subject' => 'Compte à privilèges bloqué : ##loginblock.account##',
+                'intro'   => 'La protection des connexions a bloqué le compte à privilèges ##loginblock.account## après ##loginblock.failures## essais de mot de passe échoués.',
+                'until'   => 'Blocage jusqu\'au ##loginblock.until##. Si ces essais ne viennent pas de son titulaire, changez son mot de passe et vérifiez sa double authentification.',
+                'link'    => 'Ouvrir la protection des connexions',
+            ],
+            'en_GB' => [
+                'subject' => 'Privileged account locked: ##loginblock.account##',
+                'intro'   => 'Login protection locked the privileged account ##loginblock.account## after ##loginblock.failures## failed password attempts.',
+                'until'   => 'Locked until ##loginblock.until##. If these attempts do not come from its owner, change its password and check its two-factor authentication.',
+                'link'    => 'Open login protection',
+            ],
+        ];
+        foreach ($translations as $language => $t) {
+            $DB->insert('glpi_notificationtemplatetranslations', [
+                'notificationtemplates_id' => $templateId,
+                'language'                 => $language,
+                'subject'                  => $t['subject'],
+                'content_text'             => $t['intro'] . "\n\n" . $t['until'] . "\n\n" . $t['link'] . " : ##loginblock.url##",
+                'content_html'             => PluginTemplate::render('notifications/login_blocked.html.twig', ['t' => $t]),
+            ]);
+        }
+
+        $notificationId = (new Notification())->add([
+            'name'         => 'Configuration GLPI Auto - Compte à privilèges bloqué',
+            'entities_id'  => 0,
+            'is_recursive' => 1,
+            'itemtype'     => Config::class,
+            'event'        => LoginGuard::EVENT,
+            'is_active'    => 1,
+        ]);
+        $DB->insert('glpi_notifications_notificationtemplates', [
+            'notifications_id'         => $notificationId,
+            'mode'                     => 'mailing',
+            'notificationtemplates_id' => $templateId,
+        ]);
+        $DB->insert('glpi_notificationtargets', [
+            'items_id'         => Notification::GLOBAL_ADMINISTRATOR,
+            'type'             => Notification::USER_TYPE,
+            'notifications_id' => $notificationId,
+        ]);
     }
 
     private function insertDefaultProfiles(): void

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 18:25+0000\n"
+"POT-Creation-Date: 2026-12-24 22:14+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -150,8 +150,9 @@ msgstr ""
 msgid "Adresse de Jira"
 msgstr ""
 
-#: templates/jira_import.html.twig front/csvimport.php:223
-#: src/ConfigurationProfile.php:162
+#: templates/jira_import.html.twig templates/config.html.twig
+#: front/csvimport.php:223 src/ConfigurationProfile.php:162
+#: src/Console/LoginGuardCommand.php:95
 msgid "Type"
 msgstr ""
 
@@ -3009,6 +3010,7 @@ msgid ""
 msgstr ""
 
 #: templates/blueprint_import.html.twig
+#: src/Console/BlueprintApplyCommand.php:46
 msgid "Fichier Blueprint (.json)"
 msgstr ""
 
@@ -3067,7 +3069,7 @@ msgid "Ouvrir les réglages"
 msgstr ""
 
 #: templates/audit.html.twig templates/config.html.twig
-#: src/Audit/AuditControlCatalog.php:82
+#: src/Audit/AuditControlCatalog.php:84
 msgid "Fin de support des systèmes et du matériel"
 msgstr ""
 
@@ -3270,7 +3272,7 @@ msgstr ""
 msgid "Compte robot"
 msgstr ""
 
-#: templates/wizard_docker_inventory.html.twig
+#: templates/wizard_docker_inventory.html.twig templates/config.html.twig
 msgid "Compte"
 msgstr ""
 
@@ -3945,7 +3947,8 @@ msgstr ""
 #: templates/config.html.twig
 msgid ""
 "Les réglages du plugin, et seulement eux : délais des contrôles de l'audit, "
-"rapport périodique, fin de support des systèmes et du matériel."
+"rapport périodique, fin de support des systèmes et du matériel, protection "
+"des connexions."
 msgstr ""
 
 #: templates/config.html.twig
@@ -4023,6 +4026,17 @@ msgstr ""
 
 #: templates/config.html.twig
 msgid "Garanties qui expirent dans (jours)"
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"GLPI ou un plugin en retard d'au moins (versions publiées), constat critique"
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"D'après la vérification native de GLPI et sa place de marché : aucun appel "
+"réseau propre au plugin, aucune mise à jour lancée."
 msgstr ""
 
 #: templates/config.html.twig
@@ -4123,6 +4137,223 @@ msgstr ""
 
 #: templates/config.html.twig
 msgid "Importer"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Protection contre les essais répétés de mot de passe"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Coupée sur le serveur"
+msgstr ""
+
+#: templates/config.html.twig templates/audit/_session_security.html.twig
+msgid "Activée"
+msgstr ""
+
+#: templates/config.html.twig templates/audit/_session_security.html.twig
+#: src/Audit/BlueprintDrift.php:375
+msgid "Désactivée"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "À quoi sert cette protection ?"
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"La page de connexion de GLPI et le formulaire « mot de passe oublié » n'ont "
+"aucune limite d'essais. Une fois activée, cette protection bloque pendant "
+"quelques minutes un compte ou une adresse IP après plusieurs échecs, puis "
+"plus longtemps si les essais reprennent. Rien ne se passe tant qu'elle n'est "
+"pas activée, et rien n'est envoyé à l'extérieur."
+msgstr ""
+
+#: templates/config.html.twig
+#, php-format
+msgid ""
+"La constante %s est déclarée sur le serveur : la protection ne bloque rien, "
+"quel que soit le réglage ci-dessous."
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"Les tables de la protection sont absentes : mettez le plugin à jour dans "
+"Configuration > Plugins."
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Activer la protection des connexions"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Bloquer après (essais échoués)"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Essais comptés sur (minutes)"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Durée du premier blocage (minutes)"
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"Doublée à chaque nouveau blocage dans les 24 heures, jamais plus de 24 "
+"heures."
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Même règle pour les demandes de réinitialisation du mot de passe"
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"Prévenir l'administrateur GLPI par e-mail quand un compte à privilèges est "
+"bloqué"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Comptes jamais bloqués (compte de secours)"
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"Un identifiant par ligne. Obligatoire pour activer la protection : au moins "
+"un compte d'administration actif, avec un mot de passe long et la double "
+"authentification."
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Aucun compte de secours"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Comptes d'administration actifs :"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Adresses et réseaux de confiance"
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"Une adresse ou un réseau (notation CIDR) par ligne. Jamais bloqués, leurs "
+"essais ne comptent pas : le réseau interne, par exemple."
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Votre adresse vue par GLPI :"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Proxys inverses devant GLPI"
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"Seulement si GLPI est derrière un proxy inverse : son adresse, pour lire la "
+"vraie adresse du visiteur dans l'en-tête X-Forwarded-For. Sans proxy "
+"déclaré, cet en-tête est ignoré, car n'importe qui peut l'envoyer."
+msgstr ""
+
+#: templates/config.html.twig
+#, php-format
+msgid "Connexion reçue de %1$s avec l'en-tête X-Forwarded-For : %2$s"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Comptes et adresses bloqués"
+msgstr ""
+
+#: templates/config.html.twig
+#, php-format
+msgid "%d blocage en cours"
+msgid_plural "%d blocages en cours"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/config.html.twig
+#, php-format
+msgid "%d essai(s) noté(s) en 24 h"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Aucun compte ni aucune adresse n'est bloqué en ce moment."
+msgstr ""
+
+#: templates/config.html.twig src/Console/LoginGuardCommand.php:95
+msgid "Compte ou adresse"
+msgstr ""
+
+#: templates/config.html.twig src/Console/LoginGuardCommand.php:95
+#: src/NotificationTargetConfig.php:156
+msgid "Essais échoués"
+msgstr ""
+
+#: templates/config.html.twig src/Console/LoginGuardCommand.php:95
+#: src/NotificationTargetConfig.php:157
+msgid "Bloqué jusqu'au"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Blocages répétés"
+msgstr ""
+
+#: templates/config.html.twig templates/audit/_blueprint_drift.html.twig
+msgid "Actions"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Adresse IP"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "E-mail de réinitialisation"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Débloquer"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Tout débloquer"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Purger les essais de plus de 24 heures"
+msgstr ""
+
+#: templates/config.html.twig
+#, php-format
+msgid ""
+"Les essais et les blocages terminés sont aussi purgés chaque jour après %d "
+"jours (action automatique « loginguardpurge »). Chaque blocage est noté dans "
+"le journal des événements de GLPI."
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Si plus aucun administrateur ne peut se connecter"
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"Connectez-vous avec le compte de secours, ou depuis une adresse de "
+"confiance, ou attendez la fin du blocage."
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"Sinon, sur le serveur, dans le dossier de GLPI, cette commande lève tous les "
+"blocages et désactive la protection :"
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"En dernier recours, déclarez la constante suivante dans le fichier config/"
+"local_define.php de GLPI : la protection ne bloque plus rien tant qu'elle y "
+"reste."
 msgstr ""
 
 #: templates/audit/_hardening_score.html.twig
@@ -4302,14 +4533,6 @@ msgstr ""
 msgid "Ré-authentification avant les actions sensibles"
 msgstr ""
 
-#: templates/audit/_session_security.html.twig src/Audit/BlueprintDrift.php:375
-msgid "Désactivée"
-msgstr ""
-
-#: templates/audit/_session_security.html.twig
-msgid "Activée"
-msgstr ""
-
 #: templates/audit/_session_security.html.twig
 msgid ""
 "GLPI redemande le mot de passe avant de changer des droits ou des réglages "
@@ -4373,6 +4596,7 @@ msgstr ""
 
 #: templates/audit/_session_security.html.twig
 #: templates/history_restore.html.twig
+#: src/Console/BlueprintApplyCommand.php:119
 #: src/Data/RequestFormLibraryCatalog.php:187
 msgid "Valeur actuelle"
 msgstr ""
@@ -4469,10 +4693,6 @@ msgstr ""
 
 #: templates/audit/_blueprint_drift.html.twig
 msgid "Dans le Blueprint"
-msgstr ""
-
-#: templates/audit/_blueprint_drift.html.twig
-msgid "Actions"
 msgstr ""
 
 #: templates/audit/_blueprint_drift.html.twig
@@ -4645,7 +4865,7 @@ msgid ""
 "GLPI Auto."
 msgstr ""
 
-#: front/audit.php:86 src/ConfigSettings.php:193
+#: front/audit.php:86 src/ConfigSettings.php:209
 msgid "Activez d'abord le contrôle de fin de support."
 msgstr ""
 
@@ -4701,7 +4921,7 @@ msgstr[1] ""
 msgid "Veuillez choisir un fichier Blueprint (.json)."
 msgstr ""
 
-#: front/blueprint_import.php:35
+#: front/blueprint_import.php:35 src/Console/BlueprintApplyCommand.php:67
 msgid "Ce fichier n'est pas un JSON valide."
 msgstr ""
 
@@ -5627,96 +5847,104 @@ msgstr ""
 msgid "Chevauche le réseau de la ligne %s."
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:73
+#: src/Audit/AuditControlCatalog.php:75
 msgid "Notifications activées"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:74
+#: src/Audit/AuditControlCatalog.php:76
 msgid "Adresse des entités"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:75
+#: src/Audit/AuditControlCatalog.php:77
 msgid "Adresse e-mail de l'administrateur"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:76
+#: src/Audit/AuditControlCatalog.php:78
 msgid "Statuts des éléments définis"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:77
+#: src/Audit/AuditControlCatalog.php:79
 msgid "Statuts recommandés présents"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:78
+#: src/Audit/AuditControlCatalog.php:80
 msgid "Intitulés en double"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:79
+#: src/Audit/AuditControlCatalog.php:81
 msgid "Logiciels en double"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:80
+#: src/Audit/AuditControlCatalog.php:82
 msgid "Matériel qui ne remonte plus"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:81
+#: src/Audit/AuditControlCatalog.php:83
 msgid "Garanties expirées ou proches"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:83
+#: src/Audit/AuditControlCatalog.php:85
 msgid "Fiches de matériel incomplètes"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:84
+#: src/Audit/AuditControlCatalog.php:86
 msgid "Cohérence du réseau"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:85
+#: src/Audit/AuditControlCatalog.php:87
 msgid "Logiciels sans catégorie"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:86
+#: src/Audit/AuditControlCatalog.php:88
 msgid "Calendrier actif"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:87
+#: src/Audit/AuditControlCatalog.php:89
 msgid "SLA définis"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:88
+#: src/Audit/AuditControlCatalog.php:90
 msgid "Catégories de tickets définies"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:89
+#: src/Audit/AuditControlCatalog.php:91
 msgid "Comptes par défaut neutralisés"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:90
+#: src/Audit/AuditControlCatalog.php:92
 msgid "Politique de mots de passe"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:91
+#: src/Audit/AuditControlCatalog.php:93
 msgid "Double authentification des comptes à privilèges"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:92
+#: src/Audit/AuditControlCatalog.php:94
 msgid "Revue des comptes à privilèges"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:93
+#: src/Audit/AuditControlCatalog.php:95
 msgid "Sessions et ré-authentification (GLPI 12)"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:94
+#: src/Audit/AuditControlCatalog.php:96
 msgid "Dictionnaires d'inventaire"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:95
+#: src/Audit/AuditControlCatalog.php:97
 msgid "Collecteurs de messagerie"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:96
+#: src/Audit/AuditControlCatalog.php:98
 msgid "Conformité au dernier Blueprint appliqué"
+msgstr ""
+
+#: src/Audit/AuditControlCatalog.php:99
+msgid "Versions de GLPI et des plugins"
+msgstr ""
+
+#: src/Audit/AuditControlCatalog.php:100
+msgid "Essais de connexion échoués"
 msgstr ""
 
 #: src/Audit/AuditReportCron.php:49
@@ -5996,6 +6224,152 @@ msgstr[1] ""
 msgid ""
 "Renseignez l'adresse de chaque entité concernée, utile pour les documents "
 "générés et la conformité."
+msgstr ""
+
+#: src/Audit/Checks/FailedLoginsCheck.php:45 src/ConfigSettings.php:57
+msgid "Connexions"
+msgstr ""
+
+#: src/Audit/Checks/FailedLoginsCheck.php:57
+msgid "Les échecs de connexion ne sont pas notés dans le journal"
+msgstr ""
+
+#: src/Audit/Checks/FailedLoginsCheck.php:59
+#, php-format
+msgid ""
+"Niveau de journalisation actuel : %1$d. GLPI ne note les connexions, "
+"réussies ou échouées, qu'à partir du niveau %2$d : une attaque par essais "
+"successifs passerait inaperçue."
+msgstr ""
+
+#: src/Audit/Checks/FailedLoginsCheck.php:64
+#, php-format
+msgid ""
+"Choisissez le niveau %d ou plus dans Configuration > Générale, onglet "
+"« Système », réglage « Niveau de journalisation »."
+msgstr ""
+
+#: src/Audit/Checks/FailedLoginsCheck.php:78
+#, php-format
+msgid "%1$d compte essayé depuis %2$d adresses IP ou plus (attaque répartie)"
+msgid_plural ""
+"%1$d comptes essayés depuis %2$d adresses IP ou plus (attaque répartie)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Audit/Checks/FailedLoginsCheck.php:87
+#, php-format
+msgid "%1$s : %2$d échecs depuis %3$d adresses"
+msgstr ""
+
+#: src/Audit/Checks/FailedLoginsCheck.php:90
+msgid ""
+"Des essais venus de nombreuses adresses contournent un blocage par adresse "
+"IP. Vérifiez que ces comptes ont un mot de passe long et la double "
+"authentification, et activez le blocage par compte de la protection du "
+"plugin."
+msgstr ""
+
+#: src/Audit/Checks/FailedLoginsCheck.php:102
+#, php-format
+msgid "%1$d compte a cumulé au moins %2$d échecs de connexion en %3$d jours"
+msgid_plural ""
+"%1$d comptes ont cumulé au moins %2$d échecs de connexion en %3$d jours"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Audit/Checks/FailedLoginsCheck.php:114
+#, php-format
+msgid "%1$s (compte à privilèges) : %2$d échecs"
+msgstr ""
+
+#: src/Audit/Checks/FailedLoginsCheck.php:115
+#, php-format
+msgid "%1$s : %2$d échecs"
+msgstr ""
+
+#: src/Audit/Checks/FailedLoginsCheck.php:121
+msgid ""
+"Vérifiez avec chaque personne si ces échecs viennent d'elle (mot de passe "
+"oublié, ancien mot de passe enregistré sur un appareil). Sinon, changez le "
+"mot de passe et activez la double authentification. Un identifiant qui "
+"n'existe pas dans GLPI révèle une recherche de comptes."
+msgstr ""
+
+#: src/Audit/Checks/FailedLoginsCheck.php:132
+#, php-format
+msgid ""
+"%1$d adresse IP a cumulé au moins %2$d échecs de connexion en %3$d jours"
+msgid_plural ""
+"%1$d adresses IP ont cumulé au moins %2$d échecs de connexion en %3$d jours"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Audit/Checks/FailedLoginsCheck.php:142
+#, php-format
+msgid "%1$s : %2$d échecs sur %3$d comptes"
+msgstr ""
+
+#: src/Audit/Checks/FailedLoginsCheck.php:145
+msgid ""
+"Une adresse interne peut être un outil ou un service mal configuré (ancien "
+"mot de passe) ; une adresse externe, une attaque. Derrière un proxy inverse, "
+"déclarez-le dans la protection du plugin pour lire la vraie adresse."
+msgstr ""
+
+#: src/Audit/Checks/FailedLoginsCheck.php:166
+msgid "Protection des connexions"
+msgstr ""
+
+#: src/Audit/Checks/FailedLoginsCheck.php:171
+msgid "La protection contre les essais répétés de mot de passe est désactivée"
+msgstr ""
+
+#: src/Audit/Checks/FailedLoginsCheck.php:172
+msgid ""
+"La page de connexion et le formulaire « mot de passe oublié » de GLPI n'ont "
+"aucune limite d'essais : un compte peut être essayé sans fin."
+msgstr ""
+
+#: src/Audit/Checks/FailedLoginsCheck.php:173
+msgid ""
+"Activez la protection dans la page du plugin, onglet « Connexions » : "
+"blocage temporaire d'un compte ou d'une adresse après plusieurs échecs, avec "
+"un compte de secours exclu du blocage."
+msgstr ""
+
+#: src/Audit/Checks/FailedLoginsCheck.php:182
+msgid "La protection des connexions est coupée sur le serveur"
+msgstr ""
+
+#: src/Audit/Checks/FailedLoginsCheck.php:184
+#, php-format
+msgid ""
+"La constante %s est déclarée : la protection est activée dans la page du "
+"plugin mais ne bloque rien."
+msgstr ""
+
+#: src/Audit/Checks/FailedLoginsCheck.php:187
+msgid ""
+"Une fois l'accès rétabli, demandez à la personne qui gère le serveur de "
+"retirer cette constante du fichier config/local_define.php."
+msgstr ""
+
+#: src/Audit/Checks/FailedLoginsCheck.php:194
+msgid "Aucun compte de secours n'est exclu du blocage"
+msgstr ""
+
+#: src/Audit/Checks/FailedLoginsCheck.php:195
+msgid ""
+"Aucun des comptes exclus du blocage n'est un compte à privilèges actif : une "
+"attaque sur les comptes d'administration pourrait les bloquer tous en même "
+"temps."
+msgstr ""
+
+#: src/Audit/Checks/FailedLoginsCheck.php:196
+msgid ""
+"Ajoutez un compte d'administration de secours (mot de passe long, double "
+"authentification) aux comptes exclus du blocage."
 msgstr ""
 
 #: src/Audit/Checks/GhostAssetsCheck.php:104
@@ -6508,6 +6882,229 @@ msgstr ""
 msgid "%1$s (ouverte le %2$s)"
 msgstr ""
 
+#: src/Audit/Checks/SoftwareVersionsCheck.php:73
+msgid "Mises à jour"
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:111
+#, php-format
+msgid "GLPI %1$s est installé, la version %2$s est disponible"
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:114
+#, php-format
+msgid ""
+"D'après la dernière vérification native de GLPI, au moins %d version a été "
+"publiée depuis la version installée. Les nouvelles versions corrigent "
+"souvent des failles de sécurité."
+msgid_plural ""
+"D'après la dernière vérification native de GLPI, au moins %d versions ont "
+"été publiées depuis la version installée. Les nouvelles versions corrigent "
+"souvent des failles de sécurité."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:121
+msgid ""
+"Sauvegardez la base de données et les fichiers de GLPI avant tout, puis "
+"suivez la documentation de mise à jour de GLPI. Ce plugin ne lance aucune "
+"mise à jour."
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:122
+msgid "Documentation de mise à jour de GLPI"
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:153
+msgid "La vérification des nouvelles versions de GLPI est introuvable"
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:154
+msgid "La vérification des nouvelles versions de GLPI est désactivée"
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:155
+msgid "La vérification des nouvelles versions de GLPI n'a jamais tourné"
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:156
+msgid "La vérification des nouvelles versions de GLPI ne tourne plus"
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:157
+msgid "La dernière vérification des nouvelles versions de GLPI a échoué"
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:160
+msgid ""
+"Les actions automatiques ne semblent plus s'exécuter : vérifiez la tâche "
+"planifiée du serveur (cron) ou le mode d'exécution de l'action "
+"« checkupdate » dans Configuration > Actions automatiques."
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:161
+msgid ""
+"Vérifiez que le serveur GLPI peut joindre Internet, et le proxy dans "
+"Configuration > Générale > Proxy, puis relancez l'action « checkupdate » "
+"depuis Configuration > Actions automatiques."
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:162
+msgid ""
+"Activez l'action automatique « checkupdate » dans Configuration > Actions "
+"automatiques : GLPI vérifie alors lui-même chaque semaine si une nouvelle "
+"version est publiée."
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:168
+msgid ""
+"Sans cette vérification native de GLPI, l'audit ne peut pas savoir si la "
+"version installée est en retard, ni signaler une version qui corrige des "
+"failles."
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:170
+msgid "Action automatique « checkupdate »"
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:220
+msgid ""
+"Versions des plugins non vérifiées : place de marché de GLPI non configurée"
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:221
+msgid ""
+"La place de marché native de GLPI connaît la dernière version de chaque "
+"plugin, mais elle demande une clé d'enregistrement GLPI Network. Sans elle, "
+"l'audit ne peut pas comparer les versions des plugins."
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:222
+msgid ""
+"Si votre organisation le souhaite, enregistrez la clé dans Configuration > "
+"Générale > GLPI Network. Sinon, comparez vous-même les versions sur la page "
+"des plugins."
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:223
+#: src/Audit/Checks/SoftwareVersionsCheck.php:232
+#: src/Audit/Checks/SoftwareVersionsCheck.php:269
+#: src/Audit/Checks/SoftwareVersionsCheck.php:297
+msgid "Page des plugins"
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:229
+msgid ""
+"Versions des plugins non vérifiées : la place de marché n'a pas encore "
+"récupéré son catalogue"
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:230
+msgid ""
+"La place de marché de GLPI est configurée mais aucune version disponible "
+"n'est encore connue pour les plugins installés."
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:231
+msgid ""
+"Vérifiez que l'action automatique « checkAllUpdates » est active dans "
+"Configuration > Actions automatiques, ou ouvrez l'onglet Place de marché de "
+"la page des plugins."
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:243
+#, php-format
+msgid "%1$s (installé : %2$s, disponible : %3$s)"
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:261
+#, php-format
+msgid ""
+"Retard d'au moins %1$d versions publiées, d'après la place de marché de "
+"GLPI : %2$s."
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:262
+#, php-format
+msgid "D'après la place de marché de GLPI : %s."
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:266
+#, php-format
+msgid "%d plugin a une version plus récente"
+msgid_plural "%d plugins ont une version plus récente"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:268
+msgid ""
+"Sauvegardez la base de données avant tout, puis mettez à jour depuis la page "
+"des plugins (onglet Place de marché) en lisant les notes de version de "
+"chaque plugin. Ce plugin ne lance aucune mise à jour."
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:301
+#, php-format
+msgid "%d plugin n'est pas prévu pour cette version de GLPI"
+msgid_plural "%d plugins ne sont pas prévus pour cette version de GLPI"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:302
+#, php-format
+msgid ""
+"Ces plugins déclarent ne pas fonctionner avec la version installée de GLPI "
+"(%1$s) : %2$s. Un plugin qui n'est plus maintenu ne reçoit plus de correctif "
+"de sécurité."
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:303
+msgid ""
+"Cherchez une version compatible sur la page des plugins ; à défaut, "
+"désinstallez le plugin s'il n'est plus utilisé, après une sauvegarde de la "
+"base."
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:310
+#, php-format
+msgid "%d plugin attend la fin de sa mise à jour"
+msgid_plural "%d plugins attendent la fin de leur mise à jour"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:311
+#, php-format
+msgid ""
+"Les fichiers de ces plugins ont été remplacés par une nouvelle version, mais "
+"leur mise à jour n'a pas été lancée dans GLPI : ils restent désactivés (%s)."
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:312
+msgid ""
+"Sauvegardez la base de données, puis cliquez sur « Mettre à jour » puis "
+"« Activer » pour chacun sur la page des plugins."
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:319
+#, php-format
+msgid "%d plugin installé mais désactivé"
+msgid_plural "%d plugins installés mais désactivés"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:320
+#, php-format
+msgid ""
+"Leurs fichiers et leurs données restent sur le serveur sans être utilisés : "
+"%s."
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:321
+msgid ""
+"Réactivez les plugins utiles et désinstallez les autres depuis la page des "
+"plugins, après une sauvegarde de la base."
+msgstr ""
+
 #: src/Audit/Checks/UncategorizedSoftwareCheck.php:84
 #, php-format
 msgid "%d logiciel sans catégorie peut être classé"
@@ -6803,53 +7400,87 @@ msgstr ""
 msgid "Sauvegarde automatique avant application"
 msgstr ""
 
-#: src/ConfigSettings.php:49
+#: src/ConfigSettings.php:54
 msgid "Général"
 msgstr ""
 
-#: src/ConfigSettings.php:50
+#: src/ConfigSettings.php:55
 msgid "Audit"
 msgstr ""
 
-#: src/ConfigSettings.php:51
+#: src/ConfigSettings.php:56
 msgid "Fin de support"
 msgstr ""
 
-#: src/ConfigSettings.php:121
+#: src/ConfigSettings.php:129
 msgid "Vérification des nouvelles versions enregistrée."
 msgstr ""
 
-#: src/ConfigSettings.php:134
+#: src/ConfigSettings.php:150
 msgid "Contrôles du parc enregistrés."
 msgstr ""
 
-#: src/ConfigSettings.php:146
+#: src/ConfigSettings.php:162
 msgid "Éléments surveillés enregistrés."
 msgstr ""
 
-#: src/ConfigSettings.php:169
+#: src/ConfigSettings.php:185
 msgid "Réglages du rapport d'audit enregistrés."
 msgstr ""
 
-#: src/ConfigSettings.php:184
+#: src/ConfigSettings.php:200
 msgid "Réglages de fin de support enregistrés."
 msgstr ""
 
-#: src/ConfigSettings.php:190
+#: src/ConfigSettings.php:206
 msgid ""
 "Correspondances proposées ajoutées : vérifiez-les avant de télécharger les "
 "dates."
 msgstr ""
 
-#: src/ConfigSettings.php:204
+#: src/ConfigSettings.php:220
 #, php-format
 msgid "%1$d cycle(s) importé(s) pour %2$s."
 msgstr ""
 
-#: src/ConfigSettings.php:206
+#: src/ConfigSettings.php:222
 msgid ""
 "Fichier refusé : choisissez le fichier JSON d'un produit endoflife.date (2 "
 "Mo au plus) et indiquez son identifiant, par exemple « windows »."
+msgstr ""
+
+#: src/ConfigSettings.php:241
+msgid "Blocage levé."
+msgstr ""
+
+#: src/ConfigSettings.php:241
+msgid "Ce blocage n'existe plus."
+msgstr ""
+
+#: src/ConfigSettings.php:250 src/Console/LoginGuardCommand.php:59
+#, php-format
+msgid "%d blocage(s) levé(s), essais notés effacés."
+msgstr ""
+
+#: src/ConfigSettings.php:256
+#, php-format
+msgid "%d ancien(s) essai(s) ou blocage(s) terminé(s) supprimé(s)."
+msgstr ""
+
+#: src/ConfigSettings.php:281
+msgid ""
+"Réglages enregistrés, mais la protection reste désactivée : ajoutez d'abord "
+"aux comptes exclus du blocage au moins un compte d'administration actif "
+"(compte de secours)."
+msgstr ""
+
+#: src/ConfigSettings.php:290
+msgid "Protection des connexions activée."
+msgstr ""
+
+#: src/ConfigSettings.php:291
+msgid ""
+"Réglages de la protection des connexions enregistrés (protection désactivée)."
 msgstr ""
 
 #: src/ConfigurationProfile.php:71
@@ -6904,6 +7535,189 @@ msgstr ""
 
 #: src/ConfigurationProfile.php:148
 msgid "Je configure tout moi-même"
+msgstr ""
+
+#: src/Console/AbstractCgaCommand.php:41
+msgid "Le plugin Configuration GLPI Auto n'est pas activé."
+msgstr ""
+
+#: src/Console/AuditCommand.php:40
+msgid "Lancer l'audit de configuration (lecture seule)"
+msgstr ""
+
+#: src/Console/AuditCommand.php:41 src/Console/BlueprintApplyCommand.php:49
+msgid "Format de sortie : text ou json"
+msgstr ""
+
+#: src/Console/AuditCommand.php:42
+msgid ""
+"Code de sortie 1 dès un constat de cette gravité : none, info, warning ou "
+"critical"
+msgstr ""
+
+#: src/Console/AuditCommand.php:74
+msgid "Aucun constat : la configuration respecte toutes les vérifications."
+msgstr ""
+
+#: src/Console/AuditCommand.php:79 src/Data/RequestFormLibraryCatalog.php:495
+#: src/NotificationTargetConfig.php:151
+msgid "Gravité"
+msgstr ""
+
+#: src/Console/AuditCommand.php:79 src/NotificationTargetConfig.php:152
+msgid "Domaine"
+msgstr ""
+
+#: src/Console/AuditCommand.php:79 src/NotificationTargetConfig.php:153
+msgid "Constat"
+msgstr ""
+
+#: src/Console/AuditCommand.php:79
+msgid "Vérification"
+msgstr ""
+
+#: src/Console/AuditCommand.php:86
+#, php-format
+msgid ""
+"%1$d constat(s) : %2$d critique(s), %3$d avertissement(s), %4$d "
+"information(s)."
+msgstr ""
+
+#: src/Console/BlueprintApplyCommand.php:45
+msgid "Appliquer un Blueprint JSON à la configuration (simulation par défaut)"
+msgstr ""
+
+#: src/Console/BlueprintApplyCommand.php:47
+msgid "Écrire réellement la configuration (sans cette option : simulation)"
+msgstr ""
+
+#: src/Console/BlueprintApplyCommand.php:48
+msgid "Champs à appliquer, séparés par des virgules (tous par défaut)"
+msgstr ""
+
+#: src/Console/BlueprintApplyCommand.php:61
+#, php-format
+msgid "Impossible de lire le fichier %s."
+msgstr ""
+
+#: src/Console/BlueprintApplyCommand.php:97
+msgid "La configuration n'a pas pu être mise à jour."
+msgstr ""
+
+#: src/Console/BlueprintApplyCommand.php:114
+msgid "Aucun écart : la configuration correspond déjà au Blueprint."
+msgstr ""
+
+#: src/Console/BlueprintApplyCommand.php:119
+msgid "Champ"
+msgstr ""
+
+#: src/Console/BlueprintApplyCommand.php:119
+msgid "Valeur du Blueprint"
+msgstr ""
+
+#: src/Console/BlueprintApplyCommand.php:126
+#, php-format
+msgid ""
+"%d champ(s) mis à jour. L'état précédent est sauvegardé dans l'historique ; "
+"déployez ensuite depuis la page « Déployer » du plugin."
+msgstr ""
+
+#: src/Console/BlueprintApplyCommand.php:128
+#, php-format
+msgid ""
+"Simulation : %d champ(s) seraient modifiés. Relancez avec --write pour "
+"appliquer."
+msgstr ""
+
+#: src/Console/BlueprintExportCommand.php:40
+msgid "Exporter la configuration actuelle en Blueprint JSON"
+msgstr ""
+
+#: src/Console/BlueprintExportCommand.php:41
+msgid "Fichier à écrire (sortie standard par défaut)"
+msgstr ""
+
+#: src/Console/BlueprintExportCommand.php:42
+msgid "Nom du Blueprint"
+msgstr ""
+
+#: src/Console/BlueprintExportCommand.php:43
+msgid "Champs à exporter, séparés par des virgules (tous par défaut)"
+msgstr ""
+
+#: src/Console/BlueprintExportCommand.php:44
+msgid "Remplacer le fichier s'il existe déjà"
+msgstr ""
+
+#: src/Console/BlueprintExportCommand.php:79
+#, php-format
+msgid "Le fichier %s existe déjà : ajoutez --force pour le remplacer."
+msgstr ""
+
+#: src/Console/BlueprintExportCommand.php:84
+#, php-format
+msgid "Impossible d'écrire le fichier %s."
+msgstr ""
+
+#: src/Console/BlueprintExportCommand.php:88
+#, php-format
+msgid "Blueprint exporté dans %1$s (%2$d champs)."
+msgstr ""
+
+#: src/Console/LoginGuardCommand.php:41
+msgid "Protection des connexions : état, déblocage et désactivation de secours"
+msgstr ""
+
+#: src/Console/LoginGuardCommand.php:42
+msgid "Lever tous les blocages et effacer les essais notés"
+msgstr ""
+
+#: src/Console/LoginGuardCommand.php:43
+msgid "Lever le blocage d'un compte ou d'une adresse IP"
+msgstr ""
+
+#: src/Console/LoginGuardCommand.php:44
+msgid "Désactiver la protection des connexions"
+msgstr ""
+
+#: src/Console/LoginGuardCommand.php:53
+msgid "Les tables de la protection sont absentes : mettez le plugin à jour."
+msgstr ""
+
+#: src/Console/LoginGuardCommand.php:71
+#, php-format
+msgid "Blocage de %s levé."
+msgstr ""
+
+#: src/Console/LoginGuardCommand.php:72
+#, php-format
+msgid "Aucun blocage en cours pour %s."
+msgstr ""
+
+#: src/Console/LoginGuardCommand.php:77
+msgid "Protection des connexions désactivée."
+msgstr ""
+
+#: src/Console/LoginGuardCommand.php:82
+msgid "coupée sur le serveur"
+msgstr ""
+
+#: src/Console/LoginGuardCommand.php:83
+msgid "activée"
+msgstr ""
+
+#: src/Console/LoginGuardCommand.php:84
+msgid "désactivée"
+msgstr ""
+
+#: src/Console/LoginGuardCommand.php:86
+#, php-format
+msgid "Protection des connexions : %s"
+msgstr ""
+
+#: src/Console/LoginGuardCommand.php:90
+msgid "Aucun blocage en cours."
 msgstr ""
 
 #: src/ContractReviewFormBuilder.php:63
@@ -7564,11 +8378,6 @@ msgstr ""
 
 #: src/Data/RequestFormLibraryCatalog.php:490
 msgid "Où et quand l'appareil a-t-il été perdu ou volé ?"
-msgstr ""
-
-#: src/Data/RequestFormLibraryCatalog.php:495
-#: src/NotificationTargetConfig.php:140
-msgid "Gravité"
 msgstr ""
 
 #: src/Data/RequestFormLibraryCatalog.php:499
@@ -8421,6 +9230,40 @@ msgstr ""
 msgid "Date de réception du justificatif médical"
 msgstr ""
 
+#: src/LoginGuard/LoginGuard.php:360
+msgid "adresse IP"
+msgstr ""
+
+#: src/LoginGuard/LoginGuard.php:361
+msgid "compte"
+msgstr ""
+
+#: src/LoginGuard/LoginGuard.php:362
+msgid "adresse e-mail de réinitialisation"
+msgstr ""
+
+#: src/LoginGuard/LoginGuard.php:365
+#, php-format
+msgid ""
+"Configuration GLPI Auto : %1$s %2$s bloqué(e) jusqu'au %3$s après %4$d essais"
+msgstr ""
+
+#: src/LoginGuard/LoginGuardCron.php:38
+msgid ""
+"Purge les anciens essais de connexion notés par la protection des connexions"
+msgstr ""
+
+#: src/LoginGuard/LoginGuardListener.php:138
+#, php-format
+msgid ""
+"Trop d'essais successifs : réessayez dans %d minute, ou demandez à votre "
+"administrateur de débloquer l'accès."
+msgid_plural ""
+"Trop d'essais successifs : réessayez dans %d minutes, ou demandez à votre "
+"administrateur de débloquer l'accès."
+msgstr[0] ""
+msgstr[1] ""
+
 #: src/MailCollectorBuilder.php:326
 msgid "Créé par l'assistant Configuration GLPI Auto."
 msgstr ""
@@ -8459,70 +9302,74 @@ msgstr ""
 msgid "Photo ou preuve documentaire"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:45
+#: src/NotificationTargetConfig.php:47
 msgid "Rapport d'audit périodique"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:52
+#: src/NotificationTargetConfig.php:49
+msgid "Compte à privilèges bloqué"
+msgstr ""
+
+#: src/NotificationTargetConfig.php:57
 msgid "Adresses supplémentaires (réglage du rapport d'audit)"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:88
+#: src/NotificationTargetConfig.php:99
 msgid "Premier rapport : pas encore de comparaison possible."
 msgstr ""
 
-#: src/NotificationTargetConfig.php:91
+#: src/NotificationTargetConfig.php:102
 #, php-format
 msgid "Aucune évolution depuis le rapport du %s."
 msgstr ""
 
-#: src/NotificationTargetConfig.php:96
+#: src/NotificationTargetConfig.php:107
 #, php-format
 msgid ""
 "Depuis le rapport du %1$s : %2$d contrôle(s) dégradé(s), %3$d amélioré(s)."
 msgstr ""
 
-#: src/NotificationTargetConfig.php:104
+#: src/NotificationTargetConfig.php:115
 msgid "En échec"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:105
+#: src/NotificationTargetConfig.php:116
 msgid "En alerte"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:134
+#: src/NotificationTargetConfig.php:145
 msgid "Contrôles exécutés"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:135
+#: src/NotificationTargetConfig.php:146
 msgid "Contrôles OK"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:136
+#: src/NotificationTargetConfig.php:147
 msgid "Contrôles en alerte"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:137
+#: src/NotificationTargetConfig.php:148
 msgid "Contrôles en échec"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:138
+#: src/NotificationTargetConfig.php:149
 msgid "Évolution depuis le rapport précédent"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:141
-msgid "Domaine"
-msgstr ""
-
-#: src/NotificationTargetConfig.php:142
-msgid "Constat"
-msgstr ""
-
-#: src/NotificationTargetConfig.php:143
+#: src/NotificationTargetConfig.php:154
 msgid "Recommandation"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:150
+#: src/NotificationTargetConfig.php:155
+msgid "Compte bloqué"
+msgstr ""
+
+#: src/NotificationTargetConfig.php:158
+msgid "Adresse de la protection des connexions"
+msgstr ""
+
+#: src/NotificationTargetConfig.php:165
 msgid "Points à traiter"
 msgstr ""
 
@@ -8738,357 +9585,4 @@ msgstr ""
 
 #: src/WebsiteUpdateFormBuilder.php:70
 msgid "Type de modification"
-msgstr ""
-
-#: src/Console/AbstractCgaCommand.php:41
-msgid "Le plugin Configuration GLPI Auto n'est pas activé."
-msgstr ""
-
-#: src/Console/AuditCommand.php:40
-msgid "Lancer l'audit de configuration (lecture seule)"
-msgstr ""
-
-#: src/Console/AuditCommand.php:41 src/Console/BlueprintApplyCommand.php:49
-msgid "Format de sortie : text ou json"
-msgstr ""
-
-#: src/Console/AuditCommand.php:42
-msgid ""
-"Code de sortie 1 dès un constat de cette gravité : none, info, warning ou "
-"critical"
-msgstr ""
-
-#: src/Console/AuditCommand.php:74
-msgid "Aucun constat : la configuration respecte toutes les vérifications."
-msgstr ""
-
-#: src/Console/AuditCommand.php:79
-msgid "Vérification"
-msgstr ""
-
-#: src/Console/AuditCommand.php:86
-#, php-format
-msgid ""
-"%1$d constat(s) : %2$d critique(s), %3$d avertissement(s), %4$d "
-"information(s)."
-msgstr ""
-
-#: src/Console/BlueprintApplyCommand.php:45
-msgid "Appliquer un Blueprint JSON à la configuration (simulation par défaut)"
-msgstr ""
-
-#: src/Console/BlueprintApplyCommand.php:47
-msgid "Écrire réellement la configuration (sans cette option : simulation)"
-msgstr ""
-
-#: src/Console/BlueprintApplyCommand.php:48
-msgid "Champs à appliquer, séparés par des virgules (tous par défaut)"
-msgstr ""
-
-#: src/Console/BlueprintApplyCommand.php:61
-#, php-format
-msgid "Impossible de lire le fichier %s."
-msgstr ""
-
-#: src/Console/BlueprintApplyCommand.php:91
-msgid "La configuration n'a pas pu être mise à jour."
-msgstr ""
-
-#: src/Console/BlueprintApplyCommand.php:108
-msgid "Aucun écart : la configuration correspond déjà au Blueprint."
-msgstr ""
-
-#: src/Console/BlueprintApplyCommand.php:113
-msgid "Champ"
-msgstr ""
-
-#: src/Console/BlueprintApplyCommand.php:113
-msgid "Valeur du Blueprint"
-msgstr ""
-
-#: src/Console/BlueprintApplyCommand.php:120
-#, php-format
-msgid ""
-"%d champ(s) mis à jour. L'état précédent est sauvegardé dans l'historique ; "
-"déployez ensuite depuis la page « Déployer » du plugin."
-msgstr ""
-
-#: src/Console/BlueprintApplyCommand.php:122
-#, php-format
-msgid ""
-"Simulation : %d champ(s) seraient modifiés. Relancez avec --write pour "
-"appliquer."
-msgstr ""
-
-#: src/Console/BlueprintExportCommand.php:40
-msgid "Exporter la configuration actuelle en Blueprint JSON"
-msgstr ""
-
-#: src/Console/BlueprintExportCommand.php:41
-msgid "Fichier à écrire (sortie standard par défaut)"
-msgstr ""
-
-#: src/Console/BlueprintExportCommand.php:42
-msgid "Nom du Blueprint"
-msgstr ""
-
-#: src/Console/BlueprintExportCommand.php:43
-msgid "Champs à exporter, séparés par des virgules (tous par défaut)"
-msgstr ""
-
-#: src/Console/BlueprintExportCommand.php:44
-msgid "Remplacer le fichier s'il existe déjà"
-msgstr ""
-
-#: src/Console/BlueprintExportCommand.php:79
-#, php-format
-msgid "Le fichier %s existe déjà : ajoutez --force pour le remplacer."
-msgstr ""
-
-#: src/Console/BlueprintExportCommand.php:84
-#, php-format
-msgid "Impossible d'écrire le fichier %s."
-msgstr ""
-
-#: src/Console/BlueprintExportCommand.php:88
-#, php-format
-msgid "Blueprint exporté dans %1$s (%2$d champs)."
-msgstr ""
-
-#: templates/config.html.twig
-msgid ""
-"GLPI ou un plugin en retard d'au moins (versions publiées), constat critique"
-msgstr ""
-
-#: templates/config.html.twig
-msgid ""
-"D'après la vérification native de GLPI et sa place de marché : aucun appel "
-"réseau propre au plugin, aucune mise à jour lancée."
-msgstr ""
-
-#: src/Audit/AuditControlCatalog.php:98
-msgid "Versions de GLPI et des plugins"
-msgstr ""
-
-#: src/Audit/Checks/SoftwareVersionsCheck.php:73
-msgid "Mises à jour"
-msgstr ""
-
-#: src/Audit/Checks/SoftwareVersionsCheck.php:111
-#, php-format
-msgid "GLPI %1$s est installé, la version %2$s est disponible"
-msgstr ""
-
-#: src/Audit/Checks/SoftwareVersionsCheck.php:114
-#, php-format
-msgid ""
-"D'après la dernière vérification native de GLPI, au moins %d version a été "
-"publiée depuis la version installée. Les nouvelles versions corrigent "
-"souvent des failles de sécurité."
-msgid_plural ""
-"D'après la dernière vérification native de GLPI, au moins %d versions ont "
-"été publiées depuis la version installée. Les nouvelles versions corrigent "
-"souvent des failles de sécurité."
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/Audit/Checks/SoftwareVersionsCheck.php:121
-msgid ""
-"Sauvegardez la base de données et les fichiers de GLPI avant tout, puis "
-"suivez la documentation de mise à jour de GLPI. Ce plugin ne lance aucune "
-"mise à jour."
-msgstr ""
-
-#: src/Audit/Checks/SoftwareVersionsCheck.php:122
-msgid "Documentation de mise à jour de GLPI"
-msgstr ""
-
-#: src/Audit/Checks/SoftwareVersionsCheck.php:153
-msgid "La vérification des nouvelles versions de GLPI est introuvable"
-msgstr ""
-
-#: src/Audit/Checks/SoftwareVersionsCheck.php:154
-msgid "La vérification des nouvelles versions de GLPI est désactivée"
-msgstr ""
-
-#: src/Audit/Checks/SoftwareVersionsCheck.php:155
-msgid "La vérification des nouvelles versions de GLPI n'a jamais tourné"
-msgstr ""
-
-#: src/Audit/Checks/SoftwareVersionsCheck.php:156
-msgid "La vérification des nouvelles versions de GLPI ne tourne plus"
-msgstr ""
-
-#: src/Audit/Checks/SoftwareVersionsCheck.php:157
-msgid "La dernière vérification des nouvelles versions de GLPI a échoué"
-msgstr ""
-
-#: src/Audit/Checks/SoftwareVersionsCheck.php:160
-msgid ""
-"Les actions automatiques ne semblent plus s'exécuter : vérifiez la tâche "
-"planifiée du serveur (cron) ou le mode d'exécution de l'action "
-"« checkupdate » dans Configuration > Actions automatiques."
-msgstr ""
-
-#: src/Audit/Checks/SoftwareVersionsCheck.php:161
-msgid ""
-"Vérifiez que le serveur GLPI peut joindre Internet, et le proxy dans "
-"Configuration > Générale > Proxy, puis relancez l'action « checkupdate » "
-"depuis Configuration > Actions automatiques."
-msgstr ""
-
-#: src/Audit/Checks/SoftwareVersionsCheck.php:162
-msgid ""
-"Activez l'action automatique « checkupdate » dans Configuration > Actions "
-"automatiques : GLPI vérifie alors lui-même chaque semaine si une nouvelle "
-"version est publiée."
-msgstr ""
-
-#: src/Audit/Checks/SoftwareVersionsCheck.php:168
-msgid ""
-"Sans cette vérification native de GLPI, l'audit ne peut pas savoir si la "
-"version installée est en retard, ni signaler une version qui corrige des "
-"failles."
-msgstr ""
-
-#: src/Audit/Checks/SoftwareVersionsCheck.php:170
-msgid "Action automatique « checkupdate »"
-msgstr ""
-
-#: src/Audit/Checks/SoftwareVersionsCheck.php:220
-msgid ""
-"Versions des plugins non vérifiées : place de marché de GLPI non configurée"
-msgstr ""
-
-#: src/Audit/Checks/SoftwareVersionsCheck.php:221
-msgid ""
-"La place de marché native de GLPI connaît la dernière version de chaque "
-"plugin, mais elle demande une clé d'enregistrement GLPI Network. Sans elle, "
-"l'audit ne peut pas comparer les versions des plugins."
-msgstr ""
-
-#: src/Audit/Checks/SoftwareVersionsCheck.php:222
-msgid ""
-"Si votre organisation le souhaite, enregistrez la clé dans Configuration > "
-"Générale > GLPI Network. Sinon, comparez vous-même les versions sur la page "
-"des plugins."
-msgstr ""
-
-#: src/Audit/Checks/SoftwareVersionsCheck.php:223
-#: src/Audit/Checks/SoftwareVersionsCheck.php:231
-#: src/Audit/Checks/SoftwareVersionsCheck.php:268
-#: src/Audit/Checks/SoftwareVersionsCheck.php:295
-msgid "Page des plugins"
-msgstr ""
-
-#: src/Audit/Checks/SoftwareVersionsCheck.php:228
-msgid ""
-"Versions des plugins non vérifiées : la place de marché n'a pas encore "
-"récupéré son catalogue"
-msgstr ""
-
-#: src/Audit/Checks/SoftwareVersionsCheck.php:229
-msgid ""
-"La place de marché de GLPI est configurée mais aucune version disponible "
-"n'est encore connue pour les plugins installés."
-msgstr ""
-
-#: src/Audit/Checks/SoftwareVersionsCheck.php:230
-msgid ""
-"Vérifiez que l'action automatique « checkAllUpdates » est active dans "
-"Configuration > Actions automatiques, ou ouvrez l'onglet Place de marché de "
-"la page des plugins."
-msgstr ""
-
-#: src/Audit/Checks/SoftwareVersionsCheck.php:242
-#, php-format
-msgid "%1$s (installé : %2$s, disponible : %3$s)"
-msgstr ""
-
-#: src/Audit/Checks/SoftwareVersionsCheck.php:260
-#, php-format
-msgid ""
-"Retard d'au moins %1$d versions publiées, d'après la place de marché de "
-"GLPI : %2$s."
-msgstr ""
-
-#: src/Audit/Checks/SoftwareVersionsCheck.php:261
-#, php-format
-msgid "D'après la place de marché de GLPI : %s."
-msgstr ""
-
-#: src/Audit/Checks/SoftwareVersionsCheck.php:265
-#, php-format
-msgid "%d plugin a une version plus récente"
-msgid_plural "%d plugins ont une version plus récente"
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/Audit/Checks/SoftwareVersionsCheck.php:267
-msgid ""
-"Sauvegardez la base de données avant tout, puis mettez à jour depuis la page "
-"des plugins (onglet Place de marché) en lisant les notes de version de "
-"chaque plugin. Ce plugin ne lance aucune mise à jour."
-msgstr ""
-
-#: src/Audit/Checks/SoftwareVersionsCheck.php:299
-#, php-format
-msgid "%d plugin n'est pas prévu pour cette version de GLPI"
-msgid_plural "%d plugins ne sont pas prévus pour cette version de GLPI"
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/Audit/Checks/SoftwareVersionsCheck.php:300
-#, php-format
-msgid ""
-"Ces plugins déclarent ne pas fonctionner avec la version installée de GLPI "
-"(%1$s) : %2$s. Un plugin qui n'est plus maintenu ne reçoit plus de correctif "
-"de sécurité."
-msgstr ""
-
-#: src/Audit/Checks/SoftwareVersionsCheck.php:301
-msgid ""
-"Cherchez une version compatible sur la page des plugins ; à défaut, "
-"désinstallez le plugin s'il n'est plus utilisé, après une sauvegarde de la "
-"base."
-msgstr ""
-
-#: src/Audit/Checks/SoftwareVersionsCheck.php:308
-#, php-format
-msgid "%d plugin attend la fin de sa mise à jour"
-msgid_plural "%d plugins attendent la fin de leur mise à jour"
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/Audit/Checks/SoftwareVersionsCheck.php:309
-#, php-format
-msgid ""
-"Les fichiers de ces plugins ont été remplacés par une nouvelle version, mais "
-"leur mise à jour n'a pas été lancée dans GLPI : ils restent désactivés (%s)."
-msgstr ""
-
-#: src/Audit/Checks/SoftwareVersionsCheck.php:310
-msgid ""
-"Sauvegardez la base de données, puis cliquez sur « Mettre à jour » puis "
-"« Activer » pour chacun sur la page des plugins."
-msgstr ""
-
-#: src/Audit/Checks/SoftwareVersionsCheck.php:317
-#, php-format
-msgid "%d plugin installé mais désactivé"
-msgid_plural "%d plugins installés mais désactivés"
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/Audit/Checks/SoftwareVersionsCheck.php:318
-#, php-format
-msgid ""
-"Leurs fichiers et leurs données restent sur le serveur sans être utilisés : "
-"%s."
-msgstr ""
-
-#: src/Audit/Checks/SoftwareVersionsCheck.php:319
-msgid ""
-"Réactivez les plugins utiles et désinstallez les autres depuis la page des "
-"plugins, après une sauvegarde de la base."
 msgstr ""

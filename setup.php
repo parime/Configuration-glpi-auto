@@ -21,6 +21,7 @@ use GlpiPlugin\Configurationglpiauto\ConfigHistory;
 use GlpiPlugin\Configurationglpiauto\ConfigurationProfile;
 use GlpiPlugin\Configurationglpiauto\DropdownUnicity;
 use GlpiPlugin\Configurationglpiauto\FuelType;
+use GlpiPlugin\Configurationglpiauto\LoginGuard\LoginGuardListener;
 
 // Hard runtime requirement: GLPI does not autoload plugin src/ classes on its own.
 // `composer install --no-dev` must be run after cloning, and any release package must bundle
@@ -85,6 +86,10 @@ function plugin_init_configurationglpiauto(): void
     // de l'assistant est lue au moment de l'ajout, voir DropdownUnicity).
     $PLUGIN_HOOKS[Hooks::PRE_ITEM_ADD]['configurationglpiauto'] = DropdownUnicity::hooks('preItemAdd');
     $PLUGIN_HOOKS[Hooks::PRE_ITEM_UPDATE]['configurationglpiauto'] = DropdownUnicity::hooks('preItemUpdate');
+
+    // Issue #579 : protection facultative contre les essais répétés de mot de passe (désactivée par
+    // défaut). Ne s'accroche qu'à l'envoi des formulaires de connexion et de mot de passe oublié.
+    LoginGuardListener::register();
 }
 
 /**

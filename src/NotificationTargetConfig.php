@@ -20,6 +20,7 @@ namespace GlpiPlugin\Configurationglpiauto;
 use GlpiPlugin\Configurationglpiauto\Audit\AuditReport;
 use GlpiPlugin\Configurationglpiauto\Audit\AuditReportCron;
 use GlpiPlugin\Configurationglpiauto\Audit\AuditService;
+use GlpiPlugin\Configurationglpiauto\LoginGuard\LoginGuard;
 use Html;
 use NotificationTarget;
 
@@ -42,7 +43,11 @@ class NotificationTargetConfig extends NotificationTarget
 
     public function getEvents()
     {
-        return [AuditReportCron::EVENT => __('Rapport d\'audit périodique', 'configurationglpiauto')];
+        return [
+            AuditReportCron::EVENT => __('Rapport d\'audit périodique', 'configurationglpiauto'),
+            // Issue #579 : compte à privilèges bloqué par la protection des connexions.
+            LoginGuard::EVENT      => __('Compte à privilèges bloqué', 'configurationglpiauto'),
+        ];
     }
 
     public function addAdditionalTargets($event = '')
@@ -66,6 +71,12 @@ class NotificationTargetConfig extends NotificationTarget
     public function addDataForTemplate($event, $options = [])
     {
         global $CFG_GLPI;
+
+        if ($event === LoginGuard::EVENT) {
+            $this->addLoginBlockData($options);
+
+            return;
+        }
 
         // Constats recalculés ICI plutôt que repris de $options : GLPI rappelle cette méthode une
         // fois par langue de destinataire, après avoir chargé cette langue : titres et
@@ -141,6 +152,10 @@ class NotificationTargetConfig extends NotificationTarget
             'problem.domain'         => __('Domaine', 'configurationglpiauto'),
             'problem.title'          => __('Constat', 'configurationglpiauto'),
             'problem.recommendation' => __('Recommandation', 'configurationglpiauto'),
+            'loginblock.account'     => __('Compte bloqué', 'configurationglpiauto'),
+            'loginblock.failures'    => __('Essais échoués', 'configurationglpiauto'),
+            'loginblock.until'       => __('Bloqué jusqu\'au', 'configurationglpiauto'),
+            'loginblock.url'         => __('Adresse de la protection des connexions', 'configurationglpiauto'),
         ];
         foreach ($tags as $tag => $label) {
             $this->addTagToList(['tag' => $tag, 'label' => $label, 'value' => true]);
@@ -153,5 +168,22 @@ class NotificationTargetConfig extends NotificationTarget
         ]);
 
         asort($this->tag_descriptions);
+    }
+
+    /**
+     * Issue #579 : données du blocage d'un compte à privilèges (LoginGuard::notify()).
+     *
+     * @param array<string, mixed> $options
+     */
+    private function addLoginBlockData(array $options): void
+    {
+        global $CFG_GLPI;
+
+        $block = is_array($options['login_block'] ?? null) ? $options['login_block'] : [];
+        $this->data['##loginblock.account##']  = (string) ($block['value'] ?? '');
+        $this->data['##loginblock.failures##'] = (string) ($block['failures'] ?? '');
+        $this->data['##loginblock.until##']    = isset($block['until']) ? (string) Html::convDateTime(date('Y-m-d H:i:s', (int) $block['until'])) : '';
+        $this->data['##loginblock.url##']      = rtrim((string) ($CFG_GLPI['url_base'] ?? ''), '/')
+            . '/plugins/configurationglpiauto/front/config.php?tab=' . ConfigSettings::TAB_LOGIN;
     }
 }
