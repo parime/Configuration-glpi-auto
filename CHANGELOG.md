@@ -45,6 +45,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Badge de traduction retiré des README** : le badge Weblate s'affichait cassé en tête de
   `README.md` et `README.en.md`. Il quitte la ligne des badges et la section des traductions, qui
   garde son lien texte vers Hosted Weblate.
+- **Catalogue des plugins** : `configurationglpiauto.xml` déclare les huit nouvelles captures.
 
 ### Security
 

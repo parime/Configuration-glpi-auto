@@ -437,11 +437,13 @@ The plugin never changes an existing setting unless you chose to.
         </en>
     </tags>
     <screenshots>
-        <screenshot>https://raw.githubusercontent.com/parime/Configuration-glpi-auto/main/docs/screenshots/01-profil.png</screenshot>
-        <screenshot>https://raw.githubusercontent.com/parime/Configuration-glpi-auto/main/docs/screenshots/02-entites.png</screenshot>
-        <screenshot>https://raw.githubusercontent.com/parime/Configuration-glpi-auto/main/docs/screenshots/07-catalogue-services.png</screenshot>
-        <screenshot>https://raw.githubusercontent.com/parime/Configuration-glpi-auto/main/docs/screenshots/17-personnalisation.png</screenshot>
-        <screenshot>https://raw.githubusercontent.com/parime/Configuration-glpi-auto/main/docs/screenshots/13-droits-ldap.png</screenshot>
-        <screenshot>https://raw.githubusercontent.com/parime/Configuration-glpi-auto/main/docs/screenshots/18-recapitulatif.png</screenshot>
+        <screenshot>https://raw.githubusercontent.com/parime/Configuration-glpi-auto/main/docs/screenshots/catalogue/01-assistant-profil-et-mode-express.png</screenshot>
+        <screenshot>https://raw.githubusercontent.com/parime/Configuration-glpi-auto/main/docs/screenshots/catalogue/02-structure-des-entites-apercu.png</screenshot>
+        <screenshot>https://raw.githubusercontent.com/parime/Configuration-glpi-auto/main/docs/screenshots/catalogue/03-niveaux-de-service-sla.png</screenshot>
+        <screenshot>https://raw.githubusercontent.com/parime/Configuration-glpi-auto/main/docs/screenshots/catalogue/04-catalogue-de-services.png</screenshot>
+        <screenshot>https://raw.githubusercontent.com/parime/Configuration-glpi-auto/main/docs/screenshots/catalogue/05-categories-itil.png</screenshot>
+        <screenshot>https://raw.githubusercontent.com/parime/Configuration-glpi-auto/main/docs/screenshots/catalogue/06-recapitulatif-avant-creation.png</screenshot>
+        <screenshot>https://raw.githubusercontent.com/parime/Configuration-glpi-auto/main/docs/screenshots/catalogue/07-audit-note-de-durcissement.png</screenshot>
+        <screenshot>https://raw.githubusercontent.com/parime/Configuration-glpi-auto/main/docs/screenshots/catalogue/08-audit-constats-et-corrections.png</screenshot>
     </screenshots>
 </root>
