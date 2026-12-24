@@ -31,6 +31,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   services, récapitulatif avant création, note de durcissement de l'audit avec la comparaison de
   deux audits, constats avec correction en un clic. Les deux captures du README suivent. Les
   captures du tutoriel restent en place.
+- **Badge de traduction retiré des README** : le badge Weblate s'affichait cassé en tête de
+  `README.md` et `README.en.md`. Il quitte la ligne des badges et la section des traductions, qui
+  garde son lien texte vers Hosted Weblate.
+
+### Security
+
+- **Contrôles de sécurité communs v1.15.5** (parime/glpi-plugin-security#80) : le badge Weblate
+  sort du jeu commun de badges du README et donne un avertissement s'il revient.
 
 ## [1.42.3] - 2026-12-23
 
