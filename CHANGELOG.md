@@ -26,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   services, récapitulatif avant création, note de durcissement de l'audit avec la comparaison de
   deux audits, constats avec correction en un clic. Les deux captures du README suivent. Les
   captures du tutoriel restent en place.
+- **Catalogue des plugins** : `configurationglpiauto.xml` déclare les huit nouvelles captures.
 
 ## [1.42.3] - 2026-12-23
 
