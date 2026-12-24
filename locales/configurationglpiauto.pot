@@ -9092,3 +9092,264 @@ msgid ""
 "Réactivez les plugins utiles et désinstallez les autres depuis la page des "
 "plugins, après une sauvegarde de la base."
 msgstr ""
+
+#: templates/_login_rows.html.twig
+#, php-format
+msgid "(%d adresses)"
+msgstr ""
+
+#: templates/_login_rows.html.twig templates/login_protection_user.html.twig
+msgid "Débloquer"
+msgstr ""
+
+#: templates/_login_rows.html.twig templates/login_protection_user.html.twig
+msgid "Remettre à zéro"
+msgstr ""
+
+#: templates/login_protection_user.html.twig src/LoginProtection/UserTab.php:34
+msgid "Essais de connexion"
+msgstr ""
+
+#: templates/login_protection_user.html.twig
+msgid "Protection désactivée"
+msgstr ""
+
+#: templates/login_protection_user.html.twig
+msgid "Jamais bloqué (compte exclu)"
+msgstr ""
+
+#: templates/login_protection_user.html.twig
+#, php-format
+msgid "Bloqué jusqu'à %s"
+msgstr ""
+
+#: templates/login_protection_user.html.twig
+msgid "Non bloqué"
+msgstr ""
+
+#: templates/login_protection_user.html.twig templates/config.html.twig
+msgid ""
+"Le niveau de journalisation de GLPI ne garde pas les échecs de connexion : "
+"la protection ne peut pas les compter. Choisissez au moins le niveau 3 dans "
+"Configuration > Générale, onglet Système."
+msgstr ""
+
+#: templates/login_protection_user.html.twig
+#, php-format
+msgid ""
+"%1$d échec(s) de connexion de l'identifiant %2$s dans les %3$d dernières "
+"minutes (blocage à partir de %4$d)."
+msgstr ""
+
+#: templates/login_protection_user.html.twig
+msgid "Réglages de la protection et liste des identifiants bloqués"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Protection contre les essais de connexion répétés"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "À quoi sert cette protection ?"
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"Elle bloque pendant un temps un identifiant qui a cumulé trop d'échecs de "
+"connexion dans la page de connexion de GLPI. La personne bloquée voit le "
+"même message qu'après un mauvais mot de passe : rien n'indique si le compte "
+"existe. Le compte n'est ni désactivé ni modifié, son mot de passe n'est pas "
+"touché. Rien n'est bloqué tant que la protection n'est pas activée."
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Activer la protection"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Échecs avant blocage"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Dans une fenêtre de (minutes)"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Durée du blocage (minutes)"
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"Ne jamais bloquer les comptes locaux qui peuvent modifier la configuration "
+"(compte de secours, super-administrateurs)"
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"Garde toujours un accès pour débloquer les autres comptes. Ces comptes "
+"restent exposés aux essais : donnez-leur un mot de passe long et la double "
+"authentification."
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Autres identifiants jamais bloqués, un par ligne"
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"Couvre la page de connexion de GLPI (comptes locaux, LDAP, messagerie). Les "
+"connexions par SSO, CAS, certificat, jeton d'API ou cookie « Se souvenir de "
+"moi » ne sont jamais bloquées."
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Identifiants bloqués en ce moment"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Aucun identifiant bloqué."
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Identifiant"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Échecs"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Dernier essai"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Adresse IP"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Bloqué jusqu'à"
+msgstr ""
+
+#: templates/config.html.twig
+#, php-format
+msgid "Échecs de connexion des dernières %d heures"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Aucun échec de connexion dans le journal des événements."
+msgstr ""
+
+#: src/ConfigSettings.php:62 src/Audit/Checks/LoginFailuresCheck.php:52
+msgid "Connexions"
+msgstr ""
+
+#: src/ConfigSettings.php:127
+msgid "Protection des connexions enregistrée."
+msgstr ""
+
+#: src/Audit/AuditControlCatalog.php:100
+msgid "Essais de connexion échoués"
+msgstr ""
+
+#: src/Audit/Checks/LoginFailuresCheck.php:58
+msgid "Réglages de la protection des connexions"
+msgstr ""
+
+#: src/Audit/Checks/LoginFailuresCheck.php:64
+msgid "Les échecs de connexion ne sont pas journalisés"
+msgstr ""
+
+#: src/Audit/Checks/LoginFailuresCheck.php:65
+msgid ""
+"Le niveau de journalisation de GLPI est trop bas pour garder les échecs de "
+"connexion : des essais de mot de passe à répétition passent inaperçus, et la "
+"protection ne peut pas les compter."
+msgstr ""
+
+#: src/Audit/Checks/LoginFailuresCheck.php:66
+msgid ""
+"Choisissez au moins le niveau 3 dans Configuration > Générale, onglet "
+"Système, « Niveau de journalisation »."
+msgstr ""
+
+#: src/Audit/Checks/LoginFailuresCheck.php:73
+msgid "La protection contre les essais de connexion répétés est désactivée"
+msgstr ""
+
+#: src/Audit/Checks/LoginFailuresCheck.php:74
+msgid ""
+"La page de connexion de GLPI n'a aucune limite d'essais : un compte peut "
+"être attaqué par essais successifs de mots de passe sans jamais être bloqué."
+msgstr ""
+
+#: src/Audit/Checks/LoginFailuresCheck.php:75
+msgid ""
+"Activez la protection dans la page de configuration du plugin, onglet "
+"Connexions, après avoir choisi le seuil, la fenêtre et la durée du blocage."
+msgstr ""
+
+#: src/Audit/Checks/LoginFailuresCheck.php:88
+#, php-format
+msgid ""
+"%1$d identifiant a cumulé des échecs de connexion ces %2$d derniers jours"
+msgid_plural ""
+"%1$d identifiants ont cumulé des échecs de connexion ces %2$d derniers jours"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Audit/Checks/LoginFailuresCheck.php:97
+msgid ""
+"Vérifiez avec chaque personne qu'il s'agit bien d'oublis. Un identifiant "
+"essayé depuis de nombreuses adresses, ou un identifiant qui n'existe pas, "
+"signale des essais de mot de passe : activez la protection, et la double "
+"authentification pour les comptes visés."
+msgstr ""
+
+#: src/Audit/Checks/LoginFailuresCheck.php:108
+#, php-format
+msgid "%d identifiant est bloqué en ce moment"
+msgid_plural "%d identifiants sont bloqués en ce moment"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Audit/Checks/LoginFailuresCheck.php:112
+msgid ""
+"Le blocage cesse seul à la fin de sa durée. Si la personne s'est seulement "
+"trompée, débloquez l'identifiant depuis l'onglet Connexions ou depuis sa "
+"fiche."
+msgstr ""
+
+#: src/Audit/Checks/LoginFailuresCheck.php:129
+#, php-format
+msgid "%1$s : %2$d échec depuis %3$d adresse IP"
+msgid_plural "%1$s : %2$d échecs depuis %3$d adresse(s) IP"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Audit/Checks/LoginFailuresCheck.php:137
+msgid "(identifiant inconnu de GLPI)"
+msgstr ""
+
+#: src/LoginProtection/LoginProtection.php:281
+#, php-format
+msgid "%1$s a débloqué les connexions de l'identifiant %2$s"
+msgstr ""
+
+#: src/LoginProtection/LoginProtection.php:301
+#, php-format
+msgid "Connexions débloquées pour %s."
+msgstr ""
+
+#: src/LoginProtection/LoginProtection.php:311
+#, php-format
+msgid ""
+"Connexion refusée pour %1$s depuis l'adresse IP %2$s : identifiant bloqué "
+"jusqu'à %3$s après des échecs répétés"
+msgstr ""
+
+#: src/LoginProtection/LoginProtection.php:324
+#, php-format
+msgid ""
+"Identifiant %1$s bloqué jusqu'à %2$s après %3$d échecs de connexion "
+"(dernière adresse IP %4$s)"
+msgstr ""

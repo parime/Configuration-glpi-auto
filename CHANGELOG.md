@@ -25,6 +25,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   la base. Le contrôle compte dans la note de durcissement (poids sécurité) et figure dans le
   rapport périodique, l'historique, la comparaison des audits et la sortie JSON de la commande
   d'audit, comme les autres.
+- **Protection facultative contre les essais de connexion répétés, et contrôle d'audit « Essais de
+  connexion échoués »** (#579). Désactivée par défaut : rien n'est bloqué tant que l'administrateur
+  ne l'a pas activée (page de configuration du plugin, nouvel onglet « Connexions »). Réglages :
+  nombre d'échecs avant blocage (5), fenêtre de comptage (15 minutes), durée du blocage
+  (15 minutes), identifiants jamais bloqués ; les comptes locaux qui peuvent modifier la
+  configuration (compte de secours, super-administrateurs) sont exclus par défaut, pour ne jamais
+  se fermer l'accès à GLPI. Les échecs sont ceux que le cœur écrit déjà dans son journal des
+  événements, reconnus dans toutes les langues de GLPI : le plugin ne tient aucun compteur à lui.
+  Un identifiant bloqué voit le message même du cœur pour un mauvais mot de passe, sans indice sur
+  l'existence du compte ; le compte n'est ni désactivé ni modifié, son mot de passe n'est pas
+  touché, et aucun annuaire LDAP ni serveur de messagerie n'est interrogé pendant le blocage.
+  Couvre la page de connexion (comptes locaux, LDAP, messagerie) ; SSO, CAS, certificat, jeton
+  d'API et cookie « Se souvenir de moi » ne sont jamais bloqués. Déblocage manuel depuis la liste
+  des identifiants bloqués ou depuis le nouvel onglet « Essais de connexion » de la fiche de
+  l'utilisateur, réservé au droit de modifier la configuration de GLPI ; blocages, connexions
+  refusées et déblocages sont écrits dans le journal des événements du cœur. Le contrôle d'audit
+  signale la protection désactivée, un niveau de journalisation qui ne garde pas les échecs, les
+  identifiants qui ont cumulé des échecs ces 7 derniers jours (nombre d'adresses IP, identifiants
+  inconnus de GLPI) et ceux qui sont bloqués ; il compte dans la note de durcissement (poids
+  sécurité).
 
 ### Changed
 

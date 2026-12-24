@@ -23,6 +23,8 @@ use GlpiPlugin\Configurationglpiauto\Audit\Checks\EndOfLifeCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\EndOfLife\EndOfLifeCache;
 use GlpiPlugin\Configurationglpiauto\Audit\EndOfLife\EndOfLifeMapping;
 use GlpiPlugin\Configurationglpiauto\Audit\SoftwareVersions;
+use GlpiPlugin\Configurationglpiauto\LoginProtection\FailureLog as LoginFailureLog;
+use GlpiPlugin\Configurationglpiauto\LoginProtection\LoginProtection;
 use Notification;
 use Session;
 
@@ -40,6 +42,13 @@ final class ConfigSettings
     public const TAB_GENERAL = 'general';
     public const TAB_AUDIT = 'controls';
     public const TAB_EOL = 'eol';
+    public const TAB_LOGIN = 'login';
+
+    /** Issue #579 : échecs récents affichés dans l'onglet Connexions (dernières 24 heures). */
+    public const LOGIN_RECENT_HOURS = 24;
+
+    /** Lignes au plus dans chaque liste de l'onglet Connexions. */
+    private const LOGIN_LIST_LIMIT = 50;
 
     /**
      * @return array<string, array{0: string, 1: string}>
@@ -50,6 +59,7 @@ final class ConfigSettings
             self::TAB_GENERAL => [__('Général', 'configurationglpiauto'), 'ti ti-settings'],
             self::TAB_AUDIT   => [__('Audit', 'configurationglpiauto'), 'ti ti-shield-check'],
             self::TAB_EOL     => [__('Fin de support', 'configurationglpiauto'), 'ti ti-calendar-off'],
+            self::TAB_LOGIN   => [__('Connexions', 'configurationglpiauto'), 'ti ti-lock-access'],
         ];
     }
 
@@ -83,7 +93,8 @@ final class ConfigSettings
     {
         return isset($post['save_park']) || isset($post['save_report'])
             || isset($post['save_eol']) || isset($post['suggest_eol']) || isset($post['import_eol'])
-            || isset($post['save_drift']) || isset($post['save_version_check']);
+            || isset($post['save_drift']) || isset($post['save_version_check'])
+            || isset($post['save_login_protection']);
     }
 
     /**
@@ -97,7 +108,25 @@ final class ConfigSettings
         Session::checkRight(Config::$rightname, UPDATE);
         Session::checkRight('config', UPDATE);
 
+        if (isset($post['save_login_protection'])) {
+            return self::saveLoginProtection($post);
+        }
+
         return self::save($post, $files);
+    }
+
+    /**
+     * Issue #579 : protection contre les essais de connexion répétés (désactivée par défaut),
+     * droits déjà vérifiés par handle().
+     *
+     * @param array<string, mixed> $post
+     */
+    public static function saveLoginProtection(array $post): string
+    {
+        LoginProtection::saveSettings($post);
+        Session::addMessageAfterRedirect(__('Protection des connexions enregistrée.', 'configurationglpiauto'));
+
+        return self::TAB_LOGIN;
     }
 
     /**
@@ -274,12 +303,41 @@ final class ConfigSettings
                 'notification_url' => $notificationId > 0 ? Notification::getFormURLWithID($notificationId) : null,
                 'notifications_on' => !empty($CFG_GLPI['use_notifications']) && !empty($CFG_GLPI['notifications_mailing']),
             ],
+            'login'    => $tab === self::TAB_LOGIN ? self::loginView() : null,
             'eol'      => [
                 'enabled' => !empty($config->fields['audit_eol_enabled']),
                 'offline' => !empty($config->fields['audit_eol_offline']),
                 'days'    => (int) ($config->fields['audit_eol_days'] ?? 180),
                 'mapping' => (string) ($config->fields['audit_eol_mapping'] ?? ''),
             ],
+        ];
+    }
+
+    /**
+     * Issue #579 : réglages, comptes bloqués et échecs récents de l'onglet Connexions.
+     *
+     * @return array<string, mixed>
+     */
+    public static function loginView(): array
+    {
+        $rows = static fn (array $accounts): array => array_map(static fn (array $account): array => [
+            'login'    => $account['login'],
+            'count'    => $account['count'],
+            'last'     => (string) \Html::convDateTime(date('Y-m-d H:i:s', $account['last'])),
+            'ip'       => $account['ip'],
+            'ips'      => $account['ips'],
+            'until'    => isset($account['until']) ? (string) \Html::convDateTime(date('Y-m-d H:i:s', $account['until'])) : null,
+            'user_url' => $account['users_id'] > 0 ? \User::getFormURLWithID($account['users_id']) : null,
+        ], array_slice($accounts, 0, self::LOGIN_LIST_LIMIT));
+
+        return [
+            'settings'   => LoginProtection::settings(),
+            'logged'     => LoginFailureLog::isLogged(),
+            'can_manage' => LoginProtection::canManage(),
+            'blocked'    => $rows(LoginProtection::blockedAccounts()),
+            'recent'     => $rows(LoginProtection::recentFailures(time() - self::LOGIN_RECENT_HOURS * 3600)),
+            'hours'      => self::LOGIN_RECENT_HOURS,
+            'unblock'    => FrontUrl::get('loginprotection.php'),
         ];
     }
 }

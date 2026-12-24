@@ -69,6 +69,25 @@ if (($argv[1] ?? '') === 'xss') {
         'entity_tree'                => json_encode([['name' => $canary, 'children' => [['name' => $canary, 'children' => []]]]]),
     ], ['id' => $config->getID()]);
     $config->getFromDB($config->getID());
+    // #579 : identifiant piégé dans la liste des comptes exclus et dans le journal des événements
+    // (trois échecs écrits comme le cœur les écrit) : réaffiché par l'onglet Connexions (identifiant
+    // bloqué, échecs récents) et par l'audit. Les comptes locaux administrateurs restent exclus.
+    \GlpiPlugin\Configurationglpiauto\LoginProtection\LoginProtection::saveSettings([
+        'login_protection_enabled'        => 1,
+        'login_protection_threshold'      => 3,
+        'login_protection_window'         => 15,
+        'login_protection_duration'       => 15,
+        'login_protection_exclude_admins' => 1,
+        'login_protection_excluded'       => $canary . '-exclu',
+    ]);
+    for ($i = 0; $i < 3; $i++) {
+        $DB->insert(\Glpi\Event::getTable(), [
+            'items_id' => 0, 'type' => 'system', 'service' => 'login', 'level' => 3,
+            'date'     => date('Y-m-d H:i:s'),
+            'message'  => sprintf(__(\GlpiPlugin\Configurationglpiauto\LoginProtection\FailureLog::CORE_FORMAT), $canary, '192.0.2.1'),
+        ]);
+    }
+    $config->getFromDB($config->getID());
     $blueprint = \GlpiPlugin\Configurationglpiauto\Blueprint\BlueprintSerializer::export(
         $config->fields,
         $canary,

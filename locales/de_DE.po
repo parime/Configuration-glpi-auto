@@ -9140,3 +9140,162 @@ msgstr "Aktivieren Sie die benötigten Plugins wieder und deinstallieren Sie die
 
 #~ msgid "Numéro d'inventaire ou nom du poste actuel"
 #~ msgstr "Inventarnummer oder Name des aktuellen Arbeitsplatzes"
+
+msgid "(%d adresses)"
+msgstr "(%d Adressen)"
+
+msgid "Débloquer"
+msgstr "Entsperren"
+
+msgid "Remettre à zéro"
+msgstr "Zurücksetzen"
+
+msgid "Essais de connexion"
+msgstr "Anmeldeversuche"
+
+msgid "Protection désactivée"
+msgstr "Schutz deaktiviert"
+
+msgid "Jamais bloqué (compte exclu)"
+msgstr "Nie gesperrt (ausgenommenes Konto)"
+
+msgid "Bloqué jusqu'à %s"
+msgstr "Gesperrt bis %s"
+
+msgid "Non bloqué"
+msgstr "Nicht gesperrt"
+
+msgid "Le niveau de journalisation de GLPI ne garde pas les échecs de connexion : la protection ne peut pas les compter. Choisissez au moins le niveau 3 dans Configuration > Générale, onglet Système."
+msgstr "Die Protokollierungsstufe von GLPI speichert fehlgeschlagene Anmeldungen nicht: Der Schutz kann sie nicht zählen. Wählen Sie mindestens Stufe 3 unter Einstellungen > Allgemein, Registerkarte System."
+
+msgid "%1$d échec(s) de connexion de l'identifiant %2$s dans les %3$d dernières minutes (blocage à partir de %4$d)."
+msgstr "%1$d fehlgeschlagene Anmeldung(en) für die Kennung %2$s in den letzten %3$d Minuten (Sperre ab %4$d)."
+
+msgid "Réglages de la protection et liste des identifiants bloqués"
+msgstr "Einstellungen des Schutzes und Liste der gesperrten Kennungen"
+
+msgid "Protection contre les essais de connexion répétés"
+msgstr "Schutz vor wiederholten Anmeldeversuchen"
+
+msgid "À quoi sert cette protection ?"
+msgstr "Wozu dient dieser Schutz?"
+
+msgid "Elle bloque pendant un temps un identifiant qui a cumulé trop d'échecs de connexion dans la page de connexion de GLPI. La personne bloquée voit le même message qu'après un mauvais mot de passe : rien n'indique si le compte existe. Le compte n'est ni désactivé ni modifié, son mot de passe n'est pas touché. Rien n'est bloqué tant que la protection n'est pas activée."
+msgstr "Er sperrt vorübergehend eine Kennung, die auf der Anmeldeseite von GLPI zu viele fehlgeschlagene Anmeldungen angesammelt hat. Die gesperrte Person sieht dieselbe Meldung wie nach einem falschen Passwort: Nichts verrät, ob das Konto existiert. Das Konto wird weder deaktiviert noch geändert, sein Passwort bleibt unberührt. Solange der Schutz nicht aktiviert ist, wird nichts gesperrt."
+
+msgid "Activer la protection"
+msgstr "Schutz aktivieren"
+
+msgid "Échecs avant blocage"
+msgstr "Fehlversuche bis zur Sperre"
+
+msgid "Dans une fenêtre de (minutes)"
+msgstr "Innerhalb eines Zeitfensters von (Minuten)"
+
+msgid "Durée du blocage (minutes)"
+msgstr "Dauer der Sperre (Minuten)"
+
+msgid "Ne jamais bloquer les comptes locaux qui peuvent modifier la configuration (compte de secours, super-administrateurs)"
+msgstr "Lokale Konten, die die Konfiguration ändern dürfen, nie sperren (Notfallkonto, Super-Administratoren)"
+
+msgid "Garde toujours un accès pour débloquer les autres comptes. Ces comptes restent exposés aux essais : donnez-leur un mot de passe long et la double authentification."
+msgstr "Hält immer einen Zugang offen, um die anderen Konten zu entsperren. Diese Konten bleiben Versuchen ausgesetzt: Geben Sie ihnen ein langes Passwort und die Zwei-Faktor-Authentifizierung."
+
+msgid "Autres identifiants jamais bloqués, un par ligne"
+msgstr "Weitere nie gesperrte Kennungen, eine pro Zeile"
+
+msgid "Couvre la page de connexion de GLPI (comptes locaux, LDAP, messagerie). Les connexions par SSO, CAS, certificat, jeton d'API ou cookie « Se souvenir de moi » ne sont jamais bloquées."
+msgstr "Gilt für die Anmeldeseite von GLPI (lokale, LDAP- und E-Mail-Konten). Anmeldungen per SSO, CAS, Zertifikat, API-Token oder „Angemeldet bleiben“-Cookie werden nie gesperrt."
+
+msgid "Identifiants bloqués en ce moment"
+msgstr "Derzeit gesperrte Kennungen"
+
+msgid "Aucun identifiant bloqué."
+msgstr "Keine Kennung gesperrt."
+
+msgid "Identifiant"
+msgstr "Kennung"
+
+msgid "Échecs"
+msgstr "Fehlversuche"
+
+msgid "Dernier essai"
+msgstr "Letzter Versuch"
+
+msgid "Adresse IP"
+msgstr "IP-Adresse"
+
+msgid "Bloqué jusqu'à"
+msgstr "Gesperrt bis"
+
+msgid "Échecs de connexion des dernières %d heures"
+msgstr "Fehlgeschlagene Anmeldungen der letzten %d Stunden"
+
+msgid "Aucun échec de connexion dans le journal des événements."
+msgstr "Keine fehlgeschlagene Anmeldung im Ereignisprotokoll."
+
+msgid "Connexions"
+msgstr "Anmeldungen"
+
+msgid "Protection des connexions enregistrée."
+msgstr "Anmeldeschutz gespeichert."
+
+msgid "Essais de connexion échoués"
+msgstr "Fehlgeschlagene Anmeldeversuche"
+
+msgid "Réglages de la protection des connexions"
+msgstr "Einstellungen des Anmeldeschutzes"
+
+msgid "Les échecs de connexion ne sont pas journalisés"
+msgstr "Fehlgeschlagene Anmeldungen werden nicht protokolliert"
+
+msgid "Le niveau de journalisation de GLPI est trop bas pour garder les échecs de connexion : des essais de mot de passe à répétition passent inaperçus, et la protection ne peut pas les compter."
+msgstr "Die Protokollierungsstufe von GLPI ist zu niedrig, um fehlgeschlagene Anmeldungen zu speichern: Wiederholte Passwortversuche bleiben unbemerkt, und der Schutz kann sie nicht zählen."
+
+msgid "Choisissez au moins le niveau 3 dans Configuration > Générale, onglet Système, « Niveau de journalisation »."
+msgstr "Wählen Sie mindestens Stufe 3 unter Einstellungen > Allgemein, Registerkarte System, „Protokollierungsstufe“."
+
+msgid "La protection contre les essais de connexion répétés est désactivée"
+msgstr "Der Schutz vor wiederholten Anmeldeversuchen ist deaktiviert"
+
+msgid "La page de connexion de GLPI n'a aucune limite d'essais : un compte peut être attaqué par essais successifs de mots de passe sans jamais être bloqué."
+msgstr "Die Anmeldeseite von GLPI hat keine Versuchsbegrenzung: Ein Konto kann durch aufeinanderfolgende Passwortversuche angegriffen werden, ohne je gesperrt zu werden."
+
+msgid "Activez la protection dans la page de configuration du plugin, onglet Connexions, après avoir choisi le seuil, la fenêtre et la durée du blocage."
+msgstr "Aktivieren Sie den Schutz auf der Konfigurationsseite des Plugins, Registerkarte Anmeldungen, nachdem Sie Schwelle, Zeitfenster und Sperrdauer gewählt haben."
+
+msgid "%1$d identifiant a cumulé des échecs de connexion ces %2$d derniers jours"
+msgid_plural "%1$d identifiants ont cumulé des échecs de connexion ces %2$d derniers jours"
+msgstr[0] "%1$d Kennung hat in den letzten %2$d Tagen fehlgeschlagene Anmeldungen angesammelt"
+msgstr[1] "%1$d Kennungen haben in den letzten %2$d Tagen fehlgeschlagene Anmeldungen angesammelt"
+
+msgid "Vérifiez avec chaque personne qu'il s'agit bien d'oublis. Un identifiant essayé depuis de nombreuses adresses, ou un identifiant qui n'existe pas, signale des essais de mot de passe : activez la protection, et la double authentification pour les comptes visés."
+msgstr "Klären Sie mit jeder Person, ob es sich um Vertipper handelt. Eine Kennung, die von vielen Adressen aus versucht wird, oder eine nicht existierende Kennung deutet auf Passwortversuche hin: Aktivieren Sie den Schutz und die Zwei-Faktor-Authentifizierung für die betroffenen Konten."
+
+msgid "%d identifiant est bloqué en ce moment"
+msgid_plural "%d identifiants sont bloqués en ce moment"
+msgstr[0] "%d Kennung ist derzeit gesperrt"
+msgstr[1] "%d Kennungen sind derzeit gesperrt"
+
+msgid "Le blocage cesse seul à la fin de sa durée. Si la personne s'est seulement trompée, débloquez l'identifiant depuis l'onglet Connexions ou depuis sa fiche."
+msgstr "Die Sperre endet von selbst nach Ablauf ihrer Dauer. Hat sich die Person nur vertan, entsperren Sie die Kennung über die Registerkarte Anmeldungen oder über ihr Benutzerblatt."
+
+msgid "%1$s : %2$d échec depuis %3$d adresse IP"
+msgid_plural "%1$s : %2$d échecs depuis %3$d adresse(s) IP"
+msgstr[0] "%1$s: %2$d Fehlversuch von %3$d IP-Adresse"
+msgstr[1] "%1$s: %2$d Fehlversuche von %3$d IP-Adresse(n)"
+
+msgid "(identifiant inconnu de GLPI)"
+msgstr "(in GLPI unbekannte Kennung)"
+
+msgid "%1$s a débloqué les connexions de l'identifiant %2$s"
+msgstr "%1$s hat die Anmeldungen der Kennung %2$s entsperrt"
+
+msgid "Connexions débloquées pour %s."
+msgstr "Anmeldungen für %s entsperrt."
+
+msgid "Connexion refusée pour %1$s depuis l'adresse IP %2$s : identifiant bloqué jusqu'à %3$s après des échecs répétés"
+msgstr "Anmeldung für %1$s von IP-Adresse %2$s abgelehnt: Kennung nach wiederholten Fehlversuchen gesperrt bis %3$s"
+
+msgid "Identifiant %1$s bloqué jusqu'à %2$s après %3$d échecs de connexion (dernière adresse IP %4$s)"
+msgstr "Kennung %1$s nach %3$d fehlgeschlagenen Anmeldungen gesperrt bis %2$s (letzte IP-Adresse %4$s)"

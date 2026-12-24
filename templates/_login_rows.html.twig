@@ -1,0 +1,34 @@
+{#
+ # -------------------------------------------------------------------------
+ # Configuration GLPI Auto plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/Configuration-glpi-auto
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #579 : lignes des listes de l'onglet Connexions (rows, with_until, unblock, can_manage). #}
+{% for row in rows %}
+   <tr>
+      <td>{% if row.user_url %}<a href="{{ row.user_url }}">{{ row.login }}</a>{% else %}{{ row.login }}{% endif %}</td>
+      <td>{{ row.count }}</td>
+      <td>{{ row.last }}</td>
+      <td>{{ row.ip }}{% if row.ips > 1 %} <span class="text-muted small">{{ __('(%d adresses)', 'configurationglpiauto')|format(row.ips) }}</span>{% endif %}</td>
+      {% if with_until %}<td>{{ row.until }}</td>{% endif %}
+      <td class="text-end">
+         {% if can_manage %}
+            <form method="post" action="{{ unblock }}" class="d-inline">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="unblock_login" value="{{ row.login }}">
+               <button type="submit" class="btn btn-sm btn-outline-secondary"><i class="ti ti-lock-open me-1"></i>{{ with_until ? __('Débloquer', 'configurationglpiauto') : __('Remettre à zéro', 'configurationglpiauto') }}</button>
+            </form>
+         {% endif %}
+      </td>
+   </tr>
+{% endfor %}

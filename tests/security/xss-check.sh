@@ -17,7 +17,8 @@
 
 
 # Test XSS de bout en bout : apres `setup.php xss`, chaque champ texte libre (configuration,
-# arborescence d'entites, type de carburant, point d'historique, blueprint) contient
+# arborescence d'entites, type de carburant, point d'historique, blueprint, identifiant d'un echec de
+# connexion) contient
 # <svg/onload=alert('xss-canary')>. Aucune page ne doit restituer cette charge telle quelle.
 #
 # Usage : xss-check.sh <url GLPI> <json de setup.php xss>
@@ -58,7 +59,7 @@ for url in wizard.php profile.php "profile.form.php?id=$(id profile)" "profile.f
   history.php "history_restore.php?id=$(id history)" \
   "history_restore.php?itemtype=GlpiPlugin%5CConfigurationglpiauto%5CConfigurationProfile&id=$(id profile)" \
   fueltype.php "fueltype.form.php?id=$(id fueltype)" audit.php blueprint_import.php deploy.php \
-  "config.php?tab=general" "config.php?tab=controls" "config.php?tab=eol"; do
+  "config.php?tab=general" "config.php?tab=controls" "config.php?tab=eol" "config.php?tab=login"; do
   check "front/$url" "$P/$url"
 done
 

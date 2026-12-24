@@ -1,0 +1,46 @@
+{#
+ # -------------------------------------------------------------------------
+ # Configuration GLPI Auto plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/Configuration-glpi-auto
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #579 : onglet « Essais de connexion » de la fiche d'un utilisateur (administrateurs). #}
+<div class="card" id="cga-login-user">
+   <div class="card-header">
+      <h3 class="card-title"><i class="ti ti-lock-access me-2"></i>{{ __('Essais de connexion', 'configurationglpiauto') }}</h3>
+      <div class="card-actions">
+         {% if not enabled %}
+            <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-player-pause me-1"></i>{{ __('Protection désactivée', 'configurationglpiauto') }}</span>
+         {% elseif excluded %}
+            <span class="badge bg-blue-subtle text-blue-emphasis"><i class="ti ti-shield-check me-1"></i>{{ __('Jamais bloqué (compte exclu)', 'configurationglpiauto') }}</span>
+         {% elseif until %}
+            <span class="badge bg-red-subtle text-red-emphasis"><i class="ti ti-lock me-1"></i>{{ __('Bloqué jusqu\'à %s', 'configurationglpiauto')|format(until) }}</span>
+         {% else %}
+            <span class="badge bg-green-subtle text-green-emphasis"><i class="ti ti-lock-open me-1"></i>{{ __('Non bloqué', 'configurationglpiauto') }}</span>
+         {% endif %}
+      </div>
+   </div>
+   <div class="card-body">
+      {% if not logged %}
+         <div class="alert alert-warning"><i class="ti ti-alert-triangle me-1"></i>{{ __('Le niveau de journalisation de GLPI ne garde pas les échecs de connexion : la protection ne peut pas les compter. Choisissez au moins le niveau 3 dans Configuration > Générale, onglet Système.', 'configurationglpiauto') }}</div>
+      {% endif %}
+      <p>{{ __('%1$d échec(s) de connexion de l\'identifiant %2$s dans les %3$d dernières minutes (blocage à partir de %4$d).', 'configurationglpiauto')|format(failures, login, window, threshold) }}</p>
+      {% if failures > 0 or until %}
+         <form method="post" action="{{ action }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="unblock_login" value="{{ login }}">
+            <button type="submit" class="btn btn-outline-secondary"><i class="ti ti-lock-open me-1"></i>{{ until ? __('Débloquer', 'configurationglpiauto') : __('Remettre à zéro', 'configurationglpiauto') }}</button>
+         </form>
+      {% endif %}
+      <p class="text-muted small mt-3 mb-0"><a href="{{ settings_url }}" class="text-decoration-underline">{{ __('Réglages de la protection et liste des identifiants bloqués', 'configurationglpiauto') }}</a></p>
+   </div>
+</div>

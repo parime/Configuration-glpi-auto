@@ -26,6 +26,7 @@ use GlpiPlugin\Configurationglpiauto\Audit\AuditWatchCron;
 use GlpiPlugin\Configurationglpiauto\Config;
 use GlpiPlugin\Configurationglpiauto\ConfigHistory;
 use GlpiPlugin\Configurationglpiauto\ConfigurationProfile;
+use GlpiPlugin\Configurationglpiauto\LoginProtection\LoginProtection;
 use GlpiPlugin\Configurationglpiauto\Lookup;
 use GlpiPlugin\Configurationglpiauto\NotificationTargetConfig;
 use GlpiPlugin\Configurationglpiauto\PluginTemplate;
@@ -219,6 +220,12 @@ final class Installer
                 `audit_eol_days` int NOT NULL DEFAULT 180,
                 `audit_eol_mapping` text,
                 `audit_versions_gap` int NOT NULL DEFAULT 3,
+                `login_protection_enabled` tinyint NOT NULL DEFAULT 0,
+                `login_protection_threshold` int NOT NULL DEFAULT 5,
+                `login_protection_window` int NOT NULL DEFAULT 15,
+                `login_protection_duration` int NOT NULL DEFAULT 15,
+                `login_protection_exclude_admins` tinyint NOT NULL DEFAULT 1,
+                `login_protection_excluded` text,
                 `audit_drift_objects` text,
                 `kb_categories_enabled` tinyint NOT NULL DEFAULT 0,
                 `kb_faq_enabled` tinyint NOT NULL DEFAULT 0,
@@ -419,6 +426,14 @@ final class Installer
             $migration->addField(self::CONFIGS_TABLE, 'audit_eol_mapping', 'text');
             // #582 : écart (en versions publiées) qui rend critique le retard de GLPI ou d'un plugin, 0 = contrôle désactivé.
             $migration->addField(self::CONFIGS_TABLE, 'audit_versions_gap', 'integer', ['value' => 3]);
+            // #579 : protection contre les essais de connexion répétés, désactivée par défaut ; comptes
+            // locaux administrateurs exclus par défaut.
+            $migration->addField(self::CONFIGS_TABLE, 'login_protection_enabled', 'bool', ['value' => 0]);
+            $migration->addField(self::CONFIGS_TABLE, 'login_protection_threshold', 'integer', ['value' => 5]);
+            $migration->addField(self::CONFIGS_TABLE, 'login_protection_window', 'integer', ['value' => 15]);
+            $migration->addField(self::CONFIGS_TABLE, 'login_protection_duration', 'integer', ['value' => 15]);
+            $migration->addField(self::CONFIGS_TABLE, 'login_protection_exclude_admins', 'bool', ['value' => 1]);
+            $migration->addField(self::CONFIGS_TABLE, 'login_protection_excluded', 'text');
             // #468 : familles comparées au dernier Blueprint appliqué (vide = toutes).
             $migration->addField(self::CONFIGS_TABLE, 'audit_drift_objects', 'text');
             $migration->addField(self::CONFIGS_TABLE, 'kb_categories_enabled', 'bool', ['value' => 0]);
@@ -829,6 +844,30 @@ final class Installer
             }
         }
 
+        // Issue #579 : déblocages manuels des identifiants (les échecs restent ceux du journal des
+        // événements du cœur ; seuls les déblocages sont propres au plugin).
+        if (!$DB->tableExists(LoginProtection::UNBLOCKS_TABLE)) {
+            $charset   = DBConnection::getDefaultCharset();
+            $collation = DBConnection::getDefaultCollation();
+            $keySign   = DBConnection::getDefaultPrimaryKeySignOption();
+
+            $query = "CREATE TABLE `" . LoginProtection::UNBLOCKS_TABLE . "` (
+                `id` int {$keySign} NOT NULL AUTO_INCREMENT,
+                `login` varchar(255) NOT NULL DEFAULT '',
+                `users_id` int {$keySign} NOT NULL DEFAULT 0,
+                `date_creation` timestamp NULL DEFAULT NULL,
+                PRIMARY KEY (`id`),
+                KEY `login` (`login`),
+                KEY `date_creation` (`date_creation`)
+            ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}";
+
+            if (!$DB->doQuery($query)) {
+                \Toolbox::logInFile('sql-errors', sprintf("[configurationglpiauto] %s: %s\n", LoginProtection::UNBLOCKS_TABLE, $DB->error()));
+
+                return false;
+            }
+        }
+
         Profile::install($migration);
 
         $migration->executeMigration();
@@ -962,6 +1001,7 @@ final class Installer
         $DB->doQuery("DROP TABLE IF EXISTS `" . self::EOL_CACHE_TABLE . "`");
         $DB->doQuery("DROP TABLE IF EXISTS `" . self::MANAGED_FORMS_TABLE . "`");
         $DB->doQuery("DROP TABLE IF EXISTS `" . \GlpiPlugin\Configurationglpiauto\Audit\AuditHistory::TABLE . "`");
+        $DB->doQuery("DROP TABLE IF EXISTS `" . LoginProtection::UNBLOCKS_TABLE . "`");
 
         Profile::uninstall();
         \GlpiPlugin\Configurationglpiauto\StaffMovement::uninstall();

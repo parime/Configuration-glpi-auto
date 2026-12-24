@@ -8910,3 +8910,165 @@ msgstr "Ich pliki i dane pozostają na serwerze nieużywane: %s."
 
 msgid "Réactivez les plugins utiles et désinstallez les autres depuis la page des plugins, après une sauvegarde de la base."
 msgstr "Włącz ponownie potrzebne wtyczki, a pozostałe odinstaluj na stronie wtyczek, po wykonaniu kopii zapasowej bazy danych."
+
+msgid "(%d adresses)"
+msgstr "(%d adresy)"
+
+msgid "Débloquer"
+msgstr "Odblokuj"
+
+msgid "Remettre à zéro"
+msgstr "Wyzeruj"
+
+msgid "Essais de connexion"
+msgstr "Próby logowania"
+
+msgid "Protection désactivée"
+msgstr "Ochrona wyłączona"
+
+msgid "Jamais bloqué (compte exclu)"
+msgstr "Nigdy nie blokowane (konto wykluczone)"
+
+msgid "Bloqué jusqu'à %s"
+msgstr "Zablokowane do %s"
+
+msgid "Non bloqué"
+msgstr "Niezablokowane"
+
+msgid "Le niveau de journalisation de GLPI ne garde pas les échecs de connexion : la protection ne peut pas les compter. Choisissez au moins le niveau 3 dans Configuration > Générale, onglet Système."
+msgstr "Poziom dziennika GLPI nie zachowuje nieudanych logowań: ochrona nie może ich policzyć. Wybierz co najmniej poziom 3 w Ustawienia > Ogólne, karta System."
+
+msgid "%1$d échec(s) de connexion de l'identifiant %2$s dans les %3$d dernières minutes (blocage à partir de %4$d)."
+msgstr "Nieudane logowania identyfikatora %2$s w ciągu ostatnich %3$d minut: %1$d (blokada od %4$d)."
+
+msgid "Réglages de la protection et liste des identifiants bloqués"
+msgstr "Ustawienia ochrony i lista zablokowanych identyfikatorów"
+
+msgid "Protection contre les essais de connexion répétés"
+msgstr "Ochrona przed powtarzanymi próbami logowania"
+
+msgid "À quoi sert cette protection ?"
+msgstr "Do czego służy ta ochrona?"
+
+msgid "Elle bloque pendant un temps un identifiant qui a cumulé trop d'échecs de connexion dans la page de connexion de GLPI. La personne bloquée voit le même message qu'après un mauvais mot de passe : rien n'indique si le compte existe. Le compte n'est ni désactivé ni modifié, son mot de passe n'est pas touché. Rien n'est bloqué tant que la protection n'est pas activée."
+msgstr "Blokuje na pewien czas identyfikator, który zgromadził zbyt wiele nieudanych logowań na stronie logowania GLPI. Zablokowana osoba widzi ten sam komunikat co po błędnym haśle: nic nie wskazuje, czy konto istnieje. Konto nie jest ani wyłączane, ani zmieniane, a jego hasło pozostaje nietknięte. Nic nie jest blokowane, dopóki ochrona nie zostanie włączona."
+
+msgid "Activer la protection"
+msgstr "Włącz ochronę"
+
+msgid "Échecs avant blocage"
+msgstr "Nieudane próby przed blokadą"
+
+msgid "Dans une fenêtre de (minutes)"
+msgstr "W oknie czasowym (minuty)"
+
+msgid "Durée du blocage (minutes)"
+msgstr "Czas trwania blokady (minuty)"
+
+msgid "Ne jamais bloquer les comptes locaux qui peuvent modifier la configuration (compte de secours, super-administrateurs)"
+msgstr "Nigdy nie blokuj kont lokalnych, które mogą zmieniać konfigurację (konto awaryjne, superadministratorzy)"
+
+msgid "Garde toujours un accès pour débloquer les autres comptes. Ces comptes restent exposés aux essais : donnez-leur un mot de passe long et la double authentification."
+msgstr "Zawsze zachowuje dostęp pozwalający odblokować pozostałe konta. Te konta pozostają narażone na próby: nadaj im długie hasło i uwierzytelnianie dwuskładnikowe."
+
+msgid "Autres identifiants jamais bloqués, un par ligne"
+msgstr "Inne identyfikatory nigdy nieblokowane, po jednym w wierszu"
+
+msgid "Couvre la page de connexion de GLPI (comptes locaux, LDAP, messagerie). Les connexions par SSO, CAS, certificat, jeton d'API ou cookie « Se souvenir de moi » ne sont jamais bloquées."
+msgstr "Obejmuje stronę logowania GLPI (konta lokalne, LDAP, poczta). Logowania przez SSO, CAS, certyfikat, token API lub plik cookie „Zapamiętaj mnie” nigdy nie są blokowane."
+
+msgid "Identifiants bloqués en ce moment"
+msgstr "Obecnie zablokowane identyfikatory"
+
+msgid "Aucun identifiant bloqué."
+msgstr "Brak zablokowanych identyfikatorów."
+
+msgid "Identifiant"
+msgstr "Identyfikator"
+
+msgid "Échecs"
+msgstr "Nieudane próby"
+
+msgid "Dernier essai"
+msgstr "Ostatnia próba"
+
+msgid "Adresse IP"
+msgstr "Adres IP"
+
+msgid "Bloqué jusqu'à"
+msgstr "Zablokowane do"
+
+msgid "Échecs de connexion des dernières %d heures"
+msgstr "Nieudane logowania z ostatnich %d godzin"
+
+msgid "Aucun échec de connexion dans le journal des événements."
+msgstr "Brak nieudanych logowań w dzienniku zdarzeń."
+
+msgid "Connexions"
+msgstr "Logowania"
+
+msgid "Protection des connexions enregistrée."
+msgstr "Zapisano ochronę logowania."
+
+msgid "Essais de connexion échoués"
+msgstr "Nieudane próby logowania"
+
+msgid "Réglages de la protection des connexions"
+msgstr "Ustawienia ochrony logowania"
+
+msgid "Les échecs de connexion ne sont pas journalisés"
+msgstr "Nieudane logowania nie są rejestrowane"
+
+msgid "Le niveau de journalisation de GLPI est trop bas pour garder les échecs de connexion : des essais de mot de passe à répétition passent inaperçus, et la protection ne peut pas les compter."
+msgstr "Poziom dziennika GLPI jest zbyt niski, aby zachować nieudane logowania: powtarzane próby haseł pozostają niezauważone, a ochrona nie może ich policzyć."
+
+msgid "Choisissez au moins le niveau 3 dans Configuration > Générale, onglet Système, « Niveau de journalisation »."
+msgstr "Wybierz co najmniej poziom 3 w Ustawienia > Ogólne, karta System, „Poziom dziennika”."
+
+msgid "La protection contre les essais de connexion répétés est désactivée"
+msgstr "Ochrona przed powtarzanymi próbami logowania jest wyłączona"
+
+msgid "La page de connexion de GLPI n'a aucune limite d'essais : un compte peut être attaqué par essais successifs de mots de passe sans jamais être bloqué."
+msgstr "Strona logowania GLPI nie ma limitu prób: konto można atakować kolejnymi próbami haseł bez żadnej blokady."
+
+msgid "Activez la protection dans la page de configuration du plugin, onglet Connexions, après avoir choisi le seuil, la fenêtre et la durée du blocage."
+msgstr "Włącz ochronę na stronie konfiguracji wtyczki, karta Logowania, po wybraniu progu, okna czasowego i czasu trwania blokady."
+
+msgid "%1$d identifiant a cumulé des échecs de connexion ces %2$d derniers jours"
+msgid_plural "%1$d identifiants ont cumulé des échecs de connexion ces %2$d derniers jours"
+msgstr[0] "%1$d identyfikator zgromadził nieudane logowania w ciągu ostatnich %2$d dni"
+msgstr[1] "%1$d identyfikatory zgromadziły nieudane logowania w ciągu ostatnich %2$d dni"
+msgstr[2] "%1$d identyfikatorów zgromadziło nieudane logowania w ciągu ostatnich %2$d dni"
+
+msgid "Vérifiez avec chaque personne qu'il s'agit bien d'oublis. Un identifiant essayé depuis de nombreuses adresses, ou un identifiant qui n'existe pas, signale des essais de mot de passe : activez la protection, et la double authentification pour les comptes visés."
+msgstr "Sprawdź z każdą osobą, czy to tylko pomyłki. Identyfikator próbowany z wielu adresów lub identyfikator, który nie istnieje, wskazuje na próby odgadnięcia hasła: włącz ochronę oraz uwierzytelnianie dwuskładnikowe dla atakowanych kont."
+
+msgid "%d identifiant est bloqué en ce moment"
+msgid_plural "%d identifiants sont bloqués en ce moment"
+msgstr[0] "%d identyfikator jest obecnie zablokowany"
+msgstr[1] "%d identyfikatory są obecnie zablokowane"
+msgstr[2] "%d identyfikatorów jest obecnie zablokowanych"
+
+msgid "Le blocage cesse seul à la fin de sa durée. Si la personne s'est seulement trompée, débloquez l'identifiant depuis l'onglet Connexions ou depuis sa fiche."
+msgstr "Blokada kończy się sama po upływie jej czasu. Jeśli osoba tylko się pomyliła, odblokuj identyfikator na karcie Logowania lub w jej karcie użytkownika."
+
+msgid "%1$s : %2$d échec depuis %3$d adresse IP"
+msgid_plural "%1$s : %2$d échecs depuis %3$d adresse(s) IP"
+msgstr[0] "%1$s: %2$d nieudana próba z adresów IP: %3$d"
+msgstr[1] "%1$s: %2$d nieudane próby z adresów IP: %3$d"
+msgstr[2] "%1$s: %2$d nieudanych prób z adresów IP: %3$d"
+
+msgid "(identifiant inconnu de GLPI)"
+msgstr "(identyfikator nieznany w GLPI)"
+
+msgid "%1$s a débloqué les connexions de l'identifiant %2$s"
+msgstr "%1$s odblokował(a) logowania identyfikatora %2$s"
+
+msgid "Connexions débloquées pour %s."
+msgstr "Odblokowano logowania dla %s."
+
+msgid "Connexion refusée pour %1$s depuis l'adresse IP %2$s : identifiant bloqué jusqu'à %3$s après des échecs répétés"
+msgstr "Odmówiono logowania dla %1$s z adresu IP %2$s: identyfikator zablokowany do %3$s po powtarzanych nieudanych próbach"
+
+msgid "Identifiant %1$s bloqué jusqu'à %2$s après %3$d échecs de connexion (dernière adresse IP %4$s)"
+msgstr "Identyfikator %1$s zablokowany do %2$s po %3$d nieudanych logowaniach (ostatni adres IP %4$s)"

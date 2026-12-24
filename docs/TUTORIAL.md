@@ -212,6 +212,17 @@ rappel de sauvegarder la base avant. Le retard devient critique à partir de 3 v
 (réglage « GLPI ou un plugin en retard d'au moins », onglet « Audit » des réglages du plugin ;
 0 désactive le contrôle).
 
+**Essais de connexion échoués** : l'audit lit les échecs de connexion que GLPI note déjà dans son
+journal des événements et signale la protection désactivée, un niveau de journalisation trop bas pour
+les garder, les identifiants qui ont cumulé des échecs ces 7 derniers jours et ceux qui sont bloqués.
+La protection elle-même est facultative et désactivée par défaut (onglet « Connexions » des réglages
+du plugin) : après le nombre d'échecs choisi dans la fenêtre choisie, l'identifiant est refusé
+pendant la durée choisie, avec le message habituel d'un mauvais mot de passe. Le compte n'est ni
+désactivé ni modifié. Les comptes locaux qui peuvent modifier la configuration sont exclus par
+défaut, et un administrateur débloque un identifiant depuis cet onglet ou depuis l'onglet « Essais
+de connexion » de la fiche de l'utilisateur. SSO, CAS, certificat, jeton d'API et cookie « Se
+souvenir de moi » ne sont jamais bloqués.
+
 ![Étape 14 : Réglages généraux GLPI](screenshots/14-reglages-generaux.png)
 
 ### Étape 15 : Général & Outils
@@ -539,6 +550,16 @@ starts an update: each finding links to the plugins page or the GLPI update docu
 reminder to back up the database first. Being behind becomes critical from 3 published versions
 ("GLPI or a plugin behind by at least" setting, "Audit" tab of the plugin settings; 0 disables
 the check).
+
+**Failed login attempts**: the audit reads the failed logins GLPI already writes to its event log
+and reports the protection disabled, a log level too low to keep them, the usernames that built up
+failures in the last 7 days and those currently blocked. The protection itself is optional and
+disabled by default ("Logins" tab of the plugin settings): after the chosen number of failures in
+the chosen window, the username is refused for the chosen duration, with the usual wrong-password
+message. The account is neither disabled nor changed. Local accounts that can change the
+configuration are excluded by default, and an administrator unblocks a username from that tab or
+from the "Login attempts" tab of the user record. SSO, CAS, certificate, API token and "Remember
+me" cookie are never blocked.
 
 ![Étape 14 : Réglages généraux GLPI](screenshots/14-reglages-generaux.png)
 

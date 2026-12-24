@@ -101,6 +101,12 @@ expect "front/config.php (onglet Audit)"       $AUDIT "$(code "$P/config.php?tab
 expect "front/config.php (onglet Fin de support)" $AUDIT "$(code "$P/config.php?tab=eol")"
 expect "front/config.php (enregistrement)"     $AUDIT_FIX "$(code -d "save_park=1&audit_ghost_days=30&audit_warranty_days=30&_glpi_csrf_token=$(csrf)" "$P/config.php")"
 expect "front/audit.php (ancien formulaire)"   $AUDIT_FIX "$(code -d "save_park=1&audit_ghost_days=30&audit_warranty_days=30&_glpi_csrf_token=$(csrf)" "$P/audit.php")"
+# Issue #579 : onglet Connexions (protection contre les essais de connexion repetes, liste des
+# identifiants bloques) et deblocage manuel : droit natif de modifier la configuration.
+expect "front/config.php (onglet Connexions)"   $AUDIT "$(code "$P/config.php?tab=login")"
+expect "front/config.php (protection des connexions)" $AUDIT_FIX "$(code -d "save_login_protection=1&login_protection_enabled=0&login_protection_exclude_admins=1&_glpi_csrf_token=$(csrf)" "$P/config.php")"
+expect "front/loginprotection.php (deblocage)"  $AUDIT_FIX "$(code -d "unblock_login=securite-fictif&_glpi_csrf_token=$(csrf)" "$P/loginprotection.php")"
+expect "front/loginprotection.php (sans CSRF)" 403 "$(code -d "unblock_login=securite-fictif" "$P/loginprotection.php")"
 # Issue #429 : test de connexion d'un collecteur, exige aussi le droit natif config (collecteurs) ;
 # le super-admin obtient 404 pour un collecteur inexistant.
 expect "ajax/mailcollector_test.php"            $MAILTEST "$(code -X POST -H "X-Glpi-Csrf-Token: $(csrf)" -H 'X-Requested-With: XMLHttpRequest' -d 'id=0' "$A/mailcollector_test.php")"

@@ -9063,3 +9063,162 @@ msgstr "Vuelva a activar los plugins útiles y desinstale los demás desde la p�
 
 #~ msgid "Numéro d'inventaire ou nom du poste actuel"
 #~ msgstr "Número de inventario o nombre del puesto actual"
+
+msgid "(%d adresses)"
+msgstr "(%d direcciones)"
+
+msgid "Débloquer"
+msgstr "Desbloquear"
+
+msgid "Remettre à zéro"
+msgstr "Restablecer"
+
+msgid "Essais de connexion"
+msgstr "Intentos de inicio de sesión"
+
+msgid "Protection désactivée"
+msgstr "Protección desactivada"
+
+msgid "Jamais bloqué (compte exclu)"
+msgstr "Nunca bloqueado (cuenta excluida)"
+
+msgid "Bloqué jusqu'à %s"
+msgstr "Bloqueado hasta %s"
+
+msgid "Non bloqué"
+msgstr "No bloqueado"
+
+msgid "Le niveau de journalisation de GLPI ne garde pas les échecs de connexion : la protection ne peut pas les compter. Choisissez au moins le niveau 3 dans Configuration > Générale, onglet Système."
+msgstr "El nivel de registro de GLPI no conserva los inicios de sesión fallidos: la protección no puede contarlos. Elija al menos el nivel 3 en Configuración > General, pestaña Sistema."
+
+msgid "%1$d échec(s) de connexion de l'identifiant %2$s dans les %3$d dernières minutes (blocage à partir de %4$d)."
+msgstr "%1$d inicio(s) de sesión fallido(s) del identificador %2$s en los últimos %3$d minutos (bloqueo a partir de %4$d)."
+
+msgid "Réglages de la protection et liste des identifiants bloqués"
+msgstr "Ajustes de la protección y lista de identificadores bloqueados"
+
+msgid "Protection contre les essais de connexion répétés"
+msgstr "Protección contra intentos repetidos de inicio de sesión"
+
+msgid "À quoi sert cette protection ?"
+msgstr "¿Para qué sirve esta protección?"
+
+msgid "Elle bloque pendant un temps un identifiant qui a cumulé trop d'échecs de connexion dans la page de connexion de GLPI. La personne bloquée voit le même message qu'après un mauvais mot de passe : rien n'indique si le compte existe. Le compte n'est ni désactivé ni modifié, son mot de passe n'est pas touché. Rien n'est bloqué tant que la protection n'est pas activée."
+msgstr "Bloquea durante un tiempo un identificador que ha acumulado demasiados inicios de sesión fallidos en la página de inicio de sesión de GLPI. La persona bloqueada ve el mismo mensaje que tras una contraseña incorrecta: nada indica si la cuenta existe. La cuenta no se desactiva ni se modifica, y su contraseña no se toca. No se bloquea nada mientras la protección no esté activada."
+
+msgid "Activer la protection"
+msgstr "Activar la protección"
+
+msgid "Échecs avant blocage"
+msgstr "Fallos antes del bloqueo"
+
+msgid "Dans une fenêtre de (minutes)"
+msgstr "En una ventana de (minutos)"
+
+msgid "Durée du blocage (minutes)"
+msgstr "Duración del bloqueo (minutos)"
+
+msgid "Ne jamais bloquer les comptes locaux qui peuvent modifier la configuration (compte de secours, super-administrateurs)"
+msgstr "No bloquear nunca las cuentas locales que pueden modificar la configuración (cuenta de emergencia, superadministradores)"
+
+msgid "Garde toujours un accès pour débloquer les autres comptes. Ces comptes restent exposés aux essais : donnez-leur un mot de passe long et la double authentification."
+msgstr "Conserva siempre un acceso para desbloquear las demás cuentas. Estas cuentas siguen expuestas a los intentos: deles una contraseña larga y la autenticación de dos factores."
+
+msgid "Autres identifiants jamais bloqués, un par ligne"
+msgstr "Otros identificadores nunca bloqueados, uno por línea"
+
+msgid "Couvre la page de connexion de GLPI (comptes locaux, LDAP, messagerie). Les connexions par SSO, CAS, certificat, jeton d'API ou cookie « Se souvenir de moi » ne sont jamais bloquées."
+msgstr "Cubre la página de inicio de sesión de GLPI (cuentas locales, LDAP y de correo). Los inicios de sesión por SSO, CAS, certificado, token de API o cookie «Recordarme» nunca se bloquean."
+
+msgid "Identifiants bloqués en ce moment"
+msgstr "Identificadores bloqueados en este momento"
+
+msgid "Aucun identifiant bloqué."
+msgstr "Ningún identificador bloqueado."
+
+msgid "Identifiant"
+msgstr "Identificador"
+
+msgid "Échecs"
+msgstr "Fallos"
+
+msgid "Dernier essai"
+msgstr "Último intento"
+
+msgid "Adresse IP"
+msgstr "Dirección IP"
+
+msgid "Bloqué jusqu'à"
+msgstr "Bloqueado hasta"
+
+msgid "Échecs de connexion des dernières %d heures"
+msgstr "Inicios de sesión fallidos de las últimas %d horas"
+
+msgid "Aucun échec de connexion dans le journal des événements."
+msgstr "Ningún inicio de sesión fallido en el registro de eventos."
+
+msgid "Connexions"
+msgstr "Inicios de sesión"
+
+msgid "Protection des connexions enregistrée."
+msgstr "Protección de inicios de sesión guardada."
+
+msgid "Essais de connexion échoués"
+msgstr "Intentos de inicio de sesión fallidos"
+
+msgid "Réglages de la protection des connexions"
+msgstr "Ajustes de la protección de inicios de sesión"
+
+msgid "Les échecs de connexion ne sont pas journalisés"
+msgstr "Los inicios de sesión fallidos no se registran"
+
+msgid "Le niveau de journalisation de GLPI est trop bas pour garder les échecs de connexion : des essais de mot de passe à répétition passent inaperçus, et la protection ne peut pas les compter."
+msgstr "El nivel de registro de GLPI es demasiado bajo para conservar los inicios de sesión fallidos: los intentos repetidos de contraseña pasan desapercibidos y la protección no puede contarlos."
+
+msgid "Choisissez au moins le niveau 3 dans Configuration > Générale, onglet Système, « Niveau de journalisation »."
+msgstr "Elija al menos el nivel 3 en Configuración > General, pestaña Sistema, «Nivel de registro»."
+
+msgid "La protection contre les essais de connexion répétés est désactivée"
+msgstr "La protección contra intentos repetidos de inicio de sesión está desactivada"
+
+msgid "La page de connexion de GLPI n'a aucune limite d'essais : un compte peut être attaqué par essais successifs de mots de passe sans jamais être bloqué."
+msgstr "La página de inicio de sesión de GLPI no tiene límite de intentos: una cuenta puede ser atacada con intentos sucesivos de contraseña sin ser bloqueada nunca."
+
+msgid "Activez la protection dans la page de configuration du plugin, onglet Connexions, après avoir choisi le seuil, la fenêtre et la durée du blocage."
+msgstr "Active la protección en la página de configuración del plugin, pestaña Inicios de sesión, tras elegir el umbral, la ventana y la duración del bloqueo."
+
+msgid "%1$d identifiant a cumulé des échecs de connexion ces %2$d derniers jours"
+msgid_plural "%1$d identifiants ont cumulé des échecs de connexion ces %2$d derniers jours"
+msgstr[0] "%1$d identificador ha acumulado inicios de sesión fallidos en los últimos %2$d días"
+msgstr[1] "%1$d identificadores han acumulado inicios de sesión fallidos en los últimos %2$d días"
+
+msgid "Vérifiez avec chaque personne qu'il s'agit bien d'oublis. Un identifiant essayé depuis de nombreuses adresses, ou un identifiant qui n'existe pas, signale des essais de mot de passe : activez la protection, et la double authentification pour les comptes visés."
+msgstr "Compruebe con cada persona que se trata de simples olvidos. Un identificador probado desde muchas direcciones, o un identificador que no existe, señala intentos de contraseña: active la protección, y la autenticación de dos factores para las cuentas afectadas."
+
+msgid "%d identifiant est bloqué en ce moment"
+msgid_plural "%d identifiants sont bloqués en ce moment"
+msgstr[0] "%d identificador está bloqueado en este momento"
+msgstr[1] "%d identificadores están bloqueados en este momento"
+
+msgid "Le blocage cesse seul à la fin de sa durée. Si la personne s'est seulement trompée, débloquez l'identifiant depuis l'onglet Connexions ou depuis sa fiche."
+msgstr "El bloqueo termina solo al final de su duración. Si la persona solo se equivocó, desbloquee el identificador desde la pestaña Inicios de sesión o desde su ficha."
+
+msgid "%1$s : %2$d échec depuis %3$d adresse IP"
+msgid_plural "%1$s : %2$d échecs depuis %3$d adresse(s) IP"
+msgstr[0] "%1$s: %2$d fallo desde %3$d dirección IP"
+msgstr[1] "%1$s: %2$d fallos desde %3$d dirección(es) IP"
+
+msgid "(identifiant inconnu de GLPI)"
+msgstr "(identificador desconocido en GLPI)"
+
+msgid "%1$s a débloqué les connexions de l'identifiant %2$s"
+msgstr "%1$s desbloqueó los inicios de sesión del identificador %2$s"
+
+msgid "Connexions débloquées pour %s."
+msgstr "Inicios de sesión desbloqueados para %s."
+
+msgid "Connexion refusée pour %1$s depuis l'adresse IP %2$s : identifiant bloqué jusqu'à %3$s après des échecs répétés"
+msgstr "Inicio de sesión rechazado para %1$s desde la dirección IP %2$s: identificador bloqueado hasta %3$s tras fallos repetidos"
+
+msgid "Identifiant %1$s bloqué jusqu'à %2$s après %3$d échecs de connexion (dernière adresse IP %4$s)"
+msgstr "Identificador %1$s bloqueado hasta %2$s tras %3$d inicios de sesión fallidos (última dirección IP %4$s)"
