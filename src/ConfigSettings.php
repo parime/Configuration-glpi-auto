@@ -23,6 +23,9 @@ use GlpiPlugin\Configurationglpiauto\Audit\Checks\EndOfLifeCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\EndOfLife\EndOfLifeCache;
 use GlpiPlugin\Configurationglpiauto\Audit\EndOfLife\EndOfLifeMapping;
 use GlpiPlugin\Configurationglpiauto\Audit\SoftwareVersions;
+use GlpiPlugin\Configurationglpiauto\LoginGuard\LoginGuard;
+use GlpiPlugin\Configurationglpiauto\LoginGuard\LoginGuardPolicy;
+use GlpiPlugin\Configurationglpiauto\LoginGuard\Networks;
 use Notification;
 use Session;
 
@@ -40,6 +43,7 @@ final class ConfigSettings
     public const TAB_GENERAL = 'general';
     public const TAB_AUDIT = 'controls';
     public const TAB_EOL = 'eol';
+    public const TAB_LOGIN = 'login';
 
     /**
      * @return array<string, array{0: string, 1: string}>
@@ -50,6 +54,7 @@ final class ConfigSettings
             self::TAB_GENERAL => [__('Général', 'configurationglpiauto'), 'ti ti-settings'],
             self::TAB_AUDIT   => [__('Audit', 'configurationglpiauto'), 'ti ti-shield-check'],
             self::TAB_EOL     => [__('Fin de support', 'configurationglpiauto'), 'ti ti-calendar-off'],
+            self::TAB_LOGIN   => [__('Connexions', 'configurationglpiauto'), 'ti ti-lock-access'],
         ];
     }
 
@@ -83,7 +88,9 @@ final class ConfigSettings
     {
         return isset($post['save_park']) || isset($post['save_report'])
             || isset($post['save_eol']) || isset($post['suggest_eol']) || isset($post['import_eol'])
-            || isset($post['save_drift']) || isset($post['save_version_check']);
+            || isset($post['save_drift']) || isset($post['save_version_check'])
+            || isset($post['save_loginguard']) || isset($post['loginguard_unblock'])
+            || isset($post['loginguard_unblock_all']) || isset($post['loginguard_purge']);
     }
 
     /**
@@ -123,6 +130,13 @@ final class ConfigSettings
             );
 
             return self::TAB_GENERAL;
+        }
+
+        // Issue #579 : protection des connexions (réglages, déblocage, purge).
+        if (isset($post['save_loginguard']) || isset($post['loginguard_unblock']) || isset($post['loginguard_unblock_all']) || isset($post['loginguard_purge'])) {
+            self::saveLoginGuard($config, $post);
+
+            return self::TAB_LOGIN;
         }
 
         // Issue #306 : délais des contrôles du parc (jours, 0 = contrôle désactivé).
@@ -213,6 +227,118 @@ final class ConfigSettings
     }
 
     /**
+     * Issue #579 : enregistre la protection des connexions, ou lève un blocage, ou purge.
+     * L'activation est refusée tant qu'aucun compte à privilèges actif n'est exclu du blocage : la
+     * protection ne doit jamais pouvoir bloquer tous les administrateurs.
+     *
+     * @param array<string, mixed> $post
+     */
+    private static function saveLoginGuard(Config $config, array $post): void
+    {
+        if (isset($post['loginguard_unblock'])) {
+            $done = LoginGuard::unblock((int) $post['loginguard_unblock']);
+            Session::addMessageAfterRedirect(
+                $done ? __('Blocage levé.', 'configurationglpiauto') : __('Ce blocage n\'existe plus.', 'configurationglpiauto'),
+                false,
+                $done ? INFO : WARNING
+            );
+
+            return;
+        }
+        if (isset($post['loginguard_unblock_all'])) {
+            $count = LoginGuard::unblockAll();
+            Session::addMessageAfterRedirect(sprintf(__('%d blocage(s) levé(s), essais notés effacés.', 'configurationglpiauto'), $count));
+
+            return;
+        }
+        if (isset($post['loginguard_purge'])) {
+            $count = LoginGuard::purge(1, time());
+            Session::addMessageAfterRedirect(sprintf(__('%d ancien(s) essai(s) ou blocage(s) terminé(s) supprimé(s).', 'configurationglpiauto'), $count));
+
+            return;
+        }
+
+        $input = [
+            'id'                        => $config->getID(),
+            'loginguard_enabled'        => empty($post['loginguard_enabled']) ? 0 : 1,
+            'loginguard_threshold'      => $post['loginguard_threshold'] ?? LoginGuardPolicy::DEFAULT_THRESHOLD,
+            'loginguard_window'         => $post['loginguard_window'] ?? LoginGuardPolicy::DEFAULT_WINDOW,
+            'loginguard_duration'       => $post['loginguard_duration'] ?? LoginGuardPolicy::DEFAULT_DURATION,
+            'loginguard_password_reset' => empty($post['loginguard_password_reset']) ? 0 : 1,
+            'loginguard_notify'         => empty($post['loginguard_notify']) ? 0 : 1,
+            'loginguard_trusted'        => (string) ($post['loginguard_trusted'] ?? ''),
+            'loginguard_proxies'        => (string) ($post['loginguard_proxies'] ?? ''),
+            'loginguard_excluded'       => (string) ($post['loginguard_excluded'] ?? ''),
+        ];
+        $rescue = LoginGuardPolicy::rescueAccounts(
+            LoginGuardPolicy::parseLogins($input['loginguard_excluded']),
+            LoginGuard::privilegedLogins()
+        );
+        if ($input['loginguard_enabled'] === 1 && $rescue === []) {
+            $input['loginguard_enabled'] = 0;
+            $config->update($input);
+            Session::addMessageAfterRedirect(
+                __('Réglages enregistrés, mais la protection reste désactivée : ajoutez d\'abord aux comptes exclus du blocage au moins un compte d\'administration actif (compte de secours).', 'configurationglpiauto'),
+                false,
+                ERROR
+            );
+
+            return;
+        }
+        $config->update($input);
+        Session::addMessageAfterRedirect($input['loginguard_enabled'] === 1
+            ? __('Protection des connexions activée.', 'configurationglpiauto')
+            : __('Réglages de la protection des connexions enregistrés (protection désactivée).', 'configurationglpiauto'));
+    }
+
+    /**
+     * Données de l'onglet « Connexions ».
+     *
+     * @return array<string, mixed>
+     */
+    private static function loginGuardView(Config $config): array
+    {
+        $settings = LoginGuardPolicy::settings($config->fields);
+        $installed = LoginGuard::isInstalled();
+        $now = time();
+        $privileged = LoginGuard::privilegedLogins();
+        $remote = (string) ($_SERVER['REMOTE_ADDR'] ?? '');
+        $forwarded = isset($_SERVER['HTTP_X_FORWARDED_FOR']) ? (string) $_SERVER['HTTP_X_FORWARDED_FOR'] : null;
+        $blocks = [];
+        foreach ($installed ? LoginGuard::activeBlocks($now) : [] as $block) {
+            $blocks[] = $block + [
+                'until_label' => (string) \Html::convDateTime(date('Y-m-d H:i:s', $block['until'])),
+                'user_url'    => $block['users_id'] > 0 ? \User::getFormURLWithID($block['users_id']) : null,
+            ];
+        }
+
+        return [
+            'installed'      => $installed,
+            'enabled'        => $settings['enabled'],
+            'kill_switch'    => LoginGuardPolicy::killSwitch(),
+            'kill_constant'  => LoginGuardPolicy::KILL_SWITCH,
+            'threshold'      => $settings['threshold'],
+            'window'         => $settings['window'],
+            'duration'       => $settings['duration'],
+            'max_minutes'    => LoginGuardPolicy::MAX_BLOCK_MINUTES,
+            'password_reset' => $settings['password_reset'],
+            'notify'         => $settings['notify'],
+            'trusted'        => implode("\n", $settings['trusted']),
+            'proxies'        => implode("\n", $settings['proxies']),
+            'excluded'       => implode("\n", $settings['excluded']),
+            'rescue'         => LoginGuardPolicy::rescueAccounts($settings['excluded'], $privileged),
+            'privileged'     => array_slice($privileged, 0, 20),
+            'client_ip'      => Networks::clientAddress($remote, $forwarded, $settings['proxies']),
+            'remote_addr'    => $remote,
+            'forwarded'      => $forwarded,
+            'blocks'         => $blocks,
+            'counters'       => $installed ? LoginGuard::counters($now) : ['attempts_day' => 0, 'attempts_total' => 0],
+            'purge_days'     => LoginGuard::PURGE_DAYS,
+            'command'        => 'php bin/console ' . Console\AbstractCgaCommand::PREFIX . 'loginguard --unblock-all --disable',
+        ];
+    }
+
+    /**
      * Valeurs affichées par templates/config.html.twig.
      *
      * @return array<string, mixed>
@@ -274,6 +400,7 @@ final class ConfigSettings
                 'notification_url' => $notificationId > 0 ? Notification::getFormURLWithID($notificationId) : null,
                 'notifications_on' => !empty($CFG_GLPI['use_notifications']) && !empty($CFG_GLPI['notifications_mailing']),
             ],
+            'login'    => $tab === self::TAB_LOGIN ? self::loginGuardView($config) : null,
             'eol'      => [
                 'enabled' => !empty($config->fields['audit_eol_enabled']),
                 'offline' => !empty($config->fields['audit_eol_offline']),
