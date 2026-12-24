@@ -212,6 +212,23 @@ rappel de sauvegarder la base avant. Le retard devient critique à partir de 3 v
 (réglage « GLPI ou un plugin en retard d'au moins », onglet « Audit » des réglages du plugin ;
 0 désactive le contrôle).
 
+**Essais de connexion échoués et protection des connexions** : l'audit lit le journal des
+événements de GLPI sur 7 jours et signale les comptes et les adresses IP qui cumulent les échecs de
+connexion, les attaques réparties (un compte essayé depuis de nombreuses adresses) et un niveau de
+journalisation trop bas (GLPI ne note les connexions qu'à partir du niveau 3, Configuration >
+Générale, onglet « Système »). L'onglet « Connexions » des réglages du plugin propose en plus une
+protection facultative, désactivée par défaut : après quelques échecs, le compte ou l'adresse est
+bloqué quelques minutes, puis plus longtemps si les essais reprennent ; les demandes de
+réinitialisation du mot de passe suivent la même règle. Pour l'activer, indiquez d'abord au moins un
+compte d'administration de secours, jamais bloqué (mot de passe long et double authentification), et
+le réseau interne parmi les adresses de confiance. Derrière un proxy inverse, déclarez son adresse :
+sans cela, l'en-tête X-Forwarded-For est ignoré, car n'importe qui peut l'envoyer. Le même onglet
+liste les blocages en cours, avec un bouton « Débloquer ». Si plus aucun administrateur ne peut se
+connecter : compte de secours, adresse de confiance, fin du blocage, ou sur le serveur
+`php bin/console plugins:configurationglpiauto:loginguard --unblock-all --disable` ; en dernier
+recours, `define('PLUGIN_CONFIGURATIONGLPIAUTO_LOGINGUARD_OFF', true);` dans
+`config/local_define.php` coupe la protection.
+
 ![Étape 14 : Réglages généraux GLPI](screenshots/14-reglages-generaux.png)
 
 ### Étape 15 : Général & Outils
@@ -539,6 +556,21 @@ starts an update: each finding links to the plugins page or the GLPI update docu
 reminder to back up the database first. Being behind becomes critical from 3 published versions
 ("GLPI or a plugin behind by at least" setting, "Audit" tab of the plugin settings; 0 disables
 the check).
+
+**Failed login attempts and login protection**: the audit reads the GLPI event log over 7 days and
+reports the accounts and IP addresses that pile up login failures, distributed attacks (one account
+tried from many addresses) and a log level too low (GLPI only records logins from level 3, Setup >
+General, "System" tab). The "Logins" tab of the plugin settings also offers an optional protection,
+disabled by default: after a few failures, the account or address is locked for a few minutes, then
+longer if the attempts resume; password reset requests follow the same rule. To enable it, first
+enter at least one rescue administration account, never locked (long password and two-factor
+authentication), and the internal network among the trusted addresses. Behind a reverse proxy,
+declare its address: otherwise the X-Forwarded-For header is ignored, because anyone can send it.
+The same tab lists the current locks, with an "Unlock" button. If no administrator can log in any
+more: rescue account, trusted address, end of the lock, or on the server
+`php bin/console plugins:configurationglpiauto:loginguard --unblock-all --disable`; as a last
+resort, `define('PLUGIN_CONFIGURATIONGLPIAUTO_LOGINGUARD_OFF', true);` in
+`config/local_define.php` switches the protection off.
 
 ![Étape 14 : Réglages généraux GLPI](screenshots/14-reglages-generaux.png)
 
