@@ -222,7 +222,8 @@ final class SoftwareVersionsCheck implements AuditCheckInterface
                 __('Si votre organisation le souhaite, enregistrez la clé dans Configuration > Générale > GLPI Network. Sinon, comparez vous-même les versions sur la page des plugins.', 'configurationglpiauto'),
                 [__('Page des plugins', 'configurationglpiauto') => Plugin::getSearchURL()]
             );
-        } else if (!$this->marketplaceFetched($plugins)) {
+        }
+        if ($marketplaceConfigured && !$this->marketplaceFetched($plugins)) {
             $findings[] = $this->finding(
                 AuditFinding::SEVERITY_INFO,
                 __('Versions des plugins non vérifiées : la place de marché n\'a pas encore récupéré son catalogue', 'configurationglpiauto'),
@@ -282,7 +283,8 @@ final class SoftwareVersionsCheck implements AuditCheckInterface
             $state = (int) $plugin['state'];
             if ($state === Plugin::NOTUPDATED) {
                 $notUpdated[] = self::name($plugin);
-            } else if ($state !== Plugin::ACTIVATED) {
+            }
+            if (!in_array($state, [Plugin::NOTUPDATED, Plugin::ACTIVATED], true)) {
                 $disabled[] = self::name($plugin);
             }
             $info = ($this->pluginInfo)((string) $plugin['directory']);
