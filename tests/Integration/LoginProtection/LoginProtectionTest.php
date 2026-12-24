@@ -164,7 +164,10 @@ final class LoginProtectionTest extends TestCase
         $before = self::eventCount($login);
         // Même message que le cœur pour un mauvais mot de passe, quelle que soit la casse saisie.
         $this->assertSame([LoginProtection::neutralMessage()], self::refusal(strtoupper($login)));
-        $this->assertSame(__('Incorrect username or password'), LoginProtection::neutralMessage());
+        // Ce message est celui que le cœur renvoie lui-même pour un mauvais mot de passe.
+        $auth = new \Auth();
+        $this->assertFalse($auth->validateLogin(self::PREFIX . '-inconnu', 'mauvais', true));
+        $this->assertContains(LoginProtection::neutralMessage(), $auth->getErrors());
         $this->assertSame($before + 1, self::eventCount($login), 'connexion refusée journalisée');
         // La connexion refusée n'est pas un échec : elle ne prolonge pas le blocage.
         $this->assertSame(3, LoginProtection::state($login)['failures']);
