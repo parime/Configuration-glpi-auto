@@ -65,12 +65,21 @@ final class LoginProtection
     }
 
     /**
-     * Seul un administrateur (droit de modifier la configuration de GLPI) règle la protection et
-     * débloque un compte.
+     * Seul un administrateur règle la protection et débloque un compte : droit natif de modifier la
+     * configuration de GLPI, et droit de modification de ce plugin (mêmes droits que ses réglages).
      */
     public static function canManage(): bool
     {
-        return (bool) Session::haveRight('config', UPDATE);
+        return (bool) Session::haveRight('config', UPDATE) && (bool) Session::haveRight(Config::$rightname, UPDATE);
+    }
+
+    /**
+     * Arrête la requête si la session ne peut pas débloquer un compte.
+     */
+    public static function checkManage(): void
+    {
+        Session::checkRight(Config::$rightname, UPDATE);
+        Session::checkRight('config', UPDATE);
     }
 
     /**
@@ -294,7 +303,7 @@ final class LoginProtection
      */
     public static function handleUnblock(array $post): void
     {
-        Session::checkRight('config', UPDATE);
+        self::checkManage();
 
         $login = is_string($post['unblock_login'] ?? null) ? $post['unblock_login'] : '';
         if (self::unblock($login)) {

@@ -24,7 +24,7 @@ use User;
 
 /**
  * Issue #579 : onglet « Essais de connexion » de la fiche d'un utilisateur, réservé aux
- * administrateurs (droit de modifier la configuration) : échecs récents, blocage en cours et
+ * administrateurs (droit de modifier la configuration de GLPI et ce plugin) : échecs récents, blocage en cours et
  * déblocage manuel.
  */
 class UserTab extends \CommonGLPI

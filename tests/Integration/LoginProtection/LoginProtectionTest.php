@@ -297,6 +297,15 @@ final class LoginProtectionTest extends TestCase
         } finally {
             $_SESSION['glpiactiveprofile']['config'] = $right;
         }
+        // Droit natif sans droit de modification du plugin : refusé aussi.
+        $pluginRight = $_SESSION['glpiactiveprofile'][Config::$rightname] ?? 0;
+        $_SESSION['glpiactiveprofile'][Config::$rightname] = READ;
+        try {
+            $this->assertFalse(LoginProtection::canManage());
+            $this->assertFalse(UserTab::displayTabContentForItem(User::getById((int) \Session::getLoginUserID())));
+        } finally {
+            $_SESSION['glpiactiveprofile'][Config::$rightname] = $pluginRight;
+        }
         $this->assertNotNull(LoginProtection::blockedUntil($login), 'toujours bloqué');
         $this->assertTrue(LoginProtection::isEnabled(), 'réglages inchangés');
     }
@@ -401,7 +410,7 @@ final class LoginProtectionTest extends TestCase
         $shown = UserTab::displayTabContentForItem($user);
         $html = (string) ob_get_clean();
         $this->assertTrue($shown);
-        $this->assertStringContainsString('unblock_login', $html);
+        $this->assertStringContainsString('cga-login-user', $html);
         $this->assertFalse(UserTab::displayTabContentForItem(new \Computer()));
     }
 

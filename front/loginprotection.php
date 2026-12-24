@@ -19,9 +19,10 @@ use GlpiPlugin\Configurationglpiauto\LoginProtection\LoginProtection;
 
 // Issue #579 : déblocage manuel d'un identifiant, depuis l'onglet « Connexions » de la page de
 // configuration ou l'onglet « Essais de connexion » de la fiche de l'utilisateur. Réservé au
-// droit natif de modifier la configuration (vérifié par handleUnblock) ; jeton CSRF vérifié par
+// droit natif de modifier la configuration et au droit de modification du plugin (vérifiés aussi par
+// handleUnblock) ; jeton CSRF vérifié par
 // GLPI (csrf_compliant). Rien d'autre n'est accepté qu'un POST.
-Session::checkRight('config', UPDATE);
+LoginProtection::checkManage();
 
 if (!isset($_POST['unblock_login'])) {
     throw new \Glpi\Exception\Http\BadRequestHttpException();
