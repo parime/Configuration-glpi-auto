@@ -152,7 +152,8 @@ final class LoginGuard
 
         $login = LoginGuardPolicy::normalizeLogin($login);
         if ($login !== '') {
-            $DB->delete(self::ATTEMPTS_TABLE, ['kind' => LoginGuardPolicy::KIND_LOGIN, 'login' => $login]);
+            // Identifiant effacé, ligne gardée : l'essai compte encore pour son adresse IP.
+            $DB->update(self::ATTEMPTS_TABLE, ['login' => ''], ['kind' => LoginGuardPolicy::KIND_LOGIN, 'login' => $login]);
         }
     }
 

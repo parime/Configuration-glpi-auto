@@ -21,6 +21,7 @@ use GlpiPlugin\Configurationglpiauto\Audit\AuditReport;
 use GlpiPlugin\Configurationglpiauto\Audit\AuditReportCron;
 use GlpiPlugin\Configurationglpiauto\Audit\AuditService;
 use GlpiPlugin\Configurationglpiauto\Config;
+use GlpiPlugin\Configurationglpiauto\LoginGuard\LoginGuard;
 use GlpiPlugin\Configurationglpiauto\NotificationTargetConfig;
 use NotificationEventMailing;
 use PHPUnit\Framework\TestCase;
@@ -54,11 +55,29 @@ final class NotificationTargetConfigTest extends TestCase
     {
         $target = $this->target();
 
-        $this->assertSame([AuditReportCron::EVENT], array_keys($target->getEvents()));
+        // Issue #579 : « Compte à privilèges bloqué » s'ajoute au rapport d'audit.
+        $this->assertSame([AuditReportCron::EVENT, LoginGuard::EVENT], array_keys($target->getEvents()));
         $this->assertArrayHasKey(
             \Notification::USER_TYPE . '_' . NotificationTargetConfig::EXTRA_ADDRESSES_TARGET,
             $target->notification_targets
         );
+    }
+
+    public function testLoginBlockDataCarriesTheAccountAndALinkToTheProtection(): void
+    {
+        $target = $this->target();
+        $target->addDataForTemplate(LoginGuard::EVENT, ['login_block' => [
+            'scope'    => 'account',
+            'value'    => 'cgafictif579.admin',
+            'until'    => time() + 900,
+            'failures' => 5,
+        ]]);
+
+        $this->assertSame('cgafictif579.admin', $target->data['##loginblock.account##']);
+        $this->assertSame('5', $target->data['##loginblock.failures##']);
+        $this->assertNotSame('', $target->data['##loginblock.until##']);
+        $this->assertStringEndsWith('/front/config.php?tab=login', $target->data['##loginblock.url##']);
+        $this->assertArrayNotHasKey('##audit.total##', $target->data, 'le rapport d\'audit n\'est pas recalculé');
     }
 
     public function testReportDataCarriesTheCountsTheProblemsAndTheEvolution(): void
