@@ -9063,3 +9063,323 @@ msgstr "Vuelva a activar los plugins útiles y desinstale los demás desde la p�
 
 #~ msgid "Numéro d'inventaire ou nom du poste actuel"
 #~ msgstr "Número de inventario o nombre del puesto actual"
+
+msgid "Les réglages du plugin, et seulement eux : délais des contrôles de l'audit, rapport périodique, fin de support des systèmes et du matériel, protection des connexions."
+msgstr "Los ajustes del plugin, y solo ellos: plazos de los controles de la auditoría, informe periódico, fin de soporte de sistemas y equipos, protección de los inicios de sesión."
+
+msgid "Protection contre les essais répétés de mot de passe"
+msgstr "Protección contra los intentos repetidos de contraseña"
+
+msgid "Coupée sur le serveur"
+msgstr "Cortada en el servidor"
+
+msgid "À quoi sert cette protection ?"
+msgstr "¿Para qué sirve esta protección?"
+
+msgid "La page de connexion de GLPI et le formulaire « mot de passe oublié » n'ont aucune limite d'essais. Une fois activée, cette protection bloque pendant quelques minutes un compte ou une adresse IP après plusieurs échecs, puis plus longtemps si les essais reprennent. Rien ne se passe tant qu'elle n'est pas activée, et rien n'est envoyé à l'extérieur."
+msgstr "La página de inicio de sesión de GLPI y el formulario \"contraseña olvidada\" no tienen ningún límite de intentos. Una vez activada, esta protección bloquea durante unos minutos una cuenta o una dirección IP tras varios fallos, y luego más tiempo si los intentos continúan. No pasa nada mientras no esté activada, y no se envía nada al exterior."
+
+#, php-format
+msgid "La constante %s est déclarée sur le serveur : la protection ne bloque rien, quel que soit le réglage ci-dessous."
+msgstr "La constante %s está declarada en el servidor: la protección no bloquea nada, sea cual sea el ajuste de abajo."
+
+msgid "Les tables de la protection sont absentes : mettez le plugin à jour dans Configuration > Plugins."
+msgstr "Faltan las tablas de la protección: actualice el plugin en Configuración > Plugins."
+
+msgid "Activer la protection des connexions"
+msgstr "Activar la protección de los inicios de sesión"
+
+msgid "Bloquer après (essais échoués)"
+msgstr "Bloquear tras (intentos fallidos)"
+
+msgid "Essais comptés sur (minutes)"
+msgstr "Intentos contados durante (minutos)"
+
+msgid "Durée du premier blocage (minutes)"
+msgstr "Duración del primer bloqueo (minutos)"
+
+msgid "Doublée à chaque nouveau blocage dans les 24 heures, jamais plus de 24 heures."
+msgstr "Se duplica con cada nuevo bloqueo en 24 horas, nunca más de 24 horas."
+
+msgid "Même règle pour les demandes de réinitialisation du mot de passe"
+msgstr "Misma regla para las solicitudes de restablecimiento de contraseña"
+
+msgid "Prévenir l'administrateur GLPI par e-mail quand un compte à privilèges est bloqué"
+msgstr "Avisar por correo al administrador de GLPI cuando se bloquea una cuenta con privilegios"
+
+msgid "Comptes jamais bloqués (compte de secours)"
+msgstr "Cuentas nunca bloqueadas (cuenta de emergencia)"
+
+msgid "Un identifiant par ligne. Obligatoire pour activer la protection : au moins un compte d'administration actif, avec un mot de passe long et la double authentification."
+msgstr "Un identificador por línea. Obligatorio para activar la protección: al menos una cuenta de administración activa, con una contraseña larga y la autenticación de dos factores."
+
+msgid "Aucun compte de secours"
+msgstr "Ninguna cuenta de emergencia"
+
+msgid "Comptes d'administration actifs :"
+msgstr "Cuentas de administración activas:"
+
+msgid "Adresses et réseaux de confiance"
+msgstr "Direcciones y redes de confianza"
+
+msgid "Une adresse ou un réseau (notation CIDR) par ligne. Jamais bloqués, leurs essais ne comptent pas : le réseau interne, par exemple."
+msgstr "Una dirección o una red (notación CIDR) por línea. Nunca bloqueadas, sus intentos no cuentan: la red interna, por ejemplo."
+
+msgid "Votre adresse vue par GLPI :"
+msgstr "Su dirección vista por GLPI:"
+
+msgid "Proxys inverses devant GLPI"
+msgstr "Proxys inversos delante de GLPI"
+
+msgid "Seulement si GLPI est derrière un proxy inverse : son adresse, pour lire la vraie adresse du visiteur dans l'en-tête X-Forwarded-For. Sans proxy déclaré, cet en-tête est ignoré, car n'importe qui peut l'envoyer."
+msgstr "Solo si GLPI está detrás de un proxy inverso: su dirección, para leer la verdadera dirección del visitante en la cabecera X-Forwarded-For. Sin proxy declarado, esta cabecera se ignora, porque cualquiera puede enviarla."
+
+#, php-format
+msgid "Connexion reçue de %1$s avec l'en-tête X-Forwarded-For : %2$s"
+msgstr "Conexión recibida de %1$s con la cabecera X-Forwarded-For: %2$s"
+
+msgid "Comptes et adresses bloqués"
+msgstr "Cuentas y direcciones bloqueadas"
+
+#, php-format
+msgid "%d essai(s) noté(s) en 24 h"
+msgstr "%d intento(s) registrado(s) en 24 h"
+
+msgid "Aucun compte ni aucune adresse n'est bloqué en ce moment."
+msgstr "Ninguna cuenta ni dirección está bloqueada en este momento."
+
+msgid "Compte ou adresse"
+msgstr "Cuenta o dirección"
+
+msgid "Essais échoués"
+msgstr "Intentos fallidos"
+
+msgid "Bloqué jusqu'au"
+msgstr "Bloqueado hasta"
+
+msgid "Blocages répétés"
+msgstr "Bloqueos repetidos"
+
+msgid "Adresse IP"
+msgstr "Dirección IP"
+
+msgid "E-mail de réinitialisation"
+msgstr "Correo de restablecimiento"
+
+msgid "Débloquer"
+msgstr "Desbloquear"
+
+msgid "Tout débloquer"
+msgstr "Desbloquear todo"
+
+msgid "Purger les essais de plus de 24 heures"
+msgstr "Purgar los intentos de más de 24 horas"
+
+#, php-format
+msgid "Les essais et les blocages terminés sont aussi purgés chaque jour après %d jours (action automatique « loginguardpurge »). Chaque blocage est noté dans le journal des événements de GLPI."
+msgstr "Los intentos y los bloqueos terminados también se purgan cada día tras %d días (acción automática \"loginguardpurge\"). Cada bloqueo se anota en el registro de eventos de GLPI."
+
+msgid "Si plus aucun administrateur ne peut se connecter"
+msgstr "Si ningún administrador puede iniciar sesión"
+
+msgid "Connectez-vous avec le compte de secours, ou depuis une adresse de confiance, ou attendez la fin du blocage."
+msgstr "Inicie sesión con la cuenta de emergencia, o desde una dirección de confianza, o espere al final del bloqueo."
+
+msgid "Sinon, sur le serveur, dans le dossier de GLPI, cette commande lève tous les blocages et désactive la protection :"
+msgstr "Si no, en el servidor, en la carpeta de GLPI, este comando levanta todos los bloqueos y desactiva la protección:"
+
+msgid "En dernier recours, déclarez la constante suivante dans le fichier config/local_define.php de GLPI : la protection ne bloque plus rien tant qu'elle y reste."
+msgstr "Como último recurso, declare la siguiente constante en el archivo config/local_define.php de GLPI: la protección no bloquea nada mientras siga ahí."
+
+msgid "Essais de connexion échoués"
+msgstr "Intentos de inicio de sesión fallidos"
+
+msgid "Connexions"
+msgstr "Inicios de sesión"
+
+msgid "Les échecs de connexion ne sont pas notés dans le journal"
+msgstr "Los fallos de inicio de sesión no se anotan en el registro"
+
+#, php-format
+msgid "Niveau de journalisation actuel : %1$d. GLPI ne note les connexions, réussies ou échouées, qu'à partir du niveau %2$d : une attaque par essais successifs passerait inaperçue."
+msgstr "Nivel de registro actual: %1$d. GLPI solo anota los inicios de sesión, correctos o fallidos, a partir del nivel %2$d: un ataque por intentos sucesivos pasaría desapercibido."
+
+#, php-format
+msgid "Choisissez le niveau %d ou plus dans Configuration > Générale, onglet « Système », réglage « Niveau de journalisation »."
+msgstr "Elija el nivel %d o superior en Configuración > General, pestaña \"Sistema\", ajuste \"Nivel de registro\"."
+
+#, php-format
+msgid "%1$s : %2$d échecs depuis %3$d adresses"
+msgstr "%1$s: %2$d fallos desde %3$d direcciones"
+
+msgid "Des essais venus de nombreuses adresses contournent un blocage par adresse IP. Vérifiez que ces comptes ont un mot de passe long et la double authentification, et activez le blocage par compte de la protection du plugin."
+msgstr "Los intentos procedentes de muchas direcciones eluden un bloqueo por dirección IP. Compruebe que estas cuentas tienen una contraseña larga y la autenticación de dos factores, y active el bloqueo por cuenta de la protección del plugin."
+
+#, php-format
+msgid "%1$s (compte à privilèges) : %2$d échecs"
+msgstr "%1$s (cuenta con privilegios): %2$d fallos"
+
+#, php-format
+msgid "%1$s : %2$d échecs"
+msgstr "%1$s: %2$d fallos"
+
+msgid "Vérifiez avec chaque personne si ces échecs viennent d'elle (mot de passe oublié, ancien mot de passe enregistré sur un appareil). Sinon, changez le mot de passe et activez la double authentification. Un identifiant qui n'existe pas dans GLPI révèle une recherche de comptes."
+msgstr "Compruebe con cada persona si estos fallos vienen de ella (contraseña olvidada, contraseña antigua guardada en un dispositivo). Si no, cambie la contraseña y active la autenticación de dos factores. Un identificador que no existe en GLPI revela una búsqueda de cuentas."
+
+#, php-format
+msgid "%1$s : %2$d échecs sur %3$d comptes"
+msgstr "%1$s: %2$d fallos en %3$d cuentas"
+
+msgid "Une adresse interne peut être un outil ou un service mal configuré (ancien mot de passe) ; une adresse externe, une attaque. Derrière un proxy inverse, déclarez-le dans la protection du plugin pour lire la vraie adresse."
+msgstr "Una dirección interna puede ser una herramienta o un servicio mal configurado (contraseña antigua); una dirección externa, un ataque. Detrás de un proxy inverso, declárelo en la protección del plugin para leer la verdadera dirección."
+
+msgid "Protection des connexions"
+msgstr "Protección de los inicios de sesión"
+
+msgid "La protection contre les essais répétés de mot de passe est désactivée"
+msgstr "La protección contra los intentos repetidos de contraseña está desactivada"
+
+msgid "La page de connexion et le formulaire « mot de passe oublié » de GLPI n'ont aucune limite d'essais : un compte peut être essayé sans fin."
+msgstr "La página de inicio de sesión y el formulario \"contraseña olvidada\" de GLPI no tienen ningún límite de intentos: una cuenta puede probarse sin fin."
+
+msgid "Activez la protection dans la page du plugin, onglet « Connexions » : blocage temporaire d'un compte ou d'une adresse après plusieurs échecs, avec un compte de secours exclu du blocage."
+msgstr "Active la protección en la página del plugin, pestaña \"Inicios de sesión\": bloqueo temporal de una cuenta o de una dirección tras varios fallos, con una cuenta de emergencia excluida del bloqueo."
+
+msgid "La protection des connexions est coupée sur le serveur"
+msgstr "La protección de los inicios de sesión está cortada en el servidor"
+
+#, php-format
+msgid "La constante %s est déclarée : la protection est activée dans la page du plugin mais ne bloque rien."
+msgstr "La constante %s está declarada: la protección está activada en la página del plugin pero no bloquea nada."
+
+msgid "Une fois l'accès rétabli, demandez à la personne qui gère le serveur de retirer cette constante du fichier config/local_define.php."
+msgstr "Una vez restablecido el acceso, pida a la persona que gestiona el servidor que retire esta constante del archivo config/local_define.php."
+
+msgid "Aucun compte de secours n'est exclu du blocage"
+msgstr "Ninguna cuenta de emergencia está excluida del bloqueo"
+
+msgid "Aucun des comptes exclus du blocage n'est un compte à privilèges actif : une attaque sur les comptes d'administration pourrait les bloquer tous en même temps."
+msgstr "Ninguna de las cuentas excluidas del bloqueo es una cuenta con privilegios activa: un ataque a las cuentas de administración podría bloquearlas todas a la vez."
+
+msgid "Ajoutez un compte d'administration de secours (mot de passe long, double authentification) aux comptes exclus du blocage."
+msgstr "Añada una cuenta de administración de emergencia (contraseña larga, autenticación de dos factores) a las cuentas excluidas del bloqueo."
+
+msgid "Blocage levé."
+msgstr "Bloqueo levantado."
+
+msgid "Ce blocage n'existe plus."
+msgstr "Este bloqueo ya no existe."
+
+#, php-format
+msgid "%d blocage(s) levé(s), essais notés effacés."
+msgstr "%d bloqueo(s) levantado(s), intentos registrados borrados."
+
+#, php-format
+msgid "%d ancien(s) essai(s) ou blocage(s) terminé(s) supprimé(s)."
+msgstr "%d intento(s) antiguo(s) o bloqueo(s) terminado(s) eliminado(s)."
+
+msgid "Réglages enregistrés, mais la protection reste désactivée : ajoutez d'abord aux comptes exclus du blocage au moins un compte d'administration actif (compte de secours)."
+msgstr "Ajustes guardados, pero la protección sigue desactivada: añada primero a las cuentas excluidas del bloqueo al menos una cuenta de administración activa (cuenta de emergencia)."
+
+msgid "Protection des connexions activée."
+msgstr "Protección de los inicios de sesión activada."
+
+msgid "Réglages de la protection des connexions enregistrés (protection désactivée)."
+msgstr "Ajustes de la protección de los inicios de sesión guardados (protección desactivada)."
+
+msgid "Protection des connexions : état, déblocage et désactivation de secours"
+msgstr "Protección de los inicios de sesión: estado, desbloqueo y desactivación de emergencia"
+
+msgid "Lever tous les blocages et effacer les essais notés"
+msgstr "Levantar todos los bloqueos y borrar los intentos registrados"
+
+msgid "Lever le blocage d'un compte ou d'une adresse IP"
+msgstr "Levantar el bloqueo de una cuenta o de una dirección IP"
+
+msgid "Désactiver la protection des connexions"
+msgstr "Desactivar la protección de los inicios de sesión"
+
+msgid "Les tables de la protection sont absentes : mettez le plugin à jour."
+msgstr "Faltan las tablas de la protección: actualice el plugin."
+
+#, php-format
+msgid "Blocage de %s levé."
+msgstr "Bloqueo de %s levantado."
+
+#, php-format
+msgid "Aucun blocage en cours pour %s."
+msgstr "Ningún bloqueo en curso para %s."
+
+msgid "Protection des connexions désactivée."
+msgstr "Protección de los inicios de sesión desactivada."
+
+msgid "coupée sur le serveur"
+msgstr "cortada en el servidor"
+
+msgid "activée"
+msgstr "activada"
+
+msgid "désactivée"
+msgstr "desactivada"
+
+#, php-format
+msgid "Protection des connexions : %s"
+msgstr "Protección de los inicios de sesión: %s"
+
+msgid "Aucun blocage en cours."
+msgstr "Ningún bloqueo en curso."
+
+msgid "adresse IP"
+msgstr "dirección IP"
+
+msgid "compte"
+msgstr "cuenta"
+
+msgid "adresse e-mail de réinitialisation"
+msgstr "dirección de correo de restablecimiento"
+
+#, php-format
+msgid "Configuration GLPI Auto : %1$s %2$s bloqué(e) jusqu'au %3$s après %4$d essais"
+msgstr "Configuration GLPI Auto: %1$s %2$s bloqueada hasta el %3$s tras %4$d intentos"
+
+msgid "Purge les anciens essais de connexion notés par la protection des connexions"
+msgstr "Purga los intentos de inicio de sesión antiguos registrados por la protección"
+
+msgid "Compte à privilèges bloqué"
+msgstr "Cuenta con privilegios bloqueada"
+
+msgid "Compte bloqué"
+msgstr "Cuenta bloqueada"
+
+msgid "Adresse de la protection des connexions"
+msgstr "Dirección de la protección de los inicios de sesión"
+
+#, php-format
+msgid "%d blocage en cours"
+msgid_plural "%d blocages en cours"
+msgstr[0] "%d bloqueo en curso"
+msgstr[1] "%d bloqueos en curso"
+
+#, php-format
+msgid "%1$d compte essayé depuis %2$d adresses IP ou plus (attaque répartie)"
+msgid_plural "%1$d comptes essayés depuis %2$d adresses IP ou plus (attaque répartie)"
+msgstr[0] "%1$d cuenta probada desde %2$d direcciones IP o más (ataque distribuido)"
+msgstr[1] "%1$d cuentas probadas desde %2$d direcciones IP o más (ataque distribuido)"
+
+#, php-format
+msgid "%1$d compte a cumulé au moins %2$d échecs de connexion en %3$d jours"
+msgid_plural "%1$d comptes ont cumulé au moins %2$d échecs de connexion en %3$d jours"
+msgstr[0] "%1$d cuenta acumuló al menos %2$d fallos de inicio de sesión en %3$d días"
+msgstr[1] "%1$d cuentas acumularon al menos %2$d fallos de inicio de sesión en %3$d días"
+
+#, php-format
+msgid "%1$d adresse IP a cumulé au moins %2$d échecs de connexion en %3$d jours"
+msgid_plural "%1$d adresses IP ont cumulé au moins %2$d échecs de connexion en %3$d jours"
+msgstr[0] "%1$d dirección IP acumuló al menos %2$d fallos de inicio de sesión en %3$d días"
+msgstr[1] "%1$d direcciones IP acumularon al menos %2$d fallos de inicio de sesión en %3$d días"
+
+#, php-format
+msgid "Trop d'essais successifs : réessayez dans %d minute, ou demandez à votre administrateur de débloquer l'accès."
+msgid_plural "Trop d'essais successifs : réessayez dans %d minutes, ou demandez à votre administrateur de débloquer l'accès."
+msgstr[0] "Demasiados intentos seguidos: vuelva a intentarlo dentro de %d minuto, o pida a su administrador que desbloquee el acceso."
+msgstr[1] "Demasiados intentos seguidos: vuelva a intentarlo dentro de %d minutos, o pida a su administrador que desbloquee el acceso."
