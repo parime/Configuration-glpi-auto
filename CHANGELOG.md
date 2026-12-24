@@ -11,6 +11,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Documentation
 
+- **Fiche du catalogue : section « Avec nos autres plugins » complétée** (`configurationglpiauto.xml`).
+  Elle cite aussi ce que l'assistant renseigne dans AssetSign (nom de l'entreprise, lien de la
+  charte, catégories et gabarits d'arrivée et de départ repris), les catégories « Sécurité SI »
+  reprises par GRC Manager pour ses incidents, et FinOps en complément. La phrase « Logiciel libre
+  (GPL), auto-hébergé. Interface en 7 langues. » est retirée : elle n'apprenait rien.
 - **Présentation du plugin revue** (catalogue des plugins GLPI et README). La description longue
   du catalogue s'affichait en bloc de code à police fixe (lignes indentées lues comme du code par
   le rendu Markdown), avec des apostrophes visibles en `&#039;` : elle est réécrite sans
