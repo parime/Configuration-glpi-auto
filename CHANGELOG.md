@@ -20,6 +20,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   « révolutionnaire » et « et bien plus ». Mots-clés : 15 par langue, alignés FR/EN. README :
   nouvelle accroche, « Pour qui ? », 7 langues (le polonais manquait), l'anglais annonçait 19
   étapes au lieu de 20.
+- **Captures d'écran du catalogue refaites** (`docs/screenshots/catalogue/`) sur la version
+  publiée, avec des données fictives (société « Démo SA ») : choix du profil et mode express,
+  structure des entités avec l'aperçu en direct, niveaux de service, catégories, catalogue de
+  services, récapitulatif avant création, note de durcissement de l'audit avec la comparaison de
+  deux audits, constats avec correction en un clic. Les deux captures du README suivent. Les
+  captures du tutoriel restent en place.
 
 ## [1.42.3] - 2026-12-23
 

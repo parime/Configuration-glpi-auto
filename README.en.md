@@ -53,11 +53,11 @@ Pick your role: each guide is a few steps, with the exact menus ([all guides](do
 
 **The starting profile choice**: four predefined profiles pre-fill the following 19 steps with values suited to your organization, freely adjustable afterwards; an express mode applies the recommended settings directly without going through every step:
 
-![Étape 1 : Choix du profil](docs/screenshots/01-profil.png)
+![Step 1: profile choice and express mode](docs/screenshots/catalogue/01-assistant-profil-et-mode-express.png)
 
 **The entity structure, with a live preview**: single-site, multi-site or MSP: the tree is built on the left, the preview on the right updates with every change, before anything is saved:
 
-![Étape 2 : Structure des entités](docs/screenshots/02-entites.png)
+![Step 2: entity structure with live preview](docs/screenshots/catalogue/02-structure-des-entites-apercu.png)
 
 All other screenshots (all 20 steps in detail) are in the [tutorial](docs/TUTORIAL.md).
 
