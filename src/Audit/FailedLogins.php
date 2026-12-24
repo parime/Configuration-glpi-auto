@@ -170,7 +170,8 @@ final class FailedLogins
     {
         global $GLPI_CACHE;
 
-        $key = self::CACHE_KEY . '_' . md5(defined('GLPI_VERSION') ? (string) GLPI_VERSION : '');
+        // Une clé par version de GLPI (les traductions du cœur changent avec elle).
+        $key = self::CACHE_KEY . '_' . preg_replace('/\W/', '_', defined('GLPI_VERSION') ? (string) GLPI_VERSION : 'glpi');
         $cached = $GLPI_CACHE->get($key);
         if (is_array($cached) && $cached !== []) {
             return array_values(array_map('strval', $cached));

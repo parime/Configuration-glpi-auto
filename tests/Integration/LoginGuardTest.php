@@ -17,13 +17,19 @@
 
 namespace GlpiPlugin\Configurationglpiauto\Tests\Integration;
 
+use CronTask;
 use GlpiPlugin\Configurationglpiauto\Config;
+use GlpiPlugin\Configurationglpiauto\ConfigHistory;
 use GlpiPlugin\Configurationglpiauto\ConfigSettings;
+use GlpiPlugin\Configurationglpiauto\Console\LoginGuardCommand;
 use GlpiPlugin\Configurationglpiauto\LoginGuard\LoginGuard;
+use GlpiPlugin\Configurationglpiauto\LoginGuard\LoginGuardCron;
 use GlpiPlugin\Configurationglpiauto\LoginGuard\LoginGuardPolicy;
 use PHPUnit\Framework\TestCase;
 use Profile;
 use Profile_User;
+use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Tester\CommandTester;
 use User;
 
 /**
@@ -42,9 +48,13 @@ final class LoginGuardTest extends TestCase
     private int $profileId = 0;
     private int $userId = 0;
 
+    private int $lastHistoryId = 0;
+
     protected function setUp(): void
     {
         $this->assertTrue(LoginGuard::isInstalled(), 'tables de la protection');
+        $rows = (new ConfigHistory())->find([], ['id DESC'], 1);
+        $this->lastHistoryId = $rows === [] ? 0 : (int) reset($rows)['id'];
         $config = Config::getConfig();
         foreach (array_keys(Config::getDefaults()) as $field) {
             if (str_starts_with($field, 'loginguard_')) {
@@ -69,6 +79,11 @@ final class LoginGuardTest extends TestCase
             ['value' => ['LIKE', '203.0.113.%']],
             ['value' => ['LIKE', '198.51.100.%']],
         ]]);
+        $DB->delete('glpi_events', ['service' => 'login', 'message' => ['LIKE', '%' . self::PREFIX . '%']]);
+        $DB->delete('glpi_events', ['service' => 'login', 'message' => ['LIKE', '%203.0.113.%']]);
+        foreach ((new ConfigHistory())->find(['id' => ['>', $this->lastHistoryId]]) as $row) {
+            (new ConfigHistory())->delete(['id' => $row['id']], true);
+        }
         if ($this->userId > 0) {
             (new User())->delete(['id' => $this->userId], true);
         }
@@ -210,5 +225,68 @@ final class LoginGuardTest extends TestCase
 
         ConfigSettings::save($post, []);
         $this->assertSame(1, (int) Config::getConfig()->fields['loginguard_enabled']);
+    }
+
+    public function testSettingsTabListsBlocksAndOffersUnblockAndPurge(): void
+    {
+        $settings = $this->settings();
+        for ($i = 0; $i < 3; $i++) {
+            LoginGuard::recordAttempt($settings, LoginGuardPolicy::KIND_LOGIN, self::PREFIX . '.onglet', '203.0.113.80', time() + $i);
+        }
+
+        $view = ConfigSettings::view(ConfigSettings::TAB_LOGIN);
+        $this->assertSame(ConfigSettings::TAB_LOGIN, $view['tab']);
+        $this->assertIsArray($view['login']);
+        $values = array_column($view['login']['blocks'], 'value');
+        $this->assertContains('203.0.113.80', $values);
+        $this->assertContains(self::PREFIX . '.onglet', $values);
+        $this->assertStringContainsString(LoginGuardPolicy::KILL_SWITCH, (string) json_encode($view['login']));
+        $this->assertNull(ConfigSettings::view(ConfigSettings::TAB_GENERAL)['login']);
+
+        $id = (int) $view['login']['blocks'][0]['id'];
+        $this->assertSame(ConfigSettings::TAB_LOGIN, ConfigSettings::save(['loginguard_unblock' => $id], []));
+        $this->assertNotContains($id, array_column(LoginGuard::activeBlocks(time()), 'id'));
+        ConfigSettings::save(['loginguard_unblock' => $id], []);
+        ConfigSettings::save(['loginguard_purge' => 1], []);
+        ConfigSettings::save(['loginguard_unblock_all' => 1], []);
+        $this->assertSame([], LoginGuard::activeBlocks(time()));
+        $this->assertTrue(ConfigSettings::isSettingsPost(['loginguard_purge' => 1]));
+    }
+
+    public function testRescueCommandUnblocksAndDisables(): void
+    {
+        $settings = $this->settings();
+        for ($i = 0; $i < 3; $i++) {
+            LoginGuard::recordAttempt($settings, LoginGuardPolicy::KIND_LOGIN, self::PREFIX . '.cli', '203.0.113.81', time() + $i);
+        }
+        $config = Config::getConfig();
+        $config->update(['id' => $config->getID(), 'loginguard_enabled' => 1]);
+
+        $tester = new CommandTester(new LoginGuardCommand());
+        $tester->execute([]);
+        $this->assertSame(Command::SUCCESS, $tester->getStatusCode());
+        $this->assertStringContainsString('203.0.113.81', $tester->getDisplay());
+
+        $tester->execute(['--unblock' => '203.0.113.81']);
+        $this->assertNull(LoginGuard::activeBlock(LoginGuardPolicy::SCOPE_IP, '203.0.113.81', time()));
+        $this->assertNotNull(LoginGuard::activeBlock(LoginGuardPolicy::SCOPE_ACCOUNT, self::PREFIX . '.cli', time()));
+        $tester->execute(['--unblock' => self::PREFIX . '.absent']);
+
+        $tester->execute(['--unblock-all' => true, '--disable' => true]);
+        $this->assertSame(Command::SUCCESS, $tester->getStatusCode());
+        $this->assertSame([], LoginGuard::activeBlocks(time()));
+        $this->assertSame(0, (int) Config::getConfig()->fields['loginguard_enabled']);
+    }
+
+    public function testDailyPurgeTask(): void
+    {
+        $settings = $this->settings();
+        LoginGuard::recordAttempt($settings, LoginGuardPolicy::KIND_LOGIN, self::PREFIX . '.ancien', '203.0.113.82', time() - (LoginGuard::PURGE_DAYS + 2) * 86400);
+
+        $task = new CronTask();
+        $this->assertTrue($task->getFromDBbyName(LoginGuardCron::class, LoginGuardCron::TASK_NAME), 'tâche enregistrée à l\'installation');
+        $this->assertSame(1, LoginGuardCron::cronLoginguardpurge($task));
+        $this->assertSame(0, countElementsInTable(LoginGuard::ATTEMPTS_TABLE, ['login' => self::PREFIX . '.ancien']));
+        $this->assertArrayHasKey('description', LoginGuardCron::cronInfo(LoginGuardCron::TASK_NAME));
     }
 }

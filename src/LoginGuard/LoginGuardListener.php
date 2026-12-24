@@ -43,9 +43,11 @@ final class LoginGuardListener
     private bool $refused = false;
 
     /**
+     * Construit par register() (aussi par les tests, avec des réglages fictifs).
+     *
      * @param array{enabled: bool, threshold: int, window: int, duration: int, password_reset: bool, notify: bool, trusted: list<string>, proxies: list<string>, excluded: list<string>} $settings
      */
-    private function __construct(private readonly array $settings, private readonly string $kind)
+    public function __construct(private readonly array $settings, private readonly string $kind)
     {
     }
 

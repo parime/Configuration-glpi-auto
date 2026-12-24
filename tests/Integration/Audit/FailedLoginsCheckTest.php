@@ -23,6 +23,7 @@ use GlpiPlugin\Configurationglpiauto\Audit\AuditService;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\FailedLoginsCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\FailedLogins;
 use GlpiPlugin\Configurationglpiauto\Config;
+use GlpiPlugin\Configurationglpiauto\ConfigHistory;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -36,11 +37,18 @@ final class FailedLoginsCheckTest extends TestCase
 
     private int $enabled = 0;
 
+    private string $excluded = '';
+
+    private int $lastHistoryId = 0;
+
     protected function setUp(): void
     {
         global $DB;
 
         $this->enabled = (int) (Config::getConfig()->fields['loginguard_enabled'] ?? 0);
+        $this->excluded = (string) (Config::getConfig()->fields['loginguard_excluded'] ?? '');
+        $rows = (new ConfigHistory())->find([], ['id DESC'], 1);
+        $this->lastHistoryId = $rows === [] ? 0 : (int) reset($rows)['id'];
         $date = date('Y-m-d H:i:s', time() - 3600);
         for ($i = 0; $i < FailedLogins::ACCOUNT_THRESHOLD + 2; $i++) {
             $ip = '203.0.113.' . ($i % (FailedLogins::DISTRIBUTED_IPS + 1) + 1);
@@ -64,7 +72,10 @@ final class FailedLoginsCheckTest extends TestCase
 
         $DB->delete('glpi_events', ['service' => 'login', 'message' => ['LIKE', '%' . self::LOGIN . '%']]);
         $config = Config::getConfig();
-        $config->update(['id' => $config->getID(), 'loginguard_enabled' => $this->enabled]);
+        $config->update(['id' => $config->getID(), 'loginguard_enabled' => $this->enabled, 'loginguard_excluded' => $this->excluded]);
+        foreach ((new ConfigHistory())->find(['id' => ['>', $this->lastHistoryId]]) as $row) {
+            (new ConfigHistory())->delete(['id' => $row['id']], true);
+        }
     }
 
     public function testTheCheckIsRegisteredWithASecurityWeight(): void
@@ -102,5 +113,18 @@ final class FailedLoginsCheckTest extends TestCase
         $protection = array_filter($findings, static fn (AuditFinding $f): bool => $f->severity === AuditFinding::SEVERITY_WARNING
             && array_filter($f->links, static fn (string $url): bool => str_contains($url, 'tab=login')) !== []);
         $this->assertNotEmpty($protection);
+    }
+
+    public function testEnabledProtectionWithoutRescueAccountIsReported(): void
+    {
+        $config = Config::getConfig();
+        $config->update(['id' => $config->getID(), 'loginguard_enabled' => 1, 'loginguard_excluded' => 'cgafictif579.inexistant']);
+
+        $findings = (new FailedLoginsCheck())->analyze();
+        $protection = array_filter($findings, static fn (AuditFinding $f): bool => $f->severity === AuditFinding::SEVERITY_WARNING
+            && array_filter($f->links, static fn (string $url): bool => str_contains($url, 'tab=login')) !== []);
+
+        // Protection activée : seul le constat « aucun compte de secours » renvoie vers l'onglet.
+        $this->assertCount(1, $protection);
     }
 }
