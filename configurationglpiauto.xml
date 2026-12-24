@@ -41,11 +41,12 @@ Compatible GLPI 11 et 12, PHP 8.2 et plus.
 
 **Avec nos autres plugins**
 
-- AssetSign : déclencheurs de fiches de remise et de restitution reliés aux statuts créés.
+- AssetSign : déclencheurs de fiches de remise et de restitution reliés aux statuts créés, nom de l’entreprise et lien de la charte renseignés, catégories et gabarits d’arrivée et de départ repris.
 - Inventaire Docker : connexions Portainer, WUD, Harbor et Kubernetes déclarées et testées.
-- GRC Manager : revues périodiques, catalogue de risques et groupe RSSI préparés.
+- GRC Manager : revues périodiques, catalogue de risques et groupe RSSI préparés, catégories « Sécurité SI » reprises pour les incidents de sécurité.
+- FinOps : les coûts du cloud et de la virtualisation rattachés aux actifs de GLPI.
 
-Logiciel libre (GPL), auto-hébergé. Interface en 7 langues. Le plugin ne modifie jamais un réglage existant sans que vous l’ayez choisi.
+Le plugin ne modifie jamais un réglage existant sans que vous l’ayez choisi.
             </fr>
             <en>
 A fresh GLPI installation is a blank page: no entities, no calendar, no SLAs, no categories, no forms. Configuration GLPI Auto asks you questions about your organization and builds the matching configuration. Nothing is created in GLPI before you confirm the final summary.
@@ -78,11 +79,12 @@ Compatible with GLPI 11 and 12, PHP 8.2 and later.
 
 **With our other plugins**
 
-- AssetSign: handover and return form triggers linked to the created statuses.
+- AssetSign: handover and return form triggers linked to the created statuses, company name and charter link filled in, arrival and departure categories and templates reused.
 - Docker Inventory: Portainer, WUD, Harbor and Kubernetes connections declared and tested.
-- GRC Manager: periodic reviews, risk catalogue and CISO group prepared.
+- GRC Manager: periodic reviews, risk catalogue and CISO group prepared, “IT security” categories reused for security incidents.
+- FinOps: cloud and virtualisation costs tied to GLPI assets.
 
-Free software (GPL), self-hosted. Interface in 7 languages. The plugin never changes an existing setting unless you chose to.
+The plugin never changes an existing setting unless you chose to.
             </en>
         </long>
     </description>

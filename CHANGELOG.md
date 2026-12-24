@@ -9,8 +9,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **CI : une PR de documentation seule ne lance plus les jobs lourds** (glpi-plugin-security
+  v1.15.6). README et autres `.md` de la racine, `.md` et captures de `docs/`, fragments de
+  CHANGELOG, formulaires d'issue et fiche du catalogue : installations dans un vrai GLPI, PHPUnit,
+  parcours des pages, mise à jour et tests d'intégration sont sautés (« skipped », accepté pour un
+  contrôle exigé). Tout autre fichier, même inconnu, lance tout ; push, nuit et lancement manuel
+  aussi. Les contrôles légers (charte, fiche du catalogue par xmllint, archive, secrets, Semgrep,
+  CodeQL) et l'analyse SonarQube Cloud tournent toujours. « Quality Gate » échoue désormais si un
+  job attendu échoue ou est annulé : avant, il était sauté, ce que GitHub compte comme réussi.
+
 ### Documentation
 
+- **Fiche du catalogue : section « Avec nos autres plugins » complétée** (`configurationglpiauto.xml`).
+  Elle cite aussi ce que l'assistant renseigne dans AssetSign (nom de l'entreprise, lien de la
+  charte, catégories et gabarits d'arrivée et de départ repris), les catégories « Sécurité SI »
+  reprises par GRC Manager pour ses incidents, et FinOps en complément. La phrase « Logiciel libre
+  (GPL), auto-hébergé. Interface en 7 langues. » est retirée : elle n'apprenait rien.
 - **Présentation du plugin revue** (catalogue des plugins GLPI et README). La description longue
   du catalogue s'affichait en bloc de code à police fixe (lignes indentées lues comme du code par
   le rendu Markdown), avec des apostrophes visibles en `&#039;` : elle est réécrite sans
@@ -26,7 +42,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   services, récapitulatif avant création, note de durcissement de l'audit avec la comparaison de
   deux audits, constats avec correction en un clic. Les deux captures du README suivent. Les
   captures du tutoriel restent en place.
+- **Badge de traduction retiré des README** : le badge Weblate s'affichait cassé en tête de
+  `README.md` et `README.en.md`. Il quitte la ligne des badges et la section des traductions, qui
+  garde son lien texte vers Hosted Weblate.
 - **Catalogue des plugins** : `configurationglpiauto.xml` déclare les huit nouvelles captures.
+
+### Security
+
+- **Contrôles de sécurité communs v1.15.5** (parime/glpi-plugin-security#80) : le badge Weblate
+  sort du jeu commun de badges du README et donne un avertissement s'il revient.
 
 ## [1.42.3] - 2026-12-23
 
