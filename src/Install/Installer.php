@@ -218,6 +218,7 @@ final class Installer
                 `audit_eol_offline` tinyint NOT NULL DEFAULT 0,
                 `audit_eol_days` int NOT NULL DEFAULT 180,
                 `audit_eol_mapping` text,
+                `audit_versions_gap` int NOT NULL DEFAULT 3,
                 `audit_drift_objects` text,
                 `kb_categories_enabled` tinyint NOT NULL DEFAULT 0,
                 `kb_faq_enabled` tinyint NOT NULL DEFAULT 0,
@@ -416,6 +417,8 @@ final class Installer
             $migration->addField(self::CONFIGS_TABLE, 'audit_eol_offline', 'bool', ['value' => 0]);
             $migration->addField(self::CONFIGS_TABLE, 'audit_eol_days', 'integer', ['value' => 180]);
             $migration->addField(self::CONFIGS_TABLE, 'audit_eol_mapping', 'text');
+            // #582 : écart (en versions publiées) qui rend critique le retard de GLPI ou d'un plugin, 0 = contrôle désactivé.
+            $migration->addField(self::CONFIGS_TABLE, 'audit_versions_gap', 'integer', ['value' => 3]);
             // #468 : familles comparées au dernier Blueprint appliqué (vide = toutes).
             $migration->addField(self::CONFIGS_TABLE, 'audit_drift_objects', 'text');
             $migration->addField(self::CONFIGS_TABLE, 'kb_categories_enabled', 'bool', ['value' => 0]);

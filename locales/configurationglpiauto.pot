@@ -8740,7 +8740,6 @@ msgstr ""
 msgid "Type de modification"
 msgstr ""
 
-
 #: src/Console/AbstractCgaCommand.php:41
 msgid "Le plugin Configuration GLPI Auto n'est pas activé."
 msgstr ""
@@ -8856,3 +8855,240 @@ msgstr ""
 msgid "Blueprint exporté dans %1$s (%2$d champs)."
 msgstr ""
 
+#: templates/config.html.twig
+msgid ""
+"GLPI ou un plugin en retard d'au moins (versions publiées), constat critique"
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"D'après la vérification native de GLPI et sa place de marché : aucun appel "
+"réseau propre au plugin, aucune mise à jour lancée."
+msgstr ""
+
+#: src/Audit/AuditControlCatalog.php:98
+msgid "Versions de GLPI et des plugins"
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:73
+msgid "Mises à jour"
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:111
+#, php-format
+msgid "GLPI %1$s est installé, la version %2$s est disponible"
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:114
+#, php-format
+msgid ""
+"D'après la dernière vérification native de GLPI, au moins %d version a été "
+"publiée depuis la version installée. Les nouvelles versions corrigent "
+"souvent des failles de sécurité."
+msgid_plural ""
+"D'après la dernière vérification native de GLPI, au moins %d versions ont "
+"été publiées depuis la version installée. Les nouvelles versions corrigent "
+"souvent des failles de sécurité."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:121
+msgid ""
+"Sauvegardez la base de données et les fichiers de GLPI avant tout, puis "
+"suivez la documentation de mise à jour de GLPI. Ce plugin ne lance aucune "
+"mise à jour."
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:122
+msgid "Documentation de mise à jour de GLPI"
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:153
+msgid "La vérification des nouvelles versions de GLPI est introuvable"
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:154
+msgid "La vérification des nouvelles versions de GLPI est désactivée"
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:155
+msgid "La vérification des nouvelles versions de GLPI n'a jamais tourné"
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:156
+msgid "La vérification des nouvelles versions de GLPI ne tourne plus"
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:157
+msgid "La dernière vérification des nouvelles versions de GLPI a échoué"
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:160
+msgid ""
+"Les actions automatiques ne semblent plus s'exécuter : vérifiez la tâche "
+"planifiée du serveur (cron) ou le mode d'exécution de l'action "
+"« checkupdate » dans Configuration > Actions automatiques."
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:161
+msgid ""
+"Vérifiez que le serveur GLPI peut joindre Internet, et le proxy dans "
+"Configuration > Générale > Proxy, puis relancez l'action « checkupdate » "
+"depuis Configuration > Actions automatiques."
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:162
+msgid ""
+"Activez l'action automatique « checkupdate » dans Configuration > Actions "
+"automatiques : GLPI vérifie alors lui-même chaque semaine si une nouvelle "
+"version est publiée."
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:168
+msgid ""
+"Sans cette vérification native de GLPI, l'audit ne peut pas savoir si la "
+"version installée est en retard, ni signaler une version qui corrige des "
+"failles."
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:170
+msgid "Action automatique « checkupdate »"
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:220
+msgid ""
+"Versions des plugins non vérifiées : place de marché de GLPI non configurée"
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:221
+msgid ""
+"La place de marché native de GLPI connaît la dernière version de chaque "
+"plugin, mais elle demande une clé d'enregistrement GLPI Network. Sans elle, "
+"l'audit ne peut pas comparer les versions des plugins."
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:222
+msgid ""
+"Si votre organisation le souhaite, enregistrez la clé dans Configuration > "
+"Générale > GLPI Network. Sinon, comparez vous-même les versions sur la page "
+"des plugins."
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:223
+#: src/Audit/Checks/SoftwareVersionsCheck.php:231
+#: src/Audit/Checks/SoftwareVersionsCheck.php:268
+#: src/Audit/Checks/SoftwareVersionsCheck.php:295
+msgid "Page des plugins"
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:228
+msgid ""
+"Versions des plugins non vérifiées : la place de marché n'a pas encore "
+"récupéré son catalogue"
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:229
+msgid ""
+"La place de marché de GLPI est configurée mais aucune version disponible "
+"n'est encore connue pour les plugins installés."
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:230
+msgid ""
+"Vérifiez que l'action automatique « checkAllUpdates » est active dans "
+"Configuration > Actions automatiques, ou ouvrez l'onglet Place de marché de "
+"la page des plugins."
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:242
+#, php-format
+msgid "%1$s (installé : %2$s, disponible : %3$s)"
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:260
+#, php-format
+msgid ""
+"Retard d'au moins %1$d versions publiées, d'après la place de marché de "
+"GLPI : %2$s."
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:261
+#, php-format
+msgid "D'après la place de marché de GLPI : %s."
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:265
+#, php-format
+msgid "%d plugin a une version plus récente"
+msgid_plural "%d plugins ont une version plus récente"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:267
+msgid ""
+"Sauvegardez la base de données avant tout, puis mettez à jour depuis la page "
+"des plugins (onglet Place de marché) en lisant les notes de version de "
+"chaque plugin. Ce plugin ne lance aucune mise à jour."
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:299
+#, php-format
+msgid "%d plugin n'est pas prévu pour cette version de GLPI"
+msgid_plural "%d plugins ne sont pas prévus pour cette version de GLPI"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:300
+#, php-format
+msgid ""
+"Ces plugins déclarent ne pas fonctionner avec la version installée de GLPI "
+"(%1$s) : %2$s. Un plugin qui n'est plus maintenu ne reçoit plus de correctif "
+"de sécurité."
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:301
+msgid ""
+"Cherchez une version compatible sur la page des plugins ; à défaut, "
+"désinstallez le plugin s'il n'est plus utilisé, après une sauvegarde de la "
+"base."
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:308
+#, php-format
+msgid "%d plugin attend la fin de sa mise à jour"
+msgid_plural "%d plugins attendent la fin de leur mise à jour"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:309
+#, php-format
+msgid ""
+"Les fichiers de ces plugins ont été remplacés par une nouvelle version, mais "
+"leur mise à jour n'a pas été lancée dans GLPI : ils restent désactivés (%s)."
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:310
+msgid ""
+"Sauvegardez la base de données, puis cliquez sur « Mettre à jour » puis "
+"« Activer » pour chacun sur la page des plugins."
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:317
+#, php-format
+msgid "%d plugin installé mais désactivé"
+msgid_plural "%d plugins installés mais désactivés"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:318
+#, php-format
+msgid ""
+"Leurs fichiers et leurs données restent sur le serveur sans être utilisés : "
+"%s."
+msgstr ""
+
+#: src/Audit/Checks/SoftwareVersionsCheck.php:319
+msgid ""
+"Réactivez les plugins utiles et désinstallez les autres depuis la page des "
+"plugins, après une sauvegarde de la base."
+msgstr ""

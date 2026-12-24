@@ -95,6 +95,12 @@
                <label class="form-label" for="cga-warranty-days"><i class="ti ti-shield-check me-1"></i>{{ __('Garanties qui expirent dans (jours)', 'configurationglpiauto') }}</label>
                <input type="number" min="0" max="3650" class="form-control" name="audit_warranty_days" id="cga-warranty-days" value="{{ park.warranty_days }}" {{ disabled }}>
             </div>
+            {# Issue #582 : écart de versions qui rend critique le retard de GLPI ou d'un plugin. #}
+            <div class="col-md-5">
+               <label class="form-label" for="cga-versions-gap"><i class="ti ti-refresh-alert me-1"></i>{{ __('GLPI ou un plugin en retard d\'au moins (versions publiées), constat critique', 'configurationglpiauto') }}</label>
+               <input type="number" min="0" max="100" class="form-control" name="audit_versions_gap" id="cga-versions-gap" value="{{ park.versions_gap }}" aria-describedby="cga-versions-gap-help" {{ disabled }}>
+               <div class="form-text" id="cga-versions-gap-help">{{ __('D\'après la vérification native de GLPI et sa place de marché : aucun appel réseau propre au plugin, aucune mise à jour lancée.', 'configurationglpiauto') }}</div>
+            </div>
             {% if can_edit %}
                <div class="col-md-2">
                   <button type="submit" name="save_park" value="1" class="btn btn-primary w-100"><i class="ti ti-device-floppy me-1"></i>{{ __('Enregistrer', 'configurationglpiauto') }}</button>

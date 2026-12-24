@@ -200,6 +200,18 @@ récupéré sur un autre poste.
 « Créer les tickets » ouvre un ticket lié au matériel concerné ; rien n'est modifié sur le
 matériel.
 
+**Versions de GLPI et des plugins** : l'audit compare la version de GLPI installée à celle qu'a
+trouvée la vérification native de GLPI (action automatique « checkupdate », désactivée par défaut
+dans GLPI) et signale cette action quand elle est désactivée, n'a jamais tourné, ne tourne plus ou
+a échoué. Pour les plugins, il lit la dernière version connue de la place de marché de GLPI, quand
+une clé GLPI Network est enregistrée, et signale aussi les plugins installés mais désactivés, ceux
+dont la mise à jour n'est pas terminée et ceux qui déclarent ne pas fonctionner avec la version de
+GLPI en place. Le plugin ne fait aucun appel réseau propre et ne lance aucune mise à jour : chaque
+constat renvoie vers la page des plugins ou la documentation de mise à jour de GLPI, avec le
+rappel de sauvegarder la base avant. Le retard devient critique à partir de 3 versions publiées
+(réglage « GLPI ou un plugin en retard d'au moins », onglet « Audit » des réglages du plugin ;
+0 désactive le contrôle).
+
 ![Étape 14 : Réglages généraux GLPI](screenshots/14-reglages-generaux.png)
 
 ### Étape 15 : Général & Outils
@@ -516,6 +528,17 @@ in-service hardware that is out of support or will be within the chosen delay (1
 default). Without Internet access, tick offline mode and import, in the same settings tab, a
 product's JSON file fetched on another computer. "Create tickets" opens a ticket linked to the hardware concerned; nothing is
 changed on the hardware.
+
+**GLPI and plugin versions**: the audit compares the installed GLPI version with the one found by
+GLPI's native check ("checkupdate" automatic action, disabled by default in GLPI) and reports that
+action when it is disabled, has never run, no longer runs or failed. For plugins, it reads the
+latest version known to the GLPI marketplace, when a GLPI Network key is saved, and also reports
+plugins installed but disabled, those whose update is not completed and those that state they do
+not work with the installed GLPI version. The plugin makes no network call of its own and never
+starts an update: each finding links to the plugins page or the GLPI update documentation, with a
+reminder to back up the database first. Being behind becomes critical from 3 published versions
+("GLPI or a plugin behind by at least" setting, "Audit" tab of the plugin settings; 0 disables
+the check).
 
 ![Étape 14 : Réglages généraux GLPI](screenshots/14-reglages-generaux.png)
 

@@ -8936,6 +8936,133 @@ msgstr "%1$d Befund(e): %2$d kritisch, %3$d Warnung(en), %4$d Information(en)."
 msgid "Aucun champ sélectionné : rien n'a été restauré."
 msgstr "Kein Feld ausgewählt: Es wurde nichts wiederhergestellt."
 
+msgid "GLPI ou un plugin en retard d'au moins (versions publiées), constat critique"
+msgstr "GLPI oder ein Plugin mindestens (veröffentlichte Versionen) im Rückstand: kritischer Befund"
+
+msgid "D'après la vérification native de GLPI et sa place de marché : aucun appel réseau propre au plugin, aucune mise à jour lancée."
+msgstr "Laut der integrierten Versionsprüfung von GLPI und seinem Marketplace: Das Plugin führt keinen eigenen Netzwerkaufruf aus und startet nie ein Update."
+
+msgid "Versions de GLPI et des plugins"
+msgstr "Versionen von GLPI und den Plugins"
+
+msgid "Mises à jour"
+msgstr "Updates"
+
+msgid "GLPI %1$s est installé, la version %2$s est disponible"
+msgstr "GLPI %1$s ist installiert, Version %2$s ist verfügbar"
+
+msgid "D'après la dernière vérification native de GLPI, au moins %d version a été publiée depuis la version installée. Les nouvelles versions corrigent souvent des failles de sécurité."
+msgid_plural "D'après la dernière vérification native de GLPI, au moins %d versions ont été publiées depuis la version installée. Les nouvelles versions corrigent souvent des failles de sécurité."
+msgstr[0] "Laut der letzten integrierten Prüfung von GLPI wurde seit der installierten Version mindestens %d Version veröffentlicht. Neue Versionen beheben oft Sicherheitslücken."
+msgstr[1] "Laut der letzten integrierten Prüfung von GLPI wurden seit der installierten Version mindestens %d Versionen veröffentlicht. Neue Versionen beheben oft Sicherheitslücken."
+
+msgid "Sauvegardez la base de données et les fichiers de GLPI avant tout, puis suivez la documentation de mise à jour de GLPI. Ce plugin ne lance aucune mise à jour."
+msgstr "Sichern Sie zuerst die Datenbank und die Dateien von GLPI und folgen Sie dann der Update-Dokumentation von GLPI. Dieses Plugin startet nie ein Update."
+
+msgid "Documentation de mise à jour de GLPI"
+msgstr "Update-Dokumentation von GLPI"
+
+msgid "La vérification des nouvelles versions de GLPI est introuvable"
+msgstr "Die Prüfung auf neue GLPI-Versionen ist nicht auffindbar"
+
+msgid "La vérification des nouvelles versions de GLPI est désactivée"
+msgstr "Die Prüfung auf neue GLPI-Versionen ist deaktiviert"
+
+msgid "La vérification des nouvelles versions de GLPI n'a jamais tourné"
+msgstr "Die Prüfung auf neue GLPI-Versionen wurde noch nie ausgeführt"
+
+msgid "La vérification des nouvelles versions de GLPI ne tourne plus"
+msgstr "Die Prüfung auf neue GLPI-Versionen läuft nicht mehr"
+
+msgid "La dernière vérification des nouvelles versions de GLPI a échoué"
+msgstr "Die letzte Prüfung auf neue GLPI-Versionen ist fehlgeschlagen"
+
+msgid "Les actions automatiques ne semblent plus s'exécuter : vérifiez la tâche planifiée du serveur (cron) ou le mode d'exécution de l'action « checkupdate » dans Configuration > Actions automatiques."
+msgstr "Die automatischen Aktionen scheinen nicht mehr ausgeführt zu werden: Prüfen Sie die geplante Aufgabe des Servers (cron) oder den Ausführungsmodus der Aktion „checkupdate“ unter Einstellungen > Automatische Aktionen."
+
+msgid "Vérifiez que le serveur GLPI peut joindre Internet, et le proxy dans Configuration > Générale > Proxy, puis relancez l'action « checkupdate » depuis Configuration > Actions automatiques."
+msgstr "Prüfen Sie, ob der GLPI-Server das Internet erreicht, und den Proxy unter Einstellungen > Allgemein > Proxy, und starten Sie dann die Aktion „checkupdate“ unter Einstellungen > Automatische Aktionen erneut."
+
+msgid "Activez l'action automatique « checkupdate » dans Configuration > Actions automatiques : GLPI vérifie alors lui-même chaque semaine si une nouvelle version est publiée."
+msgstr "Aktivieren Sie die automatische Aktion „checkupdate“ unter Einstellungen > Automatische Aktionen: GLPI prüft dann selbst jede Woche, ob eine neue Version veröffentlicht wurde."
+
+msgid "Sans cette vérification native de GLPI, l'audit ne peut pas savoir si la version installée est en retard, ni signaler une version qui corrige des failles."
+msgstr "Ohne diese integrierte Prüfung von GLPI kann das Audit weder erkennen, ob die installierte Version veraltet ist, noch eine Version melden, die Sicherheitslücken behebt."
+
+msgid "Action automatique « checkupdate »"
+msgstr "Automatische Aktion „checkupdate“"
+
+msgid "Versions des plugins non vérifiées : place de marché de GLPI non configurée"
+msgstr "Plugin-Versionen nicht geprüft: GLPI-Marketplace nicht eingerichtet"
+
+msgid "La place de marché native de GLPI connaît la dernière version de chaque plugin, mais elle demande une clé d'enregistrement GLPI Network. Sans elle, l'audit ne peut pas comparer les versions des plugins."
+msgstr "Der integrierte Marketplace von GLPI kennt die neueste Version jedes Plugins, benötigt aber einen GLPI-Network-Registrierungsschlüssel. Ohne ihn kann das Audit die Plugin-Versionen nicht vergleichen."
+
+msgid "Si votre organisation le souhaite, enregistrez la clé dans Configuration > Générale > GLPI Network. Sinon, comparez vous-même les versions sur la page des plugins."
+msgstr "Wenn Ihre Organisation es wünscht, hinterlegen Sie den Schlüssel unter Einstellungen > Allgemein > GLPI Network. Andernfalls vergleichen Sie die Versionen selbst auf der Plugin-Seite."
+
+msgid "Page des plugins"
+msgstr "Plugin-Seite"
+
+msgid "Versions des plugins non vérifiées : la place de marché n'a pas encore récupéré son catalogue"
+msgstr "Plugin-Versionen nicht geprüft: Der Marketplace hat seinen Katalog noch nicht abgerufen"
+
+msgid "La place de marché de GLPI est configurée mais aucune version disponible n'est encore connue pour les plugins installés."
+msgstr "Der GLPI-Marketplace ist eingerichtet, aber für die installierten Plugins ist noch keine verfügbare Version bekannt."
+
+msgid "Vérifiez que l'action automatique « checkAllUpdates » est active dans Configuration > Actions automatiques, ou ouvrez l'onglet Place de marché de la page des plugins."
+msgstr "Prüfen Sie, ob die automatische Aktion „checkAllUpdates“ unter Einstellungen > Automatische Aktionen aktiv ist, oder öffnen Sie den Reiter Marketplace der Plugin-Seite."
+
+msgid "%1$s (installé : %2$s, disponible : %3$s)"
+msgstr "%1$s (installiert: %2$s, verfügbar: %3$s)"
+
+msgid "Retard d'au moins %1$d versions publiées, d'après la place de marché de GLPI : %2$s."
+msgstr "Mindestens %1$d veröffentlichte Versionen im Rückstand, laut GLPI-Marketplace: %2$s."
+
+msgid "D'après la place de marché de GLPI : %s."
+msgstr "Laut GLPI-Marketplace: %s."
+
+msgid "%d plugin a une version plus récente"
+msgid_plural "%d plugins ont une version plus récente"
+msgstr[0] "%d Plugin hat eine neuere Version"
+msgstr[1] "%d Plugins haben eine neuere Version"
+
+msgid "Sauvegardez la base de données avant tout, puis mettez à jour depuis la page des plugins (onglet Place de marché) en lisant les notes de version de chaque plugin. Ce plugin ne lance aucune mise à jour."
+msgstr "Sichern Sie zuerst die Datenbank und aktualisieren Sie dann über die Plugin-Seite (Reiter Marketplace), nachdem Sie die Versionshinweise jedes Plugins gelesen haben. Dieses Plugin startet nie ein Update."
+
+msgid "%d plugin n'est pas prévu pour cette version de GLPI"
+msgid_plural "%d plugins ne sont pas prévus pour cette version de GLPI"
+msgstr[0] "%d Plugin ist nicht für diese GLPI-Version vorgesehen"
+msgstr[1] "%d Plugins sind nicht für diese GLPI-Version vorgesehen"
+
+msgid "Ces plugins déclarent ne pas fonctionner avec la version installée de GLPI (%1$s) : %2$s. Un plugin qui n'est plus maintenu ne reçoit plus de correctif de sécurité."
+msgstr "Diese Plugins geben an, nicht mit der installierten GLPI-Version (%1$s) zu funktionieren: %2$s. Ein nicht mehr gepflegtes Plugin erhält keine Sicherheitskorrekturen mehr."
+
+msgid "Cherchez une version compatible sur la page des plugins ; à défaut, désinstallez le plugin s'il n'est plus utilisé, après une sauvegarde de la base."
+msgstr "Suchen Sie auf der Plugin-Seite nach einer kompatiblen Version; andernfalls deinstallieren Sie das Plugin, wenn es nicht mehr genutzt wird, nach einer Sicherung der Datenbank."
+
+msgid "%d plugin attend la fin de sa mise à jour"
+msgid_plural "%d plugins attendent la fin de leur mise à jour"
+msgstr[0] "%d Plugin wartet auf den Abschluss seines Updates"
+msgstr[1] "%d Plugins warten auf den Abschluss ihres Updates"
+
+msgid "Les fichiers de ces plugins ont été remplacés par une nouvelle version, mais leur mise à jour n'a pas été lancée dans GLPI : ils restent désactivés (%s)."
+msgstr "Die Dateien dieser Plugins wurden durch eine neue Version ersetzt, aber ihr Update wurde in GLPI nicht gestartet: Sie bleiben deaktiviert (%s)."
+
+msgid "Sauvegardez la base de données, puis cliquez sur « Mettre à jour » puis « Activer » pour chacun sur la page des plugins."
+msgstr "Sichern Sie die Datenbank und klicken Sie dann auf der Plugin-Seite für jedes Plugin auf „Aktualisieren“ und anschließend auf „Aktivieren“."
+
+msgid "%d plugin installé mais désactivé"
+msgid_plural "%d plugins installés mais désactivés"
+msgstr[0] "%d Plugin installiert, aber deaktiviert"
+msgstr[1] "%d Plugins installiert, aber deaktiviert"
+
+msgid "Leurs fichiers et leurs données restent sur le serveur sans être utilisés : %s."
+msgstr "Ihre Dateien und Daten bleiben ungenutzt auf dem Server: %s."
+
+msgid "Réactivez les plugins utiles et désinstallez les autres depuis la page des plugins, après une sauvegarde de la base."
+msgstr "Aktivieren Sie die benötigten Plugins wieder und deinstallieren Sie die anderen über die Plugin-Seite, nach einer Sicherung der Datenbank."
+
 #~ msgid "Blueprint appliqué. Vérifiez chaque étape avant de valider."
 #~ msgstr ""
 #~ "Blueprint angewendet. Überprüfen Sie jeden Schritt vor der Bestätigung."

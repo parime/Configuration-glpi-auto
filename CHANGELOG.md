@@ -9,6 +9,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Audit : contrôle « Versions de GLPI et des plugins »** (#582). La version de GLPI installée est
+  comparée à celle trouvée par la vérification native du cœur (action automatique « checkupdate »,
+  valeur enregistrée par GLPI), et cette action est signalée quand elle est désactivée, n'a jamais
+  tourné, ne tourne plus ou a échoué. Les plugins sont comparés à la dernière version connue de la
+  place de marché native (colonne remplie par GLPI), quand une clé GLPI Network est enregistrée ;
+  sont aussi signalés les plugins installés mais désactivés, ceux dont la mise à jour n'est pas
+  terminée et ceux qui déclarent ne pas fonctionner avec la version de GLPI en place. Constat
+  critique à partir d'un retard de 3 versions publiées (réglage de l'onglet « Audit », 0 désactive
+  le contrôle) ; aucune version de sécurité n'est supposée, faute d'information locale. Aucun appel
+  réseau propre au plugin, aucune mise à jour lancée, aucune correction en un clic : chaque constat
+  renvoie vers la page des plugins ou la documentation de mise à jour, avec le rappel de sauvegarder
+  la base. Le contrôle compte dans la note de durcissement (poids sécurité) et figure dans le
+  rapport périodique, l'historique, la comparaison des audits et la sortie JSON de la commande
+  d'audit, comme les autres.
+
 ### Changed
 
 - **CI : une PR de documentation seule ne lance plus les jobs lourds** (glpi-plugin-security
