@@ -9381,6 +9381,152 @@ msgid_plural "Trop d'essais successifs : réessayez dans %d minutes, ou demandez
 msgstr[0] "Troppi tentativi consecutivi: riprovate tra %d minuto, oppure chiedete al vostro amministratore di sbloccare l'accesso."
 msgstr[1] "Troppi tentativi consecutivi: riprovate tra %d minuti, oppure chiedete al vostro amministratore di sbloccare l'accesso."
 
+msgid "Production"
+msgstr "Produzione"
+
+msgid "Préproduction"
+msgstr "Preproduzione"
+
+msgid "Recette"
+msgstr "Collaudo"
+
+msgid "Développement"
+msgstr "Sviluppo"
+
+msgid "Autre (libellé libre)"
+msgstr "Altro (etichetta libera)"
+
+msgid "Ceci n'est pas la production : les tickets et les réglages saisis ici ne sont pas ceux de l'équipe."
+msgstr "Questa non è la produzione: i ticket e le impostazioni inseriti qui non sono quelli reali del team."
+
+msgid "Environnement de l'instance"
+msgstr "Ambiente dell'istanza"
+
+#, php-format
+msgid "Instance « %s » : les notifications par courriel sont actives"
+msgstr "Istanza «%s»: le notifiche e-mail sono attive"
+
+msgid "Sur une copie de la production, de vrais messages peuvent partir vers de vrais utilisateurs (nouveau ticket, réponse, rappel)."
+msgstr "Su una copia della produzione, messaggi reali possono partire verso utenti reali (nuovo ticket, risposta, promemoria)."
+
+msgid "Désactivez les notifications par courriel dans Configuration > Notifications, ou dirigez l'envoi vers une boîte de test."
+msgstr "Disattivate le notifiche e-mail in Configurazione > Notifiche, oppure inviatele a una casella di prova."
+
+#, php-format
+msgid "Instance « %1$s » : %2$d collecteur(s) de courriels actif(s)"
+msgstr "Istanza «%1$s»: %2$d raccoglitore/i di posta attivo/i"
+
+msgid "Un collecteur relève la boîte de messagerie, et supprime souvent les messages relevés : sur une copie de la production, il prend les demandes destinées à la production."
+msgstr "Un raccoglitore legge la casella e spesso cancella i messaggi letti: su una copia della produzione, prende le richieste destinate alla produzione."
+
+msgid "Désactivez ces collecteurs, ou faites-les pointer vers une boîte de test."
+msgstr "Disattivate questi raccoglitori, oppure puntateli a una casella di prova."
+
+#, php-format
+msgid "Instance « %1$s » : %2$d action(s) automatique(s) qui envoient vers l'extérieur"
+msgstr "Istanza «%1$s»: %2$d azione/i automatica/he che inviano all'esterno"
+
+#, php-format
+msgid "Actions automatiques actives : %s. Elles envoient des courriels, des webhooks ou des statistiques depuis cette instance."
+msgstr "Azioni automatiche attive: %s. Inviano e-mail, webhook o statistiche da questa istanza."
+
+msgid "Désactivez celles qui ne servent pas aux essais dans Configuration > Actions automatiques."
+msgstr "Disattivate quelle che non servono ai test in Configurazione > Azioni automatiche."
+
+#, php-format
+msgid "Instance « %s » : l'adresse de l'application est celle de la production"
+msgstr "Istanza «%s»: l'URL dell'applicazione è quello della produzione"
+
+#, php-format
+msgid "L'adresse de l'application (%s) est celle déclarée pour la production : les liens des messages et des documents ouvrent la production."
+msgstr "L'URL dell'applicazione (%s) è quello dichiarato per la produzione: i link di messaggi e documenti aprono la produzione."
+
+msgid "Corrigez l'adresse de l'application dans Configuration > Générale, ou l'adresse de production dans l'onglet Environnement de la page du plugin."
+msgstr "Correggete l'URL dell'applicazione in Configurazione > Generale, oppure l'URL di produzione nella scheda Ambiente della pagina del plugin."
+
+msgid "Instance hors production isolée"
+msgstr "Istanza non di produzione isolata"
+
+msgid "Environnement"
+msgstr "Ambiente"
+
+msgid "Adresse de production ignorée : saisissez une adresse complète commençant par http:// ou https://."
+msgstr "URL di produzione ignorato: inserite un indirizzo completo che inizi con http:// o https://."
+
+msgid "Environnement enregistré : production, aucun bandeau n'est affiché."
+msgstr "Ambiente salvato: produzione, nessun banner visualizzato."
+
+#, php-format
+msgid "Environnement enregistré : %s. Le bandeau s'affiche à la prochaine page ouverte."
+msgstr "Ambiente salvato: %s. Il banner compare alla prossima pagina aperta."
+
+msgid "Les réglages du plugin, et seulement eux : délais des contrôles de l'audit, rapport périodique, fin de support des systèmes et du matériel, protection des connexions, environnement de l'instance."
+msgstr "Le impostazioni del plugin, e solo quelle: scadenze dei controlli dell'audit, rapporto periodico, fine supporto di sistemi e hardware, protezione degli accessi, ambiente dell'istanza."
+
+msgid "Environnement de cette instance"
+msgstr "Ambiente di questa istanza"
+
+msgid "Production : aucun bandeau"
+msgstr "Produzione: nessun banner"
+
+msgid "Hors production : bandeau affiché"
+msgstr "Non produzione: banner visualizzato"
+
+msgid "À quoi sert ce réglage ?"
+msgstr "A cosa serve questa impostazione?"
+
+msgid "Une instance de recette ou de préproduction ressemble trait pour trait à la production. Choisissez ici ce qu'est ce GLPI : hors production, un bandeau de couleur rappelle sur chaque page où l'on se trouve, et le titre de l'onglet du navigateur commence par le nom de l'environnement. Ce réglage reste propre à ce serveur : un Blueprint ne le transporte pas."
+msgstr "Un'istanza di collaudo o di preproduzione è identica alla produzione. Scegliete qui cos'è questo GLPI: fuori produzione, un banner colorato ricorda in ogni pagina dove ci si trova, e il titolo della scheda del browser inizia con il nome dell'ambiente. Questa impostazione è propria di questo server: un Blueprint non la trasporta."
+
+msgid "Cette instance est"
+msgstr "Questa istanza è"
+
+msgid "Libellé libre (choix « Autre »)"
+msgstr "Etichetta libera (scelta «Altro»)"
+
+msgid "Formation"
+msgstr "Formazione"
+
+msgid "Nom écrit dans le bandeau quand vous choisissez « Autre ». Sans libellé, « Autre (libellé libre) » est affiché."
+msgstr "Nome scritto nel banner quando scegliete «Altro». Senza etichetta, viene mostrato «Altro (etichetta libera)»."
+
+msgid "Adresse de la production"
+msgstr "URL della produzione"
+
+msgid "Facultatif. Hors production, l'audit signale une adresse de l'application identique à celle-ci : les liens des messages ouvriraient la production."
+msgstr "Facoltativo. Fuori produzione, l'audit segnala un URL dell'applicazione identico a questo: i link dei messaggi aprirebbero la produzione."
+
+msgid "Adresse de l'application de ce GLPI :"
+msgstr "URL dell'applicazione di questo GLPI:"
+
+msgid "Texte du bandeau"
+msgstr "Testo del banner"
+
+msgid "Vide : texte par défaut. Variables possibles : {environnement}, {adresse} (adresse de ce GLPI), {entite} (entité active). Le nom de l'environnement est toujours écrit au début du bandeau."
+msgstr "Vuoto: testo predefinito. Variabili possibili: {environnement}, {adresse} (URL di questo GLPI), {entite} (entità attiva); funzionano anche {environment}, {url} e {entity}. Il nome dell'ambiente è sempre scritto all'inizio del banner."
+
+msgid "Afficher aussi le bandeau sur la page de connexion"
+msgstr "Mostrare il banner anche nella pagina di accesso"
+
+msgid "Aperçu du bandeau"
+msgstr "Anteprima del banner"
+
+msgid "Cette instance est déclarée comme production : aucun bandeau n'est affiché. Choisissez un autre environnement pour voir l'aperçu."
+msgstr "Questa istanza è dichiarata come produzione: nessun banner visualizzato. Scegliete un altro ambiente per vedere l'anteprima."
+
+msgid "Couleur fixe pour chaque environnement, texte blanc très contrasté. Pour distinguer encore mieux cette instance, choisissez aussi une palette différente de celle de la production dans vos préférences GLPI."
+msgstr "Colore fisso per ogni ambiente, testo bianco ad alto contrasto. Per distinguere ancora meglio questa istanza, scegliete anche una palette diversa da quella della produzione nelle vostre preferenze GLPI."
+
+msgid "L'adresse de l'application de ce GLPI est celle de la production : corrigez-la dans Configuration > Générale."
+msgstr "L'URL dell'applicazione di questo GLPI è quello della produzione: correggetelo in Configurazione > Generale."
+
+msgid "Ouvrir la configuration générale"
+msgstr "Apri la configurazione generale"
+
+msgid "L'audit vérifie aussi ce qui, sur cette instance, agit encore à l'extérieur : notifications par courriel, collecteurs de courriels, actions automatiques."
+msgstr "L'audit verifica anche ciò che, su questa istanza, agisce ancora verso l'esterno: notifiche e-mail, raccoglitori di posta, azioni automatiche."
+
+
 msgid "Entités et sous-entités"
 msgstr "Entità e sottoentità"
 

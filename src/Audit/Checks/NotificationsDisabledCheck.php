@@ -20,6 +20,7 @@ namespace GlpiPlugin\Configurationglpiauto\Audit\Checks;
 use Config;
 use GlpiPlugin\Configurationglpiauto\Audit\AuditCheckInterface;
 use GlpiPlugin\Configurationglpiauto\Audit\AuditFinding;
+use GlpiPlugin\Configurationglpiauto\InstanceEnvironment;
 
 /**
  * `Config::getConfigurationValues('core', ['use_notifications'])` - l'interrupteur général des
@@ -43,7 +44,9 @@ final class NotificationsDisabledCheck implements AuditCheckInterface
 
     public function analyze(): array
     {
-        if ($this->isEnabled()) {
+        // Issue #581 : hors production, ne jamais conseiller d'activer les notifications (le
+        // contrôle « Instance hors production isolée » signale au contraire celles qui partent).
+        if ($this->isEnabled() || !InstanceEnvironment::isProduction(InstanceEnvironment::current())) {
             return [];
         }
 

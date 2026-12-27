@@ -24,6 +24,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   s'exportent en CSV pour correction (cellules neutralisées contre les injections de formules,
   réimportables telles quelles). Fichier de 2 Mo et 2 000 lignes au plus. Sous GLPI 12, qui remplace
   les catégories de la base de connaissances par des articles, ce type n'est pas proposé.
+- **Environnement de l'instance : bandeau hors production** (#581). Nouvel onglet « Environnement »
+  de la page du plugin : production (par défaut, aucun bandeau), préproduction, recette,
+  développement ou libellé libre. Hors production, un bandeau s'affiche en haut de chaque page,
+  interface simplifiée comprise, et au choix sur la page de connexion : couleur fixe par
+  environnement, texte blanc contrasté (7:1 au moins), nom de l'environnement toujours écrit, texte
+  réglable avec les variables `{environnement}`, `{adresse}` et `{entite}` ; le titre de l'onglet du
+  navigateur commence par le nom de l'environnement. Aperçu sur la page du plugin. Le Blueprint ne
+  transporte pas ce réglage et une restauration ne le change pas.
+- **Audit : contrôle « Instance hors production isolée »** (#581), sans objet en production :
+  notifications par courriel actives, collecteurs de courriels actifs (critique), actions
+  automatiques actives qui envoient vers l'extérieur (notifications, collecteurs, webhooks,
+  télémétrie, rapport d'audit) et adresse de l'application identique à l'adresse de production
+  indiquée (critique). Hors production, le contrôle « Notifications activées » est sans objet.
 
 ## [1.43.0] - 2026-12-25
 
