@@ -9,6 +9,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Analyse antivirus locale (ClamAV) des documents déposés** (#580), désactivée par défaut, réglée
+  dans le nouvel onglet « Antivirus » de la page du plugin. Chaque document est envoyé au démon clamd
+  (socket TCP ou Unix, commande INSTREAM, délai maximal réglable) avant que GLPI ne l'enregistre :
+  crochets `pre_item_add` et `pre_item_update` de Document, appelés par GLPI 11 et 12 avant la copie
+  du fichier depuis `files/_tmp` ou `files/_uploads`. Sont couverts le formulaire Document, les
+  pièces jointes des tickets, suivis et tâches, les pièces jointes reçues par le collecteur de
+  courriels, les formulaires et l'API. Un fichier infecté est toujours refusé, avec un message clair,
+  et retiré du dossier temporaire ; quand l'analyse est impossible (démon arrêté, délai dépassé,
+  fichier trop gros pour clamd), le document est accepté et l'incident noté, sauf si
+  l'administrateur choisit de refuser. Bouton « Tester la connexion » (version, base de signatures et
+  détection du fichier de test EICAR), journal des refus et des analyses impossibles (fichier,
+  signature, compte, élément visé ; conservé 365 jours, aussi écrit dans
+  `files/_log/configurationglpiauto-antivirus.log`), notification facultative « Document refusé par
+  l'antivirus » à l'administrateur GLPI. Aucun service en ligne : rien ne quitte le serveur.
+  Réglages rangés dans la configuration de GLPI (propres au serveur, non repris par les Blueprints).
+- **Audit : contrôle « Analyse antivirus des documents »** (#580) : analyse désactivée (information),
+  démon clamd injoignable (critique), base de signatures de plus de 7 jours (alerte), documents
+  refusés dans les 30 derniers jours. Poids sécurité dans la note de durcissement.
+
 ## [1.43.0] - 2026-12-25
 
 - Publiée dans le catalogue de la marketplace GLPI (`configurationglpiauto.xml`).
