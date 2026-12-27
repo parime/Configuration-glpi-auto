@@ -9917,3 +9917,393 @@ msgstr "El análisis antivirus de los documentos está desactivado: el registro 
 
 msgid "Le journal antivirus indique pour chacun le fichier, la signature détectée, le compte et l'élément visé."
 msgstr "El registro antivirus indica para cada uno el archivo, la firma detectada, la cuenta y el elemento afectado."
+
+#: templates/_backup_settings.html.twig
+msgid "Sauvegarde des données du plugin"
+msgstr "Copia de seguridad de los datos del plugin"
+
+#: templates/_backup_settings.html.twig
+msgid "Automatique"
+msgstr "Automática"
+
+#: templates/_backup_settings.html.twig
+msgid "Quand une sauvegarde est-elle faite ?"
+msgstr "¿Cuándo se hace una copia de seguridad?"
+
+#: templates/_backup_settings.html.twig
+msgid ""
+"Avant la désinstallation du plugin : si la sauvegarde échoue, la "
+"désinstallation est refusée et rien n'est supprimé."
+msgstr ""
+"Antes de desinstalar el plugin: si la copia falla, se rechaza la "
+"desinstalación y no se elimina nada."
+
+#: templates/_backup_settings.html.twig
+msgid ""
+"Avant chaque mise à jour du plugin : une seule copie par version, jamais "
+"remplacée par un nouvel essai après un échec. Si elle échoue, la mise à jour"
+" n'est pas lancée."
+msgstr ""
+"Antes de cada actualización del plugin: una sola copia por versión, nunca "
+"reemplazada por un nuevo intento tras un fallo. Si falla, la actualización "
+"no se ejecuta."
+
+#: templates/_backup_settings.html.twig
+msgid ""
+"À la demande, et avant chaque restauration (l'état remplacé est gardé), par "
+"les commandes ci-dessous."
+msgstr ""
+"Bajo demanda, y antes de cada restauración (se conserva el estado "
+"reemplazado), con los comandos siguientes."
+
+#: templates/_backup_settings.html.twig
+msgid "Ce que contient une sauvegarde"
+msgstr "Qué contiene una copia de seguridad"
+
+#: templates/_backup_settings.html.twig
+msgid "Contenu"
+msgstr "Contenido"
+
+#: templates/_backup_settings.html.twig
+msgid "Table"
+msgstr "Tabla"
+
+#: templates/_backup_settings.html.twig
+msgid "Lignes actuelles"
+msgstr "Filas actuales"
+
+#: templates/_backup_settings.html.twig
+msgid ""
+"Réglages du plugin rangés dans la configuration de GLPI (antivirus, arrivées"
+" et départs, catégories de sécurité, couleur des notifications)"
+msgstr ""
+"Ajustes del plugin guardados en la configuración de GLPI (antivirus, altas y"
+" bajas, categorías de seguridad, color de las notificaciones)"
+
+#: templates/_backup_settings.html.twig
+msgid "Droits des profils sur le plugin"
+msgstr "Derechos de los perfiles sobre el plugin"
+
+#: templates/_backup_settings.html.twig
+msgid ""
+"Les mots de passe et clés chiffrés par la clé de GLPI restent chiffrés dans "
+"le fichier ; un secret qui ne l'est pas n'est jamais copié."
+msgstr ""
+"Las contraseñas y claves cifradas con la clave de GLPI siguen cifradas en el"
+" archivo; un secreto que no lo está nunca se copia."
+
+#: templates/_backup_settings.html.twig
+msgid ""
+"Ne sont pas sauvegardés : les objets que l'assistant a créés dans GLPI "
+"(entités, catégories, gabarits, formulaires...), qui restent dans GLPI après"
+" la désinstallation, ni les notifications du plugin, recréées à la "
+"réinstallation."
+msgstr ""
+"No se guardan: los objetos que el asistente creó en GLPI (entidades, "
+"categorías, plantillas, formularios...), que permanecen en GLPI tras la "
+"desinstalación, ni las notificaciones del plugin, recreadas al reinstalar."
+
+#: templates/_backup_settings.html.twig
+msgid ""
+"Ces fichiers peuvent contenir des données personnelles (historique, essais "
+"de connexion, journal antivirus) : conservez-les et supprimez-les selon "
+"votre politique de conservation, comme les autres sauvegardes du serveur."
+msgstr ""
+"Estos archivos pueden contener datos personales (historial, intentos de "
+"conexión, registro antivirus): consérvelos y elimínelos según su política de"
+" conservación, como las demás copias del servidor."
+
+#: templates/_backup_settings.html.twig
+msgid "Emplacement"
+msgstr "Ubicación"
+
+#: templates/_backup_settings.html.twig
+msgid ""
+"Dossier du serveur hors de la racine web, lisible par le seul compte du "
+"serveur web. Aucune page ne permet de télécharger ces fichiers. Chacun est "
+"signé avec la clé de cette instance : un fichier modifié, tronqué ou venu "
+"d'une autre instance est refusé avant toute écriture."
+msgstr ""
+"Carpeta del servidor fuera de la raíz web, legible solo por la cuenta del "
+"servidor web. Ninguna página permite descargar estos archivos. Cada uno está"
+" firmado con la clave de esta instancia: un archivo modificado, truncado o "
+"procedente de otra instancia se rechaza antes de escribir nada."
+
+#: templates/_backup_settings.html.twig
+msgid "Sauvegardes présentes"
+msgstr "Copias de seguridad existentes"
+
+#: templates/_backup_settings.html.twig
+msgid ""
+"La liste des fichiers couvre toute l'instance : elle est réservée aux "
+"profils qui peuvent modifier la configuration de GLPI depuis l'entité "
+"racine."
+msgstr ""
+"La lista de archivos abarca toda la instancia: está reservada a los perfiles"
+" que pueden modificar la configuración de GLPI desde la entidad raíz."
+
+#: templates/_backup_settings.html.twig
+msgid ""
+"Aucune sauvegarde pour l'instant. La première sera faite à la prochaine mise"
+" à jour du plugin, ou à la demande par la commande de création."
+msgstr ""
+"Aún no hay copias. La primera se hará en la próxima actualización del "
+"plugin, o bajo demanda con el comando de creación."
+
+#: templates/_backup_settings.html.twig
+msgid "Intégrité"
+msgstr "Integridad"
+
+#: templates/_backup_settings.html.twig
+msgid "Intacte"
+msgstr "Intacta"
+
+#: templates/_backup_settings.html.twig
+msgid "Modifiée ou illisible : refusée"
+msgstr "Modificada o ilegible: rechazada"
+
+#: templates/_backup_settings.html.twig
+msgid "Vérifiée à la restauration"
+msgstr "Verificada al restaurar"
+
+#: templates/_backup_settings.html.twig
+msgid "Restaurer : commandes du serveur"
+msgstr "Restaurar: comandos del servidor"
+
+#: templates/_backup_settings.html.twig
+msgid ""
+"La restauration se fait sur le serveur, dans le dossier de GLPI, par la "
+"personne qui l'administre. Sans --apply, chaque commande de restauration "
+"n'est qu'une simulation : elle vérifie le fichier et montre, table par "
+"table, ce qui serait remplacé, sans rien écrire."
+msgstr ""
+"La restauración se hace en el servidor, en la carpeta de GLPI, por la "
+"persona que lo administra. Sin --apply, cada comando de restauración es solo"
+" una simulación: verifica el archivo y muestra, tabla por tabla, lo que se "
+"reemplazaría, sin escribir nada."
+
+#: templates/_backup_settings.html.twig
+msgid "Lister les sauvegardes"
+msgstr "Listar las copias de seguridad"
+
+#: templates/_backup_settings.html.twig
+msgid "Sauvegarder maintenant"
+msgstr "Hacer una copia ahora"
+
+#: templates/_backup_settings.html.twig
+msgid "Simuler une restauration"
+msgstr "Simular una restauración"
+
+#: templates/_backup_settings.html.twig
+msgid "Restaurer (après réinstallation du plugin)"
+msgstr "Restaurar (tras reinstalar el plugin)"
+
+#: templates/_backup_settings.html.twig
+msgid "Revenir à l'état d'avant la dernière mise à jour"
+msgstr "Volver al estado anterior a la última actualización"
+
+#: templates/_backup_settings.html.twig
+msgid "(puis --apply)"
+msgstr "(luego --apply)"
+
+#: templates/_backup_settings.html.twig
+msgid ""
+"Mode d'emploi détaillé, dont la procédure si le plugin ne s'active plus "
+"après une mise à jour ratée"
+msgstr ""
+"Guía detallada, incluido el procedimiento si el plugin ya no se activa tras "
+"una actualización fallida"
+
+#: hook.php
+#, php-format
+msgid ""
+"La sauvegarde avant la mise à jour a échoué, la mise à jour n'a donc pas été"
+" lancée : %s"
+msgstr ""
+"La copia de seguridad previa a la actualización falló, por lo que la "
+"actualización no se ejecutó: %s"
+
+#: hook.php
+#, php-format
+msgid "La sauvegarde des données a échoué, rien n'a donc été supprimé : %s"
+msgstr ""
+"La copia de seguridad de los datos falló, por lo que no se eliminó nada: %s"
+
+#: hook.php
+#, php-format
+msgid "Données du plugin sauvegardées dans %s avant la désinstallation."
+msgstr "Datos del plugin guardados en %s antes de la desinstalación."
+
+#: src/ConfigSettings.php
+msgid "Sauvegardes"
+msgstr "Copias de seguridad"
+
+#: src/Console/AbstractBackupCommand.php
+msgid "Écrire la restauration (sans cette option : simulation seulement)"
+msgstr "Escribir la restauración (sin esta opción: solo simulación)"
+
+#: src/Console/AbstractBackupCommand.php
+msgid ""
+"Simulation seulement, rien n'a été écrit. Relancez avec --apply pour "
+"restaurer."
+msgstr ""
+"Solo simulación, no se ha escrito nada. Vuelva a ejecutar con --apply para "
+"restaurar."
+
+#: src/Console/AbstractBackupCommand.php
+#, php-format
+msgid "Restauration refusée : %s"
+msgstr "Restauración rechazada: %s"
+
+#: src/Console/AbstractBackupCommand.php
+#, php-format
+msgid "Données remplacées par la restauration sauvegardées d'abord dans %s."
+msgstr "Los datos sustituidos por la restauración se guardaron antes en %s."
+
+#: src/Console/AbstractBackupCommand.php
+msgid "Restauration terminée."
+msgstr "Restauración completada."
+
+#: src/Console/AbstractBackupCommand.php
+#, php-format
+msgid "Sauvegarde %1$s : version %2$s, faite le %3$s (%4$s)."
+msgstr "Copia de seguridad %1$s: versión %2$s, realizada el %3$s (%4$s)."
+
+#: src/Console/AbstractBackupCommand.php
+#, php-format
+msgid ""
+"Table %1$s : %2$d ligne(s) de la sauvegarde remplacent les %3$d ligne(s) "
+"actuelle(s)."
+msgstr ""
+"Tabla %1$s: %2$d fila(s) de la copia de seguridad sustituyen las %3$d "
+"fila(s) actual(es)."
+
+#: src/Console/AbstractBackupCommand.php
+#, php-format
+msgid "Réglages : %1$d valeur(s). Droits : %2$d droit(s) de profil."
+msgstr "Ajustes: %1$d valor(es). Derechos: %2$d derecho(s) de perfil."
+
+#: src/Console/AbstractBackupCommand.php
+msgid ""
+"Données plus anciennes : le plugin passe « à mettre à jour », sa mise à jour"
+" rejoue la migration."
+msgstr ""
+"Datos más antiguos: el plugin se marca como pendiente de actualizar, ejecute"
+" su actualización para repetir la migración."
+
+#: src/Console/BackupCreateCommand.php
+msgid "Sauvegarder les données du plugin"
+msgstr "Hacer una copia de seguridad de los datos del plugin"
+
+#: src/Console/BackupCreateCommand.php
+#, php-format
+msgid "Échec de la sauvegarde : %s"
+msgstr "Error en la copia de seguridad: %s"
+
+#: src/Console/BackupCreateCommand.php
+#, php-format
+msgid "Sauvegarde écrite : %s"
+msgstr "Copia de seguridad escrita: %s"
+
+#: src/Console/BackupListCommand.php
+msgid "Lister les sauvegardes des données du plugin"
+msgstr "Listar las copias de seguridad de los datos del plugin"
+
+#: src/Console/BackupListCommand.php
+#, php-format
+msgid "Dossier des sauvegardes : %s"
+msgstr "Carpeta de copias de seguridad: %s"
+
+#: src/Console/BackupListCommand.php
+msgid "Aucune sauvegarde pour l'instant."
+msgstr "Todavía no hay ninguna copia de seguridad."
+
+#: src/Console/BackupRestoreCommand.php
+msgid ""
+"Restaurer une sauvegarde des données du plugin (simulation sans --apply)"
+msgstr ""
+"Restaurar una copia de seguridad de los datos del plugin (simulación sin "
+"--apply)"
+
+#: src/Console/BackupRestoreCommand.php
+msgid "Nom du fichier de sauvegarde, tel qu'affiché par la commande de liste"
+msgstr ""
+"Nombre del archivo de copia de seguridad, tal como lo muestra el comando de "
+"lista"
+
+#: src/Console/BackupRollbackCommand.php
+msgid ""
+"Restaurer la copie prise avant la dernière mise à jour (simulation sans "
+"--apply)"
+msgstr ""
+"Restaurar la copia realizada antes de la última actualización (simulación "
+"sin --apply)"
+
+#: src/Console/BackupRollbackCommand.php
+msgid "Aucune copie prise avant une mise à jour."
+msgstr "No hay ninguna copia realizada antes de una actualización."
+
+#: src/Install/BackupPage.php
+msgid "Avant la désinstallation"
+msgstr "Antes de la desinstalación"
+
+#: src/Install/BackupPage.php
+msgid "Avant une mise à jour"
+msgstr "Antes de una actualización"
+
+#: src/Install/BackupPage.php
+msgid "Avant une restauration"
+msgstr "Antes de una restauración"
+
+#: src/Install/BackupPage.php
+msgid "À la demande"
+msgstr "Bajo demanda"
+
+#: src/Install/BackupPage.php
+msgid "Inconnu"
+msgstr "Desconocido"
+
+#: src/Install/BackupPage.php
+msgid "Réglages de l'assistant et du plugin"
+msgstr "Ajustes del asistente y del plugin"
+
+#: src/Install/BackupPage.php
+msgid "Modèles de profil de configuration (Blueprints)"
+msgstr "Modelos de perfil de configuración (Blueprints)"
+
+#: src/Install/BackupPage.php
+msgid "Historique des configurations et points de sauvegarde"
+msgstr "Historial de configuraciones y puntos de guardado"
+
+#: src/Install/BackupPage.php
+msgid "Types de carburant des véhicules"
+msgstr "Tipos de combustible de los vehículos"
+
+#: src/Install/BackupPage.php
+msgid "Tickets importés de Jira (correspondance des clés)"
+msgstr "Tickets importados de Jira (correspondencia de claves)"
+
+#: src/Install/BackupPage.php
+msgid "Profils d'import CSV"
+msgstr "Perfiles de importación CSV"
+
+#: src/Install/BackupPage.php
+msgid "Dates de fin de support téléchargées"
+msgstr "Fechas de fin de soporte descargadas"
+
+#: src/Install/BackupPage.php
+msgid "Formulaires du catalogue créés par le plugin"
+msgstr "Formularios del catálogo creados por el plugin"
+
+#: src/Install/BackupPage.php
+msgid "Historique des audits"
+msgstr "Historial de auditorías"
+
+#: src/Install/BackupPage.php
+msgid "Essais de connexion notés"
+msgstr "Intentos de conexión registrados"
+
+#: src/Install/BackupPage.php
+#, php-format
+msgid "Avant la mise à jour vers %s"
+msgstr "Antes de la actualización a %s"

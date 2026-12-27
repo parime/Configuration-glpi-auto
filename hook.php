@@ -15,10 +15,34 @@
  * -------------------------------------------------------------------------
  */
 
+use GlpiPlugin\Configurationglpiauto\Install\Backup;
+use GlpiPlugin\Configurationglpiauto\Install\BackupException;
 use GlpiPlugin\Configurationglpiauto\Install\Installer;
+
+/*
+ * Issue #572 : sauvegarde des données avant toute migration et avant la désinstallation (composant
+ * commun « Sauvegarde » du modèle de plugin, src/Install/Backup.php) : si elle échoue, rien n'est
+ * modifié.
+ */
 
 function plugin_configurationglpiauto_install(): bool
 {
+    // Copie des données avant migration (mise à jour seulement : rien à copier à la première
+    // installation). Une copie déjà prise pour cette version, avant une migration en échec, est gardée.
+    try {
+        Backup::forPlugin()->beforeMigration();
+    } catch (BackupException $e) {
+        Session::addMessageAfterRedirect(htmlescape(sprintf(
+            __(
+                'La sauvegarde avant la mise à jour a échoué, la mise à jour n\'a donc pas été lancée : %s',
+                'configurationglpiauto'
+            ),
+            $e->getMessage(),
+        )), false, ERROR);
+
+        return false;
+    }
+
     $migration = new Migration(PLUGIN_CONFIGURATIONGLPIAUTO_VERSION);
 
     return (new Installer())->install($migration);
@@ -26,6 +50,29 @@ function plugin_configurationglpiauto_install(): bool
 
 function plugin_configurationglpiauto_uninstall(): bool
 {
+    // Export complet avant suppression, restaurable par plugins:configurationglpiauto:backup:restore.
+    // Le cœur ignore la valeur renvoyée par cette fonction : en cas d'échec, l'exception interrompt
+    // la désinstallation avant toute suppression (le plugin reste installé).
+    $backup = Backup::forPlugin();
+    try {
+        $name = $backup->create(Backup::REASON_UNINSTALL);
+    } catch (BackupException $e) {
+        $message = sprintf(
+            __('La sauvegarde des données a échoué, rien n\'a donc été supprimé : %s', 'configurationglpiauto'),
+            $e->getMessage(),
+        );
+        Session::addMessageAfterRedirect(htmlescape($message), false, ERROR);
+        // Le cœur a déjà retiré les tâches automatiques du plugin avant de l'appeler : elles sont
+        // réenregistrées (réglages par défaut), le plugin restant installé.
+        Installer::registerCronTasks();
+
+        throw new BackupException($message, 0, $e);
+    }
+    Session::addMessageAfterRedirect(htmlescape(sprintf(
+        __('Données du plugin sauvegardées dans %s avant la désinstallation.', 'configurationglpiauto'),
+        $backup->directory . '/' . $name,
+    )), false, INFO);
+
     $migration = new Migration(PLUGIN_CONFIGURATIONGLPIAUTO_VERSION);
 
     return (new Installer())->uninstall($migration);

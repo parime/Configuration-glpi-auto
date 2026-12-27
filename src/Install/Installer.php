@@ -63,6 +63,27 @@ final class Installer
     // Issue #320 : formulaires du catalogue construits par le plugin (mise à jour sans doublon).
     private const MANAGED_FORMS_TABLE = 'glpi_plugin_configurationglpiauto_managedforms';
 
+    /**
+     * Issue #572 : toutes les tables du plugin, sauvegardées avant la désinstallation et avant chaque
+     * migration (Backup::TABLES) puis supprimées par uninstall(). Noms écrits en clair : les classes
+     * qui les déclarent héritent du cœur, que les tests unitaires (sans GLPI) ne chargent pas ;
+     * BackupTest vérifie qu'ils correspondent aux constantes de ces classes et aux tables installées.
+     */
+    public const TABLES = [
+        self::PROFILES_TABLE,
+        self::CONFIGS_TABLE,
+        self::FUELTYPES_TABLE,
+        self::HISTORY_TABLE,
+        self::JIRA_IMPORTS_TABLE,
+        self::CSV_IMPORT_PROFILES_TABLE,
+        'glpi_plugin_configurationglpiauto_eolcaches',
+        self::MANAGED_FORMS_TABLE,
+        'glpi_plugin_configurationglpiauto_auditruns',
+        'glpi_plugin_configurationglpiauto_loginattempts',
+        'glpi_plugin_configurationglpiauto_loginblocks',
+        'glpi_plugin_configurationglpiauto_antiviruslogs',
+    ];
+
     public function install(Migration $migration): bool
     {
         global $DB;
@@ -911,30 +932,10 @@ final class Installer
             ]],
         ]);
 
-        // Analyse continue (issue #131) : enregistre la tâche planifiée une seule fois (CronTask::
-        // register() vérifie déjà les doublons via getFromDBbyName) : jamais active tant que
-        // l'assistant ne l'active pas explicitement (voir GeneralSettingsBuilder::
-        // enableAuditWatch()), même raisonnement que inventory_enabled : un comportement en tâche
-        // de fond nouveau, pas juste un contenu généré.
-        CronTask::register(AuditWatchCron::class, 'auditwatch', WEEK_TIMESTAMP, [
-            'state' => CronTask::STATE_DISABLE,
-            'mode'  => CronTask::MODE_INTERNAL,
-        ]);
-
-        // Rapport d'audit périodique (issue #285) : même principe, désactivé tant que
-        // l'administrateur ne l'active pas (front/audit.php), plus sa notification modifiable.
-        CronTask::register(AuditReportCron::class, AuditReportCron::TASK_NAME, WEEK_TIMESTAMP, [
-            'state' => CronTask::STATE_DISABLE,
-            'mode'  => CronTask::MODE_INTERNAL,
-        ]);
+        // Tâches automatiques (issues #131, #285, #579), extraites dans registerCronTasks() pour être
+        // réenregistrées quand une désinstallation est refusée faute de sauvegarde (#572).
+        self::registerCronTasks();
         $this->seedAuditReportNotification();
-
-        // Issue #579 : purge quotidienne des essais notés par la protection des connexions (tables du
-        // plugin seulement, vides tant que la protection n'est pas activée).
-        CronTask::register(LoginGuardCron::class, LoginGuardCron::TASK_NAME, DAY_TIMESTAMP, [
-            'state' => CronTask::STATE_WAITING,
-            'mode'  => CronTask::MODE_INTERNAL,
-        ]);
         $this->seedLoginBlockedNotification();
         $this->seedAntivirusRefusedNotification();
 
@@ -951,6 +952,38 @@ final class Installer
         \GlpiPlugin\Configurationglpiauto\NotificationBrandingBuilder::recordExisting();
 
         return true;
+    }
+
+    /**
+     * Tâches automatiques du plugin, enregistrées si absentes (CronTask::register() ne crée pas de
+     * doublon : une tâche existante garde ses réglages). Appelée aussi quand la désinstallation est
+     * refusée faute de sauvegarde (#572) : le cœur a retiré les tâches avant d'appeler la
+     * désinstallation du plugin.
+     */
+    public static function registerCronTasks(): void
+    {
+        // Analyse continue (issue #131) : enregistre la tâche planifiée une seule fois (CronTask::
+        // register() vérifie déjà les doublons via getFromDBbyName) : jamais active tant que
+        // l'assistant ne l'active pas explicitement (voir GeneralSettingsBuilder::
+        // enableAuditWatch()), même raisonnement que inventory_enabled : un comportement en tâche
+        // de fond nouveau, pas juste un contenu généré.
+        CronTask::register(AuditWatchCron::class, 'auditwatch', WEEK_TIMESTAMP, [
+            'state' => CronTask::STATE_DISABLE,
+            'mode'  => CronTask::MODE_INTERNAL,
+        ]);
+
+        // Rapport d'audit périodique (issue #285) : même principe, désactivé tant que
+        // l'administrateur ne l'active pas (front/audit.php), plus sa notification modifiable.
+        CronTask::register(AuditReportCron::class, AuditReportCron::TASK_NAME, WEEK_TIMESTAMP, [
+            'state' => CronTask::STATE_DISABLE,
+            'mode'  => CronTask::MODE_INTERNAL,
+        ]);
+        // Issue #579 : purge quotidienne des essais notés par la protection des connexions (tables du
+        // plugin seulement, vides tant que la protection n'est pas activée).
+        CronTask::register(LoginGuardCron::class, LoginGuardCron::TASK_NAME, DAY_TIMESTAMP, [
+            'state' => CronTask::STATE_WAITING,
+            'mode'  => CronTask::MODE_INTERNAL,
+        ]);
     }
 
     public function uninstall(Migration $migration): bool
@@ -1008,18 +1041,9 @@ final class Installer
         }
         $DB->delete('glpi_logs', ['OR' => [['itemtype' => $pluginItemtype], ['itemtype_link' => $pluginItemtype]]]);
 
-        $DB->doQuery("DROP TABLE IF EXISTS `" . self::PROFILES_TABLE . "`");
-        $DB->doQuery("DROP TABLE IF EXISTS `" . self::CONFIGS_TABLE . "`");
-        $DB->doQuery("DROP TABLE IF EXISTS `" . self::FUELTYPES_TABLE . "`");
-        $DB->doQuery("DROP TABLE IF EXISTS `" . self::HISTORY_TABLE . "`");
-        $DB->doQuery("DROP TABLE IF EXISTS `" . self::JIRA_IMPORTS_TABLE . "`");
-        $DB->doQuery("DROP TABLE IF EXISTS `" . self::CSV_IMPORT_PROFILES_TABLE . "`");
-        $DB->doQuery("DROP TABLE IF EXISTS `" . self::EOL_CACHE_TABLE . "`");
-        $DB->doQuery("DROP TABLE IF EXISTS `" . self::MANAGED_FORMS_TABLE . "`");
-        $DB->doQuery("DROP TABLE IF EXISTS `" . \GlpiPlugin\Configurationglpiauto\Audit\AuditHistory::TABLE . "`");
-        $DB->doQuery("DROP TABLE IF EXISTS `" . LoginGuard::ATTEMPTS_TABLE . "`");
-        $DB->doQuery("DROP TABLE IF EXISTS `" . LoginGuard::BLOCKS_TABLE . "`");
-        $DB->doQuery("DROP TABLE IF EXISTS `" . AntivirusLog::TABLE . "`");
+        foreach (self::TABLES as $table) {
+            $DB->doQuery("DROP TABLE IF EXISTS `" . $table . "`");
+        }
         AntivirusSettings::uninstall();
 
         Profile::uninstall();

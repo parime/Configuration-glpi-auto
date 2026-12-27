@@ -36,6 +36,7 @@ Pick your role: each guide is a few steps, with the exact menus ([all guides](do
 - [Requirements](#requirements)
 - [Installation](#installation)
 - [Usage](#usage)
+- [Plugin data backup](#plugin-data-backup)
 - [Documentation](#documentation)
 - [Contributing](#contributing)
 - [License](#license)
@@ -191,7 +192,8 @@ Then install/activate as above (UI or `bin/console`).
 An update is never signaled automatically (this plugin is outside the official Marketplace):
 fetch the new code the same way you installed it (a new release ZIP, or `git pull` +
 `composer install --no-dev` if installed from source), then re-run `plugin:install --force`
-(database migration if needed) and `plugin:activate`.
+(database migration if needed) and `plugin:activate`. The plugin data is copied before each
+migration: see [Plugin data backup](#plugin-data-backup).
 
 ### Docker test stack
 
@@ -207,6 +209,81 @@ adjusting each setting to your needs; nothing is created in GLPI before the last
 Express mode (a button available from step 1) applies the chosen profile's recommended settings
 directly, without going through every step. See the [tutorial](docs/TUTORIAL.md) for a screenshot
 of each step.
+
+## Plugin data backup
+
+The plugin backs up its data before changing or deleting it: an uninstallation made by mistake or
+an update that fails halfway (MariaDB does not roll back a structure change) does not cost the
+data. Common component of our plugins (`glpi-plugin-template`). The **Backups** tab of **Setup >
+Plugins > Configuration GLPI Auto** sums it up: content, location, existing files with their
+integrity check, commands.
+
+**What is saved**: every table of the plugin (structure and rows: wizard settings, Blueprints,
+history and checkpoints, CSV import profiles, mapping of tickets imported from Jira, audit history,
+login attempts and blocks, antivirus log...), its settings stored in the GLPI configuration
+(antivirus, arrivals and departures, security categories, notification colour) and its rights in
+each profile. The objects the wizard creates in GLPI (entities, locations, categories, SLAs,
+templates, forms...) are GLPI objects: the uninstallation does not delete them, so they are not in
+the backup. Neither are the plugin notifications and the settings of its automatic actions: the
+reinstallation recreates them with their default values.
+
+**When**:
+
+- **before uninstallation**: full export. If the export fails (full disk, read-only folder), the
+  uninstallation stops with a message, **nothing is deleted** and the plugin stays installed;
+- **before each update**: copy `pre-update-<version>.jsonl.gz`. It is **never overwritten**: if the
+  update fails and is run again, the copy keeps the state from before the first attempt. If the
+  copy fails, the update is not run;
+- **on demand**: `plugins:configurationglpiauto:backup:create`.
+
+**Where**: `files/_plugins/configurationglpiauto/backups/` (under the GLPI files folder, outside
+the web root), readable by the web server account only (files in 0600). No GLPI page downloads
+these files; the **Backups** tab only lists them, for profiles allowed to change the GLPI
+configuration from the root entity.
+
+**Restore** (console, in the GLPI folder, as the web server account):
+
+```sh
+php bin/console plugins:configurationglpiauto:backup:list                     # existing backups
+php bin/console plugins:configurationglpiauto:backup:restore <file>           # simulation: nothing is written
+php bin/console plugins:configurationglpiauto:backup:restore <file> --apply   # restore
+php bin/console plugins:configurationglpiauto:backup:rollback [--apply]       # copy from before the last update
+```
+
+- After an uninstallation, **reinstall and enable the plugin first** (the commands only exist for
+  an enabled plugin), then restore the `uninstall-<date>-<time>.jsonl.gz` file.
+- The simulation shows, table by table, the number of rows in the backup and the number of current
+  rows they would replace. With `--apply`, the replaced state is saved first
+  (`pre-restore-<date>-<time>.jsonl.gz`).
+- Data older than the installed plugin (or a copy from before an update) puts the plugin back to
+  **to be updated**: run its update (**Setup > Plugins**) to replay the migration, then enable it.
+  Data from a newer version is refused.
+- Files are signed with the GLPI encryption key (`config/glpicrypt.key`): a file that was changed,
+  truncated or comes from another GLPI instance is refused before anything is written. Restoring on
+  another server needs the same key.
+
+**If the plugin no longer enables after a failed update**: GLPI only loads the commands of an
+enabled plugin. To run the rollback, set the plugin back to "enabled" for the version of its files
+(shown in **Setup > Plugins**), on a backed-up database:
+
+```sql
+UPDATE glpi_plugins SET state = 1, version = '<files version>' WHERE directory = 'configurationglpiauto';
+```
+
+then `php bin/console plugins:configurationglpiauto:backup:rollback` (simulation) and
+`php bin/console plugins:configurationglpiauto:backup:rollback --apply`. The plugin goes back to
+"to be updated"; fix the cause of the failure, then run the update again.
+
+**Secrets**: values encrypted with the GLPI key stay encrypted in the backup; on restore, they are
+read with that same key. A value whose name suggests a secret without being encrypted is not copied
+(the "offer password reset" box of the login protection is kept: it is not a secret). SMTP and mail
+collector passwords entered in the wizard are stored by GLPI in its own tables, not in the plugin
+tables.
+
+**Personal data, retention**: a backup holds the plugin data, including account names and IP
+addresses (login attempts and blocks, antivirus log, history). Handle these files like the GLPI
+database: restricted access, entry in the record of processing activities, retention period of your
+policy. The plugin never deletes a backup: remove the ones you no longer need by hand.
 
 ## Documentation
 

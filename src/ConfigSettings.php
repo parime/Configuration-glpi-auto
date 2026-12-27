@@ -24,6 +24,7 @@ use GlpiPlugin\Configurationglpiauto\Audit\Checks\EndOfLifeCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\EndOfLife\EndOfLifeCache;
 use GlpiPlugin\Configurationglpiauto\Audit\EndOfLife\EndOfLifeMapping;
 use GlpiPlugin\Configurationglpiauto\Audit\SoftwareVersions;
+use GlpiPlugin\Configurationglpiauto\Install\BackupPage;
 use GlpiPlugin\Configurationglpiauto\LoginGuard\LoginGuard;
 use GlpiPlugin\Configurationglpiauto\LoginGuard\LoginGuardPolicy;
 use GlpiPlugin\Configurationglpiauto\LoginGuard\Networks;
@@ -47,6 +48,7 @@ final class ConfigSettings
     public const TAB_LOGIN = 'login';
     public const TAB_ENVIRONMENT = 'environment';
     public const TAB_ANTIVIRUS = 'antivirus';
+    public const TAB_BACKUP = 'backup';
 
     /**
      * @return array<string, array{0: string, 1: string}>
@@ -60,6 +62,8 @@ final class ConfigSettings
             self::TAB_LOGIN   => [__('Connexions', 'configurationglpiauto'), 'ti ti-lock-access'],
             self::TAB_ENVIRONMENT => [__('Environnement', 'configurationglpiauto'), 'ti ti-flag'],
             self::TAB_ANTIVIRUS => [__('Antivirus', 'configurationglpiauto'), 'ti ti-virus-search'],
+            // Issue #572 : sauvegarde des données du plugin (lecture seule, restauration en console).
+            self::TAB_BACKUP => [__('Sauvegardes', 'configurationglpiauto'), 'ti ti-database-export'],
         ];
     }
 
@@ -489,6 +493,7 @@ final class ConfigSettings
             'login'    => $tab === self::TAB_LOGIN ? self::loginGuardView($config) : null,
             'environment' => $tab === self::TAB_ENVIRONMENT ? self::environmentView($config) : null,
             'antivirus' => $tab === self::TAB_ANTIVIRUS ? AntivirusPage::view() : null,
+            'backup'   => $tab === self::TAB_BACKUP ? BackupPage::view() : null,
             'eol'      => [
                 'enabled' => !empty($config->fields['audit_eol_enabled']),
                 'offline' => !empty($config->fields['audit_eol_offline']),
