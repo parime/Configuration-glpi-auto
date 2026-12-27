@@ -17,6 +17,8 @@
 
 namespace GlpiPlugin\Configurationglpiauto\Antivirus;
 
+use GlpiPlugin\Configurationglpiauto\ConfigSettings;
+use GlpiPlugin\Configurationglpiauto\FrontUrl;
 use Html;
 use Session;
 
@@ -126,13 +128,36 @@ final class AntivirusPage
     }
 
     /**
+     * Onglet « Antivirus » de la page du plugin : réglages et état du journal, sans son détail (le
+     * journal est un écran d'usage, front/antivirus.php).
+     *
      * @return array<string, mixed>
      */
     public static function view(): array
     {
-        $settings = AntivirusSettings::get();
+        $last = AntivirusLog::latest(1);
+
+        return [
+            'installed' => AntivirusLog::isInstalled(),
+            'settings'  => AntivirusSettings::get(),
+            'timeout'   => ['min' => AntivirusSettings::MIN_TIMEOUT, 'max' => AntivirusSettings::MAX_TIMEOUT],
+            'summary'   => [
+                'refused' => AntivirusLog::refusedSince(date('Y-m-d H:i:s', time() - 30 * 86400)),
+                'last'    => $last === [] ? null : (string) Html::convDateTime((string) $last[0]['date_creation']),
+            ],
+            'log_url'   => FrontUrl::get('antivirus.php'),
+        ];
+    }
+
+    /**
+     * Journal des refus et des analyses impossibles (front/antivirus.php).
+     *
+     * @return array<string, mixed>
+     */
+    public static function logView(int $limit = 100): array
+    {
         $rows = [];
-        foreach (AntivirusLog::latest(20) as $row) {
+        foreach (AntivirusLog::latest($limit) as $row) {
             $itemtype = (string) $row['itemtype'];
             $item = $itemtype !== '' && (int) $row['items_id'] > 0 ? getItemForItemtype($itemtype) : false;
             $rows[] = [
@@ -149,12 +174,12 @@ final class AntivirusPage
         }
 
         return [
-            'installed' => AntivirusLog::isInstalled(),
-            'settings'  => $settings,
-            'timeout'   => ['min' => AntivirusSettings::MIN_TIMEOUT, 'max' => AntivirusSettings::MAX_TIMEOUT],
-            'log'       => $rows,
-            'keep_days' => AntivirusLog::KEEP_DAYS,
-            'log_file'  => 'files/_log/configurationglpiauto-antivirus.log',
+            'enabled'      => AntivirusSettings::get()['enabled'],
+            'rows'         => $rows,
+            'keep_days'    => AntivirusLog::KEEP_DAYS,
+            'log_file'     => 'files/_log/configurationglpiauto-antivirus.log',
+            'audit_url'    => FrontUrl::get('audit.php'),
+            'settings_url' => ConfigSettings::canView() ? ConfigSettings::url(ConfigSettings::TAB_ANTIVIRUS) : null,
         ];
     }
 }

@@ -90,9 +90,9 @@ final class AntivirusTest extends TestCase
         ]);
     }
 
-    private function startDaemon(): string
+    private function startDaemon(string $mode = 'normal'): string
     {
-        $this->daemon = new FakeClamd();
+        $this->daemon = new FakeClamd($mode);
 
         return $this->daemon->address();
     }
@@ -244,7 +244,59 @@ final class AntivirusTest extends TestCase
         $this->assertTrue($view['antivirus']['installed']);
         $this->assertTrue($view['antivirus']['settings']['enabled']);
         $this->assertArrayHasKey(ConfigSettings::TAB_ANTIVIRUS, ConfigSettings::tabs());
+        $this->assertArrayHasKey('summary', $view['antivirus']);
+        $this->assertArrayNotHasKey('rows', $view['antivirus'], 'le détail du journal est un écran d\'usage');
         $this->assertTrue(ConfigSettings::isSettingsPost(['save_antivirus' => 1]));
+    }
+
+    public function testLogPageListsRefusals(): void
+    {
+        $this->configure(['antivirus_address' => $this->startDaemon()]);
+        $name = $this->pending(self::PREFIX . '-journal.txt', EngineStatus::eicar());
+        $this->assertFalse((new Document())->add(['name' => self::PREFIX, '_filename' => [$name], 'entities_id' => 0]));
+
+        $view = \GlpiPlugin\Configurationglpiauto\Antivirus\AntivirusPage::logView();
+        $this->assertTrue($view['enabled']);
+        $rows = array_values(array_filter($view['rows'], static fn (array $row): bool => $row['filename'] === $name));
+        $this->assertCount(1, $rows);
+        $this->assertSame('Eicar-Test-Signature', $rows[0]['signature']);
+        $this->assertFalse($rows[0]['accepted']);
+        $this->assertNotSame('', $rows[0]['user']);
+    }
+
+    public function testConnectionTestReportsEachSituation(): void
+    {
+        // Démon arrêté : message d'erreur.
+        $this->configure(['antivirus_address' => FakeClamd::closedAddress(), 'antivirus_timeout' => 1]);
+        ConfigSettings::save(['antivirus_test' => 1], []);
+        $this->assertTrue($this->hasErrorMessage());
+
+        // Démon sans base de signatures : il répond mais ne détecte pas le fichier EICAR.
+        unset($_SESSION['MESSAGE_AFTER_REDIRECT']);
+        $this->configure(['antivirus_address' => $this->startDaemon('nodb')]);
+        ConfigSettings::save(['antivirus_test' => 1], []);
+        $this->assertFalse($this->hasErrorMessage());
+        $this->assertNotEmpty($_SESSION['MESSAGE_AFTER_REDIRECT'][WARNING] ?? []);
+
+        // L'audit signale alors une base de signatures absente ou ancienne, sans constat critique.
+        $severities = array_map(static fn (AuditFinding $f): string => $f->severity, (new AntivirusCheck())->analyze());
+        $this->assertContains(AuditFinding::SEVERITY_WARNING, $severities);
+        $this->assertNotContains(AuditFinding::SEVERITY_CRITICAL, $severities);
+
+        $this->assertNotSame('', \GlpiPlugin\Configurationglpiauto\Antivirus\AntivirusPage::databaseLabel(0, null));
+        $this->assertSame('27500', \GlpiPlugin\Configurationglpiauto\Antivirus\AntivirusPage::databaseLabel(27500, null));
+        $this->assertStringContainsString('27500', \GlpiPlugin\Configurationglpiauto\Antivirus\AntivirusPage::databaseLabel(27500, 1_798_272_242));
+    }
+
+    public function testAuditCountsRecentRefusals(): void
+    {
+        $this->configure(['antivirus_address' => $this->startDaemon()]);
+        $name = $this->pending(self::PREFIX . '-audit.txt', EngineStatus::eicar());
+        $this->assertFalse((new Document())->add(['name' => self::PREFIX, '_filename' => [$name], 'entities_id' => 0]));
+
+        $info = array_filter((new AntivirusCheck())->analyze(), static fn (AuditFinding $f): bool => $f->links !== [] && str_contains((string) array_values($f->links)[0], 'antivirus.php'));
+        $this->assertCount(1, $info, 'constat des refus récents, avec un lien vers le journal');
+        $this->assertGreaterThanOrEqual(1, AntivirusLog::refusedSince(date('Y-m-d H:i:s', time() - 3600)));
     }
 
     public function testAuditCheck(): void

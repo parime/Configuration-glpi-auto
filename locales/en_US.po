@@ -9334,8 +9334,6 @@ msgstr "ClamAV %1$s, signature database %2$s: recent threats are not recognised.
 msgid "Vérifiez que le service de mise à jour freshclam tourne sur le serveur de l'antivirus et qu'il peut joindre les miroirs de ClamAV."
 msgstr "Check that the freshclam update service is running on the antivirus server and can reach the ClamAV mirrors."
 
-msgid "Le journal de l'onglet « Antivirus » indique pour chacun le fichier, la signature détectée, le compte et l'élément visé."
-msgstr "The log in the \"Antivirus\" tab shows for each one the file, the detected signature, the account and the target item."
 
 msgid "Pour un fichier infecté, prévenez la personne concernée et faites vérifier son poste."
 msgstr "For an infected file, inform the person concerned and have their computer checked."
@@ -9358,3 +9356,32 @@ msgstr "Antivirus log address"
 #, php-format
 msgid "analyse impossible : %s"
 msgstr "scan impossible: %s"
+
+msgid "Journal antivirus"
+msgstr "Antivirus log"
+
+#, php-format
+msgid "%d refus en 30 jours"
+msgstr "%d refusals in 30 days"
+
+#, php-format
+msgid "Dernière entrée du journal : %s"
+msgstr "Last log entry: %s"
+
+msgid "Ouvrir le journal antivirus"
+msgstr "Open the antivirus log"
+
+msgid "Le journal détaillé (fichier, signature, compte, élément visé) est un écran d'usage : Configuration > Configuration GLPI Auto, onglet « Audit de configuration »."
+msgstr "The detailed log (file, signature, account, target item) is an operating screen: Setup > Configuration GLPI Auto, \"Configuration audit\" tab."
+
+msgid "Retour à l'audit de configuration"
+msgstr "Back to the configuration audit"
+
+msgid "Réglages de l'analyse antivirus"
+msgstr "Antivirus scan settings"
+
+msgid "L'analyse antivirus des documents est désactivée : le journal ne se remplit pas."
+msgstr "The antivirus scan of documents is disabled: the log is not filled."
+
+msgid "Le journal antivirus indique pour chacun le fichier, la signature détectée, le compte et l'élément visé."
+msgstr "The antivirus log shows for each one the file, the detected signature, the account and the target item."

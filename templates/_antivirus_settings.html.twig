@@ -86,49 +86,20 @@
    </div>
 </div>
 
-<div class="card mt-3" id="cga-antivirus-log">
+<div class="card mt-3" id="cga-antivirus-summary">
    <div class="card-header">
       <h3 class="card-title"><i class="ti ti-list-details me-2"></i>{{ __('Journal des refus et des analyses impossibles', 'configurationglpiauto') }}</h3>
    </div>
    <div class="card-body">
-      {% if antivirus.log is empty %}
-         <p class="text-muted mb-0"><i class="ti ti-circle-check me-1"></i>{{ __('Aucun document refusé ni aucune analyse impossible pour le moment.', 'configurationglpiauto') }}</p>
+      {% if antivirus.summary.last is null %}
+         <p class="text-muted mb-2"><i class="ti ti-circle-check me-1"></i>{{ __('Aucun document refusé ni aucune analyse impossible pour le moment.', 'configurationglpiauto') }}</p>
       {% else %}
-         <div class="table-responsive">
-            <table class="table table-sm table-striped align-middle">
-               <thead>
-                  <tr>
-                     <th scope="col">{{ __('Date', 'configurationglpiauto') }}</th>
-                     <th scope="col">{{ __('Fichier', 'configurationglpiauto') }}</th>
-                     <th scope="col">{{ __('Résultat', 'configurationglpiauto') }}</th>
-                     <th scope="col">{{ __('Signature ou cause', 'configurationglpiauto') }}</th>
-                     <th scope="col">{{ __('Compte', 'configurationglpiauto') }}</th>
-                     <th scope="col">{{ __('Élément visé', 'configurationglpiauto') }}</th>
-                  </tr>
-               </thead>
-               <tbody>
-                  {% for row in antivirus.log %}
-                     <tr>
-                        <td class="text-nowrap">{{ row.date }}</td>
-                        <td class="font-monospace">{{ row.filename }}</td>
-                        <td>
-                           {% if row.outcome == 'infected' %}
-                              <span class="badge bg-red-subtle text-red-emphasis"><i class="ti ti-virus me-1"></i>{{ __('Infecté, refusé', 'configurationglpiauto') }}</span>
-                           {% elseif row.accepted %}
-                              <span class="badge bg-orange-subtle text-orange-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ __('Non analysé, accepté', 'configurationglpiauto') }}</span>
-                           {% else %}
-                              <span class="badge bg-purple-subtle text-purple-emphasis"><i class="ti ti-ban me-1"></i>{{ __('Non analysé, refusé', 'configurationglpiauto') }}</span>
-                           {% endif %}
-                        </td>
-                        <td class="font-monospace small">{{ row.outcome == 'infected' ? row.signature : row.detail }}</td>
-                        <td>{{ row.user is empty ? __('Collecteur ou action automatique', 'configurationglpiauto') : row.user }}</td>
-                        <td>{% if row.item_url %}<a href="{{ row.item_url }}">{{ row.item }}</a>{% else %}<span class="text-muted">-</span>{% endif %}</td>
-                     </tr>
-                  {% endfor %}
-               </tbody>
-            </table>
-         </div>
+         <p class="mb-2">
+            <span class="badge {{ antivirus.summary.refused > 0 ? 'bg-red-subtle text-red-emphasis' : 'bg-green-subtle text-green-emphasis' }} me-1">{{ __('%d refus en 30 jours', 'configurationglpiauto')|format(antivirus.summary.refused) }}</span>
+            {{ __('Dernière entrée du journal : %s', 'configurationglpiauto')|format(antivirus.summary.last) }}
+         </p>
       {% endif %}
-      <div class="form-text mt-2">{{ __('Les %1$d derniers jours sont conservés. Chaque refus est aussi noté dans le fichier %2$s du serveur.', 'configurationglpiauto')|format(antivirus.keep_days, antivirus.log_file) }}</div>
+      <a href="{{ antivirus.log_url }}" class="btn btn-outline-secondary btn-sm"><i class="ti ti-list-search me-1"></i>{{ __('Ouvrir le journal antivirus', 'configurationglpiauto') }}</a>
+      <div class="form-text mt-2">{{ __('Le journal détaillé (fichier, signature, compte, élément visé) est un écran d\'usage : Configuration > Configuration GLPI Auto, onglet « Audit de configuration ».', 'configurationglpiauto') }}</div>
    </div>
 </div>

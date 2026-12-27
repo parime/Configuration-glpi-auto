@@ -9398,8 +9398,6 @@ msgstr "ClamAV %1$s, baza sygnatur %2$s: najnowsze zagrożenia nie są rozpoznaw
 msgid "Vérifiez que le service de mise à jour freshclam tourne sur le serveur de l'antivirus et qu'il peut joindre les miroirs de ClamAV."
 msgstr "Sprawdź, czy usługa aktualizacji freshclam działa na serwerze antywirusa i może połączyć się z serwerami lustrzanymi ClamAV."
 
-msgid "Le journal de l'onglet « Antivirus » indique pour chacun le fichier, la signature détectée, le compte et l'élément visé."
-msgstr "Dziennik na karcie „Antywirus” pokazuje dla każdego plik, wykrytą sygnaturę, konto i element docelowy."
 
 msgid "Pour un fichier infecté, prévenez la personne concernée et faites vérifier son poste."
 msgstr "W przypadku zainfekowanego pliku powiadom osobę, której dotyczy, i zleć sprawdzenie jej komputera."
@@ -9422,3 +9420,32 @@ msgstr "Adres dziennika antywirusa"
 #, php-format
 msgid "analyse impossible : %s"
 msgstr "skanowanie niemożliwe: %s"
+
+msgid "Journal antivirus"
+msgstr "Dziennik antywirusa"
+
+#, php-format
+msgid "%d refus en 30 jours"
+msgstr "Odrzucenia w ciągu 30 dni: %d"
+
+#, php-format
+msgid "Dernière entrée du journal : %s"
+msgstr "Ostatni wpis w dzienniku: %s"
+
+msgid "Ouvrir le journal antivirus"
+msgstr "Otwórz dziennik antywirusa"
+
+msgid "Le journal détaillé (fichier, signature, compte, élément visé) est un écran d'usage : Configuration > Configuration GLPI Auto, onglet « Audit de configuration »."
+msgstr "Szczegółowy dziennik (plik, sygnatura, konto, element docelowy) to ekran roboczy: Ustawienia > Configuration GLPI Auto, karta „Audyt konfiguracji”."
+
+msgid "Retour à l'audit de configuration"
+msgstr "Powrót do audytu konfiguracji"
+
+msgid "Réglages de l'analyse antivirus"
+msgstr "Ustawienia skanowania antywirusowego"
+
+msgid "L'analyse antivirus des documents est désactivée : le journal ne se remplit pas."
+msgstr "Skanowanie antywirusowe dokumentów jest wyłączone: dziennik nie jest uzupełniany."
+
+msgid "Le journal antivirus indique pour chacun le fichier, la signature détectée, le compte et l'élément visé."
+msgstr "Dziennik antywirusa pokazuje dla każdego plik, wykrytą sygnaturę, konto i element docelowy."

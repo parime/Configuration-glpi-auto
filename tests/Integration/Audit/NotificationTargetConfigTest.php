@@ -100,7 +100,7 @@ final class NotificationTargetConfigTest extends TestCase
         $this->assertSame('Eicar-Test-Signature', $target->data['##antivirus.result##']);
         $this->assertNotSame('', $target->data['##antivirus.user##']);
         $this->assertSame('-', $target->data['##antivirus.item##']);
-        $this->assertStringEndsWith('/front/config.php?tab=antivirus', $target->data['##antivirus.url##']);
+        $this->assertStringEndsWith('/front/antivirus.php', $target->data['##antivirus.url##']);
         $this->assertArrayNotHasKey('##audit.total##', $target->data, 'le rapport d\'audit n\'est pas recalculé');
     }
 

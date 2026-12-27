@@ -9462,8 +9462,6 @@ msgstr "ClamAV %1$s, base de assinaturas %2$s: as ameaças recentes não são re
 msgid "Vérifiez que le service de mise à jour freshclam tourne sur le serveur de l'antivirus et qu'il peut joindre les miroirs de ClamAV."
 msgstr "Verifique se o serviço de atualização freshclam está rodando no servidor do antivírus e se consegue acessar os espelhos do ClamAV."
 
-msgid "Le journal de l'onglet « Antivirus » indique pour chacun le fichier, la signature détectée, le compte et l'élément visé."
-msgstr "O log da aba \"Antivírus\" indica para cada um o arquivo, a assinatura detectada, a conta e o item afetado."
 
 msgid "Pour un fichier infecté, prévenez la personne concernée et faites vérifier son poste."
 msgstr "Para um arquivo infectado, avise a pessoa envolvida e mande verificar o computador dela."
@@ -9486,3 +9484,32 @@ msgstr "Endereço do log antivírus"
 #, php-format
 msgid "analyse impossible : %s"
 msgstr "verificação impossível: %s"
+
+msgid "Journal antivirus"
+msgstr "Log antivírus"
+
+#, php-format
+msgid "%d refus en 30 jours"
+msgstr "%d recusas em 30 dias"
+
+#, php-format
+msgid "Dernière entrée du journal : %s"
+msgstr "Última entrada do log: %s"
+
+msgid "Ouvrir le journal antivirus"
+msgstr "Abrir o log antivírus"
+
+msgid "Le journal détaillé (fichier, signature, compte, élément visé) est un écran d'usage : Configuration > Configuration GLPI Auto, onglet « Audit de configuration »."
+msgstr "O log detalhado (arquivo, assinatura, conta, item afetado) é uma tela de uso: Configurar > Configuration GLPI Auto, aba \"Auditoria de configuração\"."
+
+msgid "Retour à l'audit de configuration"
+msgstr "Voltar à auditoria de configuração"
+
+msgid "Réglages de l'analyse antivirus"
+msgstr "Configurações da verificação antivírus"
+
+msgid "L'analyse antivirus des documents est désactivée : le journal ne se remplit pas."
+msgstr "A verificação antivírus dos documentos está desativada: o log não é preenchido."
+
+msgid "Le journal antivirus indique pour chacun le fichier, la signature détectée, le compte et l'élément visé."
+msgstr "O log antivírus indica para cada um o arquivo, a assinatura detectada, a conta e o item afetado."

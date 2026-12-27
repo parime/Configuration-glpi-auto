@@ -222,6 +222,6 @@ class NotificationTargetConfig extends NotificationTarget
         $this->data['##antivirus.user##']     = $usersId > 0 ? getUserName($usersId) : __('Collecteur ou action automatique', 'configurationglpiauto');
         $this->data['##antivirus.item##']     = $item instanceof \CommonDBTM ? sprintf('%s %d', $item::getTypeName(1), $itemsId) : '-';
         $this->data['##antivirus.url##']      = rtrim((string) ($CFG_GLPI['url_base'] ?? ''), '/')
-            . '/plugins/configurationglpiauto/front/config.php?tab=' . ConfigSettings::TAB_ANTIVIRUS;
+            . '/plugins/configurationglpiauto/front/antivirus.php';
     }
 }

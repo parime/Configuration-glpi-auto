@@ -240,7 +240,8 @@ d'abord le démon clamd sur le serveur (paquet `clamav-daemon`, ou conteneur Doc
 fichier de test EICAR, sans danger), puis activez l'analyse. Un fichier infecté est toujours refusé,
 avec un message qui en donne la raison. Si clamd ne répond pas, le document est accepté et
 l'incident noté, sauf si vous choisissez de refuser tout document non analysé. Chaque refus figure
-dans le journal de l'onglet (fichier, signature, compte, élément visé) et, sur option, est envoyé par
+dans le journal antivirus (fichier, signature, compte, élément visé ; lien depuis l'onglet et
+depuis l'audit) et, sur option, est envoyé par
 e-mail à l'administrateur GLPI. Le contrôle d'audit « Analyse antivirus des documents » indique si
 l'analyse est activée, si le démon répond et si sa base de signatures a moins de 7 jours.
 
@@ -596,8 +597,8 @@ online service. First install the clamd daemon on the server (`clamav-daemon` pa
 `unix:///run/clamav/clamd.ctl`), click "Test the connection" (the daemon must recognise the harmless
 EICAR test file), then enable the scan. An infected file is always refused, with a message giving
 the reason. If clamd does not answer, the document is accepted and the incident recorded, unless you
-choose to refuse every unscanned document. Each refusal appears in the tab's log (file, signature,
-account, target item) and, optionally, is emailed to the GLPI administrator. The "Antivirus scan of
+choose to refuse every unscanned document. Each refusal appears in the antivirus log (file, signature,
+account, target item; linked from the tab and from the audit) and, optionally, is emailed to the GLPI administrator. The "Antivirus scan of
 documents" audit control shows whether the scan is enabled, whether the daemon answers and whether
 its signature database is less than 7 days old.
 

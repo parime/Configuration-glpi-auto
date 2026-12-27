@@ -9542,8 +9542,6 @@ msgstr "ClamAV %1$s, database delle firme %2$s: le minacce recenti non vengono r
 msgid "Vérifiez que le service de mise à jour freshclam tourne sur le serveur de l'antivirus et qu'il peut joindre les miroirs de ClamAV."
 msgstr "Verificate che il servizio di aggiornamento freshclam sia in esecuzione sul server dell'antivirus e possa raggiungere i mirror di ClamAV."
 
-msgid "Le journal de l'onglet « Antivirus » indique pour chacun le fichier, la signature détectée, le compte et l'élément visé."
-msgstr "Il registro della scheda «Antivirus» indica per ciascuno il file, la firma rilevata, l'account e l'elemento interessato."
 
 msgid "Pour un fichier infecté, prévenez la personne concernée et faites vérifier son poste."
 msgstr "Per un file infetto, avvisate la persona interessata e fate controllare il suo computer."
@@ -9566,3 +9564,32 @@ msgstr "Indirizzo del registro antivirus"
 #, php-format
 msgid "analyse impossible : %s"
 msgstr "scansione impossibile: %s"
+
+msgid "Journal antivirus"
+msgstr "Registro antivirus"
+
+#, php-format
+msgid "%d refus en 30 jours"
+msgstr "%d rifiuti in 30 giorni"
+
+#, php-format
+msgid "Dernière entrée du journal : %s"
+msgstr "Ultima voce del registro: %s"
+
+msgid "Ouvrir le journal antivirus"
+msgstr "Aprire il registro antivirus"
+
+msgid "Le journal détaillé (fichier, signature, compte, élément visé) est un écran d'usage : Configuration > Configuration GLPI Auto, onglet « Audit de configuration »."
+msgstr "Il registro dettagliato (file, firma, account, elemento interessato) è una schermata d'uso: Configurazione > Configuration GLPI Auto, scheda «Audit di configurazione»."
+
+msgid "Retour à l'audit de configuration"
+msgstr "Torna all'audit di configurazione"
+
+msgid "Réglages de l'analyse antivirus"
+msgstr "Impostazioni della scansione antivirus"
+
+msgid "L'analyse antivirus des documents est désactivée : le journal ne se remplit pas."
+msgstr "La scansione antivirus dei documenti è disattivata: il registro non si riempie."
+
+msgid "Le journal antivirus indique pour chacun le fichier, la signature détectée, le compte et l'élément visé."
+msgstr "Il registro antivirus indica per ciascuno il file, la firma rilevata, l'account e l'elemento interessato."

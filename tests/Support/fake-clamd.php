@@ -24,6 +24,7 @@
  *
  * Mode « silent » (premier argument) : accepte les connexions sans jamais répondre (délai dépassé).
  * Mode « limit » : répond « INSTREAM size limit exceeded. ERROR » au-delà de 1 024 octets.
+ * Mode « nodb » : démon sans base de signatures (VERSION sans base, tout contenu déclaré sain).
  * S'arrête seul après 60 secondes.
  */
 
@@ -74,7 +75,7 @@ while (time() < $end) {
     if ($command === 'zPING') {
         fwrite($client, "PONG\0");
     } elseif ($command === 'zVERSION') {
-        fwrite($client, "ClamAV 1.4.1/27500/Sat Dec 26 08:24:02 2026\0");
+        fwrite($client, $mode === 'nodb' ? "ClamAV 1.4.1\0" : "ClamAV 1.4.1/27500/Sat Dec 26 08:24:02 2026\0");
     } elseif ($command === 'zINSTREAM') {
         $content = '';
         $reply = null;
@@ -97,7 +98,7 @@ while (time() < $end) {
                 break;
             }
         }
-        $reply ??= ($eicar !== false && $eicar !== '' && $content === $eicar) ? "stream: Eicar-Test-Signature FOUND\0" : "stream: OK\0";
+        $reply ??= ($mode !== 'nodb' && $eicar !== false && $eicar !== '' && $content === $eicar) ? "stream: Eicar-Test-Signature FOUND\0" : "stream: OK\0";
         fwrite($client, $reply);
     } else {
         fwrite($client, "UNKNOWN COMMAND\0");

@@ -9622,8 +9622,6 @@ msgstr "ClamAV %1$s, Signaturdatenbank %2$s: Neue Bedrohungen werden nicht erkan
 msgid "Vérifiez que le service de mise à jour freshclam tourne sur le serveur de l'antivirus et qu'il peut joindre les miroirs de ClamAV."
 msgstr "Prüfen Sie, ob der Aktualisierungsdienst freshclam auf dem Server des Virenscanners läuft und die ClamAV-Spiegelserver erreichen kann."
 
-msgid "Le journal de l'onglet « Antivirus » indique pour chacun le fichier, la signature détectée, le compte et l'élément visé."
-msgstr "Das Protokoll auf der Registerkarte „Antivirus“ zeigt für jedes die Datei, die erkannte Signatur, das Konto und das betroffene Element."
 
 msgid "Pour un fichier infecté, prévenez la personne concernée et faites vérifier son poste."
 msgstr "Bei einer infizierten Datei informieren Sie die betroffene Person und lassen Sie ihren Rechner prüfen."
@@ -9646,3 +9644,32 @@ msgstr "Adresse des Virenprotokolls"
 #, php-format
 msgid "analyse impossible : %s"
 msgstr "Prüfung nicht möglich: %s"
+
+msgid "Journal antivirus"
+msgstr "Virenprotokoll"
+
+#, php-format
+msgid "%d refus en 30 jours"
+msgstr "%d Ablehnungen in 30 Tagen"
+
+#, php-format
+msgid "Dernière entrée du journal : %s"
+msgstr "Letzter Protokolleintrag: %s"
+
+msgid "Ouvrir le journal antivirus"
+msgstr "Virenprotokoll öffnen"
+
+msgid "Le journal détaillé (fichier, signature, compte, élément visé) est un écran d'usage : Configuration > Configuration GLPI Auto, onglet « Audit de configuration »."
+msgstr "Das ausführliche Protokoll (Datei, Signatur, Konto, betroffenes Element) ist ein Arbeitsbildschirm: Einstellungen > Configuration GLPI Auto, Registerkarte „Konfigurationsaudit“."
+
+msgid "Retour à l'audit de configuration"
+msgstr "Zurück zum Konfigurationsaudit"
+
+msgid "Réglages de l'analyse antivirus"
+msgstr "Einstellungen der Virenprüfung"
+
+msgid "L'analyse antivirus des documents est désactivée : le journal ne se remplit pas."
+msgstr "Die Virenprüfung der Dokumente ist deaktiviert: Das Protokoll wird nicht gefüllt."
+
+msgid "Le journal antivirus indique pour chacun le fichier, la signature détectée, le compte et l'élément visé."
+msgstr "Das Virenprotokoll zeigt für jedes die Datei, die erkannte Signatur, das Konto und das betroffene Element."

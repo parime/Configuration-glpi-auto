@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 12:20+0000\n"
+"POT-Creation-Date: 2026-12-27 15:35+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3273,7 +3273,7 @@ msgid "Compte robot"
 msgstr ""
 
 #: templates/wizard_docker_inventory.html.twig templates/config.html.twig
-#: templates/_antivirus_settings.html.twig src/NotificationTargetConfig.php:169
+#: templates/antivirus_log.html.twig src/NotificationTargetConfig.php:169
 msgid "Compte"
 msgstr ""
 
@@ -3929,7 +3929,7 @@ msgstr ""
 msgid "Passerelle"
 msgstr ""
 
-#: templates/address_plan.html.twig templates/_antivirus_settings.html.twig
+#: templates/address_plan.html.twig templates/antivirus_log.html.twig
 msgid "Résultat"
 msgstr ""
 
@@ -4443,47 +4443,82 @@ msgid ""
 "antivirus) pour vérifier que la détection fonctionne."
 msgstr ""
 
-#: templates/_antivirus_settings.html.twig
+#: templates/_antivirus_settings.html.twig templates/antivirus_log.html.twig
 msgid "Journal des refus et des analyses impossibles"
 msgstr ""
 
-#: templates/_antivirus_settings.html.twig
+#: templates/_antivirus_settings.html.twig templates/antivirus_log.html.twig
 msgid "Aucun document refusé ni aucune analyse impossible pour le moment."
 msgstr ""
 
-#: templates/_antivirus_settings.html.twig src/Import/TicketImporter.php:217
+#: templates/_antivirus_settings.html.twig
+#, php-format
+msgid "%d refus en 30 jours"
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig
+#, php-format
+msgid "Dernière entrée du journal : %s"
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig
+msgid "Ouvrir le journal antivirus"
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig
+msgid ""
+"Le journal détaillé (fichier, signature, compte, élément visé) est un écran "
+"d'usage : Configuration > Configuration GLPI Auto, onglet « Audit de "
+"configuration »."
+msgstr ""
+
+#: templates/antivirus_log.html.twig
+msgid "Retour à l'audit de configuration"
+msgstr ""
+
+#: templates/antivirus_log.html.twig
+msgid "Réglages de l'analyse antivirus"
+msgstr ""
+
+#: templates/antivirus_log.html.twig
+msgid ""
+"L'analyse antivirus des documents est désactivée : le journal ne se remplit "
+"pas."
+msgstr ""
+
+#: templates/antivirus_log.html.twig src/Import/TicketImporter.php:217
 msgid "Date"
 msgstr ""
 
-#: templates/_antivirus_settings.html.twig
+#: templates/antivirus_log.html.twig
 msgid "Fichier"
 msgstr ""
 
-#: templates/_antivirus_settings.html.twig
+#: templates/antivirus_log.html.twig
 msgid "Signature ou cause"
 msgstr ""
 
-#: templates/_antivirus_settings.html.twig src/NotificationTargetConfig.php:170
+#: templates/antivirus_log.html.twig src/NotificationTargetConfig.php:170
 msgid "Élément visé"
 msgstr ""
 
-#: templates/_antivirus_settings.html.twig
+#: templates/antivirus_log.html.twig
 msgid "Infecté, refusé"
 msgstr ""
 
-#: templates/_antivirus_settings.html.twig
+#: templates/antivirus_log.html.twig
 msgid "Non analysé, accepté"
 msgstr ""
 
-#: templates/_antivirus_settings.html.twig
+#: templates/antivirus_log.html.twig
 msgid "Non analysé, refusé"
 msgstr ""
 
-#: templates/_antivirus_settings.html.twig src/NotificationTargetConfig.php:222
+#: templates/antivirus_log.html.twig src/NotificationTargetConfig.php:222
 msgid "Collecteur ou action automatique"
 msgstr ""
 
-#: templates/_antivirus_settings.html.twig
+#: templates/antivirus_log.html.twig
 #, php-format
 msgid ""
 "Les %1$d derniers jours sont conservés. Chaque refus est aussi noté dans le "
@@ -4978,6 +5013,10 @@ msgstr ""
 #: ajax/mailcollector_test.php:62
 #, php-format
 msgid "Échec de la connexion : %s"
+msgstr ""
+
+#: front/antivirus.php:31 src/Audit/Checks/AntivirusCheck.php:99
+msgid "Journal antivirus"
 msgstr ""
 
 #: front/audit.php:47
@@ -5981,46 +6020,46 @@ msgstr ""
 msgid "Chevauche le réseau de la ligne %s."
 msgstr ""
 
-#: src/Antivirus/AntivirusPage.php:51
+#: src/Antivirus/AntivirusPage.php:53
 msgid ""
 "Adresse du démon clamd invalide : écrivez par exemple tcp://127.0.0.1:3310 "
 "ou unix:///run/clamav/clamd.ctl. Réglages non enregistrés."
 msgstr ""
 
-#: src/Antivirus/AntivirusPage.php:66
+#: src/Antivirus/AntivirusPage.php:68
 msgid "Analyse antivirus des documents activée."
 msgstr ""
 
-#: src/Antivirus/AntivirusPage.php:67
+#: src/Antivirus/AntivirusPage.php:69
 msgid "Réglages de l'analyse antivirus enregistrés (analyse désactivée)."
 msgstr ""
 
-#: src/Antivirus/AntivirusPage.php:85
+#: src/Antivirus/AntivirusPage.php:87
 #, php-format
 msgid ""
 "Le démon clamd ne répond pas à l'adresse %1$s (%2$s). Vérifiez qu'il est "
 "démarré et que l'adresse est la bonne."
 msgstr ""
 
-#: src/Antivirus/AntivirusPage.php:98
+#: src/Antivirus/AntivirusPage.php:100
 #, php-format
 msgid ""
 "Connexion réussie : %1$s, base de signatures %2$s. Le fichier de test EICAR "
 "est bien détecté (%3$s)."
 msgstr ""
 
-#: src/Antivirus/AntivirusPage.php:108
+#: src/Antivirus/AntivirusPage.php:110
 #, php-format
 msgid ""
 "Le démon clamd répond (%1$s), mais le fichier de test EICAR n'a pas été "
 "détecté (%2$s) : vérifiez que la base de signatures est chargée."
 msgstr ""
 
-#: src/Antivirus/AntivirusPage.php:120
+#: src/Antivirus/AntivirusPage.php:122
 msgid "non chargée"
 msgstr ""
 
-#: src/Antivirus/AntivirusPage.php:125
+#: src/Antivirus/AntivirusPage.php:127
 #, php-format
 msgid "%1$d du %2$s"
 msgstr ""
@@ -6248,8 +6287,8 @@ msgstr[1] ""
 
 #: src/Audit/Checks/AntivirusCheck.php:97
 msgid ""
-"Le journal de l'onglet « Antivirus » indique pour chacun le fichier, la "
-"signature détectée, le compte et l'élément visé."
+"Le journal antivirus indique pour chacun le fichier, la signature détectée, "
+"le compte et l'élément visé."
 msgstr ""
 
 #: src/Audit/Checks/AntivirusCheck.php:98

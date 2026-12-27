@@ -21,9 +21,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   et retiré du dossier temporaire ; quand l'analyse est impossible (démon arrêté, délai dépassé,
   fichier trop gros pour clamd), le document est accepté et l'incident noté, sauf si
   l'administrateur choisit de refuser. Bouton « Tester la connexion » (version, base de signatures et
-  détection du fichier de test EICAR), journal des refus et des analyses impossibles (fichier,
+  détection du fichier de test EICAR) ; journal des refus et des analyses impossibles (fichier,
   signature, compte, élément visé ; conservé 365 jours, aussi écrit dans
-  `files/_log/configurationglpiauto-antivirus.log`), notification facultative « Document refusé par
+  `files/_log/configurationglpiauto-antivirus.log`), écran d'usage rattaché à l'onglet « Audit de
+  configuration » (`front/antivirus.php`, mêmes droits que l'audit), notification facultative « Document refusé par
   l'antivirus » à l'administrateur GLPI. Aucun service en ligne : rien ne quitte le serveur.
   Réglages rangés dans la configuration de GLPI (propres au serveur, non repris par les Blueprints).
 - **Audit : contrôle « Analyse antivirus des documents »** (#580) : analyse désactivée (information),

@@ -94,9 +94,9 @@ final class AntivirusCheck implements AuditCheckInterface
             $findings[] = $this->finding(
                 AuditFinding::SEVERITY_INFO,
                 sprintf(_n('%d document refusé par l\'antivirus en 30 jours', '%d documents refusés par l\'antivirus en 30 jours', $refused, 'configurationglpiauto'), $refused),
-                __('Le journal de l\'onglet « Antivirus » indique pour chacun le fichier, la signature détectée, le compte et l\'élément visé.', 'configurationglpiauto'),
+                __('Le journal antivirus indique pour chacun le fichier, la signature détectée, le compte et l\'élément visé.', 'configurationglpiauto'),
                 __('Pour un fichier infecté, prévenez la personne concernée et faites vérifier son poste.', 'configurationglpiauto'),
-                $link
+                [__('Journal antivirus', 'configurationglpiauto') => \GlpiPlugin\Configurationglpiauto\FrontUrl::get('antivirus.php')]
             );
         }
 
