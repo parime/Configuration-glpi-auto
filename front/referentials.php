@@ -65,7 +65,7 @@ $content = (string) ($_POST['content'] ?? '');
 $fileError = false;
 $file = $_FILES['referential_file'] ?? null;
 if (is_array($file) && ($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
-    $ok = ($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK && is_uploaded_file((string) $file['tmp_name'])
+    $ok = $file['error'] === UPLOAD_ERR_OK && is_uploaded_file((string) $file['tmp_name'])
         && (int) $file['size'] <= ReferentialParser::MAX_BYTES;
     $content = $ok ? (string) file_get_contents((string) $file['tmp_name']) : '';
     $fileError = !$ok;
