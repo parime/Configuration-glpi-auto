@@ -9384,3 +9384,149 @@ msgid "Trop d'essais successifs : réessayez dans %d minute, ou demandez à votr
 msgid_plural "Trop d'essais successifs : réessayez dans %d minutes, ou demandez à votre administrateur de débloquer l'accès."
 msgstr[0] "Trop d'essais successifs : réessayez dans %d minute, ou demandez à votre administrateur de débloquer l'accès."
 msgstr[1] "Trop d'essais successifs : réessayez dans %d minutes, ou demandez à votre administrateur de débloquer l'accès."
+
+msgid "Production"
+msgstr "Production"
+
+msgid "Préproduction"
+msgstr "Préproduction"
+
+msgid "Recette"
+msgstr "Recette"
+
+msgid "Développement"
+msgstr "Développement"
+
+msgid "Autre (libellé libre)"
+msgstr "Autre (libellé libre)"
+
+msgid "Ceci n'est pas la production : les tickets et les réglages saisis ici ne sont pas ceux de l'équipe."
+msgstr "Ceci n'est pas la production : les tickets et les réglages saisis ici ne sont pas ceux de l'équipe."
+
+msgid "Environnement de l'instance"
+msgstr "Environnement de l'instance"
+
+#, php-format
+msgid "Instance « %s » : les notifications par courriel sont actives"
+msgstr "Instance « %s » : les notifications par courriel sont actives"
+
+msgid "Sur une copie de la production, de vrais messages peuvent partir vers de vrais utilisateurs (nouveau ticket, réponse, rappel)."
+msgstr "Sur une copie de la production, de vrais messages peuvent partir vers de vrais utilisateurs (nouveau ticket, réponse, rappel)."
+
+msgid "Désactivez les notifications par courriel dans Configuration > Notifications, ou dirigez l'envoi vers une boîte de test."
+msgstr "Désactivez les notifications par courriel dans Configuration > Notifications, ou dirigez l'envoi vers une boîte de test."
+
+#, php-format
+msgid "Instance « %1$s » : %2$d collecteur(s) de courriels actif(s)"
+msgstr "Instance « %1$s » : %2$d collecteur(s) de courriels actif(s)"
+
+msgid "Un collecteur relève la boîte de messagerie, et supprime souvent les messages relevés : sur une copie de la production, il prend les demandes destinées à la production."
+msgstr "Un collecteur relève la boîte de messagerie, et supprime souvent les messages relevés : sur une copie de la production, il prend les demandes destinées à la production."
+
+msgid "Désactivez ces collecteurs, ou faites-les pointer vers une boîte de test."
+msgstr "Désactivez ces collecteurs, ou faites-les pointer vers une boîte de test."
+
+#, php-format
+msgid "Instance « %1$s » : %2$d action(s) automatique(s) qui envoient vers l'extérieur"
+msgstr "Instance « %1$s » : %2$d action(s) automatique(s) qui envoient vers l'extérieur"
+
+#, php-format
+msgid "Actions automatiques actives : %s. Elles envoient des courriels, des webhooks ou des statistiques depuis cette instance."
+msgstr "Actions automatiques actives : %s. Elles envoient des courriels, des webhooks ou des statistiques depuis cette instance."
+
+msgid "Désactivez celles qui ne servent pas aux essais dans Configuration > Actions automatiques."
+msgstr "Désactivez celles qui ne servent pas aux essais dans Configuration > Actions automatiques."
+
+#, php-format
+msgid "Instance « %s » : l'adresse de l'application est celle de la production"
+msgstr "Instance « %s » : l'adresse de l'application est celle de la production"
+
+#, php-format
+msgid "L'adresse de l'application (%s) est celle déclarée pour la production : les liens des messages et des documents ouvrent la production."
+msgstr "L'adresse de l'application (%s) est celle déclarée pour la production : les liens des messages et des documents ouvrent la production."
+
+msgid "Corrigez l'adresse de l'application dans Configuration > Générale, ou l'adresse de production dans l'onglet Environnement de la page du plugin."
+msgstr "Corrigez l'adresse de l'application dans Configuration > Générale, ou l'adresse de production dans l'onglet Environnement de la page du plugin."
+
+msgid "Instance hors production isolée"
+msgstr "Instance hors production isolée"
+
+msgid "Environnement"
+msgstr "Environnement"
+
+msgid "Adresse de production ignorée : saisissez une adresse complète commençant par http:// ou https://."
+msgstr "Adresse de production ignorée : saisissez une adresse complète commençant par http:// ou https://."
+
+msgid "Environnement enregistré : production, aucun bandeau n'est affiché."
+msgstr "Environnement enregistré : production, aucun bandeau n'est affiché."
+
+#, php-format
+msgid "Environnement enregistré : %s. Le bandeau s'affiche à la prochaine page ouverte."
+msgstr "Environnement enregistré : %s. Le bandeau s'affiche à la prochaine page ouverte."
+
+msgid "Les réglages du plugin, et seulement eux : délais des contrôles de l'audit, rapport périodique, fin de support des systèmes et du matériel, protection des connexions, environnement de l'instance."
+msgstr "Les réglages du plugin, et seulement eux : délais des contrôles de l'audit, rapport périodique, fin de support des systèmes et du matériel, protection des connexions, environnement de l'instance."
+
+msgid "Environnement de cette instance"
+msgstr "Environnement de cette instance"
+
+msgid "Production : aucun bandeau"
+msgstr "Production : aucun bandeau"
+
+msgid "Hors production : bandeau affiché"
+msgstr "Hors production : bandeau affiché"
+
+msgid "À quoi sert ce réglage ?"
+msgstr "À quoi sert ce réglage ?"
+
+msgid "Une instance de recette ou de préproduction ressemble trait pour trait à la production. Choisissez ici ce qu'est ce GLPI : hors production, un bandeau de couleur rappelle sur chaque page où l'on se trouve, et le titre de l'onglet du navigateur commence par le nom de l'environnement. Ce réglage reste propre à ce serveur : un Blueprint ne le transporte pas."
+msgstr "Une instance de recette ou de préproduction ressemble trait pour trait à la production. Choisissez ici ce qu'est ce GLPI : hors production, un bandeau de couleur rappelle sur chaque page où l'on se trouve, et le titre de l'onglet du navigateur commence par le nom de l'environnement. Ce réglage reste propre à ce serveur : un Blueprint ne le transporte pas."
+
+msgid "Cette instance est"
+msgstr "Cette instance est"
+
+msgid "Libellé libre (choix « Autre »)"
+msgstr "Libellé libre (choix « Autre »)"
+
+msgid "Formation"
+msgstr "Formation"
+
+msgid "Nom écrit dans le bandeau quand vous choisissez « Autre ». Sans libellé, « Autre (libellé libre) » est affiché."
+msgstr "Nom écrit dans le bandeau quand vous choisissez « Autre ». Sans libellé, « Autre (libellé libre) » est affiché."
+
+msgid "Adresse de la production"
+msgstr "Adresse de la production"
+
+msgid "Facultatif. Hors production, l'audit signale une adresse de l'application identique à celle-ci : les liens des messages ouvriraient la production."
+msgstr "Facultatif. Hors production, l'audit signale une adresse de l'application identique à celle-ci : les liens des messages ouvriraient la production."
+
+msgid "Adresse de l'application de ce GLPI :"
+msgstr "Adresse de l'application de ce GLPI :"
+
+msgid "Texte du bandeau"
+msgstr "Texte du bandeau"
+
+msgid "Vide : texte par défaut. Variables possibles : {environnement}, {adresse} (adresse de ce GLPI), {entite} (entité active). Le nom de l'environnement est toujours écrit au début du bandeau."
+msgstr "Vide : texte par défaut. Variables possibles : {environnement}, {adresse} (adresse de ce GLPI), {entite} (entité active). Le nom de l'environnement est toujours écrit au début du bandeau."
+
+msgid "Afficher aussi le bandeau sur la page de connexion"
+msgstr "Afficher aussi le bandeau sur la page de connexion"
+
+msgid "Aperçu du bandeau"
+msgstr "Aperçu du bandeau"
+
+msgid "Cette instance est déclarée comme production : aucun bandeau n'est affiché. Choisissez un autre environnement pour voir l'aperçu."
+msgstr "Cette instance est déclarée comme production : aucun bandeau n'est affiché. Choisissez un autre environnement pour voir l'aperçu."
+
+msgid "Couleur fixe pour chaque environnement, texte blanc très contrasté. Pour distinguer encore mieux cette instance, choisissez aussi une palette différente de celle de la production dans vos préférences GLPI."
+msgstr "Couleur fixe pour chaque environnement, texte blanc très contrasté. Pour distinguer encore mieux cette instance, choisissez aussi une palette différente de celle de la production dans vos préférences GLPI."
+
+msgid "L'adresse de l'application de ce GLPI est celle de la production : corrigez-la dans Configuration > Générale."
+msgstr "L'adresse de l'application de ce GLPI est celle de la production : corrigez-la dans Configuration > Générale."
+
+msgid "Ouvrir la configuration générale"
+msgstr "Ouvrir la configuration générale"
+
+msgid "L'audit vérifie aussi ce qui, sur cette instance, agit encore à l'extérieur : notifications par courriel, collecteurs de courriels, actions automatiques."
+msgstr "L'audit vérifie aussi ce qui, sur cette instance, agit encore à l'extérieur : notifications par courriel, collecteurs de courriels, actions automatiques."
+

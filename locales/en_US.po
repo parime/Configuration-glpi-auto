@@ -9172,3 +9172,148 @@ msgid "Trop d'essais successifs : réessayez dans %d minute, ou demandez à votr
 msgid_plural "Trop d'essais successifs : réessayez dans %d minutes, ou demandez à votre administrateur de débloquer l'accès."
 msgstr[0] "Too many successive attempts: try again in %d minute, or ask your administrator to unlock access."
 msgstr[1] "Too many successive attempts: try again in %d minutes, or ask your administrator to unlock access."
+
+msgid "Production"
+msgstr "Production"
+
+msgid "Préproduction"
+msgstr "Staging"
+
+msgid "Recette"
+msgstr "Test"
+
+msgid "Développement"
+msgstr "Development"
+
+msgid "Autre (libellé libre)"
+msgstr "Other (free label)"
+
+msgid "Ceci n'est pas la production : les tickets et les réglages saisis ici ne sont pas ceux de l'équipe."
+msgstr "This is not production: tickets and settings entered here are not the team's real ones."
+
+msgid "Environnement de l'instance"
+msgstr "Instance environment"
+
+#, php-format
+msgid "Instance « %s » : les notifications par courriel sont actives"
+msgstr "\"%s\" instance: email notifications are enabled"
+
+msgid "Sur une copie de la production, de vrais messages peuvent partir vers de vrais utilisateurs (nouveau ticket, réponse, rappel)."
+msgstr "On a copy of production, real messages can be sent to real users (new ticket, reply, reminder)."
+
+msgid "Désactivez les notifications par courriel dans Configuration > Notifications, ou dirigez l'envoi vers une boîte de test."
+msgstr "Disable email notifications in Setup > Notifications, or send them to a test mailbox."
+
+#, php-format
+msgid "Instance « %1$s » : %2$d collecteur(s) de courriels actif(s)"
+msgstr "\"%1$s\" instance: %2$d active mail collector(s)"
+
+msgid "Un collecteur relève la boîte de messagerie, et supprime souvent les messages relevés : sur une copie de la production, il prend les demandes destinées à la production."
+msgstr "A collector reads the mailbox and often deletes the messages it fetches: on a copy of production, it takes requests meant for production."
+
+msgid "Désactivez ces collecteurs, ou faites-les pointer vers une boîte de test."
+msgstr "Disable these collectors, or point them to a test mailbox."
+
+#, php-format
+msgid "Instance « %1$s » : %2$d action(s) automatique(s) qui envoient vers l'extérieur"
+msgstr "\"%1$s\" instance: %2$d automatic action(s) sending outside"
+
+#, php-format
+msgid "Actions automatiques actives : %s. Elles envoient des courriels, des webhooks ou des statistiques depuis cette instance."
+msgstr "Active automatic actions: %s. They send emails, webhooks or statistics from this instance."
+
+msgid "Désactivez celles qui ne servent pas aux essais dans Configuration > Actions automatiques."
+msgstr "Disable those not needed for testing in Setup > Automatic actions."
+
+#, php-format
+msgid "Instance « %s » : l'adresse de l'application est celle de la production"
+msgstr "\"%s\" instance: the application URL is the production one"
+
+#, php-format
+msgid "L'adresse de l'application (%s) est celle déclarée pour la production : les liens des messages et des documents ouvrent la production."
+msgstr "The application URL (%s) is the one entered for production: links in messages and documents open production."
+
+msgid "Corrigez l'adresse de l'application dans Configuration > Générale, ou l'adresse de production dans l'onglet Environnement de la page du plugin."
+msgstr "Fix the application URL in Setup > General, or the production URL in the Environment tab of the plugin page."
+
+msgid "Instance hors production isolée"
+msgstr "Non-production instance isolated"
+
+msgid "Environnement"
+msgstr "Environment"
+
+msgid "Adresse de production ignorée : saisissez une adresse complète commençant par http:// ou https://."
+msgstr "Production URL ignored: enter a full address starting with http:// or https://."
+
+msgid "Environnement enregistré : production, aucun bandeau n'est affiché."
+msgstr "Environment saved: production, no banner is shown."
+
+#, php-format
+msgid "Environnement enregistré : %s. Le bandeau s'affiche à la prochaine page ouverte."
+msgstr "Environment saved: %s. The banner appears on the next page opened."
+
+msgid "Les réglages du plugin, et seulement eux : délais des contrôles de l'audit, rapport périodique, fin de support des systèmes et du matériel, protection des connexions, environnement de l'instance."
+msgstr "The plugin settings, and only them: audit check delays, periodic report, end of support of systems and hardware, login protection, instance environment."
+
+msgid "Environnement de cette instance"
+msgstr "Environment of this instance"
+
+msgid "Production : aucun bandeau"
+msgstr "Production: no banner"
+
+msgid "Hors production : bandeau affiché"
+msgstr "Non-production: banner shown"
+
+msgid "À quoi sert ce réglage ?"
+msgstr "What is this setting for?"
+
+msgid "Une instance de recette ou de préproduction ressemble trait pour trait à la production. Choisissez ici ce qu'est ce GLPI : hors production, un bandeau de couleur rappelle sur chaque page où l'on se trouve, et le titre de l'onglet du navigateur commence par le nom de l'environnement. Ce réglage reste propre à ce serveur : un Blueprint ne le transporte pas."
+msgstr "A test or staging instance looks exactly like production. Choose here what this GLPI is: outside production, a coloured banner on every page reminds users where they are, and the browser tab title starts with the environment name. This setting belongs to this server: a Blueprint does not carry it."
+
+msgid "Cette instance est"
+msgstr "This instance is"
+
+msgid "Libellé libre (choix « Autre »)"
+msgstr "Free label (\"Other\" choice)"
+
+msgid "Formation"
+msgstr "Training"
+
+msgid "Nom écrit dans le bandeau quand vous choisissez « Autre ». Sans libellé, « Autre (libellé libre) » est affiché."
+msgstr "Name written in the banner when you choose \"Other\". Without a label, \"Other (free label)\" is shown."
+
+msgid "Adresse de la production"
+msgstr "Production URL"
+
+msgid "Facultatif. Hors production, l'audit signale une adresse de l'application identique à celle-ci : les liens des messages ouvriraient la production."
+msgstr "Optional. Outside production, the audit reports an application URL identical to this one: links in messages would open production."
+
+msgid "Adresse de l'application de ce GLPI :"
+msgstr "Application URL of this GLPI:"
+
+msgid "Texte du bandeau"
+msgstr "Banner text"
+
+msgid "Vide : texte par défaut. Variables possibles : {environnement}, {adresse} (adresse de ce GLPI), {entite} (entité active). Le nom de l'environnement est toujours écrit au début du bandeau."
+msgstr "Empty: default text. Available variables: {environnement}, {adresse} (URL of this GLPI), {entite} (active entity); {environment}, {url} and {entity} also work. The environment name is always written at the start of the banner."
+
+msgid "Afficher aussi le bandeau sur la page de connexion"
+msgstr "Also show the banner on the login page"
+
+msgid "Aperçu du bandeau"
+msgstr "Banner preview"
+
+msgid "Cette instance est déclarée comme production : aucun bandeau n'est affiché. Choisissez un autre environnement pour voir l'aperçu."
+msgstr "This instance is declared as production: no banner is shown. Choose another environment to see the preview."
+
+msgid "Couleur fixe pour chaque environnement, texte blanc très contrasté. Pour distinguer encore mieux cette instance, choisissez aussi une palette différente de celle de la production dans vos préférences GLPI."
+msgstr "Fixed colour for each environment, high-contrast white text. To tell this instance apart even better, also choose a palette different from the production one in your GLPI preferences."
+
+msgid "L'adresse de l'application de ce GLPI est celle de la production : corrigez-la dans Configuration > Générale."
+msgstr "The application URL of this GLPI is the production one: fix it in Setup > General."
+
+msgid "Ouvrir la configuration générale"
+msgstr "Open the general setup"
+
+msgid "L'audit vérifie aussi ce qui, sur cette instance, agit encore à l'extérieur : notifications par courriel, collecteurs de courriels, actions automatiques."
+msgstr "The audit also checks what still acts outside on this instance: email notifications, mail collectors, automatic actions."
