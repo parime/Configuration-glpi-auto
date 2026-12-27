@@ -9530,5 +9530,3 @@ msgstr "Ouvrir la configuration générale"
 msgid "L'audit vérifie aussi ce qui, sur cette instance, agit encore à l'extérieur : notifications par courriel, collecteurs de courriels, actions automatiques."
 msgstr "L'audit vérifie aussi ce qui, sur cette instance, agit encore à l'extérieur : notifications par courriel, collecteurs de courriels, actions automatiques."
 
-msgid "Ouvrir l'audit"
-msgstr "Ouvrir l'audit"

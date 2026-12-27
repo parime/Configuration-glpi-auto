@@ -362,7 +362,6 @@ final class ConfigSettings
                 && $settings['production_url'] === InstanceEnvironment::normalizeUrl($applicationUrl),
             'label_max'       => InstanceEnvironment::LABEL_MAX,
             'text_max'        => InstanceEnvironment::TEXT_MAX,
-            'audit_url'       => FrontUrl::get('audit.php'),
             'general_url'     => \Config::getFormURL(),
         ];
     }

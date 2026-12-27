@@ -9318,5 +9318,3 @@ msgstr "Open the general setup"
 msgid "L'audit vérifie aussi ce qui, sur cette instance, agit encore à l'extérieur : notifications par courriel, collecteurs de courriels, actions automatiques."
 msgstr "The audit also checks what still acts outside on this instance: email notifications, mail collectors, automatic actions."
 
-msgid "Ouvrir l'audit"
-msgstr "Open the audit"

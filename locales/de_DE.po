@@ -9606,5 +9606,3 @@ msgstr "Allgemeine Einrichtung öffnen"
 msgid "L'audit vérifie aussi ce qui, sur cette instance, agit encore à l'extérieur : notifications par courriel, collecteurs de courriels, actions automatiques."
 msgstr "Das Audit prüft auch, was auf dieser Instanz noch nach außen wirkt: E-Mail-Benachrichtigungen, E-Mail-Sammler, automatische Aktionen."
 
-msgid "Ouvrir l'audit"
-msgstr "Audit öffnen"

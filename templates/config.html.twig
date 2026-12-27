@@ -517,8 +517,8 @@
                <a href="{{ env.general_url }}" class="alert-link">{{ __('Ouvrir la configuration générale', 'configurationglpiauto') }}</a></div>
          {% endif %}
          {% if not env.is_production %}
-            <p class="mt-3 mb-0"><i class="ti ti-shield-check me-1"></i>{{ __('L\'audit vérifie aussi ce qui, sur cette instance, agit encore à l\'extérieur : notifications par courriel, collecteurs de courriels, actions automatiques.', 'configurationglpiauto') }}
-               <a href="{{ env.audit_url }}" class="text-decoration-underline">{{ __('Ouvrir l\'audit', 'configurationglpiauto') }}</a></p>
+            {# Page des réglages : pas de lien vers l'audit (usage, menu Configuration > Configuration GLPI Auto). #}
+            <p class="mt-3 mb-0"><i class="ti ti-shield-check me-1"></i>{{ __('L\'audit vérifie aussi ce qui, sur cette instance, agit encore à l\'extérieur : notifications par courriel, collecteurs de courriels, actions automatiques.', 'configurationglpiauto') }}</p>
          {% endif %}
       </div>
    </div>

@@ -9381,5 +9381,3 @@ msgstr "Otwórz konfigurację ogólną"
 msgid "L'audit vérifie aussi ce qui, sur cette instance, agit encore à l'extérieur : notifications par courriel, collecteurs de courriels, actions automatiques."
 msgstr "Audyt sprawdza też, co na tej instancji nadal działa na zewnątrz: powiadomienia e-mail, kolektory poczty, akcje automatyczne."
 
-msgid "Ouvrir l'audit"
-msgstr "Otwórz audyt"

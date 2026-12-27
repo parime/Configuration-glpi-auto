@@ -9446,5 +9446,3 @@ msgstr "Abrir a configuração geral"
 msgid "L'audit vérifie aussi ce qui, sur cette instance, agit encore à l'extérieur : notifications par courriel, collecteurs de courriels, actions automatiques."
 msgstr "A auditoria verifica também o que, nesta instância, ainda atua para o exterior: notificações por e-mail, coletores de e-mail, ações automáticas."
 
-msgid "Ouvrir l'audit"
-msgstr "Abrir a auditoria"
