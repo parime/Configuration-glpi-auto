@@ -195,7 +195,7 @@ final class ClamdClient
             $this->checkDeadline($deadline);
             $part = fread($socket, 4096);
             if ($part === false || $part === '') {
-                if (stream_get_meta_data($socket)['timed_out'] ?? false) {
+                if (stream_get_meta_data($socket)['timed_out']) {
                     throw new ClamdException('timeout');
                 }
                 if (feof($socket)) {
