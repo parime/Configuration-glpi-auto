@@ -9301,6 +9301,152 @@ msgid_plural "Trop d'essais successifs : réessayez dans %d minutes, ou demandez
 msgstr[0] "Tentativas sucessivas demais: tente novamente em %d minuto, ou peça ao seu administrador que desbloqueie o acesso."
 msgstr[1] "Tentativas sucessivas demais: tente novamente em %d minutos, ou peça ao seu administrador que desbloqueie o acesso."
 
+msgid "Production"
+msgstr "Produção"
+
+msgid "Préproduction"
+msgstr "Pré-produção"
+
+msgid "Recette"
+msgstr "Homologação"
+
+msgid "Développement"
+msgstr "Desenvolvimento"
+
+msgid "Autre (libellé libre)"
+msgstr "Outro (rótulo livre)"
+
+msgid "Ceci n'est pas la production : les tickets et les réglages saisis ici ne sont pas ceux de l'équipe."
+msgstr "Isto não é a produção: os chamados e configurações inseridos aqui não são os reais da equipe."
+
+msgid "Environnement de l'instance"
+msgstr "Ambiente da instância"
+
+#, php-format
+msgid "Instance « %s » : les notifications par courriel sont actives"
+msgstr "Instância «%s»: as notificações por e-mail estão ativas"
+
+msgid "Sur une copie de la production, de vrais messages peuvent partir vers de vrais utilisateurs (nouveau ticket, réponse, rappel)."
+msgstr "Numa cópia da produção, mensagens reais podem ser enviadas a utilizadores reais (novo chamado, resposta, lembrete)."
+
+msgid "Désactivez les notifications par courriel dans Configuration > Notifications, ou dirigez l'envoi vers une boîte de test."
+msgstr "Desative as notificações por e-mail em Configuração > Notificações, ou envie-as para uma caixa de teste."
+
+#, php-format
+msgid "Instance « %1$s » : %2$d collecteur(s) de courriels actif(s)"
+msgstr "Instância «%1$s»: %2$d coletor(es) de e-mail ativo(s)"
+
+msgid "Un collecteur relève la boîte de messagerie, et supprime souvent les messages relevés : sur une copie de la production, il prend les demandes destinées à la production."
+msgstr "Um coletor lê a caixa de correio e muitas vezes apaga as mensagens recolhidas: numa cópia da produção, apanha os pedidos destinados à produção."
+
+msgid "Désactivez ces collecteurs, ou faites-les pointer vers une boîte de test."
+msgstr "Desative estes coletores, ou aponte-os para uma caixa de teste."
+
+#, php-format
+msgid "Instance « %1$s » : %2$d action(s) automatique(s) qui envoient vers l'extérieur"
+msgstr "Instância «%1$s»: %2$d ação(ões) automática(s) que enviam para o exterior"
+
+#, php-format
+msgid "Actions automatiques actives : %s. Elles envoient des courriels, des webhooks ou des statistiques depuis cette instance."
+msgstr "Ações automáticas ativas: %s. Enviam e-mails, webhooks ou estatísticas a partir desta instância."
+
+msgid "Désactivez celles qui ne servent pas aux essais dans Configuration > Actions automatiques."
+msgstr "Desative as que não servem para os testes em Configuração > Ações automáticas."
+
+#, php-format
+msgid "Instance « %s » : l'adresse de l'application est celle de la production"
+msgstr "Instância «%s»: o URL da aplicação é o da produção"
+
+#, php-format
+msgid "L'adresse de l'application (%s) est celle déclarée pour la production : les liens des messages et des documents ouvrent la production."
+msgstr "O URL da aplicação (%s) é o declarado para a produção: os links das mensagens e documentos abrem a produção."
+
+msgid "Corrigez l'adresse de l'application dans Configuration > Générale, ou l'adresse de production dans l'onglet Environnement de la page du plugin."
+msgstr "Corrija o URL da aplicação em Configuração > Geral, ou o URL de produção no separador Ambiente da página do plugin."
+
+msgid "Instance hors production isolée"
+msgstr "Instância fora de produção isolada"
+
+msgid "Environnement"
+msgstr "Ambiente"
+
+msgid "Adresse de production ignorée : saisissez une adresse complète commençant par http:// ou https://."
+msgstr "URL de produção ignorado: introduza um endereço completo começando por http:// ou https://."
+
+msgid "Environnement enregistré : production, aucun bandeau n'est affiché."
+msgstr "Ambiente guardado: produção, nenhum banner é exibido."
+
+#, php-format
+msgid "Environnement enregistré : %s. Le bandeau s'affiche à la prochaine page ouverte."
+msgstr "Ambiente guardado: %s. O banner aparece na próxima página aberta."
+
+msgid "Les réglages du plugin, et seulement eux : délais des contrôles de l'audit, rapport périodique, fin de support des systèmes et du matériel, protection des connexions, environnement de l'instance."
+msgstr "As configurações do plugin, e só elas: prazos dos controlos da auditoria, relatório periódico, fim de suporte de sistemas e hardware, proteção de acessos, ambiente da instância."
+
+msgid "Environnement de cette instance"
+msgstr "Ambiente desta instância"
+
+msgid "Production : aucun bandeau"
+msgstr "Produção: sem banner"
+
+msgid "Hors production : bandeau affiché"
+msgstr "Fora de produção: banner exibido"
+
+msgid "À quoi sert ce réglage ?"
+msgstr "Para que serve esta configuração?"
+
+msgid "Une instance de recette ou de préproduction ressemble trait pour trait à la production. Choisissez ici ce qu'est ce GLPI : hors production, un bandeau de couleur rappelle sur chaque page où l'on se trouve, et le titre de l'onglet du navigateur commence par le nom de l'environnement. Ce réglage reste propre à ce serveur : un Blueprint ne le transporte pas."
+msgstr "Uma instância de homologação ou pré-produção é idêntica à produção. Escolha aqui o que é este GLPI: fora de produção, um banner colorido lembra em cada página onde se está, e o título do separador do navegador começa pelo nome do ambiente. Esta configuração é própria deste servidor: um Blueprint não a transporta."
+
+msgid "Cette instance est"
+msgstr "Esta instância é"
+
+msgid "Libellé libre (choix « Autre »)"
+msgstr "Rótulo livre (opção «Outro»)"
+
+msgid "Formation"
+msgstr "Formação"
+
+msgid "Nom écrit dans le bandeau quand vous choisissez « Autre ». Sans libellé, « Autre (libellé libre) » est affiché."
+msgstr "Nome escrito no banner quando escolhe «Outro». Sem rótulo, é exibido «Outro (rótulo livre)»."
+
+msgid "Adresse de la production"
+msgstr "URL da produção"
+
+msgid "Facultatif. Hors production, l'audit signale une adresse de l'application identique à celle-ci : les liens des messages ouvriraient la production."
+msgstr "Opcional. Fora de produção, a auditoria assinala um URL da aplicação idêntico a este: os links das mensagens abririam a produção."
+
+msgid "Adresse de l'application de ce GLPI :"
+msgstr "URL da aplicação deste GLPI:"
+
+msgid "Texte du bandeau"
+msgstr "Texto do banner"
+
+msgid "Vide : texte par défaut. Variables possibles : {environnement}, {adresse} (adresse de ce GLPI), {entite} (entité active). Le nom de l'environnement est toujours écrit au début du bandeau."
+msgstr "Vazio: texto predefinido. Variáveis possíveis: {environnement}, {adresse} (URL deste GLPI), {entite} (entidade ativa); também funcionam {environment}, {url} e {entity}. O nome do ambiente é sempre escrito no início do banner."
+
+msgid "Afficher aussi le bandeau sur la page de connexion"
+msgstr "Mostrar também o banner na página de início de sessão"
+
+msgid "Aperçu du bandeau"
+msgstr "Pré-visualização do banner"
+
+msgid "Cette instance est déclarée comme production : aucun bandeau n'est affiché. Choisissez un autre environnement pour voir l'aperçu."
+msgstr "Esta instância está declarada como produção: nenhum banner é exibido. Escolha outro ambiente para ver a pré-visualização."
+
+msgid "Couleur fixe pour chaque environnement, texte blanc très contrasté. Pour distinguer encore mieux cette instance, choisissez aussi une palette différente de celle de la production dans vos préférences GLPI."
+msgstr "Cor fixa para cada ambiente, texto branco de alto contraste. Para distinguir ainda melhor esta instância, escolha também uma paleta diferente da produção nas suas preferências do GLPI."
+
+msgid "L'adresse de l'application de ce GLPI est celle de la production : corrigez-la dans Configuration > Générale."
+msgstr "O URL da aplicação deste GLPI é o da produção: corrija-o em Configuração > Geral."
+
+msgid "Ouvrir la configuration générale"
+msgstr "Abrir a configuração geral"
+
+msgid "L'audit vérifie aussi ce qui, sur cette instance, agit encore à l'extérieur : notifications par courriel, collecteurs de courriels, actions automatiques."
+msgstr "A auditoria verifica também o que, nesta instância, ainda atua para o exterior: notificações por e-mail, coletores de e-mail, ações automáticas."
+
+
 #, php-format
 msgid "%d document refusé par l'antivirus en 30 jours"
 msgid_plural "%d documents refusés par l'antivirus en 30 jours"
@@ -9461,7 +9607,6 @@ msgstr "ClamAV %1$s, base de assinaturas %2$s: as ameaças recentes não são re
 
 msgid "Vérifiez que le service de mise à jour freshclam tourne sur le serveur de l'antivirus et qu'il peut joindre les miroirs de ClamAV."
 msgstr "Verifique se o serviço de atualização freshclam está rodando no servidor do antivírus e se consegue acessar os espelhos do ClamAV."
-
 
 msgid "Pour un fichier infecté, prévenez la personne concernée et faites vérifier son poste."
 msgstr "Para um arquivo infectado, avise a pessoa envolvida e mande verificar o computador dela."

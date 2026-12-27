@@ -42,7 +42,7 @@ class Config extends Compat\Base\ConfigBase
     // first since that's also natural display order.
     public const PRIORITY_LEVELS = [6, 5, 4, 3, 2, 1];
 
-    private const SINGLETON_ID = 1;
+    public const SINGLETON_ID = 1;
 
     // Stable keys for the 11 top-level category branches (CategoryBuilder::CATEGORIES): used to
     // validate category_branches against a whitelist, same role PRIORITY_LEVELS plays for tiers.
@@ -269,6 +269,12 @@ class Config extends Compat\Base\ConfigBase
             'audit_eol_days' => 180,
             'audit_eol_mapping' => '',
             'audit_versions_gap' => 3,
+            // Issue #581 : environnement de l'instance, production par défaut (aucun bandeau).
+            'instance_environment' => 'production',
+            'instance_environment_label' => '',
+            'instance_banner_text' => '',
+            'instance_banner_login' => 0,
+            'instance_production_url' => '',
             // Issue #579 : protection des connexions, désactivée par défaut.
             'loginguard_enabled' => 0,
             'loginguard_threshold' => 5,
@@ -728,6 +734,24 @@ class Config extends Compat\Base\ConfigBase
         // Issue #582 : seuil d'écart de versions borné (0 = contrôle désactivé).
         if (isset($input['audit_versions_gap'])) {
             $input['audit_versions_gap'] = \GlpiPlugin\Configurationglpiauto\Audit\SoftwareVersions::threshold($input['audit_versions_gap']);
+        }
+
+        // Issue #581 : environnement connu (production sinon), textes sur une ligne sans balise,
+        // adresse de production http(s) valide ou vide.
+        if (isset($input['instance_environment'])) {
+            $input['instance_environment'] = InstanceEnvironment::normalize($input['instance_environment']);
+        }
+        if (isset($input['instance_environment_label'])) {
+            $input['instance_environment_label'] = InstanceEnvironment::cleanText($input['instance_environment_label'], InstanceEnvironment::LABEL_MAX);
+        }
+        if (isset($input['instance_banner_text'])) {
+            $input['instance_banner_text'] = InstanceEnvironment::cleanText($input['instance_banner_text'], InstanceEnvironment::TEXT_MAX);
+        }
+        if (isset($input['instance_banner_login'])) {
+            $input['instance_banner_login'] = empty($input['instance_banner_login']) ? 0 : 1;
+        }
+        if (isset($input['instance_production_url'])) {
+            $input['instance_production_url'] = InstanceEnvironment::normalizeUrl($input['instance_production_url']);
         }
 
         // Issue #579 : réglages de la protection des connexions bornés, listes rangées (entrées

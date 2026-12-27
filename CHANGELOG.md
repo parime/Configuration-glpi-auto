@@ -11,6 +11,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Environnement de l'instance : bandeau hors production** (#581). Nouvel onglet « Environnement »
+  de la page du plugin : production (par défaut, aucun bandeau), préproduction, recette,
+  développement ou libellé libre. Hors production, un bandeau s'affiche en haut de chaque page,
+  interface simplifiée comprise, et au choix sur la page de connexion : couleur fixe par
+  environnement, texte blanc contrasté (7:1 au moins), nom de l'environnement toujours écrit, texte
+  réglable avec les variables `{environnement}`, `{adresse}` et `{entite}` ; le titre de l'onglet du
+  navigateur commence par le nom de l'environnement. Aperçu sur la page du plugin. Le Blueprint ne
+  transporte pas ce réglage et une restauration ne le change pas.
+- **Audit : contrôle « Instance hors production isolée »** (#581), sans objet en production :
+  notifications par courriel actives, collecteurs de courriels actifs (critique), actions
+  automatiques actives qui envoient vers l'extérieur (notifications, collecteurs, webhooks,
+  télémétrie, rapport d'audit) et adresse de l'application identique à l'adresse de production
+  indiquée (critique). Hors production, le contrôle « Notifications activées » est sans objet.
 - **Analyse antivirus locale (ClamAV) des documents déposés** (#580), désactivée par défaut, réglée
   dans le nouvel onglet « Antivirus » de la page du plugin. Chaque document est envoyé au démon clamd
   (socket TCP ou Unix, commande INSTREAM, délai maximal réglable) avant que GLPI ne l'enregistre :

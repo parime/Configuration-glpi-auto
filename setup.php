@@ -22,6 +22,7 @@ use GlpiPlugin\Configurationglpiauto\ConfigHistory;
 use GlpiPlugin\Configurationglpiauto\ConfigurationProfile;
 use GlpiPlugin\Configurationglpiauto\DropdownUnicity;
 use GlpiPlugin\Configurationglpiauto\FuelType;
+use GlpiPlugin\Configurationglpiauto\InstanceEnvironment;
 use GlpiPlugin\Configurationglpiauto\LoginGuard\LoginGuardListener;
 
 // Hard runtime requirement: GLPI does not autoload plugin src/ classes on its own.
@@ -73,6 +74,9 @@ function plugin_init_configurationglpiauto(): void
     // couleurs nommées de Tabler (green, blue...), absentes de GLPI et de Tabler : sans cette feuille,
     // les badges verts et bleus de la page d'audit s'affichent sans fond.
     $PLUGIN_HOOKS[Hooks::ADD_CSS]['configurationglpiauto'] = ['css/configurationglpiauto.css'];
+    // Issue #581 : style du bandeau d'environnement et de son aperçu sur la page du plugin (quelques
+    // lignes, sans effet tant qu'aucun bandeau n'est affiché).
+    $PLUGIN_HOOKS[Hooks::ADD_CSS]['configurationglpiauto'][] = InstanceEnvironment::CSS_FILE;
 
     Plugin::registerClass(ConfigurationProfile::class);
     // Onglet des profils GLPI : attribuer les droits du plugin depuis l'interface.
@@ -95,6 +99,10 @@ function plugin_init_configurationglpiauto(): void
     // Issue #579 : protection facultative contre les essais répétés de mot de passe (désactivée par
     // défaut). Ne s'accroche qu'à l'envoi des formulaires de connexion et de mot de passe oublié.
     LoginGuardListener::register();
+
+    // Issue #581 : bandeau de l'environnement (recette, préproduction...) en haut de chaque page.
+    // Rien n'est ajouté en production, l'environnement par défaut.
+    InstanceEnvironment::register();
 }
 
 /**

@@ -229,6 +229,16 @@ connecter : compte de secours, adresse de confiance, fin du blocage, ou sur le s
 recours, `define('PLUGIN_CONFIGURATIONGLPIAUTO_LOGINGUARD_OFF', true);` dans
 `config/local_define.php` coupe la protection.
 
+**Environnement de l'instance (recette, préproduction)** : l'onglet « Environnement » des réglages
+du plugin indique ce qu'est ce GLPI : production (par défaut, rien ne change), préproduction,
+recette, développement ou un libellé libre. Hors production, un bandeau de couleur s'affiche en haut
+de chaque page, interface simplifiée comprise, et le titre de l'onglet du navigateur commence par le
+nom de l'environnement ; une case l'affiche aussi sur la page de connexion. Le texte du bandeau
+accepte les variables `{environnement}`, `{adresse}` et `{entite}`. Ce réglage reste propre au
+serveur : un Blueprint ne le transporte pas, une restauration ne le change pas. Hors production,
+l'audit signale ce qui agit encore à l'extérieur : notifications par courriel, collecteurs de
+courriels, actions automatiques qui envoient des messages, des webhooks ou des statistiques, et une
+adresse de l'application identique à l'adresse de production indiquée dans l'onglet.
 **Analyse antivirus des documents (ClamAV)** : GLPI contrôle l'extension et la taille des fichiers
 déposés, pas leur contenu. L'onglet « Antivirus » des réglages du plugin fait vérifier chaque
 document par l'antivirus libre et gratuit ClamAV avant son enregistrement : pièces jointes des
@@ -588,6 +598,15 @@ more: rescue account, trusted address, end of the lock, or on the server
 resort, `define('PLUGIN_CONFIGURATIONGLPIAUTO_LOGINGUARD_OFF', true);` in
 `config/local_define.php` switches the protection off.
 
+**Instance environment (test, staging)**: the "Environment" tab of the plugin settings states what
+this GLPI is: production (the default, nothing changes), staging, test, development or a free label.
+Outside production, a coloured banner is shown at the top of every page, simplified interface
+included, and the browser tab title starts with the environment name; a checkbox also shows it on
+the login page. The banner text accepts the variables `{environnement}`, `{adresse}` and `{entite}`
+(or `{environment}`, `{url}` and `{entity}`). This setting belongs to the server: a Blueprint does
+not carry it and a restore does not change it. Outside production, the audit reports what still
+acts outside: email notifications, mail collectors, automatic actions that send messages, webhooks
+or statistics, and an application URL identical to the production URL entered in the tab.
 **Antivirus scan of documents (ClamAV)**: GLPI checks the extension and size of uploaded files, not
 their content. The "Antivirus" tab of the plugin settings has every document checked by the free,
 open source ClamAV antivirus before it is stored: ticket and follow-up attachments, documents added

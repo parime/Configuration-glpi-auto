@@ -50,6 +50,8 @@ final class BlueprintSerializer
      * tels quels (un `id`/`configurationprofiles_id` importé référencerait une ligne qui n'existe
      * pas forcément sur l'instance de destination). `version_check` (#498) : choix propre à ce
      * serveur (accès ou non à Internet), pas une configuration de GLPI à reproduire ailleurs.
+     * `instance_*` (#581) : environnement de ce serveur (production, recette...) ; une recette ne
+     * doit jamais s'afficher comme production après un import, ni l'inverse.
      */
     private const INSTANCE_SPECIFIC_FIELDS = [
         'id',
@@ -57,6 +59,24 @@ final class BlueprintSerializer
         'date_creation',
         'date_mod',
         'version_check',
+        'instance_environment',
+        'instance_environment_label',
+        'instance_banner_text',
+        'instance_banner_login',
+        'instance_production_url',
+    ];
+
+    /**
+     * Issue #581 : champs propres au serveur qu'une restauration ne remet pas non plus à leur valeur
+     * par défaut (absents du résultat de import(), donc jamais écrits) : restaurer un instantané
+     * sur une recette ne doit pas la faire passer en production.
+     */
+    public const KEPT_ON_IMPORT_FIELDS = [
+        'instance_environment',
+        'instance_environment_label',
+        'instance_banner_text',
+        'instance_banner_login',
+        'instance_production_url',
     ];
 
     /**
@@ -129,6 +149,9 @@ final class BlueprintSerializer
 
         foreach (self::INSTANCE_SPECIFIC_FIELDS as $field) {
             unset($imported[$field]);
+        }
+        foreach (self::KEPT_ON_IMPORT_FIELDS as $field) {
+            unset($result[$field]);
         }
 
         foreach ($currentDefaults as $key => $defaultValue) {

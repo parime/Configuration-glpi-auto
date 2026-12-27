@@ -18,6 +18,7 @@
 namespace GlpiPlugin\Configurationglpiauto\Audit;
 
 use GlpiPlugin\Configurationglpiauto\Config;
+use GlpiPlugin\Configurationglpiauto\InstanceEnvironment;
 
 /**
  * Issue #466 : poids, libellés et applicabilité des contrôles de l'audit, pour la note de
@@ -49,6 +50,7 @@ final class AuditControlCatalog
         'network_consistency'              => self::WEIGHT_OPERATIONS,
         'mail_collectors'                  => self::WEIGHT_OPERATIONS,
         'blueprint_drift'                  => self::WEIGHT_OPERATIONS,
+        'non_production_instance'          => self::WEIGHT_OPERATIONS,
     ];
 
     public static function weight(string $key): int
@@ -99,6 +101,7 @@ final class AuditControlCatalog
             'blueprint_drift'                  => __('Conformité au dernier Blueprint appliqué', 'configurationglpiauto'),
             'software_versions'                => __('Versions de GLPI et des plugins', 'configurationglpiauto'),
             'failed_logins'                    => __('Essais de connexion échoués', 'configurationglpiauto'),
+            'non_production_instance'          => __('Instance hors production isolée', 'configurationglpiauto'),
             'antivirus'                        => __('Analyse antivirus des documents', 'configurationglpiauto'),
         ];
 
@@ -130,6 +133,13 @@ final class AuditControlCatalog
         }
         if (!$sessionTracking) {
             $keys[] = 'session_security';
+        }
+        // Issue #581 : contrôles de l'instance hors production sans objet en production ; hors
+        // production, des notifications désactivées sont l'état voulu, pas un défaut.
+        if (array_key_exists('instance_environment', $configFields)) {
+            $keys[] = InstanceEnvironment::isProduction(InstanceEnvironment::settings($configFields))
+                ? 'non_production_instance'
+                : 'notifications_disabled';
         }
 
         return $keys;

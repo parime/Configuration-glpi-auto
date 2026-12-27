@@ -224,6 +224,11 @@ final class Installer
                 `audit_eol_days` int NOT NULL DEFAULT 180,
                 `audit_eol_mapping` text,
                 `audit_versions_gap` int NOT NULL DEFAULT 3,
+                `instance_environment` varchar(255) NOT NULL DEFAULT 'production',
+                `instance_environment_label` varchar(255) NOT NULL DEFAULT '',
+                `instance_banner_text` text,
+                `instance_banner_login` tinyint NOT NULL DEFAULT 0,
+                `instance_production_url` varchar(255) NOT NULL DEFAULT '',
                 `loginguard_enabled` tinyint NOT NULL DEFAULT 0,
                 `loginguard_threshold` int NOT NULL DEFAULT 5,
                 `loginguard_window` int NOT NULL DEFAULT 15,
@@ -433,6 +438,13 @@ final class Installer
             $migration->addField(self::CONFIGS_TABLE, 'audit_eol_mapping', 'text');
             // #582 : écart (en versions publiées) qui rend critique le retard de GLPI ou d'un plugin, 0 = contrôle désactivé.
             $migration->addField(self::CONFIGS_TABLE, 'audit_versions_gap', 'integer', ['value' => 3]);
+            // #581 : environnement de l'instance ; production par défaut, donc aucun bandeau sur
+            // une instance mise à jour tant que l'administrateur ne choisit pas un autre environnement.
+            $migration->addField(self::CONFIGS_TABLE, 'instance_environment', 'string', ['value' => 'production']);
+            $migration->addField(self::CONFIGS_TABLE, 'instance_environment_label', 'string', ['value' => '']);
+            $migration->addField(self::CONFIGS_TABLE, 'instance_banner_text', 'text');
+            $migration->addField(self::CONFIGS_TABLE, 'instance_banner_login', 'bool', ['value' => 0]);
+            $migration->addField(self::CONFIGS_TABLE, 'instance_production_url', 'string', ['value' => '']);
             // #579 : protection facultative contre les essais répétés de mot de passe, désactivée.
             $migration->addField(self::CONFIGS_TABLE, 'loginguard_enabled', 'bool', ['value' => 0]);
             $migration->addField(self::CONFIGS_TABLE, 'loginguard_threshold', 'integer', ['value' => 5]);

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 15:35+0000\n"
+"POT-Creation-Date: 2026-12-27 16:09+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1250,7 +1250,8 @@ msgid "Montrer les nouveaux tickets sur la page d'accueil"
 msgstr ""
 
 #: templates/wizard.html.twig templates/config.html.twig
-#: src/Audit/Checks/NotificationsDisabledCheck.php:41
+#: src/Audit/Checks/NonProductionInstanceCheck.php:84
+#: src/Audit/Checks/NotificationsDisabledCheck.php:42
 #: src/Blueprint/FieldGroupLabel.php:46
 msgid "Notifications"
 msgstr ""
@@ -3069,7 +3070,7 @@ msgid "Ouvrir les réglages"
 msgstr ""
 
 #: templates/audit.html.twig templates/config.html.twig
-#: src/Audit/AuditControlCatalog.php:85
+#: src/Audit/AuditControlCatalog.php:87
 msgid "Fin de support des systèmes et du matériel"
 msgstr ""
 
@@ -3949,7 +3950,7 @@ msgstr ""
 msgid ""
 "Les réglages du plugin, et seulement eux : délais des contrôles de l'audit, "
 "rapport périodique, fin de support des systèmes et du matériel, protection "
-"des connexions."
+"des connexions, environnement de l'instance."
 msgstr ""
 
 #: templates/config.html.twig
@@ -4356,6 +4357,112 @@ msgid ""
 "En dernier recours, déclarez la constante suivante dans le fichier config/"
 "local_define.php de GLPI : la protection ne bloque plus rien tant qu'elle y "
 "reste."
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Environnement de cette instance"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Production : aucun bandeau"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Hors production : bandeau affiché"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "À quoi sert ce réglage ?"
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"Une instance de recette ou de préproduction ressemble trait pour trait à la "
+"production. Choisissez ici ce qu'est ce GLPI : hors production, un bandeau "
+"de couleur rappelle sur chaque page où l'on se trouve, et le titre de "
+"l'onglet du navigateur commence par le nom de l'environnement. Ce réglage "
+"reste propre à ce serveur : un Blueprint ne le transporte pas."
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Cette instance est"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Libellé libre (choix « Autre »)"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Formation"
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"Nom écrit dans le bandeau quand vous choisissez « Autre ». Sans libellé, "
+"« Autre (libellé libre) » est affiché."
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Adresse de la production"
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"Facultatif. Hors production, l'audit signale une adresse de l'application "
+"identique à celle-ci : les liens des messages ouvriraient la production."
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Adresse de l'application de ce GLPI :"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Texte du bandeau"
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"Vide : texte par défaut. Variables possibles : {environnement}, {adresse} "
+"(adresse de ce GLPI), {entite} (entité active). Le nom de l'environnement "
+"est toujours écrit au début du bandeau."
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Afficher aussi le bandeau sur la page de connexion"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Aperçu du bandeau"
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"Cette instance est déclarée comme production : aucun bandeau n'est affiché. "
+"Choisissez un autre environnement pour voir l'aperçu."
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"Couleur fixe pour chaque environnement, texte blanc très contrasté. Pour "
+"distinguer encore mieux cette instance, choisissez aussi une palette "
+"différente de celle de la production dans vos préférences GLPI."
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"L'adresse de l'application de ce GLPI est celle de la production : corrigez-"
+"la dans Configuration > Générale."
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Ouvrir la configuration générale"
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"L'audit vérifie aussi ce qui, sur cette instance, agit encore à "
+"l'extérieur : notifications par courriel, collecteurs de courriels, actions "
+"automatiques."
 msgstr ""
 
 #: templates/_antivirus_settings.html.twig
@@ -5038,7 +5145,7 @@ msgid ""
 "GLPI Auto."
 msgstr ""
 
-#: front/audit.php:86 src/ConfigSettings.php:220
+#: front/audit.php:86 src/ConfigSettings.php:230
 msgid "Activez d'abord le contrôle de fin de support."
 msgstr ""
 
@@ -6080,107 +6187,111 @@ msgid ""
 "prévenez votre service informatique."
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:76
+#: src/Audit/AuditControlCatalog.php:78
 msgid "Notifications activées"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:77
+#: src/Audit/AuditControlCatalog.php:79
 msgid "Adresse des entités"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:78
+#: src/Audit/AuditControlCatalog.php:80
 msgid "Adresse e-mail de l'administrateur"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:79
+#: src/Audit/AuditControlCatalog.php:81
 msgid "Statuts des éléments définis"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:80
+#: src/Audit/AuditControlCatalog.php:82
 msgid "Statuts recommandés présents"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:81
+#: src/Audit/AuditControlCatalog.php:83
 msgid "Intitulés en double"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:82
+#: src/Audit/AuditControlCatalog.php:84
 msgid "Logiciels en double"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:83
+#: src/Audit/AuditControlCatalog.php:85
 msgid "Matériel qui ne remonte plus"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:84
+#: src/Audit/AuditControlCatalog.php:86
 msgid "Garanties expirées ou proches"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:86
+#: src/Audit/AuditControlCatalog.php:88
 msgid "Fiches de matériel incomplètes"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:87
+#: src/Audit/AuditControlCatalog.php:89
 msgid "Cohérence du réseau"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:88
+#: src/Audit/AuditControlCatalog.php:90
 msgid "Logiciels sans catégorie"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:89
+#: src/Audit/AuditControlCatalog.php:91
 msgid "Calendrier actif"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:90
+#: src/Audit/AuditControlCatalog.php:92
 msgid "SLA définis"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:91
+#: src/Audit/AuditControlCatalog.php:93
 msgid "Catégories de tickets définies"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:92
+#: src/Audit/AuditControlCatalog.php:94
 msgid "Comptes par défaut neutralisés"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:93
+#: src/Audit/AuditControlCatalog.php:95
 msgid "Politique de mots de passe"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:94
+#: src/Audit/AuditControlCatalog.php:96
 msgid "Double authentification des comptes à privilèges"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:95
+#: src/Audit/AuditControlCatalog.php:97
 msgid "Revue des comptes à privilèges"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:96
+#: src/Audit/AuditControlCatalog.php:98
 msgid "Sessions et ré-authentification (GLPI 12)"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:97
+#: src/Audit/AuditControlCatalog.php:99
 msgid "Dictionnaires d'inventaire"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:98
+#: src/Audit/AuditControlCatalog.php:100
 msgid "Collecteurs de messagerie"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:99
+#: src/Audit/AuditControlCatalog.php:101
 msgid "Conformité au dernier Blueprint appliqué"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:100
+#: src/Audit/AuditControlCatalog.php:102
 msgid "Versions de GLPI et des plugins"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:101
+#: src/Audit/AuditControlCatalog.php:103
 msgid "Essais de connexion échoués"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:102
+#: src/Audit/AuditControlCatalog.php:104
+msgid "Instance hors production isolée"
+msgstr ""
+
+#: src/Audit/AuditControlCatalog.php:105
 msgid "Analyse antivirus des documents"
 msgstr ""
 
@@ -6549,7 +6660,7 @@ msgid ""
 "générés et la conformité."
 msgstr ""
 
-#: src/Audit/Checks/FailedLoginsCheck.php:45 src/ConfigSettings.php:59
+#: src/Audit/Checks/FailedLoginsCheck.php:45 src/ConfigSettings.php:60
 msgid "Connexions"
 msgstr ""
 
@@ -6954,6 +7065,83 @@ msgid ""
 "manuellement."
 msgstr ""
 
+#: src/Audit/Checks/NonProductionInstanceCheck.php:63
+#: src/Audit/Checks/NonProductionInstanceCheck.php:132
+msgid "Environnement de l'instance"
+msgstr ""
+
+#: src/Audit/Checks/NonProductionInstanceCheck.php:81
+#, php-format
+msgid "Instance « %s » : les notifications par courriel sont actives"
+msgstr ""
+
+#: src/Audit/Checks/NonProductionInstanceCheck.php:82
+msgid ""
+"Sur une copie de la production, de vrais messages peuvent partir vers de "
+"vrais utilisateurs (nouveau ticket, réponse, rappel)."
+msgstr ""
+
+#: src/Audit/Checks/NonProductionInstanceCheck.php:83
+msgid ""
+"Désactivez les notifications par courriel dans Configuration > "
+"Notifications, ou dirigez l'envoi vers une boîte de test."
+msgstr ""
+
+#: src/Audit/Checks/NonProductionInstanceCheck.php:98
+#, php-format
+msgid "Instance « %1$s » : %2$d collecteur(s) de courriels actif(s)"
+msgstr ""
+
+#: src/Audit/Checks/NonProductionInstanceCheck.php:99
+msgid ""
+"Un collecteur relève la boîte de messagerie, et supprime souvent les "
+"messages relevés : sur une copie de la production, il prend les demandes "
+"destinées à la production."
+msgstr ""
+
+#: src/Audit/Checks/NonProductionInstanceCheck.php:100
+msgid ""
+"Désactivez ces collecteurs, ou faites-les pointer vers une boîte de test."
+msgstr ""
+
+#: src/Audit/Checks/NonProductionInstanceCheck.php:111
+#, php-format
+msgid ""
+"Instance « %1$s » : %2$d action(s) automatique(s) qui envoient vers "
+"l'extérieur"
+msgstr ""
+
+#: src/Audit/Checks/NonProductionInstanceCheck.php:113
+#, php-format
+msgid ""
+"Actions automatiques actives : %s. Elles envoient des courriels, des "
+"webhooks ou des statistiques depuis cette instance."
+msgstr ""
+
+#: src/Audit/Checks/NonProductionInstanceCheck.php:116
+msgid ""
+"Désactivez celles qui ne servent pas aux essais dans Configuration > Actions "
+"automatiques."
+msgstr ""
+
+#: src/Audit/Checks/NonProductionInstanceCheck.php:126
+#, php-format
+msgid "Instance « %s » : l'adresse de l'application est celle de la production"
+msgstr ""
+
+#: src/Audit/Checks/NonProductionInstanceCheck.php:128
+#, php-format
+msgid ""
+"L'adresse de l'application (%s) est celle déclarée pour la production : les "
+"liens des messages et des documents ouvrent la production."
+msgstr ""
+
+#: src/Audit/Checks/NonProductionInstanceCheck.php:131
+msgid ""
+"Corrigez l'adresse de l'application dans Configuration > Générale, ou "
+"l'adresse de production dans l'onglet Environnement de la page du plugin."
+msgstr ""
+
 #: src/Audit/Checks/NoSlaConfiguredCheck.php:47
 msgid "Aucun SLA n'est configuré"
 msgstr ""
@@ -7002,17 +7190,17 @@ msgid ""
 "en manuellement."
 msgstr ""
 
-#: src/Audit/Checks/NotificationsDisabledCheck.php:54
+#: src/Audit/Checks/NotificationsDisabledCheck.php:57
 msgid "Les notifications sont désactivées"
 msgstr ""
 
-#: src/Audit/Checks/NotificationsDisabledCheck.php:56
+#: src/Audit/Checks/NotificationsDisabledCheck.php:59
 msgid ""
 "Aucune notification (nouveau ticket, réponse, rappel...) n'est envoyée par "
 "GLPI."
 msgstr ""
 
-#: src/Audit/Checks/NotificationsDisabledCheck.php:59
+#: src/Audit/Checks/NotificationsDisabledCheck.php:62
 msgid "Activez les notifications dans la configuration générale de GLPI."
 msgstr ""
 
@@ -7719,91 +7907,112 @@ msgstr ""
 msgid "Sauvegarde automatique avant application"
 msgstr ""
 
-#: src/ConfigSettings.php:56
+#: src/ConfigSettings.php:57
 msgid "Général"
 msgstr ""
 
-#: src/ConfigSettings.php:57
+#: src/ConfigSettings.php:58
 msgid "Audit"
 msgstr ""
 
-#: src/ConfigSettings.php:58
+#: src/ConfigSettings.php:59
 msgid "Fin de support"
 msgstr ""
 
-#: src/ConfigSettings.php:60
+#: src/ConfigSettings.php:61
+msgid "Environnement"
+msgstr ""
+
+#: src/ConfigSettings.php:62
 msgid "Antivirus"
 msgstr ""
 
-#: src/ConfigSettings.php:133
+#: src/ConfigSettings.php:136
 msgid "Vérification des nouvelles versions enregistrée."
 msgstr ""
 
-#: src/ConfigSettings.php:161
+#: src/ConfigSettings.php:171
 msgid "Contrôles du parc enregistrés."
 msgstr ""
 
-#: src/ConfigSettings.php:173
+#: src/ConfigSettings.php:183
 msgid "Éléments surveillés enregistrés."
 msgstr ""
 
-#: src/ConfigSettings.php:196
+#: src/ConfigSettings.php:206
 msgid "Réglages du rapport d'audit enregistrés."
 msgstr ""
 
-#: src/ConfigSettings.php:211
+#: src/ConfigSettings.php:221
 msgid "Réglages de fin de support enregistrés."
 msgstr ""
 
-#: src/ConfigSettings.php:217
+#: src/ConfigSettings.php:227
 msgid ""
 "Correspondances proposées ajoutées : vérifiez-les avant de télécharger les "
 "dates."
 msgstr ""
 
-#: src/ConfigSettings.php:231
+#: src/ConfigSettings.php:241
 #, php-format
 msgid "%1$d cycle(s) importé(s) pour %2$s."
 msgstr ""
 
-#: src/ConfigSettings.php:233
+#: src/ConfigSettings.php:243
 msgid ""
 "Fichier refusé : choisissez le fichier JSON d'un produit endoflife.date (2 "
 "Mo au plus) et indiquez son identifiant, par exemple « windows »."
 msgstr ""
 
-#: src/ConfigSettings.php:252
+#: src/ConfigSettings.php:262
 msgid "Blocage levé."
 msgstr ""
 
-#: src/ConfigSettings.php:252
+#: src/ConfigSettings.php:262
 msgid "Ce blocage n'existe plus."
 msgstr ""
 
-#: src/ConfigSettings.php:261 src/Console/LoginGuardCommand.php:59
+#: src/ConfigSettings.php:271 src/Console/LoginGuardCommand.php:59
 #, php-format
 msgid "%d blocage(s) levé(s), essais notés effacés."
 msgstr ""
 
-#: src/ConfigSettings.php:267
+#: src/ConfigSettings.php:277
 #, php-format
 msgid "%d ancien(s) essai(s) ou blocage(s) terminé(s) supprimé(s)."
 msgstr ""
 
-#: src/ConfigSettings.php:292
+#: src/ConfigSettings.php:302
 msgid ""
 "Réglages enregistrés, mais la protection reste désactivée : ajoutez d'abord "
 "aux comptes exclus du blocage au moins un compte d'administration actif "
 "(compte de secours)."
 msgstr ""
 
-#: src/ConfigSettings.php:301
+#: src/ConfigSettings.php:311
 msgid "Protection des connexions activée."
 msgstr ""
 
-#: src/ConfigSettings.php:302
+#: src/ConfigSettings.php:312
 msgid ""
 "Réglages de la protection des connexions enregistrés (protection désactivée)."
+msgstr ""
+
+#: src/ConfigSettings.php:334
+msgid ""
+"Adresse de production ignorée : saisissez une adresse complète commençant "
+"par http:// ou https://."
+msgstr ""
+
+#: src/ConfigSettings.php:340
+msgid "Environnement enregistré : production, aucun bandeau n'est affiché."
+msgstr ""
+
+#: src/ConfigSettings.php:342
+#, php-format
+msgid ""
+"Environnement enregistré : %s. Le bandeau s'affiche à la prochaine page "
+"ouverte."
 msgstr ""
 
 #: src/ConfigurationProfile.php:71
@@ -9507,6 +9716,32 @@ msgstr ""
 #: src/Import/TicketImporter.php:1117
 #, php-format
 msgid "%1$s : étiquette « %2$s » non créée"
+msgstr ""
+
+#: src/InstanceEnvironment.php:83
+msgid "Production"
+msgstr ""
+
+#: src/InstanceEnvironment.php:84
+msgid "Préproduction"
+msgstr ""
+
+#: src/InstanceEnvironment.php:85
+msgid "Recette"
+msgstr ""
+
+#: src/InstanceEnvironment.php:86
+msgid "Développement"
+msgstr ""
+
+#: src/InstanceEnvironment.php:87
+msgid "Autre (libellé libre)"
+msgstr ""
+
+#: src/InstanceEnvironment.php:256
+msgid ""
+"Ceci n'est pas la production : les tickets et les réglages saisis ici ne "
+"sont pas ceux de l'équipe."
 msgstr ""
 
 #: src/InstrumentCalibrationFormBuilder.php:59
