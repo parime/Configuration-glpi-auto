@@ -56,7 +56,7 @@ final class NavigationTest extends TestCase
         $this->assertNotSame(ConfigurationProfile::getTypeName(2), $menu['title'], 'l\'entrée porte le nom du plugin');
 
         $pages = array_map(static fn (array $option): string => basename((string) $option['page']), $menu['options']);
-        foreach (['profile.php', 'history.php', 'audit.php', 'addressplan.php', 'jiraimport.php', 'csvimport.php'] as $page) {
+        foreach (['profile.php', 'history.php', 'audit.php', 'addressplan.php', 'jiraimport.php', 'csvimport.php', 'referentials.php'] as $page) {
             $this->assertContains($page, $pages);
             $this->assertFileExists(self::ROOT . '/front/' . $page);
         }

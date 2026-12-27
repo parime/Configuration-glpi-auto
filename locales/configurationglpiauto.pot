@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 16:24+0000\n"
+"POT-Creation-Date: 2026-12-27 16:30+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -51,7 +51,7 @@ msgid "Échec de la connexion : %s"
 msgstr ""
 
 #: front/addressplan.php:71 src/ConfigurationProfile.php:106
-#: src/UsageTabs.php:48 templates/address_plan.html.twig
+#: src/UsageTabs.php:49 templates/address_plan.html.twig
 msgid "Plan d'adressage"
 msgstr ""
 
@@ -121,7 +121,7 @@ msgid ""
 msgstr ""
 
 #: front/audit.php:136 src/Blueprint/FieldGroupLabel.php:60
-#: src/ConfigurationProfile.php:105 src/UsageTabs.php:46
+#: src/ConfigurationProfile.php:105 src/UsageTabs.php:47
 msgid "Audit de configuration"
 msgstr ""
 
@@ -232,7 +232,7 @@ msgstr ""
 msgid "Statut"
 msgstr ""
 
-#: front/csvimport.php:223 src/ConfigurationProfile.php:162
+#: front/csvimport.php:223 src/ConfigurationProfile.php:164
 #: src/Console/LoginGuardCommand.php:95 templates/config.html.twig
 #: templates/jira_import.html.twig
 msgid "Type"
@@ -480,6 +480,15 @@ msgstr ""
 
 #: front/profile.form.php:88
 msgid "Exporter ce Blueprint"
+msgstr ""
+
+#: front/referentials.php:93
+msgid "Erreur"
+msgstr ""
+
+#: front/referentials.php:114 src/ConfigurationProfile.php:111
+#: templates/referentials.html.twig templates/wizard.html.twig
+msgid "Importer des référentiels"
 msgstr ""
 
 #: front/wizard.php:365
@@ -1290,7 +1299,8 @@ msgid "Calendrier"
 msgstr ""
 
 #: src/Audit/BlueprintDrift.php:69
-#: src/Audit/Checks/NoTicketCategoriesCheck.php:41 templates/wizard.html.twig
+#: src/Audit/Checks/NoTicketCategoriesCheck.php:41
+#: src/Referential/ReferentialImporter.php:56 templates/wizard.html.twig
 msgid "Catégories de tickets"
 msgstr ""
 
@@ -2807,6 +2817,7 @@ msgid "Projets"
 msgstr ""
 
 #: src/Blueprint/FieldGroupLabel.php:49 src/Blueprint/FieldGroupLabel.php:61
+#: src/Referential/ReferentialImporter.php:58
 msgid "Fabricants"
 msgstr ""
 
@@ -3101,51 +3112,51 @@ msgid_plural "Profils de configuration"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/ConfigurationProfile.php:103 src/UsageTabs.php:45
+#: src/ConfigurationProfile.php:103 src/UsageTabs.php:46
 msgid "Profils et Blueprints"
 msgstr ""
 
-#: src/ConfigurationProfile.php:104 src/UsageTabs.php:47
+#: src/ConfigurationProfile.php:104 src/UsageTabs.php:48
 msgid "Historique"
 msgstr ""
 
-#: src/ConfigurationProfile.php:126 src/ConfigurationProfile.php:141
+#: src/ConfigurationProfile.php:128 src/ConfigurationProfile.php:143
 msgid "Installation simple"
 msgstr ""
 
-#: src/ConfigurationProfile.php:127
+#: src/ConfigurationProfile.php:129
 msgid "Plusieurs sites ou services (une seule entreprise)"
 msgstr ""
 
-#: src/ConfigurationProfile.php:128
+#: src/ConfigurationProfile.php:130
 msgid "Plusieurs entreprises clientes (infogérance)"
 msgstr ""
 
-#: src/ConfigurationProfile.php:129 src/ConfigurationProfile.php:147
+#: src/ConfigurationProfile.php:131 src/ConfigurationProfile.php:149
 msgid "Personnalisé"
 msgstr ""
 
-#: src/ConfigurationProfile.php:142
+#: src/ConfigurationProfile.php:144
 msgid "Un seul site, pas de sous-structure"
 msgstr ""
 
-#: src/ConfigurationProfile.php:143
+#: src/ConfigurationProfile.php:145
 msgid "Plusieurs sites ou services"
 msgstr ""
 
-#: src/ConfigurationProfile.php:144
+#: src/ConfigurationProfile.php:146
 msgid "Une seule entreprise, plusieurs équipes ou sites"
 msgstr ""
 
-#: src/ConfigurationProfile.php:145
+#: src/ConfigurationProfile.php:147
 msgid "Plusieurs entreprises clientes"
 msgstr ""
 
-#: src/ConfigurationProfile.php:146
+#: src/ConfigurationProfile.php:148
 msgid "Vous gérez GLPI pour le compte d'autres entreprises"
 msgstr ""
 
-#: src/ConfigurationProfile.php:148
+#: src/ConfigurationProfile.php:150
 msgid "Je configure tout moi-même"
 msgstr ""
 
@@ -5108,6 +5119,159 @@ msgstr ""
 msgid "Localisation à collecter"
 msgstr ""
 
+#: src/Referential/ReferentialImporter.php:53
+msgid "Entités et sous-entités"
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:54
+msgid "Lieux (adresse, coordonnées)"
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:55
+msgid "Groupes"
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:57
+msgid "Catégories de la base de connaissances"
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:97 templates/address_plan.html.twig
+#: templates/referentials.html.twig templates/wizard_docker_inventory.html.twig
+msgid "Nom"
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:98
+msgid "Parent"
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:99 templates/referentials.html.twig
+msgid "Nom complet"
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:100 templates/wizard.html.twig
+msgid "Code"
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:101 templates/wizard.html.twig
+msgid "Commentaire"
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:102
+#: templates/wizard_docker_inventory.html.twig
+msgid "Adresse"
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:103 templates/wizard.html.twig
+msgid "Code postal"
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:104 templates/wizard.html.twig
+msgid "Ville"
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:105
+msgid "Région"
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:106 templates/wizard.html.twig
+msgid "Pays"
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:107 templates/wizard.html.twig
+msgid "Bâtiment"
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:108
+msgid "Salle"
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:109 templates/wizard.html.twig
+msgid "Latitude"
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:110 templates/wizard.html.twig
+msgid "Longitude"
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:111 templates/wizard.html.twig
+msgid "Téléphone"
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:112
+msgid "Courriel"
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:113 templates/wizard.html.twig
+msgid "Site web"
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:114
+msgid "Numéro d'enregistrement (SIRET)"
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:221
+msgid "modification refusée par GLPI (droits ou valeur invalide)."
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:234
+#, php-format
+msgid "parent « %s » introuvable."
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:246
+msgid "vous n'avez pas le droit de créer cet objet dans cette entité."
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:250
+msgid "création refusée par GLPI."
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:332
+msgid "Nom manquant."
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:333
+msgid ""
+"Le nom ne peut pas contenir « > » : indiquez le niveau supérieur dans la "
+"colonne « parent »."
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:334
+#, php-format
+msgid "Valeur trop longue (255 caractères au plus) : %s."
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:335
+#, php-format
+msgid "%s illisible : nombre décimal attendu, par exemple 48.8566."
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:336
+msgid "Adresse de courriel invalide."
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:337
+#, php-format
+msgid "Doublon de la ligne %s du tableau."
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:338
+#, php-format
+msgid ""
+"Parent « %s » introuvable : ajoutez-le dans le tableau ou créez-le d'abord."
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:339
+#, php-format
+msgid "Le parent dépend de la ligne %s, qui est en erreur."
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:346 templates/csv_import.html.twig
+#: templates/jira_import.html.twig
+#, php-format
+msgid "Ligne %1$d : %2$s"
+msgstr ""
+
 #: src/RelocationArchivingFormBuilder.php:69
 msgid "Localisation concernée (départ et/ou arrivée)"
 msgstr ""
@@ -5192,12 +5356,16 @@ msgstr ""
 msgid "Intitulé de la formation souhaitée"
 msgstr ""
 
-#: src/UsageTabs.php:44
+#: src/UsageTabs.php:45
 msgid "Assistant"
 msgstr ""
 
-#: src/UsageTabs.php:49
+#: src/UsageTabs.php:50
 msgid "Importer des tickets"
+msgstr ""
+
+#: src/UsageTabs.php:52
+msgid "Référentiels"
 msgstr ""
 
 #: src/VehicleIncidentFormBuilder.php:137
@@ -5447,7 +5615,7 @@ msgid "Ajouter une sous-entité"
 msgstr ""
 
 #: templates/_entity_structure_fields.html.twig
-#: templates/address_plan.html.twig
+#: templates/address_plan.html.twig templates/referentials.html.twig
 msgid "Aperçu"
 msgstr ""
 
@@ -5650,7 +5818,7 @@ msgid ""
 "fichier CSV."
 msgstr ""
 
-#: templates/address_plan.html.twig
+#: templates/address_plan.html.twig templates/referentials.html.twig
 msgid "Créer les lignes valides"
 msgstr ""
 
@@ -5662,7 +5830,7 @@ msgid ""
 "noms au lieu de dupliquer."
 msgstr ""
 
-#: templates/address_plan.html.twig
+#: templates/address_plan.html.twig templates/referentials.html.twig
 msgid "Fichier CSV"
 msgstr ""
 
@@ -5670,16 +5838,12 @@ msgstr ""
 msgid "Indiquez un site et un réseau IPv4 en /16, par exemple 10.20.0.0/16."
 msgstr ""
 
-#: templates/address_plan.html.twig
+#: templates/address_plan.html.twig templates/referentials.html.twig
 msgid "Ligne"
 msgstr ""
 
 #: templates/address_plan.html.twig
 msgid "Modèle pour un nouveau site"
-msgstr ""
-
-#: templates/address_plan.html.twig templates/wizard_docker_inventory.html.twig
-msgid "Nom"
 msgstr ""
 
 #: templates/address_plan.html.twig
@@ -5699,10 +5863,11 @@ msgid "Réseau du site (/16)"
 msgstr ""
 
 #: templates/address_plan.html.twig templates/antivirus_log.html.twig
+#: templates/referentials.html.twig
 msgid "Résultat"
 msgstr ""
 
-#: templates/address_plan.html.twig
+#: templates/address_plan.html.twig templates/referentials.html.twig
 #, php-format
 msgid "Seules les %d premières lignes sont lues."
 msgstr ""
@@ -5734,7 +5899,7 @@ msgstr ""
 msgid "nom mis à jour"
 msgstr ""
 
-#: templates/address_plan.html.twig
+#: templates/address_plan.html.twig templates/referentials.html.twig
 msgid "à créer"
 msgstr ""
 
@@ -6944,11 +7109,6 @@ msgstr ""
 msgid "Importer un modèle (JSON)"
 msgstr ""
 
-#: templates/csv_import.html.twig templates/jira_import.html.twig
-#, php-format
-msgid "Ligne %1$d : %2$s"
-msgstr ""
-
 #: templates/csv_import.html.twig
 msgid ""
 "Mentionné dans chaque ticket. Réimportez avec le même nom pour mettre à jour "
@@ -7622,6 +7782,144 @@ msgstr ""
 msgid "Exporter ce Blueprint (JSON)"
 msgstr ""
 
+#: templates/referentials.html.twig
+#, php-format
+msgid "%1$d objet(s) créé(s), %2$d complété(s), %3$d déjà à jour."
+msgstr ""
+
+#: templates/referentials.html.twig
+#, php-format
+msgid "%d déjà présent(s), ignoré(s)"
+msgstr ""
+
+#: templates/referentials.html.twig
+#, php-format
+msgid "%d en erreur, ignorée(s)"
+msgstr ""
+
+#: templates/referentials.html.twig
+#, php-format
+msgid "%d à compléter"
+msgstr ""
+
+#: templates/referentials.html.twig
+#, php-format
+msgid "%d à créer"
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid ""
+"Aucune colonne « nom » reconnue dans la première ligne. Partez du modèle "
+"téléchargeable : sa première ligne porte les titres attendus."
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid "Aucune ligne à importer sous les titres."
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid "Autres colonnes"
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid "Choisissez une entité à laquelle vous avez accès."
+msgstr ""
+
+#: templates/referentials.html.twig
+#, php-format
+msgid "Colonnes non reconnues, ignorées : %s"
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid "Contenu du tableau"
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid ""
+"Créez en une fois les entités, lieux, groupes, catégories et fabricants déjà "
+"listés dans un tableur. Ils sont créés comme objets natifs de GLPI, avec vos "
+"droits et l'historique habituel. Relancer l'import avec le même fichier ne "
+"crée aucun doublon."
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid "Entité cible"
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid "Exporter les lignes en erreur"
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid "Fichier refusé : choisissez un fichier CSV de 2 Mo au plus."
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid ""
+"Le plugin Data Injection est installé : utilisez-le pour les autres objets "
+"(fournisseurs, contacts, matériel)."
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid "Modèles à remplir"
+msgstr ""
+
+#: templates/referentials.html.twig
+#, php-format
+msgid ""
+"Ou collez le contenu du tableau ci-dessous (la première ligne porte les "
+"titres des colonnes). 2 Mo et %d lignes au plus."
+msgstr ""
+
+#: templates/referentials.html.twig
+#, php-format
+msgid "Parent créé par la ligne %d."
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid ""
+"Pour les entités : celle sous laquelle les nouvelles entités sont créées."
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid "Que voulez-vous importer ?"
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid "Tableau à importer"
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid ""
+"Téléchargez le modèle du type choisi, remplissez-le dans votre tableur, "
+"enregistrez-le en CSV, puis vérifiez l'aperçu avant de créer les lignes "
+"valides."
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid ""
+"Un modèle par type, avec les colonnes reconnues et des lignes d'exemple "
+"fictives à remplacer. L'arborescence s'écrit dans la colonne « parent » : "
+"chemin complet du niveau supérieur, niveaux séparés par « > » (par exemple "
+"Siège > Bâtiment A)."
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid "Visibles aussi dans les sous-entités (lieux, groupes, catégories)"
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid "existe déjà, ignoré"
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid "existe déjà, ignoré (pas le droit de le modifier)"
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid "existe déjà, sera complété"
+msgstr ""
+
 #: templates/wizard.html.twig
 #, php-format
 msgid "%1$s boîte(s), dont %2$s activée(s)"
@@ -7958,10 +8256,6 @@ msgid "Boîtes aux lettres à relever"
 msgstr ""
 
 #: templates/wizard.html.twig
-msgid "Bâtiment"
-msgstr ""
-
-#: templates/wizard.html.twig
 msgid "Calendrier différent par site ou client"
 msgstr ""
 
@@ -8104,19 +8398,7 @@ msgid ""
 msgstr ""
 
 #: templates/wizard.html.twig
-msgid "Code"
-msgstr ""
-
-#: templates/wizard.html.twig
-msgid "Code postal"
-msgstr ""
-
-#: templates/wizard.html.twig
 msgid "Collecteurs déjà enregistrés dans GLPI"
-msgstr ""
-
-#: templates/wizard.html.twig
-msgid "Commentaire"
 msgstr ""
 
 #: templates/wizard.html.twig
@@ -8727,10 +9009,6 @@ msgid ""
 msgstr ""
 
 #: templates/wizard.html.twig
-msgid "Latitude"
-msgstr ""
-
-#: templates/wizard.html.twig
 msgid "Le gabarit doit contenir {ENTITY}."
 msgstr ""
 
@@ -8792,10 +9070,6 @@ msgstr ""
 
 #: templates/wizard.html.twig
 msgid "Lieux enfants (bâtiment, étage, salle...)"
-msgstr ""
-
-#: templates/wizard.html.twig
-msgid "Longitude"
 msgstr ""
 
 #: templates/wizard.html.twig
@@ -9050,10 +9324,6 @@ msgstr ""
 
 #: templates/wizard.html.twig
 msgid "Pas de relance automatique : catégorisation uniquement"
-msgstr ""
-
-#: templates/wizard.html.twig
-msgid "Pays"
 msgstr ""
 
 #: templates/wizard.html.twig
@@ -9391,10 +9661,6 @@ msgid "Simplifié : Self-Service, Read-Only"
 msgstr ""
 
 #: templates/wizard.html.twig
-msgid "Site web"
-msgstr ""
-
-#: templates/wizard.html.twig
 msgid "Statuts de projet supplémentaires"
 msgstr ""
 
@@ -9495,10 +9761,6 @@ msgstr ""
 
 #: templates/wizard.html.twig
 msgid "Tâches & solutions"
-msgstr ""
-
-#: templates/wizard.html.twig
-msgid "Téléphone"
 msgstr ""
 
 #: templates/wizard.html.twig
@@ -9626,10 +9888,6 @@ msgid "Vente"
 msgstr ""
 
 #: templates/wizard.html.twig
-msgid "Ville"
-msgstr ""
-
-#: templates/wizard.html.twig
 msgid ""
 "Visible dans Outils > Flux RSS pour toute l'instance : utile pour suivre les "
 "vulnérabilités affectant le parc et les nouvelles versions de GLPI sans "
@@ -9642,6 +9900,12 @@ msgid ""
 "catalogue de services, comment signaler un incident ou faire une demande, et "
 "12 fiches de bonnes pratiques de sécurité (mot de passe, hameçonnage, mises "
 "à jour, que faire en cas d'incident...)."
+msgstr ""
+
+#: templates/wizard.html.twig
+msgid ""
+"Vos entités, lieux, groupes ou catégories sont déjà dans un tableur ? "
+"Importez-les avec un aperçu avant création :"
 msgstr ""
 
 #: templates/wizard.html.twig
@@ -9951,10 +10215,6 @@ msgstr ""
 
 #: templates/wizard.html.twig
 msgid "🧩 Multi-services (toutes verticales)"
-msgstr ""
-
-#: templates/wizard_docker_inventory.html.twig
-msgid "Adresse"
 msgstr ""
 
 #: templates/wizard_docker_inventory.html.twig

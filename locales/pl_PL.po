@@ -9382,6 +9382,182 @@ msgid "L'audit vérifie aussi ce qui, sur cette instance, agit encore à l'exté
 msgstr "Audyt sprawdza też, co na tej instancji nadal działa na zewnątrz: powiadomienia e-mail, kolektory poczty, akcje automatyczne."
 
 
+msgid "Entités et sous-entités"
+msgstr "Jednostki i podjednostki"
+
+msgid "Lieux (adresse, coordonnées)"
+msgstr "Lokalizacje (adres, współrzędne)"
+
+msgid "Groupes"
+msgstr "Grupy"
+
+msgid "Catégories de la base de connaissances"
+msgstr "Kategorie bazy wiedzy"
+
+msgid "Parent"
+msgstr "Nadrzędny"
+
+msgid "Nom complet"
+msgstr "Pełna nazwa"
+
+msgid "Région"
+msgstr "Region"
+
+msgid "Salle"
+msgstr "Sala"
+
+msgid "Courriel"
+msgstr "E-mail"
+
+msgid "Numéro d'enregistrement (SIRET)"
+msgstr "Numer rejestracyjny (SIRET)"
+
+msgid "modification refusée par GLPI (droits ou valeur invalide)."
+msgstr "modyfikacja odrzucona przez GLPI (uprawnienia lub nieprawidłowa wartość)."
+
+#, php-format
+msgid "parent « %s » introuvable."
+msgstr "nie znaleziono elementu nadrzędnego „%s”."
+
+msgid "vous n'avez pas le droit de créer cet objet dans cette entité."
+msgstr "nie masz uprawnień do utworzenia tego obiektu w tej jednostce."
+
+msgid "création refusée par GLPI."
+msgstr "utworzenie odrzucone przez GLPI."
+
+msgid "Nom manquant."
+msgstr "Brak nazwy."
+
+msgid "Le nom ne peut pas contenir « > » : indiquez le niveau supérieur dans la colonne « parent »."
+msgstr "Nazwa nie może zawierać „>”: podaj poziom nadrzędny w kolumnie „parent”."
+
+#, php-format
+msgid "Valeur trop longue (255 caractères au plus) : %s."
+msgstr "Wartość za długa (maksymalnie 255 znaków): %s."
+
+#, php-format
+msgid "%s illisible : nombre décimal attendu, par exemple 48.8566."
+msgstr "%s nieczytelne: oczekiwano liczby dziesiętnej, na przykład 48.8566."
+
+msgid "Adresse de courriel invalide."
+msgstr "Nieprawidłowy adres e-mail."
+
+#, php-format
+msgid "Doublon de la ligne %s du tableau."
+msgstr "Duplikat wiersza %s tabeli."
+
+#, php-format
+msgid "Parent « %s » introuvable : ajoutez-le dans le tableau ou créez-le d'abord."
+msgstr "Nie znaleziono elementu nadrzędnego „%s”: dodaj go do tabeli lub najpierw go utwórz."
+
+#, php-format
+msgid "Le parent dépend de la ligne %s, qui est en erreur."
+msgstr "Element nadrzędny zależy od wiersza %s, który zawiera błąd."
+
+msgid "Erreur"
+msgstr "Błąd"
+
+msgid "Importer des référentiels"
+msgstr "Importuj dane referencyjne"
+
+msgid "Créez en une fois les entités, lieux, groupes, catégories et fabricants déjà listés dans un tableur. Ils sont créés comme objets natifs de GLPI, avec vos droits et l'historique habituel. Relancer l'import avec le même fichier ne crée aucun doublon."
+msgstr "Utwórz za jednym razem jednostki, lokalizacje, grupy, kategorie i producentów wymienionych już w arkuszu kalkulacyjnym. Są one tworzone jako natywne obiekty GLPI, z Twoimi uprawnieniami i zwykłą historią. Ponowny import tego samego pliku nie tworzy duplikatów."
+
+msgid "Téléchargez le modèle du type choisi, remplissez-le dans votre tableur, enregistrez-le en CSV, puis vérifiez l'aperçu avant de créer les lignes valides."
+msgstr "Pobierz szablon wybranego typu, wypełnij go w arkuszu kalkulacyjnym, zapisz jako CSV, a następnie sprawdź podgląd przed utworzeniem prawidłowych wierszy."
+
+#, php-format
+msgid "%1$d objet(s) créé(s), %2$d complété(s), %3$d déjà à jour."
+msgstr "Utworzono obiektów: %1$d, uzupełniono: %2$d, już aktualnych: %3$d."
+
+msgid "Fichier refusé : choisissez un fichier CSV de 2 Mo au plus."
+msgstr "Plik odrzucony: wybierz plik CSV o rozmiarze maksymalnie 2 MB."
+
+msgid "Choisissez une entité à laquelle vous avez accès."
+msgstr "Wybierz jednostkę, do której masz dostęp."
+
+msgid "Tableau à importer"
+msgstr "Tabela do zaimportowania"
+
+msgid "Que voulez-vous importer ?"
+msgstr "Co chcesz zaimportować?"
+
+msgid "Entité cible"
+msgstr "Jednostka docelowa"
+
+msgid "Pour les entités : celle sous laquelle les nouvelles entités sont créées."
+msgstr "Dla jednostek: ta, pod którą tworzone są nowe jednostki."
+
+msgid "Visibles aussi dans les sous-entités (lieux, groupes, catégories)"
+msgstr "Widoczne także w podjednostkach (lokalizacje, grupy, kategorie)"
+
+#, php-format
+msgid "Ou collez le contenu du tableau ci-dessous (la première ligne porte les titres des colonnes). 2 Mo et %d lignes au plus."
+msgstr "Lub wklej poniżej zawartość tabeli (pierwszy wiersz zawiera tytuły kolumn). Maksymalnie 2 MB i %d wierszy."
+
+msgid "Contenu du tableau"
+msgstr "Zawartość tabeli"
+
+msgid "Modèles à remplir"
+msgstr "Szablony do wypełnienia"
+
+msgid "Un modèle par type, avec les colonnes reconnues et des lignes d'exemple fictives à remplacer. L'arborescence s'écrit dans la colonne « parent » : chemin complet du niveau supérieur, niveaux séparés par « > » (par exemple Siège > Bâtiment A)."
+msgstr "Jeden szablon na typ, z rozpoznawanymi kolumnami i fikcyjnymi wierszami przykładowymi do zastąpienia. Drzewo zapisuje się w kolumnie „parent”: pełna ścieżka poziomu nadrzędnego, poziomy oddzielone znakiem „>” (na przykład Siedziba > Budynek A)."
+
+msgid "Le plugin Data Injection est installé : utilisez-le pour les autres objets (fournisseurs, contacts, matériel)."
+msgstr "Wtyczka Data Injection jest zainstalowana: użyj jej do pozostałych obiektów (dostawcy, kontakty, sprzęt)."
+
+#, php-format
+msgid "%d à créer"
+msgstr "Do utworzenia: %d"
+
+#, php-format
+msgid "%d à compléter"
+msgstr "Do uzupełnienia: %d"
+
+#, php-format
+msgid "%d déjà présent(s), ignoré(s)"
+msgstr "Już istniejących, pominiętych: %d"
+
+#, php-format
+msgid "%d en erreur, ignorée(s)"
+msgstr "Z błędami, pominiętych: %d"
+
+msgid "Exporter les lignes en erreur"
+msgstr "Eksportuj wiersze z błędami"
+
+msgid "Aucune colonne « nom » reconnue dans la première ligne. Partez du modèle téléchargeable : sa première ligne porte les titres attendus."
+msgstr "Nie rozpoznano kolumny „nazwa” w pierwszym wierszu. Zacznij od szablonu do pobrania: jego pierwszy wiersz zawiera oczekiwane tytuły."
+
+#, php-format
+msgid "Colonnes non reconnues, ignorées : %s"
+msgstr "Nierozpoznane kolumny, pominięte: %s"
+
+msgid "Autres colonnes"
+msgstr "Pozostałe kolumny"
+
+msgid "existe déjà, sera complété"
+msgstr "już istnieje, zostanie uzupełniony"
+
+msgid "existe déjà, ignoré"
+msgstr "już istnieje, pominięty"
+
+msgid "existe déjà, ignoré (pas le droit de le modifier)"
+msgstr "już istnieje, pominięty (brak uprawnień do modyfikacji)"
+
+#, php-format
+msgid "Parent créé par la ligne %d."
+msgstr "Element nadrzędny tworzony przez wiersz %d."
+
+msgid "Aucune ligne à importer sous les titres."
+msgstr "Brak wierszy do zaimportowania pod tytułami."
+
+msgid "Référentiels"
+msgstr "Dane referencyjne"
+
+msgid "Vos entités, lieux, groupes ou catégories sont déjà dans un tableur ? Importez-les avec un aperçu avant création :"
+msgstr "Twoje jednostki, lokalizacje, grupy lub kategorie są już w arkuszu kalkulacyjnym? Zaimportuj je z podglądem przed utworzeniem:"
+
 #, php-format
 msgid "%d document refusé par l'antivirus en 30 jours"
 msgid_plural "%d documents refusés par l'antivirus en 30 jours"

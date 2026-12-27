@@ -1,0 +1,167 @@
+{#
+ # -------------------------------------------------------------------------
+ # Configuration GLPI Auto plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/Configuration-glpi-auto
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #583 : import des référentiels (entités, lieux, groupes, catégories, fabricants) depuis un tableau CSV, avec aperçu obligatoire #}
+<div class="container-fluid">
+   <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+      <h2 class="mb-0"><i class="ti ti-table-import me-1"></i>{{ __('Importer des référentiels', 'configurationglpiauto') }}</h2>
+   </div>
+
+   {% include '@configurationglpiauto/_page_help.html.twig' with {
+      page: 'referentials',
+      purpose: __('Créez en une fois les entités, lieux, groupes, catégories et fabricants déjà listés dans un tableur. Ils sont créés comme objets natifs de GLPI, avec vos droits et l\'historique habituel. Relancer l\'import avec le même fichier ne crée aucun doublon.', 'configurationglpiauto'),
+      expected: __('Téléchargez le modèle du type choisi, remplissez-le dans votre tableur, enregistrez-le en CSV, puis vérifiez l\'aperçu avant de créer les lignes valides.', 'configurationglpiauto'),
+   } %}
+
+   {% if result %}
+      <div class="alert {{ result.errors is empty ? 'alert-success' : 'alert-warning' }}" role="status">
+         <i class="ti ti-circle-check me-1"></i>{{ __('%1$d objet(s) créé(s), %2$d complété(s), %3$d déjà à jour.', 'configurationglpiauto')|format(result.created, result.updated, result.unchanged) }}
+         {% for error in result.errors %}<div><i class="ti ti-alert-triangle me-1"></i>{{ error }}</div>{% endfor %}
+      </div>
+   {% endif %}
+   {% if file_error %}
+      <div class="alert alert-danger" role="alert"><i class="ti ti-alert-circle me-1"></i>{{ __('Fichier refusé : choisissez un fichier CSV de 2 Mo au plus.', 'configurationglpiauto') }}</div>
+   {% endif %}
+   {% if entity_error %}
+      <div class="alert alert-danger" role="alert"><i class="ti ti-alert-circle me-1"></i>{{ __('Choisissez une entité à laquelle vous avez accès.', 'configurationglpiauto') }}</div>
+   {% endif %}
+
+   <div class="row g-3">
+      <div class="col-lg-8">
+         <div class="card h-100">
+            <div class="card-header"><h3 class="card-title"><i class="ti ti-file-spreadsheet me-1"></i>{{ __('Tableau à importer', 'configurationglpiauto') }}</h3></div>
+            <div class="card-body">
+               <form method="post" action="{{ action }}" enctype="multipart/form-data">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                  <div class="row g-2 mb-2">
+                     <div class="col-md-6">
+                        <label class="form-label" for="cga-referential-type">{{ __('Que voulez-vous importer ?', 'configurationglpiauto') }}</label>
+                        <select class="form-select" id="cga-referential-type" name="type">
+                           {% for key, label in types %}<option value="{{ key }}"{{ key == type ? ' selected' : '' }}>{{ label }}</option>{% endfor %}
+                        </select>
+                     </div>
+                     <div class="col-md-6">
+                        <div class="form-label">{{ __('Entité cible', 'configurationglpiauto') }}</div>
+                        {{ entity_dropdown|raw }}
+                        <div class="form-text">{{ __('Pour les entités : celle sous laquelle les nouvelles entités sont créées.', 'configurationglpiauto') }}</div>
+                     </div>
+                  </div>
+                  <div class="form-check form-switch mb-2">
+                     <input type="checkbox" class="form-check-input" id="cga-referential-recursive" name="recursive" value="1"{{ recursive ? ' checked' : '' }}>
+                     <label class="form-check-label" for="cga-referential-recursive">{{ __('Visibles aussi dans les sous-entités (lieux, groupes, catégories)', 'configurationglpiauto') }}</label>
+                  </div>
+                  <label class="form-label" for="cga-referential-file">{{ __('Fichier CSV', 'configurationglpiauto') }}</label>
+                  <input type="file" class="form-control mb-2" id="cga-referential-file" name="referential_file" accept=".csv,.txt,text/csv,text/plain">
+                  <p class="text-muted small mb-2">{{ __('Ou collez le contenu du tableau ci-dessous (la première ligne porte les titres des colonnes). 2 Mo et %d lignes au plus.', 'configurationglpiauto')|format(max_rows) }}</p>
+                  <textarea class="form-control font-monospace" name="content" rows="8" aria-label="{{ __('Contenu du tableau', 'configurationglpiauto') }}" placeholder="nom;parent;code&#10;Siège;;SIE&#10;Bâtiment A;Siège;SIE-A">{{ content }}</textarea>
+                  <div class="d-flex flex-wrap gap-2 mt-2">
+                     <button type="submit" name="preview" value="1" class="btn btn-primary"><i class="ti ti-eye me-1"></i>{{ __('Aperçu', 'configurationglpiauto') }}</button>
+                  </div>
+               </form>
+            </div>
+         </div>
+      </div>
+      <div class="col-lg-4">
+         <div class="card h-100">
+            <div class="card-header"><h3 class="card-title"><i class="ti ti-download me-1"></i>{{ __('Modèles à remplir', 'configurationglpiauto') }}</h3></div>
+            <div class="card-body">
+               <p class="text-muted small">{{ __('Un modèle par type, avec les colonnes reconnues et des lignes d\'exemple fictives à remplacer. L\'arborescence s\'écrit dans la colonne « parent » : chemin complet du niveau supérieur, niveaux séparés par « > » (par exemple Siège > Bâtiment A).', 'configurationglpiauto') }}</p>
+               <ul class="list-unstyled mb-0">
+                  {% for key, label in types %}
+                     <li class="mb-1"><a href="{{ template_urls[key] }}"><i class="ti ti-file-download me-1"></i>{{ label }}</a></li>
+                  {% endfor %}
+               </ul>
+               {% if datainjection %}
+                  <div class="alert alert-info small mt-3 mb-0"><i class="ti ti-info-circle me-1"></i>{{ __('Le plugin Data Injection est installé : utilisez-le pour les autres objets (fournisseurs, contacts, matériel).', 'configurationglpiauto') }}</div>
+               {% endif %}
+            </div>
+         </div>
+      </div>
+   </div>
+
+   {% if parsed is not null %}
+      <div class="card mt-3">
+         <div class="card-header d-flex flex-wrap align-items-center gap-2">
+            <h3 class="card-title mb-0"><i class="ti ti-list-check me-1"></i>{{ __('Aperçu', 'configurationglpiauto') }} : {{ types[type] }}</h3>
+            {% if counts.create %}<span class="badge bg-green-subtle text-green-emphasis"><i class="ti ti-plus me-1"></i>{{ __('%d à créer', 'configurationglpiauto')|format(counts.create) }}</span>{% endif %}
+            {% if counts.update %}<span class="badge bg-blue-subtle text-blue-emphasis"><i class="ti ti-pencil me-1"></i>{{ __('%d à compléter', 'configurationglpiauto')|format(counts.update) }}</span>{% endif %}
+            {% if counts.same or counts.locked %}<span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-copy me-1"></i>{{ __('%d déjà présent(s), ignoré(s)', 'configurationglpiauto')|format(counts.same + counts.locked) }}</span>{% endif %}
+            {% if counts.error %}<span class="badge bg-red-subtle text-red-emphasis"><i class="ti ti-alert-circle me-1"></i>{{ __('%d en erreur, ignorée(s)', 'configurationglpiauto')|format(counts.error) }}</span>{% endif %}
+            {% if parsed.truncated %}<span class="badge bg-orange-subtle text-orange-emphasis">{{ __('Seules les %d premières lignes sont lues.', 'configurationglpiauto')|format(max_rows) }}</span>{% endif %}
+            <form method="post" action="{{ action }}" class="ms-auto d-flex flex-wrap gap-2">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="type" value="{{ type }}">
+               <input type="hidden" name="entities_id" value="{{ entity_id }}">
+               {% if recursive %}<input type="hidden" name="recursive" value="1">{% endif %}
+               <textarea name="content" hidden>{{ content }}</textarea>
+               {% if counts.error %}
+                  <button type="submit" name="export_errors" value="1" class="btn btn-outline-danger"><i class="ti ti-file-export me-1"></i>{{ __('Exporter les lignes en erreur', 'configurationglpiauto') }}</button>
+               {% endif %}
+               {% if counts.create or counts.update %}
+                  <button type="submit" name="import" value="1" class="btn btn-success"><i class="ti ti-check me-1"></i>{{ __('Créer les lignes valides', 'configurationglpiauto') }}</button>
+               {% endif %}
+            </form>
+         </div>
+         {% if parsed.missing_name %}
+            <div class="card-body">
+               <div class="alert alert-danger mb-0" role="alert"><i class="ti ti-alert-circle me-1"></i>{{ __('Aucune colonne « nom » reconnue dans la première ligne. Partez du modèle téléchargeable : sa première ligne porte les titres attendus.', 'configurationglpiauto') }}</div>
+            </div>
+         {% else %}
+            {% if parsed.ignored is not empty %}
+               <div class="card-body pb-0">
+                  <div class="alert alert-warning mb-0"><i class="ti ti-columns-off me-1"></i>{{ __('Colonnes non reconnues, ignorées : %s', 'configurationglpiauto')|format(parsed.ignored|join(', ')) }}</div>
+               </div>
+            {% endif %}
+            <div class="table-responsive">
+               <table class="table table-vcenter card-table">
+                  <thead>
+                     <tr>
+                        <th>{{ __('Ligne', 'configurationglpiauto') }}</th>
+                        <th>{{ is_tree ? __('Nom complet', 'configurationglpiauto') : __('Nom', 'configurationglpiauto') }}</th>
+                        <th>{{ __('Autres colonnes', 'configurationglpiauto') }}</th>
+                        <th>{{ __('Résultat', 'configurationglpiauto') }}</th>
+                     </tr>
+                  </thead>
+                  <tbody>
+                  {% set labels = {
+                     'create': __('à créer', 'configurationglpiauto'),
+                     'update': __('existe déjà, sera complété', 'configurationglpiauto'),
+                     'same': __('existe déjà, ignoré', 'configurationglpiauto'),
+                     'locked': __('existe déjà, ignoré (pas le droit de le modifier)', 'configurationglpiauto')
+                  } %}
+                  {% set classes = {'create': 'bg-green-subtle text-green-emphasis', 'update': 'bg-blue-subtle text-blue-emphasis', 'same': 'bg-secondary-subtle text-secondary-emphasis', 'locked': 'bg-secondary-subtle text-secondary-emphasis'} %}
+                  {% for row in rows %}
+                     <tr class="{{ row.messages is empty ? '' : 'table-danger' }}">
+                        <td>{{ row.line }}</td>
+                        <td>{{ row.path }}</td>
+                        <td class="small">
+                           {% for field, value in row.fields %}<div><span class="text-muted">{{ field_labels[field]|default(field) }} :</span> {{ value }}</div>{% endfor %}
+                        </td>
+                        <td>
+                           {% for message in row.messages %}<div class="text-danger"><i class="ti ti-alert-circle me-1"></i>{{ message }}</div>{% endfor %}
+                           {% if row.action %}<span class="badge {{ classes[row.action] }}">{{ labels[row.action] }}</span>{% endif %}
+                           {% if row.parent_line %}<div class="small text-muted">{{ __('Parent créé par la ligne %d.', 'configurationglpiauto')|format(row.parent_line) }}</div>{% endif %}
+                        </td>
+                     </tr>
+                  {% else %}
+                     <tr><td colspan="4" class="text-muted">{{ __('Aucune ligne à importer sous les titres.', 'configurationglpiauto') }}</td></tr>
+                  {% endfor %}
+                  </tbody>
+               </table>
+            </div>
+         {% endif %}
+      </div>
+   {% endif %}
+</div>
