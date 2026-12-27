@@ -173,7 +173,8 @@ final class InstanceEnvironmentTest extends TestCase
             'instance_production_url' => 'https://GLPI-fictif.example.org/',
         ]);
 
-        $findings = $check->analyze();
+        // Nouvel objet : PHPStan retiendrait sinon le résultat vide du premier appel.
+        $findings = (new NonProductionInstanceCheck())->analyze();
         $severities = array_map(static fn (AuditFinding $f): string => $f->severity, $findings);
         $this->assertGreaterThanOrEqual(3, count($findings));
         $this->assertContains(AuditFinding::SEVERITY_CRITICAL, $severities);

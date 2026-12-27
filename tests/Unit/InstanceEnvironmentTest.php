@@ -73,8 +73,8 @@ final class InstanceEnvironmentTest extends TestCase
 
     public function testDisplayNameUsesTheFreeLabelOnlyForCustom(): void
     {
-        $this->assertSame('T', InstanceEnvironment::displayName(['environment' => InstanceEnvironment::TESTING, 'label' => 'Formation'], self::LABELS));
-        $this->assertSame('Formation', InstanceEnvironment::displayName(['environment' => InstanceEnvironment::CUSTOM, 'label' => 'Formation'], self::LABELS));
+        $this->assertSame('T', InstanceEnvironment::displayName(['environment' => InstanceEnvironment::TESTING, 'label' => 'Atelier fictif'], self::LABELS));
+        $this->assertSame('Atelier fictif', InstanceEnvironment::displayName(['environment' => InstanceEnvironment::CUSTOM, 'label' => 'Atelier fictif'], self::LABELS));
         $this->assertSame('C', InstanceEnvironment::displayName(['environment' => InstanceEnvironment::CUSTOM, 'label' => ''], self::LABELS));
     }
 
