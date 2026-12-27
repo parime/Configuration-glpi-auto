@@ -19,6 +19,10 @@ declare(strict_types=1);
 namespace GlpiPlugin\Configurationglpiauto\Tests\Integration;
 
 use Entity;
+use Group;
+use ITILCategory;
+use KnowbaseItemCategory;
+use Manufacturer;
 use GlpiPlugin\Configurationglpiauto\Referential\ReferentialImporter;
 use GlpiPlugin\Configurationglpiauto\Referential\ReferentialParser;
 use Location;
@@ -41,11 +45,11 @@ final class ReferentialImporterTest extends TestCase
     {
         global $DB;
 
-        foreach ([Location::class, Entity::class] as $itemtype) {
+        foreach ([Location::class, Group::class, ITILCategory::class, KnowbaseItemCategory::class, Manufacturer::class, Entity::class] as $itemtype) {
             $rows = iterator_to_array($DB->request([
                 'FROM'  => $itemtype::getTable(),
                 'WHERE' => ['name' => ['LIKE', $this->prefix . '%']],
-                'ORDER' => 'level DESC',
+                'ORDER' => $itemtype === Manufacturer::class ? 'id DESC' : 'level DESC',
             ]), false);
             foreach ($rows as $row) {
                 (new $itemtype())->delete(['id' => $row['id']], true);
@@ -124,5 +128,46 @@ final class ReferentialImporterTest extends TestCase
     {
         $this->assertSame(['town' => 'Lyon'], ReferentialImporter::changes(['town' => 'Lyon', 'code' => 'X'], ['town' => 'Paris', 'code' => 'X']));
         $this->assertSame([], ReferentialImporter::changes(['other' => 'x'], ['town' => 'Paris']));
+    }
+
+    public function testEveryTypeIsOfferedToTheSuperAdministratorWithReadableLabels(): void
+    {
+        $this->assertSame(array_keys(ReferentialParser::TYPES), array_keys(ReferentialImporter::importableTypes()));
+        $this->assertSame(array_keys(ReferentialParser::TYPES), array_keys(ReferentialImporter::typeLabels()));
+        foreach (array_keys(ReferentialParser::TYPES) as $type) {
+            foreach (array_merge(ReferentialParser::fields($type), ['completename']) as $field) {
+                $this->assertNotSame($field, ReferentialImporter::fieldLabel($field), $field);
+            }
+        }
+        $this->assertSame('inconnu', ReferentialImporter::fieldLabel('inconnu'));
+        $this->assertFalse(ReferentialImporter::canImport('inconnu'));
+        $codes = ['name_missing', 'name_separator', 'too_long:code', 'coordinate:latitude', 'email', 'duplicate_in_file:2', 'parent_unknown:X', 'parent_in_error:3'];
+        $rows = ReferentialImporter::withMessages([['errors' => $codes]]);
+        foreach ($codes as $index => $code) {
+            $this->assertNotSame($code, $rows[0]['messages'][$index], $code);
+        }
+        $this->assertSame('autre', ReferentialImporter::errorMessage('autre'));
+    }
+
+    public function testOtherTypesAreCreatedWithTheirParentAndWithoutDuplicate(): void
+    {
+        $p = $this->prefix;
+        foreach (['group' => Group::class, 'itilcategory' => ITILCategory::class, 'knowbasecategory' => KnowbaseItemCategory::class] as $type => $itemtype) {
+            $csv = "nom;parent;commentaire\n{$p} Fils;{$p} Racine;\n{$p} Racine;;Fictif\n";
+            $result = ReferentialImporter::import($type, $this->preview($type, $csv), 0, false);
+            $this->assertSame(2, $result['created'], $type);
+            $child = ReferentialImporter::find($type, "{$p} Racine > {$p} Fils", 0);
+            $root = ReferentialImporter::find($type, "{$p} Racine", 0);
+            $this->assertNotNull($root, $type);
+            $this->assertSame($root['id'], (int) ($child['fields'][(new $itemtype())->getForeignKeyField()] ?? 0), $type);
+            $this->assertSame(0, (int) $root['fields']['is_recursive'], $type);
+            $this->assertSame(['created' => 0, 'updated' => 0, 'unchanged' => 2, 'errors' => []], ReferentialImporter::import($type, $this->preview($type, $csv), 0, false), $type);
+        }
+
+        $csv = "nom;commentaire\n{$p} Fabricant;Fictif\n";
+        $this->assertSame(1, ReferentialImporter::import('manufacturer', $this->preview('manufacturer', $csv), 0, true)['created']);
+        $this->assertSame([ReferentialImporter::ACTION_SAME], array_column($this->preview('manufacturer', $csv), 'action'));
+        $this->assertNull(ReferentialImporter::find('manufacturer', '', 0));
+        $this->assertSame(['created' => 0, 'updated' => 0, 'unchanged' => 0, 'errors' => []], ReferentialImporter::import('inconnu', [], 0, true));
     }
 }
