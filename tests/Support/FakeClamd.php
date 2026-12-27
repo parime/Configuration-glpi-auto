@@ -15,7 +15,7 @@
  * -------------------------------------------------------------------------
  */
 
-namespace GlpiPlugin\Configurationglpiauto\Tests\Unit\Fixtures;
+namespace GlpiPlugin\Configurationglpiauto\Tests\Support;
 
 use GlpiPlugin\Configurationglpiauto\Antivirus\EngineStatus;
 

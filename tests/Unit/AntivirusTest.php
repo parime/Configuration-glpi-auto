@@ -22,12 +22,14 @@ use GlpiPlugin\Configurationglpiauto\Antivirus\ClamdClient;
 use GlpiPlugin\Configurationglpiauto\Antivirus\DocumentScanner;
 use GlpiPlugin\Configurationglpiauto\Antivirus\EngineStatus;
 use GlpiPlugin\Configurationglpiauto\Antivirus\ScanResult;
-use GlpiPlugin\Configurationglpiauto\Tests\Unit\Fixtures\FakeClamd;
+use GlpiPlugin\Configurationglpiauto\Tests\Support\FakeClamd;
 use PHPUnit\Framework\TestCase;
+
+require_once dirname(__DIR__) . '/Support/FakeClamd.php';
 
 /**
  * Issue #580 : analyse antivirus des documents, règles pures et protocole clamd (faux démon
- * tests/Unit/Fixtures/fake-clamd.php ; aucun fichier dangereux, la chaîne de test EICAR est
+ * tests/Support/fake-clamd.php ; aucun fichier dangereux, la chaîne de test EICAR est
  * assemblée à l'exécution).
  */
 final class AntivirusTest extends TestCase

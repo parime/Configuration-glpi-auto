@@ -9172,3 +9172,189 @@ msgid "Trop d'essais successifs : réessayez dans %d minute, ou demandez à votr
 msgid_plural "Trop d'essais successifs : réessayez dans %d minutes, ou demandez à votre administrateur de débloquer l'accès."
 msgstr[0] "Too many successive attempts: try again in %d minute, or ask your administrator to unlock access."
 msgstr[1] "Too many successive attempts: try again in %d minutes, or ask your administrator to unlock access."
+
+#, php-format
+msgid "%d document refusé par l'antivirus en 30 jours"
+msgid_plural "%d documents refusés par l'antivirus en 30 jours"
+msgstr[0] "%d document refused by the antivirus in 30 days"
+msgstr[1] "%d documents refused by the antivirus in 30 days"
+
+msgid "Analyse antivirus des documents déposés (ClamAV)"
+msgstr "Antivirus scan of uploaded documents (ClamAV)"
+
+msgid "À quoi sert cette analyse ?"
+msgstr "What is this scan for?"
+
+msgid "GLPI contrôle l'extension et la taille des fichiers déposés, pas leur contenu. Une fois activée, cette analyse fait vérifier chaque document par l'antivirus ClamAV avant son enregistrement : pièces jointes des tickets et des suivis, documents ajoutés à la main, pièces jointes reçues par le collecteur de courriels. Un fichier infecté est refusé avec un message clair et noté dans le journal ci-dessous."
+msgstr "GLPI checks the extension and size of uploaded files, not their content. Once enabled, this scan has the ClamAV antivirus check every document before it is stored: ticket and follow-up attachments, documents added by hand, attachments received by the mail collector. An infected file is refused with a clear message and recorded in the log below."
+
+msgid "ClamAV est gratuit et tourne sur votre serveur (paquet clamav-daemon, ou conteneur Docker clamav/clamav) : aucun fichier n'est envoyé à un service en ligne. Rien ne se passe tant que l'analyse n'est pas activée."
+msgstr "ClamAV is free and runs on your server (clamav-daemon package, or the clamav/clamav Docker container): no file is sent to an online service. Nothing happens until the scan is enabled."
+
+msgid "La table du journal antivirus est absente : mettez le plugin à jour dans Configuration > Plugins."
+msgstr "The antivirus log table is missing: update the plugin in Setup > Plugins."
+
+msgid "Analyser les documents avant leur enregistrement"
+msgstr "Scan documents before they are stored"
+
+msgid "Adresse du démon clamd"
+msgstr "clamd daemon address"
+
+msgid "Socket TCP (tcp://127.0.0.1:3310, port par défaut de clamd) ou socket Unix (unix:///run/clamav/clamd.ctl sous Debian et Ubuntu). Avec une socket Unix, le serveur web doit avoir le droit de l'ouvrir."
+msgstr "TCP socket (tcp://127.0.0.1:3310, clamd's default port) or Unix socket (unix:///run/clamav/clamd.ctl on Debian and Ubuntu). With a Unix socket, the web server must be allowed to open it."
+
+msgid "Délai maximal d'analyse (secondes)"
+msgstr "Maximum scan time (seconds)"
+
+msgid "Au-delà, l'analyse est considérée comme impossible."
+msgstr "Beyond that, the scan is considered impossible."
+
+msgid "Si l'analyse est impossible (démon arrêté, délai dépassé, fichier trop gros pour clamd)"
+msgstr "If the scan is impossible (daemon stopped, time limit exceeded, file too large for clamd)"
+
+msgid "Accepter le document et noter l'incident dans le journal (recommandé pour commencer)"
+msgstr "Accept the document and record the incident in the log (recommended to start with)"
+
+msgid "Refuser le document : seul un fichier analysé et sain entre dans GLPI"
+msgstr "Refuse the document: only a scanned, clean file enters GLPI"
+
+msgid "Prévenir l'administrateur GLPI par e-mail à chaque document refusé"
+msgstr "Email the GLPI administrator for each refused document"
+
+msgid "Tester la connexion (adresse enregistrée)"
+msgstr "Test the connection (saved address)"
+
+msgid "Le test interroge le démon, puis lui fait analyser le fichier de test EICAR (une simple chaîne de caractères sans danger, reconnue par tous les antivirus) pour vérifier que la détection fonctionne."
+msgstr "The test queries the daemon, then has it scan the EICAR test file (a harmless string of characters recognised by every antivirus) to check that detection works."
+
+msgid "Journal des refus et des analyses impossibles"
+msgstr "Log of refusals and impossible scans"
+
+msgid "Aucun document refusé ni aucune analyse impossible pour le moment."
+msgstr "No refused document and no impossible scan so far."
+
+msgid "Fichier"
+msgstr "File"
+
+msgid "Signature ou cause"
+msgstr "Signature or cause"
+
+msgid "Élément visé"
+msgstr "Target item"
+
+msgid "Infecté, refusé"
+msgstr "Infected, refused"
+
+msgid "Non analysé, accepté"
+msgstr "Not scanned, accepted"
+
+msgid "Non analysé, refusé"
+msgstr "Not scanned, refused"
+
+msgid "Collecteur ou action automatique"
+msgstr "Collector or automatic action"
+
+#, php-format
+msgid "Les %1$d derniers jours sont conservés. Chaque refus est aussi noté dans le fichier %2$s du serveur."
+msgstr "The last %1$d days are kept. Each refusal is also recorded in the server file %2$s."
+
+msgid "Adresse du démon clamd invalide : écrivez par exemple tcp://127.0.0.1:3310 ou unix:///run/clamav/clamd.ctl. Réglages non enregistrés."
+msgstr "Invalid clamd daemon address: write for example tcp://127.0.0.1:3310 or unix:///run/clamav/clamd.ctl. Settings not saved."
+
+msgid "Analyse antivirus des documents activée."
+msgstr "Antivirus scan of documents enabled."
+
+msgid "Réglages de l'analyse antivirus enregistrés (analyse désactivée)."
+msgstr "Antivirus scan settings saved (scan disabled)."
+
+#, php-format
+msgid "Le démon clamd ne répond pas à l'adresse %1$s (%2$s). Vérifiez qu'il est démarré et que l'adresse est la bonne."
+msgstr "The clamd daemon does not answer at address %1$s (%2$s). Check that it is running and that the address is correct."
+
+#, php-format
+msgid "Connexion réussie : %1$s, base de signatures %2$s. Le fichier de test EICAR est bien détecté (%3$s)."
+msgstr "Connection successful: %1$s, signature database %2$s. The EICAR test file is detected (%3$s)."
+
+#, php-format
+msgid "Le démon clamd répond (%1$s), mais le fichier de test EICAR n'a pas été détecté (%2$s) : vérifiez que la base de signatures est chargée."
+msgstr "The clamd daemon answers (%1$s), but the EICAR test file was not detected (%2$s): check that the signature database is loaded."
+
+msgid "non chargée"
+msgstr "not loaded"
+
+#, php-format
+msgid "%1$d du %2$s"
+msgstr "%1$d of %2$s"
+
+#, php-format
+msgid "Le fichier « %1$s » a été refusé : l'antivirus y a détecté « %2$s ». Il n'a pas été enregistré dans GLPI. Supprimez-le de votre poste et prévenez votre service informatique."
+msgstr "The file \"%1$s\" was refused: the antivirus detected \"%2$s\" in it. It was not stored in GLPI. Delete it from your computer and inform your IT department."
+
+#, php-format
+msgid "Le fichier « %s » n'a pas été enregistré : l'analyse antivirus est impossible pour le moment. Réessayez plus tard ; si le problème continue, prévenez votre service informatique."
+msgstr "The file \"%s\" was not stored: the antivirus scan is currently impossible. Try again later; if the problem persists, inform your IT department."
+
+msgid "Analyse antivirus des documents"
+msgstr "Antivirus scan of documents"
+
+msgid "Analyse antivirus"
+msgstr "Antivirus scan"
+
+msgid "Les documents déposés ne sont pas analysés par un antivirus"
+msgstr "Uploaded documents are not scanned by an antivirus"
+
+msgid "GLPI contrôle l'extension et la taille des fichiers déposés, pas leur contenu : une pièce jointe piégée envoyée par un ticket ou un courriel est stockée et ouverte telle quelle par les techniciens."
+msgstr "GLPI checks the extension and size of uploaded files, not their content: a booby-trapped attachment sent through a ticket or an email is stored and opened as is by technicians."
+
+msgid "Installez ClamAV (gratuit) sur le serveur, puis activez l'analyse dans la page du plugin, onglet « Antivirus »."
+msgstr "Install ClamAV (free) on the server, then enable the scan on the plugin page, \"Antivirus\" tab."
+
+msgid "L'analyse antivirus est activée, mais le démon clamd ne répond pas"
+msgstr "The antivirus scan is enabled, but the clamd daemon does not answer"
+
+#, php-format
+msgid "Adresse : %1$s (%2$s). Tous les documents déposés sont refusés tant que le démon ne répond pas."
+msgstr "Address: %1$s (%2$s). All uploaded documents are refused as long as the daemon does not answer."
+
+#, php-format
+msgid "Adresse : %1$s (%2$s). Les documents déposés sont acceptés sans être analysés tant que le démon ne répond pas."
+msgstr "Address: %1$s (%2$s). Uploaded documents are accepted without being scanned as long as the daemon does not answer."
+
+msgid "Démarrez le démon clamd (service clamav-daemon) ou corrigez son adresse dans l'onglet « Antivirus », puis cliquez sur « Tester la connexion »."
+msgstr "Start the clamd daemon (clamav-daemon service) or correct its address in the \"Antivirus\" tab, then click \"Test the connection\"."
+
+#, php-format
+msgid "La base de signatures de l'antivirus date de plus de %d jours"
+msgstr "The antivirus signature database is more than %d days old"
+
+#, php-format
+msgid "ClamAV %1$s, base de signatures %2$s : les menaces récentes ne sont pas reconnues."
+msgstr "ClamAV %1$s, signature database %2$s: recent threats are not recognised."
+
+msgid "Vérifiez que le service de mise à jour freshclam tourne sur le serveur de l'antivirus et qu'il peut joindre les miroirs de ClamAV."
+msgstr "Check that the freshclam update service is running on the antivirus server and can reach the ClamAV mirrors."
+
+msgid "Le journal de l'onglet « Antivirus » indique pour chacun le fichier, la signature détectée, le compte et l'élément visé."
+msgstr "The log in the \"Antivirus\" tab shows for each one the file, the detected signature, the account and the target item."
+
+msgid "Pour un fichier infecté, prévenez la personne concernée et faites vérifier son poste."
+msgstr "For an infected file, inform the person concerned and have their computer checked."
+
+msgid "Antivirus"
+msgstr "Antivirus"
+
+msgid "Document refusé par l'antivirus"
+msgstr "Document refused by the antivirus"
+
+msgid "Fichier refusé"
+msgstr "Refused file"
+
+msgid "Signature détectée ou cause du refus"
+msgstr "Detected signature or reason for refusal"
+
+msgid "Adresse du journal antivirus"
+msgstr "Antivirus log address"
+
+#, php-format
+msgid "analyse impossible : %s"
+msgstr "scan impossible: %s"

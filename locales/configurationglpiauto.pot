@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 22:14+0000\n"
+"POT-Creation-Date: 2026-12-27 12:20+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3069,7 +3069,7 @@ msgid "Ouvrir les réglages"
 msgstr ""
 
 #: templates/audit.html.twig templates/config.html.twig
-#: src/Audit/AuditControlCatalog.php:84
+#: src/Audit/AuditControlCatalog.php:85
 msgid "Fin de support des systèmes et du matériel"
 msgstr ""
 
@@ -3273,6 +3273,7 @@ msgid "Compte robot"
 msgstr ""
 
 #: templates/wizard_docker_inventory.html.twig templates/config.html.twig
+#: templates/_antivirus_settings.html.twig src/NotificationTargetConfig.php:169
 msgid "Compte"
 msgstr ""
 
@@ -3928,7 +3929,7 @@ msgstr ""
 msgid "Passerelle"
 msgstr ""
 
-#: templates/address_plan.html.twig
+#: templates/address_plan.html.twig templates/_antivirus_settings.html.twig
 msgid "Résultat"
 msgstr ""
 
@@ -3972,7 +3973,7 @@ msgstr ""
 msgid "Vérifier les nouvelles versions sur GitHub"
 msgstr ""
 
-#: templates/config.html.twig
+#: templates/config.html.twig templates/_antivirus_settings.html.twig
 msgid "Enregistrer"
 msgstr ""
 
@@ -4147,12 +4148,13 @@ msgstr ""
 msgid "Coupée sur le serveur"
 msgstr ""
 
-#: templates/config.html.twig templates/audit/_session_security.html.twig
+#: templates/config.html.twig templates/_antivirus_settings.html.twig
+#: templates/audit/_session_security.html.twig
 msgid "Activée"
 msgstr ""
 
-#: templates/config.html.twig templates/audit/_session_security.html.twig
-#: src/Audit/BlueprintDrift.php:375
+#: templates/config.html.twig templates/_antivirus_settings.html.twig
+#: templates/audit/_session_security.html.twig src/Audit/BlueprintDrift.php:375
 msgid "Désactivée"
 msgstr ""
 
@@ -4288,12 +4290,12 @@ msgid "Compte ou adresse"
 msgstr ""
 
 #: templates/config.html.twig src/Console/LoginGuardCommand.php:95
-#: src/NotificationTargetConfig.php:156
+#: src/NotificationTargetConfig.php:164
 msgid "Essais échoués"
 msgstr ""
 
 #: templates/config.html.twig src/Console/LoginGuardCommand.php:95
-#: src/NotificationTargetConfig.php:157
+#: src/NotificationTargetConfig.php:165
 msgid "Bloqué jusqu'au"
 msgstr ""
 
@@ -4354,6 +4356,138 @@ msgid ""
 "En dernier recours, déclarez la constante suivante dans le fichier config/"
 "local_define.php de GLPI : la protection ne bloque plus rien tant qu'elle y "
 "reste."
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig
+msgid "Analyse antivirus des documents déposés (ClamAV)"
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig
+msgid "À quoi sert cette analyse ?"
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig
+msgid ""
+"GLPI contrôle l'extension et la taille des fichiers déposés, pas leur "
+"contenu. Une fois activée, cette analyse fait vérifier chaque document par "
+"l'antivirus ClamAV avant son enregistrement : pièces jointes des tickets et "
+"des suivis, documents ajoutés à la main, pièces jointes reçues par le "
+"collecteur de courriels. Un fichier infecté est refusé avec un message clair "
+"et noté dans le journal ci-dessous."
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig
+msgid ""
+"ClamAV est gratuit et tourne sur votre serveur (paquet clamav-daemon, ou "
+"conteneur Docker clamav/clamav) : aucun fichier n'est envoyé à un service en "
+"ligne. Rien ne se passe tant que l'analyse n'est pas activée."
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig
+msgid ""
+"La table du journal antivirus est absente : mettez le plugin à jour dans "
+"Configuration > Plugins."
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig
+msgid "Analyser les documents avant leur enregistrement"
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig
+msgid "Adresse du démon clamd"
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig
+msgid ""
+"Socket TCP (tcp://127.0.0.1:3310, port par défaut de clamd) ou socket Unix "
+"(unix:///run/clamav/clamd.ctl sous Debian et Ubuntu). Avec une socket Unix, "
+"le serveur web doit avoir le droit de l'ouvrir."
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig
+msgid "Délai maximal d'analyse (secondes)"
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig
+msgid "Au-delà, l'analyse est considérée comme impossible."
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig
+msgid ""
+"Si l'analyse est impossible (démon arrêté, délai dépassé, fichier trop gros "
+"pour clamd)"
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig
+msgid ""
+"Accepter le document et noter l'incident dans le journal (recommandé pour "
+"commencer)"
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig
+msgid "Refuser le document : seul un fichier analysé et sain entre dans GLPI"
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig
+msgid "Prévenir l'administrateur GLPI par e-mail à chaque document refusé"
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig
+msgid "Tester la connexion (adresse enregistrée)"
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig
+msgid ""
+"Le test interroge le démon, puis lui fait analyser le fichier de test EICAR "
+"(une simple chaîne de caractères sans danger, reconnue par tous les "
+"antivirus) pour vérifier que la détection fonctionne."
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig
+msgid "Journal des refus et des analyses impossibles"
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig
+msgid "Aucun document refusé ni aucune analyse impossible pour le moment."
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig src/Import/TicketImporter.php:217
+msgid "Date"
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig
+msgid "Fichier"
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig
+msgid "Signature ou cause"
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig src/NotificationTargetConfig.php:170
+msgid "Élément visé"
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig
+msgid "Infecté, refusé"
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig
+msgid "Non analysé, accepté"
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig
+msgid "Non analysé, refusé"
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig src/NotificationTargetConfig.php:222
+msgid "Collecteur ou action automatique"
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig
+#, php-format
+msgid ""
+"Les %1$d derniers jours sont conservés. Chaque refus est aussi noté dans le "
+"fichier %2$s du serveur."
 msgstr ""
 
 #: templates/audit/_hardening_score.html.twig
@@ -4865,7 +4999,7 @@ msgid ""
 "GLPI Auto."
 msgstr ""
 
-#: front/audit.php:86 src/ConfigSettings.php:209
+#: front/audit.php:86 src/ConfigSettings.php:220
 msgid "Activez d'abord le contrôle de fin de support."
 msgstr ""
 
@@ -5847,104 +5981,168 @@ msgstr ""
 msgid "Chevauche le réseau de la ligne %s."
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:75
-msgid "Notifications activées"
+#: src/Antivirus/AntivirusPage.php:51
+msgid ""
+"Adresse du démon clamd invalide : écrivez par exemple tcp://127.0.0.1:3310 "
+"ou unix:///run/clamav/clamd.ctl. Réglages non enregistrés."
+msgstr ""
+
+#: src/Antivirus/AntivirusPage.php:66
+msgid "Analyse antivirus des documents activée."
+msgstr ""
+
+#: src/Antivirus/AntivirusPage.php:67
+msgid "Réglages de l'analyse antivirus enregistrés (analyse désactivée)."
+msgstr ""
+
+#: src/Antivirus/AntivirusPage.php:85
+#, php-format
+msgid ""
+"Le démon clamd ne répond pas à l'adresse %1$s (%2$s). Vérifiez qu'il est "
+"démarré et que l'adresse est la bonne."
+msgstr ""
+
+#: src/Antivirus/AntivirusPage.php:98
+#, php-format
+msgid ""
+"Connexion réussie : %1$s, base de signatures %2$s. Le fichier de test EICAR "
+"est bien détecté (%3$s)."
+msgstr ""
+
+#: src/Antivirus/AntivirusPage.php:108
+#, php-format
+msgid ""
+"Le démon clamd répond (%1$s), mais le fichier de test EICAR n'a pas été "
+"détecté (%2$s) : vérifiez que la base de signatures est chargée."
+msgstr ""
+
+#: src/Antivirus/AntivirusPage.php:120
+msgid "non chargée"
+msgstr ""
+
+#: src/Antivirus/AntivirusPage.php:125
+#, php-format
+msgid "%1$d du %2$s"
+msgstr ""
+
+#: src/Antivirus/DocumentScanner.php:160
+#, php-format
+msgid ""
+"Le fichier « %1$s » a été refusé : l'antivirus y a détecté « %2$s ». Il n'a "
+"pas été enregistré dans GLPI. Supprimez-le de votre poste et prévenez votre "
+"service informatique."
+msgstr ""
+
+#: src/Antivirus/DocumentScanner.php:167
+#, php-format
+msgid ""
+"Le fichier « %s » n'a pas été enregistré : l'analyse antivirus est "
+"impossible pour le moment. Réessayez plus tard ; si le problème continue, "
+"prévenez votre service informatique."
 msgstr ""
 
 #: src/Audit/AuditControlCatalog.php:76
-msgid "Adresse des entités"
+msgid "Notifications activées"
 msgstr ""
 
 #: src/Audit/AuditControlCatalog.php:77
-msgid "Adresse e-mail de l'administrateur"
+msgid "Adresse des entités"
 msgstr ""
 
 #: src/Audit/AuditControlCatalog.php:78
-msgid "Statuts des éléments définis"
+msgid "Adresse e-mail de l'administrateur"
 msgstr ""
 
 #: src/Audit/AuditControlCatalog.php:79
-msgid "Statuts recommandés présents"
+msgid "Statuts des éléments définis"
 msgstr ""
 
 #: src/Audit/AuditControlCatalog.php:80
-msgid "Intitulés en double"
+msgid "Statuts recommandés présents"
 msgstr ""
 
 #: src/Audit/AuditControlCatalog.php:81
-msgid "Logiciels en double"
+msgid "Intitulés en double"
 msgstr ""
 
 #: src/Audit/AuditControlCatalog.php:82
-msgid "Matériel qui ne remonte plus"
+msgid "Logiciels en double"
 msgstr ""
 
 #: src/Audit/AuditControlCatalog.php:83
+msgid "Matériel qui ne remonte plus"
+msgstr ""
+
+#: src/Audit/AuditControlCatalog.php:84
 msgid "Garanties expirées ou proches"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:85
+#: src/Audit/AuditControlCatalog.php:86
 msgid "Fiches de matériel incomplètes"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:86
+#: src/Audit/AuditControlCatalog.php:87
 msgid "Cohérence du réseau"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:87
+#: src/Audit/AuditControlCatalog.php:88
 msgid "Logiciels sans catégorie"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:88
+#: src/Audit/AuditControlCatalog.php:89
 msgid "Calendrier actif"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:89
+#: src/Audit/AuditControlCatalog.php:90
 msgid "SLA définis"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:90
+#: src/Audit/AuditControlCatalog.php:91
 msgid "Catégories de tickets définies"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:91
+#: src/Audit/AuditControlCatalog.php:92
 msgid "Comptes par défaut neutralisés"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:92
+#: src/Audit/AuditControlCatalog.php:93
 msgid "Politique de mots de passe"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:93
+#: src/Audit/AuditControlCatalog.php:94
 msgid "Double authentification des comptes à privilèges"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:94
+#: src/Audit/AuditControlCatalog.php:95
 msgid "Revue des comptes à privilèges"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:95
+#: src/Audit/AuditControlCatalog.php:96
 msgid "Sessions et ré-authentification (GLPI 12)"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:96
+#: src/Audit/AuditControlCatalog.php:97
 msgid "Dictionnaires d'inventaire"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:97
+#: src/Audit/AuditControlCatalog.php:98
 msgid "Collecteurs de messagerie"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:98
+#: src/Audit/AuditControlCatalog.php:99
 msgid "Conformité au dernier Blueprint appliqué"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:99
+#: src/Audit/AuditControlCatalog.php:100
 msgid "Versions de GLPI et des plugins"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:100
+#: src/Audit/AuditControlCatalog.php:101
 msgid "Essais de connexion échoués"
+msgstr ""
+
+#: src/Audit/AuditControlCatalog.php:102
+msgid "Analyse antivirus des documents"
 msgstr ""
 
 #: src/Audit/AuditReportCron.php:49
@@ -5972,6 +6170,92 @@ msgstr ""
 #: src/Audit/BlueprintDrift.php:386
 #, php-format
 msgid "Niveau de service introuvable (#%d)"
+msgstr ""
+
+#: src/Audit/Checks/AntivirusCheck.php:42 src/Blueprint/FieldGroupLabel.php:49
+msgid "Documents"
+msgstr ""
+
+#: src/Audit/Checks/AntivirusCheck.php:48
+msgid "Analyse antivirus"
+msgstr ""
+
+#: src/Audit/Checks/AntivirusCheck.php:53
+msgid "Les documents déposés ne sont pas analysés par un antivirus"
+msgstr ""
+
+#: src/Audit/Checks/AntivirusCheck.php:54
+msgid ""
+"GLPI contrôle l'extension et la taille des fichiers déposés, pas leur "
+"contenu : une pièce jointe piégée envoyée par un ticket ou un courriel est "
+"stockée et ouverte telle quelle par les techniciens."
+msgstr ""
+
+#: src/Audit/Checks/AntivirusCheck.php:55
+msgid ""
+"Installez ClamAV (gratuit) sur le serveur, puis activez l'analyse dans la "
+"page du plugin, onglet « Antivirus »."
+msgstr ""
+
+#: src/Audit/Checks/AntivirusCheck.php:65
+msgid "L'analyse antivirus est activée, mais le démon clamd ne répond pas"
+msgstr ""
+
+#: src/Audit/Checks/AntivirusCheck.php:68
+#, php-format
+msgid ""
+"Adresse : %1$s (%2$s). Tous les documents déposés sont refusés tant que le "
+"démon ne répond pas."
+msgstr ""
+
+#: src/Audit/Checks/AntivirusCheck.php:69
+#, php-format
+msgid ""
+"Adresse : %1$s (%2$s). Les documents déposés sont acceptés sans être "
+"analysés tant que le démon ne répond pas."
+msgstr ""
+
+#: src/Audit/Checks/AntivirusCheck.php:73
+msgid ""
+"Démarrez le démon clamd (service clamav-daemon) ou corrigez son adresse dans "
+"l'onglet « Antivirus », puis cliquez sur « Tester la connexion »."
+msgstr ""
+
+#: src/Audit/Checks/AntivirusCheck.php:82
+#, php-format
+msgid "La base de signatures de l'antivirus date de plus de %d jours"
+msgstr ""
+
+#: src/Audit/Checks/AntivirusCheck.php:84
+#, php-format
+msgid ""
+"ClamAV %1$s, base de signatures %2$s : les menaces récentes ne sont pas "
+"reconnues."
+msgstr ""
+
+#: src/Audit/Checks/AntivirusCheck.php:88
+msgid ""
+"Vérifiez que le service de mise à jour freshclam tourne sur le serveur de "
+"l'antivirus et qu'il peut joindre les miroirs de ClamAV."
+msgstr ""
+
+#: src/Audit/Checks/AntivirusCheck.php:96
+#, php-format
+msgid "%d document refusé par l'antivirus en 30 jours"
+msgid_plural "%d documents refusés par l'antivirus en 30 jours"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Audit/Checks/AntivirusCheck.php:97
+msgid ""
+"Le journal de l'onglet « Antivirus » indique pour chacun le fichier, la "
+"signature détectée, le compte et l'élément visé."
+msgstr ""
+
+#: src/Audit/Checks/AntivirusCheck.php:98
+msgid ""
+"Pour un fichier infecté, prévenez la personne concernée et faites vérifier "
+"son poste."
 msgstr ""
 
 #: src/Audit/Checks/BlueprintDriftCheck.php:40
@@ -6226,7 +6510,7 @@ msgid ""
 "générés et la conformité."
 msgstr ""
 
-#: src/Audit/Checks/FailedLoginsCheck.php:45 src/ConfigSettings.php:57
+#: src/Audit/Checks/FailedLoginsCheck.php:45 src/ConfigSettings.php:59
 msgid "Connexions"
 msgstr ""
 
@@ -7244,10 +7528,6 @@ msgid "Fabricants"
 msgstr ""
 
 #: src/Blueprint/FieldGroupLabel.php:49
-msgid "Documents"
-msgstr ""
-
-#: src/Blueprint/FieldGroupLabel.php:49
 msgid "Planning"
 msgstr ""
 
@@ -7400,85 +7680,89 @@ msgstr ""
 msgid "Sauvegarde automatique avant application"
 msgstr ""
 
-#: src/ConfigSettings.php:54
+#: src/ConfigSettings.php:56
 msgid "Général"
 msgstr ""
 
-#: src/ConfigSettings.php:55
+#: src/ConfigSettings.php:57
 msgid "Audit"
 msgstr ""
 
-#: src/ConfigSettings.php:56
+#: src/ConfigSettings.php:58
 msgid "Fin de support"
 msgstr ""
 
-#: src/ConfigSettings.php:129
+#: src/ConfigSettings.php:60
+msgid "Antivirus"
+msgstr ""
+
+#: src/ConfigSettings.php:133
 msgid "Vérification des nouvelles versions enregistrée."
 msgstr ""
 
-#: src/ConfigSettings.php:150
+#: src/ConfigSettings.php:161
 msgid "Contrôles du parc enregistrés."
 msgstr ""
 
-#: src/ConfigSettings.php:162
+#: src/ConfigSettings.php:173
 msgid "Éléments surveillés enregistrés."
 msgstr ""
 
-#: src/ConfigSettings.php:185
+#: src/ConfigSettings.php:196
 msgid "Réglages du rapport d'audit enregistrés."
 msgstr ""
 
-#: src/ConfigSettings.php:200
+#: src/ConfigSettings.php:211
 msgid "Réglages de fin de support enregistrés."
 msgstr ""
 
-#: src/ConfigSettings.php:206
+#: src/ConfigSettings.php:217
 msgid ""
 "Correspondances proposées ajoutées : vérifiez-les avant de télécharger les "
 "dates."
 msgstr ""
 
-#: src/ConfigSettings.php:220
+#: src/ConfigSettings.php:231
 #, php-format
 msgid "%1$d cycle(s) importé(s) pour %2$s."
 msgstr ""
 
-#: src/ConfigSettings.php:222
+#: src/ConfigSettings.php:233
 msgid ""
 "Fichier refusé : choisissez le fichier JSON d'un produit endoflife.date (2 "
 "Mo au plus) et indiquez son identifiant, par exemple « windows »."
 msgstr ""
 
-#: src/ConfigSettings.php:241
+#: src/ConfigSettings.php:252
 msgid "Blocage levé."
 msgstr ""
 
-#: src/ConfigSettings.php:241
+#: src/ConfigSettings.php:252
 msgid "Ce blocage n'existe plus."
 msgstr ""
 
-#: src/ConfigSettings.php:250 src/Console/LoginGuardCommand.php:59
+#: src/ConfigSettings.php:261 src/Console/LoginGuardCommand.php:59
 #, php-format
 msgid "%d blocage(s) levé(s), essais notés effacés."
 msgstr ""
 
-#: src/ConfigSettings.php:256
+#: src/ConfigSettings.php:267
 #, php-format
 msgid "%d ancien(s) essai(s) ou blocage(s) terminé(s) supprimé(s)."
 msgstr ""
 
-#: src/ConfigSettings.php:281
+#: src/ConfigSettings.php:292
 msgid ""
 "Réglages enregistrés, mais la protection reste désactivée : ajoutez d'abord "
 "aux comptes exclus du blocage au moins un compte d'administration actif "
 "(compte de secours)."
 msgstr ""
 
-#: src/ConfigSettings.php:290
+#: src/ConfigSettings.php:301
 msgid "Protection des connexions activée."
 msgstr ""
 
-#: src/ConfigSettings.php:291
+#: src/ConfigSettings.php:302
 msgid ""
 "Réglages de la protection des connexions enregistrés (protection désactivée)."
 msgstr ""
@@ -7560,15 +7844,15 @@ msgid "Aucun constat : la configuration respecte toutes les vérifications."
 msgstr ""
 
 #: src/Console/AuditCommand.php:79 src/Data/RequestFormLibraryCatalog.php:495
-#: src/NotificationTargetConfig.php:151
+#: src/NotificationTargetConfig.php:159
 msgid "Gravité"
 msgstr ""
 
-#: src/Console/AuditCommand.php:79 src/NotificationTargetConfig.php:152
+#: src/Console/AuditCommand.php:79 src/NotificationTargetConfig.php:160
 msgid "Domaine"
 msgstr ""
 
-#: src/Console/AuditCommand.php:79 src/NotificationTargetConfig.php:153
+#: src/Console/AuditCommand.php:79 src/NotificationTargetConfig.php:161
 msgid "Constat"
 msgstr ""
 
@@ -9133,10 +9417,6 @@ msgid "Étiquette importée de %s"
 msgstr ""
 
 #: src/Import/TicketImporter.php:217
-msgid "Date"
-msgstr ""
-
-#: src/Import/TicketImporter.php:217
 msgid "Message"
 msgstr ""
 
@@ -9230,19 +9510,19 @@ msgstr ""
 msgid "Date de réception du justificatif médical"
 msgstr ""
 
-#: src/LoginGuard/LoginGuard.php:360
+#: src/LoginGuard/LoginGuard.php:361
 msgid "adresse IP"
 msgstr ""
 
-#: src/LoginGuard/LoginGuard.php:361
+#: src/LoginGuard/LoginGuard.php:362
 msgid "compte"
 msgstr ""
 
-#: src/LoginGuard/LoginGuard.php:362
+#: src/LoginGuard/LoginGuard.php:363
 msgid "adresse e-mail de réinitialisation"
 msgstr ""
 
-#: src/LoginGuard/LoginGuard.php:365
+#: src/LoginGuard/LoginGuard.php:366
 #, php-format
 msgid ""
 "Configuration GLPI Auto : %1$s %2$s bloqué(e) jusqu'au %3$s après %4$d essais"
@@ -9253,7 +9533,7 @@ msgid ""
 "Purge les anciens essais de connexion notés par la protection des connexions"
 msgstr ""
 
-#: src/LoginGuard/LoginGuardListener.php:138
+#: src/LoginGuard/LoginGuardListener.php:140
 #, php-format
 msgid ""
 "Trop d'essais successifs : réessayez dans %d minute, ou demandez à votre "
@@ -9302,75 +9582,96 @@ msgstr ""
 msgid "Photo ou preuve documentaire"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:47
+#: src/NotificationTargetConfig.php:48
 msgid "Rapport d'audit périodique"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:49
+#: src/NotificationTargetConfig.php:50
 msgid "Compte à privilèges bloqué"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:57
+#: src/NotificationTargetConfig.php:52
+msgid "Document refusé par l'antivirus"
+msgstr ""
+
+#: src/NotificationTargetConfig.php:60
 msgid "Adresses supplémentaires (réglage du rapport d'audit)"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:99
+#: src/NotificationTargetConfig.php:107
 msgid "Premier rapport : pas encore de comparaison possible."
 msgstr ""
 
-#: src/NotificationTargetConfig.php:102
+#: src/NotificationTargetConfig.php:110
 #, php-format
 msgid "Aucune évolution depuis le rapport du %s."
 msgstr ""
 
-#: src/NotificationTargetConfig.php:107
+#: src/NotificationTargetConfig.php:115
 #, php-format
 msgid ""
 "Depuis le rapport du %1$s : %2$d contrôle(s) dégradé(s), %3$d amélioré(s)."
 msgstr ""
 
-#: src/NotificationTargetConfig.php:115
+#: src/NotificationTargetConfig.php:123
 msgid "En échec"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:116
+#: src/NotificationTargetConfig.php:124
 msgid "En alerte"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:145
+#: src/NotificationTargetConfig.php:153
 msgid "Contrôles exécutés"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:146
+#: src/NotificationTargetConfig.php:154
 msgid "Contrôles OK"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:147
+#: src/NotificationTargetConfig.php:155
 msgid "Contrôles en alerte"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:148
+#: src/NotificationTargetConfig.php:156
 msgid "Contrôles en échec"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:149
+#: src/NotificationTargetConfig.php:157
 msgid "Évolution depuis le rapport précédent"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:154
+#: src/NotificationTargetConfig.php:162
 msgid "Recommandation"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:155
+#: src/NotificationTargetConfig.php:163
 msgid "Compte bloqué"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:158
+#: src/NotificationTargetConfig.php:166
 msgid "Adresse de la protection des connexions"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:165
+#: src/NotificationTargetConfig.php:167
+msgid "Fichier refusé"
+msgstr ""
+
+#: src/NotificationTargetConfig.php:168
+msgid "Signature détectée ou cause du refus"
+msgstr ""
+
+#: src/NotificationTargetConfig.php:171
+msgid "Adresse du journal antivirus"
+msgstr ""
+
+#: src/NotificationTargetConfig.php:178
 msgid "Points à traiter"
+msgstr ""
+
+#: src/NotificationTargetConfig.php:221
+#, php-format
+msgid "analyse impossible : %s"
 msgstr ""
 
 #: src/OfficeSuppliesFormBuilder.php:61
