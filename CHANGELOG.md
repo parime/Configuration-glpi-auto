@@ -17,6 +17,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   d'un autre site), téléchargement d'axe-core fiable pour le parcours des pages (registre npm,
   jsDelivr puis unpkg, empreinte vérifiée).
 
+## [1.45.0] - 2026-12-27
+
 ## [1.44.0] - 2026-12-27
 
 - Publiée dans le catalogue de la marketplace GLPI (`configurationglpiauto.xml`).
