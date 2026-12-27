@@ -30,7 +30,7 @@
    <div class="card-body">
       <div class="alert alert-info">
          <strong><i class="ti ti-help-circle me-1"></i>{{ __('À quoi sert cette analyse ?', 'configurationglpiauto') }}</strong>
-         <p class="mb-1">{{ __('GLPI contrôle l\'extension et la taille des fichiers déposés, pas leur contenu. Une fois activée, cette analyse fait vérifier chaque document par l\'antivirus ClamAV avant son enregistrement : pièces jointes des tickets et des suivis, documents ajoutés à la main, pièces jointes reçues par le collecteur de courriels. Un fichier infecté est refusé avec un message clair et noté dans le journal ci-dessous.', 'configurationglpiauto') }}</p>
+         <p class="mb-1">{{ __('GLPI contrôle l\'extension et la taille des fichiers déposés, pas leur contenu. Une fois activée, cette analyse fait vérifier chaque document par l\'antivirus ClamAV avant son enregistrement : pièces jointes des tickets et des suivis, documents ajoutés à la main, pièces jointes reçues par le collecteur de courriels. Un fichier infecté est refusé avec un message clair et noté dans le journal antivirus.', 'configurationglpiauto') }}</p>
          <p class="mb-0">{{ __('ClamAV est gratuit et tourne sur votre serveur (paquet clamav-daemon, ou conteneur Docker clamav/clamav) : aucun fichier n\'est envoyé à un service en ligne. Rien ne se passe tant que l\'analyse n\'est pas activée.', 'configurationglpiauto') }}</p>
       </div>
       {% if not antivirus.installed %}

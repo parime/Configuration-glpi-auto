@@ -9395,8 +9395,8 @@ msgstr "Skanowanie antywirusowe przesłanych dokumentów (ClamAV)"
 msgid "À quoi sert cette analyse ?"
 msgstr "Do czego służy to skanowanie?"
 
-msgid "GLPI contrôle l'extension et la taille des fichiers déposés, pas leur contenu. Une fois activée, cette analyse fait vérifier chaque document par l'antivirus ClamAV avant son enregistrement : pièces jointes des tickets et des suivis, documents ajoutés à la main, pièces jointes reçues par le collecteur de courriels. Un fichier infecté est refusé avec un message clair et noté dans le journal ci-dessous."
-msgstr "GLPI sprawdza rozszerzenie i rozmiar przesłanych plików, a nie ich zawartość. Po włączeniu to skanowanie sprawia, że antywirus ClamAV sprawdza każdy dokument przed zapisaniem: załączniki zgłoszeń i działań, dokumenty dodane ręcznie, załączniki odebrane przez kolektor poczty. Zainfekowany plik jest odrzucany z jasnym komunikatem i zapisywany w dzienniku poniżej."
+msgid "GLPI contrôle l'extension et la taille des fichiers déposés, pas leur contenu. Une fois activée, cette analyse fait vérifier chaque document par l'antivirus ClamAV avant son enregistrement : pièces jointes des tickets et des suivis, documents ajoutés à la main, pièces jointes reçues par le collecteur de courriels. Un fichier infecté est refusé avec un message clair et noté dans le journal antivirus."
+msgstr "GLPI sprawdza rozszerzenie i rozmiar przesłanych plików, a nie ich zawartość. Po włączeniu to skanowanie sprawia, że antywirus ClamAV sprawdza każdy dokument przed zapisaniem: załączniki zgłoszeń i działań, dokumenty dodane ręcznie, załączniki odebrane przez kolektor poczty. Zainfekowany plik jest odrzucany z jasnym komunikatem i zapisywany w dzienniku antywirusa."
 
 msgid "ClamAV est gratuit et tourne sur votre serveur (paquet clamav-daemon, ou conteneur Docker clamav/clamav) : aucun fichier n'est envoyé à un service en ligne. Rien ne se passe tant que l'analyse n'est pas activée."
 msgstr "ClamAV jest bezpłatny i działa na Twoim serwerze (pakiet clamav-daemon lub kontener Docker clamav/clamav): żaden plik nie jest wysyłany do usługi online. Nic się nie dzieje, dopóki skanowanie nie zostanie włączone."

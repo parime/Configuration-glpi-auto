@@ -31,6 +31,6 @@ Session::checkRight('config', READ);
 Html::header(__('Journal antivirus', 'configurationglpiauto'), FrontUrl::get('antivirus.php'), 'config', ConfigurationProfile::class, 'audit');
 UsageTabs::display('audit');
 
-TemplateRenderer::getInstance()->display('@configurationglpiauto/antivirus_log.html.twig', AntivirusPage::logView());
+TemplateRenderer::getInstance()->display('@configurationglpiauto/antivirus_log.html.twig', ['log' => AntivirusPage::logView()]);
 
 Html::footer();

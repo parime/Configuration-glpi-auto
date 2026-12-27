@@ -9331,8 +9331,8 @@ msgstr "Antivirus scan of uploaded documents (ClamAV)"
 msgid "À quoi sert cette analyse ?"
 msgstr "What is this scan for?"
 
-msgid "GLPI contrôle l'extension et la taille des fichiers déposés, pas leur contenu. Une fois activée, cette analyse fait vérifier chaque document par l'antivirus ClamAV avant son enregistrement : pièces jointes des tickets et des suivis, documents ajoutés à la main, pièces jointes reçues par le collecteur de courriels. Un fichier infecté est refusé avec un message clair et noté dans le journal ci-dessous."
-msgstr "GLPI checks the extension and size of uploaded files, not their content. Once enabled, this scan has the ClamAV antivirus check every document before it is stored: ticket and follow-up attachments, documents added by hand, attachments received by the mail collector. An infected file is refused with a clear message and recorded in the log below."
+msgid "GLPI contrôle l'extension et la taille des fichiers déposés, pas leur contenu. Une fois activée, cette analyse fait vérifier chaque document par l'antivirus ClamAV avant son enregistrement : pièces jointes des tickets et des suivis, documents ajoutés à la main, pièces jointes reçues par le collecteur de courriels. Un fichier infecté est refusé avec un message clair et noté dans le journal antivirus."
+msgstr "GLPI checks the extension and size of uploaded files, not their content. Once enabled, this scan has the ClamAV antivirus check every document before it is stored: ticket and follow-up attachments, documents added by hand, attachments received by the mail collector. An infected file is refused with a clear message and recorded in the antivirus log."
 
 msgid "ClamAV est gratuit et tourne sur votre serveur (paquet clamav-daemon, ou conteneur Docker clamav/clamav) : aucun fichier n'est envoyé à un service en ligne. Rien ne se passe tant que l'analyse n'est pas activée."
 msgstr "ClamAV is free and runs on your server (clamav-daemon package, or the clamav/clamav Docker container): no file is sent to an online service. Nothing happens until the scan is enabled."

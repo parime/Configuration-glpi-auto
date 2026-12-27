@@ -119,6 +119,8 @@ final class AntivirusTest extends TestCase
         $pending = DocumentScanner::pendingFile(['_filename' => ['63f0a1b2c3d4e5.12345678rapport.pdf'], '_prefix_filename' => ['63f0a1b2c3d4e5.12345678']], '/glpi/files/_tmp', '/glpi/files/_uploads');
         $this->assertSame(['path' => '/glpi/files/_tmp/63f0a1b2c3d4e5.12345678rapport.pdf', 'name' => 'rapport.pdf'], $pending);
         $this->assertSame(['path' => '/glpi/files/_uploads/fiche.odt', 'name' => 'fiche.odt'], DocumentScanner::pendingFile(['upload_file' => 'fiche.odt'], '/glpi/files/_tmp', '/glpi/files/_uploads'));
+        $whole = DocumentScanner::pendingFile(['_filename' => ['x.pdf'], '_prefix_filename' => ['x.pdf']], '/t', '/u');
+        $this->assertSame(['path' => '/t/x.pdf', 'name' => 'x.pdf'], $whole, 'nom affiché jamais vide');
         $this->assertNull(DocumentScanner::pendingFile(['link' => 'https://example.test/'], '/t', '/u'));
         $this->assertNull(DocumentScanner::pendingFile(['_filename' => ['../config_db.php']], '/t', '/u'));
         $this->assertNull(DocumentScanner::pendingFile(['upload_file' => 'a\\b'], '/t', '/u'));

@@ -83,7 +83,7 @@ final class DocumentScanner
         $prefix = isset($input['_prefix_filename']) && is_array($input['_prefix_filename']) ? reset($input['_prefix_filename']) : '';
         $name = is_string($prefix) && $prefix !== '' ? str_replace($prefix, '', $file) : $file;
 
-        return ['path' => rtrim($dir, '/') . '/' . $file, 'name' => $name];
+        return ['path' => rtrim($dir, '/') . '/' . $file, 'name' => $name !== '' ? $name : $file];
     }
 
     /**
