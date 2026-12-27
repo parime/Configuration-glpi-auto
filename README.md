@@ -37,6 +37,7 @@ Choisissez votre rôle : chaque parcours tient en quelques étapes, avec les men
 - [Prerequis](#prerequis)
 - [Installation](#installation)
 - [Utilisation](#utilisation)
+- [Sauvegarde des données du plugin](#sauvegarde-des-données-du-plugin)
 - [Documentation](#documentation)
 - [Contribution](#contribution)
 - [Licence](#licence)
@@ -194,7 +195,9 @@ Puis installez/activez comme ci-dessus (UI ou `bin/console`).
 Une mise a jour ne se signale jamais automatiquement (plugin hors Marketplace officiel) :
 recuperez le nouveau code par la meme methode qu'a l'installation (nouvelle release ZIP, ou
 `git pull` + `composer install --no-dev` si installe depuis les sources), puis relancez
-`plugin:install --force` (migration de base si necessaire) et `plugin:activate`.
+`plugin:install --force` (migration de base si necessaire) et `plugin:activate`. Les donnees du
+plugin sont copiees avant chaque migration : voir
+[Sauvegarde des données du plugin](#sauvegarde-des-données-du-plugin).
 
 ### Stack de test Docker
 
@@ -210,6 +213,87 @@ etapes en ajustant chaque reglage a vos besoins ; rien n'est cree dans GLPI avan
 etape (Recapitulatif). Le mode express (bouton disponible des l'etape 1) applique directement les
 reglages recommandes du profil choisi, sans repasser par chaque etape. Voir le
 [tutoriel](docs/TUTORIAL.md) pour une capture d'ecran de chaque etape.
+
+## Sauvegarde des données du plugin
+
+Le plugin sauvegarde ses données avant de les modifier ou de les supprimer : une désinstallation
+faite par erreur ou une mise à jour qui échoue à mi-chemin (MariaDB n'annule pas une modification
+de structure) ne coûte pas les données. Composant commun à nos plugins (modèle
+`glpi-plugin-template`). L'onglet **Sauvegardes** de **Configuration > Plugins > Configuration
+GLPI Auto** résume tout cela : contenu, emplacement, fichiers présents avec leur contrôle
+d'intégrité, commandes.
+
+**Ce qui est sauvegardé** : toutes les tables du plugin (structure et lignes : réglages de
+l'assistant, Blueprints, historique et points de sauvegarde, profils d'import CSV, correspondance
+des tickets importés de Jira, historique des audits, essais et blocages de connexion, journal
+antivirus...), ses réglages rangés dans la configuration de GLPI (antivirus, arrivées et départs,
+catégories de sécurité, couleur des notifications) et ses droits dans chaque profil. Les objets que
+l'assistant crée dans GLPI (entités, lieux, catégories, SLA, gabarits, formulaires...) sont des
+objets de GLPI : la désinstallation ne les supprime pas, ils ne sont donc pas dans la sauvegarde.
+Les notifications du plugin et les réglages de ses actions automatiques non plus : la
+réinstallation les recrée avec leurs valeurs par défaut.
+
+**Quand** :
+
+- **avant la désinstallation** : export complet. Si l'export échoue (disque plein, dossier non
+  inscriptible), la désinstallation s'arrête avec un message, **rien n'est supprimé** et le plugin
+  reste installé ;
+- **avant chaque mise à jour** : copie `pre-update-<version>.jsonl.gz`. Elle n'est **jamais
+  écrasée** : si la mise à jour échoue puis est relancée, la copie garde l'état d'avant la première
+  tentative. Si la copie échoue, la mise à jour n'est pas lancée ;
+- **à la demande** : `plugins:configurationglpiauto:backup:create`.
+
+**Où** : `files/_plugins/configurationglpiauto/backups/` (sous le dossier des fichiers de GLPI,
+hors de la racine web), dossier lisible par le seul compte du serveur web (fichiers en 0600). Aucune
+page de GLPI ne télécharge ces fichiers ; l'onglet **Sauvegardes** en montre seulement la liste,
+aux profils qui peuvent modifier la configuration de GLPI depuis l'entité racine.
+
+**Restaurer** (console, dans le dossier de GLPI, avec le compte du serveur web) :
+
+```sh
+php bin/console plugins:configurationglpiauto:backup:list                        # sauvegardes présentes
+php bin/console plugins:configurationglpiauto:backup:restore <fichier>           # simulation : rien n'est écrit
+php bin/console plugins:configurationglpiauto:backup:restore <fichier> --apply   # restauration
+php bin/console plugins:configurationglpiauto:backup:rollback [--apply]          # copie d'avant la dernière mise à jour
+```
+
+- Après une désinstallation, **réinstallez et activez d'abord le plugin** (les commandes n'existent
+  que pour un plugin activé), puis restaurez le fichier `uninstall-<date>-<heure>.jsonl.gz`.
+- La simulation affiche, table par table, le nombre de lignes de la sauvegarde et le nombre de
+  lignes actuelles qu'elles remplaceraient. Avec `--apply`, l'état remplacé est d'abord sauvegardé
+  (`pre-restore-<date>-<heure>.jsonl.gz`).
+- Des données plus anciennes que le plugin installé (ou une copie d'avant mise à jour) repassent
+  le plugin **à mettre à jour** : lancez sa mise à jour (**Configuration > Plugins**) pour rejouer
+  la migration, puis activez-le. Des données d'une version plus récente sont refusées.
+- Les fichiers sont signés avec la clé de chiffrement de GLPI (`config/glpicrypt.key`) : un fichier
+  modifié, tronqué ou venu d'une autre instance de GLPI est refusé avant toute écriture. Pour
+  restaurer sur un autre serveur, il faut la même clé.
+
+**Si le plugin ne s'active plus après une mise à jour ratée** : GLPI ne charge les commandes que
+d'un plugin activé. Pour lancer le retour arrière, remettez le plugin à l'état « activé » pour la
+version de ses fichiers (version affichée dans **Configuration > Plugins**), sur une base
+sauvegardée :
+
+```sql
+UPDATE glpi_plugins SET state = 1, version = '<version des fichiers>' WHERE directory = 'configurationglpiauto';
+```
+
+puis `php bin/console plugins:configurationglpiauto:backup:rollback` (simulation) et
+`php bin/console plugins:configurationglpiauto:backup:rollback --apply`. Le plugin repasse « à
+mettre à jour » ; corrigez la cause de l'échec, puis relancez la mise à jour.
+
+**Secrets** : les valeurs chiffrées par la clé de GLPI restent chiffrées dans la sauvegarde ; à la
+restauration, elles sont relues avec cette même clé. Une valeur dont le nom évoque un secret sans
+être chiffrée n'est pas copiée (la case « proposer la réinitialisation du mot de passe » de la
+protection des connexions est gardée : ce n'est pas un secret). Les mots de passe SMTP et des
+collecteurs de courriels saisis dans l'assistant sont rangés par GLPI dans ses propres tables, pas
+dans celles du plugin.
+
+**Données personnelles, conservation** : une sauvegarde contient les données du plugin, dont des
+noms de comptes et des adresses IP (essais et blocages de connexion, journal antivirus, historique).
+Traitez ces fichiers comme la base de GLPI : accès limité, mention dans le registre des
+traitements, durée de conservation de votre politique. Le plugin ne supprime jamais une
+sauvegarde : retirez à la main celles qui ne servent plus.
 
 ## Documentation
 

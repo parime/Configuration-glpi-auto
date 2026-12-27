@@ -11,6 +11,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Sauvegarde des données du plugin avant désinstallation et avant mise à jour, avec
+  restauration** (#572). Composant commun « Sauvegarde » du modèle de plugin
+  (parime/glpi-plugin-template#41), repris comme dans Inventaire Docker. Avant la désinstallation,
+  export complet sous `files/_plugins/configurationglpiauto/backups/` (hors de la racine web,
+  fichiers 0600, signés avec la clé de GLPI) : si l'export échoue, la désinstallation est refusée,
+  rien n'est supprimé et les actions automatiques sont réenregistrées. Avant chaque migration, copie
+  `pre-update-<version>` gardée même après un échec ; si elle échoue, la migration n'est pas lancée.
+  Contenu : les 12 tables du plugin (structure et lignes), ses réglages du contexte
+  `plugin:configurationglpiauto` et ses droits par profil ; les valeurs chiffrées par la clé de GLPI
+  restent chiffrées, un secret en clair n'est jamais copié. Restauration en console seulement,
+  simulée sans `--apply` : `plugins:configurationglpiauto:backup:list`, `create`,
+  `restore <fichier>`, `rollback` ; l'état remplacé est sauvegardé d'abord, un fichier modifié ou
+  d'une autre instance est refusé. Nouvel onglet « Sauvegardes » de la page du plugin, en lecture
+  seule : contenu d'une sauvegarde (nombre de lignes par table), emplacement, fichiers présents avec
+  motif, version, taille et contrôle d'intégrité (liste réservée au droit de modifier la
+  configuration de GLPI depuis l'entité racine), commandes et procédure SQL documentée dans le
+  README si le plugin ne s'active plus après une mise à jour ratée.
 - **Importer des référentiels depuis un tableau** (#583). Nouvel onglet « Référentiels » (et lien
   depuis l'étape « Structure des entités » de l'assistant) : entités et sous-entités, lieux (adresse,
   coordonnées), groupes, catégories de tickets, catégories de la base de connaissances et fabricants,

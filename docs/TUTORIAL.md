@@ -392,6 +392,14 @@ d'affectation des SLA désactivées ou qui visent un SLA supprimé sont aussi si
 corrigent depuis leur fiche. Les éléments surveillés se choisissent dans Configuration > Plugins >
 Configuration GLPI Auto, onglet Audit ; la comparaison suit la fréquence du rapport périodique.
 
+**Sauvegarde des données du plugin** : avant une désinstallation et avant chaque mise à jour, le
+plugin sauvegarde ses propres données (réglages de l'assistant, Blueprints, historique, droits...).
+L'onglet « Sauvegardes » de Configuration > Plugins > Configuration GLPI Auto dit ce que contient
+une sauvegarde, où elle est rangée, et liste les fichiers présents avec leur contrôle d'intégrité.
+Si une désinstallation a été faite par erreur, réinstallez le plugin puis restaurez la sauvegarde
+en console (simulation d'abord) : voir
+[Sauvegarde des données du plugin](../README.md#sauvegarde-des-données-du-plugin).
+
 Pour le détail technique de chaque fonctionnalité (ce qui est généré, pourquoi, et les décisions
 prises en cours de route), voir [CHANGELOG.md](../CHANGELOG.md) et [ROADMAP.md](../ROADMAP.md).
 
@@ -708,6 +716,13 @@ and offers to realign the existing SLAs before you confirm. Each row has its own
 "Open in GLPI". SLA assignment rules that are disabled or point to a deleted SLA are reported too;
 they are fixed from their form. The monitored items are chosen in Setup > Plugins > Configuration
 GLPI Auto, Audit tab; the comparison follows the frequency of the periodic report.
+
+**Plugin data backup**: before an uninstallation and before each update, the plugin backs up its
+own data (wizard settings, Blueprints, history, rights...). The "Backups" tab of Setup > Plugins >
+Configuration GLPI Auto tells what a backup holds, where it is stored, and lists the existing files
+with their integrity check. If the plugin was uninstalled by mistake, reinstall it then restore the
+backup from the console (simulation first): see
+[Plugin data backup](../README.en.md#plugin-data-backup).
 
 For the technical detail of each feature (what gets generated, why, and the decisions made along
 the way), see [CHANGELOG.md](../CHANGELOG.md) and [ROADMAP.md](../ROADMAP.md).
