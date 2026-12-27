@@ -44,6 +44,7 @@ final class ConfigSettings
     public const TAB_AUDIT = 'controls';
     public const TAB_EOL = 'eol';
     public const TAB_LOGIN = 'login';
+    public const TAB_ENVIRONMENT = 'environment';
 
     /**
      * @return array<string, array{0: string, 1: string}>
@@ -55,6 +56,7 @@ final class ConfigSettings
             self::TAB_AUDIT   => [__('Audit', 'configurationglpiauto'), 'ti ti-shield-check'],
             self::TAB_EOL     => [__('Fin de support', 'configurationglpiauto'), 'ti ti-calendar-off'],
             self::TAB_LOGIN   => [__('Connexions', 'configurationglpiauto'), 'ti ti-lock-access'],
+            self::TAB_ENVIRONMENT => [__('Environnement', 'configurationglpiauto'), 'ti ti-flag'],
         ];
     }
 
@@ -90,7 +92,8 @@ final class ConfigSettings
             || isset($post['save_eol']) || isset($post['suggest_eol']) || isset($post['import_eol'])
             || isset($post['save_drift']) || isset($post['save_version_check'])
             || isset($post['save_loginguard']) || isset($post['loginguard_unblock'])
-            || isset($post['loginguard_unblock_all']) || isset($post['loginguard_purge']);
+            || isset($post['loginguard_unblock_all']) || isset($post['loginguard_purge'])
+            || isset($post['save_environment']);
     }
 
     /**
@@ -130,6 +133,13 @@ final class ConfigSettings
             );
 
             return self::TAB_GENERAL;
+        }
+
+        // Issue #581 : environnement de l'instance et bandeau.
+        if (isset($post['save_environment'])) {
+            self::saveEnvironment($config, $post);
+
+            return self::TAB_ENVIRONMENT;
         }
 
         // Issue #579 : protection des connexions (réglages, déblocage, purge).
@@ -292,6 +302,72 @@ final class ConfigSettings
     }
 
     /**
+     * Issue #581 : enregistre l'environnement de l'instance. Les valeurs sont nettoyées par
+     * Config::prepareInput() (environnement connu, textes sans balise, adresse http(s) valide).
+     *
+     * @param array<string, mixed> $post
+     */
+    private static function saveEnvironment(Config $config, array $post): void
+    {
+        $config->update([
+            'id'                         => $config->getID(),
+            'instance_environment'       => (string) ($post['instance_environment'] ?? InstanceEnvironment::PRODUCTION),
+            'instance_environment_label' => (string) ($post['instance_environment_label'] ?? ''),
+            'instance_banner_text'       => (string) ($post['instance_banner_text'] ?? ''),
+            'instance_banner_login'      => empty($post['instance_banner_login']) ? 0 : 1,
+            'instance_production_url'    => (string) ($post['instance_production_url'] ?? ''),
+        ]);
+        $settings = InstanceEnvironment::settings(Config::getConfig()->fields);
+        if (trim((string) ($post['instance_production_url'] ?? '')) !== '' && $settings['production_url'] === '') {
+            Session::addMessageAfterRedirect(
+                __('Adresse de production ignorée : saisissez une adresse complète commençant par http:// ou https://.', 'configurationglpiauto'),
+                false,
+                WARNING
+            );
+        }
+        Session::addMessageAfterRedirect(InstanceEnvironment::isProduction($settings)
+            ? __('Environnement enregistré : production, aucun bandeau n\'est affiché.', 'configurationglpiauto')
+            : sprintf(
+                __('Environnement enregistré : %s. Le bandeau s\'affiche à la prochaine page ouverte.', 'configurationglpiauto'),
+                InstanceEnvironment::displayName($settings, InstanceEnvironment::labels())
+            ));
+    }
+
+    /**
+     * Données de l'onglet « Environnement ».
+     *
+     * @return array<string, mixed>
+     */
+    private static function environmentView(Config $config): array
+    {
+        global $CFG_GLPI;
+
+        $settings = InstanceEnvironment::settings($config->fields);
+        $labels = InstanceEnvironment::labels();
+        $applicationUrl = (string) ($CFG_GLPI['url_base'] ?? '');
+
+        return [
+            'environment'     => $settings['environment'],
+            'choices'         => $labels,
+            'label'           => $settings['label'],
+            'text'            => $settings['text'],
+            'login'           => $settings['login'],
+            'production_url'  => $settings['production_url'],
+            'is_production'   => InstanceEnvironment::isProduction($settings),
+            'name'            => InstanceEnvironment::displayName($settings, $labels),
+            'preview'         => InstanceEnvironment::renderText($settings),
+            'default_text'    => InstanceEnvironment::defaultText(),
+            'application_url' => $applicationUrl,
+            'same_url'        => $settings['production_url'] !== ''
+                && $settings['production_url'] === InstanceEnvironment::normalizeUrl($applicationUrl),
+            'label_max'       => InstanceEnvironment::LABEL_MAX,
+            'text_max'        => InstanceEnvironment::TEXT_MAX,
+            'audit_url'       => FrontUrl::get('audit.php'),
+            'general_url'     => \Config::getFormURL(),
+        ];
+    }
+
+    /**
      * Données de l'onglet « Connexions ».
      *
      * @return array<string, mixed>
@@ -401,6 +477,7 @@ final class ConfigSettings
                 'notifications_on' => !empty($CFG_GLPI['use_notifications']) && !empty($CFG_GLPI['notifications_mailing']),
             ],
             'login'    => $tab === self::TAB_LOGIN ? self::loginGuardView($config) : null,
+            'environment' => $tab === self::TAB_ENVIRONMENT ? self::environmentView($config) : null,
             'eol'      => [
                 'enabled' => !empty($config->fields['audit_eol_enabled']),
                 'offline' => !empty($config->fields['audit_eol_offline']),

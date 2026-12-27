@@ -32,6 +32,7 @@ use GlpiPlugin\Configurationglpiauto\Audit\Checks\MailCollectorCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\MissingRecommendedStatesCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\NetworkConsistencyCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\NoActiveCalendarCheck;
+use GlpiPlugin\Configurationglpiauto\Audit\Checks\NonProductionInstanceCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\NoSlaConfiguredCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\NoStatesConfiguredCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\NoTicketCategoriesCheck;
@@ -92,6 +93,8 @@ final class AuditService
             SoftwareVersionsCheck::class,
             // Issue #579 : essais de connexion échoués (journal des événements) et protection.
             FailedLoginsCheck::class,
+            // Issue #581 : instance hors production qui agit encore à l'extérieur (sans objet en production).
+            NonProductionInstanceCheck::class,
         ];
     }
 
