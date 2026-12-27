@@ -11,6 +11,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Importer des référentiels depuis un tableau** (#583). Nouvel onglet « Référentiels » (et lien
+  depuis l'étape « Structure des entités » de l'assistant) : entités et sous-entités, lieux (adresse,
+  coordonnées), groupes, catégories de tickets, catégories de la base de connaissances et fabricants,
+  soit les référentiels que l'assistant crée déjà. Un modèle CSV par type, colonnes reconnues par
+  leur titre (français ou anglais), arborescence par une colonne « parent » ou « nom complet ».
+  Aperçu obligatoire avant toute création : lignes à créer, à compléter, déjà présentes (même nom
+  complet dans l'entité cible) et erreurs ligne par ligne (nom manquant, parent introuvable ou en
+  erreur, doublon dans le tableau, coordonnées ou courriel invalides). Les objets sont créés par les
+  classes du cœur, parents d'abord, avec le droit de création vérifié pour chaque objet ; relancer
+  l'import ne crée aucun doublon et une cellule vide ne vide jamais un champ. Les lignes en erreur
+  s'exportent en CSV pour correction (cellules neutralisées contre les injections de formules,
+  réimportables telles quelles). Fichier de 2 Mo et 2 000 lignes au plus. Sous GLPI 12, qui remplace
+  les catégories de la base de connaissances par des articles, ce type n'est pas proposé.
 - **Environnement de l'instance : bandeau hors production** (#581). Nouvel onglet « Environnement »
   de la page du plugin : production (par défaut, aucun bandeau), préproduction, recette,
   développement ou libellé libre. Hors production, un bandeau s'affiche en haut de chaque page,

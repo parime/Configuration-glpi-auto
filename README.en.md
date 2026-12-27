@@ -123,6 +123,8 @@ All other screenshots (all 20 steps in detail) are in the [tutorial](docs/TUTORI
   reported, history of applied configurations with restore
 - Address plan pasted from a spreadsheet or imported as CSV: VLANs and IP networks created,
   consistency checks
+- Reference data imported from a CSV table (entities, locations, groups, ticket and knowledge base
+  categories, manufacturers): downloadable templates, mandatory preview, no duplicates
 - Merging of duplicate dropdown entries (models, types, operating systems, software)
 - Interface translated into 7 languages (French, English, German, Italian, Spanish, Polish,
   Portuguese)

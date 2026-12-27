@@ -9529,3 +9529,180 @@ msgstr "Ouvrir la configuration générale"
 
 msgid "L'audit vérifie aussi ce qui, sur cette instance, agit encore à l'extérieur : notifications par courriel, collecteurs de courriels, actions automatiques."
 msgstr "L'audit vérifie aussi ce qui, sur cette instance, agit encore à l'extérieur : notifications par courriel, collecteurs de courriels, actions automatiques."
+
+
+msgid "Entités et sous-entités"
+msgstr "Entités et sous-entités"
+
+msgid "Lieux (adresse, coordonnées)"
+msgstr "Lieux (adresse, coordonnées)"
+
+msgid "Groupes"
+msgstr "Groupes"
+
+msgid "Catégories de la base de connaissances"
+msgstr "Catégories de la base de connaissances"
+
+msgid "Parent"
+msgstr "Parent"
+
+msgid "Nom complet"
+msgstr "Nom complet"
+
+msgid "Région"
+msgstr "Région"
+
+msgid "Salle"
+msgstr "Salle"
+
+msgid "Courriel"
+msgstr "Courriel"
+
+msgid "Numéro d'enregistrement (SIRET)"
+msgstr "Numéro d'enregistrement (SIRET)"
+
+msgid "modification refusée par GLPI (droits ou valeur invalide)."
+msgstr "modification refusée par GLPI (droits ou valeur invalide)."
+
+#, php-format
+msgid "parent « %s » introuvable."
+msgstr "parent « %s » introuvable."
+
+msgid "vous n'avez pas le droit de créer cet objet dans cette entité."
+msgstr "vous n'avez pas le droit de créer cet objet dans cette entité."
+
+msgid "création refusée par GLPI."
+msgstr "création refusée par GLPI."
+
+msgid "Nom manquant."
+msgstr "Nom manquant."
+
+msgid "Le nom ne peut pas contenir « > » : indiquez le niveau supérieur dans la colonne « parent »."
+msgstr "Le nom ne peut pas contenir « > » : indiquez le niveau supérieur dans la colonne « parent »."
+
+#, php-format
+msgid "Valeur trop longue (255 caractères au plus) : %s."
+msgstr "Valeur trop longue (255 caractères au plus) : %s."
+
+#, php-format
+msgid "%s illisible : nombre décimal attendu, par exemple 48.8566."
+msgstr "%s illisible : nombre décimal attendu, par exemple 48.8566."
+
+msgid "Adresse de courriel invalide."
+msgstr "Adresse de courriel invalide."
+
+#, php-format
+msgid "Doublon de la ligne %s du tableau."
+msgstr "Doublon de la ligne %s du tableau."
+
+#, php-format
+msgid "Parent « %s » introuvable : ajoutez-le dans le tableau ou créez-le d'abord."
+msgstr "Parent « %s » introuvable : ajoutez-le dans le tableau ou créez-le d'abord."
+
+#, php-format
+msgid "Le parent dépend de la ligne %s, qui est en erreur."
+msgstr "Le parent dépend de la ligne %s, qui est en erreur."
+
+msgid "Erreur"
+msgstr "Erreur"
+
+msgid "Importer des référentiels"
+msgstr "Importer des référentiels"
+
+msgid "Créez en une fois les entités, lieux, groupes, catégories et fabricants déjà listés dans un tableur. Ils sont créés comme objets natifs de GLPI, avec vos droits et l'historique habituel. Relancer l'import avec le même fichier ne crée aucun doublon."
+msgstr "Créez en une fois les entités, lieux, groupes, catégories et fabricants déjà listés dans un tableur. Ils sont créés comme objets natifs de GLPI, avec vos droits et l'historique habituel. Relancer l'import avec le même fichier ne crée aucun doublon."
+
+msgid "Téléchargez le modèle du type choisi, remplissez-le dans votre tableur, enregistrez-le en CSV, puis vérifiez l'aperçu avant de créer les lignes valides."
+msgstr "Téléchargez le modèle du type choisi, remplissez-le dans votre tableur, enregistrez-le en CSV, puis vérifiez l'aperçu avant de créer les lignes valides."
+
+#, php-format
+msgid "%1$d objet(s) créé(s), %2$d complété(s), %3$d déjà à jour."
+msgstr "%1$d objet(s) créé(s), %2$d complété(s), %3$d déjà à jour."
+
+msgid "Fichier refusé : choisissez un fichier CSV de 2 Mo au plus."
+msgstr "Fichier refusé : choisissez un fichier CSV de 2 Mo au plus."
+
+msgid "Choisissez une entité à laquelle vous avez accès."
+msgstr "Choisissez une entité à laquelle vous avez accès."
+
+msgid "Tableau à importer"
+msgstr "Tableau à importer"
+
+msgid "Que voulez-vous importer ?"
+msgstr "Que voulez-vous importer ?"
+
+msgid "Entité cible"
+msgstr "Entité cible"
+
+msgid "Pour les entités : celle sous laquelle les nouvelles entités sont créées."
+msgstr "Pour les entités : celle sous laquelle les nouvelles entités sont créées."
+
+msgid "Visibles aussi dans les sous-entités (lieux, groupes, catégories)"
+msgstr "Visibles aussi dans les sous-entités (lieux, groupes, catégories)"
+
+#, php-format
+msgid "Ou collez le contenu du tableau ci-dessous (la première ligne porte les titres des colonnes). 2 Mo et %d lignes au plus."
+msgstr "Ou collez le contenu du tableau ci-dessous (la première ligne porte les titres des colonnes). 2 Mo et %d lignes au plus."
+
+msgid "Contenu du tableau"
+msgstr "Contenu du tableau"
+
+msgid "Modèles à remplir"
+msgstr "Modèles à remplir"
+
+msgid "Un modèle par type, avec les colonnes reconnues et des lignes d'exemple fictives à remplacer. L'arborescence s'écrit dans la colonne « parent » : chemin complet du niveau supérieur, niveaux séparés par « > » (par exemple Siège > Bâtiment A)."
+msgstr "Un modèle par type, avec les colonnes reconnues et des lignes d'exemple fictives à remplacer. L'arborescence s'écrit dans la colonne « parent » : chemin complet du niveau supérieur, niveaux séparés par « > » (par exemple Siège > Bâtiment A)."
+
+msgid "Le plugin Data Injection est installé : utilisez-le pour les autres objets (fournisseurs, contacts, matériel)."
+msgstr "Le plugin Data Injection est installé : utilisez-le pour les autres objets (fournisseurs, contacts, matériel)."
+
+#, php-format
+msgid "%d à créer"
+msgstr "%d à créer"
+
+#, php-format
+msgid "%d à compléter"
+msgstr "%d à compléter"
+
+#, php-format
+msgid "%d déjà présent(s), ignoré(s)"
+msgstr "%d déjà présent(s), ignoré(s)"
+
+#, php-format
+msgid "%d en erreur, ignorée(s)"
+msgstr "%d en erreur, ignorée(s)"
+
+msgid "Exporter les lignes en erreur"
+msgstr "Exporter les lignes en erreur"
+
+msgid "Aucune colonne « nom » reconnue dans la première ligne. Partez du modèle téléchargeable : sa première ligne porte les titres attendus."
+msgstr "Aucune colonne « nom » reconnue dans la première ligne. Partez du modèle téléchargeable : sa première ligne porte les titres attendus."
+
+#, php-format
+msgid "Colonnes non reconnues, ignorées : %s"
+msgstr "Colonnes non reconnues, ignorées : %s"
+
+msgid "Autres colonnes"
+msgstr "Autres colonnes"
+
+msgid "existe déjà, sera complété"
+msgstr "existe déjà, sera complété"
+
+msgid "existe déjà, ignoré"
+msgstr "existe déjà, ignoré"
+
+msgid "existe déjà, ignoré (pas le droit de le modifier)"
+msgstr "existe déjà, ignoré (pas le droit de le modifier)"
+
+#, php-format
+msgid "Parent créé par la ligne %d."
+msgstr "Parent créé par la ligne %d."
+
+msgid "Aucune ligne à importer sous les titres."
+msgstr "Aucune ligne à importer sous les titres."
+
+msgid "Référentiels"
+msgstr "Référentiels"
+
+msgid "Vos entités, lieux, groupes ou catégories sont déjà dans un tableur ? Importez-les avec un aperçu avant création :"
+msgstr "Vos entités, lieux, groupes ou catégories sont déjà dans un tableur ? Importez-les avec un aperçu avant création :"

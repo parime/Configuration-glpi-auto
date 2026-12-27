@@ -9820,3 +9820,179 @@ msgstr ""
 #: templates/wizard_docker_inventory.html.twig
 msgid "Échec"
 msgstr ""
+
+msgid "Entités et sous-entités"
+msgstr ""
+
+msgid "Lieux (adresse, coordonnées)"
+msgstr ""
+
+msgid "Groupes"
+msgstr ""
+
+msgid "Catégories de la base de connaissances"
+msgstr ""
+
+msgid "Parent"
+msgstr ""
+
+msgid "Nom complet"
+msgstr ""
+
+msgid "Région"
+msgstr ""
+
+msgid "Salle"
+msgstr ""
+
+msgid "Courriel"
+msgstr ""
+
+msgid "Numéro d'enregistrement (SIRET)"
+msgstr ""
+
+msgid "modification refusée par GLPI (droits ou valeur invalide)."
+msgstr ""
+
+#, php-format
+msgid "parent « %s » introuvable."
+msgstr ""
+
+msgid "vous n'avez pas le droit de créer cet objet dans cette entité."
+msgstr ""
+
+msgid "création refusée par GLPI."
+msgstr ""
+
+msgid "Nom manquant."
+msgstr ""
+
+msgid "Le nom ne peut pas contenir « > » : indiquez le niveau supérieur dans la colonne « parent »."
+msgstr ""
+
+#, php-format
+msgid "Valeur trop longue (255 caractères au plus) : %s."
+msgstr ""
+
+#, php-format
+msgid "%s illisible : nombre décimal attendu, par exemple 48.8566."
+msgstr ""
+
+msgid "Adresse de courriel invalide."
+msgstr ""
+
+#, php-format
+msgid "Doublon de la ligne %s du tableau."
+msgstr ""
+
+#, php-format
+msgid "Parent « %s » introuvable : ajoutez-le dans le tableau ou créez-le d'abord."
+msgstr ""
+
+#, php-format
+msgid "Le parent dépend de la ligne %s, qui est en erreur."
+msgstr ""
+
+msgid "Erreur"
+msgstr ""
+
+msgid "Importer des référentiels"
+msgstr ""
+
+msgid "Créez en une fois les entités, lieux, groupes, catégories et fabricants déjà listés dans un tableur. Ils sont créés comme objets natifs de GLPI, avec vos droits et l'historique habituel. Relancer l'import avec le même fichier ne crée aucun doublon."
+msgstr ""
+
+msgid "Téléchargez le modèle du type choisi, remplissez-le dans votre tableur, enregistrez-le en CSV, puis vérifiez l'aperçu avant de créer les lignes valides."
+msgstr ""
+
+#, php-format
+msgid "%1$d objet(s) créé(s), %2$d complété(s), %3$d déjà à jour."
+msgstr ""
+
+msgid "Fichier refusé : choisissez un fichier CSV de 2 Mo au plus."
+msgstr ""
+
+msgid "Choisissez une entité à laquelle vous avez accès."
+msgstr ""
+
+msgid "Tableau à importer"
+msgstr ""
+
+msgid "Que voulez-vous importer ?"
+msgstr ""
+
+msgid "Entité cible"
+msgstr ""
+
+msgid "Pour les entités : celle sous laquelle les nouvelles entités sont créées."
+msgstr ""
+
+msgid "Visibles aussi dans les sous-entités (lieux, groupes, catégories)"
+msgstr ""
+
+#, php-format
+msgid "Ou collez le contenu du tableau ci-dessous (la première ligne porte les titres des colonnes). 2 Mo et %d lignes au plus."
+msgstr ""
+
+msgid "Contenu du tableau"
+msgstr ""
+
+msgid "Modèles à remplir"
+msgstr ""
+
+msgid "Un modèle par type, avec les colonnes reconnues et des lignes d'exemple fictives à remplacer. L'arborescence s'écrit dans la colonne « parent » : chemin complet du niveau supérieur, niveaux séparés par « > » (par exemple Siège > Bâtiment A)."
+msgstr ""
+
+msgid "Le plugin Data Injection est installé : utilisez-le pour les autres objets (fournisseurs, contacts, matériel)."
+msgstr ""
+
+#, php-format
+msgid "%d à créer"
+msgstr ""
+
+#, php-format
+msgid "%d à compléter"
+msgstr ""
+
+#, php-format
+msgid "%d déjà présent(s), ignoré(s)"
+msgstr ""
+
+#, php-format
+msgid "%d en erreur, ignorée(s)"
+msgstr ""
+
+msgid "Exporter les lignes en erreur"
+msgstr ""
+
+msgid "Aucune colonne « nom » reconnue dans la première ligne. Partez du modèle téléchargeable : sa première ligne porte les titres attendus."
+msgstr ""
+
+#, php-format
+msgid "Colonnes non reconnues, ignorées : %s"
+msgstr ""
+
+msgid "Autres colonnes"
+msgstr ""
+
+msgid "existe déjà, sera complété"
+msgstr ""
+
+msgid "existe déjà, ignoré"
+msgstr ""
+
+msgid "existe déjà, ignoré (pas le droit de le modifier)"
+msgstr ""
+
+#, php-format
+msgid "Parent créé par la ligne %d."
+msgstr ""
+
+msgid "Aucune ligne à importer sous les titres."
+msgstr ""
+
+msgid "Référentiels"
+msgstr ""
+
+msgid "Vos entités, lieux, groupes ou catégories sont déjà dans un tableur ? Importez-les avec un aperçu avant création :"
+msgstr ""

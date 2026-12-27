@@ -107,6 +107,8 @@ class ConfigurationProfile extends Compat\Base\ConfigurationProfileBase
             'jiraimport'  => [__('Importer depuis Jira', 'configurationglpiauto'), 'jiraimport.php', 'ti ti-file-import'],
             // Issue #430 : import générique de tickets depuis un fichier CSV.
             'csvimport'   => [__('Importer des tickets (CSV)', 'configurationglpiauto'), 'csvimport.php', 'ti ti-file-spreadsheet'],
+            // Issue #583 : import des référentiels depuis un tableau CSV.
+            'referentials' => [__('Importer des référentiels', 'configurationglpiauto'), 'referentials.php', 'ti ti-table-import'],
         ];
         foreach ($pages as $key => [$title, $page, $icon]) {
             $menu['options'][$key] = [

@@ -125,6 +125,8 @@ Toutes les autres captures d'écran (les 20 étapes en détail) sont dans le [tu
   historique des configurations appliquees avec restauration
 - Plan d'adressage colle depuis un tableur ou importe en CSV : VLAN et reseaux IP crees, controles
   de coherence
+- Referentiels importes depuis un tableau CSV (entites, lieux, groupes, categories de tickets et de
+  la base de connaissances, fabricants) : modeles a telecharger, apercu obligatoire, sans doublon
 - Fusion des doublons dans les intitules (modeles, types, systemes, logiciels)
 - Interface traduite en 7 langues (francais, anglais, allemand, italien, espagnol, polonais,
   portugais)

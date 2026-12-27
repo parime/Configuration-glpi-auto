@@ -9317,3 +9317,180 @@ msgstr "Open the general setup"
 
 msgid "L'audit vérifie aussi ce qui, sur cette instance, agit encore à l'extérieur : notifications par courriel, collecteurs de courriels, actions automatiques."
 msgstr "The audit also checks what still acts outside on this instance: email notifications, mail collectors, automatic actions."
+
+
+msgid "Entités et sous-entités"
+msgstr "Entities and sub-entities"
+
+msgid "Lieux (adresse, coordonnées)"
+msgstr "Locations (address, coordinates)"
+
+msgid "Groupes"
+msgstr "Groups"
+
+msgid "Catégories de la base de connaissances"
+msgstr "Knowledge base categories"
+
+msgid "Parent"
+msgstr "Parent"
+
+msgid "Nom complet"
+msgstr "Complete name"
+
+msgid "Région"
+msgstr "Region"
+
+msgid "Salle"
+msgstr "Room"
+
+msgid "Courriel"
+msgstr "Email"
+
+msgid "Numéro d'enregistrement (SIRET)"
+msgstr "Registration number (SIRET)"
+
+msgid "modification refusée par GLPI (droits ou valeur invalide)."
+msgstr "update refused by GLPI (rights or invalid value)."
+
+#, php-format
+msgid "parent « %s » introuvable."
+msgstr "parent \"%s\" not found."
+
+msgid "vous n'avez pas le droit de créer cet objet dans cette entité."
+msgstr "you are not allowed to create this object in this entity."
+
+msgid "création refusée par GLPI."
+msgstr "creation refused by GLPI."
+
+msgid "Nom manquant."
+msgstr "Name missing."
+
+msgid "Le nom ne peut pas contenir « > » : indiquez le niveau supérieur dans la colonne « parent »."
+msgstr "The name cannot contain \">\": put the upper level in the \"parent\" column."
+
+#, php-format
+msgid "Valeur trop longue (255 caractères au plus) : %s."
+msgstr "Value too long (255 characters at most): %s."
+
+#, php-format
+msgid "%s illisible : nombre décimal attendu, par exemple 48.8566."
+msgstr "%s unreadable: decimal number expected, for example 48.8566."
+
+msgid "Adresse de courriel invalide."
+msgstr "Invalid email address."
+
+#, php-format
+msgid "Doublon de la ligne %s du tableau."
+msgstr "Duplicate of row %s of the table."
+
+#, php-format
+msgid "Parent « %s » introuvable : ajoutez-le dans le tableau ou créez-le d'abord."
+msgstr "Parent \"%s\" not found: add it to the table or create it first."
+
+#, php-format
+msgid "Le parent dépend de la ligne %s, qui est en erreur."
+msgstr "The parent depends on row %s, which has an error."
+
+msgid "Erreur"
+msgstr "Error"
+
+msgid "Importer des référentiels"
+msgstr "Import reference data"
+
+msgid "Créez en une fois les entités, lieux, groupes, catégories et fabricants déjà listés dans un tableur. Ils sont créés comme objets natifs de GLPI, avec vos droits et l'historique habituel. Relancer l'import avec le même fichier ne crée aucun doublon."
+msgstr "Create in one go the entities, locations, groups, categories and manufacturers already listed in a spreadsheet. They are created as native GLPI objects, with your rights and the usual history. Running the import again with the same file creates no duplicate."
+
+msgid "Téléchargez le modèle du type choisi, remplissez-le dans votre tableur, enregistrez-le en CSV, puis vérifiez l'aperçu avant de créer les lignes valides."
+msgstr "Download the template for the chosen type, fill it in your spreadsheet, save it as CSV, then check the preview before creating the valid rows."
+
+#, php-format
+msgid "%1$d objet(s) créé(s), %2$d complété(s), %3$d déjà à jour."
+msgstr "%1$d object(s) created, %2$d completed, %3$d already up to date."
+
+msgid "Fichier refusé : choisissez un fichier CSV de 2 Mo au plus."
+msgstr "File refused: choose a CSV file of 2 MB at most."
+
+msgid "Choisissez une entité à laquelle vous avez accès."
+msgstr "Choose an entity you have access to."
+
+msgid "Tableau à importer"
+msgstr "Table to import"
+
+msgid "Que voulez-vous importer ?"
+msgstr "What do you want to import?"
+
+msgid "Entité cible"
+msgstr "Target entity"
+
+msgid "Pour les entités : celle sous laquelle les nouvelles entités sont créées."
+msgstr "For entities: the one under which the new entities are created."
+
+msgid "Visibles aussi dans les sous-entités (lieux, groupes, catégories)"
+msgstr "Also visible in sub-entities (locations, groups, categories)"
+
+#, php-format
+msgid "Ou collez le contenu du tableau ci-dessous (la première ligne porte les titres des colonnes). 2 Mo et %d lignes au plus."
+msgstr "Or paste the table content below (the first row holds the column titles). 2 MB and %d rows at most."
+
+msgid "Contenu du tableau"
+msgstr "Table content"
+
+msgid "Modèles à remplir"
+msgstr "Templates to fill in"
+
+msgid "Un modèle par type, avec les colonnes reconnues et des lignes d'exemple fictives à remplacer. L'arborescence s'écrit dans la colonne « parent » : chemin complet du niveau supérieur, niveaux séparés par « > » (par exemple Siège > Bâtiment A)."
+msgstr "One template per type, with the recognised columns and fictitious example rows to replace. The tree is written in the \"parent\" column: complete path of the upper level, levels separated by \">\" (for example Head office > Building A)."
+
+msgid "Le plugin Data Injection est installé : utilisez-le pour les autres objets (fournisseurs, contacts, matériel)."
+msgstr "The Data Injection plugin is installed: use it for the other objects (suppliers, contacts, hardware)."
+
+#, php-format
+msgid "%d à créer"
+msgstr "%d to create"
+
+#, php-format
+msgid "%d à compléter"
+msgstr "%d to complete"
+
+#, php-format
+msgid "%d déjà présent(s), ignoré(s)"
+msgstr "%d already present, skipped"
+
+#, php-format
+msgid "%d en erreur, ignorée(s)"
+msgstr "%d with errors, skipped"
+
+msgid "Exporter les lignes en erreur"
+msgstr "Export the rows with errors"
+
+msgid "Aucune colonne « nom » reconnue dans la première ligne. Partez du modèle téléchargeable : sa première ligne porte les titres attendus."
+msgstr "No \"name\" column recognised in the first row. Start from the downloadable template: its first row holds the expected titles."
+
+#, php-format
+msgid "Colonnes non reconnues, ignorées : %s"
+msgstr "Unrecognised columns, ignored: %s"
+
+msgid "Autres colonnes"
+msgstr "Other columns"
+
+msgid "existe déjà, sera complété"
+msgstr "already exists, will be completed"
+
+msgid "existe déjà, ignoré"
+msgstr "already exists, skipped"
+
+msgid "existe déjà, ignoré (pas le droit de le modifier)"
+msgstr "already exists, skipped (no right to update it)"
+
+#, php-format
+msgid "Parent créé par la ligne %d."
+msgstr "Parent created by row %d."
+
+msgid "Aucune ligne à importer sous les titres."
+msgstr "No row to import under the titles."
+
+msgid "Référentiels"
+msgstr "Reference data"
+
+msgid "Vos entités, lieux, groupes ou catégories sont déjà dans un tableur ? Importez-les avec un aperçu avant création :"
+msgstr "Are your entities, locations, groups or categories already in a spreadsheet? Import them with a preview before creation:"
