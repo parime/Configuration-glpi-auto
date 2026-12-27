@@ -18,14 +18,8 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Configurationglpiauto\Tests\Integration;
 
-use Entity;
-use Group;
-use ITILCategory;
-use KnowbaseItemCategory;
-use Manufacturer;
 use GlpiPlugin\Configurationglpiauto\Referential\ReferentialImporter;
 use GlpiPlugin\Configurationglpiauto\Referential\ReferentialParser;
-use Location;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -45,14 +39,17 @@ final class ReferentialImporterTest extends TestCase
     {
         global $DB;
 
-        foreach ([Location::class, Group::class, ITILCategory::class, KnowbaseItemCategory::class, Manufacturer::class, Entity::class] as $itemtype) {
-            if (!class_exists($itemtype)) {
+        // Classes lues dans ReferentialParser : celle des catégories de la base de connaissances
+        // n'existe pas sous GLPI 12.
+        foreach (array_reverse(array_keys(ReferentialParser::TYPES)) as $type) {
+            $itemtype = ReferentialParser::itemtype($type);
+            if (!ReferentialImporter::exists($type)) {
                 continue;
             }
             $rows = iterator_to_array($DB->request([
                 'FROM'  => $itemtype::getTable(),
                 'WHERE' => ['name' => ['LIKE', $this->prefix . '%']],
-                'ORDER' => $itemtype === Manufacturer::class ? 'id DESC' : 'level DESC',
+                'ORDER' => $type === 'manufacturer' ? 'id DESC' : 'level DESC',
             ]), false);
             foreach ($rows as $row) {
                 (new $itemtype())->delete(['id' => $row['id']], true);
@@ -158,7 +155,8 @@ final class ReferentialImporterTest extends TestCase
     public function testOtherTypesAreCreatedWithTheirParentAndWithoutDuplicate(): void
     {
         $p = $this->prefix;
-        foreach (['group' => Group::class, 'itilcategory' => ITILCategory::class, 'knowbasecategory' => KnowbaseItemCategory::class] as $type => $itemtype) {
+        foreach (['group', 'itilcategory', 'knowbasecategory'] as $type) {
+            $itemtype = ReferentialParser::itemtype($type);
             if (!ReferentialImporter::exists($type)) {
                 $this->assertNull(ReferentialImporter::find($type, 'X', 0));
                 $this->assertSame([], ReferentialImporter::preview($type, [], 0));
