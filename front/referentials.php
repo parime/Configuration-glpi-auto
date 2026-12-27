@@ -21,6 +21,7 @@ use GlpiPlugin\Configurationglpiauto\Config;
 use GlpiPlugin\Configurationglpiauto\ConfigurationProfile;
 use GlpiPlugin\Configurationglpiauto\CsvCell;
 use GlpiPlugin\Configurationglpiauto\FrontUrl;
+use GlpiPlugin\Configurationglpiauto\Import\CsvReader;
 use GlpiPlugin\Configurationglpiauto\Referential\ReferentialImporter;
 use GlpiPlugin\Configurationglpiauto\Referential\ReferentialParser;
 
@@ -74,6 +75,8 @@ if (strlen($content) > ReferentialParser::MAX_BYTES) {
     $content = '';
     $fileError = true;
 }
+// Fichier de tableur souvent en Windows-1252 : réaffiché et renvoyé en UTF-8.
+$content = CsvReader::toUtf8($content);
 
 $parsed = null;
 $rows = null;
