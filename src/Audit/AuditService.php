@@ -17,6 +17,7 @@
 
 namespace GlpiPlugin\Configurationglpiauto\Audit;
 
+use GlpiPlugin\Configurationglpiauto\Audit\Checks\AntivirusCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\BlueprintDriftCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\DefaultAdminEmailCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\DefaultCredentialsCheck;
@@ -92,6 +93,8 @@ final class AuditService
             SoftwareVersionsCheck::class,
             // Issue #579 : essais de connexion échoués (journal des événements) et protection.
             FailedLoginsCheck::class,
+            // Issue #580 : analyse antivirus des documents déposés (activée, démon joignable, base à jour).
+            AntivirusCheck::class,
         ];
     }
 

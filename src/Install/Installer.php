@@ -20,6 +20,9 @@ namespace GlpiPlugin\Configurationglpiauto\Install;
 use CronTask;
 use DBConnection;
 use DropdownTranslation;
+use GlpiPlugin\Configurationglpiauto\Antivirus\AntivirusLog;
+use GlpiPlugin\Configurationglpiauto\Antivirus\AntivirusSettings;
+use GlpiPlugin\Configurationglpiauto\Antivirus\DocumentScanner;
 use GlpiPlugin\Configurationglpiauto\AssetsignTriggerBuilder;
 use GlpiPlugin\Configurationglpiauto\Audit\AuditReportCron;
 use GlpiPlugin\Configurationglpiauto\Audit\AuditWatchCron;
@@ -830,6 +833,11 @@ final class Installer
             return false;
         }
 
+        // Issue #580 : journal des documents refusés par l'analyse antivirus.
+        if (!$this->installAntivirusLogTable()) {
+            return false;
+        }
+
         // Issue #466 : historique des audits (note de durcissement et statut de chaque contrôle).
         if (!$DB->tableExists(\GlpiPlugin\Configurationglpiauto\Audit\AuditHistory::TABLE)) {
             $charset   = DBConnection::getDefaultCharset();
@@ -916,6 +924,7 @@ final class Installer
             'mode'  => CronTask::MODE_INTERNAL,
         ]);
         $this->seedLoginBlockedNotification();
+        $this->seedAntivirusRefusedNotification();
 
         // grcmanager #362 : identifiants des gabarits et catégories d'arrivée et de départ déjà
         // créés par une version antérieure (lus par assetsign).
@@ -998,6 +1007,8 @@ final class Installer
         $DB->doQuery("DROP TABLE IF EXISTS `" . \GlpiPlugin\Configurationglpiauto\Audit\AuditHistory::TABLE . "`");
         $DB->doQuery("DROP TABLE IF EXISTS `" . LoginGuard::ATTEMPTS_TABLE . "`");
         $DB->doQuery("DROP TABLE IF EXISTS `" . LoginGuard::BLOCKS_TABLE . "`");
+        $DB->doQuery("DROP TABLE IF EXISTS `" . AntivirusLog::TABLE . "`");
+        AntivirusSettings::uninstall();
 
         Profile::uninstall();
         \GlpiPlugin\Configurationglpiauto\StaffMovement::uninstall();
@@ -1142,6 +1153,46 @@ final class Installer
     }
 
     /**
+     * Issue #580 : documents refusés par l'analyse antivirus et analyses impossibles.
+     */
+    private function installAntivirusLogTable(): bool
+    {
+        global $DB;
+
+        if ($DB->tableExists(AntivirusLog::TABLE)) {
+            return true;
+        }
+        $charset   = DBConnection::getDefaultCharset();
+        $collation = DBConnection::getDefaultCollation();
+        $keySign   = DBConnection::getDefaultPrimaryKeySignOption();
+
+        $query = "CREATE TABLE `" . AntivirusLog::TABLE . "` (
+            `id` int {$keySign} NOT NULL AUTO_INCREMENT,
+            `filename` varchar(255) NOT NULL DEFAULT '',
+            `outcome` varchar(16) NOT NULL DEFAULT 'infected',
+            `signature` varchar(255) NOT NULL DEFAULT '',
+            `detail` varchar(255) NOT NULL DEFAULT '',
+            `accepted` tinyint NOT NULL DEFAULT 0,
+            `users_id` int {$keySign} NOT NULL DEFAULT 0,
+            `itemtype` varchar(100) NOT NULL DEFAULT '',
+            `items_id` int {$keySign} NOT NULL DEFAULT 0,
+            `date_creation` timestamp NULL DEFAULT NULL,
+            PRIMARY KEY (`id`),
+            KEY `date_creation` (`date_creation`),
+            KEY `accepted` (`accepted`),
+            KEY `users_id` (`users_id`),
+            KEY `item` (`itemtype`, `items_id`)
+        ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}";
+        if (!$DB->doQuery($query)) {
+            \Toolbox::logInFile('sql-errors', sprintf("[configurationglpiauto] %s: %s\n", AntivirusLog::TABLE, $DB->error()));
+
+            return false;
+        }
+
+        return true;
+    }
+
+    /**
      * Issue #579 : notification « Compte à privilèges bloqué » + modèle (FR par défaut, EN),
      * destinataire par défaut l'administrateur GLPI. Elle ne part que si l'administrateur coche
      * l'option dans la protection des connexions. Idempotent, comme le rapport d'audit.
@@ -1194,6 +1245,75 @@ final class Installer
             'is_recursive' => 1,
             'itemtype'     => Config::class,
             'event'        => LoginGuard::EVENT,
+            'is_active'    => 1,
+        ]);
+        $DB->insert('glpi_notifications_notificationtemplates', [
+            'notifications_id'         => $notificationId,
+            'mode'                     => 'mailing',
+            'notificationtemplates_id' => $templateId,
+        ]);
+        $DB->insert('glpi_notificationtargets', [
+            'items_id'         => Notification::GLOBAL_ADMINISTRATOR,
+            'type'             => Notification::USER_TYPE,
+            'notifications_id' => $notificationId,
+        ]);
+    }
+
+    /**
+     * Issue #580 : notification « Document refusé par l'antivirus » + modèle (FR par défaut, EN),
+     * destinataire par défaut l'administrateur GLPI. Elle ne part que si l'administrateur coche
+     * l'option dans l'onglet Antivirus. Idempotent.
+     */
+    private function seedAntivirusRefusedNotification(): void
+    {
+        global $DB;
+
+        $exists = $DB->request([
+            'FROM'  => 'glpi_notifications',
+            'WHERE' => ['itemtype' => Config::class, 'event' => DocumentScanner::EVENT],
+        ])->count() > 0;
+        if ($exists) {
+            return;
+        }
+
+        $templateId = (new NotificationTemplate())->add([
+            'name'     => 'Configuration GLPI Auto - Document refusé par l\'antivirus',
+            'itemtype' => Config::class,
+            'comment'  => 'Envoyé par l\'analyse antivirus des documents quand un fichier est refusé (issue #580).',
+        ]);
+
+        $translations = [
+            '' => [
+                'subject' => 'Document refusé par l\'antivirus : ##antivirus.filename##',
+                'intro'   => 'L\'analyse antivirus a refusé le fichier ##antivirus.filename## (##antivirus.result##).',
+                'details' => 'Compte : ##antivirus.user##. Élément visé : ##antivirus.item##.',
+                'advice'  => 'Le fichier n\'a pas été enregistré dans GLPI. Prévenez la personne concernée et vérifiez son poste.',
+                'link'    => 'Ouvrir le journal antivirus',
+            ],
+            'en_GB' => [
+                'subject' => 'Document refused by the antivirus: ##antivirus.filename##',
+                'intro'   => 'The antivirus scan refused the file ##antivirus.filename## (##antivirus.result##).',
+                'details' => 'Account: ##antivirus.user##. Target item: ##antivirus.item##.',
+                'advice'  => 'The file was not stored in GLPI. Warn the person concerned and check their computer.',
+                'link'    => 'Open the antivirus log',
+            ],
+        ];
+        foreach ($translations as $language => $t) {
+            $DB->insert('glpi_notificationtemplatetranslations', [
+                'notificationtemplates_id' => $templateId,
+                'language'                 => $language,
+                'subject'                  => $t['subject'],
+                'content_text'             => $t['intro'] . "\n\n" . $t['details'] . "\n\n" . $t['advice'] . "\n\n" . $t['link'] . " : ##antivirus.url##",
+                'content_html'             => PluginTemplate::render('notifications/antivirus_refused.html.twig', ['t' => $t]),
+            ]);
+        }
+
+        $notificationId = (new Notification())->add([
+            'name'         => 'Configuration GLPI Auto - Document refusé par l\'antivirus',
+            'entities_id'  => 0,
+            'is_recursive' => 1,
+            'itemtype'     => Config::class,
+            'event'        => DocumentScanner::EVENT,
             'is_active'    => 1,
         ]);
         $DB->insert('glpi_notifications_notificationtemplates', [

@@ -1,0 +1,134 @@
+{#
+ # -------------------------------------------------------------------------
+ # Configuration GLPI Auto plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/Configuration-glpi-auto
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #580 : analyse antivirus locale (ClamAV) des documents déposés, désactivée par défaut.
+   Inclus par config.html.twig (onglet « Antivirus »). #}
+{% set av = antivirus.settings %}
+<div class="card" id="cga-antivirus">
+   <div class="card-header">
+      <h3 class="card-title"><i class="ti ti-virus-search me-2"></i>{{ __('Analyse antivirus des documents déposés (ClamAV)', 'configurationglpiauto') }}</h3>
+      <div class="card-actions">
+         {% if av.enabled %}
+            <span class="badge bg-green-subtle text-green-emphasis"><i class="ti ti-check me-1"></i>{{ __('Activée', 'configurationglpiauto') }}</span>
+         {% else %}
+            <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-player-pause me-1"></i>{{ __('Désactivée', 'configurationglpiauto') }}</span>
+         {% endif %}
+      </div>
+   </div>
+   <div class="card-body">
+      <div class="alert alert-info">
+         <strong><i class="ti ti-help-circle me-1"></i>{{ __('À quoi sert cette analyse ?', 'configurationglpiauto') }}</strong>
+         <p class="mb-1">{{ __('GLPI contrôle l\'extension et la taille des fichiers déposés, pas leur contenu. Une fois activée, cette analyse fait vérifier chaque document par l\'antivirus ClamAV avant son enregistrement : pièces jointes des tickets et des suivis, documents ajoutés à la main, pièces jointes reçues par le collecteur de courriels. Un fichier infecté est refusé avec un message clair et noté dans le journal ci-dessous.', 'configurationglpiauto') }}</p>
+         <p class="mb-0">{{ __('ClamAV est gratuit et tourne sur votre serveur (paquet clamav-daemon, ou conteneur Docker clamav/clamav) : aucun fichier n\'est envoyé à un service en ligne. Rien ne se passe tant que l\'analyse n\'est pas activée.', 'configurationglpiauto') }}</p>
+      </div>
+      {% if not antivirus.installed %}
+         <div class="alert alert-warning"><i class="ti ti-alert-triangle me-1"></i>{{ __('La table du journal antivirus est absente : mettez le plugin à jour dans Configuration > Plugins.', 'configurationglpiauto') }}</div>
+      {% endif %}
+      <form method="post" action="{{ action }}">
+         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+         <div class="row g-3">
+            <div class="col-12">
+               <div class="form-check form-switch">
+                  <input type="checkbox" class="form-check-input" name="antivirus_enabled" value="1" id="cga-antivirus-enabled" {{ av.enabled ? 'checked' : '' }} {{ disabled }}>
+                  <label class="form-check-label" for="cga-antivirus-enabled"><strong>{{ __('Analyser les documents avant leur enregistrement', 'configurationglpiauto') }}</strong></label>
+               </div>
+            </div>
+            <div class="col-md-8">
+               <label class="form-label" for="cga-antivirus-address"><i class="ti ti-plug-connected me-1"></i>{{ __('Adresse du démon clamd', 'configurationglpiauto') }}</label>
+               <input type="text" class="form-control font-monospace" name="antivirus_address" id="cga-antivirus-address" value="{{ av.address }}" placeholder="tcp://127.0.0.1:3310" aria-describedby="cga-antivirus-address-help" required {{ disabled }}>
+               <div class="form-text" id="cga-antivirus-address-help">{{ __('Socket TCP (tcp://127.0.0.1:3310, port par défaut de clamd) ou socket Unix (unix:///run/clamav/clamd.ctl sous Debian et Ubuntu). Avec une socket Unix, le serveur web doit avoir le droit de l\'ouvrir.', 'configurationglpiauto') }}</div>
+            </div>
+            <div class="col-md-4">
+               <label class="form-label" for="cga-antivirus-timeout"><i class="ti ti-hourglass me-1"></i>{{ __('Délai maximal d\'analyse (secondes)', 'configurationglpiauto') }}</label>
+               <input type="number" min="{{ antivirus.timeout.min }}" max="{{ antivirus.timeout.max }}" class="form-control" name="antivirus_timeout" id="cga-antivirus-timeout" value="{{ av.timeout }}" aria-describedby="cga-antivirus-timeout-help" {{ disabled }}>
+               <div class="form-text" id="cga-antivirus-timeout-help">{{ __('Au-delà, l\'analyse est considérée comme impossible.', 'configurationglpiauto') }}</div>
+            </div>
+            <div class="col-md-8">
+               <fieldset>
+                  <legend class="form-label fs-5"><i class="ti ti-alert-circle me-1"></i>{{ __('Si l\'analyse est impossible (démon arrêté, délai dépassé, fichier trop gros pour clamd)', 'configurationglpiauto') }}</legend>
+                  <div class="form-check">
+                     <input type="radio" class="form-check-input" name="antivirus_on_error" value="accept" id="cga-antivirus-accept" {{ av.on_error == 'accept' ? 'checked' : '' }} {{ disabled }}>
+                     <label class="form-check-label" for="cga-antivirus-accept">{{ __('Accepter le document et noter l\'incident dans le journal (recommandé pour commencer)', 'configurationglpiauto') }}</label>
+                  </div>
+                  <div class="form-check">
+                     <input type="radio" class="form-check-input" name="antivirus_on_error" value="refuse" id="cga-antivirus-refuse" {{ av.on_error == 'refuse' ? 'checked' : '' }} {{ disabled }}>
+                     <label class="form-check-label" for="cga-antivirus-refuse">{{ __('Refuser le document : seul un fichier analysé et sain entre dans GLPI', 'configurationglpiauto') }}</label>
+                  </div>
+               </fieldset>
+            </div>
+            <div class="col-md-4">
+               <div class="form-check form-switch mt-md-4">
+                  <input type="checkbox" class="form-check-input" name="antivirus_notify" value="1" id="cga-antivirus-notify" {{ av.notify ? 'checked' : '' }} {{ disabled }}>
+                  <label class="form-check-label" for="cga-antivirus-notify">{{ __('Prévenir l\'administrateur GLPI par e-mail à chaque document refusé', 'configurationglpiauto') }}</label>
+               </div>
+            </div>
+         </div>
+         {% if can_edit %}
+            <div class="d-flex flex-wrap gap-2 mt-3">
+               <button type="submit" name="save_antivirus" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1"></i>{{ __('Enregistrer', 'configurationglpiauto') }}</button>
+               <button type="submit" name="antivirus_test" value="1" class="btn btn-outline-secondary" formnovalidate><i class="ti ti-stethoscope me-1"></i>{{ __('Tester la connexion (adresse enregistrée)', 'configurationglpiauto') }}</button>
+            </div>
+            <div class="form-text mt-2">{{ __('Le test interroge le démon, puis lui fait analyser le fichier de test EICAR (une simple chaîne de caractères sans danger, reconnue par tous les antivirus) pour vérifier que la détection fonctionne.', 'configurationglpiauto') }}</div>
+         {% endif %}
+      </form>
+   </div>
+</div>
+
+<div class="card mt-3" id="cga-antivirus-log">
+   <div class="card-header">
+      <h3 class="card-title"><i class="ti ti-list-details me-2"></i>{{ __('Journal des refus et des analyses impossibles', 'configurationglpiauto') }}</h3>
+   </div>
+   <div class="card-body">
+      {% if antivirus.log is empty %}
+         <p class="text-muted mb-0"><i class="ti ti-circle-check me-1"></i>{{ __('Aucun document refusé ni aucune analyse impossible pour le moment.', 'configurationglpiauto') }}</p>
+      {% else %}
+         <div class="table-responsive">
+            <table class="table table-sm table-striped align-middle">
+               <thead>
+                  <tr>
+                     <th scope="col">{{ __('Date', 'configurationglpiauto') }}</th>
+                     <th scope="col">{{ __('Fichier', 'configurationglpiauto') }}</th>
+                     <th scope="col">{{ __('Résultat', 'configurationglpiauto') }}</th>
+                     <th scope="col">{{ __('Signature ou cause', 'configurationglpiauto') }}</th>
+                     <th scope="col">{{ __('Compte', 'configurationglpiauto') }}</th>
+                     <th scope="col">{{ __('Élément visé', 'configurationglpiauto') }}</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for row in antivirus.log %}
+                     <tr>
+                        <td class="text-nowrap">{{ row.date }}</td>
+                        <td class="font-monospace">{{ row.filename }}</td>
+                        <td>
+                           {% if row.outcome == 'infected' %}
+                              <span class="badge bg-red-subtle text-red-emphasis"><i class="ti ti-virus me-1"></i>{{ __('Infecté, refusé', 'configurationglpiauto') }}</span>
+                           {% elseif row.accepted %}
+                              <span class="badge bg-orange-subtle text-orange-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ __('Non analysé, accepté', 'configurationglpiauto') }}</span>
+                           {% else %}
+                              <span class="badge bg-purple-subtle text-purple-emphasis"><i class="ti ti-ban me-1"></i>{{ __('Non analysé, refusé', 'configurationglpiauto') }}</span>
+                           {% endif %}
+                        </td>
+                        <td class="font-monospace small">{{ row.outcome == 'infected' ? row.signature : row.detail }}</td>
+                        <td>{{ row.user is empty ? __('Collecteur ou action automatique', 'configurationglpiauto') : row.user }}</td>
+                        <td>{% if row.item_url %}<a href="{{ row.item_url }}">{{ row.item }}</a>{% else %}<span class="text-muted">-</span>{% endif %}</td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      {% endif %}
+      <div class="form-text mt-2">{{ __('Les %1$d derniers jours sont conservés. Chaque refus est aussi noté dans le fichier %2$s du serveur.', 'configurationglpiauto')|format(antivirus.keep_days, antivirus.log_file) }}</div>
+   </div>
+</div>

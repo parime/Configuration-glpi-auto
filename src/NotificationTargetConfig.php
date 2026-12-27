@@ -17,6 +17,7 @@
 
 namespace GlpiPlugin\Configurationglpiauto;
 
+use GlpiPlugin\Configurationglpiauto\Antivirus\DocumentScanner;
 use GlpiPlugin\Configurationglpiauto\Audit\AuditReport;
 use GlpiPlugin\Configurationglpiauto\Audit\AuditReportCron;
 use GlpiPlugin\Configurationglpiauto\Audit\AuditService;
@@ -47,6 +48,8 @@ class NotificationTargetConfig extends NotificationTarget
             AuditReportCron::EVENT => __('Rapport d\'audit périodique', 'configurationglpiauto'),
             // Issue #579 : compte à privilèges bloqué par la protection des connexions.
             LoginGuard::EVENT      => __('Compte à privilèges bloqué', 'configurationglpiauto'),
+            // Issue #580 : document refusé par l'analyse antivirus.
+            DocumentScanner::EVENT => __('Document refusé par l\'antivirus', 'configurationglpiauto'),
         ];
     }
 
@@ -74,6 +77,11 @@ class NotificationTargetConfig extends NotificationTarget
 
         if ($event === LoginGuard::EVENT) {
             $this->addLoginBlockData($options);
+
+            return;
+        }
+        if ($event === DocumentScanner::EVENT) {
+            $this->addAntivirusData($options);
 
             return;
         }
@@ -156,6 +164,11 @@ class NotificationTargetConfig extends NotificationTarget
             'loginblock.failures'    => __('Essais échoués', 'configurationglpiauto'),
             'loginblock.until'       => __('Bloqué jusqu\'au', 'configurationglpiauto'),
             'loginblock.url'         => __('Adresse de la protection des connexions', 'configurationglpiauto'),
+            'antivirus.filename'     => __('Fichier refusé', 'configurationglpiauto'),
+            'antivirus.result'       => __('Signature détectée ou cause du refus', 'configurationglpiauto'),
+            'antivirus.user'         => __('Compte', 'configurationglpiauto'),
+            'antivirus.item'         => __('Élément visé', 'configurationglpiauto'),
+            'antivirus.url'          => __('Adresse du journal antivirus', 'configurationglpiauto'),
         ];
         foreach ($tags as $tag => $label) {
             $this->addTagToList(['tag' => $tag, 'label' => $label, 'value' => true]);
@@ -185,5 +198,30 @@ class NotificationTargetConfig extends NotificationTarget
         $this->data['##loginblock.until##']    = isset($block['until']) ? (string) Html::convDateTime(date('Y-m-d H:i:s', (int) $block['until'])) : '';
         $this->data['##loginblock.url##']      = rtrim((string) ($CFG_GLPI['url_base'] ?? ''), '/')
             . '/plugins/configurationglpiauto/front/config.php?tab=' . ConfigSettings::TAB_LOGIN;
+    }
+
+    /**
+     * Issue #580 : données du document refusé (DocumentScanner).
+     *
+     * @param array<string, mixed> $options
+     */
+    private function addAntivirusData(array $options): void
+    {
+        global $CFG_GLPI;
+
+        $refusal = is_array($options['antivirus'] ?? null) ? $options['antivirus'] : [];
+        $usersId = (int) ($refusal['users_id'] ?? 0);
+        $itemtype = (string) ($refusal['itemtype'] ?? '');
+        $itemsId = (int) ($refusal['items_id'] ?? 0);
+        $item = $itemtype !== '' && $itemsId > 0 ? getItemForItemtype($itemtype) : false;
+
+        $this->data['##antivirus.filename##'] = (string) ($refusal['filename'] ?? '');
+        $this->data['##antivirus.result##']   = ($refusal['status'] ?? '') === \GlpiPlugin\Configurationglpiauto\Antivirus\ScanResult::INFECTED
+            ? (string) ($refusal['signature'] ?? '')
+            : sprintf(__('analyse impossible : %s', 'configurationglpiauto'), (string) ($refusal['detail'] ?? ''));
+        $this->data['##antivirus.user##']     = $usersId > 0 ? getUserName($usersId) : __('Collecteur ou action automatique', 'configurationglpiauto');
+        $this->data['##antivirus.item##']     = $item instanceof \CommonDBTM ? sprintf('%s %d', $item::getTypeName(1), $itemsId) : '-';
+        $this->data['##antivirus.url##']      = rtrim((string) ($CFG_GLPI['url_base'] ?? ''), '/')
+            . '/plugins/configurationglpiauto/front/config.php?tab=' . ConfigSettings::TAB_ANTIVIRUS;
     }
 }

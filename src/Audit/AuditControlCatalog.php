@@ -41,6 +41,7 @@ final class AuditControlCatalog
         'end_of_life'                      => self::WEIGHT_SECURITY,
         'software_versions'                => self::WEIGHT_SECURITY,
         'failed_logins'                    => self::WEIGHT_SECURITY,
+        'antivirus'                        => self::WEIGHT_SECURITY,
         'notifications_disabled'           => self::WEIGHT_OPERATIONS,
         'default_admin_email'              => self::WEIGHT_OPERATIONS,
         'ghost_assets'                     => self::WEIGHT_OPERATIONS,
@@ -98,6 +99,7 @@ final class AuditControlCatalog
             'blueprint_drift'                  => __('Conformité au dernier Blueprint appliqué', 'configurationglpiauto'),
             'software_versions'                => __('Versions de GLPI et des plugins', 'configurationglpiauto'),
             'failed_logins'                    => __('Essais de connexion échoués', 'configurationglpiauto'),
+            'antivirus'                        => __('Analyse antivirus des documents', 'configurationglpiauto'),
         ];
 
         return $labels[$key] ?? $key;
