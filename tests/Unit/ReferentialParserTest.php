@@ -28,14 +28,14 @@ final class ReferentialParserTest extends TestCase
 {
     public function testFrenchHeadersParentPathAndFields(): void
     {
-        $csv = "Nom;Parent;Code;Ville;Latitude;Colonne inconnue\n"
+        $csv = "Nom;Parent;Code;Ville;Latitude;zz_extra\n"
             . "Siège;;SIE;Paris;48,8566;x\n"
             . "Bâtiment A; Siège ;SIE-A;;;\n"
             . "Salle 101;Siège>Bâtiment A;;;;\n";
         $parsed = ReferentialParser::parse($csv, 'location');
 
         $this->assertFalse($parsed['missing_name']);
-        $this->assertSame(['Colonne inconnue'], $parsed['ignored']);
+        $this->assertSame(['zz_extra'], $parsed['ignored']);
         $this->assertCount(3, $parsed['rows']);
         [$site, $building, $room] = $parsed['rows'];
         $this->assertSame([], $site['errors']);
