@@ -9329,7 +9329,7 @@ msgid "Courriel"
 msgstr "E-mail"
 
 msgid "Numéro d'enregistrement (SIRET)"
-msgstr "Número de registo (SIRET)"
+msgstr "Número de registro (SIRET)"
 
 msgid "modification refusée par GLPI (droits ou valeur invalide)."
 msgstr "alteração recusada pelo GLPI (direitos ou valor inválido)."
@@ -9380,26 +9380,26 @@ msgid "Importer des référentiels"
 msgstr "Importar dados de referência"
 
 msgid "Créez en une fois les entités, lieux, groupes, catégories et fabricants déjà listés dans un tableur. Ils sont créés comme objets natifs de GLPI, avec vos droits et l'historique habituel. Relancer l'import avec le même fichier ne crée aucun doublon."
-msgstr "Crie de uma só vez as entidades, localizações, grupos, categorias e fabricantes já listados numa folha de cálculo. São criados como objetos nativos do GLPI, com os seus direitos e o histórico habitual. Repetir a importação com o mesmo ficheiro não cria duplicados."
+msgstr "Crie de uma só vez as entidades, localizações, grupos, categorias e fabricantes já listados em uma planilha. São criados como objetos nativos do GLPI, com os seus direitos e o histórico habitual. Repetir a importação com o mesmo arquivo não cria duplicados."
 
 msgid "Téléchargez le modèle du type choisi, remplissez-le dans votre tableur, enregistrez-le en CSV, puis vérifiez l'aperçu avant de créer les lignes valides."
-msgstr "Transfira o modelo do tipo escolhido, preencha-o na sua folha de cálculo, guarde-o em CSV e verifique a pré-visualização antes de criar as linhas válidas."
+msgstr "Baixe o modelo do tipo escolhido, preencha-o na sua planilha, salve-o em CSV e verifique a pré-visualização antes de criar as linhas válidas."
 
 #, php-format
 msgid "%1$d objet(s) créé(s), %2$d complété(s), %3$d déjà à jour."
 msgstr "%1$d objeto(s) criado(s), %2$d completado(s), %3$d já atualizado(s)."
 
 msgid "Fichier refusé : choisissez un fichier CSV de 2 Mo au plus."
-msgstr "Ficheiro recusado: escolha um ficheiro CSV com 2 MB no máximo."
+msgstr "Arquivo recusado: escolha um arquivo CSV com 2 MB no máximo."
 
 msgid "Choisissez une entité à laquelle vous avez accès."
-msgstr "Escolha uma entidade a que tenha acesso."
+msgstr "Escolha uma entidade à qual tenha acesso."
 
 msgid "Tableau à importer"
 msgstr "Tabela a importar"
 
 msgid "Que voulez-vous importer ?"
-msgstr "O que pretende importar?"
+msgstr "O que deseja importar?"
 
 msgid "Entité cible"
 msgstr "Entidade de destino"
@@ -9424,7 +9424,7 @@ msgid "Un modèle par type, avec les colonnes reconnues et des lignes d'exemple 
 msgstr "Um modelo por tipo, com as colunas reconhecidas e linhas de exemplo fictícias a substituir. A hierarquia escreve-se na coluna «parent»: caminho completo do nível superior, níveis separados por «>» (por exemplo Sede > Edifício A)."
 
 msgid "Le plugin Data Injection est installé : utilisez-le pour les autres objets (fournisseurs, contacts, matériel)."
-msgstr "O plugin Data Injection está instalado: utilize-o para os outros objetos (fornecedores, contactos, equipamento)."
+msgstr "O plugin Data Injection está instalado: use-o para os outros objetos (fornecedores, contatos, equipamento)."
 
 #, php-format
 msgid "%d à créer"
@@ -9446,7 +9446,7 @@ msgid "Exporter les lignes en erreur"
 msgstr "Exportar as linhas com erro"
 
 msgid "Aucune colonne « nom » reconnue dans la première ligne. Partez du modèle téléchargeable : sa première ligne porte les titres attendus."
-msgstr "Nenhuma coluna «nome» reconhecida na primeira linha. Parta do modelo transferível: a sua primeira linha contém os títulos esperados."
+msgstr "Nenhuma coluna «nome» reconhecida na primeira linha. Parta do modelo para download: a sua primeira linha contém os títulos esperados."
 
 #, php-format
 msgid "Colonnes non reconnues, ignorées : %s"
@@ -9475,4 +9475,4 @@ msgid "Référentiels"
 msgstr "Dados de referência"
 
 msgid "Vos entités, lieux, groupes ou catégories sont déjà dans un tableur ? Importez-les avec un aperçu avant création :"
-msgstr "As suas entidades, localizações, grupos ou categorias já estão numa folha de cálculo? Importe-os com uma pré-visualização antes da criação:"
+msgstr "As suas entidades, localizações, grupos ou categorias já estão em uma planilha? Importe-os com uma pré-visualização antes da criação:"
