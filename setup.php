@@ -72,9 +72,10 @@ function plugin_init_configurationglpiauto(): void
     // parime/glpi-plugin-template#10 (charte section 8) : classes bg-X-subtle / text-X-emphasis des
     // couleurs nommées de Tabler (green, blue...), absentes de GLPI et de Tabler : sans cette feuille,
     // les badges verts et bleus de la page d'audit s'affichent sans fond.
-    // Issue #581 : environment-banner.css, style du bandeau d'environnement et de son aperçu sur la
-    // page du plugin (quelques lignes, sans effet tant qu'aucun bandeau n'est affiché).
-    $PLUGIN_HOOKS[Hooks::ADD_CSS]['configurationglpiauto'] = ['css/configurationglpiauto.css', InstanceEnvironment::CSS_FILE];
+    $PLUGIN_HOOKS[Hooks::ADD_CSS]['configurationglpiauto'] = ['css/configurationglpiauto.css'];
+    // Issue #581 : style du bandeau d'environnement et de son aperçu sur la page du plugin (quelques
+    // lignes, sans effet tant qu'aucun bandeau n'est affiché).
+    $PLUGIN_HOOKS[Hooks::ADD_CSS]['configurationglpiauto'][] = InstanceEnvironment::CSS_FILE;
 
     Plugin::registerClass(ConfigurationProfile::class);
     // Onglet des profils GLPI : attribuer les droits du plugin depuis l'interface.
