@@ -9870,8 +9870,8 @@ msgid ""
 "À la demande, et avant chaque restauration (l'état remplacé est gardé), par "
 "les commandes ci-dessous."
 msgstr ""
-"A pedido, e antes de cada restauro (o estado substituído é mantido), com os "
-"comandos abaixo."
+"Sob demanda, e antes de cada restauração (o estado substituído é mantido), "
+"com os comandos abaixo."
 
 #: templates/_backup_settings.html.twig
 msgid "Ce que contient une sauvegarde"
@@ -9906,8 +9906,8 @@ msgid ""
 "Les mots de passe et clés chiffrés par la clé de GLPI restent chiffrés dans "
 "le fichier ; un secret qui ne l'est pas n'est jamais copié."
 msgstr ""
-"As palavras-passe e chaves cifradas com a chave do GLPI continuam cifradas "
-"no ficheiro; um segredo não cifrado nunca é copiado."
+"As senhas e chaves cifradas com a chave do GLPI continuam cifradas no "
+"arquivo; um segredo não cifrado nunca é copiado."
 
 #: templates/_backup_settings.html.twig
 msgid ""
@@ -9926,9 +9926,9 @@ msgid ""
 "de connexion, journal antivirus) : conservez-les et supprimez-les selon "
 "votre politique de conservation, comme les autres sauvegardes du serveur."
 msgstr ""
-"Estes ficheiros podem conter dados pessoais (histórico, tentativas de "
-"ligação, registo do antivírus): conserve-os e elimine-os segundo a sua "
-"política de conservação, como as outras cópias do servidor."
+"Estes arquivos podem conter dados pessoais (histórico, tentativas de login, "
+"registro do antivírus): conserve-os e elimine-os segundo a sua política de "
+"conservação, como as outras cópias do servidor."
 
 #: templates/_backup_settings.html.twig
 msgid "Emplacement"
@@ -9942,9 +9942,9 @@ msgid ""
 "d'une autre instance est refusé avant toute écriture."
 msgstr ""
 "Pasta do servidor fora da raiz web, legível apenas pela conta do servidor "
-"web. Nenhuma página permite descarregar estes ficheiros. Cada um é assinado "
-"com a chave desta instância: um ficheiro modificado, truncado ou vindo de "
-"outra instância é recusado antes de qualquer escrita."
+"web. Nenhuma página permite baixar estes arquivos. Cada um é assinado com a "
+"chave desta instância: um arquivo modificado, truncado ou vindo de outra "
+"instância é recusado antes de qualquer escrita."
 
 #: templates/_backup_settings.html.twig
 msgid "Sauvegardes présentes"
@@ -9956,8 +9956,8 @@ msgid ""
 "profils qui peuvent modifier la configuration de GLPI depuis l'entité "
 "racine."
 msgstr ""
-"A lista de ficheiros abrange toda a instância: está reservada aos perfis que"
-" podem alterar a configuração do GLPI a partir da entidade raiz."
+"A lista de arquivos abrange toda a instância: está reservada aos perfis que "
+"podem alterar a configuração do GLPI a partir da entidade raiz."
 
 #: templates/_backup_settings.html.twig
 msgid ""
@@ -9965,7 +9965,7 @@ msgid ""
 " à jour du plugin, ou à la demande par la commande de création."
 msgstr ""
 "Ainda não há cópias. A primeira será feita na próxima atualização do plugin,"
-" ou a pedido com o comando de criação."
+" ou sob demanda com o comando de criação."
 
 #: templates/_backup_settings.html.twig
 msgid "Intégrité"
@@ -9981,7 +9981,7 @@ msgstr "Modificada ou ilegível: recusada"
 
 #: templates/_backup_settings.html.twig
 msgid "Vérifiée à la restauration"
-msgstr "Verificada no restauro"
+msgstr "Verificada na restauração"
 
 #: templates/_backup_settings.html.twig
 msgid "Restaurer : commandes du serveur"
@@ -9994,9 +9994,9 @@ msgid ""
 "n'est qu'une simulation : elle vérifie le fichier et montre, table par "
 "table, ce qui serait remplacé, sans rien écrire."
 msgstr ""
-"O restauro é feito no servidor, na pasta do GLPI, pela pessoa que o "
-"administra. Sem --apply, cada comando de restauro é apenas uma simulação: "
-"verifica o ficheiro e mostra, tabela a tabela, o que seria substituído, sem "
+"O restauração é feito no servidor, na pasta do GLPI, pela pessoa que o "
+"administra. Sem --apply, cada comando de restauração é apenas uma simulação:"
+" verifica o arquivo e mostra, tabela a tabela, o que seria substituído, sem "
 "escrever nada."
 
 #: templates/_backup_settings.html.twig
@@ -10005,11 +10005,11 @@ msgstr "Listar as cópias de segurança"
 
 #: templates/_backup_settings.html.twig
 msgid "Sauvegarder maintenant"
-msgstr "Fazer cópia agora"
+msgstr "Fazer backup agora"
 
 #: templates/_backup_settings.html.twig
 msgid "Simuler une restauration"
-msgstr "Simular um restauro"
+msgstr "Simular uma restauração"
 
 #: templates/_backup_settings.html.twig
 msgid "Restaurer (après réinstallation du plugin)"
@@ -10028,7 +10028,7 @@ msgid ""
 "Mode d'emploi détaillé, dont la procédure si le plugin ne s'active plus "
 "après une mise à jour ratée"
 msgstr ""
-"Guia detalhado, incluindo o procedimento se o plugin deixar de ativar após "
+"Guia detalhado, incluindo o procedimento se o plugin não ativar mais após "
 "uma atualização falhada"
 
 #: hook.php
@@ -10163,11 +10163,11 @@ msgstr "Antes de uma atualização"
 
 #: src/Install/BackupPage.php
 msgid "Avant une restauration"
-msgstr "Antes de um restauro"
+msgstr "Antes de uma restauração"
 
 #: src/Install/BackupPage.php
 msgid "À la demande"
-msgstr "A pedido"
+msgstr "Sob demanda"
 
 #: src/Install/BackupPage.php
 msgid "Inconnu"
@@ -10199,7 +10199,7 @@ msgstr "Perfis de importação CSV"
 
 #: src/Install/BackupPage.php
 msgid "Dates de fin de support téléchargées"
-msgstr "Datas de fim de suporte descarregadas"
+msgstr "Datas de fim de suporte baixadas"
 
 #: src/Install/BackupPage.php
 msgid "Formulaires du catalogue créés par le plugin"
@@ -10207,8 +10207,8 @@ msgstr "Formulários do catálogo criados pelo plugin"
 
 #: src/Install/BackupPage.php
 msgid "Historique des audits"
-msgstr "Histórico das auditorias"
+msgstr "Histórico de auditorias"
 
 #: src/Install/BackupPage.php
 msgid "Essais de connexion notés"
-msgstr "Tentativas de ligação registadas"
+msgstr "Tentativas de login registradas"
