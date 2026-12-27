@@ -131,6 +131,31 @@ final class InstanceEnvironmentTest extends TestCase
         $this->assertFileExists(__DIR__ . '/../../public/' . InstanceEnvironment::CSS_FILE);
     }
 
+    public function testApplyAddsTheBannerToTheExistingPluginHooks(): void
+    {
+        global $PLUGIN_HOOKS;
+
+        $saved = $PLUGIN_HOOKS;
+        try {
+            $PLUGIN_HOOKS[Hooks::ADD_JAVASCRIPT]['configurationglpiauto'] = ['js/existant.js'];
+            unset($PLUGIN_HOOKS[Hooks::ADD_HEADER_TAG]['configurationglpiauto']);
+
+            InstanceEnvironment::apply(InstanceEnvironment::settings([]));
+            $this->assertArrayNotHasKey('configurationglpiauto', $PLUGIN_HOOKS[Hooks::ADD_HEADER_TAG] ?? []);
+
+            InstanceEnvironment::apply(InstanceEnvironment::settings([
+                'instance_environment' => InstanceEnvironment::DEVELOPMENT,
+                'instance_banner_text' => '{environnement} fictif',
+            ]));
+            $this->assertSame(['js/existant.js', InstanceEnvironment::JS_FILE], $PLUGIN_HOOKS[Hooks::ADD_JAVASCRIPT]['configurationglpiauto']);
+            $meta = $PLUGIN_HOOKS[Hooks::ADD_HEADER_TAG]['configurationglpiauto'][0];
+            $this->assertSame(InstanceEnvironment::DEVELOPMENT, $meta['properties']['data-environment']);
+            $this->assertStringEndsWith(' fictif', $meta['properties']['content']);
+        } finally {
+            $PLUGIN_HOOKS = $saved;
+        }
+    }
+
     public function testRestoreKeepsTheEnvironmentOfTheInstance(): void
     {
         $config = Config::getConfig();

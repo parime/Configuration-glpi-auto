@@ -284,13 +284,22 @@ final class InstanceEnvironment
      */
     public static function register(): void
     {
-        global $PLUGIN_HOOKS;
-
         if (PHP_SAPI === 'cli') {
             return;
         }
 
-        $settings = self::current();
+        self::apply(self::current());
+    }
+
+    /**
+     * Ajoute aux hooks de GLPI les fichiers et la balise du bandeau ; rien en production.
+     *
+     * @param array{environment: string, label: string, text: string, login: bool, production_url: string} $settings
+     */
+    public static function apply(array $settings): void
+    {
+        global $PLUGIN_HOOKS;
+
         if (self::isProduction($settings)) {
             return;
         }
