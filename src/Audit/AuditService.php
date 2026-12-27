@@ -17,6 +17,7 @@
 
 namespace GlpiPlugin\Configurationglpiauto\Audit;
 
+use GlpiPlugin\Configurationglpiauto\Audit\Checks\AntivirusCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\BlueprintDriftCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\DefaultAdminEmailCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\DefaultCredentialsCheck;
@@ -95,6 +96,8 @@ final class AuditService
             FailedLoginsCheck::class,
             // Issue #581 : instance hors production qui agit encore à l'extérieur (sans objet en production).
             NonProductionInstanceCheck::class,
+            // Issue #580 : analyse antivirus des documents déposés (activée, démon joignable, base à jour).
+            AntivirusCheck::class,
         ];
     }
 

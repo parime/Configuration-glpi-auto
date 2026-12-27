@@ -96,6 +96,8 @@ expect "front/fueltype.php"                     $OPEN "$(code "$P/fueltype.php")
 expect "front/fueltype.form.php"                $OPEN "$(code "$P/fueltype.form.php?id=$(id fueltype)")"
 expect "front/audit.php (consultation)"         $AUDIT "$(code "$P/audit.php")"
 expect "front/audit.php (correction)"           $AUDIT_FIX "$(code -d "fix=notifications_disabled&_glpi_csrf_token=$(csrf)" "$P/audit.php")"
+# Issue #580 : journal de l analyse antivirus, memes droits que l audit.
+expect "front/antivirus.php"                    $AUDIT "$(code "$P/antivirus.php")"
 # Issue #495 : page de configuration du plugin (reglages de l audit deplaces), memes droits que
 # l audit : droit du plugin et droit natif config, UPDATE des deux pour enregistrer.
 expect "front/config.php (onglet General)"     $AUDIT "$(code "$P/config.php")"

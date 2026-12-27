@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 11:48+0000\n"
+"POT-Creation-Date: 2026-12-27 16:30+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -51,8 +51,12 @@ msgid "Échec de la connexion : %s"
 msgstr ""
 
 #: front/addressplan.php:71 src/ConfigurationProfile.php:106
-#: src/UsageTabs.php:48 templates/address_plan.html.twig
+#: src/UsageTabs.php:49 templates/address_plan.html.twig
 msgid "Plan d'adressage"
+msgstr ""
+
+#: front/antivirus.php:31 src/Audit/Checks/AntivirusCheck.php:99
+msgid "Journal antivirus"
 msgstr ""
 
 #: front/audit.php:47
@@ -74,7 +78,7 @@ msgid ""
 "GLPI Auto."
 msgstr ""
 
-#: front/audit.php:86 src/ConfigSettings.php:219
+#: front/audit.php:86 src/ConfigSettings.php:230
 msgid "Activez d'abord le contrôle de fin de support."
 msgstr ""
 
@@ -117,7 +121,7 @@ msgid ""
 msgstr ""
 
 #: front/audit.php:136 src/Blueprint/FieldGroupLabel.php:60
-#: src/ConfigurationProfile.php:105 src/UsageTabs.php:46
+#: src/ConfigurationProfile.php:105 src/UsageTabs.php:47
 msgid "Audit de configuration"
 msgstr ""
 
@@ -228,7 +232,7 @@ msgstr ""
 msgid "Statut"
 msgstr ""
 
-#: front/csvimport.php:223 src/ConfigurationProfile.php:162
+#: front/csvimport.php:223 src/ConfigurationProfile.php:164
 #: src/Console/LoginGuardCommand.php:95 templates/config.html.twig
 #: templates/jira_import.html.twig
 msgid "Type"
@@ -476,6 +480,15 @@ msgstr ""
 
 #: front/profile.form.php:88
 msgid "Exporter ce Blueprint"
+msgstr ""
+
+#: front/referentials.php:93
+msgid "Erreur"
+msgstr ""
+
+#: front/referentials.php:114 src/ConfigurationProfile.php:111
+#: templates/referentials.html.twig templates/wizard.html.twig
+msgid "Importer des référentiels"
 msgstr ""
 
 #: front/wizard.php:365
@@ -1097,113 +1110,177 @@ msgstr ""
 msgid "Chevauche le réseau de la ligne %s."
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:77
-msgid "Notifications activées"
+#: src/Antivirus/AntivirusPage.php:53
+msgid ""
+"Adresse du démon clamd invalide : écrivez par exemple tcp://127.0.0.1:3310 "
+"ou unix:///run/clamav/clamd.ctl. Réglages non enregistrés."
+msgstr ""
+
+#: src/Antivirus/AntivirusPage.php:68
+msgid "Analyse antivirus des documents activée."
+msgstr ""
+
+#: src/Antivirus/AntivirusPage.php:69
+msgid "Réglages de l'analyse antivirus enregistrés (analyse désactivée)."
+msgstr ""
+
+#: src/Antivirus/AntivirusPage.php:87
+#, php-format
+msgid ""
+"Le démon clamd ne répond pas à l'adresse %1$s (%2$s). Vérifiez qu'il est "
+"démarré et que l'adresse est la bonne."
+msgstr ""
+
+#: src/Antivirus/AntivirusPage.php:100
+#, php-format
+msgid ""
+"Connexion réussie : %1$s, base de signatures %2$s. Le fichier de test EICAR "
+"est bien détecté (%3$s)."
+msgstr ""
+
+#: src/Antivirus/AntivirusPage.php:110
+#, php-format
+msgid ""
+"Le démon clamd répond (%1$s), mais le fichier de test EICAR n'a pas été "
+"détecté (%2$s) : vérifiez que la base de signatures est chargée."
+msgstr ""
+
+#: src/Antivirus/AntivirusPage.php:122
+msgid "non chargée"
+msgstr ""
+
+#: src/Antivirus/AntivirusPage.php:127
+#, php-format
+msgid "%1$d du %2$s"
+msgstr ""
+
+#: src/Antivirus/DocumentScanner.php:160
+#, php-format
+msgid ""
+"Le fichier « %1$s » a été refusé : l'antivirus y a détecté « %2$s ». Il n'a "
+"pas été enregistré dans GLPI. Supprimez-le de votre poste et prévenez votre "
+"service informatique."
+msgstr ""
+
+#: src/Antivirus/DocumentScanner.php:167
+#, php-format
+msgid ""
+"Le fichier « %s » n'a pas été enregistré : l'analyse antivirus est "
+"impossible pour le moment. Réessayez plus tard ; si le problème continue, "
+"prévenez votre service informatique."
 msgstr ""
 
 #: src/Audit/AuditControlCatalog.php:78
-msgid "Adresse des entités"
+msgid "Notifications activées"
 msgstr ""
 
 #: src/Audit/AuditControlCatalog.php:79
-msgid "Adresse e-mail de l'administrateur"
+msgid "Adresse des entités"
 msgstr ""
 
 #: src/Audit/AuditControlCatalog.php:80
-msgid "Statuts des éléments définis"
+msgid "Adresse e-mail de l'administrateur"
 msgstr ""
 
 #: src/Audit/AuditControlCatalog.php:81
-msgid "Statuts recommandés présents"
+msgid "Statuts des éléments définis"
 msgstr ""
 
 #: src/Audit/AuditControlCatalog.php:82
-msgid "Intitulés en double"
+msgid "Statuts recommandés présents"
 msgstr ""
 
 #: src/Audit/AuditControlCatalog.php:83
-msgid "Logiciels en double"
+msgid "Intitulés en double"
 msgstr ""
 
 #: src/Audit/AuditControlCatalog.php:84
-msgid "Matériel qui ne remonte plus"
+msgid "Logiciels en double"
 msgstr ""
 
 #: src/Audit/AuditControlCatalog.php:85
+msgid "Matériel qui ne remonte plus"
+msgstr ""
+
+#: src/Audit/AuditControlCatalog.php:86
 msgid "Garanties expirées ou proches"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:86 templates/audit.html.twig
+#: src/Audit/AuditControlCatalog.php:87 templates/audit.html.twig
 #: templates/config.html.twig
 msgid "Fin de support des systèmes et du matériel"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:87
+#: src/Audit/AuditControlCatalog.php:88
 msgid "Fiches de matériel incomplètes"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:88
+#: src/Audit/AuditControlCatalog.php:89
 msgid "Cohérence du réseau"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:89
+#: src/Audit/AuditControlCatalog.php:90
 msgid "Logiciels sans catégorie"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:90
+#: src/Audit/AuditControlCatalog.php:91
 msgid "Calendrier actif"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:91
+#: src/Audit/AuditControlCatalog.php:92
 msgid "SLA définis"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:92
+#: src/Audit/AuditControlCatalog.php:93
 msgid "Catégories de tickets définies"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:93
+#: src/Audit/AuditControlCatalog.php:94
 msgid "Comptes par défaut neutralisés"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:94
+#: src/Audit/AuditControlCatalog.php:95
 msgid "Politique de mots de passe"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:95
+#: src/Audit/AuditControlCatalog.php:96
 msgid "Double authentification des comptes à privilèges"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:96
+#: src/Audit/AuditControlCatalog.php:97
 msgid "Revue des comptes à privilèges"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:97
+#: src/Audit/AuditControlCatalog.php:98
 msgid "Sessions et ré-authentification (GLPI 12)"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:98
+#: src/Audit/AuditControlCatalog.php:99
 msgid "Dictionnaires d'inventaire"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:99
+#: src/Audit/AuditControlCatalog.php:100
 msgid "Collecteurs de messagerie"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:100
+#: src/Audit/AuditControlCatalog.php:101
 msgid "Conformité au dernier Blueprint appliqué"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:101
+#: src/Audit/AuditControlCatalog.php:102
 msgid "Versions de GLPI et des plugins"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:102
+#: src/Audit/AuditControlCatalog.php:103
 msgid "Essais de connexion échoués"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:103
+#: src/Audit/AuditControlCatalog.php:104
 msgid "Instance hors production isolée"
+msgstr ""
+
+#: src/Audit/AuditControlCatalog.php:105
+msgid "Analyse antivirus des documents"
 msgstr ""
 
 #: src/Audit/AuditReportCron.php:49
@@ -1222,7 +1299,8 @@ msgid "Calendrier"
 msgstr ""
 
 #: src/Audit/BlueprintDrift.php:69
-#: src/Audit/Checks/NoTicketCategoriesCheck.php:41 templates/wizard.html.twig
+#: src/Audit/Checks/NoTicketCategoriesCheck.php:41
+#: src/Referential/ReferentialImporter.php:56 templates/wizard.html.twig
 msgid "Catégories de tickets"
 msgstr ""
 
@@ -1244,14 +1322,100 @@ msgstr ""
 msgid "Active"
 msgstr ""
 
-#: src/Audit/BlueprintDrift.php:375 templates/audit/_session_security.html.twig
-#: templates/config.html.twig
+#: src/Audit/BlueprintDrift.php:375 templates/_antivirus_settings.html.twig
+#: templates/audit/_session_security.html.twig templates/config.html.twig
 msgid "Désactivée"
 msgstr ""
 
 #: src/Audit/BlueprintDrift.php:386
 #, php-format
 msgid "Niveau de service introuvable (#%d)"
+msgstr ""
+
+#: src/Audit/Checks/AntivirusCheck.php:42 src/Blueprint/FieldGroupLabel.php:49
+msgid "Documents"
+msgstr ""
+
+#: src/Audit/Checks/AntivirusCheck.php:48
+msgid "Analyse antivirus"
+msgstr ""
+
+#: src/Audit/Checks/AntivirusCheck.php:53
+msgid "Les documents déposés ne sont pas analysés par un antivirus"
+msgstr ""
+
+#: src/Audit/Checks/AntivirusCheck.php:54
+msgid ""
+"GLPI contrôle l'extension et la taille des fichiers déposés, pas leur "
+"contenu : une pièce jointe piégée envoyée par un ticket ou un courriel est "
+"stockée et ouverte telle quelle par les techniciens."
+msgstr ""
+
+#: src/Audit/Checks/AntivirusCheck.php:55
+msgid ""
+"Installez ClamAV (gratuit) sur le serveur, puis activez l'analyse dans la "
+"page du plugin, onglet « Antivirus »."
+msgstr ""
+
+#: src/Audit/Checks/AntivirusCheck.php:65
+msgid "L'analyse antivirus est activée, mais le démon clamd ne répond pas"
+msgstr ""
+
+#: src/Audit/Checks/AntivirusCheck.php:68
+#, php-format
+msgid ""
+"Adresse : %1$s (%2$s). Tous les documents déposés sont refusés tant que le "
+"démon ne répond pas."
+msgstr ""
+
+#: src/Audit/Checks/AntivirusCheck.php:69
+#, php-format
+msgid ""
+"Adresse : %1$s (%2$s). Les documents déposés sont acceptés sans être "
+"analysés tant que le démon ne répond pas."
+msgstr ""
+
+#: src/Audit/Checks/AntivirusCheck.php:73
+msgid ""
+"Démarrez le démon clamd (service clamav-daemon) ou corrigez son adresse dans "
+"l'onglet « Antivirus », puis cliquez sur « Tester la connexion »."
+msgstr ""
+
+#: src/Audit/Checks/AntivirusCheck.php:82
+#, php-format
+msgid "La base de signatures de l'antivirus date de plus de %d jours"
+msgstr ""
+
+#: src/Audit/Checks/AntivirusCheck.php:84
+#, php-format
+msgid ""
+"ClamAV %1$s, base de signatures %2$s : les menaces récentes ne sont pas "
+"reconnues."
+msgstr ""
+
+#: src/Audit/Checks/AntivirusCheck.php:88
+msgid ""
+"Vérifiez que le service de mise à jour freshclam tourne sur le serveur de "
+"l'antivirus et qu'il peut joindre les miroirs de ClamAV."
+msgstr ""
+
+#: src/Audit/Checks/AntivirusCheck.php:96
+#, php-format
+msgid "%d document refusé par l'antivirus en 30 jours"
+msgid_plural "%d documents refusés par l'antivirus en 30 jours"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Audit/Checks/AntivirusCheck.php:97
+msgid ""
+"Le journal antivirus indique pour chacun le fichier, la signature détectée, "
+"le compte et l'élément visé."
+msgstr ""
+
+#: src/Audit/Checks/AntivirusCheck.php:98
+msgid ""
+"Pour un fichier infecté, prévenez la personne concernée et faites vérifier "
+"son poste."
 msgstr ""
 
 #: src/Audit/Checks/BlueprintDriftCheck.php:40
@@ -1511,7 +1675,7 @@ msgid ""
 "générés et la conformité."
 msgstr ""
 
-#: src/Audit/Checks/FailedLoginsCheck.php:45 src/ConfigSettings.php:58
+#: src/Audit/Checks/FailedLoginsCheck.php:45 src/ConfigSettings.php:60
 msgid "Connexions"
 msgstr ""
 
@@ -2652,11 +2816,8 @@ msgstr ""
 msgid "Projets"
 msgstr ""
 
-#: src/Blueprint/FieldGroupLabel.php:49
-msgid "Documents"
-msgstr ""
-
 #: src/Blueprint/FieldGroupLabel.php:49 src/Blueprint/FieldGroupLabel.php:61
+#: src/Referential/ReferentialImporter.php:58
 msgid "Fabricants"
 msgstr ""
 
@@ -2837,104 +2998,108 @@ msgstr ""
 msgid "Sauvegarde automatique avant application"
 msgstr ""
 
-#: src/ConfigSettings.php:55
+#: src/ConfigSettings.php:57
 msgid "Général"
 msgstr ""
 
-#: src/ConfigSettings.php:56
+#: src/ConfigSettings.php:58
 msgid "Audit"
 msgstr ""
 
-#: src/ConfigSettings.php:57
+#: src/ConfigSettings.php:59
 msgid "Fin de support"
 msgstr ""
 
-#: src/ConfigSettings.php:59
+#: src/ConfigSettings.php:61
 msgid "Environnement"
 msgstr ""
 
-#: src/ConfigSettings.php:132
+#: src/ConfigSettings.php:62
+msgid "Antivirus"
+msgstr ""
+
+#: src/ConfigSettings.php:136
 msgid "Vérification des nouvelles versions enregistrée."
 msgstr ""
 
-#: src/ConfigSettings.php:160
+#: src/ConfigSettings.php:171
 msgid "Contrôles du parc enregistrés."
 msgstr ""
 
-#: src/ConfigSettings.php:172
+#: src/ConfigSettings.php:183
 msgid "Éléments surveillés enregistrés."
 msgstr ""
 
-#: src/ConfigSettings.php:195
+#: src/ConfigSettings.php:206
 msgid "Réglages du rapport d'audit enregistrés."
 msgstr ""
 
-#: src/ConfigSettings.php:210
+#: src/ConfigSettings.php:221
 msgid "Réglages de fin de support enregistrés."
 msgstr ""
 
-#: src/ConfigSettings.php:216
+#: src/ConfigSettings.php:227
 msgid ""
 "Correspondances proposées ajoutées : vérifiez-les avant de télécharger les "
 "dates."
 msgstr ""
 
-#: src/ConfigSettings.php:230
+#: src/ConfigSettings.php:241
 #, php-format
 msgid "%1$d cycle(s) importé(s) pour %2$s."
 msgstr ""
 
-#: src/ConfigSettings.php:232
+#: src/ConfigSettings.php:243
 msgid ""
 "Fichier refusé : choisissez le fichier JSON d'un produit endoflife.date (2 "
 "Mo au plus) et indiquez son identifiant, par exemple « windows »."
 msgstr ""
 
-#: src/ConfigSettings.php:251
+#: src/ConfigSettings.php:262
 msgid "Blocage levé."
 msgstr ""
 
-#: src/ConfigSettings.php:251
+#: src/ConfigSettings.php:262
 msgid "Ce blocage n'existe plus."
 msgstr ""
 
-#: src/ConfigSettings.php:260 src/Console/LoginGuardCommand.php:59
+#: src/ConfigSettings.php:271 src/Console/LoginGuardCommand.php:59
 #, php-format
 msgid "%d blocage(s) levé(s), essais notés effacés."
 msgstr ""
 
-#: src/ConfigSettings.php:266
+#: src/ConfigSettings.php:277
 #, php-format
 msgid "%d ancien(s) essai(s) ou blocage(s) terminé(s) supprimé(s)."
 msgstr ""
 
-#: src/ConfigSettings.php:291
+#: src/ConfigSettings.php:302
 msgid ""
 "Réglages enregistrés, mais la protection reste désactivée : ajoutez d'abord "
 "aux comptes exclus du blocage au moins un compte d'administration actif "
 "(compte de secours)."
 msgstr ""
 
-#: src/ConfigSettings.php:300
+#: src/ConfigSettings.php:311
 msgid "Protection des connexions activée."
 msgstr ""
 
-#: src/ConfigSettings.php:301
+#: src/ConfigSettings.php:312
 msgid ""
 "Réglages de la protection des connexions enregistrés (protection désactivée)."
 msgstr ""
 
-#: src/ConfigSettings.php:323
+#: src/ConfigSettings.php:334
 msgid ""
 "Adresse de production ignorée : saisissez une adresse complète commençant "
 "par http:// ou https://."
 msgstr ""
 
-#: src/ConfigSettings.php:329
+#: src/ConfigSettings.php:340
 msgid "Environnement enregistré : production, aucun bandeau n'est affiché."
 msgstr ""
 
-#: src/ConfigSettings.php:331
+#: src/ConfigSettings.php:342
 #, php-format
 msgid ""
 "Environnement enregistré : %s. Le bandeau s'affiche à la prochaine page "
@@ -2947,51 +3112,51 @@ msgid_plural "Profils de configuration"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/ConfigurationProfile.php:103 src/UsageTabs.php:45
+#: src/ConfigurationProfile.php:103 src/UsageTabs.php:46
 msgid "Profils et Blueprints"
 msgstr ""
 
-#: src/ConfigurationProfile.php:104 src/UsageTabs.php:47
+#: src/ConfigurationProfile.php:104 src/UsageTabs.php:48
 msgid "Historique"
 msgstr ""
 
-#: src/ConfigurationProfile.php:126 src/ConfigurationProfile.php:141
+#: src/ConfigurationProfile.php:128 src/ConfigurationProfile.php:143
 msgid "Installation simple"
 msgstr ""
 
-#: src/ConfigurationProfile.php:127
+#: src/ConfigurationProfile.php:129
 msgid "Plusieurs sites ou services (une seule entreprise)"
 msgstr ""
 
-#: src/ConfigurationProfile.php:128
+#: src/ConfigurationProfile.php:130
 msgid "Plusieurs entreprises clientes (infogérance)"
 msgstr ""
 
-#: src/ConfigurationProfile.php:129 src/ConfigurationProfile.php:147
+#: src/ConfigurationProfile.php:131 src/ConfigurationProfile.php:149
 msgid "Personnalisé"
 msgstr ""
 
-#: src/ConfigurationProfile.php:142
+#: src/ConfigurationProfile.php:144
 msgid "Un seul site, pas de sous-structure"
 msgstr ""
 
-#: src/ConfigurationProfile.php:143
+#: src/ConfigurationProfile.php:145
 msgid "Plusieurs sites ou services"
 msgstr ""
 
-#: src/ConfigurationProfile.php:144
+#: src/ConfigurationProfile.php:146
 msgid "Une seule entreprise, plusieurs équipes ou sites"
 msgstr ""
 
-#: src/ConfigurationProfile.php:145
+#: src/ConfigurationProfile.php:147
 msgid "Plusieurs entreprises clientes"
 msgstr ""
 
-#: src/ConfigurationProfile.php:146
+#: src/ConfigurationProfile.php:148
 msgid "Vous gérez GLPI pour le compte d'autres entreprises"
 msgstr ""
 
-#: src/ConfigurationProfile.php:148
+#: src/ConfigurationProfile.php:150
 msgid "Je configure tout moi-même"
 msgstr ""
 
@@ -3017,16 +3182,16 @@ msgstr ""
 msgid "Aucun constat : la configuration respecte toutes les vérifications."
 msgstr ""
 
-#: src/Console/AuditCommand.php:79 src/NotificationTargetConfig.php:153
+#: src/Console/AuditCommand.php:79 src/NotificationTargetConfig.php:161
 msgid "Constat"
 msgstr ""
 
-#: src/Console/AuditCommand.php:79 src/NotificationTargetConfig.php:152
+#: src/Console/AuditCommand.php:79 src/NotificationTargetConfig.php:160
 msgid "Domaine"
 msgstr ""
 
 #: src/Console/AuditCommand.php:79 src/Data/RequestFormLibraryCatalog.php:495
-#: src/NotificationTargetConfig.php:151
+#: src/NotificationTargetConfig.php:159
 msgid "Gravité"
 msgstr ""
 
@@ -3190,7 +3355,7 @@ msgstr ""
 msgid "Aucun blocage en cours."
 msgstr ""
 
-#: src/Console/LoginGuardCommand.php:95 src/NotificationTargetConfig.php:157
+#: src/Console/LoginGuardCommand.php:95 src/NotificationTargetConfig.php:165
 #: templates/config.html.twig
 msgid "Bloqué jusqu'au"
 msgstr ""
@@ -3199,7 +3364,7 @@ msgstr ""
 msgid "Compte ou adresse"
 msgstr ""
 
-#: src/Console/LoginGuardCommand.php:95 src/NotificationTargetConfig.php:156
+#: src/Console/LoginGuardCommand.php:95 src/NotificationTargetConfig.php:164
 #: templates/config.html.twig
 msgid "Essais échoués"
 msgstr ""
@@ -4637,7 +4802,7 @@ msgstr ""
 msgid "Étiquette importée de %s"
 msgstr ""
 
-#: src/Import/TicketImporter.php:217
+#: src/Import/TicketImporter.php:217 templates/antivirus_log.html.twig
 msgid "Date"
 msgstr ""
 
@@ -4833,75 +4998,109 @@ msgstr ""
 msgid "Photo ou preuve documentaire"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:47
+#: src/NotificationTargetConfig.php:48
 msgid "Rapport d'audit périodique"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:49
+#: src/NotificationTargetConfig.php:50
 msgid "Compte à privilèges bloqué"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:57
+#: src/NotificationTargetConfig.php:52
+msgid "Document refusé par l'antivirus"
+msgstr ""
+
+#: src/NotificationTargetConfig.php:60
 msgid "Adresses supplémentaires (réglage du rapport d'audit)"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:99
+#: src/NotificationTargetConfig.php:107
 msgid "Premier rapport : pas encore de comparaison possible."
 msgstr ""
 
-#: src/NotificationTargetConfig.php:102
+#: src/NotificationTargetConfig.php:110
 #, php-format
 msgid "Aucune évolution depuis le rapport du %s."
 msgstr ""
 
-#: src/NotificationTargetConfig.php:107
+#: src/NotificationTargetConfig.php:115
 #, php-format
 msgid ""
 "Depuis le rapport du %1$s : %2$d contrôle(s) dégradé(s), %3$d amélioré(s)."
 msgstr ""
 
-#: src/NotificationTargetConfig.php:115
+#: src/NotificationTargetConfig.php:123
 msgid "En échec"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:116
+#: src/NotificationTargetConfig.php:124
 msgid "En alerte"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:145
+#: src/NotificationTargetConfig.php:153
 msgid "Contrôles exécutés"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:146
+#: src/NotificationTargetConfig.php:154
 msgid "Contrôles OK"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:147
+#: src/NotificationTargetConfig.php:155
 msgid "Contrôles en alerte"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:148
+#: src/NotificationTargetConfig.php:156
 msgid "Contrôles en échec"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:149
+#: src/NotificationTargetConfig.php:157
 msgid "Évolution depuis le rapport précédent"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:154
+#: src/NotificationTargetConfig.php:162
 msgid "Recommandation"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:155
+#: src/NotificationTargetConfig.php:163
 msgid "Compte bloqué"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:158
+#: src/NotificationTargetConfig.php:166
 msgid "Adresse de la protection des connexions"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:165
+#: src/NotificationTargetConfig.php:167
+msgid "Fichier refusé"
+msgstr ""
+
+#: src/NotificationTargetConfig.php:168
+msgid "Signature détectée ou cause du refus"
+msgstr ""
+
+#: src/NotificationTargetConfig.php:169 templates/antivirus_log.html.twig
+#: templates/config.html.twig templates/wizard_docker_inventory.html.twig
+msgid "Compte"
+msgstr ""
+
+#: src/NotificationTargetConfig.php:170 templates/antivirus_log.html.twig
+msgid "Élément visé"
+msgstr ""
+
+#: src/NotificationTargetConfig.php:171
+msgid "Adresse du journal antivirus"
+msgstr ""
+
+#: src/NotificationTargetConfig.php:178
 msgid "Points à traiter"
+msgstr ""
+
+#: src/NotificationTargetConfig.php:221
+#, php-format
+msgid "analyse impossible : %s"
+msgstr ""
+
+#: src/NotificationTargetConfig.php:222 templates/antivirus_log.html.twig
+msgid "Collecteur ou action automatique"
 msgstr ""
 
 #: src/OfficeSuppliesFormBuilder.php:61
@@ -4918,6 +5117,159 @@ msgstr ""
 
 #: src/RecyclingRequestFormBuilder.php:74
 msgid "Localisation à collecter"
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:53
+msgid "Entités et sous-entités"
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:54
+msgid "Lieux (adresse, coordonnées)"
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:55
+msgid "Groupes"
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:57
+msgid "Catégories de la base de connaissances"
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:97 templates/address_plan.html.twig
+#: templates/referentials.html.twig templates/wizard_docker_inventory.html.twig
+msgid "Nom"
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:98
+msgid "Parent"
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:99 templates/referentials.html.twig
+msgid "Nom complet"
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:100 templates/wizard.html.twig
+msgid "Code"
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:101 templates/wizard.html.twig
+msgid "Commentaire"
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:102
+#: templates/wizard_docker_inventory.html.twig
+msgid "Adresse"
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:103 templates/wizard.html.twig
+msgid "Code postal"
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:104 templates/wizard.html.twig
+msgid "Ville"
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:105
+msgid "Région"
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:106 templates/wizard.html.twig
+msgid "Pays"
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:107 templates/wizard.html.twig
+msgid "Bâtiment"
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:108
+msgid "Salle"
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:109 templates/wizard.html.twig
+msgid "Latitude"
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:110 templates/wizard.html.twig
+msgid "Longitude"
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:111 templates/wizard.html.twig
+msgid "Téléphone"
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:112
+msgid "Courriel"
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:113 templates/wizard.html.twig
+msgid "Site web"
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:114
+msgid "Numéro d'enregistrement (SIRET)"
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:221
+msgid "modification refusée par GLPI (droits ou valeur invalide)."
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:234
+#, php-format
+msgid "parent « %s » introuvable."
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:246
+msgid "vous n'avez pas le droit de créer cet objet dans cette entité."
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:250
+msgid "création refusée par GLPI."
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:332
+msgid "Nom manquant."
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:333
+msgid ""
+"Le nom ne peut pas contenir « > » : indiquez le niveau supérieur dans la "
+"colonne « parent »."
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:334
+#, php-format
+msgid "Valeur trop longue (255 caractères au plus) : %s."
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:335
+#, php-format
+msgid "%s illisible : nombre décimal attendu, par exemple 48.8566."
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:336
+msgid "Adresse de courriel invalide."
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:337
+#, php-format
+msgid "Doublon de la ligne %s du tableau."
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:338
+#, php-format
+msgid ""
+"Parent « %s » introuvable : ajoutez-le dans le tableau ou créez-le d'abord."
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:339
+#, php-format
+msgid "Le parent dépend de la ligne %s, qui est en erreur."
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:346 templates/csv_import.html.twig
+#: templates/jira_import.html.twig
+#, php-format
+msgid "Ligne %1$d : %2$s"
 msgstr ""
 
 #: src/RelocationArchivingFormBuilder.php:69
@@ -5004,12 +5356,16 @@ msgstr ""
 msgid "Intitulé de la formation souhaitée"
 msgstr ""
 
-#: src/UsageTabs.php:44
+#: src/UsageTabs.php:45
 msgid "Assistant"
 msgstr ""
 
-#: src/UsageTabs.php:49
+#: src/UsageTabs.php:50
 msgid "Importer des tickets"
+msgstr ""
+
+#: src/UsageTabs.php:52
+msgid "Référentiels"
 msgstr ""
 
 #: src/VehicleIncidentFormBuilder.php:137
@@ -5123,6 +5479,129 @@ msgstr ""
 msgid "Type de modification"
 msgstr ""
 
+#: templates/_antivirus_settings.html.twig
+#, php-format
+msgid "%d refus en 30 jours"
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig
+msgid ""
+"Accepter le document et noter l'incident dans le journal (recommandé pour "
+"commencer)"
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig
+#: templates/audit/_session_security.html.twig templates/config.html.twig
+msgid "Activée"
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig
+msgid "Adresse du démon clamd"
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig
+msgid "Analyse antivirus des documents déposés (ClamAV)"
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig
+msgid "Analyser les documents avant leur enregistrement"
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig
+msgid "Au-delà, l'analyse est considérée comme impossible."
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig templates/antivirus_log.html.twig
+msgid "Aucun document refusé ni aucune analyse impossible pour le moment."
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig
+msgid ""
+"ClamAV est gratuit et tourne sur votre serveur (paquet clamav-daemon, ou "
+"conteneur Docker clamav/clamav) : aucun fichier n'est envoyé à un service en "
+"ligne. Rien ne se passe tant que l'analyse n'est pas activée."
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig
+#, php-format
+msgid "Dernière entrée du journal : %s"
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig
+msgid "Délai maximal d'analyse (secondes)"
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig templates/config.html.twig
+msgid "Enregistrer"
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig
+msgid ""
+"GLPI contrôle l'extension et la taille des fichiers déposés, pas leur "
+"contenu. Une fois activée, cette analyse fait vérifier chaque document par "
+"l'antivirus ClamAV avant son enregistrement : pièces jointes des tickets et "
+"des suivis, documents ajoutés à la main, pièces jointes reçues par le "
+"collecteur de courriels. Un fichier infecté est refusé avec un message clair "
+"et noté dans le journal antivirus."
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig templates/antivirus_log.html.twig
+msgid "Journal des refus et des analyses impossibles"
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig
+msgid ""
+"La table du journal antivirus est absente : mettez le plugin à jour dans "
+"Configuration > Plugins."
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig
+msgid ""
+"Le journal détaillé (fichier, signature, compte, élément visé) est un écran "
+"d'usage : Configuration > Configuration GLPI Auto, onglet « Audit de "
+"configuration »."
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig
+msgid ""
+"Le test interroge le démon, puis lui fait analyser le fichier de test EICAR "
+"(une simple chaîne de caractères sans danger, reconnue par tous les "
+"antivirus) pour vérifier que la détection fonctionne."
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig
+msgid "Ouvrir le journal antivirus"
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig
+msgid "Prévenir l'administrateur GLPI par e-mail à chaque document refusé"
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig
+msgid "Refuser le document : seul un fichier analysé et sain entre dans GLPI"
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig
+msgid ""
+"Si l'analyse est impossible (démon arrêté, délai dépassé, fichier trop gros "
+"pour clamd)"
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig
+msgid ""
+"Socket TCP (tcp://127.0.0.1:3310, port par défaut de clamd) ou socket Unix "
+"(unix:///run/clamav/clamd.ctl sous Debian et Ubuntu). Avec une socket Unix, "
+"le serveur web doit avoir le droit de l'ouvrir."
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig
+msgid "Tester la connexion (adresse enregistrée)"
+msgstr ""
+
+#: templates/_antivirus_settings.html.twig
+msgid "À quoi sert cette analyse ?"
+msgstr ""
+
 #: templates/_entity_structure_fields.html.twig
 msgid "Ajouter un client"
 msgstr ""
@@ -5136,7 +5615,7 @@ msgid "Ajouter une sous-entité"
 msgstr ""
 
 #: templates/_entity_structure_fields.html.twig
-#: templates/address_plan.html.twig
+#: templates/address_plan.html.twig templates/referentials.html.twig
 msgid "Aperçu"
 msgstr ""
 
@@ -5339,7 +5818,7 @@ msgid ""
 "fichier CSV."
 msgstr ""
 
-#: templates/address_plan.html.twig
+#: templates/address_plan.html.twig templates/referentials.html.twig
 msgid "Créer les lignes valides"
 msgstr ""
 
@@ -5351,7 +5830,7 @@ msgid ""
 "noms au lieu de dupliquer."
 msgstr ""
 
-#: templates/address_plan.html.twig
+#: templates/address_plan.html.twig templates/referentials.html.twig
 msgid "Fichier CSV"
 msgstr ""
 
@@ -5359,16 +5838,12 @@ msgstr ""
 msgid "Indiquez un site et un réseau IPv4 en /16, par exemple 10.20.0.0/16."
 msgstr ""
 
-#: templates/address_plan.html.twig
+#: templates/address_plan.html.twig templates/referentials.html.twig
 msgid "Ligne"
 msgstr ""
 
 #: templates/address_plan.html.twig
 msgid "Modèle pour un nouveau site"
-msgstr ""
-
-#: templates/address_plan.html.twig templates/wizard_docker_inventory.html.twig
-msgid "Nom"
 msgstr ""
 
 #: templates/address_plan.html.twig
@@ -5387,11 +5862,12 @@ msgstr ""
 msgid "Réseau du site (/16)"
 msgstr ""
 
-#: templates/address_plan.html.twig
+#: templates/address_plan.html.twig templates/antivirus_log.html.twig
+#: templates/referentials.html.twig
 msgid "Résultat"
 msgstr ""
 
-#: templates/address_plan.html.twig
+#: templates/address_plan.html.twig templates/referentials.html.twig
 #, php-format
 msgid "Seules les %d premières lignes sont lues."
 msgstr ""
@@ -5423,8 +5899,49 @@ msgstr ""
 msgid "nom mis à jour"
 msgstr ""
 
-#: templates/address_plan.html.twig
+#: templates/address_plan.html.twig templates/referentials.html.twig
 msgid "à créer"
+msgstr ""
+
+#: templates/antivirus_log.html.twig
+msgid "Fichier"
+msgstr ""
+
+#: templates/antivirus_log.html.twig
+msgid "Infecté, refusé"
+msgstr ""
+
+#: templates/antivirus_log.html.twig
+msgid ""
+"L'analyse antivirus des documents est désactivée : le journal ne se remplit "
+"pas."
+msgstr ""
+
+#: templates/antivirus_log.html.twig
+#, php-format
+msgid ""
+"Les %1$d derniers jours sont conservés. Chaque refus est aussi noté dans le "
+"fichier %2$s du serveur."
+msgstr ""
+
+#: templates/antivirus_log.html.twig
+msgid "Non analysé, accepté"
+msgstr ""
+
+#: templates/antivirus_log.html.twig
+msgid "Non analysé, refusé"
+msgstr ""
+
+#: templates/antivirus_log.html.twig
+msgid "Retour à l'audit de configuration"
+msgstr ""
+
+#: templates/antivirus_log.html.twig
+msgid "Réglages de l'analyse antivirus"
+msgstr ""
+
+#: templates/antivirus_log.html.twig
+msgid "Signature ou cause"
 msgstr ""
 
 #: templates/audit.html.twig templates/audit/_session_security.html.twig
@@ -5784,10 +6301,6 @@ msgstr ""
 msgid "%d jour(s)"
 msgstr ""
 
-#: templates/audit/_session_security.html.twig templates/config.html.twig
-msgid "Activée"
-msgstr ""
-
 #: templates/audit/_session_security.html.twig
 #, php-format
 msgid "Autres comptes avec une session de plus de %1$d jours : %2$d"
@@ -6041,10 +6554,6 @@ msgid ""
 "dessous, dont elle suit la fréquence. Elle ne modifie rien."
 msgstr ""
 
-#: templates/config.html.twig templates/wizard_docker_inventory.html.twig
-msgid "Compte"
-msgstr ""
-
 #: templates/config.html.twig
 msgid "Comptes d'administration actifs :"
 msgstr ""
@@ -6122,10 +6631,6 @@ msgid ""
 "En dernier recours, déclarez la constante suivante dans le fichier config/"
 "local_define.php de GLPI : la protection ne bloque plus rien tant qu'elle y "
 "reste."
-msgstr ""
-
-#: templates/config.html.twig
-msgid "Enregistrer"
 msgstr ""
 
 #: templates/config.html.twig
@@ -6602,11 +7107,6 @@ msgstr ""
 
 #: templates/csv_import.html.twig
 msgid "Importer un modèle (JSON)"
-msgstr ""
-
-#: templates/csv_import.html.twig templates/jira_import.html.twig
-#, php-format
-msgid "Ligne %1$d : %2$s"
 msgstr ""
 
 #: templates/csv_import.html.twig
@@ -7282,6 +7782,144 @@ msgstr ""
 msgid "Exporter ce Blueprint (JSON)"
 msgstr ""
 
+#: templates/referentials.html.twig
+#, php-format
+msgid "%1$d objet(s) créé(s), %2$d complété(s), %3$d déjà à jour."
+msgstr ""
+
+#: templates/referentials.html.twig
+#, php-format
+msgid "%d déjà présent(s), ignoré(s)"
+msgstr ""
+
+#: templates/referentials.html.twig
+#, php-format
+msgid "%d en erreur, ignorée(s)"
+msgstr ""
+
+#: templates/referentials.html.twig
+#, php-format
+msgid "%d à compléter"
+msgstr ""
+
+#: templates/referentials.html.twig
+#, php-format
+msgid "%d à créer"
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid ""
+"Aucune colonne « nom » reconnue dans la première ligne. Partez du modèle "
+"téléchargeable : sa première ligne porte les titres attendus."
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid "Aucune ligne à importer sous les titres."
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid "Autres colonnes"
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid "Choisissez une entité à laquelle vous avez accès."
+msgstr ""
+
+#: templates/referentials.html.twig
+#, php-format
+msgid "Colonnes non reconnues, ignorées : %s"
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid "Contenu du tableau"
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid ""
+"Créez en une fois les entités, lieux, groupes, catégories et fabricants déjà "
+"listés dans un tableur. Ils sont créés comme objets natifs de GLPI, avec vos "
+"droits et l'historique habituel. Relancer l'import avec le même fichier ne "
+"crée aucun doublon."
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid "Entité cible"
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid "Exporter les lignes en erreur"
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid "Fichier refusé : choisissez un fichier CSV de 2 Mo au plus."
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid ""
+"Le plugin Data Injection est installé : utilisez-le pour les autres objets "
+"(fournisseurs, contacts, matériel)."
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid "Modèles à remplir"
+msgstr ""
+
+#: templates/referentials.html.twig
+#, php-format
+msgid ""
+"Ou collez le contenu du tableau ci-dessous (la première ligne porte les "
+"titres des colonnes). 2 Mo et %d lignes au plus."
+msgstr ""
+
+#: templates/referentials.html.twig
+#, php-format
+msgid "Parent créé par la ligne %d."
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid ""
+"Pour les entités : celle sous laquelle les nouvelles entités sont créées."
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid "Que voulez-vous importer ?"
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid "Tableau à importer"
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid ""
+"Téléchargez le modèle du type choisi, remplissez-le dans votre tableur, "
+"enregistrez-le en CSV, puis vérifiez l'aperçu avant de créer les lignes "
+"valides."
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid ""
+"Un modèle par type, avec les colonnes reconnues et des lignes d'exemple "
+"fictives à remplacer. L'arborescence s'écrit dans la colonne « parent » : "
+"chemin complet du niveau supérieur, niveaux séparés par « > » (par exemple "
+"Siège > Bâtiment A)."
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid "Visibles aussi dans les sous-entités (lieux, groupes, catégories)"
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid "existe déjà, ignoré"
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid "existe déjà, ignoré (pas le droit de le modifier)"
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid "existe déjà, sera complété"
+msgstr ""
+
 #: templates/wizard.html.twig
 #, php-format
 msgid "%1$s boîte(s), dont %2$s activée(s)"
@@ -7618,10 +8256,6 @@ msgid "Boîtes aux lettres à relever"
 msgstr ""
 
 #: templates/wizard.html.twig
-msgid "Bâtiment"
-msgstr ""
-
-#: templates/wizard.html.twig
 msgid "Calendrier différent par site ou client"
 msgstr ""
 
@@ -7764,19 +8398,7 @@ msgid ""
 msgstr ""
 
 #: templates/wizard.html.twig
-msgid "Code"
-msgstr ""
-
-#: templates/wizard.html.twig
-msgid "Code postal"
-msgstr ""
-
-#: templates/wizard.html.twig
 msgid "Collecteurs déjà enregistrés dans GLPI"
-msgstr ""
-
-#: templates/wizard.html.twig
-msgid "Commentaire"
 msgstr ""
 
 #: templates/wizard.html.twig
@@ -8387,10 +9009,6 @@ msgid ""
 msgstr ""
 
 #: templates/wizard.html.twig
-msgid "Latitude"
-msgstr ""
-
-#: templates/wizard.html.twig
 msgid "Le gabarit doit contenir {ENTITY}."
 msgstr ""
 
@@ -8452,10 +9070,6 @@ msgstr ""
 
 #: templates/wizard.html.twig
 msgid "Lieux enfants (bâtiment, étage, salle...)"
-msgstr ""
-
-#: templates/wizard.html.twig
-msgid "Longitude"
 msgstr ""
 
 #: templates/wizard.html.twig
@@ -8710,10 +9324,6 @@ msgstr ""
 
 #: templates/wizard.html.twig
 msgid "Pas de relance automatique : catégorisation uniquement"
-msgstr ""
-
-#: templates/wizard.html.twig
-msgid "Pays"
 msgstr ""
 
 #: templates/wizard.html.twig
@@ -9051,10 +9661,6 @@ msgid "Simplifié : Self-Service, Read-Only"
 msgstr ""
 
 #: templates/wizard.html.twig
-msgid "Site web"
-msgstr ""
-
-#: templates/wizard.html.twig
 msgid "Statuts de projet supplémentaires"
 msgstr ""
 
@@ -9155,10 +9761,6 @@ msgstr ""
 
 #: templates/wizard.html.twig
 msgid "Tâches & solutions"
-msgstr ""
-
-#: templates/wizard.html.twig
-msgid "Téléphone"
 msgstr ""
 
 #: templates/wizard.html.twig
@@ -9286,10 +9888,6 @@ msgid "Vente"
 msgstr ""
 
 #: templates/wizard.html.twig
-msgid "Ville"
-msgstr ""
-
-#: templates/wizard.html.twig
 msgid ""
 "Visible dans Outils > Flux RSS pour toute l'instance : utile pour suivre les "
 "vulnérabilités affectant le parc et les nouvelles versions de GLPI sans "
@@ -9302,6 +9900,12 @@ msgid ""
 "catalogue de services, comment signaler un incident ou faire une demande, et "
 "12 fiches de bonnes pratiques de sécurité (mot de passe, hameçonnage, mises "
 "à jour, que faire en cas d'incident...)."
+msgstr ""
+
+#: templates/wizard.html.twig
+msgid ""
+"Vos entités, lieux, groupes ou catégories sont déjà dans un tableur ? "
+"Importez-les avec un aperçu avant création :"
 msgstr ""
 
 #: templates/wizard.html.twig
@@ -9614,10 +10218,6 @@ msgid "🧩 Multi-services (toutes verticales)"
 msgstr ""
 
 #: templates/wizard_docker_inventory.html.twig
-msgid "Adresse"
-msgstr ""
-
-#: templates/wizard_docker_inventory.html.twig
 msgid "Adresse de l'interface, sans /api ni /v2 à la fin."
 msgstr ""
 
@@ -9819,180 +10419,4 @@ msgstr ""
 
 #: templates/wizard_docker_inventory.html.twig
 msgid "Échec"
-msgstr ""
-
-msgid "Entités et sous-entités"
-msgstr ""
-
-msgid "Lieux (adresse, coordonnées)"
-msgstr ""
-
-msgid "Groupes"
-msgstr ""
-
-msgid "Catégories de la base de connaissances"
-msgstr ""
-
-msgid "Parent"
-msgstr ""
-
-msgid "Nom complet"
-msgstr ""
-
-msgid "Région"
-msgstr ""
-
-msgid "Salle"
-msgstr ""
-
-msgid "Courriel"
-msgstr ""
-
-msgid "Numéro d'enregistrement (SIRET)"
-msgstr ""
-
-msgid "modification refusée par GLPI (droits ou valeur invalide)."
-msgstr ""
-
-#, php-format
-msgid "parent « %s » introuvable."
-msgstr ""
-
-msgid "vous n'avez pas le droit de créer cet objet dans cette entité."
-msgstr ""
-
-msgid "création refusée par GLPI."
-msgstr ""
-
-msgid "Nom manquant."
-msgstr ""
-
-msgid "Le nom ne peut pas contenir « > » : indiquez le niveau supérieur dans la colonne « parent »."
-msgstr ""
-
-#, php-format
-msgid "Valeur trop longue (255 caractères au plus) : %s."
-msgstr ""
-
-#, php-format
-msgid "%s illisible : nombre décimal attendu, par exemple 48.8566."
-msgstr ""
-
-msgid "Adresse de courriel invalide."
-msgstr ""
-
-#, php-format
-msgid "Doublon de la ligne %s du tableau."
-msgstr ""
-
-#, php-format
-msgid "Parent « %s » introuvable : ajoutez-le dans le tableau ou créez-le d'abord."
-msgstr ""
-
-#, php-format
-msgid "Le parent dépend de la ligne %s, qui est en erreur."
-msgstr ""
-
-msgid "Erreur"
-msgstr ""
-
-msgid "Importer des référentiels"
-msgstr ""
-
-msgid "Créez en une fois les entités, lieux, groupes, catégories et fabricants déjà listés dans un tableur. Ils sont créés comme objets natifs de GLPI, avec vos droits et l'historique habituel. Relancer l'import avec le même fichier ne crée aucun doublon."
-msgstr ""
-
-msgid "Téléchargez le modèle du type choisi, remplissez-le dans votre tableur, enregistrez-le en CSV, puis vérifiez l'aperçu avant de créer les lignes valides."
-msgstr ""
-
-#, php-format
-msgid "%1$d objet(s) créé(s), %2$d complété(s), %3$d déjà à jour."
-msgstr ""
-
-msgid "Fichier refusé : choisissez un fichier CSV de 2 Mo au plus."
-msgstr ""
-
-msgid "Choisissez une entité à laquelle vous avez accès."
-msgstr ""
-
-msgid "Tableau à importer"
-msgstr ""
-
-msgid "Que voulez-vous importer ?"
-msgstr ""
-
-msgid "Entité cible"
-msgstr ""
-
-msgid "Pour les entités : celle sous laquelle les nouvelles entités sont créées."
-msgstr ""
-
-msgid "Visibles aussi dans les sous-entités (lieux, groupes, catégories)"
-msgstr ""
-
-#, php-format
-msgid "Ou collez le contenu du tableau ci-dessous (la première ligne porte les titres des colonnes). 2 Mo et %d lignes au plus."
-msgstr ""
-
-msgid "Contenu du tableau"
-msgstr ""
-
-msgid "Modèles à remplir"
-msgstr ""
-
-msgid "Un modèle par type, avec les colonnes reconnues et des lignes d'exemple fictives à remplacer. L'arborescence s'écrit dans la colonne « parent » : chemin complet du niveau supérieur, niveaux séparés par « > » (par exemple Siège > Bâtiment A)."
-msgstr ""
-
-msgid "Le plugin Data Injection est installé : utilisez-le pour les autres objets (fournisseurs, contacts, matériel)."
-msgstr ""
-
-#, php-format
-msgid "%d à créer"
-msgstr ""
-
-#, php-format
-msgid "%d à compléter"
-msgstr ""
-
-#, php-format
-msgid "%d déjà présent(s), ignoré(s)"
-msgstr ""
-
-#, php-format
-msgid "%d en erreur, ignorée(s)"
-msgstr ""
-
-msgid "Exporter les lignes en erreur"
-msgstr ""
-
-msgid "Aucune colonne « nom » reconnue dans la première ligne. Partez du modèle téléchargeable : sa première ligne porte les titres attendus."
-msgstr ""
-
-#, php-format
-msgid "Colonnes non reconnues, ignorées : %s"
-msgstr ""
-
-msgid "Autres colonnes"
-msgstr ""
-
-msgid "existe déjà, sera complété"
-msgstr ""
-
-msgid "existe déjà, ignoré"
-msgstr ""
-
-msgid "existe déjà, ignoré (pas le droit de le modifier)"
-msgstr ""
-
-#, php-format
-msgid "Parent créé par la ligne %d."
-msgstr ""
-
-msgid "Aucune ligne à importer sous les titres."
-msgstr ""
-
-msgid "Référentiels"
-msgstr ""
-
-msgid "Vos entités, lieux, groupes ou catégories sont déjà dans un tableur ? Importez-les avec un aperçu avant création :"
 msgstr ""

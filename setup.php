@@ -16,6 +16,7 @@
  */
 
 use Glpi\Plugin\Hooks;
+use GlpiPlugin\Configurationglpiauto\Antivirus\DocumentScanner;
 use GlpiPlugin\Configurationglpiauto\Config;
 use GlpiPlugin\Configurationglpiauto\ConfigHistory;
 use GlpiPlugin\Configurationglpiauto\ConfigurationProfile;
@@ -88,8 +89,12 @@ function plugin_init_configurationglpiauto(): void
 
     // Issue #298 : pas de fabricant, modele, type ou systeme d'exploitation en double (l'option
     // de l'assistant est lue au moment de l'ajout, voir DropdownUnicity).
-    $PLUGIN_HOOKS[Hooks::PRE_ITEM_ADD]['configurationglpiauto'] = DropdownUnicity::hooks('preItemAdd');
-    $PLUGIN_HOOKS[Hooks::PRE_ITEM_UPDATE]['configurationglpiauto'] = DropdownUnicity::hooks('preItemUpdate');
+    // Issue #580 : analyse antivirus facultative (désactivée par défaut) des documents, avant que
+    // GLPI ne copie le fichier dans files/ (voir DocumentScanner).
+    $PLUGIN_HOOKS[Hooks::PRE_ITEM_ADD]['configurationglpiauto'] = DropdownUnicity::hooks('preItemAdd')
+        + DocumentScanner::hooks('preItemAdd');
+    $PLUGIN_HOOKS[Hooks::PRE_ITEM_UPDATE]['configurationglpiauto'] = DropdownUnicity::hooks('preItemUpdate')
+        + DocumentScanner::hooks('preItemUpdate');
 
     // Issue #579 : protection facultative contre les essais répétés de mot de passe (désactivée par
     // défaut). Ne s'accroche qu'à l'envoi des formulaires de connexion et de mot de passe oublié.

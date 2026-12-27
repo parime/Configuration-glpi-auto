@@ -42,6 +42,7 @@ final class AuditControlCatalog
         'end_of_life'                      => self::WEIGHT_SECURITY,
         'software_versions'                => self::WEIGHT_SECURITY,
         'failed_logins'                    => self::WEIGHT_SECURITY,
+        'antivirus'                        => self::WEIGHT_SECURITY,
         'notifications_disabled'           => self::WEIGHT_OPERATIONS,
         'default_admin_email'              => self::WEIGHT_OPERATIONS,
         'ghost_assets'                     => self::WEIGHT_OPERATIONS,
@@ -101,6 +102,7 @@ final class AuditControlCatalog
             'software_versions'                => __('Versions de GLPI et des plugins', 'configurationglpiauto'),
             'failed_logins'                    => __('Essais de connexion échoués', 'configurationglpiauto'),
             'non_production_instance'          => __('Instance hors production isolée', 'configurationglpiauto'),
+            'antivirus'                        => __('Analyse antivirus des documents', 'configurationglpiauto'),
         ];
 
         return $labels[$key] ?? $key;

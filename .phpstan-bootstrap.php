@@ -15,6 +15,9 @@ if (!defined('GLPI_DOC_DIR')) {
 if (!defined('GLPI_TMP_DIR')) {
     define('GLPI_TMP_DIR', '/tmp/glpi-phpstan-tmp');
 }
+if (!defined('GLPI_UPLOAD_DIR')) {
+    define('GLPI_UPLOAD_DIR', '/tmp/glpi-phpstan-uploads');
+}
 if (!defined('GLPI_PLUGIN_DOC_DIR')) {
     define('GLPI_PLUGIN_DOC_DIR', '/tmp/glpi-phpstan-plugin-doc');
 }

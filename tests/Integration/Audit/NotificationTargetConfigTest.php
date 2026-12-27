@@ -17,6 +17,8 @@
 
 namespace GlpiPlugin\Configurationglpiauto\Tests\Integration\Audit;
 
+use GlpiPlugin\Configurationglpiauto\Antivirus\DocumentScanner;
+use GlpiPlugin\Configurationglpiauto\Antivirus\ScanResult;
 use GlpiPlugin\Configurationglpiauto\Audit\AuditReport;
 use GlpiPlugin\Configurationglpiauto\Audit\AuditReportCron;
 use GlpiPlugin\Configurationglpiauto\Audit\AuditService;
@@ -55,8 +57,9 @@ final class NotificationTargetConfigTest extends TestCase
     {
         $target = $this->target();
 
-        // Issue #579 : « Compte à privilèges bloqué » s'ajoute au rapport d'audit.
-        $this->assertSame([AuditReportCron::EVENT, LoginGuard::EVENT], array_keys($target->getEvents()));
+        // Issue #579 : « Compte à privilèges bloqué » s'ajoute au rapport d'audit ; issue #580 :
+        // « Document refusé par l'antivirus ».
+        $this->assertSame([AuditReportCron::EVENT, LoginGuard::EVENT, DocumentScanner::EVENT], array_keys($target->getEvents()));
         $this->assertArrayHasKey(
             \Notification::USER_TYPE . '_' . NotificationTargetConfig::EXTRA_ADDRESSES_TARGET,
             $target->notification_targets
@@ -77,6 +80,27 @@ final class NotificationTargetConfigTest extends TestCase
         $this->assertSame('5', $target->data['##loginblock.failures##']);
         $this->assertNotSame('', $target->data['##loginblock.until##']);
         $this->assertStringEndsWith('/front/config.php?tab=login', $target->data['##loginblock.url##']);
+        $this->assertArrayNotHasKey('##audit.total##', $target->data, 'le rapport d\'audit n\'est pas recalculé');
+    }
+
+    public function testAntivirusDataCarriesTheFileTheSignatureAndALinkToTheLog(): void
+    {
+        $target = $this->target();
+        $target->addDataForTemplate(DocumentScanner::EVENT, ['antivirus' => [
+            'filename'  => 'cgafictif580-facture.pdf',
+            'status'    => ScanResult::INFECTED,
+            'signature' => 'Eicar-Test-Signature',
+            'detail'    => '',
+            'users_id'  => 0,
+            'itemtype'  => '',
+            'items_id'  => 0,
+        ]]);
+
+        $this->assertSame('cgafictif580-facture.pdf', $target->data['##antivirus.filename##']);
+        $this->assertSame('Eicar-Test-Signature', $target->data['##antivirus.result##']);
+        $this->assertNotSame('', $target->data['##antivirus.user##']);
+        $this->assertSame('-', $target->data['##antivirus.item##']);
+        $this->assertStringEndsWith('/front/antivirus.php', $target->data['##antivirus.url##']);
         $this->assertArrayNotHasKey('##audit.total##', $target->data, 'le rapport d\'audit n\'est pas recalculé');
     }
 

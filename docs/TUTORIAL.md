@@ -239,6 +239,21 @@ serveur : un Blueprint ne le transporte pas, une restauration ne le change pas. 
 l'audit signale ce qui agit encore à l'extérieur : notifications par courriel, collecteurs de
 courriels, actions automatiques qui envoient des messages, des webhooks ou des statistiques, et une
 adresse de l'application identique à l'adresse de production indiquée dans l'onglet.
+**Analyse antivirus des documents (ClamAV)** : GLPI contrôle l'extension et la taille des fichiers
+déposés, pas leur contenu. L'onglet « Antivirus » des réglages du plugin fait vérifier chaque
+document par l'antivirus libre et gratuit ClamAV avant son enregistrement : pièces jointes des
+tickets et des suivis, documents ajoutés à la main, pièces jointes reçues par le collecteur de
+courriels. Désactivée par défaut ; aucun fichier n'est envoyé à un service en ligne. Installez
+d'abord le démon clamd sur le serveur (paquet `clamav-daemon`, ou conteneur Docker
+`clamav/clamav`), indiquez son adresse (`tcp://127.0.0.1:3310`, ou la socket Unix
+`unix:///run/clamav/clamd.ctl`), cliquez sur « Tester la connexion » (le démon doit reconnaître le
+fichier de test EICAR, sans danger), puis activez l'analyse. Un fichier infecté est toujours refusé,
+avec un message qui en donne la raison. Si clamd ne répond pas, le document est accepté et
+l'incident noté, sauf si vous choisissez de refuser tout document non analysé. Chaque refus figure
+dans le journal antivirus (fichier, signature, compte, élément visé ; lien depuis l'onglet et
+depuis l'audit) et, sur option, est envoyé par
+e-mail à l'administrateur GLPI. Le contrôle d'audit « Analyse antivirus des documents » indique si
+l'analyse est activée, si le démon répond et si sa base de signatures a moins de 7 jours.
 
 ![Étape 14 : Réglages généraux GLPI](screenshots/14-reglages-generaux.png)
 
@@ -592,6 +607,19 @@ the login page. The banner text accepts the variables `{environnement}`, `{adres
 not carry it and a restore does not change it. Outside production, the audit reports what still
 acts outside: email notifications, mail collectors, automatic actions that send messages, webhooks
 or statistics, and an application URL identical to the production URL entered in the tab.
+**Antivirus scan of documents (ClamAV)**: GLPI checks the extension and size of uploaded files, not
+their content. The "Antivirus" tab of the plugin settings has every document checked by the free,
+open source ClamAV antivirus before it is stored: ticket and follow-up attachments, documents added
+by hand, attachments received by the mail collector. Disabled by default; no file is sent to an
+online service. First install the clamd daemon on the server (`clamav-daemon` package, or the
+`clamav/clamav` Docker container), enter its address (`tcp://127.0.0.1:3310`, or the Unix socket
+`unix:///run/clamav/clamd.ctl`), click "Test the connection" (the daemon must recognise the harmless
+EICAR test file), then enable the scan. An infected file is always refused, with a message giving
+the reason. If clamd does not answer, the document is accepted and the incident recorded, unless you
+choose to refuse every unscanned document. Each refusal appears in the antivirus log (file, signature,
+account, target item; linked from the tab and from the audit) and, optionally, is emailed to the GLPI administrator. The "Antivirus scan of
+documents" audit control shows whether the scan is enabled, whether the daemon answers and whether
+its signature database is less than 7 days old.
 
 ![Étape 14 : Réglages généraux GLPI](screenshots/14-reglages-generaux.png)
 

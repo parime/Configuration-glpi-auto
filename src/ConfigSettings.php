@@ -18,6 +18,7 @@
 namespace GlpiPlugin\Configurationglpiauto;
 
 use CronTask;
+use GlpiPlugin\Configurationglpiauto\Antivirus\AntivirusPage;
 use GlpiPlugin\Configurationglpiauto\Audit\AuditReportCron;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\EndOfLifeCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\EndOfLife\EndOfLifeCache;
@@ -45,6 +46,7 @@ final class ConfigSettings
     public const TAB_EOL = 'eol';
     public const TAB_LOGIN = 'login';
     public const TAB_ENVIRONMENT = 'environment';
+    public const TAB_ANTIVIRUS = 'antivirus';
 
     /**
      * @return array<string, array{0: string, 1: string}>
@@ -57,6 +59,7 @@ final class ConfigSettings
             self::TAB_EOL     => [__('Fin de support', 'configurationglpiauto'), 'ti ti-calendar-off'],
             self::TAB_LOGIN   => [__('Connexions', 'configurationglpiauto'), 'ti ti-lock-access'],
             self::TAB_ENVIRONMENT => [__('Environnement', 'configurationglpiauto'), 'ti ti-flag'],
+            self::TAB_ANTIVIRUS => [__('Antivirus', 'configurationglpiauto'), 'ti ti-virus-search'],
         ];
     }
 
@@ -93,7 +96,8 @@ final class ConfigSettings
             || isset($post['save_drift']) || isset($post['save_version_check'])
             || isset($post['save_loginguard']) || isset($post['loginguard_unblock'])
             || isset($post['loginguard_unblock_all']) || isset($post['loginguard_purge'])
-            || isset($post['save_environment']);
+            || isset($post['save_environment'])
+            || AntivirusPage::isPost($post);
     }
 
     /**
@@ -147,6 +151,13 @@ final class ConfigSettings
             self::saveLoginGuard($config, $post);
 
             return self::TAB_LOGIN;
+        }
+
+        // Issue #580 : analyse antivirus des documents (réglages, test de la connexion).
+        if (AntivirusPage::isPost($post)) {
+            AntivirusPage::save($post);
+
+            return self::TAB_ANTIVIRUS;
         }
 
         // Issue #306 : délais des contrôles du parc (jours, 0 = contrôle désactivé).
@@ -477,6 +488,7 @@ final class ConfigSettings
             ],
             'login'    => $tab === self::TAB_LOGIN ? self::loginGuardView($config) : null,
             'environment' => $tab === self::TAB_ENVIRONMENT ? self::environmentView($config) : null,
+            'antivirus' => $tab === self::TAB_ANTIVIRUS ? AntivirusPage::view() : null,
             'eol'      => [
                 'enabled' => !empty($config->fields['audit_eol_enabled']),
                 'offline' => !empty($config->fields['audit_eol_offline']),
