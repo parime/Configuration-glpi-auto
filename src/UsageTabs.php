@@ -19,6 +19,7 @@ namespace GlpiPlugin\Configurationglpiauto;
 
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Configurationglpiauto\AddressPlan\AddressPlanImporter;
+use GlpiPlugin\Configurationglpiauto\Referential\ReferentialImporter;
 use Session;
 use Ticket;
 
@@ -33,7 +34,7 @@ use Ticket;
 final class UsageTabs
 {
     /**
-     * Onglets dans l'ordre d'affichage : clé => [libellé, page, icône]. Six onglets, sept au plus
+     * Onglets dans l'ordre d'affichage : clé => [libellé, page, icône]. Sept onglets, sept au plus
      * (charte, section 9). L'onglet « import » couvre les deux imports de tickets (Jira et CSV).
      *
      * @return array<string, array{0: string, 1: string, 2: string}>
@@ -47,6 +48,8 @@ final class UsageTabs
             'history'     => [__('Historique', 'configurationglpiauto'), 'history.php', 'ti ti-history'],
             'addressplan' => [__('Plan d\'adressage', 'configurationglpiauto'), 'addressplan.php', 'ti ti-network'],
             'import'      => [__('Importer des tickets', 'configurationglpiauto'), 'jiraimport.php', 'ti ti-file-import'],
+            // Issue #583 : import des référentiels depuis un tableau CSV.
+            'referentials' => [__('Référentiels', 'configurationglpiauto'), 'referentials.php', 'ti ti-table-import'],
         ];
     }
 
@@ -64,6 +67,7 @@ final class UsageTabs
             'audit'             => $read && (bool) Session::haveRight('config', READ),
             'addressplan'       => $update && AddressPlanImporter::canImport(),
             'import'            => $update && (bool) Session::haveRight(Ticket::$rightname, CREATE),
+            'referentials'      => $update && ReferentialImporter::importableTypes() !== [],
             default             => false,
         };
     }

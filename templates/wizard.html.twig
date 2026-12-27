@@ -121,6 +121,10 @@
         <h3 class="mb-1">{{ __('Étape', 'configurationglpiauto') }} 2 : {{ __('Structure des entités', 'configurationglpiauto') }}</h3>
         <p class="text-muted">{{ __('Choisissez la structure d\'entités à mettre en place : l\'aperçu à droite se met à jour en direct.', 'configurationglpiauto') }}</p>
 
+        {# Issue #583 : les référentiels déjà listés dans un tableur s'importent avec aperçu. #}
+        <p class="small"><i class="ti ti-table-import me-1"></i>{{ __('Vos entités, lieux, groupes ou catégories sont déjà dans un tableur ? Importez-les avec un aperçu avant création :', 'configurationglpiauto') }}
+          <a href="{{ config('root_doc') }}/plugins/configurationglpiauto/front/referentials.php" target="_blank" rel="noopener">{{ __('Importer des référentiels', 'configurationglpiauto') }}</a></p>
+
         {% include '@configurationglpiauto/_entity_structure_fields.html.twig' %}
       </div>
 
