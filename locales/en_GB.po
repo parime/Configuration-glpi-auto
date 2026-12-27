@@ -10080,3 +10080,8 @@ msgstr "Audit history"
 #: src/Install/BackupPage.php
 msgid "Essais de connexion notés"
 msgstr "Recorded login attempts"
+
+#: src/Install/BackupPage.php
+#, php-format
+msgid "Avant la mise à jour vers %s"
+msgstr "Before the update to %s"

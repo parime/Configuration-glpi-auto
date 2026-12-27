@@ -10382,3 +10382,8 @@ msgstr "Audit-Verlauf"
 #: src/Install/BackupPage.php
 msgid "Essais de connexion notés"
 msgstr "Erfasste Anmeldeversuche"
+
+#: src/Install/BackupPage.php
+#, php-format
+msgid "Avant la mise à jour vers %s"
+msgstr "Vor der Aktualisierung auf %s"

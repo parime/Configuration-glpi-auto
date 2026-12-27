@@ -10301,3 +10301,8 @@ msgstr "Historique des audits"
 #: src/Install/BackupPage.php
 msgid "Essais de connexion notés"
 msgstr "Essais de connexion notés"
+
+#: src/Install/BackupPage.php
+#, php-format
+msgid "Avant la mise à jour vers %s"
+msgstr "Avant la mise à jour vers %s"

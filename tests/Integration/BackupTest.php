@@ -543,6 +543,7 @@ final class BackupTest extends TestCase
         $this->assertSame('ok', $view['backups'][0]['reason_kind']);
         $this->assertSame('warning', BackupPage::reasonKind(Backup::REASON_UNINSTALL));
         $this->assertNotSame(BackupPage::reasonLabel('other'), BackupPage::reasonLabel(Backup::REASON_PRE_UPDATE));
+        $this->assertStringContainsString('9.9.9', BackupPage::reasonLabel(Backup::REASON_PRE_UPDATE, '9.9.9'));
 
         $html = TemplateRenderer::getInstance()->render('@configurationglpiauto/_backup_settings.html.twig', ['backup' => $view]);
         $this->assertStringContainsString($name, $html);

@@ -10296,3 +10296,8 @@ msgstr "Cronologia degli audit"
 #: src/Install/BackupPage.php
 msgid "Essais de connexion notés"
 msgstr "Tentativi di accesso registrati"
+
+#: src/Install/BackupPage.php
+#, php-format
+msgid "Avant la mise à jour vers %s"
+msgstr "Prima dell'aggiornamento a %s"

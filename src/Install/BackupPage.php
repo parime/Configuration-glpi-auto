@@ -79,9 +79,17 @@ final class BackupPage
         return (bool) Session::haveRight('config', UPDATE) && Session::haveAccessToEntity(0);
     }
 
-    /** Libellé du motif d'une sauvegarde (raison écrite dans son en-tête). */
-    public static function reasonLabel(string $reason): string
+    /**
+     * Libellé du motif d'une sauvegarde (raison écrite dans son en-tête). Une copie d'avant mise à
+     * jour porte la version visée, pas celle des données : elle est donc dite « avant la mise à
+     * jour vers <version> ».
+     */
+    public static function reasonLabel(string $reason, string $version = ''): string
     {
+        if ($reason === Backup::REASON_PRE_UPDATE && $version !== '') {
+            return sprintf(__('Avant la mise à jour vers %s', 'configurationglpiauto'), $version);
+        }
+
         return match ($reason) {
             Backup::REASON_UNINSTALL   => __('Avant la désinstallation', 'configurationglpiauto'),
             Backup::REASON_PRE_UPDATE  => __('Avant une mise à jour', 'configurationglpiauto'),
@@ -167,9 +175,10 @@ final class BackupPage
             $time = strtotime($file['created']);
             $files[] = [
                 'name'         => $file['name'],
-                'reason_label' => self::reasonLabel($file['reason']),
+                'reason_label' => self::reasonLabel($file['reason'], $file['version']),
                 'reason_kind'  => self::reasonKind($file['reason']),
-                'version'      => $file['version'],
+                // Version des données ; inconnue pour une copie d'avant mise à jour (voir reasonLabel()).
+                'version'      => $file['reason'] === Backup::REASON_PRE_UPDATE ? '' : $file['version'],
                 'created'      => $time === false ? $file['created'] : Html::convDateTime(date('Y-m-d H:i:s', $time)),
                 'size'         => Toolbox::getSize($file['size']),
                 'integrity'    => $integrity,

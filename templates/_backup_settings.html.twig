@@ -105,7 +105,7 @@
                      <tr>
                         <td><span class="font-monospace small">{{ f.name }}</span></td>
                         <td>{% include '@configurationglpiauto/_badge.html.twig' with {kind: f.reason_kind, label: f.reason_label} %}</td>
-                        <td>{{ f.version }}</td>
+                        <td>{{ f.version is empty ? '-' : f.version }}</td>
                         <td>{{ f.created }}</td>
                         <td class="text-end">{{ f.size }}</td>
                         <td>
