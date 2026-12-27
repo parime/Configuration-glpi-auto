@@ -46,6 +46,9 @@ final class ReferentialImporterTest extends TestCase
         global $DB;
 
         foreach ([Location::class, Group::class, ITILCategory::class, KnowbaseItemCategory::class, Manufacturer::class, Entity::class] as $itemtype) {
+            if (!class_exists($itemtype)) {
+                continue;
+            }
             $rows = iterator_to_array($DB->request([
                 'FROM'  => $itemtype::getTable(),
                 'WHERE' => ['name' => ['LIKE', $this->prefix . '%']],
@@ -132,7 +135,10 @@ final class ReferentialImporterTest extends TestCase
 
     public function testEveryTypeIsOfferedToTheSuperAdministratorWithReadableLabels(): void
     {
-        $this->assertSame(array_keys(ReferentialParser::TYPES), array_keys(ReferentialImporter::importableTypes()));
+        // GLPI 12 n'a plus de catégories de la base de connaissances : type absent, non proposé.
+        $available = array_values(array_filter(array_keys(ReferentialParser::TYPES), [ReferentialImporter::class, 'exists']));
+        $this->assertSame(class_exists('KnowbaseItemCategory') ? 6 : 5, count($available));
+        $this->assertSame($available, array_keys(ReferentialImporter::importableTypes()));
         $this->assertSame(array_keys(ReferentialParser::TYPES), array_keys(ReferentialImporter::typeLabels()));
         foreach (array_keys(ReferentialParser::TYPES) as $type) {
             foreach (array_merge(ReferentialParser::fields($type), ['completename']) as $field) {
@@ -153,6 +159,11 @@ final class ReferentialImporterTest extends TestCase
     {
         $p = $this->prefix;
         foreach (['group' => Group::class, 'itilcategory' => ITILCategory::class, 'knowbasecategory' => KnowbaseItemCategory::class] as $type => $itemtype) {
+            if (!ReferentialImporter::exists($type)) {
+                $this->assertNull(ReferentialImporter::find($type, 'X', 0));
+                $this->assertSame([], ReferentialImporter::preview($type, [], 0));
+                continue;
+            }
             $csv = "nom;parent;commentaire\n{$p} Fils;{$p} Racine;\n{$p} Racine;;Fictif\n";
             $result = ReferentialImporter::import($type, $this->preview($type, $csv), 0, false);
             $this->assertSame(2, $result['created'], $type);

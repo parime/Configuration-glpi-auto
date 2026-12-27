@@ -73,11 +73,21 @@ final class ReferentialImporter
         );
     }
 
+    /**
+     * Droit de créer le type. GLPI 12 n'a plus de catégories de la base de connaissances (elles
+     * deviennent des articles conteneurs) : ce type n'y est pas proposé.
+     */
     public static function canImport(string $type): bool
+    {
+        return self::exists($type) && (bool) ReferentialParser::itemtype($type)::canCreate();
+    }
+
+    /** Classe GLPI du type présente dans cette version de GLPI. */
+    public static function exists(string $type): bool
     {
         $itemtype = ReferentialParser::itemtype($type);
 
-        return $itemtype !== '' && class_exists($itemtype) && (bool) $itemtype::canCreate();
+        return $itemtype !== '' && class_exists($itemtype);
     }
 
     /** Libellé lisible d'un champ reconnu (en-têtes de l'aperçu). */
@@ -117,7 +127,7 @@ final class ReferentialImporter
     {
         $tree = ReferentialParser::isTree($type);
         $itemtype = ReferentialParser::itemtype($type);
-        $canUpdate = $itemtype !== '' && (bool) $itemtype::canUpdate();
+        $canUpdate = self::exists($type) && (bool) $itemtype::canUpdate();
         $byPath = [];
         foreach ($rows as $row) {
             $byPath[mb_strtolower((string) $row['path'])] ??= (int) $row['line'];
@@ -257,7 +267,7 @@ final class ReferentialImporter
         global $DB;
 
         $itemtype = ReferentialParser::itemtype($type);
-        if ($itemtype === '' || $path === '') {
+        if (!self::exists($type) || $path === '') {
             return null;
         }
         $table = $itemtype::getTable();

@@ -22,7 +22,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   classes du cœur, parents d'abord, avec le droit de création vérifié pour chaque objet ; relancer
   l'import ne crée aucun doublon et une cellule vide ne vide jamais un champ. Les lignes en erreur
   s'exportent en CSV pour correction (cellules neutralisées contre les injections de formules,
-  réimportables telles quelles). Fichier de 2 Mo et 2 000 lignes au plus.
+  réimportables telles quelles). Fichier de 2 Mo et 2 000 lignes au plus. Sous GLPI 12, qui remplace
+  les catégories de la base de connaissances par des articles, ce type n'est pas proposé.
 
 ## [1.43.0] - 2026-12-25
 
