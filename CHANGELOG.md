@@ -33,6 +33,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   d'audit gagne le champ `unverifiable`, et la notification du rapport la balise
   `##audit.unverifiable##`.
 
+### Security
+
+- **Contrôles de sécurité communs v1.18.2** (depuis v1.18.1) : la règle sur les appels sortants
+  reconnaît le contrôle d'adresse `Toolbox::isUrlSafe()` dans les fichiers de plus de 12 Ko.
+
 ## [1.46.0] - 2026-12-28
 
 - Publiée dans le catalogue de la marketplace GLPI (`configurationglpiauto.xml`).
