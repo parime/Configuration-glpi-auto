@@ -10379,3 +10379,6 @@ msgstr[1] "%d files left in the public root"
 
 msgid "Même conseil que ci-dessus."
 msgstr "Same advice as above."
+
+msgid "Contrôles non vérifiables"
+msgstr "Checks that cannot be verified"

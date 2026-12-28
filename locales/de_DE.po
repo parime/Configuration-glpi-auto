@@ -10681,3 +10681,6 @@ msgstr[1] "%d vergessene Dateien im öffentlichen Stammverzeichnis"
 
 msgid "Même conseil que ci-dessus."
 msgstr "Gleicher Rat wie oben."
+
+msgid "Contrôles non vérifiables"
+msgstr "Nicht überprüfbare Prüfungen"

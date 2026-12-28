@@ -100,6 +100,7 @@ class NotificationTargetConfig extends NotificationTarget
         $this->data['##audit.ok##']       = (string) $report['counts']['ok'];
         $this->data['##audit.warning##']  = (string) $report['counts']['warning'];
         $this->data['##audit.critical##'] = (string) $report['counts']['critical'];
+        $this->data['##audit.unverifiable##'] = (string) $report['counts']['unverifiable'];
         $this->data['##audit.url##']      = rtrim((string) ($CFG_GLPI['url_base'] ?? ''), '/')
             . '/plugins/configurationglpiauto/front/audit.php';
 
@@ -155,6 +156,7 @@ class NotificationTargetConfig extends NotificationTarget
             'audit.ok'        => __('Contrôles OK', 'configurationglpiauto'),
             'audit.warning'   => __('Contrôles en alerte', 'configurationglpiauto'),
             'audit.critical'  => __('Contrôles en échec', 'configurationglpiauto'),
+            'audit.unverifiable' => __('Contrôles non vérifiables', 'configurationglpiauto'),
             'audit.evolution' => __('Évolution depuis le rapport précédent', 'configurationglpiauto'),
             'audit.url'       => __('URL'),
             'problem.severity'       => __('Gravité', 'configurationglpiauto'),

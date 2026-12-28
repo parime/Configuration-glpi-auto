@@ -10453,3 +10453,6 @@ msgstr[2] "%d zapomnianych plików w katalogu publicznym"
 
 msgid "Même conseil que ci-dessus."
 msgstr "Ta sama rada co powyżej."
+
+msgid "Contrôles non vérifiables"
+msgstr "Kontrole niemożliwe do sprawdzenia"

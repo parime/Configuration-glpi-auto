@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 18:13+0000\n"
+"POT-Creation-Date: 2026-12-28 18:35+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3637,16 +3637,16 @@ msgstr ""
 msgid "Aucun constat : la configuration respecte toutes les vérifications."
 msgstr ""
 
-#: src/Console/AuditCommand.php:79 src/NotificationTargetConfig.php:162
+#: src/Console/AuditCommand.php:79 src/NotificationTargetConfig.php:164
 msgid "Constat"
 msgstr ""
 
-#: src/Console/AuditCommand.php:79 src/NotificationTargetConfig.php:161
+#: src/Console/AuditCommand.php:79 src/NotificationTargetConfig.php:163
 msgid "Domaine"
 msgstr ""
 
 #: src/Console/AuditCommand.php:79 src/Data/RequestFormLibraryCatalog.php:495
-#: src/NotificationTargetConfig.php:160
+#: src/NotificationTargetConfig.php:162
 msgid "Gravité"
 msgstr ""
 
@@ -3864,7 +3864,7 @@ msgstr ""
 msgid "Aucun blocage en cours."
 msgstr ""
 
-#: src/Console/LoginGuardCommand.php:95 src/NotificationTargetConfig.php:166
+#: src/Console/LoginGuardCommand.php:95 src/NotificationTargetConfig.php:168
 #: templates/config.html.twig
 msgid "Bloqué jusqu'au"
 msgstr ""
@@ -3873,7 +3873,7 @@ msgstr ""
 msgid "Compte ou adresse"
 msgstr ""
 
-#: src/Console/LoginGuardCommand.php:95 src/NotificationTargetConfig.php:165
+#: src/Console/LoginGuardCommand.php:95 src/NotificationTargetConfig.php:167
 #: templates/config.html.twig
 msgid "Essais échoués"
 msgstr ""
@@ -5594,97 +5594,101 @@ msgstr ""
 msgid "Adresses supplémentaires (réglage du rapport d'audit)"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:107
+#: src/NotificationTargetConfig.php:108
 msgid "Premier rapport : pas encore de comparaison possible."
 msgstr ""
 
-#: src/NotificationTargetConfig.php:110
+#: src/NotificationTargetConfig.php:111
 #, php-format
 msgid "Aucune évolution depuis le rapport du %s."
 msgstr ""
 
-#: src/NotificationTargetConfig.php:115
+#: src/NotificationTargetConfig.php:116
 #, php-format
 msgid ""
 "Depuis le rapport du %1$s : %2$d contrôle(s) dégradé(s), %3$d amélioré(s)."
 msgstr ""
 
-#: src/NotificationTargetConfig.php:123
+#: src/NotificationTargetConfig.php:124
 msgid "En échec"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:124
+#: src/NotificationTargetConfig.php:125
 msgid "En alerte"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:125 templates/audit.html.twig
+#: src/NotificationTargetConfig.php:126 templates/audit.html.twig
 #: templates/audit/_exposure.html.twig
 msgid "Non vérifiable"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:154
+#: src/NotificationTargetConfig.php:155
 msgid "Contrôles exécutés"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:155
+#: src/NotificationTargetConfig.php:156
 msgid "Contrôles OK"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:156
+#: src/NotificationTargetConfig.php:157
 msgid "Contrôles en alerte"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:157
+#: src/NotificationTargetConfig.php:158
 msgid "Contrôles en échec"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:158
+#: src/NotificationTargetConfig.php:159
+msgid "Contrôles non vérifiables"
+msgstr ""
+
+#: src/NotificationTargetConfig.php:160
 msgid "Évolution depuis le rapport précédent"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:163
+#: src/NotificationTargetConfig.php:165
 msgid "Recommandation"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:164
+#: src/NotificationTargetConfig.php:166
 msgid "Compte bloqué"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:167
+#: src/NotificationTargetConfig.php:169
 msgid "Adresse de la protection des connexions"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:168
+#: src/NotificationTargetConfig.php:170
 msgid "Fichier refusé"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:169
+#: src/NotificationTargetConfig.php:171
 msgid "Signature détectée ou cause du refus"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:170 templates/antivirus_log.html.twig
+#: src/NotificationTargetConfig.php:172 templates/antivirus_log.html.twig
 #: templates/config.html.twig templates/wizard_docker_inventory.html.twig
 msgid "Compte"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:171 templates/antivirus_log.html.twig
+#: src/NotificationTargetConfig.php:173 templates/antivirus_log.html.twig
 msgid "Élément visé"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:172
+#: src/NotificationTargetConfig.php:174
 msgid "Adresse du journal antivirus"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:179
+#: src/NotificationTargetConfig.php:181
 msgid "Points à traiter"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:222
+#: src/NotificationTargetConfig.php:224
 #, php-format
 msgid "analyse impossible : %s"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:223 templates/antivirus_log.html.twig
+#: src/NotificationTargetConfig.php:225 templates/antivirus_log.html.twig
 msgid "Collecteur ou action automatique"
 msgstr ""
 

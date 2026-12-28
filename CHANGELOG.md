@@ -30,7 +30,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Audit : état « Non vérifiable »** (#606). Un contrôle qui ne peut pas conclure (délai dépassé,
   conteneur qui ne se joint pas lui-même, audit lancé en ligne de commande) n'est ni conforme ni en
   échec : il est affiché comme tel et sort de la note de durcissement. La sortie JSON de la commande
-  d'audit gagne le champ `unverifiable`.
+  d'audit gagne le champ `unverifiable`, et la notification du rapport la balise
+  `##audit.unverifiable##`.
 
 ## [1.46.0] - 2026-12-28
 

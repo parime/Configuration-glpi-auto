@@ -10595,3 +10595,6 @@ msgstr[1] "%d file dimenticati nella radice pubblica"
 
 msgid "Même conseil que ci-dessus."
 msgstr "Stesso consiglio di cui sopra."
+
+msgid "Contrôles non vérifiables"
+msgstr "Controlli non verificabili"
