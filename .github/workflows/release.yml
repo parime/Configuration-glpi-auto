@@ -32,6 +32,11 @@ jobs:
       id-token: write
       attestations: write
     steps:
+      # Images tirées avant usage, avec miroir et relances (glpi-plugin-security v1.18.1).
+      - uses: parime/glpi-plugin-security/.github/actions/docker-pull@430103e960a730fc9789a14b657152947f2ce027 # v1.18.1
+        with:
+          images: mariadb:11 ${{ env.GLPI_IMAGE }}
+
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7 (SHA pinned, cf. Semgrep github-actions-mutable-action-tag)
 
@@ -225,4 +230,4 @@ jobs:
       contents: write
       actions: read
       checks: read
-    uses: parime/glpi-plugin-security/.github/workflows/quality-report.yml@v1.17.0
+    uses: parime/glpi-plugin-security/.github/workflows/quality-report.yml@v1.18.1
