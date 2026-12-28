@@ -237,9 +237,19 @@ final class InstanceExposure
     public static function view(): array
     {
         $state = self::collect();
+        $rows = self::rows($state, ExposureRules::exceptions(Config::getConfig()->fields['audit_exposure_exceptions'] ?? ''));
+        // Même cause sur plusieurs lignes : le conseil n'est écrit qu'une fois.
+        $seen = [];
+        foreach ($rows as $i => $row) {
+            if ($row['status'] !== ExposureRules::STATUS_UNVERIFIABLE) {
+                continue;
+            }
+            $rows[$i]['advice'] = in_array($row['advice'], $seen, true) ? '' : $row['advice'];
+            $seen[] = $row['advice'];
+        }
 
         return [
-            'rows'         => self::rows($state, ExposureRules::exceptions(Config::getConfig()->fields['audit_exposure_exceptions'] ?? '')),
+            'rows'         => array_values($rows),
             'web_enabled'  => $state['web'] !== null,
             'url'          => $state['url'],
             'settings_url' => ConfigSettings::url(ConfigSettings::TAB_AUDIT) . '#cga-exposure-settings',

@@ -55,7 +55,7 @@
                 {% if row.exception %}<div><i class="ti ti-message-check me-1" aria-hidden="true"></i>{{ __('Exception acceptée : %s', 'configurationglpiauto')|format(row.exception) }}</div>{% endif %}
               </td>
               <td class="small text-break">
-                {{ row.advice }}
+                {{ row.status == 'unverifiable' and not row.advice ? __('Même conseil que ci-dessus.', 'configurationglpiauto') : row.advice }}
                 {% if row.url %}<a href="{{ row.url }}" target="_blank" rel="noopener noreferrer">{{ __('Documentation officielle de GLPI', 'configurationglpiauto') }} <i class="ti ti-external-link" aria-hidden="true"></i></a>{% endif %}
               </td>
             </tr>

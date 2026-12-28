@@ -10592,3 +10592,6 @@ msgid "%d fichier oublié dans la racine publique"
 msgid_plural "%d fichiers oubliés dans la racine publique"
 msgstr[0] "%d file dimenticato nella radice pubblica"
 msgstr[1] "%d file dimenticati nella radice pubblica"
+
+msgid "Même conseil que ci-dessus."
+msgstr "Stesso consiglio di cui sopra."

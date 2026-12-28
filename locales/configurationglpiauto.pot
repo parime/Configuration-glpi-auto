@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 17:41+0000\n"
+"POT-Creation-Date: 2026-12-28 18:13+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1475,7 +1475,7 @@ msgid "Voir les écarts"
 msgstr ""
 
 #: src/Audit/Checks/DefaultAdminEmailCheck.php:43
-#: src/Audit/Exposure/InstanceExposure.php:327
+#: src/Audit/Exposure/InstanceExposure.php:337
 msgid "Configuration générale"
 msgstr ""
 
@@ -2792,80 +2792,80 @@ msgstr ""
 msgid "Réglages de ce contrôle"
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:265
+#: src/Audit/Exposure/InstanceExposure.php:275
 msgid "Adresse en HTTPS"
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:266
+#: src/Audit/Exposure/InstanceExposure.php:276
 msgid "Cookie de session protégé"
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:267
+#: src/Audit/Exposure/InstanceExposure.php:277
 msgid "Mode débogage arrêté"
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:268
+#: src/Audit/Exposure/InstanceExposure.php:278
 msgid "Erreurs PHP non affichées"
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:269
+#: src/Audit/Exposure/InstanceExposure.php:279
 msgid "Aucun fichier oublié dans la racine publique"
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:270
+#: src/Audit/Exposure/InstanceExposure.php:280
 msgid "Code de GLPI protégé en écriture"
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:271
+#: src/Audit/Exposure/InstanceExposure.php:281
 msgid "Racine web sur le dossier public/"
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:272
+#: src/Audit/Exposure/InstanceExposure.php:282
 msgid "Dossier files/ non accessible"
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:273
+#: src/Audit/Exposure/InstanceExposure.php:283
 msgid "Dossier config/ non accessible"
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:274
+#: src/Audit/Exposure/InstanceExposure.php:284
 msgid "En-têtes de sécurité"
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:275
+#: src/Audit/Exposure/InstanceExposure.php:285
 msgid "Version de PHP non annoncée"
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:318
+#: src/Audit/Exposure/InstanceExposure.php:328
 msgid ""
 "L'audit tourne en ligne de commande, dont les réglages PHP ne sont pas ceux "
 "du serveur web."
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:319
+#: src/Audit/Exposure/InstanceExposure.php:329
 msgid ""
 "Ouvrez la page « Audit de configuration » dans GLPI pour vérifier ces "
 "réglages."
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:332
-#: src/Audit/Exposure/InstanceExposure.php:541
+#: src/Audit/Exposure/InstanceExposure.php:342
+#: src/Audit/Exposure/InstanceExposure.php:551
 msgid ""
 "L'adresse de l'application n'est pas renseignée dans GLPI, ou n'est pas "
 "valide."
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:333
-#: src/Audit/Exposure/InstanceExposure.php:552
+#: src/Audit/Exposure/InstanceExposure.php:343
+#: src/Audit/Exposure/InstanceExposure.php:562
 msgid ""
 "Indiquez-la dans Configuration > Générale, champ « URL de l'application »."
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:338
+#: src/Audit/Exposure/InstanceExposure.php:348
 msgid "L'adresse de GLPI est en HTTP, pas en HTTPS"
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:339
+#: src/Audit/Exposure/InstanceExposure.php:349
 #, php-format
 msgid ""
 "Adresse enregistrée : %s. Les pages ouvertes à cette adresse, et depuis les "
@@ -2873,256 +2873,256 @@ msgid ""
 "sur le réseau."
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:340
+#: src/Audit/Exposure/InstanceExposure.php:350
 msgid ""
 "Installez un certificat sur le serveur web, redirigez HTTP vers HTTPS, puis "
 "corrigez l'adresse dans Configuration > Générale."
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:361
+#: src/Audit/Exposure/InstanceExposure.php:371
 msgid "« Secure » sera à activer avec HTTPS."
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:367
-#: src/Audit/Exposure/InstanceExposure.php:519
+#: src/Audit/Exposure/InstanceExposure.php:377
+#: src/Audit/Exposure/InstanceExposure.php:529
 #, php-format
 msgid "Manque : %s"
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:368
+#: src/Audit/Exposure/InstanceExposure.php:378
 #, php-format
 msgid "Cookie de session sans protection : %s"
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:369
+#: src/Audit/Exposure/InstanceExposure.php:379
 msgid ""
 "Le cookie de session vaut un mot de passe tant que la personne est "
 "connectée. Sans ces attributs, il peut être intercepté ou utilisé depuis un "
 "autre site."
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:370
+#: src/Audit/Exposure/InstanceExposure.php:380
 msgid ""
 "Dans la configuration PHP du serveur : session.cookie_secure = On (site en "
 "HTTPS), session.cookie_httponly = On et session.cookie_samesite = Lax."
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:387
+#: src/Audit/Exposure/InstanceExposure.php:397
 #, php-format
 msgid "%d compte en mode débogage"
 msgid_plural "%d comptes en mode débogage"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Audit/Exposure/InstanceExposure.php:397
+#: src/Audit/Exposure/InstanceExposure.php:407
 msgid "Le mode débogage est actif"
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:398
+#: src/Audit/Exposure/InstanceExposure.php:408
 #, php-format
 msgid ""
 "Constaté : %s. Le débogage affiche les requêtes SQL, les variables et les "
 "chemins du serveur."
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:399
+#: src/Audit/Exposure/InstanceExposure.php:409
 #, php-format
 msgid "Comptes : %s."
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:400
+#: src/Audit/Exposure/InstanceExposure.php:410
 msgid ""
 "En production, repassez ces comptes en mode normal (fiche de l'utilisateur, "
 "« Utiliser GLPI en mode ») et laissez GLPI_ENVIRONMENT_TYPE à « production »."
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:420
+#: src/Audit/Exposure/InstanceExposure.php:430
 msgid "PHP affiche ses erreurs aux visiteurs"
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:421
+#: src/Audit/Exposure/InstanceExposure.php:431
 msgid ""
 "GLPI coupe cet affichage une fois démarré, mais une erreur survenue avant "
 "montre à n'importe quel visiteur les chemins et le code du serveur."
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:422
+#: src/Audit/Exposure/InstanceExposure.php:432
 msgid ""
 "Dans la configuration PHP du serveur web : display_errors = Off et "
 "log_errors = On, puis redémarrez le service."
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:434
+#: src/Audit/Exposure/InstanceExposure.php:444
 msgid "Le dossier public/ de GLPI n'est pas lisible."
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:446
+#: src/Audit/Exposure/InstanceExposure.php:456
 #, php-format
 msgid "%d fichier oublié dans la racine publique"
 msgid_plural "%d fichiers oubliés dans la racine publique"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Audit/Exposure/InstanceExposure.php:449
+#: src/Audit/Exposure/InstanceExposure.php:459
 #, php-format
 msgid ""
 "Dans le dossier public/ de GLPI : %s. N'importe qui peut télécharger ou "
 "ouvrir ces fichiers sans se connecter."
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:450
+#: src/Audit/Exposure/InstanceExposure.php:460
 msgid ""
 "Déplacez-les hors du dossier public/, ou supprimez-les. Si une copie de la "
 "base s'y trouvait, changez les mots de passe qu'elle contient."
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:468
+#: src/Audit/Exposure/InstanceExposure.php:478
 msgid "Le serveur web peut modifier le code de GLPI"
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:469
+#: src/Audit/Exposure/InstanceExposure.php:479
 msgid ""
 "Une faille permettrait alors d'installer un programme durable dans GLPI. "
 "C'est le cas par défaut de l'image Docker officielle."
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:470
+#: src/Audit/Exposure/InstanceExposure.php:480
 msgid ""
 "Si vous mettez GLPI à jour à la main, ne laissez le compte du serveur web "
 "écrire que dans files/, config/ et marketplace/."
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:481
+#: src/Audit/Exposure/InstanceExposure.php:491
 msgid ""
 "Faites pointer la racine du site sur le dossier public/ de GLPI, jamais sur "
 "le dossier de GLPI lui-même, puis relancez l'audit."
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:484
+#: src/Audit/Exposure/InstanceExposure.php:494
 msgid "La racine web pointe sur le dossier de GLPI, pas sur public/"
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:485
+#: src/Audit/Exposure/InstanceExposure.php:495
 msgid ""
 "Le serveur web publie tout le dossier de GLPI, alors que seul public/ est "
 "prévu pour être vu depuis un navigateur."
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:489
+#: src/Audit/Exposure/InstanceExposure.php:499
 msgid "Le dossier files/ est lisible depuis un navigateur"
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:490
+#: src/Audit/Exposure/InstanceExposure.php:500
 msgid ""
 "Le fichier témoin déposé par l'audit a été téléchargé sans connexion : les "
 "documents, les journaux et les sauvegardes de GLPI peuvent l'être aussi."
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:491
+#: src/Audit/Exposure/InstanceExposure.php:501
 msgid "Considérez les documents et les journaux comme déjà lus par un tiers."
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:494
+#: src/Audit/Exposure/InstanceExposure.php:504
 msgid "Le dossier config/ est accessible depuis un navigateur"
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:495
+#: src/Audit/Exposure/InstanceExposure.php:505
 msgid ""
 "Le serveur web répond pour un fichier de config/ (son contenu n'a pas été "
 "demandé). Ce dossier contient l'accès à la base et la clé qui chiffre les "
 "mots de passe."
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:496
+#: src/Audit/Exposure/InstanceExposure.php:506
 msgid "Changez ensuite le mot de passe de la base et la clé de GLPI."
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:520
+#: src/Audit/Exposure/InstanceExposure.php:530
 msgid "En-têtes de sécurité absents de la page d'accueil"
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:521
+#: src/Audit/Exposure/InstanceExposure.php:531
 #, php-format
 msgid ""
 "Absents : %s. Ils demandent au navigateur de refuser l'affichage de GLPI "
 "dans un autre site, la lecture trompeuse d'un fichier ou le retour en HTTP."
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:522
+#: src/Audit/Exposure/InstanceExposure.php:532
 msgid ""
 "Ajoutez ces en-têtes dans la configuration du serveur web ou du proxy "
 "inverse, puis vérifiez que GLPI fonctionne toujours."
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:529
+#: src/Audit/Exposure/InstanceExposure.php:539
 msgid "Le serveur annonce sa version de PHP"
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:530
+#: src/Audit/Exposure/InstanceExposure.php:540
 msgid "L'en-tête X-Powered-By aide un attaquant à choisir une faille connue."
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:531
+#: src/Audit/Exposure/InstanceExposure.php:541
 msgid "Dans la configuration PHP du serveur web : expose_php = Off."
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:542
+#: src/Audit/Exposure/InstanceExposure.php:552
 msgid ""
 "GLPI interdit au serveur d'appeler cette adresse (réseau privé ou adresse "
 "non autorisée)."
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:543
+#: src/Audit/Exposure/InstanceExposure.php:553
 msgid "Le certificat HTTPS n'est pas reconnu par le serveur de GLPI."
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:544
+#: src/Audit/Exposure/InstanceExposure.php:554
 msgid "L'adresse redirige ailleurs ; l'audit ne suit jamais une redirection."
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:545
+#: src/Audit/Exposure/InstanceExposure.php:555
 msgid "Une authentification est demandée avant GLPI."
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:546
+#: src/Audit/Exposure/InstanceExposure.php:556
 msgid "Le serveur web a répondu par une erreur ou une limite de débit."
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:547
+#: src/Audit/Exposure/InstanceExposure.php:557
 msgid "L'adresse a répondu, mais rien ne prouve que c'est ce GLPI."
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:548
+#: src/Audit/Exposure/InstanceExposure.php:558
 msgid ""
 "Le fichier témoin n'a pas pu être écrit dans le dossier temporaire de GLPI."
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:549
+#: src/Audit/Exposure/InstanceExposure.php:559
 msgid "Le serveur web donne une réponse qui ne permet pas de conclure."
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:553
+#: src/Audit/Exposure/InstanceExposure.php:563
 #, php-format
 msgid ""
 "Vérifiez à la main, sans être connecté : %s doit répondre « interdit » ou "
 "« introuvable »."
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:556
+#: src/Audit/Exposure/InstanceExposure.php:566
 #, php-format
 msgid ""
 "Pour l'autoriser, ajoutez %1$s à la constante %2$s (fichier config/"
 "local_define.php)."
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:557
+#: src/Audit/Exposure/InstanceExposure.php:567
 #, php-format
 msgid ""
 "Pour l'autoriser, complétez la constante %s (fichier config/"
 "local_define.php)."
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:562
+#: src/Audit/Exposure/InstanceExposure.php:572
 msgid ""
 "Le serveur de GLPI n'arrive pas à joindre sa propre adresse (délai dépassé, "
 "nom inconnu ou connexion refusée), ce qui est fréquent dans un conteneur."
@@ -6933,6 +6933,10 @@ msgstr ""
 msgid ""
 "Les requêtes vers l'adresse de GLPI sont désactivées : l'accès aux dossiers "
 "files/ et config/ depuis un navigateur n'est pas vérifié."
+msgstr ""
+
+#: templates/audit/_exposure.html.twig
+msgid "Même conseil que ci-dessus."
 msgstr ""
 
 #: templates/audit/_exposure.html.twig
