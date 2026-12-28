@@ -81,13 +81,13 @@ final class BackupPage
 
     /**
      * Libellé du motif d'une sauvegarde (raison écrite dans son en-tête). Une copie d'avant mise à
-     * jour porte la version visée, pas celle des données : elle est donc dite « avant la mise à
-     * jour vers <version> ».
+     * jour est dite « avant la mise à jour vers <version cible> » ; la version de ses données est
+     * affichée à part (#46).
      */
-    public static function reasonLabel(string $reason, string $version = ''): string
+    public static function reasonLabel(string $reason, string $target = ''): string
     {
-        if ($reason === Backup::REASON_PRE_UPDATE && $version !== '') {
-            return sprintf(__('Avant la mise à jour vers %s', 'configurationglpiauto'), $version);
+        if ($reason === Backup::REASON_PRE_UPDATE && $target !== '') {
+            return sprintf(__('Avant la mise à jour vers %s', 'configurationglpiauto'), $target);
         }
 
         return match ($reason) {
@@ -175,10 +175,11 @@ final class BackupPage
             $time = strtotime($file['created']);
             $files[] = [
                 'name'         => $file['name'],
-                'reason_label' => self::reasonLabel($file['reason'], $file['version']),
+                'reason_label' => self::reasonLabel($file['reason'], $file['target']),
                 'reason_kind'  => self::reasonKind($file['reason']),
-                // Version des données ; inconnue pour une copie d'avant mise à jour (voir reasonLabel()).
-                'version'      => $file['reason'] === Backup::REASON_PRE_UPDATE ? '' : $file['version'],
+                // Version des données (Backup::versions()) : vide si inconnue, copie d'avant mise à
+                // jour écrite avant son enregistrement par exemple.
+                'version'      => $file['version'],
                 'created'      => $time === false ? $file['created'] : Html::convDateTime(date('Y-m-d H:i:s', $time)),
                 'size'         => Toolbox::getSize($file['size']),
                 'integrity'    => $integrity,

@@ -131,6 +131,23 @@ final class BackupRulesTest extends TestCase
         yield 'newer data' => [['reason' => 'uninstall', 'version' => '1.3.0'], Backup::STATE_REFUSE];
         yield 'before migration' => [['reason' => 'pre-update', 'version' => '1.2.0'], Backup::STATE_UPDATE];
         yield 'before a newer migration' => [['reason' => 'pre-update', 'version' => '1.3.0'], Backup::STATE_UPDATE];
+        // Copies with the data version (#46): the decision follows the data, not the target.
+        yield 'copy of older data' => [
+            ['reason' => 'pre-update', 'version' => '1.1.0', 'target' => '1.2.0'],
+            Backup::STATE_UPDATE,
+        ];
+        yield 'copy restored on the code of its data' => [
+            ['reason' => 'pre-update', 'version' => '1.2.0', 'target' => '1.3.0'],
+            Backup::STATE_KEEP,
+        ];
+        yield 'copy of newer data' => [
+            ['reason' => 'pre-update', 'version' => '1.3.0', 'target' => '1.4.0'],
+            Backup::STATE_REFUSE,
+        ];
+        yield 'copy of unknown data version' => [
+            ['reason' => 'pre-update', 'version' => '', 'target' => '1.2.0'],
+            Backup::STATE_UPDATE,
+        ];
     }
 
     /** @param array<string, string> $header */
@@ -138,6 +155,110 @@ final class BackupRulesTest extends TestCase
     public function testStateAfterRestore(array $header, string $expected): void
     {
         $this->assertSame($expected, Backup::stateAfterRestore($header, '1.2.0'));
+    }
+
+    public function testHeaderCarriesTheDataVersionAndTheTargetVersion(): void
+    {
+        $this->assertSame(
+            ['plugin' => 'configurationglpiauto', 'version' => '0.22.2', 'reason' => 'pre-update', 'created' => 'now', 'target' => '0.23.0'],
+            Backup::header('configurationglpiauto', Backup::REASON_PRE_UPDATE, '0.23.0', '0.22.2', 'now'),
+        );
+        // Data version not recorded yet: unknown, never the target version.
+        $this->assertSame('', Backup::header('configurationglpiauto', Backup::REASON_PRE_UPDATE, '0.23.0', '', 'now')['version']);
+        $manual = Backup::header('configurationglpiauto', Backup::REASON_MANUAL, '0.23.0', null, 'now');
+        $this->assertSame('0.23.0', $manual['version']);
+        $this->assertArrayNotHasKey('target', $manual);
+        $this->assertSame('0.22.2', Backup::header('configurationglpiauto', Backup::REASON_UNINSTALL, '0.23.0', '0.22.2', 'now')['version']);
+    }
+
+    /**
+     * @return iterable<string, array{array<string, string>, array{version: string, target: string}}>
+     */
+    public static function headerVersions(): iterable
+    {
+        yield 'copy before migration' => [
+            ['reason' => 'pre-update', 'version' => '0.22.2', 'target' => '0.23.0'],
+            ['version' => '0.22.2', 'target' => '0.23.0'],
+        ];
+        yield 'copy written before #46: version was the target' => [
+            ['reason' => 'pre-update', 'version' => '0.23.0'],
+            ['version' => '', 'target' => '0.23.0'],
+        ];
+        yield 'copy of unknown data version' => [
+            ['reason' => 'pre-update', 'version' => '', 'target' => '0.23.0'],
+            ['version' => '', 'target' => '0.23.0'],
+        ];
+        yield 'uninstall' => [['reason' => 'uninstall', 'version' => '0.22.2'], ['version' => '0.22.2', 'target' => '']];
+        yield 'target ignored outside a migration' => [
+            ['reason' => 'manual', 'version' => '0.22.2', 'target' => '9.9.9'],
+            ['version' => '0.22.2', 'target' => ''],
+        ];
+    }
+
+    /**
+     * @param array<string, string> $header
+     * @param array{version: string, target: string} $expected
+     */
+    #[DataProvider('headerVersions')]
+    public function testVersionsShownForAHeader(array $header, array $expected): void
+    {
+        $this->assertSame($expected, Backup::versions($header));
+    }
+
+    public function testNotSecretColumnsMustBelongToADeclaredTable(): void
+    {
+        $tables = ['glpi_plugin_configurationglpiauto_items'];
+        $columns = ['glpi_plugin_configurationglpiauto_items.token_last_used'];
+        $backup = new Backup('configurationglpiauto', '1.2.0', $tables, [], [], '/b', 'key', $columns);
+        $this->assertSame($columns, $backup->notSecretColumns);
+        $this->assertSame([], self::backup($tables)->notSecretColumns);
+
+        foreach (
+            [
+                'core table'         => 'glpi_users.password',
+                'undeclared table'   => 'glpi_plugin_configurationglpiauto_other.token',
+                'no table'           => 'token_last_used',
+                'other plugin table' => 'glpi_plugin_otherplugin_items.token',
+            ] as $case => $column
+        ) {
+            try {
+                new Backup('configurationglpiauto', '1.2.0', $tables, [], [], '/b', 'key', [$column]);
+                $this->fail("Column accepted: $case");
+            } catch (\InvalidArgumentException) {
+                $this->addToAssertionCount(1);
+            }
+        }
+    }
+
+    public function testExportedColumns(): void
+    {
+        $table = 'glpi_plugin_configurationglpiauto_items';
+        $kept = [$table . '.token_last_used', $table . '.api_key'];
+
+        $this->assertTrue(Backup::isExportedColumn($table, 'name', []));
+        // Secret name: dropped unless encrypted (api_key) or declared without secret (token_last_used).
+        $this->assertFalse(Backup::isExportedColumn($table, 'password', $kept));
+        $this->assertFalse(Backup::isExportedColumn($table, 'tokens', $kept));
+        $this->assertTrue(Backup::isExportedColumn($table, 'token_last_used', $kept));
+        $this->assertTrue(Backup::isExportedColumn($table, 'api_key', $kept));
+        // Declared for another table: no effect here.
+        $this->assertFalse(Backup::isExportedColumn('glpi_plugin_configurationglpiauto_logs', 'token_last_used', $kept));
+    }
+
+    public function testDataVersionContextIsReserved(): void
+    {
+        $this->assertSame('plugin:configurationglpiauto:backup', Backup::dataVersionContext('configurationglpiauto'));
+
+        $this->expectException(\InvalidArgumentException::class);
+        self::backup([], ['plugin:configurationglpiauto', 'plugin:configurationglpiauto:backup']);
+    }
+
+    public function testDeclaredNotSecretColumnsHaveTheExpectedForm(): void
+    {
+        foreach (Backup::NOT_SECRET_COLUMNS as $column) {
+            $this->assertMatchesRegularExpression('/^glpi_plugin_configurationglpiauto_[a-z0-9_]+\.[a-z0-9_]+$/', $column);
+            $this->assertContains(strstr($column, '.', true), Backup::TABLES);
+        }
     }
 
     public function testOnlyTheExpectedTableCanBeCreated(): void

@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.46.0] - 2026-12-28
+
+- Publiée dans le catalogue de la marketplace GLPI (`configurationglpiauto.xml`).
+
 ### Security
 
 - **Contrôles de sécurité communs v1.18.1** (parime/glpi-plugin-security#62) : images Docker de la
@@ -26,6 +30,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   matrice d'accès commune valable sous GLPI 12 (en-têtes `Origin` et `Sec-Fetch-Site`
   d'un autre site), téléchargement d'axe-core fiable pour le parcours des pages (registre npm,
   jsDelivr puis unpkg, empreinte vérifiée).
+
+### Changed
+
+- **Sauvegarde : version des données de la copie d'avant mise à jour** (#603). Reprise du modèle
+  (parime/glpi-plugin-template#46) : le cœur inscrivant la nouvelle version avant la migration, le
+  plugin garde lui-même la version des données (réglage `data_version` du contexte
+  `plugin:configurationglpiauto:backup`, écrit à la fin de l'installation et après une
+  restauration, retiré à la désinstallation). L'en-tête d'une copie `pre-update-<version>` porte la
+  version des données et, à part, la version cible ; `backup:list` affiche les deux colonnes
+  (« Version des données », « Avant la mise à jour vers ») et l'onglet « Sauvegardes » la version
+  des données ; une copie restaurée sur le code de ses données n'est plus marquée « à mettre à
+  jour ». La première copie prise en passant de la 1.45.0 à cette version a une version des données
+  inconnue (elle n'était pas encore enregistrée).
 
 ## [1.45.0] - 2026-12-27
 

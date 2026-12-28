@@ -68,6 +68,9 @@ final class BackupTest extends TestCase
     /** @var array<string, string> */
     private array $config = [];
 
+    /** @var array<string, string> version des données enregistrée par le composant (#46) */
+    private array $dataVersion = [];
+
     /** @var array<string, mixed> */
     private array $hooks = [];
 
@@ -78,6 +81,7 @@ final class BackupTest extends TestCase
 
         $this->dir = sys_get_temp_dir() . '/configurationglpiauto-backup-' . bin2hex(random_bytes(4));
         $this->config = Config::getConfigurationValues(self::CONTEXT);
+        $this->dataVersion = Config::getConfigurationValues(Backup::dataVersionContext('configurationglpiauto'));
         $this->hooks = $PLUGIN_HOOKS;
         $PLUGIN_HOOKS[Hooks::SECURED_FIELDS]['configurationglpiauto'] = [self::TABLE . '.password'];
         $PLUGIN_HOOKS[Hooks::SECURED_CONFIGS]['configurationglpiauto'] = ['smtp_password'];
@@ -105,6 +109,11 @@ final class BackupTest extends TestCase
         Config::deleteConfigurationValues(self::CONTEXT, array_keys(Config::getConfigurationValues(self::CONTEXT)));
         if ($this->config !== []) {
             Config::setConfigurationValues(self::CONTEXT, $this->config);
+        }
+        $context = Backup::dataVersionContext('configurationglpiauto');
+        Config::deleteConfigurationValues($context, array_keys(Config::getConfigurationValues($context)));
+        if ($this->dataVersion !== []) {
+            Config::setConfigurationValues($context, $this->dataVersion);
         }
         $PLUGIN_HOOKS = $this->hooks;
         foreach (glob($this->dir . '/*') ?: [] as $file) {
@@ -272,6 +281,8 @@ final class BackupTest extends TestCase
         $this->assertSame('nom-sans-secret', $after[0]['secrets']);
         // The clear secret was not saved: it is not restored either.
         $this->assertNull($after[0]['api_token']);
+        // Data version recorded for the next copy before migration (#46).
+        $this->assertSame(PLUGIN_CONFIGURATIONGLPIAUTO_VERSION, $backup->dataVersion());
         $config = Config::getConfigurationValues(self::CONTEXT);
         $this->assertSame('Atelier fictif', $config['example_label']);
         // Stored encrypted again (not twice): the GLPI key gives the original value back.
@@ -293,16 +304,33 @@ final class BackupTest extends TestCase
 
         $this->seed();
         $name = 'pre-update-9.9.9.jsonl.gz';
-        $copy = $backup->beforeMigration();
+        $copy = $backup->beforeMigration('9.9.8');
         $this->assertSame($name, $copy);
         $first = $this->content($name);
+        // Header: version of the data it holds, and the target version apart (#46).
+        $this->assertSame('9.9.8', $backup->list()[0]['version']);
+        $this->assertSame('9.9.9', $backup->list()[0]['target']);
+        $header = (new BackupRestore($backup))->plan($name)['header'];
+        $this->assertSame(['9.9.8', '9.9.9'], [$header['version'], $header['target']]);
+        // Settings tab: data version shown, target version in the reason.
+        $row = BackupPage::view($backup)['backups'][0];
+        $this->assertSame('9.9.8', $row['version']);
+        $this->assertStringContainsString('9.9.9', $row['reason_label']);
 
         // Failed migration, data changed, installation run again: the first copy stays.
         $DB->update(self::TABLE, ['name' => 'Half migrated'], ['name' => 'Ada Example']);
-        $again = $backup->beforeMigration();
+        $again = $backup->beforeMigration('9.9.9');
         $this->assertSame($name, $again);
         $this->assertSame($first, $this->content($name));
         $this->assertSame($name, $backup->latestPreUpdate());
+
+        // Without a given version: the one recorded by the component.
+        $backup->recordDataVersion('9.9.7');
+        $this->assertSame('9.9.7', $backup->dataVersion());
+        $next = $this->backup('9.9.10');
+        $copy = $next->beforeMigration();
+        $this->assertSame('pre-update-9.9.10.jsonl.gz', $copy);
+        $this->assertSame('9.9.7', (new BackupRestore($next))->plan((string) $copy)['header']['version']);
     }
 
     public function testRestoreOfOlderDataMarksThePluginToBeUpdated(): void
@@ -319,6 +347,8 @@ final class BackupTest extends TestCase
 
             $this->assertSame(Backup::STATE_UPDATE, $result['plan']['state']);
             $this->assertSame(Plugin::NOTUPDATED, (int) $plugin->fields['state']);
+            // The next copy before migration will carry the version of the restored data (#46).
+            $this->assertSame('0.0.1', $this->backup()->dataVersion());
         } finally {
             $plugin->update(['id' => $plugin->getID(), 'state' => $state]);
         }
@@ -424,6 +454,8 @@ final class BackupTest extends TestCase
         try {
             $this->assertTrue(plugin_configurationglpiauto_install());
             $this->assertFileExists($copy);
+            // End of the install: data in the version of the code (#46).
+            $this->assertSame(PLUGIN_CONFIGURATIONGLPIAUTO_VERSION, $backup->dataVersion());
 
             if (!$existed) {
                 rename($copy, $this->dir . '.moved');
