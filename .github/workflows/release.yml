@@ -216,3 +216,13 @@ jobs:
           # A PR opened with the GITHUB_TOKEN does not start its pull_request workflows, and runs
           # re-triggered by hand do not count for main's protection: the required checks start
           # with "Approve workflows to run" on the PR.
+
+  # Rapport qualité joint à la release (couverture, notes SonarQube Cloud, PHPStan, tests, OpenSSF
+  # Scorecard, contrôles du commit) : workflow commun de glpi-plugin-security (issue #62).
+  quality-report:
+    needs: release
+    permissions:
+      contents: write
+      actions: read
+      checks: read
+    uses: parime/glpi-plugin-security/.github/workflows/quality-report.yml@v1.17.0

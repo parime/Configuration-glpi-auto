@@ -18,7 +18,7 @@ permissions:
 
 jobs:
   security:
-    uses: parime/glpi-plugin-security/.github/workflows/plugin-security.yml@v1.15.6
+    uses: parime/glpi-plugin-security/.github/workflows/plugin-security.yml@v1.17.0
     with:
       plugin-key: configurationglpiauto
       # Contrôles lourds (vrai GLPI : onglets et notifications, intégration en français, mise à
