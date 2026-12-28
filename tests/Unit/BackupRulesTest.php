@@ -259,7 +259,6 @@ final class BackupRulesTest extends TestCase
             $this->assertMatchesRegularExpression('/^glpi_plugin_configurationglpiauto_[a-z0-9_]+\.[a-z0-9_]+$/', $column);
             $this->assertContains(strstr($column, '.', true), Backup::TABLES);
         }
-        $this->assertIsArray(Backup::NOT_SECRET_COLUMNS);
     }
 
     public function testOnlyTheExpectedTableCanBeCreated(): void
