@@ -397,7 +397,7 @@ final class InstanceExposure
             'title'       => __('Le mode débogage est actif', 'configurationglpiauto'),
             'description' => sprintf(__('Constaté : %s. Le débogage affiche les requêtes SQL, les variables et les chemins du serveur.', 'configurationglpiauto'), implode(', ', $values))
                 . ($users !== [] ? ' ' . sprintf(__('Comptes : %s.', 'configurationglpiauto'), ParkAudit::summarize(array_keys($users))) : ''),
-            'advice'      => __('En production, repassez ces comptes en mode normal (préférences, onglet « Personnalisation ») et laissez GLPI_ENVIRONMENT_TYPE à « production ».', 'configurationglpiauto'),
+            'advice'      => __('En production, repassez ces comptes en mode normal (fiche de l\'utilisateur, « Utiliser GLPI en mode ») et laissez GLPI_ENVIRONMENT_TYPE à « production ».', 'configurationglpiauto'),
             'links'       => array_slice($users, 0, self::MAX_LISTED, true),
         ]);
     }

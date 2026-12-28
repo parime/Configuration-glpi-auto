@@ -120,7 +120,8 @@ Toutes les autres captures d'écran (les 20 étapes en détail) sont dans le [tu
   (export/import JSON), apercu a blanc avec correspondance des statuts, types, priorites et
   categories, commentaires et pieces jointes, reimport sans doublon par identifiant d'origine
 - Note de durcissement en %, historique et comparaison de deux audits, fin de support du materiel et
-  des systemes, sessions actives et re-authentification
+  des systemes, sessions actives et re-authentification, exposition de l'instance (HTTPS, cookies,
+  dossiers files/ et config/, mode debogage)
 - Configuration exportee en Blueprint JSON et reappliquee sur une autre instance, depuis la page
   « Profils et Blueprints » ou en ligne de commande (`bin/console`), ecarts au Blueprint signales,
   historique des configurations appliquees avec restauration

@@ -9,6 +9,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Audit : exposition de l'instance** (#606). Deux nouveaux contrôles en lecture seule, avec une
+  section « Exposition de l'instance » dans la page d'audit. « Réglages » : adresse de l'application
+  en HTTPS, cookie de session (`Secure`, `HttpOnly`, `SameSite`), mode débogage
+  (`GLPI_ENVIRONMENT_TYPE` et comptes en mode débogage), `display_errors`, fichiers oubliés dans
+  `public/` (copies de base, archives, `phpinfo.php`, installeur ; seuls les noms sont lus) et code
+  de GLPI modifiable par le serveur web. « Dossiers servis par le web » : GLPI interroge sa propre
+  adresse pour vérifier que `files/` et `config/` ne sont pas accessibles, que la racine web est
+  `public/`, et que les en-têtes de sécurité sont présents. Seule l'adresse configurée dans GLPI est
+  appelée, sans suivre de redirection, certificat vérifié, 5 secondes au plus par requête ; le fichier
+  témoin de `files/_tmp`, sans donnée, est toujours supprimé et rien n'est écrit ni lu dans
+  `config/`. Ces requêtes se désactivent dans l'onglet « Audit » des réglages, où un écart voulu peut
+  recevoir une exception justifiée (jamais pour `files/` ni `config/`). Aucune correction
+  automatique : conseil et lien vers la documentation officielle de GLPI. Sous GLPI 12, une adresse
+  interne demande d'ajouter
+  `GlpiPlugin\Configurationglpiauto\Audit\Exposure\ExposureConnection` à la constante
+  `GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS`.
+- **Audit : état « Non vérifiable »** (#606). Un contrôle qui ne peut pas conclure (délai dépassé,
+  conteneur qui ne se joint pas lui-même, audit lancé en ligne de commande) n'est ni conforme ni en
+  échec : il est affiché comme tel et sort de la note de durcissement. La sortie JSON de la commande
+  d'audit gagne le champ `unverifiable`.
+
 ## [1.46.0] - 2026-12-28
 
 - Publiée dans le catalogue de la marketplace GLPI (`configurationglpiauto.xml`).

@@ -255,6 +255,20 @@ depuis l'audit) et, sur option, est envoyé par
 e-mail à l'administrateur GLPI. Le contrôle d'audit « Analyse antivirus des documents » indique si
 l'analyse est activée, si le démon répond et si sa base de signatures a moins de 7 jours.
 
+**Exposition de l'instance** : la page d'audit montre ce qu'un visiteur sans compte pourrait voir ou
+intercepter : adresse de GLPI en HTTP, cookie de session mal protégé, mode débogage, erreurs PHP
+affichées, fichiers oubliés dans le dossier `public/` (copie de la base, archive, `phpinfo.php`),
+dossiers `files/` et `config/` accessibles depuis un navigateur, en-têtes de sécurité absents. Pour
+ces dossiers, GLPI envoie quelques requêtes à sa propre adresse, et à aucune autre : un fichier témoin
+sans donnée est déposé puis supprimé, et aucun fichier de `config/` n'est lu. « Non vérifiable »
+signifie que l'audit n'a pas pu conclure, par exemple parce qu'un conteneur ne joint pas sa propre
+adresse : ouvrez alors l'adresse indiquée depuis un autre poste, sans être connecté ; elle doit
+répondre « interdit » ou « introuvable ». Sous GLPI 12, une adresse interne est refusée par défaut :
+la page d'audit indique la ligne à ajouter dans `config/local_define.php`. L'onglet « Audit » des
+réglages du plugin permet d'arrêter ces requêtes et d'écrire une exception justifiée pour un écart
+voulu (un GLPI de test en HTTP, par exemple). L'audit ne corrige rien : les réglages se font sur le
+serveur.
+
 ![Étape 14 : Réglages généraux GLPI](screenshots/14-reglages-generaux.png)
 
 ### Étape 15 : Général & Outils
@@ -628,6 +642,18 @@ choose to refuse every unscanned document. Each refusal appears in the antivirus
 account, target item; linked from the tab and from the audit) and, optionally, is emailed to the GLPI administrator. The "Antivirus scan of
 documents" audit control shows whether the scan is enabled, whether the daemon answers and whether
 its signature database is less than 7 days old.
+
+**Instance exposure**: the audit page shows what a visitor without an account could see or intercept:
+GLPI address over HTTP, poorly protected session cookie, debug mode, PHP errors displayed, files left
+in the `public/` folder (database copy, archive, `phpinfo.php`), `files/` and `config/` folders
+accessible from a browser, missing security headers. For these folders, GLPI sends a few requests to
+its own address, and to no other: a probe file without any data is placed then deleted, and no file of
+`config/` is read. "Cannot be verified" means the audit could not conclude, for example because a
+container cannot reach its own address: open the address shown from another computer, without being
+logged in; it must answer "forbidden" or "not found". Under GLPI 12, an internal address is refused by
+default: the audit page gives the line to add to `config/local_define.php`. The "Audit" tab of the
+plugin settings can stop these requests and record a justified exception for an intended gap (a test
+GLPI over HTTP, for example). The audit fixes nothing: the settings are made on the server.
 
 ![Étape 14 : Réglages généraux GLPI](screenshots/14-reglages-generaux.png)
 

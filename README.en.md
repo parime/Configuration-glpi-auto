@@ -118,7 +118,8 @@ All other screenshots (all 20 steps in detail) are in the [tutorial](docs/TUTORI
   status, type, priority and category mappings, comments and attachments, re-import without
   duplicates by original identifier
 - Hardening score as a %, history and comparison of two audits, end of support of hardware and
-  systems, active sessions and re-authentication
+  systems, active sessions and re-authentication, instance exposure (HTTPS, cookies, files/ and
+  config/ folders, debug mode)
 - Configuration exported as a JSON Blueprint and applied again on another instance, from the
   "Profiles and Blueprints" page or from the command line (`bin/console`), Blueprint drift
   reported, history of applied configurations with restore
