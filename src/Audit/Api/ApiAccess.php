@@ -44,9 +44,9 @@ use User;
  * clients OAuth sont donc contrôlés, et le conseil est de supprimer un client inutile.
  *
  * @phpstan-import-type Client from ApiAccessRules
- * @phpstan-import-type OauthClient from ApiAccessRules
+ * @phpstan-import-type OauthClientRow from ApiAccessRules
  * @phpstan-type Named array{id: int, name: string}
- * @phpstan-type State array{legacy: bool, v2: bool, login_password: bool, user_token: bool, clients: list<Client>, history_months: int, oauth: list<OauthClient>, oauth_quiet_since: ?string, admin_api: list<Named>, admin_remote: list<Named>, disabled: list<Named>}
+ * @phpstan-type State array{legacy: bool, v2: bool, login_password: bool, user_token: bool, clients: list<Client>, history_months: int, oauth: list<OauthClientRow>, oauth_quiet_since: ?string, admin_api: list<Named>, admin_remote: list<Named>, disabled: list<Named>}
  * @phpstan-type Row array{key: string, icon: string, label: string, status: string, value: string, title: string, description: string, advice: string, links: array<string, string>}
  */
 final class ApiAccess
@@ -58,6 +58,9 @@ final class ApiAccess
 
     /** Durée de vie d'un jeton d'accès OAuth : Glpi\OAuth\Server::GLPI_OAUTH_ACCESS_TOKEN_EXPIRES (PT1H). */
     private const OAUTH_TOKEN_LIFETIME = 3600;
+
+    /** Longueur d'un texte vide chiffré par GLPIKey::encrypt() (24 + 16 octets, en base 64). */
+    private const EMPTY_TOKEN_LENGTH = 56;
 
     /** Garde-fou de lecture : jamais plus de lignes chargées que cela par liste. */
     private const MAX_ROWS = 500;
@@ -126,8 +129,10 @@ final class ApiAccess
         global $DB;
 
         $table = APIClient::getTable();
+        // Sans jeton, la fiche enregistre un texte vide chiffré (APIClient::prepareInputForUpdate()) : la
+        // colonne n'est pas vide, mais GLPI ne demande aucun jeton. Seule la longueur les distingue.
         $withToken = [];
-        foreach ($DB->request(['SELECT' => ['id'], 'FROM' => $table, 'WHERE' => self::filled('app_token')]) as $row) {
+        foreach ($DB->request(['SELECT' => ['id'], 'FROM' => $table, 'WHERE' => ['app_token' => ['LIKE', str_repeat('_', self::EMPTY_TOKEN_LENGTH + 1) . '%']]]) as $row) {
             $withToken[(int) $row['id']] = true;
         }
         // Un appel par ligne « message simple » dans l'historique du client ; le texte n'est pas lu.
@@ -170,7 +175,7 @@ final class ApiAccess
         return $clients;
     }
 
-    /** @return list<OauthClient> */
+    /** @return list<OauthClientRow> */
     private static function oauthClients(): array
     {
         global $DB;

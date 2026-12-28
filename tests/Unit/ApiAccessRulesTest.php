@@ -25,7 +25,7 @@ use PHPUnit\Framework\TestCase;
  * Issue #612 : règles pures du contrôle « Accès par API ».
  *
  * @phpstan-import-type Client from ApiAccessRules
- * @phpstan-import-type OauthClient from ApiAccessRules
+ * @phpstan-import-type OauthClientRow from ApiAccessRules
  */
 final class ApiAccessRulesTest extends TestCase
 {
@@ -53,11 +53,11 @@ final class ApiAccessRulesTest extends TestCase
 
     /**
      * @param array<string, mixed> $values
-     * @return OauthClient
+     * @return OauthClientRow
      */
     private static function oauth(array $values = []): array
     {
-        /** @var OauthClient $client */
+        /** @var OauthClientRow $client */
         $client = $values + ['id' => 1, 'name' => 'fictitious', 'scopes' => ['user'], 'grants' => ['authorization_code'], 'restricted' => false, 'last_token' => null];
 
         return $client;

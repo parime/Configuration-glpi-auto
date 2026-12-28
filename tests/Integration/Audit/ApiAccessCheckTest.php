@@ -178,6 +178,8 @@ final class ApiAccessCheckTest extends TestCase
         \Config::setConfigurationValues('core', ['enable_api_login_credentials' => 1]);
         $statuses = $this->statuses();
 
+        // La fiche enregistre un jeton vide sous forme chiffrée : la colonne remplie ne prouve rien.
+        $this->assertSame(56, strlen((new GLPIKey())->encrypt('')));
         $this->assertSame('critical', $statuses['client_address']);
         $this->assertSame('warning', $statuses['client_token']);
         $this->assertSame('warning', $statuses['login_password']);
@@ -382,7 +384,7 @@ final class ApiAccessCheckTest extends TestCase
     {
         clearstatcache();
         $sizes = [];
-        foreach (glob(GLPI_LOG_DIR . '/*.log') ?: [] as $file) {
+        foreach (glob(constant('GLPI_LOG_DIR') . '/*.log') ?: [] as $file) {
             $sizes[$file] = (int) filesize($file);
         }
 

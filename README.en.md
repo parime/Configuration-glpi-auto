@@ -119,7 +119,7 @@ All other screenshots (all 20 steps in detail) are in the [tutorial](docs/TUTORI
   duplicates by original identifier
 - Hardening score as a %, history and comparison of two audits, end of support of hardware and
   systems, active sessions and re-authentication, instance exposure (HTTPS, cookies, files/ and
-  config/ folders, debug mode)
+  config/ folders, debug mode), API access (clients, tokens, OAuth)
 - Configuration exported as a JSON Blueprint and applied again on another instance, from the
   "Profiles and Blueprints" page or from the command line (`bin/console`), Blueprint drift
   reported, history of applied configurations with restore

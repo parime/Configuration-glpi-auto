@@ -27,7 +27,7 @@ use GlpiPlugin\Configurationglpiauto\Audit\Exposure\ExposureRules;
  * pas (dernière utilisation d'un client sans historique) est « non vérifiable », jamais deviné.
  *
  * @phpstan-type Client array{id: int, name: string, ipv4_start: ?int, ipv4_end: ?int, ipv6: ?string, has_token: bool, logged: bool, last_change: ?string, last_call: ?string}
- * @phpstan-type OauthClient array{id: int, name: string, scopes: list<string>, grants: list<string>, restricted: bool, last_token: ?string}
+ * @phpstan-type OauthClientRow array{id: int, name: string, scopes: list<string>, grants: list<string>, restricted: bool, last_token: ?string}
  */
 final class ApiAccessRules
 {
@@ -121,7 +121,7 @@ final class ApiAccessRules
     /**
      * Portée étendue ouverte à toutes les adresses, ou échange direct d'un mot de passe.
      *
-     * @param OauthClient $client
+     * @param OauthClientRow $client
      */
     public static function oauthStatus(array $client): string
     {
@@ -203,7 +203,7 @@ final class ApiAccessRules
      * Utilisation d'un client OAuth. GLPI supprime tous les jetons expirés chaque fois qu'il en crée
      * un : si un jeton expiré est encore là, aucun client n'en a obtenu depuis son expiration.
      *
-     * @param OauthClient $client
+     * @param OauthClientRow $client
      * @param ?string     $quietSince expiration du plus ancien jeton encore enregistré, si elle est passée
      */
     public static function oauthUsage(array $client, ?string $quietSince, int $days, int $now): string
