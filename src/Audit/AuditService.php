@@ -18,6 +18,7 @@
 namespace GlpiPlugin\Configurationglpiauto\Audit;
 
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\AntivirusCheck;
+use GlpiPlugin\Configurationglpiauto\Audit\Checks\ApiAccessCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\BlueprintDriftCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\DefaultAdminEmailCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\DefaultCredentialsCheck;
@@ -103,6 +104,8 @@ final class AuditService
             // Issue #606 : exposition de l'instance (réglages locaux, puis requêtes vers sa propre adresse).
             InstanceExposureCheck::class,
             WebExposureCheck::class,
+            // Issue #612 : accès par API (clients, jetons des comptes d'administration, clients OAuth).
+            ApiAccessCheck::class,
         ];
     }
 

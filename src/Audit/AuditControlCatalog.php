@@ -45,6 +45,7 @@ final class AuditControlCatalog
         'antivirus'                        => self::WEIGHT_SECURITY,
         'instance_exposure'                => self::WEIGHT_SECURITY,
         'web_exposure'                     => self::WEIGHT_SECURITY,
+        'api_access'                       => self::WEIGHT_SECURITY,
         'notifications_disabled'           => self::WEIGHT_OPERATIONS,
         'default_admin_email'              => self::WEIGHT_OPERATIONS,
         'ghost_assets'                     => self::WEIGHT_OPERATIONS,
@@ -107,6 +108,7 @@ final class AuditControlCatalog
             'antivirus'                        => __('Analyse antivirus des documents', 'configurationglpiauto'),
             'instance_exposure'                => __('Exposition de l\'instance : réglages', 'configurationglpiauto'),
             'web_exposure'                     => __('Exposition de l\'instance : dossiers servis par le web', 'configurationglpiauto'),
+            'api_access'                       => __('Accès par API', 'configurationglpiauto'),
         ];
 
         return $labels[$key] ?? $key;

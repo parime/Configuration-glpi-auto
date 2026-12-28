@@ -19,6 +19,8 @@ namespace GlpiPlugin\Configurationglpiauto;
 
 use CronTask;
 use GlpiPlugin\Configurationglpiauto\Antivirus\AntivirusPage;
+use GlpiPlugin\Configurationglpiauto\Audit\Api\ApiAccess;
+use GlpiPlugin\Configurationglpiauto\Audit\Api\ApiAccessRules;
 use GlpiPlugin\Configurationglpiauto\Audit\AuditReportCron;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\EndOfLifeCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\EndOfLife\EndOfLifeCache;
@@ -99,7 +101,7 @@ final class ConfigSettings
     {
         return isset($post['save_park']) || isset($post['save_report'])
             || isset($post['save_eol']) || isset($post['suggest_eol']) || isset($post['import_eol'])
-            || isset($post['save_drift']) || isset($post['save_exposure']) || isset($post['save_version_check'])
+            || isset($post['save_drift']) || isset($post['save_exposure']) || isset($post['save_api_access']) || isset($post['save_version_check'])
             || isset($post['save_loginguard']) || isset($post['loginguard_unblock'])
             || isset($post['loginguard_unblock_all']) || isset($post['loginguard_purge'])
             || isset($post['save_environment'])
@@ -188,6 +190,17 @@ final class ConfigSettings
             ]);
             InstanceExposure::reset();
             Session::addMessageAfterRedirect(__('Contrôle de l\'exposition enregistré.', 'configurationglpiauto'));
+
+            return self::TAB_AUDIT;
+        }
+
+        // Issue #612 : délai sans utilisation du contrôle « Accès par API ».
+        if (isset($post['save_api_access'])) {
+            $config->update([
+                'id'             => $config->getID(),
+                'audit_api_days' => ApiAccessRules::days($post['audit_api_days'] ?? null),
+            ]);
+            Session::addMessageAfterRedirect(__('Contrôle des accès par API enregistré.', 'configurationglpiauto'));
 
             return self::TAB_AUDIT;
         }
@@ -502,6 +515,8 @@ final class ConfigSettings
                 'exceptions' => ExposureRules::exceptions($config->fields['audit_exposure_exceptions'] ?? ''),
                 'reason_max' => ExposureRules::REASON_MAX,
             ],
+            // Issue #612 : accès par API.
+            'api_access' => ['days' => ApiAccess::days(), 'max' => ApiAccessRules::MAX_DAYS],
             'drift'    => [
                 'labels'  => \GlpiPlugin\Configurationglpiauto\Audit\BlueprintDrift::objectLabels(),
                 'watched' => $config->getDriftObjects(),
