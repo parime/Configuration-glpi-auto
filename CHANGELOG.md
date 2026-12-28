@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- **Contrôles de sécurité communs v1.16.1** (depuis v1.15.6) : règle Semgrep bloquante contre un
+  secret déchiffré par `GLPIKey::decrypt()` écrit dans un fichier ou un journal, essai CSRF de la
+  matrice d'accès commune valable sous GLPI 12 (en-têtes `Origin` et `Sec-Fetch-Site`
+  d'un autre site), téléchargement d'axe-core fiable pour le parcours des pages (registre npm,
+  jsDelivr puis unpkg, empreinte vérifiée).
+
 ## [1.45.0] - 2026-12-27
 
 - Publiée dans le catalogue de la marketplace GLPI (`configurationglpiauto.xml`).
