@@ -209,6 +209,7 @@ if ($reportTaskFound && (int) $reportTask->fields['state'] !== CronTask::STATE_D
         'domains'        => $evaluation['domains'],
         'applicable'     => $evaluation['applicable'],
         'not_applicable' => $evaluation['not_applicable'],
+        'unverifiable'   => $evaluation['unverifiable'],
         'weights'        => [
             'security'   => AuditControlCatalog::WEIGHT_SECURITY,
             'operations' => AuditControlCatalog::WEIGHT_OPERATIONS,
@@ -233,6 +234,8 @@ if ($reportTaskFound && (int) $reportTask->fields['state'] !== CronTask::STATE_D
     ],
     // Issue #470 : sessions actives et ré-authentification (GLPI 12, sans objet sous GLPI 11).
     'sessions'              => \GlpiPlugin\Configurationglpiauto\Audit\SessionSecurity::view(),
+    // Issue #606 : exposition de l'instance (HTTPS, cookie, débogage, dossiers servis par le web).
+    'exposure'              => \GlpiPlugin\Configurationglpiauto\Audit\Exposure\InstanceExposure::view(),
     'eol'                   => [
         'enabled' => !empty($config->fields['audit_eol_enabled']),
         'offline' => !empty($config->fields['audit_eol_offline']),

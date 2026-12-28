@@ -78,7 +78,7 @@ final class CliReportTest extends TestCase
 
         $rows = CliReport::findings($findings);
         $this->assertSame(['sample_check', 'other'], array_column($rows, 'check'));
-        $this->assertSame(['check', 'domain', 'severity', 'title', 'description', 'recommendation', 'fixable'], array_keys($rows[0]));
+        $this->assertSame(['check', 'domain', 'severity', 'title', 'description', 'recommendation', 'fixable', 'unverifiable'], array_keys($rows[0]));
         $this->assertSame(
             [AuditFinding::SEVERITY_INFO => 0, AuditFinding::SEVERITY_WARNING => 2, AuditFinding::SEVERITY_CRITICAL => 0],
             CliReport::countBySeverity($findings)

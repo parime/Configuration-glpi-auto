@@ -29,6 +29,7 @@ use GlpiPlugin\Configurationglpiauto\Audit\Checks\EntitiesWithoutAddressCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\FailedLoginsCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\GhostAssetsCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\IncompleteAssetsCheck;
+use GlpiPlugin\Configurationglpiauto\Audit\Checks\InstanceExposureCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\MailCollectorCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\MissingRecommendedStatesCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\NetworkConsistencyCheck;
@@ -45,6 +46,7 @@ use GlpiPlugin\Configurationglpiauto\Audit\Checks\SoftwareVersionsCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\UncategorizedSoftwareCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\WarrantyCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\WeakPasswordPolicyCheck;
+use GlpiPlugin\Configurationglpiauto\Audit\Checks\WebExposureCheck;
 use LogicException;
 
 /**
@@ -98,6 +100,9 @@ final class AuditService
             NonProductionInstanceCheck::class,
             // Issue #580 : analyse antivirus des documents déposés (activée, démon joignable, base à jour).
             AntivirusCheck::class,
+            // Issue #606 : exposition de l'instance (réglages locaux, puis requêtes vers sa propre adresse).
+            InstanceExposureCheck::class,
+            WebExposureCheck::class,
         ];
     }
 

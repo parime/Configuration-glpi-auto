@@ -245,6 +245,8 @@ final class Installer
                 `audit_eol_days` int NOT NULL DEFAULT 180,
                 `audit_eol_mapping` text,
                 `audit_versions_gap` int NOT NULL DEFAULT 3,
+                `audit_exposure_http` tinyint NOT NULL DEFAULT 1,
+                `audit_exposure_exceptions` text,
                 `instance_environment` varchar(255) NOT NULL DEFAULT 'production',
                 `instance_environment_label` varchar(255) NOT NULL DEFAULT '',
                 `instance_banner_text` text,
@@ -459,6 +461,9 @@ final class Installer
             $migration->addField(self::CONFIGS_TABLE, 'audit_eol_mapping', 'text');
             // #582 : écart (en versions publiées) qui rend critique le retard de GLPI ou d'un plugin, 0 = contrôle désactivé.
             $migration->addField(self::CONFIGS_TABLE, 'audit_versions_gap', 'integer', ['value' => 3]);
+            // #606 : requêtes de l'audit vers la propre adresse de GLPI, exceptions justifiées (JSON).
+            $migration->addField(self::CONFIGS_TABLE, 'audit_exposure_http', 'bool', ['value' => 1]);
+            $migration->addField(self::CONFIGS_TABLE, 'audit_exposure_exceptions', 'text');
             // #581 : environnement de l'instance ; production par défaut, donc aucun bandeau sur
             // une instance mise à jour tant que l'administrateur ne choisit pas un autre environnement.
             $migration->addField(self::CONFIGS_TABLE, 'instance_environment', 'string', ['value' => 'production']);

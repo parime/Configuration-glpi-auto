@@ -10314,3 +10314,287 @@ msgstr "Tentativi di accesso registrati"
 #, php-format
 msgid "Avant la mise à jour vers %s"
 msgstr "Prima dell'aggiornamento a %s"
+
+#, php-format
+msgid "Absents : %s. Ils demandent au navigateur de refuser l'affichage de GLPI dans un autre site, la lecture trompeuse d'un fichier ou le retour en HTTP."
+msgstr "Assenti: %s. Chiedono al browser di rifiutare la visualizzazione di GLPI in un altro sito, l'interpretazione errata di un file o il ritorno a HTTP."
+
+msgid "Adresse en HTTPS"
+msgstr "Indirizzo in HTTPS"
+
+#, php-format
+msgid "Adresse enregistrée : %s. Les pages ouvertes à cette adresse, et depuis les liens des courriels, font circuler les mots de passe et la session en clair sur le réseau."
+msgstr "Indirizzo registrato: %s. Le pagine aperte a questo indirizzo, e dai link delle e-mail, fanno circolare in chiaro sulla rete le password e la sessione."
+
+#, php-format
+msgid "Adresse interrogée : %s"
+msgstr "Indirizzo interrogato: %s"
+
+msgid "Ajoutez ces en-têtes dans la configuration du serveur web ou du proxy inverse, puis vérifiez que GLPI fonctionne toujours."
+msgstr "Aggiungete queste intestazioni nella configurazione del server web o del proxy inverso, poi verificate che GLPI funzioni ancora."
+
+msgid "Aucun fichier oublié dans la racine publique"
+msgstr "Nessun file dimenticato nella radice pubblica"
+
+msgid "Ce qu'un visiteur sans compte pourrait voir ou intercepter. L'audit ne corrige rien : les réglages se font sur le serveur, par la personne qui le gère."
+msgstr "Ciò che un visitatore senza account potrebbe vedere o intercettare. L'audit non corregge nulla: le impostazioni si fanno sul server, a cura di chi lo gestisce."
+
+msgid "Changez ensuite le mot de passe de la base et la clé de GLPI."
+msgstr "Cambiate poi la password del database e la chiave di GLPI."
+
+msgid "Code de GLPI protégé en écriture"
+msgstr "Codice di GLPI protetto da scrittura"
+
+#, php-format
+msgid "Comptes : %s."
+msgstr "Account: %s."
+
+msgid "Considérez les documents et les journaux comme déjà lus par un tiers."
+msgstr "Considerate i documenti e i log come già letti da terzi."
+
+#, php-format
+msgid "Constaté : %s. Le débogage affiche les requêtes SQL, les variables et les chemins du serveur."
+msgstr "Rilevato: %s. Il debug mostra le query SQL, le variabili e i percorsi del server."
+
+msgid "Constaté"
+msgstr "Rilevato"
+
+msgid "Contrôle de l'exposition enregistré."
+msgstr "Controllo dell'esposizione salvato."
+
+msgid "Contrôle"
+msgstr "Controllo"
+
+msgid "Cookie de session protégé"
+msgstr "Cookie di sessione protetto"
+
+#, php-format
+msgid "Cookie de session sans protection : %s"
+msgstr "Cookie di sessione senza protezione: %s"
+
+msgid "Dans la configuration PHP du serveur : session.cookie_secure = On (site en HTTPS), session.cookie_httponly = On et session.cookie_samesite = Lax."
+msgstr "Nella configurazione PHP del server: session.cookie_secure = On (sito in HTTPS), session.cookie_httponly = On e session.cookie_samesite = Lax."
+
+msgid "Dans la configuration PHP du serveur web : display_errors = Off et log_errors = On, puis redémarrez le service."
+msgstr "Nella configurazione PHP del server web: display_errors = Off e log_errors = On, poi riavviate il servizio."
+
+msgid "Dans la configuration PHP du serveur web : expose_php = Off."
+msgstr "Nella configurazione PHP del server web: expose_php = Off."
+
+#, php-format
+msgid "Dans le dossier public/ de GLPI : %s. N'importe qui peut télécharger ou ouvrir ces fichiers sans se connecter."
+msgstr "Nella cartella public/ di GLPI: %s. Chiunque può scaricare o aprire questi file senza accedere."
+
+msgid "Documentation officielle de GLPI"
+msgstr "Documentazione ufficiale di GLPI"
+
+msgid "Dossier config/ non accessible"
+msgstr "Cartella config/ non accessibile"
+
+msgid "Dossier files/ non accessible"
+msgstr "Cartella files/ non accessibile"
+
+msgid "Déplacez-les hors du dossier public/, ou supprimez-les. Si une copie de la base s'y trouvait, changez les mots de passe qu'elle contient."
+msgstr "Spostateli fuori dalla cartella public/ o eliminateli. Se vi si trovava una copia del database, cambiate le password che contiene."
+
+msgid "En production, repassez ces comptes en mode normal (fiche de l'utilisateur, « Utiliser GLPI en mode ») et laissez GLPI_ENVIRONMENT_TYPE à « production »."
+msgstr "In produzione, riportate questi account in modalità normale (scheda dell'utente, modalità di utilizzo di GLPI) e lasciate GLPI_ENVIRONMENT_TYPE su «production»."
+
+msgid "En-têtes de sécurité absents de la page d'accueil"
+msgstr "Intestazioni di sicurezza assenti dalla pagina iniziale"
+
+msgid "En-têtes de sécurité"
+msgstr "Intestazioni di sicurezza"
+
+msgid "Erreurs PHP non affichées"
+msgstr "Errori PHP non visualizzati"
+
+#, php-format
+msgid "Exception acceptée : %s"
+msgstr "Eccezione accettata: %s"
+
+msgid "Exceptions justifiées"
+msgstr "Eccezioni giustificate"
+
+msgid "Exposition de l'instance : dossiers servis par le web"
+msgstr "Esposizione dell'istanza: cartelle servite dal web"
+
+msgid "Exposition de l'instance : réglages"
+msgstr "Esposizione dell'istanza: impostazioni"
+
+msgid "Exposition de l'instance"
+msgstr "Esposizione dell'istanza"
+
+msgid "Faites pointer la racine du site sur le dossier public/ de GLPI, jamais sur le dossier de GLPI lui-même, puis relancez l'audit."
+msgstr "Fate puntare la radice del sito alla cartella public/ di GLPI, mai alla cartella di GLPI stessa, poi rilanciate l'audit."
+
+msgid "GLPI coupe cet affichage une fois démarré, mais une erreur survenue avant montre à n'importe quel visiteur les chemins et le code du serveur."
+msgstr "GLPI disattiva questa visualizzazione una volta avviato, ma un errore avvenuto prima mostra a qualsiasi visitatore i percorsi e il codice del server."
+
+msgid "GLPI interdit au serveur d'appeler cette adresse (réseau privé ou adresse non autorisée)."
+msgstr "GLPI vieta al server di chiamare questo indirizzo (rete privata o indirizzo non autorizzato)."
+
+msgid "Indiquez-la dans Configuration > Générale, champ « URL de l'application »."
+msgstr "Indicatelo in Configurazione > Generale, campo dell'URL dell'applicazione."
+
+msgid "Installez un certificat sur le serveur web, redirigez HTTP vers HTTPS, puis corrigez l'adresse dans Configuration > Générale."
+msgstr "Installate un certificato sul server web, reindirizzate HTTP verso HTTPS, poi correggete l'indirizzo in Configurazione > Generale."
+
+#, php-format
+msgid "Justification : %s"
+msgstr "Giustificazione: %s"
+
+msgid "L'adresse a répondu, mais rien ne prouve que c'est ce GLPI."
+msgstr "L'indirizzo ha risposto, ma nulla prova che sia questo GLPI."
+
+msgid "L'adresse de GLPI est en HTTP, pas en HTTPS"
+msgstr "L'indirizzo di GLPI è in HTTP, non in HTTPS"
+
+msgid "L'adresse de l'application n'est pas renseignée dans GLPI, ou n'est pas valide."
+msgstr "L'indirizzo dell'applicazione non è indicato in GLPI o non è valido."
+
+msgid "L'adresse redirige ailleurs ; l'audit ne suit jamais une redirection."
+msgstr "L'indirizzo reindirizza altrove; l'audit non segue mai un reindirizzamento."
+
+msgid "L'audit tourne en ligne de commande, dont les réglages PHP ne sont pas ceux du serveur web."
+msgstr "L'audit è eseguito da riga di comando, le cui impostazioni PHP non sono quelle del server web."
+
+msgid "L'en-tête X-Powered-By aide un attaquant à choisir une faille connue."
+msgstr "L'intestazione X-Powered-By aiuta un aggressore a scegliere una vulnerabilità nota."
+
+msgid "La racine web pointe sur le dossier de GLPI, pas sur public/"
+msgstr "La radice web punta alla cartella di GLPI, non a public/"
+
+msgid "Le certificat HTTPS n'est pas reconnu par le serveur de GLPI."
+msgstr "Il certificato HTTPS non è riconosciuto dal server di GLPI."
+
+msgid "Le cookie de session vaut un mot de passe tant que la personne est connectée. Sans ces attributs, il peut être intercepté ou utilisé depuis un autre site."
+msgstr "Il cookie di sessione vale quanto una password finché la persona è connessa. Senza questi attributi, può essere intercettato o usato da un altro sito."
+
+msgid "Le dossier config/ est accessible depuis un navigateur"
+msgstr "La cartella config/ è accessibile da un browser"
+
+msgid "Le dossier files/ est lisible depuis un navigateur"
+msgstr "La cartella files/ è leggibile da un browser"
+
+msgid "Le dossier public/ de GLPI n'est pas lisible."
+msgstr "La cartella public/ di GLPI non è leggibile."
+
+msgid "Le fichier témoin déposé par l'audit a été téléchargé sans connexion : les documents, les journaux et les sauvegardes de GLPI peuvent l'être aussi."
+msgstr "Il file di prova depositato dall'audit è stato scaricato senza accesso: possono esserlo anche i documenti, i log e i backup di GLPI."
+
+msgid "Le fichier témoin n'a pas pu être écrit dans le dossier temporaire de GLPI."
+msgstr "Non è stato possibile scrivere il file di prova nella cartella temporanea di GLPI."
+
+msgid "Le mode débogage est actif"
+msgstr "La modalità debug è attiva"
+
+msgid "Le serveur annonce sa version de PHP"
+msgstr "Il server annuncia la sua versione di PHP"
+
+msgid "Le serveur de GLPI n'arrive pas à joindre sa propre adresse (délai dépassé, nom inconnu ou connexion refusée), ce qui est fréquent dans un conteneur."
+msgstr "Il server di GLPI non riesce a raggiungere il proprio indirizzo (tempo scaduto, nome sconosciuto o connessione rifiutata), cosa frequente in un container."
+
+msgid "Le serveur web a répondu par une erreur ou une limite de débit."
+msgstr "Il server web ha risposto con un errore o un limite di richieste."
+
+msgid "Le serveur web donne une réponse qui ne permet pas de conclure."
+msgstr "Il server web dà una risposta che non permette di concludere."
+
+msgid "Le serveur web peut modifier le code de GLPI"
+msgstr "Il server web può modificare il codice di GLPI"
+
+msgid "Le serveur web publie tout le dossier de GLPI, alors que seul public/ est prévu pour être vu depuis un navigateur."
+msgstr "Il server web pubblica tutta la cartella di GLPI, mentre solo public/ è prevista per essere vista da un browser."
+
+msgid "Le serveur web répond pour un fichier de config/ (son contenu n'a pas été demandé). Ce dossier contient l'accès à la base et la clé qui chiffre les mots de passe."
+msgstr "Il server web risponde per un file di config/ (il suo contenuto non è stato richiesto). Questa cartella contiene l'accesso al database e la chiave che cifra le password."
+
+msgid "Les requêtes vers l'adresse de GLPI sont désactivées : l'accès aux dossiers files/ et config/ depuis un navigateur n'est pas vérifié."
+msgstr "Le richieste verso l'indirizzo di GLPI sono disattivate: l'accesso alle cartelle files/ e config/ da un browser non è verificato."
+
+#, php-format
+msgid "Manque : %s"
+msgstr "Manca: %s"
+
+msgid "Mode débogage arrêté"
+msgstr "Modalità debug disattivata"
+
+#, php-format
+msgid "Non vérifiable : %s"
+msgstr "Non verificabile: %s"
+
+msgid "Non vérifiable"
+msgstr "Non verificabile"
+
+msgid "Non vérifiables, hors de la note :"
+msgstr "Non verificabili, esclusi dal punteggio:"
+
+msgid "Ouvrez la page « Audit de configuration » dans GLPI pour vérifier ces réglages."
+msgstr "Aprite la pagina dell'audit di configurazione in GLPI per verificare queste impostazioni."
+
+msgid "PHP affiche ses erreurs aux visiteurs"
+msgstr "PHP mostra i suoi errori ai visitatori"
+
+#, php-format
+msgid "Pour l'autoriser, ajoutez %1$s à la constante %2$s (fichier config/local_define.php)."
+msgstr "Per autorizzarlo, aggiungete %1$s alla costante %2$s (file config/local_define.php)."
+
+#, php-format
+msgid "Pour l'autoriser, complétez la constante %s (fichier config/local_define.php)."
+msgstr "Per autorizzarlo, completate la costante %s (file config/local_define.php)."
+
+msgid "Que faire ?"
+msgstr "Che cosa fare?"
+
+msgid "Racine web sur le dossier public/"
+msgstr "Radice web sulla cartella public/"
+
+msgid "Réglages de ce contrôle"
+msgstr "Impostazioni di questo controllo"
+
+msgid "Si un écart est voulu, écrivez pourquoi : il reste affiché avec cette justification, comme simple information, et ne baisse plus la note. Laissez vide sinon. L'accès à files/ ou config/ n'admet aucune exception."
+msgstr "Se uno scostamento è voluto, scrivete perché: resta visibile con questa giustificazione, come semplice informazione, e non abbassa più il punteggio. Altrimenti lasciate vuoto. L'accesso a files/ o config/ non ammette eccezioni."
+
+msgid "Si vous mettez GLPI à jour à la main, ne laissez le compte du serveur web écrire que dans files/, config/ et marketplace/."
+msgstr "Se aggiornate GLPI a mano, lasciate che l'account del server web scriva solo in files/, config/ e marketplace/."
+
+msgid "Une authentification est demandée avant GLPI."
+msgstr "È richiesta un'autenticazione prima di GLPI."
+
+msgid "Une faille permettrait alors d'installer un programme durable dans GLPI. C'est le cas par défaut de l'image Docker officielle."
+msgstr "Una vulnerabilità permetterebbe allora di installare un programma persistente in GLPI. È il caso predefinito dell'immagine Docker ufficiale."
+
+msgid "Version de PHP non annoncée"
+msgstr "Versione di PHP non annunciata"
+
+msgid "Vérifier depuis ce serveur que files/ et config/ ne sont pas accessibles par le web"
+msgstr "Verificare da questo server che files/ e config/ non siano accessibili dal web"
+
+#, php-format
+msgid "Vérifiez à la main, sans être connecté : %s doit répondre « interdit » ou « introuvable »."
+msgstr "Verificate a mano, senza aver effettuato l'accesso: %s deve rispondere «vietato» o «non trovato»."
+
+msgid "« Secure » sera à activer avec HTTPS."
+msgstr "«Secure» andrà attivato con HTTPS."
+
+msgid "À chaque audit, GLPI envoie quelques requêtes à sa propre adresse, et à aucune autre. Un fichier témoin sans donnée est déposé dans le dossier temporaire puis supprimé ; aucun fichier de config/ n'est lu."
+msgstr "A ogni audit, GLPI invia alcune richieste al proprio indirizzo, e a nessun altro. Un file di prova senza dati è depositato nella cartella temporanea e poi eliminato; nessun file di config/ viene letto."
+
+#, php-format
+msgid "%d compte en mode débogage"
+msgid_plural "%d comptes en mode débogage"
+msgstr[0] "%d account in modalità debug"
+msgstr[1] "%d account in modalità debug"
+
+#, php-format
+msgid "%d fichier oublié dans la racine publique"
+msgid_plural "%d fichiers oubliés dans la racine publique"
+msgstr[0] "%d file dimenticato nella radice pubblica"
+msgstr[1] "%d file dimenticati nella radice pubblica"
+
+msgid "Même conseil que ci-dessus."
+msgstr "Stesso consiglio di cui sopra."
+
+msgid "Contrôles non vérifiables"
+msgstr "Controlli non verificabili"

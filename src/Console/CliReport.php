@@ -100,7 +100,7 @@ final class CliReport
 
     /**
      * @param list<AuditFinding> $findings
-     * @return list<array{check: string, domain: string, severity: string, title: string, description: string, recommendation: string, fixable: bool}>
+     * @return list<array{check: string, domain: string, severity: string, title: string, description: string, recommendation: string, fixable: bool, unverifiable: bool}>
      */
     public static function findings(array $findings): array
     {
@@ -114,6 +114,7 @@ final class CliReport
                 'description'    => $finding->description,
                 'recommendation' => $finding->recommendation,
                 'fixable'        => $finding->fixable,
+                'unverifiable'   => $finding->unverifiable,
             ];
         }
 

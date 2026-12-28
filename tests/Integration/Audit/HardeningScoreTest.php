@@ -59,7 +59,7 @@ final class HardeningScoreTest extends TestCase
 
         $this->assertCount(count(AuditService::getRegisteredChecks()), $evaluation['statuses']);
         foreach ($evaluation['statuses'] as $key => $status) {
-            $this->assertContains($status, ['ok', 'warning', 'critical', 'na'], (string) $key);
+            $this->assertContains($status, ['ok', 'warning', 'critical', 'na', 'unverifiable'], (string) $key);
             $this->assertNotSame((string) $key, AuditControlCatalog::label((string) $key), 'label missing for ' . $key);
         }
         if ($evaluation['score'] !== null) {

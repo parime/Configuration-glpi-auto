@@ -43,6 +43,10 @@
           <br>{{ __('Non applicables (désactivés dans les réglages ou sans objet sur cette version de GLPI) :', 'configurationglpiauto') }}
           {{ hardening.not_applicable|join(', ') }}
         {% endif %}
+        {% if hardening.unverifiable|default([]) is not empty %}
+          <br>{{ __('Non vérifiables, hors de la note :', 'configurationglpiauto') }}
+          {{ hardening.unverifiable|join(', ') }}
+        {% endif %}
       </span>
     </div>
 

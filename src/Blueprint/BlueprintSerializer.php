@@ -64,6 +64,8 @@ final class BlueprintSerializer
         'instance_banner_text',
         'instance_banner_login',
         'instance_production_url',
+        'audit_exposure_http',
+        'audit_exposure_exceptions',
     ];
 
     /**
@@ -77,6 +79,8 @@ final class BlueprintSerializer
         'instance_banner_text',
         'instance_banner_login',
         'instance_production_url',
+        'audit_exposure_http',
+        'audit_exposure_exceptions',
     ];
 
     /**

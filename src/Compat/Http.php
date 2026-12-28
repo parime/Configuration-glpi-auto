@@ -182,23 +182,55 @@ final class Http
      */
     public static function getResponse(string $url, array $headers = [], int $timeout = 10): array
     {
+        $response = self::send('GET', $url, $headers, $timeout, null);
+
+        return [
+            'status'  => $response['status'],
+            'body'    => $response['body'],
+            'headers' => array_map(static fn (array $values): string => $values[0] ?? '', $response['headers']),
+        ];
+    }
+
+    /**
+     * Issue #606 : requête GET ou HEAD dont tous les en-têtes sont renvoyés (Set-Cookie compris),
+     * pour les contrôles d'exposition de l'audit. Mêmes règles que getResponse() : adresse admise
+     * par GLPI, redirections jamais suivies, certificat vérifié, délai total borné.
+     *
+     * @param class-string<\CommonGLPI>|null $context voir get()
+     * @return array{status: int, body: string, headers: array<string, list<string>>} en-têtes en minuscules
+     */
+    public static function probe(string $method, string $url, int $timeout, ?string $context = null): array
+    {
+        return self::send($method === 'HEAD' ? 'HEAD' : 'GET', $url, [], $timeout, $context);
+    }
+
+    /**
+     * @param 'GET'|'HEAD' $method
+     * @param array<string, string> $headers
+     * @param class-string<\CommonGLPI>|null $context
+     * @return array{status: int, body: string, headers: array<string, list<string>>}
+     */
+    private static function send(string $method, string $url, array $headers, int $timeout, ?string $context): array
+    {
         self::assertAllowedByGlpi($url);
         $timeout = max(1, $timeout);
 
         return class_exists(\Glpi\Toolbox\HttpClient::class)
-            ? self::getResponseWithGlpi12($url, $headers, $timeout)
-            : self::getResponseWithGlpi11($url, $headers, $timeout);
+            ? self::sendWithGlpi12($method, $url, $headers, $timeout, $context)
+            : self::sendWithGlpi11($method, $url, $headers, $timeout);
     }
 
     /**
+     * @param 'GET'|'HEAD' $method
      * @param array<string, string> $headers
-     * @return array{status: int, body: string, headers: array<string, string>}
+     * @param class-string<\CommonGLPI>|null $context
+     * @return array{status: int, body: string, headers: array<string, list<string>>}
      */
-    private static function getResponseWithGlpi12(string $url, array $headers, int $timeout): array
+    private static function sendWithGlpi12(string $method, string $url, array $headers, int $timeout, ?string $context): array
     {
         // Garde répétée ici pour que l'analyse statique (cœur GLPI 11) sache que la classe existe.
         if (!class_exists(\Glpi\Toolbox\HttpClient::class)) {
-            return self::getResponseWithGlpi11($url, $headers, $timeout);
+            return self::sendWithGlpi11($method, $url, $headers, $timeout);
         }
         $options = [
             'headers'       => $headers,
@@ -207,7 +239,7 @@ final class Http
             'max_redirects' => 0,
         ];
         try {
-            $response = (new \Glpi\Toolbox\HttpClient())->request('GET', $url, $options);
+            $response = (new \Glpi\Toolbox\HttpClient($context))->request($method, $url, $options);
         } catch (\Throwable $e) {
             // Le client du cœur lève une exception pour toute réponse 3xx, 4xx ou 5xx, qui porte la
             // réponse (HttpExceptionInterface de Symfony) ; sans réponse, c'est un échec réseau.
@@ -218,7 +250,7 @@ final class Http
         }
         $flat = [];
         foreach ($response->getHeaders(false) as $name => $values) {
-            $flat[strtolower((string) $name)] = (string) ($values[0] ?? '');
+            $flat[strtolower((string) $name)] = array_map('strval', array_values($values));
         }
 
         return [
@@ -229,13 +261,14 @@ final class Http
     }
 
     /**
+     * @param 'GET'|'HEAD' $method
      * @param array<string, string> $headers
-     * @return array{status: int, body: string, headers: array<string, string>}
+     * @return array{status: int, body: string, headers: array<string, list<string>>}
      */
-    private static function getResponseWithGlpi11(string $url, array $headers, int $timeout): array
+    private static function sendWithGlpi11(string $method, string $url, array $headers, int $timeout): array
     {
         $response = \Toolbox::getGuzzleClient(['timeout' => $timeout, 'connect_timeout' => $timeout])
-            ->request('GET', $url, [
+            ->request($method, $url, [
                 'headers'         => $headers,
                 'timeout'         => $timeout,
                 'allow_redirects' => false,
@@ -243,7 +276,7 @@ final class Http
             ]);
         $flat = [];
         foreach ($response->getHeaders() as $name => $values) {
-            $flat[strtolower((string) $name)] = (string) ($values[0] ?? '');
+            $flat[strtolower((string) $name)] = array_map('strval', array_values($values));
         }
 
         return [

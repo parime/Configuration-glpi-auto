@@ -1,0 +1,67 @@
+{#
+ # -------------------------------------------------------------------------
+ # Configuration GLPI Auto plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/Configuration-glpi-auto
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #606 : exposition de l'instance, en lecture seule. Un contrôle qui n'a pas pu conclure est
+   « Non vérifiable », jamais « Conforme ». #}
+{% set exposureBadges = {
+  'ok': ['ok', __('Conforme', 'configurationglpiauto')],
+  'info': ['info', __('Information', 'configurationglpiauto')],
+  'warning': ['warning', __('À surveiller', 'configurationglpiauto')],
+  'critical': ['danger', __('Critique', 'configurationglpiauto')],
+  'unverifiable': ['neutral', __('Non vérifiable', 'configurationglpiauto')]
+} %}
+<div class="card mt-3" id="cga-exposure">
+  <div class="card-header">
+    <h3 class="card-title"><i class="ti ti-world-www me-2"></i>{{ __('Exposition de l\'instance', 'configurationglpiauto') }}</h3>
+    <div class="card-actions">
+      <a href="{{ exposure.settings_url }}" class="btn btn-sm btn-outline-secondary"><i class="ti ti-settings me-1"></i>{{ __('Ouvrir les réglages', 'configurationglpiauto') }}</a>
+    </div>
+  </div>
+  <div class="card-body">
+    <p class="text-muted">{{ __('Ce qu\'un visiteur sans compte pourrait voir ou intercepter. L\'audit ne corrige rien : les réglages se font sur le serveur, par la personne qui le gère.', 'configurationglpiauto') }}</p>
+    {% if not exposure.web_enabled %}
+      <div class="alert alert-secondary"><i class="ti ti-player-pause me-1"></i>{{ __('Les requêtes vers l\'adresse de GLPI sont désactivées : l\'accès aux dossiers files/ et config/ depuis un navigateur n\'est pas vérifié.', 'configurationglpiauto') }}</div>
+    {% endif %}
+    <div class="table-responsive">
+      <table class="table table-sm table-striped mb-0" data-testid="exposure-controls">
+        <thead>
+          <tr>
+            <th>{{ __('Contrôle', 'configurationglpiauto') }}</th>
+            <th>{{ __('État', 'configurationglpiauto') }}</th>
+            <th>{{ __('Constaté', 'configurationglpiauto') }}</th>
+            <th>{{ __('Que faire ?', 'configurationglpiauto') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in exposure.rows %}
+            {% set badge = exposureBadges[row.status]|default(['neutral', row.status]) %}
+            <tr data-control="{{ row.key }}" data-status="{{ row.status }}">
+              <td><i class="ti {{ row.icon }} me-1" aria-hidden="true"></i>{{ row.label }}</td>
+              <td>{% include '@configurationglpiauto/_badge.html.twig' with {kind: badge[0], label: badge[1]} %}</td>
+              <td class="small text-break">
+                {{ row.value ?: (row.status == 'ok' ? '' : (row.title ?: row.description)) }}
+                {% if row.exception %}<div><i class="ti ti-message-check me-1" aria-hidden="true"></i>{{ __('Exception acceptée : %s', 'configurationglpiauto')|format(row.exception) }}</div>{% endif %}
+              </td>
+              <td class="small text-break">
+                {{ row.status == 'unverifiable' and not row.advice ? __('Même conseil que ci-dessus.', 'configurationglpiauto') : row.advice }}
+                {% if row.url %}<a href="{{ row.url }}" class="text-decoration-underline" target="_blank" rel="noopener noreferrer">{{ __('Documentation officielle de GLPI', 'configurationglpiauto') }} <i class="ti ti-external-link" aria-hidden="true"></i></a>{% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

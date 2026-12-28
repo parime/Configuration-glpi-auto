@@ -37,6 +37,9 @@ final class HardeningScore
     public const STATUS_CRITICAL       = 'critical';
     public const STATUS_NOT_APPLICABLE = 'na';
 
+    /** Issue #606 : contrôle qui n'a pas pu conclure, exclu de la note comme un contrôle sans objet. */
+    public const STATUS_UNVERIFIABLE = 'unverifiable';
+
     /** Part du poids obtenue selon le statut. */
     private const FACTOR = [self::STATUS_OK => 1.0, self::STATUS_WARNING => 0.5, self::STATUS_CRITICAL => 0.0];
 
@@ -44,7 +47,8 @@ final class HardeningScore
 
     /**
      * Statut de chaque contrôle : le constat le plus grave l'emporte, une information seule laisse
-     * le contrôle « OK », un contrôle non applicable est « na » même s'il a des constats.
+     * le contrôle « OK », un contrôle non applicable est « na » même s'il a des constats. Un constat
+     * « non vérifiable » empêche de déclarer le contrôle « OK », mais ne cache pas une alerte.
      *
      * @param list<string>       $checkKeys
      * @param list<AuditFinding> $findings
@@ -62,6 +66,11 @@ final class HardeningScore
             };
             $current = $statuses[$finding->checkKey] ?? self::STATUS_OK;
             $statuses[$finding->checkKey] = self::RANK[$status] > self::RANK[$current] ? $status : $current;
+        }
+        foreach ($findings as $finding) {
+            if ($finding->unverifiable && $statuses[$finding->checkKey] === self::STATUS_OK) {
+                $statuses[$finding->checkKey] = self::STATUS_UNVERIFIABLE;
+            }
         }
         foreach ($notApplicable as $key) {
             if (isset($statuses[$key])) {
@@ -106,7 +115,7 @@ final class HardeningScore
     {
         $grouped = [];
         foreach ($statuses as $key => $status) {
-            if ($status === self::STATUS_NOT_APPLICABLE) {
+            if (!isset(self::FACTOR[$status])) {
                 continue;
             }
             $grouped[$domains[$key] ?? ''][$key] = $status;

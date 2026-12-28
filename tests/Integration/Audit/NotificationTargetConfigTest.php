@@ -115,7 +115,7 @@ final class NotificationTargetConfigTest extends TestCase
         $this->assertSame((string) count($keys), $data['##audit.total##']);
         $this->assertSame(
             count($keys),
-            (int) $data['##audit.ok##'] + (int) $data['##audit.warning##'] + (int) $data['##audit.critical##'],
+            (int) $data['##audit.ok##'] + (int) $data['##audit.warning##'] + (int) $data['##audit.critical##'] + (int) $data['##audit.unverifiable##'],
             'chaque contrôle compté une fois'
         );
         $this->assertSame((string) $expected['counts']['critical'], $data['##audit.critical##']);
