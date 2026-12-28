@@ -23,6 +23,8 @@ use GlpiPlugin\Configurationglpiauto\Audit\AuditReportCron;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\EndOfLifeCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\EndOfLife\EndOfLifeCache;
 use GlpiPlugin\Configurationglpiauto\Audit\EndOfLife\EndOfLifeMapping;
+use GlpiPlugin\Configurationglpiauto\Audit\Exposure\ExposureRules;
+use GlpiPlugin\Configurationglpiauto\Audit\Exposure\InstanceExposure;
 use GlpiPlugin\Configurationglpiauto\Audit\SoftwareVersions;
 use GlpiPlugin\Configurationglpiauto\Install\BackupPage;
 use GlpiPlugin\Configurationglpiauto\LoginGuard\LoginGuard;
@@ -97,7 +99,7 @@ final class ConfigSettings
     {
         return isset($post['save_park']) || isset($post['save_report'])
             || isset($post['save_eol']) || isset($post['suggest_eol']) || isset($post['import_eol'])
-            || isset($post['save_drift']) || isset($post['save_version_check'])
+            || isset($post['save_drift']) || isset($post['save_exposure']) || isset($post['save_version_check'])
             || isset($post['save_loginguard']) || isset($post['loginguard_unblock'])
             || isset($post['loginguard_unblock_all']) || isset($post['loginguard_purge'])
             || isset($post['save_environment'])
@@ -173,6 +175,19 @@ final class ConfigSettings
                 'audit_versions_gap'  => SoftwareVersions::threshold($post['audit_versions_gap'] ?? 3),
             ]);
             Session::addMessageAfterRedirect(__('Contrôles du parc enregistrés.', 'configurationglpiauto'));
+
+            return self::TAB_AUDIT;
+        }
+
+        // Issue #606 : requêtes vers l'adresse de GLPI et exceptions justifiées.
+        if (isset($post['save_exposure'])) {
+            $config->update([
+                'id'                        => $config->getID(),
+                'audit_exposure_http'       => empty($post['audit_exposure_http']) ? 0 : 1,
+                'audit_exposure_exceptions' => $post['audit_exposure_exceptions'] ?? [],
+            ]);
+            InstanceExposure::reset();
+            Session::addMessageAfterRedirect(__('Contrôle de l\'exposition enregistré.', 'configurationglpiauto'));
 
             return self::TAB_AUDIT;
         }
@@ -478,6 +493,14 @@ final class ConfigSettings
                 'ghost_days'    => (int) ($config->fields['audit_ghost_days'] ?? 30),
                 'warranty_days' => (int) ($config->fields['audit_warranty_days'] ?? 30),
                 'versions_gap'  => SoftwareVersions::threshold($config->fields['audit_versions_gap'] ?? 3),
+            ],
+            // Issue #606 : exposition de l'instance.
+            'exposure' => [
+                'http'       => !empty($config->fields['audit_exposure_http']),
+                'url'        => InstanceEnvironment::normalizeUrl($CFG_GLPI['url_base'] ?? ''),
+                'labels'     => InstanceExposure::exceptionLabels(),
+                'exceptions' => ExposureRules::exceptions($config->fields['audit_exposure_exceptions'] ?? ''),
+                'reason_max' => ExposureRules::REASON_MAX,
             ],
             'drift'    => [
                 'labels'  => \GlpiPlugin\Configurationglpiauto\Audit\BlueprintDrift::objectLabels(),

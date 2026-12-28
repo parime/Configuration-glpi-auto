@@ -57,6 +57,11 @@
           'warning': ['warning', __('À surveiller', 'configurationglpiauto')],
           'info': ['info', __('Information', 'configurationglpiauto')]
         }[finding.severity]|default(['info', __('Information', 'configurationglpiauto')]) %}
+        {# Issue #606 : ni conforme ni en échec, le contrôle n'a pas pu conclure. #}
+        {% if finding.unverifiable %}
+          {% set severityClass = 'alert-secondary' %}
+          {% set severityBadge = ['neutral', __('Non vérifiable', 'configurationglpiauto')] %}
+        {% endif %}
         <div class="alert {{ severityClass }} d-flex justify-content-between align-items-start gap-3">
           <div>
             <div class="text-muted small">
@@ -88,6 +93,7 @@
 </div>
 
 {% if drift is defined %}{% include '@configurationglpiauto/audit/_blueprint_drift.html.twig' %}{% endif %}
+{% if exposure is defined %}{% include '@configurationglpiauto/audit/_exposure.html.twig' %}{% endif %}
 {% if sessions is defined %}{% include '@configurationglpiauto/audit/_session_security.html.twig' %}{% endif %}
 
 {# Issue #495 : les délais des contrôles du parc, la fin de support et le rapport périodique se règlent

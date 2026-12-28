@@ -38,7 +38,7 @@ final class AuditReportTest extends TestCase
         ]);
 
         $this->assertSame(['a' => 'ok', 'b' => 'warning', 'c' => 'critical', 'd' => 'ok'], $report['statuses']);
-        $this->assertSame(['ok' => 2, 'warning' => 1, 'critical' => 1, 'total' => 4], $report['counts']);
+        $this->assertSame(['ok' => 2, 'warning' => 1, 'critical' => 1, 'unverifiable' => 0, 'total' => 4], $report['counts']);
     }
 
     public function testProblemsAreSortedCriticalFirstAndNeverCarryTheDescription(): void

@@ -43,6 +43,8 @@ final class AuditControlCatalog
         'software_versions'                => self::WEIGHT_SECURITY,
         'failed_logins'                    => self::WEIGHT_SECURITY,
         'antivirus'                        => self::WEIGHT_SECURITY,
+        'instance_exposure'                => self::WEIGHT_SECURITY,
+        'web_exposure'                     => self::WEIGHT_SECURITY,
         'notifications_disabled'           => self::WEIGHT_OPERATIONS,
         'default_admin_email'              => self::WEIGHT_OPERATIONS,
         'ghost_assets'                     => self::WEIGHT_OPERATIONS,
@@ -103,6 +105,8 @@ final class AuditControlCatalog
             'failed_logins'                    => __('Essais de connexion échoués', 'configurationglpiauto'),
             'non_production_instance'          => __('Instance hors production isolée', 'configurationglpiauto'),
             'antivirus'                        => __('Analyse antivirus des documents', 'configurationglpiauto'),
+            'instance_exposure'                => __('Exposition de l\'instance : réglages', 'configurationglpiauto'),
+            'web_exposure'                     => __('Exposition de l\'instance : dossiers servis par le web', 'configurationglpiauto'),
         ];
 
         return $labels[$key] ?? $key;
@@ -134,6 +138,10 @@ final class AuditControlCatalog
         if (!$sessionTracking) {
             $keys[] = 'session_security';
         }
+        // Issue #606 : requêtes vers la propre adresse de GLPI désactivées.
+        if (array_key_exists('audit_exposure_http', $configFields) && empty($configFields['audit_exposure_http'])) {
+            $keys[] = 'web_exposure';
+        }
         // Issue #581 : contrôles de l'instance hors production sans objet en production ; hors
         // production, des notifications désactivées sont l'état voulu, pas un défaut.
         if (array_key_exists('instance_environment', $configFields)) {
@@ -155,6 +163,7 @@ final class AuditControlCatalog
      *     domains: list<array{domain: string, score: int, controls: int, level: string}>,
      *     applicable: int,
      *     not_applicable: list<string>,
+     *     unverifiable: list<string>,
      *     findings: list<AuditFinding>
      * }
      */
@@ -173,6 +182,7 @@ final class AuditControlCatalog
         $statuses      = HardeningScore::statuses($keys, $findings, $notApplicable);
         $weights       = self::weights($keys);
         $score         = HardeningScore::score($statuses, $weights);
+        $unverifiable  = array_keys($statuses, HardeningScore::STATUS_UNVERIFIABLE, true);
 
         return [
             'score'          => $score,
@@ -182,8 +192,9 @@ final class AuditControlCatalog
                 static fn (array $d): array => $d + ['level' => HardeningScore::level($d['score'])],
                 HardeningScore::byDomain($statuses, $weights, $domains)
             ),
-            'applicable'     => count($keys) - count(array_intersect($notApplicable, $keys)),
+            'applicable'     => count($keys) - count(array_intersect($notApplicable, $keys)) - count($unverifiable),
             'not_applicable' => array_values(array_map(self::label(...), array_intersect($notApplicable, $keys))),
+            'unverifiable'   => array_map(self::label(...), $unverifiable),
             'findings'       => $findings,
         ];
     }

@@ -122,6 +122,7 @@ class NotificationTargetConfig extends NotificationTarget
         $severityLabels = [
             AuditReport::STATUS_CRITICAL => __('En échec', 'configurationglpiauto'),
             AuditReport::STATUS_WARNING  => __('En alerte', 'configurationglpiauto'),
+            AuditReport::STATUS_UNVERIFIABLE => __('Non vérifiable', 'configurationglpiauto'),
         ];
         $problems = [];
         foreach ($report['problems'] as $problem) {

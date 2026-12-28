@@ -32,14 +32,18 @@ final class AuditReport
     public const STATUS_WARNING  = 'warning';
     public const STATUS_CRITICAL = 'critical';
 
-    private const RANK = [self::STATUS_OK => 0, self::STATUS_WARNING => 1, self::STATUS_CRITICAL => 2];
+    /** Issue #606 : contrôle qui n'a pas pu conclure, compté ni OK ni en alerte. */
+    public const STATUS_UNVERIFIABLE = 'unverifiable';
+
+    /** « Non vérifiable » a le rang de « OK » : passer de l'un à l'autre n'est pas une évolution. */
+    private const RANK = [self::STATUS_OK => 0, self::STATUS_UNVERIFIABLE => 0, self::STATUS_WARNING => 1, self::STATUS_CRITICAL => 2];
 
     /**
      * @param list<string>       $checkKeys clé de chaque contrôle enregistré
      * @param list<AuditFinding> $findings  constats de l'exécution
      * @return array{
      *     statuses: array<string, string>,
-     *     counts: array{ok: int, warning: int, critical: int, total: int},
+     *     counts: array{ok: int, warning: int, critical: int, unverifiable: int, total: int},
      *     problems: list<array{severity: string, domain: string, title: string, recommendation: string}>
      * }
      */
@@ -49,9 +53,13 @@ final class AuditReport
         $problems = [];
 
         foreach ($findings as $finding) {
-            $status = $finding->severity === AuditFinding::SEVERITY_CRITICAL ? self::STATUS_CRITICAL : self::STATUS_WARNING;
+            $status = match (true) {
+                $finding->unverifiable                                   => self::STATUS_UNVERIFIABLE,
+                $finding->severity === AuditFinding::SEVERITY_CRITICAL => self::STATUS_CRITICAL,
+                default                                                  => self::STATUS_WARNING,
+            };
             $current = $statuses[$finding->checkKey] ?? self::STATUS_OK;
-            $statuses[$finding->checkKey] = self::RANK[$status] > self::RANK[$current] ? $status : $current;
+            $statuses[$finding->checkKey] = $current === self::STATUS_OK || self::RANK[$status] > self::RANK[$current] ? $status : $current;
 
             $problems[] = [
                 'severity'       => $status,
@@ -63,7 +71,7 @@ final class AuditReport
 
         usort($problems, static fn (array $a, array $b): int => self::RANK[$b['severity']] <=> self::RANK[$a['severity']]);
 
-        $counts = array_count_values($statuses) + [self::STATUS_OK => 0, self::STATUS_WARNING => 0, self::STATUS_CRITICAL => 0];
+        $counts = array_count_values($statuses) + [self::STATUS_OK => 0, self::STATUS_WARNING => 0, self::STATUS_CRITICAL => 0, self::STATUS_UNVERIFIABLE => 0];
 
         return [
             'statuses' => $statuses,
@@ -71,6 +79,7 @@ final class AuditReport
                 'ok'       => $counts[self::STATUS_OK],
                 'warning'  => $counts[self::STATUS_WARNING],
                 'critical' => $counts[self::STATUS_CRITICAL],
+                'unverifiable' => $counts[self::STATUS_UNVERIFIABLE],
                 'total'    => count($statuses),
             ],
             'problems' => $problems,
@@ -94,7 +103,7 @@ final class AuditReport
         $improved = [];
         foreach ($currentStatuses as $key => $status) {
             $before = self::RANK[$previousStatuses[$key] ?? self::STATUS_OK] ?? 0;
-            $now    = self::RANK[$status];
+            $now    = self::RANK[$status] ?? 0;
             if ($now > $before) {
                 $worsened[] = $key;
             } elseif ($now < $before) {

@@ -44,7 +44,10 @@ final class AuditFinding
         public readonly ?string $fixLabel = null,
         // Issue #323 : liens vers les éléments concernés (libellé => URL), affichés sous le constat.
         /** @var array<string, string> */
-        public readonly array $links = []
+        public readonly array $links = [],
+        // Issue #606 : le contrôle n'a pas pu conclure (délai, adresse injoignable) : ni conforme,
+        // ni en échec, et hors de la note.
+        public readonly bool $unverifiable = false
     ) {
     }
 }
