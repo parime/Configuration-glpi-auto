@@ -10636,6 +10636,19 @@ msgstr ""
 msgid "Sauvegarde %1$s : version %2$s, faite le %3$s (%4$s)."
 msgstr ""
 
+#: src/Console/AbstractBackupCommand.php:120
+#, php-format
+msgid "Copie des données prise avant la mise à jour vers la version %s."
+msgstr ""
+
+#: src/Console/BackupListCommand.php:50
+msgid "Version des données"
+msgstr ""
+
+#: src/Console/BackupListCommand.php:51
+msgid "Avant la mise à jour vers"
+msgstr ""
+
 #: src/Console/AbstractBackupCommand.php
 #, php-format
 msgid ""

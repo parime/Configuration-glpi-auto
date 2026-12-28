@@ -32,7 +32,8 @@ use ProfileRight;
  * ne crée que la table attendue) et ce qui serait remplacé, sans rien écrire. restore() refait la
  * même vérification, sauvegarde l'état actuel (« pre-restore »), puis remet les tables, les
  * réglages (par Config du cœur) et les droits (par ProfileRight). Données plus anciennes que le
- * code : le plugin repasse « à mettre à jour » et GLPI rejoue la migration.
+ * code : le plugin repasse « à mettre à jour » et GLPI rejoue la migration. La version des données
+ * enregistrée par le composant devient celle de la sauvegarde.
  */
 final class BackupRestore
 {
@@ -160,6 +161,14 @@ final class BackupRestore
             $DB->dropTable($table, true);
         }
         $this->restoreConfig($config);
+        // Version des données restaurées, pour la prochaine copie d'avant migration ; inconnue
+        // (ancienne copie d'avant migration) : retirée plutôt que laissée fausse.
+        $dataVersion = Backup::versions($plan['header'])['version'];
+        if ($dataVersion === '') {
+            $this->backup->forgetDataVersion();
+        } else {
+            $this->backup->recordDataVersion($dataVersion);
+        }
 
         if ($plan['state'] === Backup::STATE_UPDATE) {
             $plugin->update(['id' => $plugin->getID(), 'state' => Plugin::NOTUPDATED]);

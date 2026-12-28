@@ -9,6 +9,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Sauvegarde : version des données de la copie d'avant mise à jour** (#603). Reprise du modèle
+  (parime/glpi-plugin-template#46) : le cœur inscrivant la nouvelle version avant la migration, le
+  plugin garde lui-même la version des données (réglage `data_version` du contexte
+  `plugin:configurationglpiauto:backup`, écrit à la fin de l'installation et après une
+  restauration, retiré à la désinstallation). L'en-tête d'une copie `pre-update-<version>` porte la
+  version des données et, à part, la version cible ; `backup:list` affiche les deux colonnes
+  (« Version des données », « Avant la mise à jour vers ») et l'onglet « Sauvegardes » la version
+  des données ; une copie restaurée sur le code de ses données n'est plus marquée « à mettre à
+  jour ». La première copie prise en passant de la 1.45.0 à cette version a une version des données
+  inconnue (elle n'était pas encore enregistrée).
+
 ## [1.45.0] - 2026-12-27
 
 - Publiée dans le catalogue de la marketplace GLPI (`configurationglpiauto.xml`).

@@ -127,6 +127,7 @@ final class BackupFile
     public function abort(): void
     {
         @gzclose($this->handle);
+        // Fichier temporaire créé par create() (nom aléatoire), jamais un chemin reçu de l'utilisateur.
         @unlink($this->tmp); // nosemgrep: php.lang.security.unlink-use.unlink-use
     }
 
