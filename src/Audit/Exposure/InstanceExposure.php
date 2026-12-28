@@ -249,7 +249,7 @@ final class InstanceExposure
         }
 
         return [
-            'rows'         => array_values($rows),
+            'rows'         => $rows,
             'web_enabled'  => $state['web'] !== null,
             'url'          => $state['url'],
             'settings_url' => ConfigSettings::url(ConfigSettings::TAB_AUDIT) . '#cga-exposure-settings',
