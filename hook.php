@@ -29,8 +29,11 @@ function plugin_configurationglpiauto_install(): bool
 {
     // Copie des données avant migration (mise à jour seulement : rien à copier à la première
     // installation). Une copie déjà prise pour cette version, avant une migration en échec, est gardée.
+    // Son en-tête porte la version des données (enregistrée ci-dessous à la fin de l'installation)
+    // et la version cible.
+    $backup = Backup::forPlugin();
     try {
-        Backup::forPlugin()->beforeMigration();
+        $backup->beforeMigration();
     } catch (BackupException $e) {
         Session::addMessageAfterRedirect(htmlescape(sprintf(
             __(
@@ -44,8 +47,14 @@ function plugin_configurationglpiauto_install(): bool
     }
 
     $migration = new Migration(PLUGIN_CONFIGURATIONGLPIAUTO_VERSION);
+    if (!(new Installer())->install($migration)) {
+        return false;
+    }
 
-    return (new Installer())->install($migration);
+    // Données désormais dans la version du code : la prochaine copie d'avant migration la portera.
+    $backup->recordDataVersion();
+
+    return true;
 }
 
 function plugin_configurationglpiauto_uninstall(): bool
@@ -73,6 +82,7 @@ function plugin_configurationglpiauto_uninstall(): bool
         $backup->directory . '/' . $name,
     )), false, INFO);
 
+    $backup->forgetDataVersion();
     $migration = new Migration(PLUGIN_CONFIGURATIONGLPIAUTO_VERSION);
 
     return (new Installer())->uninstall($migration);

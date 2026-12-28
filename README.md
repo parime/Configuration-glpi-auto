@@ -262,8 +262,13 @@ php bin/console plugins:configurationglpiauto:backup:rollback [--apply]         
 - La simulation affiche, table par table, le nombre de lignes de la sauvegarde et le nombre de
   lignes actuelles qu'elles remplaceraient. Avec `--apply`, l'état remplacé est d'abord sauvegardé
   (`pre-restore-<date>-<heure>.jsonl.gz`).
-- Des données plus anciennes que le plugin installé (ou une copie d'avant mise à jour) repassent
-  le plugin **à mettre à jour** : lancez sa mise à jour (**Configuration > Plugins**) pour rejouer
+- `backup:list` (et l'onglet **Sauvegardes** de la page du plugin) affiche la **version des
+  données** de chaque sauvegarde et, pour une copie d'avant mise à jour, la version **vers
+  laquelle** la mise à jour allait (colonne « Avant la mise à jour vers »). Version des données
+  « Inconnu » : copie prise avant que le plugin ne l'enregistre (première mise à jour depuis la
+  1.45.0 ou une version antérieure).
+- Des données plus anciennes que le plugin installé (ou une copie d'avant mise à jour de version
+  inconnue) repassent le plugin **à mettre à jour** : lancez sa mise à jour (**Configuration > Plugins**) pour rejouer
   la migration, puis activez-le. Des données d'une version plus récente sont refusées.
 - Les fichiers sont signés avec la clé de chiffrement de GLPI (`config/glpicrypt.key`) : un fichier
   modifié, tronqué ou venu d'une autre instance de GLPI est refusé avant toute écriture. Pour
