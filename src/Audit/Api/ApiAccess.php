@@ -511,7 +511,7 @@ final class ApiAccess
             'value'       => $named['text'],
             'title'       => sprintf(_n('%d compte d\'administration a un jeton de flux distant', '%d comptes d\'administration ont un jeton de flux distant', $count, 'configurationglpiauto'), $count),
             'description' => sprintf(__('Comptes : %s.', 'configurationglpiauto'), $named['text']) . ' ' . __('GLPI crée ce jeton pour l\'export du planning (iCal). Il figure dans l\'adresse de l\'export : qui a cette adresse lit le planning.', 'configurationglpiauto'),
-            'advice'      => __('Si une adresse d\'export a été partagée, regénérez le jeton personnel depuis la fiche du compte.', 'configurationglpiauto'),
+            'advice'      => __('N\'exportez pas le planning depuis un compte d\'administration : utilisez un compte aux droits limités. GLPI n\'a pas d\'écran pour changer ce jeton.', 'configurationglpiauto'),
             'links'       => $named['links'],
         ]);
 
@@ -521,7 +521,7 @@ final class ApiAccess
             'value'       => $named['text'],
             'title'       => sprintf(_n('%d compte désactivé ou supprimé a encore un jeton', '%d comptes désactivés ou supprimés ont encore un jeton', $count, 'configurationglpiauto'), $count),
             'description' => sprintf(__('Comptes : %s.', 'configurationglpiauto'), $named['text']) . ' ' . __('GLPI refuse la connexion d\'un compte désactivé, mais le jeton fonctionnera de nouveau si le compte est réactivé.', 'configurationglpiauto'),
-            'advice'      => __('Supprimez définitivement les comptes qui ne reviendront pas ; pour les autres, regénérez le jeton avant toute réactivation.', 'configurationglpiauto'),
+            'advice'      => __('Supprimez définitivement les comptes qui ne reviendront pas ; pour les autres, regénérez le jeton d\'API avant toute réactivation.', 'configurationglpiauto'),
             'links'       => $named['links'],
         ]);
 
