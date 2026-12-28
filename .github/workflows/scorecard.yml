@@ -1,0 +1,66 @@
+# OpenSSF Scorecard (issue #62) : score des bonnes pratiques de sécurité du dépôt (protection des
+# branches, actions épinglées, permissions des jetons, revue de code, dépendances...), publié sur
+# api.scorecard.dev pour le badge du README et envoyé au code scanning de GitHub.
+#
+# Copie de référence : ce fichier se copie tel quel dans .github/workflows/scorecard.yml de chaque
+# dépôt (contrôlé par checks/check-quality-setup.py). Ce ne peut pas être un workflow réutilisable :
+# avec publish_results, l'API de Scorecard exige que le workflow soit dans le dépôt noté, sans env ni
+# defaults, sans permission d'écriture au niveau du workflow, et que le job ne contienne que des
+# étapes de la liste autorisée (checkout, upload-artifact, upload-sarif, scorecard-action,
+# harden-runner) : https://github.com/ossf/scorecard-action#workflow-restrictions
+#
+# Badge : [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parime/<dépôt>/badge)](https://scorecard.dev/viewer/?uri=github.com/parime/<dépôt>)
+name: OpenSSF Scorecard
+
+on:
+  # Contrôle Branch-Protection, mis à jour à chaque changement de règle (branche par défaut seule).
+  branch_protection_rule:
+  # Contrôle Maintained : mis à jour chaque semaine même sans push.
+  schedule:
+    - cron: '15 5 * * 1'
+  # main ou dev selon le dépôt : seule la branche par défaut est analysée (condition du job).
+  push:
+    branches: [main, dev]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  analysis:
+    name: Analyse OpenSSF Scorecard
+    runs-on: ubuntu-latest
+    if: ${{ github.event.repository.default_branch == github.ref_name }}
+    permissions:
+      # Résultats SARIF envoyés au code scanning de GitHub.
+      security-events: write
+      # Signature des résultats publiés sur api.scorecard.dev (badge).
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7 (SHA pinned)
+        with:
+          persist-credentials: false
+
+      - name: Analyse
+        uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0 (SHA pinned)
+        with:
+          results_file: results.sarif
+          results_format: sarif
+          publish_results: true
+
+      - name: Résultats en artefact
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2 (SHA pinned)
+        with:
+          name: scorecard-sarif
+          path: results.sarif
+          retention-days: 5
+
+      - name: Résultats dans le code scanning
+        if: ${{ always() }}
+        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3 (SHA pinned)
+        with:
+          sarif_file: results.sarif
