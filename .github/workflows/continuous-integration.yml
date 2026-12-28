@@ -34,7 +34,7 @@ jobs:
   # lourds ne tournent pas ; un job à matrice exigé sous son nom développé passe en vert sans rien
   # lancer. Push, nuit, lancement manuel, publication, tout autre fichier : tout tourne.
   changes:
-    uses: parime/glpi-plugin-security/.github/workflows/changes.yml@v1.15.6
+    uses: parime/glpi-plugin-security/.github/workflows/changes.yml@v1.17.0
 
   generate-ci-matrix:
     name: "Generate CI matrix"
@@ -266,17 +266,12 @@ jobs:
         run: |
           composer install --prefer-dist --no-progress --no-interaction
 
+      # Couverture affichée dans le journal seulement : la couverture globale (unitaires et
+      # intégration) est envoyée à SonarQube Cloud et contrôlée par le cliquet du job sonar
+      # (glpi-plugin-security, issue #62). Codecov est abandonné (aucun compte ouvert).
       - name: "Run unit tests with coverage"
         run: |
-          vendor/bin/phpunit -c phpunit.xml.dist --coverage-text --coverage-clover=coverage.xml
-
-      - name: "Upload coverage to Codecov"
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7 (SHA pinned, cf. Semgrep github-actions-mutable-action-tag)
-        with:
-          files: ./coverage.xml
-          flags: unittests
-          name: codecov-umbrella
-          fail_ci_if_error: false
+          vendor/bin/phpunit -c phpunit.xml.dist --coverage-text
 
   semgrep:
     name: "Semgrep SAST"
@@ -613,7 +608,7 @@ jobs:
     needs: glpi12
     if: ${{ !cancelled() && github.event_name != 'schedule' && !startsWith(github.ref, 'refs/tags/') }}
     # Commit de fusion de parime/glpi-plugin-security#63 sur main.
-    uses: parime/glpi-plugin-security/.github/workflows/sonar.yml@v1.15.6
+    uses: parime/glpi-plugin-security/.github/workflows/sonar.yml@v1.17.0
     secrets:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
     with:

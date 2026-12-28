@@ -9,6 +9,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- **Contrôles de sécurité communs v1.17.0** (depuis v1.16.1, parime/glpi-plugin-security#62) :
+  cliquet de couverture des tests (la couverture globale, tests unitaires et d'intégration, ne peut
+  plus passer de plus de 0,5 point sous le seuil `.github/coverage-baseline.txt`, qui ne fait que
+  monter), OpenSSF Scorecard (`.github/workflows/scorecard.yml`), rapport qualité joint à chaque
+  version publiée (couverture, notes SonarQube Cloud, PHPStan, tests, Scorecard, contrôles du
+  commit), badges OpenSSF Scorecard et niveau PHPStan dans les README. Envoi de la couverture à
+  Codecov retiré (aucun compte, SonarQube Cloud la reçoit déjà).
+- **Contrôles de sécurité communs v1.16.1** (depuis v1.15.6) : règle Semgrep bloquante contre un
+  secret déchiffré par `GLPIKey::decrypt()` écrit dans un fichier ou un journal, essai CSRF de la
+  matrice d'accès commune valable sous GLPI 12 (en-têtes `Origin` et `Sec-Fetch-Site`
+  d'un autre site), téléchargement d'axe-core fiable pour le parcours des pages (registre npm,
+  jsDelivr puis unpkg, empreinte vérifiée).
+
 ### Changed
 
 - **Sauvegarde : version des données de la copie d'avant mise à jour** (#603). Reprise du modèle
@@ -23,10 +38,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   inconnue (elle n'était pas encore enregistrée).
 
 ## [1.45.0] - 2026-12-27
-
-- Publiée dans le catalogue de la marketplace GLPI (`configurationglpiauto.xml`).
-
-## [1.44.0] - 2026-12-27
 
 - Publiée dans le catalogue de la marketplace GLPI (`configurationglpiauto.xml`).
 
@@ -49,6 +60,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   motif, version, taille et contrôle d'intégrité (liste réservée au droit de modifier la
   configuration de GLPI depuis l'entité racine), commandes et procédure SQL documentée dans le
   README si le plugin ne s'active plus après une mise à jour ratée.
+
+## [1.44.0] - 2026-12-27
+
+- Publiée dans le catalogue de la marketplace GLPI (`configurationglpiauto.xml`).
+
+### Added
+
 - **Importer des référentiels depuis un tableau** (#583). Nouvel onglet « Référentiels » (et lien
   depuis l'étape « Structure des entités » de l'assistant) : entités et sous-entités, lieux (adresse,
   coordonnées), groupes, catégories de tickets, catégories de la base de connaissances et fabricants,
