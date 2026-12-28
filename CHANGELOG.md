@@ -28,10 +28,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Publiée dans le catalogue de la marketplace GLPI (`configurationglpiauto.xml`).
 
-## [1.44.0] - 2026-12-27
-
-- Publiée dans le catalogue de la marketplace GLPI (`configurationglpiauto.xml`).
-
 ### Added
 
 - **Sauvegarde des données du plugin avant désinstallation et avant mise à jour, avec
@@ -51,6 +47,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   motif, version, taille et contrôle d'intégrité (liste réservée au droit de modifier la
   configuration de GLPI depuis l'entité racine), commandes et procédure SQL documentée dans le
   README si le plugin ne s'active plus après une mise à jour ratée.
+
+## [1.44.0] - 2026-12-27
+
+- Publiée dans le catalogue de la marketplace GLPI (`configurationglpiauto.xml`).
+
+### Added
+
 - **Importer des référentiels depuis un tableau** (#583). Nouvel onglet « Référentiels » (et lien
   depuis l'étape « Structure des entités » de l'assistant) : entités et sous-entités, lieux (adresse,
   coordonnées), groupes, catégories de tickets, catégories de la base de connaissances et fabricants,
