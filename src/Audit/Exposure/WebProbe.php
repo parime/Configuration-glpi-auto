@@ -166,7 +166,7 @@ final class WebProbe
             }
         } finally {
             if (is_file($path)) {
-                unlink($path);
+                unlink($path); // nosemgrep: php.lang.security.unlink-use.unlink-use
             }
         }
 

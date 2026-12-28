@@ -32,8 +32,8 @@ jobs:
       id-token: write
       attestations: write
     steps:
-      # Images tirées avant usage, avec miroir et relances (glpi-plugin-security v1.18.1).
-      - uses: parime/glpi-plugin-security/.github/actions/docker-pull@430103e960a730fc9789a14b657152947f2ce027 # v1.18.1
+      # Images tirées avant usage, avec miroir et relances (glpi-plugin-security v1.18.2).
+      - uses: parime/glpi-plugin-security/.github/actions/docker-pull@ecb2828d6b4c98a8ade1ae8389487914593dd4e6 # v1.18.2
         with:
           images: mariadb:11 ${{ env.GLPI_IMAGE }}
 
@@ -230,4 +230,4 @@ jobs:
       contents: write
       actions: read
       checks: read
-    uses: parime/glpi-plugin-security/.github/workflows/quality-report.yml@v1.18.1
+    uses: parime/glpi-plugin-security/.github/workflows/quality-report.yml@v1.18.2
