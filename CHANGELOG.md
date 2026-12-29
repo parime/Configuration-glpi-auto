@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.47.0] - 2026-12-29
+
 ### Added
 
 - **Audit : exposition de l'instance** (#606). Deux nouveaux contrôles en lecture seule, avec une
