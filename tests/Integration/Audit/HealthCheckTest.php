@@ -91,9 +91,12 @@ final class HealthCheckTest extends TestCase
         $DB->delete(QueuedNotification::getTable(), ['recipient' => self::WITNESS]);
         $DB->delete(CronTaskLog::getTable(), ['content' => self::WITNESS]);
         $this->setQueueMode($this->realQueue, 'mailing');
+        // Une seule transaction : sinon une écriture sur le disque par action remise.
+        $DB->beginTransaction();
         foreach ($this->tasks as $row) {
             $DB->update(CronTask::getTable(), array_diff_key($row, ['id' => 0]), ['id' => $row['id']]);
         }
+        $DB->commit();
         $DB->update(Config::getTable(), $this->settings, ['id' => Config::getConfig()->getID()]);
         \Config::setConfigurationValues('core', $this->core);
     }
