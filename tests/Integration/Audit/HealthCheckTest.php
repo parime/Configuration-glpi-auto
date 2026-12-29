@@ -69,7 +69,7 @@ final class HealthCheckTest extends TestCase
 
         $this->core = \Config::getConfigurationValues('core', self::CORE_KEYS);
         $this->settings = array_intersect_key(Config::getConfig()->fields, array_flip(self::SETTINGS));
-        $this->tasks = array_values(iterator_to_array($DB->request(['FROM' => CronTask::getTable()]), false));
+        $this->tasks = iterator_to_array($DB->request(['FROM' => CronTask::getTable()]), false);
         foreach ($DB->request(['SELECT' => ['id'], 'FROM' => QueuedNotification::getTable(), 'WHERE' => ['mode' => 'mailing']]) as $row) {
             $this->realQueue[] = (int) $row['id'];
         }
