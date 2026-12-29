@@ -89,9 +89,15 @@ final class HealthRules
         return is_numeric($value) ? max(0, min($max, (int) $value)) : $default;
     }
 
+    /**
+     * Clé d'une action. L'action des OLA a changé de classe dans GLPI 12 (Item_Ola) : elle garde la clé
+     * de GLPI 11, pour que la liste choisie reste valable après une mise à jour de GLPI.
+     */
     public static function taskKey(string $itemtype, string $name): string
     {
-        return $itemtype . '::' . $name;
+        $key = $itemtype . '::' . $name;
+
+        return $key === 'Item_Ola::olaticket' ? 'OlaLevel_Ticket::olaticket' : $key;
     }
 
     /**

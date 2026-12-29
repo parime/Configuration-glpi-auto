@@ -167,8 +167,12 @@ final class HealthCheckTest extends TestCase
 
     public function testDefaultEssentialTasksExistInThisGlpi(): void
     {
+        $keys = array_map(
+            static fn (array $task): string => HealthRules::taskKey((string) $task['itemtype'], (string) $task['name']),
+            $this->tasks
+        );
         foreach (HealthRules::DEFAULT_ESSENTIAL as $key) {
-            $this->taskId(...explode('::', $key));
+            $this->assertContains($key, $keys, $key);
         }
     }
 

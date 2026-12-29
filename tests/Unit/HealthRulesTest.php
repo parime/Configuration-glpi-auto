@@ -69,6 +69,13 @@ final class HealthRulesTest extends TestCase
         $this->assertSame(10, HealthRules::bounded('999', 3, 10));
     }
 
+    public function testTheOlaTaskKeepsItsKeyInGlpi12(): void
+    {
+        $this->assertSame('CronTask::session', HealthRules::taskKey('CronTask', 'session'));
+        $this->assertContains(HealthRules::taskKey('OlaLevel_Ticket', 'olaticket'), HealthRules::DEFAULT_ESSENTIAL);
+        $this->assertContains(HealthRules::taskKey('Item_Ola', 'olaticket'), HealthRules::DEFAULT_ESSENTIAL);
+    }
+
     public function testEssentialListDefaultsAndCanBeEmptied(): void
     {
         $this->assertSame(HealthRules::DEFAULT_ESSENTIAL, HealthRules::essential(null));
