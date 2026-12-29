@@ -11,6 +11,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Audit : santé des actions automatiques et de la file des notifications** (#605). Deux nouveaux
+  contrôles (poids exploitation) et une section dans la page d'audit. Actions automatiques
+  indispensables (liste réglable) désactivées, jamais lancées, en retard au-delà de N fois leur
+  fréquence (plage horaire et mode GLPI ou CLI compris) ou en mode GLPI ; actions « en cours » depuis
+  plus de N heures ; échecs des 7 derniers jours. File des notifications : volume en attente, plus
+  ancien message, envois abandonnés sur 7 jours ; elle est seulement comptée et datée, aucun
+  destinataire ni contenu n'est lu. Une action indispensable désactivée peut être réactivée, après
+  confirmation et avec le droit de modifier la configuration. Seuils, liste et exceptions justifiées
+  dans l'onglet « Audit » des réglages.
 - **Audit : accès par API** (#612). Nouveau contrôle en lecture seule (poids sécurité) et section
   « Accès par API » dans la page d'audit : clients de l'API REST historique ouverts à toutes les
   adresses IPv4 ou IPv6 ou sans jeton d'application, connexion à l'API par mot de passe, API activée

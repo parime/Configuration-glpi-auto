@@ -278,6 +278,15 @@ sur « Historique » dans sa fiche ; sinon l'audit indique « Non vérifiable »
 qu'un client n'a jamais servi, un bouton permet de le désactiver, après confirmation. Le délai (90 jours
 par défaut) se change dans l'onglet « Audit » des réglages du plugin.
 
+**Actions automatiques et notifications** : la page d'audit vérifie que GLPI fait bien ce qu'il doit
+faire tout seul. Actions jugées indispensables (envoi et collecte des courriels, escalades, clôture,
+purge) désactivées, jamais lancées, en retard ou lancées en mode « GLPI » (donc seulement quand
+quelqu'un navigue) ; action bloquée « en cours » ; échecs des 7 derniers jours ; notifications en
+attente trop nombreuses, trop anciennes ou abandonnées. La file est seulement comptée et datée : aucun
+destinataire ni message n'est lu. Une action indispensable désactivée peut être réactivée après
+confirmation. La liste des actions indispensables, les seuils et les exceptions justifiées se règlent
+dans l'onglet « Audit » des réglages du plugin.
+
 ![Étape 14 : Réglages généraux GLPI](screenshots/14-reglages-generaux.png)
 
 ### Étape 15 : Général & Outils
@@ -671,6 +680,14 @@ never read or shown, only the name of the account or client. GLPI does not recor
 client: to know it, set "Log connections" to "Historical" on its form; otherwise the audit says "Cannot
 be verified". If the history proves that a client was never used, a button disables it, after
 confirmation. The delay (90 days by default) is set in the "Audit" tab of the plugin settings.
+
+**Automatic actions and notifications**: the audit page checks that GLPI really does what it must do on
+its own. Actions considered essential (sending and collecting e-mails, escalations, closing, purge) that
+are disabled, never run, late or run in "GLPI" mode (so only when someone browses); an action stuck
+"running"; failures of the last 7 days; pending notifications that are too many, too old or given up.
+The queue is only counted and dated: no recipient or message is read. A disabled essential action can be
+re-enabled after confirmation. The list of essential actions, the thresholds and the justified exceptions
+are set in the "Audit" tab of the plugin settings.
 
 ![Étape 14 : Réglages généraux GLPI](screenshots/14-reglages-generaux.png)
 

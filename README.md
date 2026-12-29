@@ -121,7 +121,7 @@ Toutes les autres captures d'écran (les 20 étapes en détail) sont dans le [tu
   categories, commentaires et pieces jointes, reimport sans doublon par identifiant d'origine
 - Note de durcissement en %, historique et comparaison de deux audits, fin de support du materiel et
   des systemes, sessions actives et re-authentification, exposition de l'instance (HTTPS, cookies,
-  dossiers files/ et config/, mode debogage), acces par API (clients, jetons, OAuth)
+  dossiers files/ et config/, mode debogage), acces par API (clients, jetons, OAuth), sante des actions automatiques et de la file des notifications
 - Configuration exportee en Blueprint JSON et reappliquee sur une autre instance, depuis la page
   « Profils et Blueprints » ou en ligne de commande (`bin/console`), ecarts au Blueprint signales,
   historique des configurations appliquees avec restauration
