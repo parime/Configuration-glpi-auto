@@ -20,6 +20,7 @@ namespace GlpiPlugin\Configurationglpiauto\Audit;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\AntivirusCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\ApiAccessCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\BlueprintDriftCheck;
+use GlpiPlugin\Configurationglpiauto\Audit\Checks\CronHealthCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\DefaultAdminEmailCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\DefaultCredentialsCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\DictionaryRulesCheck;
@@ -39,6 +40,7 @@ use GlpiPlugin\Configurationglpiauto\Audit\Checks\NonProductionInstanceCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\NoSlaConfiguredCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\NoStatesConfiguredCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\NoTicketCategoriesCheck;
+use GlpiPlugin\Configurationglpiauto\Audit\Checks\NotificationQueueCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\NotificationsDisabledCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\PrivilegedAccountsReviewCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\PrivilegedAccountsWithout2faCheck;
@@ -106,6 +108,9 @@ final class AuditService
             WebExposureCheck::class,
             // Issue #612 : accès par API (clients, jetons des comptes d'administration, clients OAuth).
             ApiAccessCheck::class,
+            // Issue #605 : actions automatiques et file des notifications.
+            CronHealthCheck::class,
+            NotificationQueueCheck::class,
         ];
     }
 

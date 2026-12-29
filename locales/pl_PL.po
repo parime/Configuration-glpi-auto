@@ -10675,3 +10675,224 @@ msgid_plural "%1$d clients OAuth sans connexion depuis plus de %2$d jours"
 msgstr[0] "%1$d klient OAuth bez połączenia od ponad %2$d dni"
 msgstr[1] "%1$d klienci OAuth bez połączenia od ponad %2$d dni"
 msgstr[2] "%1$d klientów OAuth bez połączenia od ponad %2$d dni"
+
+msgid "Actions automatiques et notifications"
+msgstr "Zadania automatyczne i powiadomienia"
+
+msgid "Ce que GLPI doit faire tout seul : envoyer les courriels, relever les boîtes, relancer et escalader, purger. L'audit compte et date les notifications en attente, sans lire ni afficher leurs destinataires ou leur contenu."
+msgstr "To, co GLPI musi robić samo: wysyłać wiadomości e-mail, pobierać pocztę ze skrzynek, przypominać i eskalować, czyścić. Audyt liczy i datuje oczekujące powiadomienia, bez odczytywania i pokazywania ich odbiorców ani treści."
+
+msgid "Actions indispensables désactivées"
+msgstr "Wyłączone niezbędne zadania"
+
+msgid "Réactiver une action la remet à l'état « Planifiée » ; vous pouvez la désactiver de nouveau sur sa fiche."
+msgstr "Ponowne włączenie zadania przywraca mu stan „Zaplanowane”; można je znów wyłączyć w jego formularzu."
+
+msgid "Réactiver cette action automatique ?"
+msgstr "Włączyć ponownie to zadanie automatyczne?"
+
+#, php-format
+msgid "Réactiver l'action automatique %s"
+msgstr "Włącz ponownie zadanie automatyczne %s"
+
+msgid "Réactiver"
+msgstr "Włącz ponownie"
+
+msgid "Action en retard au-delà de (fois sa fréquence)"
+msgstr "Zadanie spóźnione po (krotność częstotliwości)"
+
+msgid "Action bloquée « en cours » depuis plus de (heures)"
+msgstr "Zadanie zablokowane w stanie „w trakcie” dłużej niż (godziny)"
+
+msgid "Notifications en attente, au plus"
+msgstr "Oczekujące powiadomienia, najwyżej"
+
+msgid "Notification en attente depuis plus de (heures)"
+msgstr "Powiadomienie oczekuje dłużej niż (godziny)"
+
+msgid "Mettre 0 pour ne pas faire un contrôle. Une action en mode GLPI, lancée par les visites, a au moins 24 heures de marge ; en mode CLI, au moins une heure."
+msgstr "Ustaw 0, aby pominąć kontrolę. Zadanie w trybie GLPI, uruchamiane przez odwiedziny, ma co najmniej 24 godziny zapasu; w trybie CLI co najmniej godzinę."
+
+msgid "Actions jugées indispensables"
+msgstr "Zadania uznane za niezbędne"
+
+msgid "Seules ces actions sont signalées si elles sont désactivées, jamais lancées, en retard ou en mode GLPI. La collecte, l'escalade et l'envoi ne comptent que s'il y a un collecteur actif, des niveaux d'escalade ou les notifications par e-mail."
+msgstr "Tylko te zadania są zgłaszane, gdy są wyłączone, nigdy nieuruchomione, spóźnione lub w trybie GLPI. Pobieranie poczty, eskalacja i wysyłka liczą się tylko, gdy istnieje aktywny kolektor, poziomy eskalacji lub powiadomienia e-mail."
+
+msgid "Si un écart est voulu, écrivez pourquoi : il reste affiché avec cette justification, comme simple information, et ne baisse plus la note. Laissez vide sinon."
+msgstr "Jeśli odstępstwo jest zamierzone, napisz dlaczego: pozostanie wyświetlane z tym uzasadnieniem jako zwykła informacja i nie obniży już oceny. W przeciwnym razie zostaw puste."
+
+msgid "Action automatique réactivée."
+msgstr "Zadanie automatyczne zostało ponownie włączone."
+
+msgid "Cette action automatique n'a pas été réactivée : elle n'est plus désactivée ou n'est pas indispensable."
+msgstr "To zadanie automatyczne nie zostało włączone: nie jest już wyłączone albo nie jest niezbędne."
+
+msgid "File des notifications"
+msgstr "Kolejka powiadomień"
+
+#, php-format
+msgid "%1$s, dernière exécution le %2$s"
+msgstr "%1$s, ostatnie uruchomienie %2$s"
+
+#, php-format
+msgid "Actions : %s."
+msgstr "Zadania: %s."
+
+msgid "Vérifiez que le cron du serveur lance « front/cron.php » ou « bin/console task:run » chaque minute, puis lisez l'historique de l'action."
+msgstr "Sprawdź, czy cron serwera uruchamia co minutę „front/cron.php” lub „bin/console task:run”, a następnie przeczytaj historię zadania."
+
+#, php-format
+msgid "%d action automatique indispensable est désactivée"
+msgid_plural "%d actions automatiques indispensables sont désactivées"
+msgstr[0] "%d niezbędne zadanie automatyczne jest wyłączone"
+msgstr[1] "%d niezbędne zadania automatyczne są wyłączone"
+msgstr[2] "%d niezbędnych zadań automatycznych jest wyłączonych"
+
+msgid "Ce qu'elles font (envoi, collecte, escalade, clôture, purge) n'a plus lieu."
+msgstr "To, co robią (wysyłka, pobieranie, eskalacja, zamykanie, czyszczenie), już się nie dzieje."
+
+msgid "Réactivez-les, ou retirez-les de la liste des actions indispensables dans les réglages du plugin si l'arrêt est voulu."
+msgstr "Włącz je ponownie albo, jeśli zatrzymanie jest zamierzone, usuń je z listy niezbędnych zadań w ustawieniach wtyczki."
+
+#, php-format
+msgid "%d action automatique indispensable n'a jamais été lancée"
+msgid_plural "%d actions automatiques indispensables n'ont jamais été lancées"
+msgstr[0] "%d niezbędne zadanie automatyczne nigdy nie zostało uruchomione"
+msgstr[1] "%d niezbędne zadania automatyczne nigdy nie zostały uruchomione"
+msgstr[2] "%d niezbędnych zadań automatycznych nigdy nie zostało uruchomionych"
+
+msgid "Elles sont planifiées, mais rien ne les a encore exécutées."
+msgstr "Są zaplanowane, ale nic ich jeszcze nie uruchomiło."
+
+#, php-format
+msgid "%d action automatique indispensable est en retard"
+msgid_plural "%d actions automatiques indispensables sont en retard"
+msgstr[0] "%d niezbędne zadanie automatyczne jest spóźnione"
+msgstr[1] "%d niezbędne zadania automatyczne są spóźnione"
+msgstr[2] "%d niezbędnych zadań automatycznych jest spóźnionych"
+
+#, php-format
+msgid "Retard de plus de %d fois leur fréquence, plage horaire et mode de lancement compris."
+msgstr "Spóźnienie ponad %d-krotność częstotliwości, z uwzględnieniem okna godzinowego i trybu uruchamiania."
+
+#, php-format
+msgid "%1$d action automatique est « en cours » depuis plus de %2$d h"
+msgid_plural "%1$d actions automatiques sont « en cours » depuis plus de %2$d h"
+msgstr[0] "%1$d zadanie automatyczne jest „w trakcie” od ponad %2$d godz."
+msgstr[1] "%1$d zadania automatyczne są „w trakcie” od ponad %2$d godz."
+msgstr[2] "%1$d zadań automatycznych jest „w trakcie” od ponad %2$d godz."
+
+msgid "Une exécution s'est sans doute arrêtée sans prévenir : l'action ne sera plus lancée."
+msgstr "Uruchomienie prawdopodobnie przerwało się bez ostrzeżenia: zadanie nie będzie już uruchamiane."
+
+msgid "Sur la fiche de l'action, remettez-la à l'état « Planifiée », puis cherchez la cause dans les journaux du serveur."
+msgstr "W formularzu zadania przywróć stan „Zaplanowane”, a potem poszukaj przyczyny w dziennikach serwera."
+
+#, php-format
+msgid "%d action automatique est en échec"
+msgid_plural "%d actions automatiques sont en échec"
+msgstr[0] "%d zadanie automatyczne kończy się błędem"
+msgstr[1] "%d zadania automatyczne kończą się błędem"
+msgstr[2] "%d zadań automatycznych kończy się błędem"
+
+#, php-format
+msgid "Erreur dans les %d derniers jours, ou action que GLPI ne relance plus."
+msgstr "Błąd w ciągu ostatnich %d dni lub zadanie, którego GLPI już nie uruchamia."
+
+msgid "Ouvrez l'historique de l'action et le journal « php-errors » du serveur ; une fois la cause réglée, remettez l'action à l'état « Planifiée » si besoin."
+msgstr "Otwórz historię zadania i dziennik „php-errors” na serwerze; po usunięciu przyczyny w razie potrzeby przywróć stan „Zaplanowane”."
+
+#, php-format
+msgid "%d action indispensable dépend des visites dans GLPI (mode GLPI)"
+msgid_plural "%d actions indispensables dépendent des visites dans GLPI (mode GLPI)"
+msgstr[0] "%d niezbędne zadanie zależy od odwiedzin w GLPI (tryb GLPI)"
+msgstr[1] "%d niezbędne zadania zależą od odwiedzin w GLPI (tryb GLPI)"
+msgstr[2] "%d niezbędnych zadań zależy od odwiedzin w GLPI (tryb GLPI)"
+
+msgid "Sans visiteur, elle n'est pas lancée : la nuit et le week-end, les envois et les escalades attendent."
+msgstr "Bez odwiedzających nie jest uruchamiane: w nocy i w weekendy wysyłka i eskalacje czekają."
+
+msgid "Configurez le cron du serveur (voir la documentation de GLPI), puis passez le mode d'exécution de ces actions à « CLI » sur leur fiche."
+msgstr "Skonfiguruj cron serwera (patrz dokumentacja GLPI), a następnie ustaw tryb uruchamiania tych zadań na „CLI” w ich formularzach."
+
+msgid "Actions indispensables activées"
+msgstr "Niezbędne zadania włączone"
+
+msgid "Actions indispensables déjà lancées"
+msgstr "Niezbędne zadania już uruchomione"
+
+msgid "Actions indispensables à l'heure"
+msgstr "Niezbędne zadania na czas"
+
+msgid "Aucune action bloquée en cours"
+msgstr "Żadne zadanie nie utknęło"
+
+msgid "Aucune action en échec"
+msgstr "Żadne zadanie nie kończy się błędem"
+
+msgid "Actions indispensables lancées par le serveur (mode CLI)"
+msgstr "Niezbędne zadania uruchamiane przez serwer (tryb CLI)"
+
+msgid "Volume des notifications en attente"
+msgstr "Liczba oczekujących powiadomień"
+
+msgid "Ancienneté des notifications en attente"
+msgstr "Wiek oczekujących powiadomień"
+
+msgid "Envois abandonnés"
+msgstr "Porzucone wysyłki"
+
+msgid "Notifications par e-mail désactivées"
+msgstr "Powiadomienia e-mail wyłączone"
+
+msgid "Vérifiez l'action automatique « queuednotification » et l'envoi d'un courriel de test dans Configuration > Notifications."
+msgstr "Sprawdź zadanie automatyczne „queuednotification” i wyślij testową wiadomość w Ustawienia > Powiadomienia."
+
+#, php-format
+msgid "%1$d en attente, dont %2$d en nouvel essai"
+msgstr "%1$d oczekuje, w tym %2$d ponawianych"
+
+#, php-format
+msgid "La file des notifications s'accumule : %d en attente"
+msgstr "Kolejka powiadomień rośnie: %d oczekujących"
+
+#, php-format
+msgid "Seuil réglé : %d. %s."
+msgstr "Ustawiony próg: %d. %s."
+
+#, php-format
+msgid "La plus ancienne date du %s"
+msgstr "Najstarsze pochodzi z %s"
+
+#, php-format
+msgid "Des notifications attendent depuis plus de %d h"
+msgstr "Powiadomienia czekają od ponad %d godz."
+
+#, php-format
+msgid "%1$d sur les %2$d derniers jours"
+msgstr "%1$d w ciągu ostatnich %2$d dni"
+
+#, php-format
+msgid "%1$d notification abandonnée sur les %2$d derniers jours"
+msgid_plural "%1$d notifications abandonnées sur les %2$d derniers jours"
+msgstr[0] "%1$d porzucone powiadomienie w ciągu ostatnich %2$d dni"
+msgstr[1] "%1$d porzucone powiadomienia w ciągu ostatnich %2$d dni"
+msgstr[2] "%1$d porzuconych powiadomień w ciągu ostatnich %2$d dni"
+
+msgid "GLPI a renoncé à les envoyer après tous ses essais : leurs destinataires n'ont rien reçu."
+msgstr "GLPI zrezygnowało z ich wysłania po wszystkich próbach: odbiorcy nic nie otrzymali."
+
+msgid "Cherchez la cause dans le journal « mail-error » du serveur et vérifiez les réglages d'envoi dans Configuration > Notifications."
+msgstr "Poszukaj przyczyny w dzienniku „mail-error” serwera i sprawdź ustawienia wysyłki w Ustawienia > Powiadomienia."
+
+#, php-format
+msgid "GLPI purge la file après %d jours : les envois abandonnés plus anciens ne sont plus comptés."
+msgstr "GLPI czyści kolejkę po %d dniach: starsze porzucone wysyłki nie są już liczone."
+
+#, php-format
+msgid "Sur la fiche de l'action automatique « queuednotificationclean », gardez les courriels au moins %d jours."
+msgstr "W formularzu zadania automatycznego „queuednotificationclean” przechowuj wiadomości co najmniej %d dni."
+
+msgid "Contrôle de la santé de GLPI enregistré."
+msgstr "Zapisano ustawienia kontroli stanu GLPI."

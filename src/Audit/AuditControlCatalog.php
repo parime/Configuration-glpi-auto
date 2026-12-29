@@ -17,6 +17,7 @@
 
 namespace GlpiPlugin\Configurationglpiauto\Audit;
 
+use GlpiPlugin\Configurationglpiauto\Audit\Health\QueueHealth;
 use GlpiPlugin\Configurationglpiauto\Config;
 use GlpiPlugin\Configurationglpiauto\InstanceEnvironment;
 
@@ -46,6 +47,8 @@ final class AuditControlCatalog
         'instance_exposure'                => self::WEIGHT_SECURITY,
         'web_exposure'                     => self::WEIGHT_SECURITY,
         'api_access'                       => self::WEIGHT_SECURITY,
+        'cron_health'                      => self::WEIGHT_OPERATIONS,
+        'notification_queue'               => self::WEIGHT_OPERATIONS,
         'notifications_disabled'           => self::WEIGHT_OPERATIONS,
         'default_admin_email'              => self::WEIGHT_OPERATIONS,
         'ghost_assets'                     => self::WEIGHT_OPERATIONS,
@@ -109,6 +112,8 @@ final class AuditControlCatalog
             'instance_exposure'                => __('Exposition de l\'instance : réglages', 'configurationglpiauto'),
             'web_exposure'                     => __('Exposition de l\'instance : dossiers servis par le web', 'configurationglpiauto'),
             'api_access'                       => __('Accès par API', 'configurationglpiauto'),
+            'cron_health'                      => __('Actions automatiques', 'configurationglpiauto'),
+            'notification_queue'               => __('File des notifications', 'configurationglpiauto'),
         ];
 
         return $labels[$key] ?? $key;
@@ -181,6 +186,10 @@ final class AuditControlCatalog
 
         $findings      = AuditService::runAll();
         $notApplicable = self::notApplicable(Config::getConfig()->fields, SessionSecurity::isAvailable());
+        // Issue #605 : sans envoi par e-mail, la file des notifications n'a pas à se vider.
+        if (!QueueHealth::isActive()) {
+            $notApplicable[] = 'notification_queue';
+        }
         $statuses      = HardeningScore::statuses($keys, $findings, $notApplicable);
         $weights       = self::weights($keys);
         $score         = HardeningScore::score($statuses, $weights);

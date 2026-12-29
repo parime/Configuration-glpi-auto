@@ -25,6 +25,8 @@ use GlpiPlugin\Configurationglpiauto\Audit\Checks\EndOfLifeCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\EndOfLife\EndOfLifeCache;
 use GlpiPlugin\Configurationglpiauto\Audit\EndOfLife\EndOfLifeClient;
 use GlpiPlugin\Configurationglpiauto\Audit\EndOfLife\EndOfLifeMapping;
+use GlpiPlugin\Configurationglpiauto\Audit\Health\CronHealth;
+use GlpiPlugin\Configurationglpiauto\Audit\Health\HealthReport;
 use GlpiPlugin\Configurationglpiauto\Config;
 use GlpiPlugin\Configurationglpiauto\ConfigSettings;
 use GlpiPlugin\Configurationglpiauto\ConfigurationProfile;
@@ -77,6 +79,19 @@ if (isset($_POST['disable_api_client'])) {
     }
 
     Html::redirect(\GlpiPlugin\Configurationglpiauto\FrontUrl::get('audit.php') . '#cga-api-access');
+}
+
+// Issue #605 : réactivation, après confirmation, d'une action automatique indispensable désactivée.
+if (isset($_POST['reenable_cron_task'])) {
+    Session::checkRight(Config::$rightname, UPDATE);
+    Session::checkRight('config', UPDATE);
+    if (CronHealth::reenable((int) $_POST['reenable_cron_task'])) {
+        Session::addMessageAfterRedirect(__('Action automatique réactivée.', 'configurationglpiauto'));
+    } else {
+        Session::addMessageAfterRedirect(__('Cette action automatique n\'a pas été réactivée : elle n\'est plus désactivée ou n\'est pas indispensable.', 'configurationglpiauto'), false, ERROR);
+    }
+
+    Html::redirect(\GlpiPlugin\Configurationglpiauto\FrontUrl::get('audit.php') . '#cga-health');
 }
 
 // Issue #495 : les réglages (contrôles du parc, fin de support, rapport périodique) sont dans la page
@@ -253,6 +268,8 @@ if ($reportTaskFound && (int) $reportTask->fields['state'] !== CronTask::STATE_D
     'exposure'              => \GlpiPlugin\Configurationglpiauto\Audit\Exposure\InstanceExposure::view(),
     // Issue #612 : accès par API (aucun jeton lu ni affiché).
     'api_access'            => ApiAccess::view(),
+    // Issue #605 : actions automatiques et file des notifications (nombres et dates seulement).
+    'health'                => HealthReport::view(),
     'eol'                   => [
         'enabled' => !empty($config->fields['audit_eol_enabled']),
         'offline' => !empty($config->fields['audit_eol_offline']),

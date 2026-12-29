@@ -10594,3 +10594,217 @@ msgid "%1$d client OAuth sans connexion depuis plus de %2$d jours"
 msgid_plural "%1$d clients OAuth sans connexion depuis plus de %2$d jours"
 msgstr[0] "%1$d OAuth client without a connection for more than %2$d days"
 msgstr[1] "%1$d OAuth clients without a connection for more than %2$d days"
+
+msgid "Actions automatiques et notifications"
+msgstr "Automatic actions and notifications"
+
+msgid "Ce que GLPI doit faire tout seul : envoyer les courriels, relever les boîtes, relancer et escalader, purger. L'audit compte et date les notifications en attente, sans lire ni afficher leurs destinataires ou leur contenu."
+msgstr "What GLPI must do on its own: send e-mails, collect mailboxes, remind and escalate, purge. The audit counts and dates pending notifications, without reading or showing their recipients or content."
+
+msgid "Actions indispensables désactivées"
+msgstr "Disabled essential actions"
+
+msgid "Réactiver une action la remet à l'état « Planifiée » ; vous pouvez la désactiver de nouveau sur sa fiche."
+msgstr "Re-enabling an action sets it back to \"Scheduled\"; you can disable it again on its form."
+
+msgid "Réactiver cette action automatique ?"
+msgstr "Re-enable this automatic action?"
+
+#, php-format
+msgid "Réactiver l'action automatique %s"
+msgstr "Re-enable the automatic action %s"
+
+msgid "Réactiver"
+msgstr "Re-enable"
+
+msgid "Action en retard au-delà de (fois sa fréquence)"
+msgstr "Action late beyond (times its frequency)"
+
+msgid "Action bloquée « en cours » depuis plus de (heures)"
+msgstr "Action stuck \"running\" for more than (hours)"
+
+msgid "Notifications en attente, au plus"
+msgstr "Pending notifications, at most"
+
+msgid "Notification en attente depuis plus de (heures)"
+msgstr "Notification pending for more than (hours)"
+
+msgid "Mettre 0 pour ne pas faire un contrôle. Une action en mode GLPI, lancée par les visites, a au moins 24 heures de marge ; en mode CLI, au moins une heure."
+msgstr "Set 0 to skip a control. An action in GLPI mode, run by visits, has at least 24 hours of margin; in CLI mode, at least one hour."
+
+msgid "Actions jugées indispensables"
+msgstr "Actions considered essential"
+
+msgid "Seules ces actions sont signalées si elles sont désactivées, jamais lancées, en retard ou en mode GLPI. La collecte, l'escalade et l'envoi ne comptent que s'il y a un collecteur actif, des niveaux d'escalade ou les notifications par e-mail."
+msgstr "Only these actions are reported when disabled, never run, late or in GLPI mode. Collection, escalation and sending only count when there is an active collector, escalation levels or e-mail notifications."
+
+msgid "Si un écart est voulu, écrivez pourquoi : il reste affiché avec cette justification, comme simple information, et ne baisse plus la note. Laissez vide sinon."
+msgstr "If a gap is intended, write why: it stays displayed with this justification, as simple information, and no longer lowers the score. Leave empty otherwise."
+
+msgid "Action automatique réactivée."
+msgstr "Automatic action re-enabled."
+
+msgid "Cette action automatique n'a pas été réactivée : elle n'est plus désactivée ou n'est pas indispensable."
+msgstr "This automatic action was not re-enabled: it is no longer disabled or is not essential."
+
+msgid "File des notifications"
+msgstr "Notification queue"
+
+#, php-format
+msgid "%1$s, dernière exécution le %2$s"
+msgstr "%1$s, last run on %2$s"
+
+#, php-format
+msgid "Actions : %s."
+msgstr "Actions: %s."
+
+msgid "Vérifiez que le cron du serveur lance « front/cron.php » ou « bin/console task:run » chaque minute, puis lisez l'historique de l'action."
+msgstr "Check that the server cron runs \"front/cron.php\" or \"bin/console task:run\" every minute, then read the history of the action."
+
+#, php-format
+msgid "%d action automatique indispensable est désactivée"
+msgid_plural "%d actions automatiques indispensables sont désactivées"
+msgstr[0] "%d essential automatic action is disabled"
+msgstr[1] "%d essential automatic actions are disabled"
+
+msgid "Ce qu'elles font (envoi, collecte, escalade, clôture, purge) n'a plus lieu."
+msgstr "What they do (sending, collecting, escalating, closing, purging) no longer happens."
+
+msgid "Réactivez-les, ou retirez-les de la liste des actions indispensables dans les réglages du plugin si l'arrêt est voulu."
+msgstr "Re-enable them, or remove them from the list of essential actions in the plugin settings if stopping them is intended."
+
+#, php-format
+msgid "%d action automatique indispensable n'a jamais été lancée"
+msgid_plural "%d actions automatiques indispensables n'ont jamais été lancées"
+msgstr[0] "%d essential automatic action has never run"
+msgstr[1] "%d essential automatic actions have never run"
+
+msgid "Elles sont planifiées, mais rien ne les a encore exécutées."
+msgstr "They are scheduled, but nothing has run them yet."
+
+#, php-format
+msgid "%d action automatique indispensable est en retard"
+msgid_plural "%d actions automatiques indispensables sont en retard"
+msgstr[0] "%d essential automatic action is late"
+msgstr[1] "%d essential automatic actions are late"
+
+#, php-format
+msgid "Retard de plus de %d fois leur fréquence, plage horaire et mode de lancement compris."
+msgstr "Late by more than %d times their frequency, hour window and run mode included."
+
+#, php-format
+msgid "%1$d action automatique est « en cours » depuis plus de %2$d h"
+msgid_plural "%1$d actions automatiques sont « en cours » depuis plus de %2$d h"
+msgstr[0] "%1$d automatic action has been \"running\" for more than %2$d h"
+msgstr[1] "%1$d automatic actions have been \"running\" for more than %2$d h"
+
+msgid "Une exécution s'est sans doute arrêtée sans prévenir : l'action ne sera plus lancée."
+msgstr "A run probably stopped without warning: the action will not be started again."
+
+msgid "Sur la fiche de l'action, remettez-la à l'état « Planifiée », puis cherchez la cause dans les journaux du serveur."
+msgstr "On the form of the action, set it back to \"Scheduled\", then look for the cause in the server logs."
+
+#, php-format
+msgid "%d action automatique est en échec"
+msgid_plural "%d actions automatiques sont en échec"
+msgstr[0] "%d automatic action is failing"
+msgstr[1] "%d automatic actions are failing"
+
+#, php-format
+msgid "Erreur dans les %d derniers jours, ou action que GLPI ne relance plus."
+msgstr "Error in the last %d days, or action that GLPI no longer starts."
+
+msgid "Ouvrez l'historique de l'action et le journal « php-errors » du serveur ; une fois la cause réglée, remettez l'action à l'état « Planifiée » si besoin."
+msgstr "Open the history of the action and the \"php-errors\" log of the server; once the cause is fixed, set the action back to \"Scheduled\" if needed."
+
+#, php-format
+msgid "%d action indispensable dépend des visites dans GLPI (mode GLPI)"
+msgid_plural "%d actions indispensables dépendent des visites dans GLPI (mode GLPI)"
+msgstr[0] "%d essential action depends on visits to GLPI (GLPI mode)"
+msgstr[1] "%d essential actions depend on visits to GLPI (GLPI mode)"
+
+msgid "Sans visiteur, elle n'est pas lancée : la nuit et le week-end, les envois et les escalades attendent."
+msgstr "Without visitors it is not started: at night and on weekends, sending and escalations wait."
+
+msgid "Configurez le cron du serveur (voir la documentation de GLPI), puis passez le mode d'exécution de ces actions à « CLI » sur leur fiche."
+msgstr "Set up the server cron (see the GLPI documentation), then switch the run mode of these actions to \"CLI\" on their form."
+
+msgid "Actions indispensables activées"
+msgstr "Essential actions enabled"
+
+msgid "Actions indispensables déjà lancées"
+msgstr "Essential actions already run"
+
+msgid "Actions indispensables à l'heure"
+msgstr "Essential actions on time"
+
+msgid "Aucune action bloquée en cours"
+msgstr "No action stuck running"
+
+msgid "Aucune action en échec"
+msgstr "No failing action"
+
+msgid "Actions indispensables lancées par le serveur (mode CLI)"
+msgstr "Essential actions run by the server (CLI mode)"
+
+msgid "Volume des notifications en attente"
+msgstr "Volume of pending notifications"
+
+msgid "Ancienneté des notifications en attente"
+msgstr "Age of pending notifications"
+
+msgid "Envois abandonnés"
+msgstr "Given-up sends"
+
+msgid "Notifications par e-mail désactivées"
+msgstr "E-mail notifications disabled"
+
+msgid "Vérifiez l'action automatique « queuednotification » et l'envoi d'un courriel de test dans Configuration > Notifications."
+msgstr "Check the automatic action \"queuednotification\" and send a test e-mail in Setup > Notifications."
+
+#, php-format
+msgid "%1$d en attente, dont %2$d en nouvel essai"
+msgstr "%1$d pending, of which %2$d being retried"
+
+#, php-format
+msgid "La file des notifications s'accumule : %d en attente"
+msgstr "The notification queue is piling up: %d pending"
+
+#, php-format
+msgid "Seuil réglé : %d. %s."
+msgstr "Set threshold: %d. %s."
+
+#, php-format
+msgid "La plus ancienne date du %s"
+msgstr "The oldest one dates from %s"
+
+#, php-format
+msgid "Des notifications attendent depuis plus de %d h"
+msgstr "Notifications have been waiting for more than %d h"
+
+#, php-format
+msgid "%1$d sur les %2$d derniers jours"
+msgstr "%1$d over the last %2$d days"
+
+#, php-format
+msgid "%1$d notification abandonnée sur les %2$d derniers jours"
+msgid_plural "%1$d notifications abandonnées sur les %2$d derniers jours"
+msgstr[0] "%1$d notification given up over the last %2$d days"
+msgstr[1] "%1$d notifications given up over the last %2$d days"
+
+msgid "GLPI a renoncé à les envoyer après tous ses essais : leurs destinataires n'ont rien reçu."
+msgstr "GLPI gave up sending them after all its attempts: their recipients received nothing."
+
+msgid "Cherchez la cause dans le journal « mail-error » du serveur et vérifiez les réglages d'envoi dans Configuration > Notifications."
+msgstr "Look for the cause in the \"mail-error\" log of the server and check the sending settings in Setup > Notifications."
+
+#, php-format
+msgid "GLPI purge la file après %d jours : les envois abandonnés plus anciens ne sont plus comptés."
+msgstr "GLPI purges the queue after %d days: older given-up sends are no longer counted."
+
+#, php-format
+msgid "Sur la fiche de l'action automatique « queuednotificationclean », gardez les courriels au moins %d jours."
+msgstr "On the form of the automatic action \"queuednotificationclean\", keep e-mails for at least %d days."
+
+msgid "Contrôle de la santé de GLPI enregistré."
+msgstr "GLPI health control saved."
