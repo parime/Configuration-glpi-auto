@@ -9,10 +9,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [1.48.0] - 2026-12-29
-
-- Publiée dans le catalogue de la marketplace GLPI (`configurationglpiauto.xml`).
-
 ### Added
 
 - **Audit : santé des actions automatiques et de la file des notifications** (#605). Deux nouveaux
@@ -24,6 +20,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   destinataire ni contenu n'est lu. Une action indispensable désactivée peut être réactivée, après
   confirmation et avec le droit de modifier la configuration. Seuils, liste et exceptions justifiées
   dans l'onglet « Audit » des réglages.
+
+## [1.48.0] - 2026-12-29
+
+- Publiée dans le catalogue de la marketplace GLPI (`configurationglpiauto.xml`).
+
+### Added
+
 - **Audit : accès par API** (#612). Nouveau contrôle en lecture seule (poids sécurité) et section
   « Accès par API » dans la page d'audit : clients de l'API REST historique ouverts à toutes les
   adresses IPv4 ou IPv6 ou sans jeton d'application, connexion à l'API par mot de passe, API activée
