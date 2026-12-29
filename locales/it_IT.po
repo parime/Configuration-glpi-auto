@@ -10598,3 +10598,215 @@ msgstr "Stesso consiglio di cui sopra."
 
 msgid "Contrôles non vérifiables"
 msgstr "Controlli non verificabili"
+
+msgid "Client d'API désactivé. Vous pouvez le réactiver depuis sa fiche."
+msgstr "Client API disattivato. È possibile riattivarlo dalla sua scheda."
+
+msgid "Ce client d'API n'a pas été désactivé : il a servi ou changé entre-temps."
+msgstr "Questo client API non è stato disattivato: nel frattempo è stato usato o modificato."
+
+msgid "API REST historique utilisée"
+msgstr "API REST storica in uso"
+
+msgid "Clients d'API limités à des adresses IP"
+msgstr "Client API limitati a indirizzi IP"
+
+msgid "Clients d'API avec un jeton d'application"
+msgstr "Client API con un token applicazione"
+
+msgid "Connexion à l'API par mot de passe refusée"
+msgstr "Accesso all'API con password rifiutato"
+
+msgid "Comptes d'administration sans jeton d'API"
+msgstr "Account di amministrazione senza token API"
+
+msgid "Comptes d'administration sans jeton de flux distant"
+msgstr "Account di amministrazione senza token per i flussi remoti"
+
+msgid "Comptes désactivés sans jeton"
+msgstr "Account disattivati senza token"
+
+msgid "Portées et adresses des clients OAuth"
+msgstr "Ambiti e indirizzi dei client OAuth"
+
+msgid "Clients OAuth utilisés"
+msgstr "Client OAuth in uso"
+
+msgid "Configuration de l'API"
+msgstr "Configurazione dell'API"
+
+msgid "API REST historique désactivée"
+msgstr "API REST storica disattivata"
+
+#, php-format
+msgid "Clients : %s. Sans plage IPv4, GLPI accepte toute adresse IPv4 ; sans adresse IPv6, il accepte toute adresse IPv6, même si la plage IPv4 est remplie."
+msgstr "Client: %s. Senza intervallo IPv4, GLPI accetta qualsiasi indirizzo IPv4; senza indirizzo IPv6, accetta qualsiasi indirizzo IPv6, anche se l'intervallo IPv4 è compilato."
+
+msgid "Sur la fiche du client, indiquez la plage IPv4 du programme qui appelle GLPI et une adresse IPv6 (« ::1 » si IPv6 ne sert pas)."
+msgstr "Nella scheda del client, indicate l'intervallo IPv4 del programma che chiama GLPI e un indirizzo IPv6 («::1» se IPv6 non serve)."
+
+#, php-format
+msgid "Clients : %s. Tout programme placé à une adresse acceptée peut alors essayer de se connecter à l'API."
+msgstr "Client: %s. Qualsiasi programma che si trova a un indirizzo accettato può quindi provare ad accedere all'API."
+
+msgid "Sur la fiche du client, cochez « Regénérer » à côté du jeton d'application, puis donnez ce jeton au programme : sans lui, ses appels seront refusés."
+msgstr "Nella scheda del client, spuntate «Rigenera» accanto al token applicazione, poi fornite questo token al programma: senza di esso, le sue chiamate saranno rifiutate."
+
+msgid "L'API accepte un identifiant et un mot de passe"
+msgstr "L'API accetta un identificativo e una password"
+
+msgid "Un programme peut essayer des mots de passe par l'API, et ceux qui s'en servent gardent un mot de passe de compte dans leur configuration."
+msgstr "Un programma può provare password tramite l'API, e quelli che la usano così conservano la password di un account nella loro configurazione."
+
+msgid "Passez les programmes à un jeton d'API, puis coupez « Activer la connexion avec identifiants » dans Configuration > Générale > API."
+msgstr "Passate i programmi a un token API, poi disattivate l'accesso con credenziali in Configurazione > Generale > API."
+
+#, php-format
+msgid "Dernier appel connu : %s"
+msgstr "Ultima chiamata nota: %s"
+
+msgid "Si aucun programme ne s'en sert, coupez « Activer l'API REST legacy » dans Configuration > Générale > API."
+msgstr "Se nessun programma la usa, disattivate l'API REST storica in Configurazione > Generale > API."
+
+msgid "L'API REST historique est activée sans aucun client actif"
+msgstr "L'API REST storica è attivata senza alcun client attivo"
+
+msgid "GLPI refuse alors tous les appels : l'API est ouverte pour rien."
+msgstr "GLPI rifiuta quindi tutte le chiamate: l'API è aperta per niente."
+
+#, php-format
+msgid "API REST historique activée, mais sans aucun appel depuis plus de %d jours"
+msgstr "API REST storica attivata, ma senza alcuna chiamata da più di %d giorni"
+
+msgid "L'historique de chaque client d'API actif le montre. Une API inutilisée reste une porte d'entrée."
+msgstr "Lo mostra lo storico di ogni client API attivo. Un'API inutilizzata resta una porta d'ingresso."
+
+msgid "GLPI n'enregistre pas la dernière utilisation d'un client d'API, sauf si ses connexions vont dans son historique depuis assez longtemps."
+msgstr "GLPI non registra l'ultimo utilizzo di un client API, salvo se le sue connessioni finiscono nel suo storico da abbastanza tempo."
+
+msgid "Sur la fiche de chaque client d'API, réglez « Enregistrer les connexions » sur « Historique » : l'audit pourra conclure une fois le délai écoulé."
+msgstr "Nella scheda di ogni client API, impostate la registrazione delle connessioni sullo storico: l'audit potrà concludere una volta trascorso il termine."
+
+msgid "Ce jeton ouvre l'API avec tous les droits du compte, sans mot de passe ni double authentification, et n'expire jamais."
+msgstr "Questo token apre l'API con tutti i diritti dell'account, senza password né autenticazione a due fattori, e non scade mai."
+
+msgid "L'API refuse ces jetons pour l'instant ; ils serviront de nouveau si elle est activée."
+msgstr "Per ora l'API rifiuta questi token; funzioneranno di nuovo se verrà attivata."
+
+msgid "Donnez aux programmes un compte dédié, avec un profil limité. Sur la fiche de ces comptes, regénérez le jeton d'API : l'ancien cesse de fonctionner."
+msgstr "Date ai programmi un account dedicato, con un profilo limitato. Nella scheda di questi account, rigenerate il token API: quello vecchio smette di funzionare."
+
+msgid "GLPI crée ce jeton pour l'export du planning (iCal). Il figure dans l'adresse de l'export : qui a cette adresse lit le planning."
+msgstr "GLPI crea questo token per l'esportazione del planning (iCal). Compare nell'indirizzo di esportazione: chi ha questo indirizzo legge il planning."
+
+msgid "N'exportez pas le planning depuis un compte d'administration : utilisez un compte aux droits limités. GLPI n'a pas d'écran pour changer ce jeton."
+msgstr "Non esportate il planning da un account di amministrazione: usate un account con diritti limitati. GLPI non ha una schermata per cambiare questo token."
+
+msgid "GLPI refuse la connexion d'un compte désactivé, mais le jeton fonctionnera de nouveau si le compte est réactivé."
+msgstr "GLPI rifiuta l'accesso di un account disattivato, ma il token funzionerà di nuovo se l'account viene riattivato."
+
+msgid "Supprimez définitivement les comptes qui ne reviendront pas ; pour les autres, regénérez le jeton d'API avant toute réactivation."
+msgstr "Eliminate definitivamente gli account che non torneranno; per gli altri, rigenerate il token API prima di riattivarli."
+
+msgid "Aucun client OAuth"
+msgstr "Nessun client OAuth"
+
+msgid "API v2 désactivée ou absente de cette version de GLPI"
+msgstr "API v2 disattivata o assente in questa versione di GLPI"
+
+#, php-format
+msgid "Clients : %s. Chacun peut lire et modifier les données de GLPI (portée « api » ou « graphql »), ou accepte directement un mot de passe (« password »)."
+msgstr "Client: %s. Ognuno può leggere e modificare i dati di GLPI (ambito «api» o «graphql»), oppure accetta direttamente una password («password»)."
+
+msgid "Sur la fiche du client, gardez les seules portées utiles, retirez « password » des autorisations et limitez les adresses IP."
+msgstr "Nella scheda del client, tenete solo gli ambiti utili, togliete «password» dalle autorizzazioni e limitate gli indirizzi IP."
+
+#, php-format
+msgid "Clients : %s."
+msgstr "Client: %s."
+
+msgid "Supprimez les clients OAuth qui ne servent plus : GLPI ne tient pas compte de l'état « actif » d'un client OAuth."
+msgstr "Eliminate i client OAuth che non servono più: GLPI non tiene conto dello stato «attivo» di un client OAuth."
+
+msgid "GLPI n'enregistre pas la dernière utilisation d'un client OAuth et efface ses jetons expirés."
+msgstr "GLPI non registra l'ultimo utilizzo di un client OAuth e cancella i suoi token scaduti."
+
+msgid "Vérifiez avec le responsable de chaque client OAuth qu'il sert encore, et supprimez les autres."
+msgstr "Verificate con il responsabile di ogni client OAuth che sia ancora in uso ed eliminate gli altri."
+
+msgid "Accès par API"
+msgstr "Accesso tramite API"
+
+msgid "Contrôle des accès par API enregistré."
+msgstr "Controllo degli accessi tramite API salvato."
+
+msgid "Sans objet"
+msgstr "Non applicabile"
+
+msgid "Les programmes qui peuvent lire ou modifier GLPI sans passer par ses pages. L'audit ne lit et n'affiche jamais un jeton : seulement le compte ou le client qui en a un."
+msgstr "I programmi che possono leggere o modificare GLPI senza passare dalle sue pagine. L'audit non legge e non mostra mai un token: solo l'account o il client che ne ha uno."
+
+msgid "Clients d'API jamais utilisés"
+msgstr "Client API mai usati"
+
+#, php-format
+msgid "L'historique de ces clients ne contient aucun appel, et leur fiche n'a pas changé depuis plus de %d jours. Les désactiver est réversible depuis leur fiche."
+msgstr "Lo storico di questi client non contiene alcuna chiamata e la loro scheda non è cambiata da più di %d giorni. La disattivazione è reversibile dalla loro scheda."
+
+msgid "Désactiver ce client d'API ? Un programme qui s'en servirait serait refusé."
+msgstr "Disattivare questo client API? Un programma che lo usasse verrebbe rifiutato."
+
+#, php-format
+msgid "Désactiver le client d'API %s"
+msgstr "Disattivare il client API %s"
+
+msgid "Désactiver"
+msgstr "Disattivare"
+
+msgid "Signaler un accès par API inutilisé depuis (jours)"
+msgstr "Segnalare un accesso tramite API inutilizzato da (giorni)"
+
+msgid "Mettre 0 pour ne pas contrôler l'utilisation ; les autres contrôles (adresses IP, jetons, mots de passe) restent faits. Pour un client d'API, l'audit s'appuie sur l'historique de sa fiche : réglez « Enregistrer les connexions » sur « Historique »."
+msgstr "Mettere 0 per non controllare l'utilizzo; gli altri controlli (indirizzi IP, token, password) restano attivi. Per un client API, l'audit si basa sullo storico della sua scheda: impostate la registrazione delle connessioni sullo storico."
+
+#, php-format
+msgid "%d client d'API accepte toutes les adresses IPv4 ou IPv6"
+msgid_plural "%d clients d'API acceptent toutes les adresses IPv4 ou IPv6"
+msgstr[0] "%d client API accetta tutti gli indirizzi IPv4 o IPv6"
+msgstr[1] "%d client API accettano tutti gli indirizzi IPv4 o IPv6"
+
+#, php-format
+msgid "%d client d'API n'a pas de jeton d'application"
+msgid_plural "%d clients d'API n'ont pas de jeton d'application"
+msgstr[0] "%d client API non ha un token applicazione"
+msgstr[1] "%d client API non hanno un token applicazione"
+
+#, php-format
+msgid "%d compte d'administration a un jeton d'API"
+msgid_plural "%d comptes d'administration ont un jeton d'API"
+msgstr[0] "%d account di amministrazione ha un token API"
+msgstr[1] "%d account di amministrazione hanno un token API"
+
+#, php-format
+msgid "%d compte d'administration a un jeton de flux distant"
+msgid_plural "%d comptes d'administration ont un jeton de flux distant"
+msgstr[0] "%d account di amministrazione ha un token per i flussi remoti"
+msgstr[1] "%d account di amministrazione hanno un token per i flussi remoti"
+
+#, php-format
+msgid "%d compte désactivé ou supprimé a encore un jeton"
+msgid_plural "%d comptes désactivés ou supprimés ont encore un jeton"
+msgstr[0] "%d account disattivato o eliminato ha ancora un token"
+msgstr[1] "%d account disattivati o eliminati hanno ancora un token"
+
+#, php-format
+msgid "%d client OAuth a un accès étendu"
+msgid_plural "%d clients OAuth ont un accès étendu"
+msgstr[0] "%d client OAuth ha un accesso esteso"
+msgstr[1] "%d client OAuth hanno un accesso esteso"
+
+#, php-format
+msgid "%1$d client OAuth sans connexion depuis plus de %2$d jours"
+msgid_plural "%1$d clients OAuth sans connexion depuis plus de %2$d jours"
+msgstr[0] "%1$d client OAuth senza connessione da più di %2$d giorni"
+msgstr[1] "%1$d client OAuth senza connessione da più di %2$d giorni"

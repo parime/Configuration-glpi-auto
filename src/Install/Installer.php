@@ -247,6 +247,7 @@ final class Installer
                 `audit_versions_gap` int NOT NULL DEFAULT 3,
                 `audit_exposure_http` tinyint NOT NULL DEFAULT 1,
                 `audit_exposure_exceptions` text,
+                `audit_api_days` int NOT NULL DEFAULT 90,
                 `instance_environment` varchar(255) NOT NULL DEFAULT 'production',
                 `instance_environment_label` varchar(255) NOT NULL DEFAULT '',
                 `instance_banner_text` text,
@@ -464,6 +465,8 @@ final class Installer
             // #606 : requêtes de l'audit vers la propre adresse de GLPI, exceptions justifiées (JSON).
             $migration->addField(self::CONFIGS_TABLE, 'audit_exposure_http', 'bool', ['value' => 1]);
             $migration->addField(self::CONFIGS_TABLE, 'audit_exposure_exceptions', 'text');
+            // #612 : délai (en jours) sans utilisation d'un accès par API, 0 = utilisation non contrôlée.
+            $migration->addField(self::CONFIGS_TABLE, 'audit_api_days', 'integer', ['value' => 90]);
             // #581 : environnement de l'instance ; production par défaut, donc aucun bandeau sur
             // une instance mise à jour tant que l'administrateur ne choisit pas un autre environnement.
             $migration->addField(self::CONFIGS_TABLE, 'instance_environment', 'string', ['value' => 'production']);

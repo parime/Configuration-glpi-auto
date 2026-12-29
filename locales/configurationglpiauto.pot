@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 18:35+0000\n"
+"POT-Creation-Date: 2026-12-28 23:20+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -60,73 +60,82 @@ msgstr ""
 msgid "Journal antivirus"
 msgstr ""
 
-#: front/audit.php:47
+#: front/audit.php:48
 msgid "Correction appliquée."
 msgstr ""
 
-#: front/audit.php:59
+#: front/audit.php:60
 msgid "Nouvelle valeur adoptée : elle devient la référence du Blueprint."
 msgstr ""
 
-#: front/audit.php:61
+#: front/audit.php:62
 msgid ""
 "Cet écart ne peut pas être adopté ici : reportez la valeur dans l'assistant."
 msgstr ""
 
-#: front/audit.php:72
+#: front/audit.php:74
+msgid "Client d'API désactivé. Vous pouvez le réactiver depuis sa fiche."
+msgstr ""
+
+#: front/audit.php:76
+msgid ""
+"Ce client d'API n'a pas été désactivé : il a servi ou changé entre-temps."
+msgstr ""
+
+#: front/audit.php:87
 msgid ""
 "Ces réglages sont maintenant dans Configuration > Plugins > Configuration "
 "GLPI Auto."
 msgstr ""
 
-#: front/audit.php:86 src/ConfigSettings.php:249
+#: front/audit.php:101 src/ConfigSettings.php:262
 msgid "Activez d'abord le contrôle de fin de support."
 msgstr ""
 
-#: front/audit.php:88
+#: front/audit.php:103
 msgid ""
 "Mode hors ligne : aucun téléchargement. Importez un fichier endoflife.date à "
 "la place."
 msgstr ""
 
-#: front/audit.php:90
+#: front/audit.php:105
 msgid "Aucune correspondance : rien à télécharger."
 msgstr ""
 
-#: front/audit.php:94
+#: front/audit.php:109
 #, php-format
 msgid "Dates téléchargées pour %d produit(s)."
 msgstr ""
 
-#: front/audit.php:97
+#: front/audit.php:112
 #, php-format
 msgid ""
 "Téléchargement impossible pour : %s (produit inconnu d'endoflife.date ou "
 "site injoignable). Les dates déjà en cache sont gardées."
 msgstr ""
 
-#: front/audit.php:119 templates/audit.html.twig templates/config.html.twig
+#: front/audit.php:134 templates/audit.html.twig templates/config.html.twig
 msgid ""
 "Les notifications par e-mail de GLPI sont désactivées : activez-les dans "
 "Configuration > Notifications."
 msgstr ""
 
-#: front/audit.php:124
+#: front/audit.php:139
 msgid "Rapport d'audit mis en file d'envoi."
 msgstr ""
 
-#: front/audit.php:127
+#: front/audit.php:142
 msgid ""
 "Aucune notification active n'a pu envoyer le rapport : vérifiez la "
 "notification et ses destinataires."
 msgstr ""
 
-#: front/audit.php:136 src/Blueprint/FieldGroupLabel.php:60
+#: front/audit.php:151 src/Blueprint/FieldGroupLabel.php:60
 #: src/ConfigurationProfile.php:105 src/UsageTabs.php:47
 msgid "Audit de configuration"
 msgstr ""
 
-#: front/audit.php:178
+#: front/audit.php:193
 #, php-format
 msgid ""
 "%d nouveau constat critique détecté depuis la dernière vérification "
@@ -1188,125 +1197,417 @@ msgid ""
 "prévenez votre service informatique."
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:80
-msgid "Notifications activées"
+#: src/Audit/Api/ApiAccess.php:331 src/Audit/ParkAudit.php:101
+#, php-format
+msgid "… et %d autre(s)"
+msgstr ""
+
+#: src/Audit/Api/ApiAccess.php:341
+msgid "API REST historique utilisée"
+msgstr ""
+
+#: src/Audit/Api/ApiAccess.php:342
+msgid "Clients d'API limités à des adresses IP"
+msgstr ""
+
+#: src/Audit/Api/ApiAccess.php:343
+msgid "Clients d'API avec un jeton d'application"
+msgstr ""
+
+#: src/Audit/Api/ApiAccess.php:344
+msgid "Connexion à l'API par mot de passe refusée"
+msgstr ""
+
+#: src/Audit/Api/ApiAccess.php:345
+msgid "Comptes d'administration sans jeton d'API"
+msgstr ""
+
+#: src/Audit/Api/ApiAccess.php:346
+msgid "Comptes d'administration sans jeton de flux distant"
+msgstr ""
+
+#: src/Audit/Api/ApiAccess.php:347
+msgid "Comptes désactivés sans jeton"
+msgstr ""
+
+#: src/Audit/Api/ApiAccess.php:348
+msgid "Portées et adresses des clients OAuth"
+msgstr ""
+
+#: src/Audit/Api/ApiAccess.php:349
+msgid "Clients OAuth utilisés"
+msgstr ""
+
+#: src/Audit/Api/ApiAccess.php:390
+msgid "Configuration de l'API"
+msgstr ""
+
+#: src/Audit/Api/ApiAccess.php:400
+msgid "API REST historique désactivée"
+msgstr ""
+
+#: src/Audit/Api/ApiAccess.php:417
+#, php-format
+msgid "%d client d'API accepte toutes les adresses IPv4 ou IPv6"
+msgid_plural "%d clients d'API acceptent toutes les adresses IPv4 ou IPv6"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Audit/Api/ApiAccess.php:420
+#, php-format
+msgid ""
+"Clients : %s. Sans plage IPv4, GLPI accepte toute adresse IPv4 ; sans "
+"adresse IPv6, il accepte toute adresse IPv6, même si la plage IPv4 est "
+"remplie."
+msgstr ""
+
+#: src/Audit/Api/ApiAccess.php:421
+msgid ""
+"Sur la fiche du client, indiquez la plage IPv4 du programme qui appelle GLPI "
+"et une adresse IPv6 (« ::1 » si IPv6 ne sert pas)."
+msgstr ""
+
+#: src/Audit/Api/ApiAccess.php:430
+#, php-format
+msgid "%d client d'API n'a pas de jeton d'application"
+msgid_plural "%d clients d'API n'ont pas de jeton d'application"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Audit/Api/ApiAccess.php:433
+#, php-format
+msgid ""
+"Clients : %s. Tout programme placé à une adresse acceptée peut alors essayer "
+"de se connecter à l'API."
+msgstr ""
+
+#: src/Audit/Api/ApiAccess.php:434
+msgid ""
+"Sur la fiche du client, cochez « Regénérer » à côté du jeton d'application, "
+"puis donnez ce jeton au programme : sans lui, ses appels seront refusés."
+msgstr ""
+
+#: src/Audit/Api/ApiAccess.php:440
+msgid "L'API accepte un identifiant et un mot de passe"
+msgstr ""
+
+#: src/Audit/Api/ApiAccess.php:441
+msgid ""
+"Un programme peut essayer des mots de passe par l'API, et ceux qui s'en "
+"servent gardent un mot de passe de compte dans leur configuration."
+msgstr ""
+
+#: src/Audit/Api/ApiAccess.php:442
+msgid ""
+"Passez les programmes à un jeton d'API, puis coupez « Activer la connexion "
+"avec identifiants » dans Configuration > Générale > API."
+msgstr ""
+
+#: src/Audit/Api/ApiAccess.php:458
+#, php-format
+msgid "Dernier appel connu : %s"
+msgstr ""
+
+#: src/Audit/Api/ApiAccess.php:459
+msgid ""
+"Si aucun programme ne s'en sert, coupez « Activer l'API REST legacy » dans "
+"Configuration > Générale > API."
+msgstr ""
+
+#: src/Audit/Api/ApiAccess.php:463
+msgid "L'API REST historique est activée sans aucun client actif"
+msgstr ""
+
+#: src/Audit/Api/ApiAccess.php:464
+msgid "GLPI refuse alors tous les appels : l'API est ouverte pour rien."
+msgstr ""
+
+#: src/Audit/Api/ApiAccess.php:473
+#, php-format
+msgid ""
+"API REST historique activée, mais sans aucun appel depuis plus de %d jours"
+msgstr ""
+
+#: src/Audit/Api/ApiAccess.php:474
+msgid ""
+"L'historique de chaque client d'API actif le montre. Une API inutilisée "
+"reste une porte d'entrée."
+msgstr ""
+
+#: src/Audit/Api/ApiAccess.php:480
+msgid ""
+"GLPI n'enregistre pas la dernière utilisation d'un client d'API, sauf si ses "
+"connexions vont dans son historique depuis assez longtemps."
+msgstr ""
+
+#: src/Audit/Api/ApiAccess.php:481
+msgid ""
+"Sur la fiche de chaque client d'API, réglez « Enregistrer les connexions » "
+"sur « Historique » : l'audit pourra conclure une fois le délai écoulé."
+msgstr ""
+
+#: src/Audit/Api/ApiAccess.php:504
+#, php-format
+msgid "%d compte d'administration a un jeton d'API"
+msgid_plural "%d comptes d'administration ont un jeton d'API"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Audit/Api/ApiAccess.php:505 src/Audit/Api/ApiAccess.php:518
+#: src/Audit/Api/ApiAccess.php:528 src/Audit/Exposure/InstanceExposure.php:409
+#, php-format
+msgid "Comptes : %s."
+msgstr ""
+
+#: src/Audit/Api/ApiAccess.php:506
+msgid ""
+"Ce jeton ouvre l'API avec tous les droits du compte, sans mot de passe ni "
+"double authentification, et n'expire jamais."
+msgstr ""
+
+#: src/Audit/Api/ApiAccess.php:507
+msgid ""
+"L'API refuse ces jetons pour l'instant ; ils serviront de nouveau si elle "
+"est activée."
+msgstr ""
+
+#: src/Audit/Api/ApiAccess.php:508
+msgid ""
+"Donnez aux programmes un compte dédié, avec un profil limité. Sur la fiche "
+"de ces comptes, regénérez le jeton d'API : l'ancien cesse de fonctionner."
+msgstr ""
+
+#: src/Audit/Api/ApiAccess.php:517
+#, php-format
+msgid "%d compte d'administration a un jeton de flux distant"
+msgid_plural "%d comptes d'administration ont un jeton de flux distant"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Audit/Api/ApiAccess.php:518
+msgid ""
+"GLPI crée ce jeton pour l'export du planning (iCal). Il figure dans "
+"l'adresse de l'export : qui a cette adresse lit le planning."
+msgstr ""
+
+#: src/Audit/Api/ApiAccess.php:519
+msgid ""
+"N'exportez pas le planning depuis un compte d'administration : utilisez un "
+"compte aux droits limités. GLPI n'a pas d'écran pour changer ce jeton."
+msgstr ""
+
+#: src/Audit/Api/ApiAccess.php:527
+#, php-format
+msgid "%d compte désactivé ou supprimé a encore un jeton"
+msgid_plural "%d comptes désactivés ou supprimés ont encore un jeton"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Audit/Api/ApiAccess.php:528
+msgid ""
+"GLPI refuse la connexion d'un compte désactivé, mais le jeton fonctionnera "
+"de nouveau si le compte est réactivé."
+msgstr ""
+
+#: src/Audit/Api/ApiAccess.php:529
+msgid ""
+"Supprimez définitivement les comptes qui ne reviendront pas ; pour les "
+"autres, regénérez le jeton d'API avant toute réactivation."
+msgstr ""
+
+#: src/Audit/Api/ApiAccess.php:544
+msgid "Aucun client OAuth"
+msgstr ""
+
+#: src/Audit/Api/ApiAccess.php:545
+msgid "API v2 désactivée ou absente de cette version de GLPI"
+msgstr ""
+
+#: src/Audit/Api/ApiAccess.php:555
+#, php-format
+msgid "%d client OAuth a un accès étendu"
+msgid_plural "%d clients OAuth ont un accès étendu"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Audit/Api/ApiAccess.php:556
+#, php-format
+msgid ""
+"Clients : %s. Chacun peut lire et modifier les données de GLPI (portée "
+"« api » ou « graphql »), ou accepte directement un mot de passe "
+"(« password »)."
+msgstr ""
+
+#: src/Audit/Api/ApiAccess.php:557
+msgid ""
+"Sur la fiche du client, gardez les seules portées utiles, retirez "
+"« password » des autorisations et limitez les adresses IP."
+msgstr ""
+
+#: src/Audit/Api/ApiAccess.php:576
+#, php-format
+msgid "%1$d client OAuth sans connexion depuis plus de %2$d jours"
+msgid_plural "%1$d clients OAuth sans connexion depuis plus de %2$d jours"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Audit/Api/ApiAccess.php:577
+#, php-format
+msgid "Clients : %s."
+msgstr ""
+
+#: src/Audit/Api/ApiAccess.php:578
+msgid ""
+"Supprimez les clients OAuth qui ne servent plus : GLPI ne tient pas compte "
+"de l'état « actif » d'un client OAuth."
+msgstr ""
+
+#: src/Audit/Api/ApiAccess.php:585
+msgid ""
+"GLPI n'enregistre pas la dernière utilisation d'un client OAuth et efface "
+"ses jetons expirés."
+msgstr ""
+
+#: src/Audit/Api/ApiAccess.php:586
+msgid ""
+"Vérifiez avec le responsable de chaque client OAuth qu'il sert encore, et "
+"supprimez les autres."
+msgstr ""
+
+#: src/Audit/Api/ApiAccess.php:628 src/Audit/Exposure/InstanceExposure.php:221
+#, php-format
+msgid "Non vérifiable : %s"
+msgstr ""
+
+#: src/Audit/Api/ApiAccess.php:631 src/Audit/Exposure/InstanceExposure.php:224
+msgid "Réglages de ce contrôle"
 msgstr ""
 
 #: src/Audit/AuditControlCatalog.php:81
-msgid "Adresse des entités"
+msgid "Notifications activées"
 msgstr ""
 
 #: src/Audit/AuditControlCatalog.php:82
-msgid "Adresse e-mail de l'administrateur"
+msgid "Adresse des entités"
 msgstr ""
 
 #: src/Audit/AuditControlCatalog.php:83
-msgid "Statuts des éléments définis"
+msgid "Adresse e-mail de l'administrateur"
 msgstr ""
 
 #: src/Audit/AuditControlCatalog.php:84
-msgid "Statuts recommandés présents"
+msgid "Statuts des éléments définis"
 msgstr ""
 
 #: src/Audit/AuditControlCatalog.php:85
-msgid "Intitulés en double"
+msgid "Statuts recommandés présents"
 msgstr ""
 
 #: src/Audit/AuditControlCatalog.php:86
-msgid "Logiciels en double"
+msgid "Intitulés en double"
 msgstr ""
 
 #: src/Audit/AuditControlCatalog.php:87
-msgid "Matériel qui ne remonte plus"
+msgid "Logiciels en double"
 msgstr ""
 
 #: src/Audit/AuditControlCatalog.php:88
+msgid "Matériel qui ne remonte plus"
+msgstr ""
+
+#: src/Audit/AuditControlCatalog.php:89
 msgid "Garanties expirées ou proches"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:89 templates/audit.html.twig
+#: src/Audit/AuditControlCatalog.php:90 templates/audit.html.twig
 #: templates/config.html.twig
 msgid "Fin de support des systèmes et du matériel"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:90
+#: src/Audit/AuditControlCatalog.php:91
 msgid "Fiches de matériel incomplètes"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:91
+#: src/Audit/AuditControlCatalog.php:92
 msgid "Cohérence du réseau"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:92
+#: src/Audit/AuditControlCatalog.php:93
 msgid "Logiciels sans catégorie"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:93
+#: src/Audit/AuditControlCatalog.php:94
 msgid "Calendrier actif"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:94
+#: src/Audit/AuditControlCatalog.php:95
 msgid "SLA définis"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:95
+#: src/Audit/AuditControlCatalog.php:96
 msgid "Catégories de tickets définies"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:96
+#: src/Audit/AuditControlCatalog.php:97
 msgid "Comptes par défaut neutralisés"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:97
+#: src/Audit/AuditControlCatalog.php:98
 msgid "Politique de mots de passe"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:98
+#: src/Audit/AuditControlCatalog.php:99
 msgid "Double authentification des comptes à privilèges"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:99
+#: src/Audit/AuditControlCatalog.php:100
 msgid "Revue des comptes à privilèges"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:100
+#: src/Audit/AuditControlCatalog.php:101
 msgid "Sessions et ré-authentification (GLPI 12)"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:101
+#: src/Audit/AuditControlCatalog.php:102
 msgid "Dictionnaires d'inventaire"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:102
+#: src/Audit/AuditControlCatalog.php:103
 msgid "Collecteurs de messagerie"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:103
+#: src/Audit/AuditControlCatalog.php:104
 msgid "Conformité au dernier Blueprint appliqué"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:104
+#: src/Audit/AuditControlCatalog.php:105
 msgid "Versions de GLPI et des plugins"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:105
+#: src/Audit/AuditControlCatalog.php:106
 msgid "Essais de connexion échoués"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:106
+#: src/Audit/AuditControlCatalog.php:107
 msgid "Instance hors production isolée"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:107
+#: src/Audit/AuditControlCatalog.php:108
 msgid "Analyse antivirus des documents"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:108
+#: src/Audit/AuditControlCatalog.php:109
 msgid "Exposition de l'instance : réglages"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:109
+#: src/Audit/AuditControlCatalog.php:110
 msgid "Exposition de l'instance : dossiers servis par le web"
+msgstr ""
+
+#: src/Audit/AuditControlCatalog.php:111 src/Audit/Checks/ApiAccessCheck.php:37
+#: templates/audit/_api_access.html.twig
+#: templates/audit/_api_access_settings.html.twig
+msgid "Accès par API"
 msgstr ""
 
 #: src/Audit/AuditReportCron.php:49
@@ -1702,7 +2003,7 @@ msgid ""
 "générés et la conformité."
 msgstr ""
 
-#: src/Audit/Checks/FailedLoginsCheck.php:45 src/ConfigSettings.php:64
+#: src/Audit/Checks/FailedLoginsCheck.php:45 src/ConfigSettings.php:66
 msgid "Connexions"
 msgstr ""
 
@@ -2783,15 +3084,6 @@ msgstr ""
 msgid "Documentation officielle de GLPI"
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:221
-#, php-format
-msgid "Non vérifiable : %s"
-msgstr ""
-
-#: src/Audit/Exposure/InstanceExposure.php:224
-msgid "Réglages de ce contrôle"
-msgstr ""
-
 #: src/Audit/Exposure/InstanceExposure.php:275
 msgid "Adresse en HTTPS"
 msgstr ""
@@ -2923,11 +3215,6 @@ msgstr ""
 msgid ""
 "Constaté : %s. Le débogage affiche les requêtes SQL, les variables et les "
 "chemins du serveur."
-msgstr ""
-
-#: src/Audit/Exposure/InstanceExposure.php:409
-#, php-format
-msgid "Comptes : %s."
 msgstr ""
 
 #: src/Audit/Exposure/InstanceExposure.php:410
@@ -3126,11 +3413,6 @@ msgstr ""
 msgid ""
 "Le serveur de GLPI n'arrive pas à joindre sa propre adresse (délai dépassé, "
 "nom inconnu ou connexion refusée), ce qui est fréquent dans un conteneur."
-msgstr ""
-
-#: src/Audit/ParkAudit.php:101
-#, php-format
-msgid "… et %d autre(s)"
 msgstr ""
 
 #: src/Audit/ParkAudit.php:230
@@ -3336,7 +3618,7 @@ msgstr ""
 msgid "Espace concerné"
 msgstr ""
 
-#: src/CalendarBuilder.php:76 src/Config.php:146 templates/wizard.html.twig
+#: src/CalendarBuilder.php:76 src/Config.php:147 templates/wizard.html.twig
 msgid "Horaires standard"
 msgstr ""
 
@@ -3359,19 +3641,19 @@ msgstr ""
 msgid "Type de demande"
 msgstr ""
 
-#: src/Config.php:111
+#: src/Config.php:112
 msgid "Configuration"
 msgstr ""
 
-#: src/Config.php:117
+#: src/Config.php:118
 msgid "Mono-entité : une seule structure, pas de sous-entités"
 msgstr ""
 
-#: src/Config.php:118
+#: src/Config.php:119
 msgid "Multi-entité : plusieurs sites ou services d'une même entreprise"
 msgstr ""
 
-#: src/Config.php:119
+#: src/Config.php:120
 msgid "Multi-entité : infogérance de plusieurs entreprises clientes (MSP)"
 msgstr ""
 
@@ -3393,116 +3675,120 @@ msgstr ""
 msgid "Sauvegarde automatique avant application"
 msgstr ""
 
-#: src/ConfigSettings.php:61
+#: src/ConfigSettings.php:63
 msgid "Général"
 msgstr ""
 
-#: src/ConfigSettings.php:62
+#: src/ConfigSettings.php:64
 msgid "Audit"
 msgstr ""
 
-#: src/ConfigSettings.php:63
+#: src/ConfigSettings.php:65
 msgid "Fin de support"
 msgstr ""
 
-#: src/ConfigSettings.php:65
+#: src/ConfigSettings.php:67
 msgid "Environnement"
 msgstr ""
 
-#: src/ConfigSettings.php:66
+#: src/ConfigSettings.php:68
 msgid "Antivirus"
 msgstr ""
 
-#: src/ConfigSettings.php:68
+#: src/ConfigSettings.php:70
 msgid "Sauvegardes"
 msgstr ""
 
-#: src/ConfigSettings.php:142
+#: src/ConfigSettings.php:144
 msgid "Vérification des nouvelles versions enregistrée."
 msgstr ""
 
-#: src/ConfigSettings.php:177
+#: src/ConfigSettings.php:179
 msgid "Contrôles du parc enregistrés."
 msgstr ""
 
-#: src/ConfigSettings.php:190
+#: src/ConfigSettings.php:192
 msgid "Contrôle de l'exposition enregistré."
 msgstr ""
 
-#: src/ConfigSettings.php:202
+#: src/ConfigSettings.php:203
+msgid "Contrôle des accès par API enregistré."
+msgstr ""
+
+#: src/ConfigSettings.php:215
 msgid "Éléments surveillés enregistrés."
 msgstr ""
 
-#: src/ConfigSettings.php:225
+#: src/ConfigSettings.php:238
 msgid "Réglages du rapport d'audit enregistrés."
 msgstr ""
 
-#: src/ConfigSettings.php:240
+#: src/ConfigSettings.php:253
 msgid "Réglages de fin de support enregistrés."
 msgstr ""
 
-#: src/ConfigSettings.php:246
+#: src/ConfigSettings.php:259
 msgid ""
 "Correspondances proposées ajoutées : vérifiez-les avant de télécharger les "
 "dates."
 msgstr ""
 
-#: src/ConfigSettings.php:260
+#: src/ConfigSettings.php:273
 #, php-format
 msgid "%1$d cycle(s) importé(s) pour %2$s."
 msgstr ""
 
-#: src/ConfigSettings.php:262
+#: src/ConfigSettings.php:275
 msgid ""
 "Fichier refusé : choisissez le fichier JSON d'un produit endoflife.date (2 "
 "Mo au plus) et indiquez son identifiant, par exemple « windows »."
 msgstr ""
 
-#: src/ConfigSettings.php:281
+#: src/ConfigSettings.php:294
 msgid "Blocage levé."
 msgstr ""
 
-#: src/ConfigSettings.php:281
+#: src/ConfigSettings.php:294
 msgid "Ce blocage n'existe plus."
 msgstr ""
 
-#: src/ConfigSettings.php:290 src/Console/LoginGuardCommand.php:59
+#: src/ConfigSettings.php:303 src/Console/LoginGuardCommand.php:59
 #, php-format
 msgid "%d blocage(s) levé(s), essais notés effacés."
 msgstr ""
 
-#: src/ConfigSettings.php:296
+#: src/ConfigSettings.php:309
 #, php-format
 msgid "%d ancien(s) essai(s) ou blocage(s) terminé(s) supprimé(s)."
 msgstr ""
 
-#: src/ConfigSettings.php:321
+#: src/ConfigSettings.php:334
 msgid ""
 "Réglages enregistrés, mais la protection reste désactivée : ajoutez d'abord "
 "aux comptes exclus du blocage au moins un compte d'administration actif "
 "(compte de secours)."
 msgstr ""
 
-#: src/ConfigSettings.php:330
+#: src/ConfigSettings.php:343
 msgid "Protection des connexions activée."
 msgstr ""
 
-#: src/ConfigSettings.php:331
+#: src/ConfigSettings.php:344
 msgid ""
 "Réglages de la protection des connexions enregistrés (protection désactivée)."
 msgstr ""
 
-#: src/ConfigSettings.php:353
+#: src/ConfigSettings.php:366
 msgid ""
 "Adresse de production ignorée : saisissez une adresse complète commençant "
 "par http:// ou https://."
 msgstr ""
 
-#: src/ConfigSettings.php:359
+#: src/ConfigSettings.php:372
 msgid "Environnement enregistré : production, aucun bandeau n'est affiché."
 msgstr ""
 
-#: src/ConfigSettings.php:361
+#: src/ConfigSettings.php:374
 #, php-format
 msgid ""
 "Environnement enregistré : %s. Le bandeau s'affiche à la prochaine page "
@@ -5618,7 +5904,7 @@ msgid "En alerte"
 msgstr ""
 
 #: src/NotificationTargetConfig.php:126 templates/audit.html.twig
-#: templates/audit/_exposure.html.twig
+#: templates/audit/_api_access.html.twig templates/audit/_exposure.html.twig
 msgid "Non vérifiable"
 msgstr ""
 
@@ -6120,7 +6406,8 @@ msgstr ""
 msgid "Délai maximal d'analyse (secondes)"
 msgstr ""
 
-#: templates/_antivirus_settings.html.twig templates/config.html.twig
+#: templates/_antivirus_settings.html.twig
+#: templates/audit/_api_access_settings.html.twig templates/config.html.twig
 msgid "Enregistrer"
 msgstr ""
 
@@ -6730,7 +7017,8 @@ msgstr ""
 msgid "Corriger"
 msgstr ""
 
-#: templates/audit.html.twig templates/audit/_exposure.html.twig
+#: templates/audit.html.twig templates/audit/_api_access.html.twig
+#: templates/audit/_exposure.html.twig
 #: templates/audit/_session_security.html.twig
 msgid "Critique"
 msgstr ""
@@ -6771,7 +7059,8 @@ msgstr ""
 msgid "Hors ligne"
 msgstr ""
 
-#: templates/audit.html.twig templates/audit/_exposure.html.twig
+#: templates/audit.html.twig templates/audit/_api_access.html.twig
+#: templates/audit/_exposure.html.twig
 #: templates/audit/_session_security.html.twig
 msgid "Information"
 msgstr ""
@@ -6784,7 +7073,8 @@ msgstr ""
 msgid "Mis à jour le"
 msgstr ""
 
-#: templates/audit.html.twig templates/audit/_exposure.html.twig
+#: templates/audit.html.twig templates/audit/_api_access.html.twig
+#: templates/audit/_exposure.html.twig
 msgid "Ouvrir les réglages"
 msgstr ""
 
@@ -6808,9 +7098,81 @@ msgstr ""
 msgid "Télécharger les dates"
 msgstr ""
 
-#: templates/audit.html.twig templates/audit/_exposure.html.twig
+#: templates/audit.html.twig templates/audit/_api_access.html.twig
+#: templates/audit/_exposure.html.twig
 #: templates/audit/_session_security.html.twig
 msgid "À surveiller"
+msgstr ""
+
+#: templates/audit/_api_access.html.twig
+msgid "Clients d'API jamais utilisés"
+msgstr ""
+
+#: templates/audit/_api_access.html.twig templates/audit/_exposure.html.twig
+#: templates/audit/_session_security.html.twig
+msgid "Conforme"
+msgstr ""
+
+#: templates/audit/_api_access.html.twig templates/audit/_exposure.html.twig
+msgid "Constaté"
+msgstr ""
+
+#: templates/audit/_api_access.html.twig templates/audit/_exposure.html.twig
+msgid "Contrôle"
+msgstr ""
+
+#: templates/audit/_api_access.html.twig
+msgid "Désactiver"
+msgstr ""
+
+#: templates/audit/_api_access.html.twig
+msgid ""
+"Désactiver ce client d'API ? Un programme qui s'en servirait serait refusé."
+msgstr ""
+
+#: templates/audit/_api_access.html.twig
+#, php-format
+msgid "Désactiver le client d'API %s"
+msgstr ""
+
+#: templates/audit/_api_access.html.twig
+#, php-format
+msgid ""
+"L'historique de ces clients ne contient aucun appel, et leur fiche n'a pas "
+"changé depuis plus de %d jours. Les désactiver est réversible depuis leur "
+"fiche."
+msgstr ""
+
+#: templates/audit/_api_access.html.twig
+msgid ""
+"Les programmes qui peuvent lire ou modifier GLPI sans passer par ses pages. "
+"L'audit ne lit et n'affiche jamais un jeton : seulement le compte ou le "
+"client qui en a un."
+msgstr ""
+
+#: templates/audit/_api_access.html.twig templates/audit/_exposure.html.twig
+msgid "Que faire ?"
+msgstr ""
+
+#: templates/audit/_api_access.html.twig
+msgid "Sans objet"
+msgstr ""
+
+#: templates/audit/_api_access.html.twig templates/audit/_exposure.html.twig
+#: templates/audit/_session_security.html.twig
+msgid "État"
+msgstr ""
+
+#: templates/audit/_api_access_settings.html.twig
+msgid ""
+"Mettre 0 pour ne pas contrôler l'utilisation ; les autres contrôles "
+"(adresses IP, jetons, mots de passe) restent faits. Pour un client d'API, "
+"l'audit s'appuie sur l'historique de sa fiche : réglez « Enregistrer les "
+"connexions » sur « Historique »."
+msgstr ""
+
+#: templates/audit/_api_access_settings.html.twig
+msgid "Signaler un accès par API inutilisé depuis (jours)"
 msgstr ""
 
 #: templates/audit/_blueprint_drift.html.twig templates/config.html.twig
@@ -6921,19 +7283,6 @@ msgid ""
 msgstr ""
 
 #: templates/audit/_exposure.html.twig
-#: templates/audit/_session_security.html.twig
-msgid "Conforme"
-msgstr ""
-
-#: templates/audit/_exposure.html.twig
-msgid "Constaté"
-msgstr ""
-
-#: templates/audit/_exposure.html.twig
-msgid "Contrôle"
-msgstr ""
-
-#: templates/audit/_exposure.html.twig
 msgid ""
 "Les requêtes vers l'adresse de GLPI sont désactivées : l'accès aux dossiers "
 "files/ et config/ depuis un navigateur n'est pas vérifié."
@@ -6941,15 +7290,6 @@ msgstr ""
 
 #: templates/audit/_exposure.html.twig
 msgid "Même conseil que ci-dessus."
-msgstr ""
-
-#: templates/audit/_exposure.html.twig
-msgid "Que faire ?"
-msgstr ""
-
-#: templates/audit/_exposure.html.twig
-#: templates/audit/_session_security.html.twig
-msgid "État"
 msgstr ""
 
 #: templates/audit/_hardening_score.html.twig

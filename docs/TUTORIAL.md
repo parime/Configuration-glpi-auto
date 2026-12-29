@@ -269,6 +269,15 @@ réglages du plugin permet d'arrêter ces requêtes et d'écrire une exception j
 voulu (un GLPI de test en HTTP, par exemple). L'audit ne corrige rien : les réglages se font sur le
 serveur.
 
+**Accès par API** : la page d'audit montre les programmes qui peuvent lire ou modifier GLPI sans passer
+par ses pages : clients d'API ouverts à toutes les adresses ou sans jeton d'application, connexion par
+mot de passe, comptes d'administration ou désactivés qui ont un jeton, clients OAuth aux portées
+étendues. Un jeton n'est jamais lu ni affiché, seulement le nom du compte ou du client. GLPI ne note
+pas la dernière utilisation d'un client d'API : pour la connaître, réglez « Enregistrer les connexions »
+sur « Historique » dans sa fiche ; sinon l'audit indique « Non vérifiable ». Si l'historique prouve
+qu'un client n'a jamais servi, un bouton permet de le désactiver, après confirmation. Le délai (90 jours
+par défaut) se change dans l'onglet « Audit » des réglages du plugin.
+
 ![Étape 14 : Réglages généraux GLPI](screenshots/14-reglages-generaux.png)
 
 ### Étape 15 : Général & Outils
@@ -654,6 +663,14 @@ logged in; it must answer "forbidden" or "not found". Under GLPI 12, an internal
 default: the audit page gives the line to add to `config/local_define.php`. The "Audit" tab of the
 plugin settings can stop these requests and record a justified exception for an intended gap (a test
 GLPI over HTTP, for example). The audit fixes nothing: the settings are made on the server.
+
+**API access**: the audit page shows the programs that can read or change GLPI without going through its
+pages: API clients open to every address or without an application token, login with a password,
+administration or disabled accounts that have a token, OAuth clients with extended scopes. A token is
+never read or shown, only the name of the account or client. GLPI does not record the last use of an API
+client: to know it, set "Log connections" to "Historical" on its form; otherwise the audit says "Cannot
+be verified". If the history proves that a client was never used, a button disables it, after
+confirmation. The delay (90 days by default) is set in the "Audit" tab of the plugin settings.
 
 ![Étape 14 : Réglages généraux GLPI](screenshots/14-reglages-generaux.png)
 

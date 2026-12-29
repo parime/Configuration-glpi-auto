@@ -18,6 +18,7 @@
 namespace GlpiPlugin\Configurationglpiauto;
 
 use CommonDBTM;
+use GlpiPlugin\Configurationglpiauto\Audit\Api\ApiAccessRules;
 use GlpiPlugin\Configurationglpiauto\Audit\Exposure\ExposureRules;
 
 /**
@@ -272,6 +273,7 @@ class Config extends Compat\Base\ConfigBase
             'audit_versions_gap' => 3,
             'audit_exposure_http' => 1,
             'audit_exposure_exceptions' => '',
+            'audit_api_days' => ApiAccessRules::DEFAULT_DAYS,
             // Issue #581 : environnement de l'instance, production par défaut (aucun bandeau).
             'instance_environment' => 'production',
             'instance_environment_label' => '',
@@ -737,6 +739,11 @@ class Config extends Compat\Base\ConfigBase
         // Issue #582 : seuil d'écart de versions borné (0 = contrôle désactivé).
         if (isset($input['audit_versions_gap'])) {
             $input['audit_versions_gap'] = \GlpiPlugin\Configurationglpiauto\Audit\SoftwareVersions::threshold($input['audit_versions_gap']);
+        }
+
+        // Issue #612 : délai sans utilisation d'un accès par API, borné (0 = utilisation non contrôlée).
+        if (isset($input['audit_api_days'])) {
+            $input['audit_api_days'] = ApiAccessRules::days($input['audit_api_days']);
         }
 
         // Issue #606 : exceptions justifiées de l'exposition (contrôles connus, texte sans balise).

@@ -15,6 +15,7 @@
  * -------------------------------------------------------------------------
  */
 
+use GlpiPlugin\Configurationglpiauto\Audit\Api\ApiAccess;
 use GlpiPlugin\Configurationglpiauto\Audit\AuditControlCatalog;
 use GlpiPlugin\Configurationglpiauto\Audit\AuditHistory;
 use GlpiPlugin\Configurationglpiauto\Audit\AuditReportCron;
@@ -62,6 +63,20 @@ if (isset($_POST['adopt_drift'])) {
     }
 
     Html::redirect(\GlpiPlugin\Configurationglpiauto\FrontUrl::get('audit.php') . '#blueprint-drift');
+}
+
+// Issue #612 : désactivation, après confirmation, d'un client d'API dont l'historique prouve qu'il n'a
+// jamais servi (preuve relue au moment de l'action).
+if (isset($_POST['disable_api_client'])) {
+    Session::checkRight(Config::$rightname, UPDATE);
+    Session::checkRight('config', UPDATE);
+    if (ApiAccess::disableUnusedClient((int) $_POST['disable_api_client'])) {
+        Session::addMessageAfterRedirect(__('Client d\'API désactivé. Vous pouvez le réactiver depuis sa fiche.', 'configurationglpiauto'));
+    } else {
+        Session::addMessageAfterRedirect(__('Ce client d\'API n\'a pas été désactivé : il a servi ou changé entre-temps.', 'configurationglpiauto'), false, ERROR);
+    }
+
+    Html::redirect(\GlpiPlugin\Configurationglpiauto\FrontUrl::get('audit.php') . '#cga-api-access');
 }
 
 // Issue #495 : les réglages (contrôles du parc, fin de support, rapport périodique) sont dans la page
@@ -236,6 +251,8 @@ if ($reportTaskFound && (int) $reportTask->fields['state'] !== CronTask::STATE_D
     'sessions'              => \GlpiPlugin\Configurationglpiauto\Audit\SessionSecurity::view(),
     // Issue #606 : exposition de l'instance (HTTPS, cookie, débogage, dossiers servis par le web).
     'exposure'              => \GlpiPlugin\Configurationglpiauto\Audit\Exposure\InstanceExposure::view(),
+    // Issue #612 : accès par API (aucun jeton lu ni affiché).
+    'api_access'            => ApiAccess::view(),
     'eol'                   => [
         'enabled' => !empty($config->fields['audit_eol_enabled']),
         'offline' => !empty($config->fields['audit_eol_offline']),
