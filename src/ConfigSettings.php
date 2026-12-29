@@ -27,6 +27,10 @@ use GlpiPlugin\Configurationglpiauto\Audit\EndOfLife\EndOfLifeCache;
 use GlpiPlugin\Configurationglpiauto\Audit\EndOfLife\EndOfLifeMapping;
 use GlpiPlugin\Configurationglpiauto\Audit\Exposure\ExposureRules;
 use GlpiPlugin\Configurationglpiauto\Audit\Exposure\InstanceExposure;
+use GlpiPlugin\Configurationglpiauto\Audit\Health\CronHealth;
+use GlpiPlugin\Configurationglpiauto\Audit\Health\HealthReport;
+use GlpiPlugin\Configurationglpiauto\Audit\Health\HealthRules;
+use GlpiPlugin\Configurationglpiauto\Audit\Health\QueueHealth;
 use GlpiPlugin\Configurationglpiauto\Audit\SoftwareVersions;
 use GlpiPlugin\Configurationglpiauto\Install\BackupPage;
 use GlpiPlugin\Configurationglpiauto\LoginGuard\LoginGuard;
@@ -101,7 +105,7 @@ final class ConfigSettings
     {
         return isset($post['save_park']) || isset($post['save_report'])
             || isset($post['save_eol']) || isset($post['suggest_eol']) || isset($post['import_eol'])
-            || isset($post['save_drift']) || isset($post['save_exposure']) || isset($post['save_api_access']) || isset($post['save_version_check'])
+            || isset($post['save_drift']) || isset($post['save_exposure']) || isset($post['save_api_access']) || isset($post['save_health']) || isset($post['save_version_check'])
             || isset($post['save_loginguard']) || isset($post['loginguard_unblock'])
             || isset($post['loginguard_unblock_all']) || isset($post['loginguard_purge'])
             || isset($post['save_environment'])
@@ -201,6 +205,22 @@ final class ConfigSettings
                 'audit_api_days' => ApiAccessRules::days($post['audit_api_days'] ?? null),
             ]);
             Session::addMessageAfterRedirect(__('Contrôle des accès par API enregistré.', 'configurationglpiauto'));
+
+            return self::TAB_AUDIT;
+        }
+
+        // Issue #605 : seuils, actions indispensables et exceptions de la santé de GLPI.
+        if (isset($post['save_health'])) {
+            $input = ['id' => $config->getID()];
+            foreach (['audit_cron_late_factor', 'audit_cron_stuck_hours', 'audit_queue_max_pending', 'audit_queue_max_age'] as $field) {
+                $input[$field] = $post[$field] ?? '';
+            }
+            $input['audit_health_exceptions'] = $post['audit_health_exceptions'] ?? [];
+            if (isset($post['audit_cron_essential'])) {
+                $input['audit_cron_essential'] = $post['audit_cron_essential'];
+            }
+            $config->update($input);
+            Session::addMessageAfterRedirect(__('Contrôle de la santé de GLPI enregistré.', 'configurationglpiauto'));
 
             return self::TAB_AUDIT;
         }
@@ -517,6 +537,23 @@ final class ConfigSettings
             ],
             // Issue #612 : accès par API.
             'api_access' => ['days' => ApiAccess::days(), 'max' => ApiAccessRules::MAX_DAYS],
+            // Issue #605 : santé des actions automatiques et des notifications (onglet Audit seulement).
+            'health'   => $tab === self::TAB_AUDIT ? [
+                'late_factor' => CronHealth::lateFactor(),
+                'stuck_hours' => CronHealth::stuckHours(),
+                'max_pending' => QueueHealth::maxPending(),
+                'max_age'     => QueueHealth::maxAge(),
+                'choices'     => CronHealth::choices(),
+                'essential'   => HealthRules::essential($config->fields['audit_cron_essential'] ?? null),
+                'labels'      => HealthReport::labels(),
+                'exceptions'  => HealthReport::exceptions(),
+                'limits'      => [
+                    'late_factor' => HealthRules::MAX_LATE_FACTOR,
+                    'hours'       => HealthRules::MAX_HOURS,
+                    'pending'     => HealthRules::MAX_PENDING,
+                    'reason'      => HealthRules::REASON_MAX,
+                ],
+            ] : null,
             'drift'    => [
                 'labels'  => \GlpiPlugin\Configurationglpiauto\Audit\BlueprintDrift::objectLabels(),
                 'watched' => $config->getDriftObjects(),

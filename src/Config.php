@@ -20,6 +20,7 @@ namespace GlpiPlugin\Configurationglpiauto;
 use CommonDBTM;
 use GlpiPlugin\Configurationglpiauto\Audit\Api\ApiAccessRules;
 use GlpiPlugin\Configurationglpiauto\Audit\Exposure\ExposureRules;
+use GlpiPlugin\Configurationglpiauto\Audit\Health\HealthRules;
 
 /**
  * Plugin-wide settings screen (Configuration > Plugins > wrench icon), a single row (id=1). For
@@ -274,6 +275,13 @@ class Config extends Compat\Base\ConfigBase
             'audit_exposure_http' => 1,
             'audit_exposure_exceptions' => '',
             'audit_api_days' => ApiAccessRules::DEFAULT_DAYS,
+            'audit_cron_late_factor' => HealthRules::DEFAULT_LATE_FACTOR,
+            'audit_cron_stuck_hours' => HealthRules::DEFAULT_STUCK_HOURS,
+            // #605 : null = liste d'actions indispensables par défaut.
+            'audit_cron_essential' => null,
+            'audit_queue_max_pending' => HealthRules::DEFAULT_MAX_PENDING,
+            'audit_queue_max_age' => HealthRules::DEFAULT_MAX_AGE,
+            'audit_health_exceptions' => '',
             // Issue #581 : environnement de l'instance, production par défaut (aucun bandeau).
             'instance_environment' => 'production',
             'instance_environment_label' => '',
@@ -744,6 +752,28 @@ class Config extends Compat\Base\ConfigBase
         // Issue #612 : délai sans utilisation d'un accès par API, borné (0 = utilisation non contrôlée).
         if (isset($input['audit_api_days'])) {
             $input['audit_api_days'] = ApiAccessRules::days($input['audit_api_days']);
+        }
+
+        // Issue #605 : seuils de santé bornés (0 = contrôle désactivé), actions indispensables et
+        // exceptions justifiées connues.
+        foreach (
+            [
+                'audit_cron_late_factor'  => [HealthRules::DEFAULT_LATE_FACTOR, HealthRules::MAX_LATE_FACTOR],
+                'audit_cron_stuck_hours'  => [HealthRules::DEFAULT_STUCK_HOURS, HealthRules::MAX_HOURS],
+                'audit_queue_max_pending' => [HealthRules::DEFAULT_MAX_PENDING, HealthRules::MAX_PENDING],
+                'audit_queue_max_age'     => [HealthRules::DEFAULT_MAX_AGE, HealthRules::MAX_HOURS],
+            ] as $field => [$default, $max]
+        ) {
+            if (isset($input[$field])) {
+                $input[$field] = HealthRules::bounded($input[$field], $default, $max);
+            }
+        }
+        if (isset($input['audit_cron_essential'])) {
+            $input['audit_cron_essential'] = json_encode(HealthRules::essential($input['audit_cron_essential']));
+        }
+        if (isset($input['audit_health_exceptions'])) {
+            $exceptions = HealthRules::exceptions($input['audit_health_exceptions']);
+            $input['audit_health_exceptions'] = $exceptions === [] ? '' : json_encode($exceptions, JSON_UNESCAPED_UNICODE);
         }
 
         // Issue #606 : exceptions justifiées de l'exposition (contrôles connus, texte sans balise).

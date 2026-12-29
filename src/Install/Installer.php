@@ -248,6 +248,12 @@ final class Installer
                 `audit_exposure_http` tinyint NOT NULL DEFAULT 1,
                 `audit_exposure_exceptions` text,
                 `audit_api_days` int NOT NULL DEFAULT 90,
+                `audit_cron_late_factor` int NOT NULL DEFAULT 3,
+                `audit_cron_stuck_hours` int NOT NULL DEFAULT 2,
+                `audit_cron_essential` text,
+                `audit_queue_max_pending` int NOT NULL DEFAULT 100,
+                `audit_queue_max_age` int NOT NULL DEFAULT 2,
+                `audit_health_exceptions` text,
                 `instance_environment` varchar(255) NOT NULL DEFAULT 'production',
                 `instance_environment_label` varchar(255) NOT NULL DEFAULT '',
                 `instance_banner_text` text,
@@ -467,6 +473,14 @@ final class Installer
             $migration->addField(self::CONFIGS_TABLE, 'audit_exposure_exceptions', 'text');
             // #612 : délai (en jours) sans utilisation d'un accès par API, 0 = utilisation non contrôlée.
             $migration->addField(self::CONFIGS_TABLE, 'audit_api_days', 'integer', ['value' => 90]);
+            // #605 : santé des actions automatiques et de la file des notifications (seuils, 0 =
+            // contrôle désactivé ; liste d'actions indispensables et exceptions en JSON).
+            $migration->addField(self::CONFIGS_TABLE, 'audit_cron_late_factor', 'integer', ['value' => 3]);
+            $migration->addField(self::CONFIGS_TABLE, 'audit_cron_stuck_hours', 'integer', ['value' => 2]);
+            $migration->addField(self::CONFIGS_TABLE, 'audit_cron_essential', 'text');
+            $migration->addField(self::CONFIGS_TABLE, 'audit_queue_max_pending', 'integer', ['value' => 100]);
+            $migration->addField(self::CONFIGS_TABLE, 'audit_queue_max_age', 'integer', ['value' => 2]);
+            $migration->addField(self::CONFIGS_TABLE, 'audit_health_exceptions', 'text');
             // #581 : environnement de l'instance ; production par défaut, donc aucun bandeau sur
             // une instance mise à jour tant que l'administrateur ne choisit pas un autre environnement.
             $migration->addField(self::CONFIGS_TABLE, 'instance_environment', 'string', ['value' => 'production']);
