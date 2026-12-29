@@ -9,6 +9,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Audit : accès par API** (#612). Nouveau contrôle en lecture seule (poids sécurité) et section
+  « Accès par API » dans la page d'audit : clients de l'API REST historique ouverts à toutes les
+  adresses IPv4 ou IPv6 ou sans jeton d'application, connexion à l'API par mot de passe, API activée
+  sans client ou sans appel depuis N jours, jetons des comptes d'administration et des comptes
+  désactivés, clients OAuth de l'API v2 (portées, autorisation « password », adresses, utilisation).
+  Aucun jeton n'est lu ni affiché : seulement le compte ou le client concerné. Ce que GLPI
+  n'enregistre pas (dernière utilisation d'un client sans historique) est « Non vérifiable ». Un
+  client dont l'historique prouve qu'il n'a jamais servi peut être désactivé, après confirmation et
+  avec le droit de modifier la configuration. Délai réglable dans l'onglet « Audit » des réglages
+  (90 jours par défaut, 0 = utilisation non contrôlée).
+
 ## [1.47.0] - 2026-12-29
 
 ### Added
@@ -34,16 +47,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   échec : il est affiché comme tel et sort de la note de durcissement. La sortie JSON de la commande
   d'audit gagne le champ `unverifiable`, et la notification du rapport la balise
   `##audit.unverifiable##`.
-- **Audit : accès par API** (#612). Nouveau contrôle en lecture seule (poids sécurité) et section
-  « Accès par API » dans la page d'audit : clients de l'API REST historique ouverts à toutes les
-  adresses IPv4 ou IPv6 ou sans jeton d'application, connexion à l'API par mot de passe, API activée
-  sans client ou sans appel depuis N jours, jetons des comptes d'administration et des comptes
-  désactivés, clients OAuth de l'API v2 (portées, autorisation « password », adresses, utilisation).
-  Aucun jeton n'est lu ni affiché : seulement le compte ou le client concerné. Ce que GLPI
-  n'enregistre pas (dernière utilisation d'un client sans historique) est « Non vérifiable ». Un
-  client dont l'historique prouve qu'il n'a jamais servi peut être désactivé, après confirmation et
-  avec le droit de modifier la configuration. Délai réglable dans l'onglet « Audit » des réglages
-  (90 jours par défaut, 0 = utilisation non contrôlée).
 
 ### Security
 
