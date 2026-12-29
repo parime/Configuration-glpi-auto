@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.48.0] - 2026-12-29
+
 ### Added
 
 - **Audit : accès par API** (#612). Nouveau contrôle en lecture seule (poids sécurité) et section
