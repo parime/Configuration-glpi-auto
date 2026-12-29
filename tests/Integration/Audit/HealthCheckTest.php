@@ -75,11 +75,18 @@ final class HealthCheckTest extends TestCase
         }
         $this->setQueueMode($this->realQueue, 'ajax');
         \Config::setConfigurationValues('core', ['use_notifications' => 1, 'notifications_mailing' => 1, 'smtp_max_retries' => 5]);
-        // Base saine : toutes les actions planifiées, lancées à l'instant par le serveur.
-        $DB->update(CronTask::getTable(), ['state' => 1, 'mode' => 2, 'lastrun' => date('Y-m-d H:i:s'), 'hourmin' => 0, 'hourmax' => 24], [new \Glpi\DBAL\QueryExpression('true')]);
+        // Base saine : les actions actives sont planifiées, lancées à l'instant par le serveur. Les
+        // actions désactivées le restent (le cron de l'instance ne doit pas se mettre à les lancer),
+        // sauf les trois jugées indispensables ici. Une transaction : une seule écriture sur le disque.
+        $healthy = ['mode' => 2, 'lastrun' => date('Y-m-d H:i:s'), 'hourmin' => 0, 'hourmax' => 24];
         if ($DB->fieldExists(CronTask::getTable(), 'next_run')) {
-            $DB->update(CronTask::getTable(), ['next_run' => null, 'error_count' => 0], [new \Glpi\DBAL\QueryExpression('true')]);
+            $healthy += ['next_run' => null, 'error_count' => 0];
         }
+        $DB->beginTransaction();
+        $DB->update(CronTask::getTable(), $healthy, [new \Glpi\DBAL\QueryExpression('true')]);
+        $DB->update(CronTask::getTable(), ['state' => 1], ['state' => ['<>', 0]]);
+        $DB->update(CronTask::getTable(), ['state' => 1], ['name' => ['session', 'watcher', 'queuednotification']]);
+        $DB->commit();
         $DB->delete(CronTaskLog::getTable(), ['state' => CronTaskLog::STATE_ERROR]);
         $this->save([]);
     }
