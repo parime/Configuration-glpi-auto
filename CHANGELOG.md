@@ -9,8 +9,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [1.57.0] - 2026-12-31
-
 ### Added
 
 - **Import direct depuis Zendesk, Freshdesk et Znuny** (#575). Tickets, conversations, notes internes et
@@ -19,6 +17,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   entités et les correspondances ; les notes internes deviennent des suivis privés. Un service web en
   lecture seule est fourni pour Znuny et OTRS 6. Un réimport ne crée pas de doublon et aucune notification
   n'est envoyée. Les pièces jointes ne sont pas reprises.
+
+### Fixed
+
+- **Import de tickets, auteur nommé « Support »** (#575). Un message signé de ce nom n'est plus attribué au
+  compte interne de GLPI, qui porte le même nom : le nom d'origine reste affiché.
+
+## [1.57.0] - 2026-12-31
+
+### Added
+
 - **Import direct depuis iTop** (#617). Demandes et incidents sont lus par l'API REST/JSON d'iTop, en
   lecture seule, avec un compte ou un jeton jamais enregistré. L'aperçu à blanc propose les organisations
   en entités et les correspondances ; le journal public devient des suivis, le journal privé des suivis
@@ -30,8 +38,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- **Import de tickets, auteur nommé « Support »** (#575). Un message signé de ce nom n'est plus attribué au
-  compte interne de GLPI, qui porte le même nom : le nom d'origine reste affiché.
 - **Import CSV, fichier des commentaires** (#617). Quand ce fichier avait à la fois une colonne « ID »
   (numéro du message) et une colonne « Ticket Number », aucun commentaire n'était rattaché à son
   ticket. La colonne qui nomme le ticket passe d'abord, et elle peut être choisie à l'écran.
