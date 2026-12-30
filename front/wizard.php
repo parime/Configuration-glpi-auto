@@ -15,8 +15,6 @@
  * -------------------------------------------------------------------------
  */
 
-use GlpiPlugin\Configurationglpiauto\AbroadMissionFormBuilder;
-use GlpiPlugin\Configurationglpiauto\AccessBadgeFormBuilder;
 use GlpiPlugin\Configurationglpiauto\AssetsignSetupBuilder;
 use GlpiPlugin\Configurationglpiauto\AssetsignTriggerBuilder;
 use GlpiPlugin\Configurationglpiauto\AssetTypeBuilder;
@@ -36,14 +34,11 @@ use GlpiPlugin\Configurationglpiauto\ConfigHistory;
 use GlpiPlugin\Configurationglpiauto\ConfigurationProfile;
 use GlpiPlugin\Configurationglpiauto\ContractReviewFormBuilder;
 use GlpiPlugin\Configurationglpiauto\CountryHolidayBuilder;
-use GlpiPlugin\Configurationglpiauto\CurativeMaintenanceFormBuilder;
 use GlpiPlugin\Configurationglpiauto\DashboardBuilder;
 use GlpiPlugin\Configurationglpiauto\DeliveryTrackingFormBuilder;
 use GlpiPlugin\Configurationglpiauto\DeploymentRights;
 use GlpiPlugin\Configurationglpiauto\DockerInventorySetup;
 use GlpiPlugin\Configurationglpiauto\DocumentManagementBuilder;
-use GlpiPlugin\Configurationglpiauto\DoorLockBadgeFormBuilder;
-use GlpiPlugin\Configurationglpiauto\ElectricalInterventionFormBuilder;
 use GlpiPlugin\Configurationglpiauto\EntityAddressBuilder;
 use GlpiPlugin\Configurationglpiauto\EntityBuilder;
 use GlpiPlugin\Configurationglpiauto\EntityInventoryRuleBuilder;
@@ -58,11 +53,8 @@ use GlpiPlugin\Configurationglpiauto\GeneralSettingsBuilder;
 use GlpiPlugin\Configurationglpiauto\GrcmanagerCisoGroupBuilder;
 use GlpiPlugin\Configurationglpiauto\GrcmanagerPeriodicReviewBuilder;
 use GlpiPlugin\Configurationglpiauto\GrcmanagerRiskCatalogBuilder;
-use GlpiPlugin\Configurationglpiauto\HeatingClimateFormBuilder;
 use GlpiPlugin\Configurationglpiauto\HelpdeskFormBuilder;
 use GlpiPlugin\Configurationglpiauto\InstrumentCalibrationFormBuilder;
-use GlpiPlugin\Configurationglpiauto\InvoicePaymentFormBuilder;
-use GlpiPlugin\Configurationglpiauto\ItemReturnFormBuilder;
 use GlpiPlugin\Configurationglpiauto\KnowbaseCategoryBuilder;
 use GlpiPlugin\Configurationglpiauto\LeaveRequestFormBuilder;
 use GlpiPlugin\Configurationglpiauto\LineOperatorBuilder;
@@ -87,7 +79,6 @@ use GlpiPlugin\Configurationglpiauto\ProjectTaxonomyBuilder;
 use GlpiPlugin\Configurationglpiauto\ProjectTemplateBuilder;
 use GlpiPlugin\Configurationglpiauto\RecurringTicketLibraryBuilder;
 use GlpiPlugin\Configurationglpiauto\RecyclingRequestFormBuilder;
-use GlpiPlugin\Configurationglpiauto\RelocationArchivingFormBuilder;
 use GlpiPlugin\Configurationglpiauto\RemoteWorkFormBuilder;
 use GlpiPlugin\Configurationglpiauto\RequestFormLibraryBuilder;
 use GlpiPlugin\Configurationglpiauto\RequestTypeTranslationBuilder;
@@ -103,15 +94,12 @@ use GlpiPlugin\Configurationglpiauto\SoftwareCategoryBuilder;
 use GlpiPlugin\Configurationglpiauto\SoftwareDictionaryBuilder;
 use GlpiPlugin\Configurationglpiauto\SoftwareLicenseTypeBuilder;
 use GlpiPlugin\Configurationglpiauto\SolutionLibraryBuilder;
-use GlpiPlugin\Configurationglpiauto\StaffMovementFormBuilder;
 use GlpiPlugin\Configurationglpiauto\StateBuilder;
-use GlpiPlugin\Configurationglpiauto\SupplyOrderFormBuilder;
 use GlpiPlugin\Configurationglpiauto\SupportTierBuilder;
 use GlpiPlugin\Configurationglpiauto\TagBuilder;
 use GlpiPlugin\Configurationglpiauto\TaskCategoryBuilder;
 use GlpiPlugin\Configurationglpiauto\TaskTemplateBuilder;
 use GlpiPlugin\Configurationglpiauto\TicketTemplateBuilder;
-use GlpiPlugin\Configurationglpiauto\TrainingRequestFormBuilder;
 use GlpiPlugin\Configurationglpiauto\TwoFactorBuilder;
 use GlpiPlugin\Configurationglpiauto\UserCategoryBuilder;
 use GlpiPlugin\Configurationglpiauto\ValidationRoutingBuilder;
@@ -122,10 +110,8 @@ use GlpiPlugin\Configurationglpiauto\VehicleMaintenanceFormBuilder;
 use GlpiPlugin\Configurationglpiauto\VideoSurveillanceFormBuilder;
 use GlpiPlugin\Configurationglpiauto\VipBuilder;
 use GlpiPlugin\Configurationglpiauto\WaitReasonBuilder;
-use GlpiPlugin\Configurationglpiauto\WaterLeakFormBuilder;
 use GlpiPlugin\Configurationglpiauto\WebhookTemplateBuilder;
 use GlpiPlugin\Configurationglpiauto\WebsiteUpdateFormBuilder;
-use GlpiPlugin\Configurationglpiauto\WorkplaceSafetyFormBuilder;
 
 // Les pages front sont incluses depuis une méthode du routeur GLPI : $CFG_GLPI n'y est
 // visible qu'après une déclaration globale explicite.
@@ -612,21 +598,15 @@ if (isset($_POST['finish'])) {
     $fireSafetyAssetCreated = $canUpdateCoreConfig ? (new FireSafetyAssetBuilder())->build($config) : 0;
     $physicalSecurityAssetCreated = $canUpdateCoreConfig ? (new PhysicalSecurityAssetBuilder())->build($config) : 0;
     $servicesCreated = (new ServiceCatalogBuilder())->build($config);
-    // Runs right after ServiceCatalogBuilder: same self-service catalog, one dedicated pilot
-    // service with real typed questions and a computed ticket title instead of the generic
-    // Title/Description-only shape (issue #208, pilot for #207).
-    $abroadMissionFormCreated = (new AbroadMissionFormBuilder())->build($config);
     // Issue #207 : the 6 SERVICES entries flagged 'smart' in ServiceCatalogBuilder are built here
-    // instead, each by its own dedicated builder (same pilot pattern as AbroadMissionFormBuilder
-    // just above) with real question fields, a computed ticket title and/or conditional questions
-    // where that genuinely adds value, see ServiceCatalogBuilder's own docblock for the full
+    // instead, each by its own dedicated builder, with real question fields, a computed ticket
+    // title and/or conditional questions where that genuinely adds value, see ServiceCatalogBuilder's own docblock for the full
     // triage. Gated the same way the plain entry they replace was (service_catalog_enabled + the
     // branch checkbox), no extra toggle of their own.
     // Issue #320 : « Demande de licence logicielle » et « Demande d'accès VPN » sont passés dans
-    // RequestFormLibraryBuilder (plus bas) avec le reste des formulaires IT & SI.
-    $accessBadgeFormCreated = (new AccessBadgeFormBuilder())->build($config);
+    // RequestFormLibraryBuilder (plus bas), avec les formulaires IT & SI et les formulaires conditionnels des autres domaines
+    // (badge d'accès, mouvements de personnel, mission à l'étranger...).
     $leaveRequestFormCreated = (new LeaveRequestFormBuilder())->build($config);
-    $staffMovementFormCreated = (new StaffMovementFormBuilder())->build($config);
     $meetingRoomFormCreated = (new MeetingRoomFormBuilder())->build($config);
     // Issue #207 generalized to the rest of the catalog (42 more SERVICES entries, now also
     // flagged 'smart'), per explicit maintainer request: the six-service wave above was judged too
@@ -639,27 +619,17 @@ if (isset($_POST['finish'])) {
     // Issue #320 : les formulaires IT & SI de cette vague (logiciels, comptes, réseau, poste de
     // travail, messagerie) sont désormais décrits dans RequestFormLibraryBuilder, ci-dessous.
     $catalogSmartFormBuilders = [
-        new HeatingClimateFormBuilder(),
-        new ElectricalInterventionFormBuilder(),
         new FurnitureRequestFormBuilder(),
-        new WaterLeakFormBuilder(),
-        new DoorLockBadgeFormBuilder(),
         new CleanlinessRequestFormBuilder(),
         new VehicleMaintenanceFormBuilder(),
         new VehicleIncidentFormBuilder(),
         new FuelCardFormBuilder(),
-        new TrainingRequestFormBuilder(),
         new RemoteWorkFormBuilder(),
-        new SupplyOrderFormBuilder(),
-        new ItemReturnFormBuilder(),
         new DeliveryTrackingFormBuilder(),
-        new RelocationArchivingFormBuilder(),
         new VideoSurveillanceFormBuilder(),
-        new WorkplaceSafetyFormBuilder(),
         new OfficeSuppliesFormBuilder(),
         new BreakRoomFormBuilder(),
         new RecyclingRequestFormBuilder(),
-        new InvoicePaymentFormBuilder(),
         new ContractReviewFormBuilder(),
         new MailPrintingFormBuilder(),
         new WebsiteUpdateFormBuilder(),
@@ -668,7 +638,6 @@ if (isset($_POST['finish'])) {
         new NonConformityFormBuilder(),
         new AuditRequestFormBuilder(),
         new PreventiveMaintenanceFormBuilder(),
-        new CurativeMaintenanceFormBuilder(),
         new InstrumentCalibrationFormBuilder(),
     ];
     $catalogSmartFormsUpgraded = 0;
@@ -928,17 +897,8 @@ if (isset($_POST['finish'])) {
     if ($servicesCreated > 0) {
         $messages[] = sprintf(__('%d services créés dans le catalogue.', 'configurationglpiauto'), $servicesCreated);
     }
-    if ($abroadMissionFormCreated) {
-        $messages[] = __('Service "Demande de droit d\'accès / mission à l\'étranger" créé (titre de ticket calculé automatiquement).', 'configurationglpiauto');
-    }
-    if ($accessBadgeFormCreated) {
-        $messages[] = __('Service "Demande de badge d\'accès" enrichi (titre de ticket calculé automatiquement).', 'configurationglpiauto');
-    }
     if ($leaveRequestFormCreated) {
         $messages[] = __('Service "Demande de congé ou absence" enrichi (question conditionnelle, titre de ticket calculé automatiquement).', 'configurationglpiauto');
-    }
-    if ($staffMovementFormCreated) {
-        $messages[] = __('Service "Déclarer une arrivée, un départ ou une mutation" enrichi (question conditionnelle, titre de ticket calculé automatiquement).', 'configurationglpiauto');
     }
     if ($meetingRoomFormCreated) {
         $messages[] = __('Service "Réservation ou problème d\'équipement de salle de réunion" enrichi (question conditionnelle).', 'configurationglpiauto');

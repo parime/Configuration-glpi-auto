@@ -17,6 +17,7 @@
 
 namespace GlpiPlugin\Configurationglpiauto;
 
+use Glpi\Asset\AssetDefinition;
 use Glpi\Form\Category as FormCategory;
 use Glpi\Form\Condition\ConditionData;
 use Glpi\Form\Condition\CreationStrategy;
@@ -108,6 +109,9 @@ use User;
  *   destination par option, créée seulement si l'option est choisie, `CreationStrategy::CREATED_IF`) ;
  * - texte de présentation de chaque formulaire dans le catalogue (`description`).
  *
+ * Les définitions portent leur branche (`branch`, IT & SI par défaut) : les formulaires conditionnels
+ * des autres domaines sont dans `Data\BranchFormCatalog`.
+ *
  * Mêmes conditions que les autres formulaires du catalogue : `service_catalog_enabled` et la
  * branche cochée ; une catégorie introuvable (branche décochée, catégorie renommée) saute le
  * formulaire au lieu de le créer sans catégorie. Relancer l'assistant met à jour un formulaire dont
@@ -115,9 +119,8 @@ use User;
  */
 class RequestFormLibraryBuilder
 {
-    private const BRANCH_KEY = 'it';
-
-    private const ILLUSTRATION = 'asset-desktop-1';
+    /** Branche d'une définition qui n'en nomme pas. */
+    private const DEFAULT_BRANCH = 'it';
 
     /** Catégorie ITIL (sous IT & SI) et sous-rubrique du catalogue des demandes d'application métier. */
     private const BUSINESS_APPLICATION = 'Application métier';
@@ -135,18 +138,61 @@ class RequestFormLibraryBuilder
      */
     private const LEGACY_UNTOUCHED_WINDOW = 60;
 
+    /**
+     * Champs de destination que le plugin a pu écrire avant le suivi. L'onglet « Destinations » de
+     * GLPI enregistre toujours tous les champs (demandeur, attribution, entité...) sans toucher à la
+     * date du formulaire : un autre champ présent révèle une retouche.
+     */
+    private const PLUGIN_DESTINATION_FIELDS = [
+        TitleField::class,
+        ITILCategoryField::class,
+        RequestTypeField::class,
+        ObserverField::class,
+        AssociatedItemsField::class,
+        ValidationField::class,
+        UrgencyField::class,
+        LocationField::class,
+    ];
+
     /** @var array<string, string> clé de définition => statut `ManagedForm::*` du dernier build() */
     private array $statuses = [];
 
     /**
      * Clé => définition de chaque formulaire : données seules, dans
-     * `Data\RequestFormLibraryCatalog` (#529), avec la description du format.
+     * `Data\RequestFormLibraryCatalog` (#529), avec la description du format. Une question sur un
+     * type d'actif absent de cette instance est retirée ; elle s'ajoute à la relance si le type est
+     * créé plus tard.
      *
      * @return array<string, array<string, mixed>>
      */
     private static function definitions(): array
     {
-        return RequestFormLibraryCatalog::definitions();
+        return array_map(self::resolveAssets(...), RequestFormLibraryCatalog::definitions());
+    }
+
+    /**
+     * @param array<string, mixed> $definition
+     * @return array<string, mixed>
+     */
+    private static function resolveAssets(array $definition): array
+    {
+        foreach ($definition['questions'] ?? [] as $rank => $question) {
+            if ($question['type'] !== 'asset') {
+                continue;
+            }
+            $asset = new AssetDefinition();
+            if (Lookup::loadFirst($asset, ['system_name' => $question['asset'], 'is_active' => 1])) {
+                $definition['questions'][$rank]['itemtype'] = $asset->getAssetClassName();
+                continue;
+            }
+            unset($definition['questions'][$rank]);
+            $definition['items'] = array_values(array_diff($definition['items'], [$question['key']]));
+        }
+        if (isset($definition['questions'])) {
+            $definition['questions'] = array_values($definition['questions']);
+        }
+
+        return $definition;
     }
 
     /**
@@ -155,31 +201,22 @@ class RequestFormLibraryBuilder
     public function build(Config $config): int
     {
         $this->statuses = [];
-        if (empty($config->fields['service_catalog_enabled'])
-            || !in_array(self::BRANCH_KEY, $config->getCategoryBranches(), true)
-        ) {
+        if (empty($config->fields['service_catalog_enabled'])) {
             return 0;
         }
-        $branch = null;
-        foreach (CategoryBuilder::getCategoriesPreview() as $candidate) {
-            if ($candidate['key'] === self::BRANCH_KEY) {
-                $branch = $candidate;
+        $selected = $config->getCategoryBranches();
+        $branches = [];
+        foreach (CategoryBuilder::getCategoriesPreview() as $branch) {
+            if (in_array($branch['key'], $selected, true)) {
+                $branches[$branch['key']] = $branch;
             }
         }
-        if ($branch === null) {
-            return 0;
-        }
-        $formCategoryId = $this->getOrCreateFormCategory($branch['icon'] . ' ' . $branch['name'], 0, '');
-        // Les demandes propres aux applications métier ont leur sous-rubrique dans le catalogue :
-        // sans elle, la rubrique IT & SI passait à près de 30 formulaires sur plusieurs pages.
-        $businessRubricId = $this->getOrCreateFormCategory(
-            '🏭 ' . self::BUSINESS_APPLICATION,
-            $formCategoryId,
-            self::BUSINESS_ILLUSTRATION
-        );
 
-        $count = 0;
         foreach (self::definitions() as $key => $definition) {
+            $branch = $branches[self::branchKey($definition)] ?? null;
+            if ($branch === null) {
+                continue;
+            }
             $itilCategoryId = CategoryBuilder::findItilCategoryId($branch['name'], $definition['path']);
             if ($itilCategoryId === null) {
                 continue;
@@ -188,15 +225,38 @@ class RequestFormLibraryBuilder
             foreach ($definition['routes']['paths'] ?? [] as $option => $path) {
                 $routes[(string) $option] = CategoryBuilder::findItilCategoryId($branch['name'], $path) ?? $itilCategoryId;
             }
-            $rubricId = $definition['path'][0] === self::BUSINESS_APPLICATION ? $businessRubricId : $formCategoryId;
-            $status = $this->syncForm($key, $definition, $rubricId, $itilCategoryId, $routes);
+            $status = $this->syncForm($key, $definition, $this->rubricId($branch, $definition), $itilCategoryId, $routes);
             if ($status !== null) {
                 $this->statuses[$key] = $status;
-                $count++;
             }
         }
 
-        return $count;
+        return count($this->statuses);
+    }
+
+    /**
+     * @param array<string, mixed> $definition
+     */
+    public static function branchKey(array $definition): string
+    {
+        return $definition['branch'] ?? self::DEFAULT_BRANCH;
+    }
+
+    /**
+     * Rubrique du catalogue. Les demandes propres aux applications métier ont leur sous-rubrique :
+     * sans elle, la rubrique IT & SI passait à près de 30 formulaires sur plusieurs pages.
+     *
+     * @param array<string, mixed> $branch
+     * @param array<string, mixed> $definition
+     */
+    private function rubricId(array $branch, array $definition): int
+    {
+        $rubricId = $this->getOrCreateFormCategory($branch['icon'] . ' ' . $branch['name'], 0, '');
+        if ($definition['path'][0] !== self::BUSINESS_APPLICATION) {
+            return $rubricId;
+        }
+
+        return $this->getOrCreateFormCategory('🏭 ' . self::BUSINESS_APPLICATION, $rubricId, self::BUSINESS_ILLUSTRATION);
     }
 
     /**
@@ -276,7 +336,9 @@ class RequestFormLibraryBuilder
             if ($managed['definition_hash'] === $definitionHash) {
                 return ManagedForm::UNCHANGED;
             }
-            if (ManagedForm::structureHash((int) $form->getID()) !== $managed['structure_hash']) {
+            if (ManagedForm::structureHash((int) $form->getID()) !== $managed['structure_hash']
+                || ManagedForm::hasTranslations((int) $form->getID())
+            ) {
                 return ManagedForm::KEPT;
             }
             if (!$this->fillForm($form, $definition, $itilCategoryId, $routes)) {
@@ -290,7 +352,11 @@ class RequestFormLibraryBuilder
         if (Lookup::loadFirst($form, ['name' => $definition['name'], 'forms_categories_id' => $formCategoryId])) {
             // Créé par une version antérieure au suivi (ou à la main). Jamais enregistré dans
             // l'éditeur de GLPI : repris et suivi désormais ; sinon rien ne dit ce qui a été adapté.
-            if (!empty($form->fields['is_deleted']) || !self::neverEditedInGlpi($form)) {
+            if (!empty($form->fields['is_deleted'])
+                || !self::neverEditedInGlpi($form)
+                || !self::destinationUntouched((int) $form->getID())
+                || ManagedForm::hasTranslations((int) $form->getID())
+            ) {
                 return ManagedForm::KEPT;
             }
             if (!$this->fillForm($form, $definition, $itilCategoryId, $routes)) {
@@ -307,7 +373,8 @@ class RequestFormLibraryBuilder
             'entities_id' => 0,
             'is_recursive' => 1,
             'is_active' => 1,
-            'illustration' => self::ILLUSTRATION,
+            'illustration' => $definition['illustration']
+                ?? ServiceCatalogBuilder::BRANCH_ILLUSTRATIONS[self::branchKey($definition)] ?? '',
         ]);
         if (!$formId) {
             return null;
@@ -334,6 +401,25 @@ class RequestFormLibraryBuilder
         }
 
         return $modified - $created <= self::LEGACY_UNTOUCHED_WINDOW;
+    }
+
+    /**
+     * Vrai si le formulaire a toujours la seule destination, sans condition, que le plugin lui a
+     * donnée (voir `PLUGIN_DESTINATION_FIELDS`).
+     */
+    private static function destinationUntouched(int $formId): bool
+    {
+        $destinations = array_values((new FormDestination())->find(['forms_forms_id' => $formId]));
+        if (count($destinations) !== 1 || !in_array($destinations[0]['conditions'], ['', '[]'], true)) {
+            return false;
+        }
+        $config = json_decode((string) $destinations[0]['config'], true);
+        $known = [ContentField::getAutoConfigKey()];
+        foreach (self::PLUGIN_DESTINATION_FIELDS as $field) {
+            $known[] = $field::getKey();
+        }
+
+        return is_array($config) && array_diff(array_keys($config), $known) === [];
     }
 
     /**
@@ -548,7 +634,7 @@ class RequestFormLibraryBuilder
             'dropdown' => QuestionTypeDropdown::class,
             'date' => QuestionTypeDateTime::class,
             'file' => QuestionTypeFile::class,
-            'user' => QuestionTypeItem::class,
+            'user', 'asset' => QuestionTypeItem::class,
             'urgency' => QuestionTypeUrgency::class,
             'location' => QuestionTypeItemDropdown::class,
             'device' => QuestionTypeUserDevice::class,
@@ -575,6 +661,7 @@ class RequestFormLibraryBuilder
                 is_time_enabled: false,
             ))->jsonSerialize(),
             'user' => (new QuestionTypeItemExtraDataConfig(itemtype: User::class))->jsonSerialize(),
+            'asset' => (new QuestionTypeItemExtraDataConfig(itemtype: $definition['itemtype']))->jsonSerialize(),
             'location' => (new QuestionTypeItemDropdownExtraDataConfig(itemtype: Location::class))->jsonSerialize(),
             'device' => (new QuestionTypeUserDevicesConfig(is_multiple_devices: false))->jsonSerialize(),
             default => null,
@@ -696,7 +783,7 @@ class RequestFormLibraryBuilder
                 specific_question_id: $questionId($definition['location']),
             ))->jsonSerialize();
         }
-        if (isset($definition['items'])) {
+        if (!empty($definition['items'])) {
             $config[AssociatedItemsField::getKey()] = (new AssociatedItemsFieldConfig(
                 strategies: [AssociatedItemsFieldStrategy::SPECIFIC_ANSWERS],
                 specific_question_ids: array_map($questionId, $definition['items']),
@@ -706,6 +793,12 @@ class RequestFormLibraryBuilder
             $config[ObserverField::getKey()] = (new ObserverFieldConfig(
                 strategies: [ITILActorFieldStrategy::SPECIFIC_ANSWERS],
                 specific_question_ids: array_map($questionId, $definition['observers']),
+            ))->jsonSerialize();
+        }
+
+        if (!empty($definition['observer_supervisor'])) {
+            $config[ObserverField::getKey()] = (new ObserverFieldConfig(
+                strategies: [ITILActorFieldStrategy::FORM_FILLER_SUPERVISOR],
             ))->jsonSerialize();
         }
 

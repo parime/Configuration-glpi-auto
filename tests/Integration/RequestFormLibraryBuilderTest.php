@@ -19,18 +19,26 @@ namespace GlpiPlugin\Configurationglpiauto\Tests\Integration;
 
 use CommonITILActor;
 use Computer;
+use Glpi\Asset\AssetDefinition;
 use Glpi\Form\AnswersHandler\AnswersHandler;
 use Glpi\Form\Category as FormCategory;
 use Glpi\Form\Condition\ValueOperator;
+use Glpi\Form\Destination\CommonITILField\AssigneeField;
+use Glpi\Form\Destination\CommonITILField\AssigneeFieldConfig;
+use Glpi\Form\Destination\CommonITILField\ITILActorFieldStrategy;
 use Glpi\Form\Destination\FormDestination;
+use Glpi\Form\Destination\FormDestinationTicket;
 use Glpi\Form\EndUserInputNameProvider;
 use Glpi\Form\Form;
+use Glpi\Form\FormTranslation;
 use Glpi\Form\Question;
 use Glpi\Form\QuestionType\QuestionTypeUserDevice;
 use Glpi\Form\Section;
 use GlpiPlugin\Configurationglpiauto\CategoryBuilder;
 use GlpiPlugin\Configurationglpiauto\Config;
+use GlpiPlugin\Configurationglpiauto\Data\BranchFormCatalog;
 use GlpiPlugin\Configurationglpiauto\ManagedForm;
+use GlpiPlugin\Configurationglpiauto\PhysicalSecurityAssetBuilder;
 use GlpiPlugin\Configurationglpiauto\RequestFormLibraryBuilder;
 use Item_Ticket;
 use ITILCategory;
@@ -89,11 +97,24 @@ final class RequestFormLibraryBuilderTest extends TestCase
         }
     }
 
+    /**
+     * Branches du catalogue utilisées par les définitions.
+     *
+     * @return list<string>
+     */
+    private static function branches(): array
+    {
+        return array_values(array_unique(array_map(
+            RequestFormLibraryBuilder::branchKey(...),
+            array_values(RequestFormLibraryBuilder::getDefinitions())
+        )));
+    }
+
     private function buildConfig(): Config
     {
         $config = new Config();
         $config->fields = array_merge(Config::getDefaults(), [
-            'category_branches' => json_encode(['it']),
+            'category_branches' => json_encode(self::branches()),
             'service_catalog_enabled' => 1,
         ]);
 
@@ -300,11 +321,12 @@ final class RequestFormLibraryBuilderTest extends TestCase
         return $created[0];
     }
 
-    private function categoryId(array $path): int
+    private function categoryId(array $path, string $branchKey = 'it'): int
     {
+        $root = array_column(CategoryBuilder::getCategoriesPreview(), 'name', 'key')[$branchKey];
         $category = new ITILCategory();
         $this->assertTrue(
-            $category->getFromDBByCrit(['completename' => implode(' > ', array_merge(['IT & SI'], $path))]),
+            $category->getFromDBByCrit(['completename' => implode(' > ', array_merge([$root], $path))]),
             'Catégorie introuvable : ' . implode(' > ', $path)
         );
 
@@ -360,7 +382,7 @@ final class RequestFormLibraryBuilderTest extends TestCase
     public function testEveryFormIsCreatedOnceAndRebuildingKeepsThem(): void
     {
         $total = count(RequestFormLibraryBuilder::getDefinitions());
-        $this->assertSame(31, $total);
+        $this->assertSame(45, $total);
         $this->assertSame($total, $this->build());
         $builder = $this->builder();
         $this->assertSame(
@@ -404,7 +426,11 @@ final class RequestFormLibraryBuilderTest extends TestCase
                 $routeQuestion = self::questionDefinitions($definition)[$definition['routes']['question']];
                 $path = $definition['routes']['paths'][(string) array_key_first($routeQuestion['options'])];
             }
-            $this->assertSame($this->categoryId($path), (int) $ticket->fields['itilcategories_id'], $definition['name']);
+            $this->assertSame(
+                $this->categoryId($path, RequestFormLibraryBuilder::branchKey($definition)),
+                (int) $ticket->fields['itilcategories_id'],
+                $definition['name']
+            );
             $this->assertSame(
                 $definition['request_type'] === 'incident' ? Ticket::INCIDENT_TYPE : Ticket::DEMAND_TYPE,
                 (int) $ticket->fields['type'],
@@ -866,5 +892,211 @@ final class RequestFormLibraryBuilderTest extends TestCase
         $form = $this->form('data_restore');
         $ticket = $this->submit($form, $this->mandatoryAnswers($restore, $this->questions($form, $restore), ['urgency' => '4']));
         $this->assertSame(4, (int) $ticket->fields['urgency']);
+    }
+
+    /**
+     * Formulaires des autres domaines que IT & SI : chaque réponse possible à une question à choix
+     * ouvre son propre parcours, et chaque parcours donne un ticket avec ses seules réponses
+     * obligatoires.
+     */
+    public function testEveryChoiceOfTheBranchFormsLeadsToATicket(): void
+    {
+        $this->build();
+        foreach (BranchFormCatalog::definitions() as $key => $ignored) {
+            $definition = RequestFormLibraryBuilder::getDefinitions()[$key];
+            $form = $this->form($key);
+            $questions = $this->questions($form, $definition);
+            $all = self::questionDefinitions($definition);
+            foreach ($all as $questionKey => $question) {
+                if (!in_array($question['type'], ['radio', 'checkbox'], true)) {
+                    continue;
+                }
+                foreach (array_keys($question['options']) as $option) {
+                    $forced = self::leadingTo($question, $all) + [$questionKey => [(string) $option]];
+                    foreach (RequestFormLibraryBuilder::getSections($definition) as $section) {
+                        if (in_array($question, $section['questions'], true)) {
+                            $forced += self::leadingTo($section, $all);
+                        }
+                    }
+                    $raw = $this->mandatoryAnswers($definition, $questions, $forced);
+                    $this->assertArrayHasKey($questions[$questionKey]->getEndUserInputName(), $raw, "$key / $questionKey : question atteignable.");
+                    $this->submit($form, $raw);
+                }
+            }
+        }
+    }
+
+    /**
+     * Réponses qui affichent une question ou une section, conditions en chaîne comprises.
+     *
+     * @param array<string, mixed> $definition
+     * @param array<string, array<string, mixed>> $all
+     * @return array<string, mixed>
+     */
+    private static function leadingTo(array $definition, array $all): array
+    {
+        $rules = RequestFormLibraryBuilder::conditionRules($definition);
+        if ($rules === []) {
+            return [];
+        }
+        [$target, $operator, $value] = $rules[0];
+        $answer = match ($operator) {
+            ValueOperator::EQUALS => [(string) $value],
+            ValueOperator::NOT_EQUALS => [(string) current(array_diff(array_keys($all[$target]['options']), [$value]))],
+            ValueOperator::CONTAINS => $value,
+            default => (string) $value,
+        };
+
+        return [$target => $answer] + self::leadingTo($all[$target], $all);
+    }
+
+    public function testStaffMovementAsksOnlyWhatTheMovementNeeds(): void
+    {
+        $this->build();
+        $definition = RequestFormLibraryBuilder::getDefinitions()['staff_movement'];
+        $form = $this->form('staff_movement');
+        $questions = $this->questions($form, $definition);
+        $name = static fn(string $key): string => $questions[$key]->getEndUserInputName();
+        $manager = ['manager' => ItemAnswer::of(User::class, $this->otherUserId())];
+
+        // Départ : ni poste, ni contrat, ni destination ; le responsable est observateur.
+        $departure = $this->mandatoryAnswers($definition, $questions, ['type' => ['2']] + $manager);
+        $this->assertArrayNotHasKey($name('job'), $departure);
+        $this->assertArrayNotHasKey($name('contract'), $departure);
+        $ticket = $this->submit($form, $departure);
+        $this->assertTrue($this->isObserver($ticket, $this->otherUserId()));
+
+        // Arrivée en CDD : la date de fin de contrat est exigée.
+        $arrival = $this->mandatoryAnswers($definition, $questions, ['type' => ['1'], 'contract' => ['2']]);
+        $this->submit($form, $arrival);
+        unset($arrival[$name('contract_end')]);
+        $this->submit($form, $arrival, false);
+    }
+
+    public function testInvoicePaymentNeedsTheInvoiceAndTheBankCheck(): void
+    {
+        $this->build();
+        $definition = RequestFormLibraryBuilder::getDefinitions()['invoice'];
+        $form = $this->form('invoice');
+        $questions = $this->questions($form, $definition);
+        $payment = $this->mandatoryAnswers($definition, $questions, ['kind' => ['2']]);
+        $this->submit($form, $payment);
+        foreach (['bank', 'invoice', 'due'] as $key) {
+            $incomplete = $payment;
+            unset($incomplete[$questions[$key]->getEndUserInputName()]);
+            $this->submit($form, $incomplete, false);
+        }
+    }
+
+    public function testTheSupervisorOfTheRequesterObservesATrainingRequest(): void
+    {
+        $this->build();
+        $user = new User();
+        $user->getFromDB(2);
+        $previous = (int) $user->fields['users_id_supervisor'];
+        $user->update(['id' => 2, 'users_id_supervisor' => $this->otherUserId()]);
+        try {
+            $definition = RequestFormLibraryBuilder::getDefinitions()['training'];
+            $form = $this->form('training');
+            $ticket = $this->submit($form, $this->mandatoryAnswers($definition, $this->questions($form, $definition)));
+            $this->assertTrue($this->isObserver($ticket, $this->otherUserId()));
+        } finally {
+            $user->update(['id' => 2, 'users_id_supervisor' => $previous]);
+        }
+    }
+
+    public function testOnlyTheSelectedBranchesAreBuilt(): void
+    {
+        $config = $this->buildConfig();
+        $config->fields['category_branches'] = json_encode(['rh']);
+        (new CategoryBuilder())->build($config);
+        $builder = new RequestFormLibraryBuilder();
+
+        $this->assertSame(3, $builder->build($config));
+        $this->assertEqualsCanonicalizing(['staff_movement', 'training', 'mission_abroad'], array_keys($builder->getStatuses()));
+        $config->fields['service_catalog_enabled'] = 0;
+        $this->assertSame(0, $builder->build($config));
+    }
+
+    /**
+     * La question « Équipement concerné » n'existe que si le type d'actif existe : elle s'ajoute à
+     * la relance suivant sa création, et l'équipement choisi est lié au ticket.
+     */
+    public function testTheDoorFormOffersTheSecurityAssetsOnceTheyExist(): void
+    {
+        $exists = countElementsInTable(AssetDefinition::getTable(), ['system_name' => 'SecuritePhysique', 'is_active' => 1]) > 0;
+        $this->assertSame($exists, isset(self::questionDefinitions(RequestFormLibraryBuilder::getDefinitions()['door_lock'])['equipment']));
+        if (!$exists) {
+            $this->build();
+            $config = $this->buildConfig();
+            $config->fields['physical_security_assets_enabled'] = 1;
+            (new PhysicalSecurityAssetBuilder())->build($config);
+            $asset = new AssetDefinition();
+            $this->assertTrue($asset->getFromDBByCrit(['system_name' => 'SecuritePhysique']));
+            $this->itemsToDelete[] = [AssetDefinition::class, (int) $asset->getID()];
+            $this->assertSame(ManagedForm::UPDATED, $this->builder()->getStatuses()['door_lock']);
+        }
+        $this->build();
+        $definition = RequestFormLibraryBuilder::getDefinitions()['door_lock'];
+        $form = $this->form('door_lock');
+        $questions = $this->questions($form, $definition);
+        $this->assertArrayHasKey('equipment', $questions);
+        $destination = new FormDestination();
+        $this->assertTrue($destination->getFromDBByCrit(['forms_forms_id' => $form->getID()]));
+        $this->assertStringContainsString('"specific_question_ids":[' . $questions['equipment']->getID() . ']', str_replace(' ', '', $destination->fields['config']));
+        $this->submit($form, $this->mandatoryAnswers($definition, $questions));
+    }
+
+    /**
+     * Un formulaire antérieur au suivi, dont seule la destination ou la traduction a été adaptée :
+     * GLPI ne change pas la date du formulaire dans ces deux cas, il est pourtant laissé tel quel.
+     */
+    public function testAdaptedDestinationsAndTranslationsAreKept(): void
+    {
+        $this->build();
+        $forget = static fn(string $key) => ManagedForm::forget(RequestFormLibraryBuilder::managedKey($key));
+
+        $attributed = $this->form('invoice');
+        $destination = new FormDestination();
+        $this->assertTrue($destination->getFromDBByCrit(['forms_forms_id' => $attributed->getID()]));
+        $config = $destination->getConfig() + [
+            AssigneeField::getKey() => (new AssigneeFieldConfig(
+                strategies: [ITILActorFieldStrategy::FROM_TEMPLATE],
+            ))->jsonSerialize(),
+        ];
+        $destination->update(['id' => $destination->getID(), 'config' => json_encode($config)]);
+        $forget('invoice');
+
+        $second = $this->form('heating');
+        (new FormDestination())->add([
+            'forms_forms_id' => $second->getID(),
+            'itemtype' => FormDestinationTicket::class,
+            'name' => 'Second ticket',
+        ]);
+        $forget('heating');
+
+        $translated = $this->form('training');
+        $definition = RequestFormLibraryBuilder::getDefinitions()['training'];
+        $question = $this->questions($translated, $definition)['goal'];
+        $translation = new FormTranslation();
+        $this->assertNotFalse($translation->add([
+            'itemtype' => Question::class,
+            'items_id' => $question->getID(),
+            'key' => Question::TRANSLATION_KEY_NAME,
+            'language' => 'en_GB',
+            'translations' => ['one' => 'What do you want to learn?'],
+        ]));
+        $forget('training');
+
+        $forget('water_leak');
+
+        $statuses = $this->builder()->getStatuses();
+        $this->assertSame(ManagedForm::KEPT, $statuses['invoice']);
+        $this->assertSame(ManagedForm::KEPT, $statuses['heating']);
+        $this->assertSame(ManagedForm::KEPT, $statuses['training']);
+        $this->assertSame(ManagedForm::ADOPTED, $statuses['water_leak']);
+        $this->assertTrue($question->getFromDB($question->getID()), 'La question traduite est conservée.');
+        $destination->getFromDB($destination->getID());
+        $this->assertArrayHasKey(AssigneeField::getKey(), $destination->getConfig());
     }
 }

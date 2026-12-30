@@ -2333,22 +2333,6 @@ msgstr "Asset personalizzato \"Sicurezza fisica\" creato (ramo Sicurezza)."
 msgid "%d services créés dans le catalogue."
 msgstr "%d servizi creati nel catalogo."
 
-#: front/wizard.php:841
-msgid ""
-"Service \"Demande de droit d'accès / mission à l'étranger\" créé (titre de "
-"ticket calculé automatiquement)."
-msgstr ""
-"Servizio \"Richiesta di diritto di accesso / missione all'estero\" creato "
-"(titolo del ticket calcolato automaticamente)."
-
-#: front/wizard.php:850
-msgid ""
-"Service \"Demande de badge d'accès\" enrichi (titre de ticket calculé "
-"automatiquement)."
-msgstr ""
-"Servizio \"Richiesta di badge di accesso\" migliorato (titolo del ticket "
-"calcolato automaticamente)."
-
 #: front/wizard.php:853
 msgid ""
 "Service \"Demande de congé ou absence\" enrichi (question conditionnelle, "
@@ -2356,15 +2340,6 @@ msgid ""
 msgstr ""
 "Servizio \"Richiesta di congedo o assenza\" migliorato (domanda "
 "condizionale, titolo del ticket calcolato automaticamente)."
-
-#: front/wizard.php:856
-msgid ""
-"Service \"Déclarer une arrivée, un départ ou une mutation\" enrichi "
-"(question conditionnelle, titre de ticket calculé automatiquement)."
-msgstr ""
-"Servizio \"Dichiarare un arrivo, una partenza o un trasferimento\" "
-"migliorato (domanda condizionale, titolo del ticket calcolato "
-"automaticamente)."
 
 #: front/wizard.php:859
 msgid ""
@@ -2845,10 +2820,6 @@ msgstr "Dettagli aggiuntivi"
 msgid "Horaires - %s"
 msgstr "Orari - %s"
 
-#: src/StaffMovementFormBuilder.php:202
-msgid "Nom du salarié concerné"
-msgstr "Nome del dipendente interessato"
-
 #: src/StaffMovementFormBuilder.php:211
 msgid "Type de mouvement"
 msgstr "Tipo di movimento"
@@ -2860,10 +2831,6 @@ msgstr "Posizione interessata"
 #: src/StaffMovementFormBuilder.php:258
 msgid "Date d'effet"
 msgstr "Data di decorrenza"
-
-#: src/StaffMovementFormBuilder.php:293
-msgid "le"
-msgstr "il"
 
 #: src/PasswordResetFormBuilder.php:204
 msgid "Compte utilisateur concerné"
@@ -3283,10 +3250,6 @@ msgstr "Titolo"
 msgid "Description"
 msgstr "Descrizione"
 
-#: src/SupplyOrderFormBuilder.php:174
-msgid "Article ou référence souhaité"
-msgstr "Articolo o riferimento desiderato"
-
 #: src/AbroadMissionFormBuilder.php:261
 msgid "Pays de destination"
 msgstr "Paese di destinazione"
@@ -3596,10 +3559,6 @@ msgstr "Tipo di contratto interessato"
 #: src/ContractReviewFormBuilder.php:187
 msgid "Document à faire relire ou signer"
 msgstr "Documento da rivedere o firmare"
-
-#: src/RelocationArchivingFormBuilder.php:193
-msgid "Localisation concernée (départ et/ou arrivée)"
-msgstr "Ubicazione interessata (partenza e/o arrivo)"
 
 #: src/AuditRequestFormBuilder.php:183
 msgid "Type d'audit"
@@ -11920,3 +11879,339 @@ msgstr "%d elemento/i non mostrato/i: GLPI chiede prima di confermare la passwor
 
 msgid "Ouvrir la liste pour le confirmer"
 msgstr "Aprire l'elenco per confermarla"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Trop chaud, trop froid, panne ou bruit du chauffage ou de la climatisation."
+msgstr "Troppo caldo, troppo freddo, guasto o rumore del riscaldamento o della climatizzazione."
+
+#: src/Data/BranchFormCatalog.php
+msgid "Température relevée (en °C, si connue)"
+msgstr "Temperatura rilevata (in °C, se nota)"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Quel bruit, et à quels moments ?"
+msgstr "Quale rumore, e in quali momenti?"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Coupure de courant, prise, interrupteur ou éclairage défectueux."
+msgstr "Interruzione di corrente, presa, interruttore o illuminazione difettosi."
+
+#: src/Data/BranchFormCatalog.php
+msgid "Quelle zone est privée de courant ?"
+msgstr "Quale zona è senza corrente?"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Voyez-vous des étincelles, une trace de brûlure, ou sentez-vous une odeur de brûlé ?"
+msgstr "Vede scintille o segni di bruciatura, o sente odore di bruciato?"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Si oui, n'y touchez pas, éloignez-vous et prévenez tout de suite quelqu'un sur place, par téléphone ou de vive voix."
+msgstr "In caso affermativo, non tocchi nulla, si allontani e avvisi subito qualcuno sul posto, per telefono o di persona."
+
+#: src/Data/BranchFormCatalog.php
+msgid "Fuite d'eau, toilettes ou lavabo hors service."
+msgstr "Perdita d'acqua, WC o lavandino fuori servizio."
+
+#: src/Data/BranchFormCatalog.php
+msgid "L'arrivée d'eau a-t-elle été coupée ?"
+msgstr "L'acqua è stata chiusa?"
+
+#: src/Data/BranchFormCatalog.php
+msgid "L'eau approche-t-elle d'appareils ou de prises électriques ?"
+msgstr "L'acqua si avvicina ad apparecchi o prese elettriche?"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Un autre sanitaire est-il utilisable à proximité ?"
+msgstr "C'è un altro servizio igienico utilizzabile nelle vicinanze?"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Une porte ferme mal, une serrure est bloquée ou un badge est refusé."
+msgstr "Una porta chiude male, una serratura è bloccata o un badge viene rifiutato."
+
+#: src/Data/BranchFormCatalog.php
+msgid "Le local peut-il encore être fermé ?"
+msgstr "Il locale può ancora essere chiuso?"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Sinon, ne laissez rien de précieux ou de confidentiel dans le local."
+msgstr "In caso contrario, non lasci nulla di prezioso o riservato nel locale."
+
+#: src/Data/BranchFormCatalog.php
+msgid "Numéro inscrit sur le badge"
+msgstr "Numero stampato sul badge"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Le badge fonctionne-t-il sur d'autres portes ?"
+msgstr "Il badge funziona su altre porte?"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Une machine ou une installation est à l'arrêt ou fonctionne mal."
+msgstr "Una macchina o un impianto è fermo o funziona male."
+
+#: src/Data/BranchFormCatalog.php
+msgid "Bruit, fumée, fuite, voyant allumé, message affiché…"
+msgstr "Rumore, fumo, perdita, spia accesa, messaggio visualizzato…"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Y a-t-il un danger pour les personnes ?"
+msgstr "C'è un pericolo per le persone?"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Prévenir les ressources humaines de l'arrivée, du départ ou du changement de poste d'un salarié."
+msgstr "Informare le risorse umane dell'arrivo, della partenza o del cambio di posto di un dipendente."
+
+#: src/Data/BranchFormCatalog.php
+msgid "Pour le matériel et les comptes informatiques, faites aussi la demande au service informatique."
+msgstr "Per il materiale e gli account informatici, faccia richiesta anche al servizio informatico."
+
+#: src/Data/BranchFormCatalog.php
+msgid "Premier jour au nouveau poste, ou dernier jour travaillé pour un départ."
+msgstr "Primo giorno nel nuovo posto, o ultimo giorno lavorato in caso di partenza."
+
+#: src/Data/BranchFormCatalog.php
+msgid "Collègue qui reprend les dossiers en cours"
+msgstr "Collega che riprende le pratiche in corso"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Demander une formation. Votre responsable est mis en copie de la demande."
+msgstr "Richiedere una formazione. Il suo responsabile riceve copia della richiesta."
+
+#: src/Data/BranchFormCatalog.php
+msgid "Que voulez-vous savoir faire après cette formation ?"
+msgstr "Che cosa vuole saper fare dopo questa formazione?"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Avez-vous déjà repéré une formation ?"
+msgstr "Ha già individuato una formazione?"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Organisme et lien vers la formation"
+msgstr "Ente e link alla formazione"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Prix indiqué"
+msgstr "Prezzo indicato"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Programme ou devis"
+msgstr "Programma o preventivo"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Préparer un déplacement professionnel à l'étranger. Votre responsable est mis en copie de la demande."
+msgstr "Preparare una trasferta di lavoro all'estero. Il suo responsabile riceve copia della richiesta."
+
+#: src/Data/BranchFormCatalog.php
+msgid "De quoi avez-vous besoin ?"
+msgstr "Di che cosa ha bisogno?"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Certains pays bloquent ou surveillent les connexions : le service informatique vérifie avant votre départ."
+msgstr "Alcuni paesi bloccano o sorvegliano le connessioni: il servizio informatico verifica prima della partenza."
+
+#: src/Data/BranchFormCatalog.php
+msgid "Ville de départ et ville d'arrivée"
+msgstr "Città di partenza e città di arrivo"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Ville ou quartier souhaité pour l'hébergement"
+msgstr "Città o quartiere desiderato per l'alloggio"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Commander un article habituel, un nouvel article ou une prestation."
+msgstr "Ordinare un articolo abituale, un nuovo articolo o una prestazione."
+
+#: src/Data/BranchFormCatalog.php
+msgid "Que faut-il acheter ?"
+msgstr "Che cosa bisogna acquistare?"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Article, référence ou prestation"
+msgstr "Articolo, riferimento o prestazione"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Fournisseur ou lien vers le produit (si connu)"
+msgstr "Fornitore o link al prodotto (se noto)"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Montant estimé"
+msgstr "Importo stimato"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Devis (si vous en avez un)"
+msgstr "Preventivo (se disponibile)"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Lieu de livraison ou de la prestation"
+msgstr "Luogo di consegna o della prestazione"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Renvoyer un article reçu, ou faire réparer un article en panne sous garantie."
+msgstr "Restituire un articolo ricevuto o far riparare un articolo guasto in garanzia."
+
+#: src/Data/BranchFormCatalog.php
+msgid "Il figure sur le bon de livraison ou l'e-mail de confirmation ; il évite une recherche au service achats."
+msgstr "Si trova sulla bolla di consegna o nell'e-mail di conferma; evita una ricerca all'ufficio acquisti."
+
+#: src/Data/BranchFormCatalog.php
+msgid "Que souhaitez-vous ?"
+msgstr "Che cosa desidera?"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Déplacer des postes ou des bureaux, archiver ou détruire des documents."
+msgstr "Spostare postazioni o uffici, archiviare o distruggere documenti."
+
+#: src/Data/BranchFormCatalog.php
+msgid "Le déménagement"
+msgstr "Il trasloco"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Emplacement de départ"
+msgstr "Posizione di partenza"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Emplacement d'arrivée"
+msgstr "Posizione di arrivo"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Nombre de postes de travail"
+msgstr "Numero di postazioni di lavoro"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Que faut-il déplacer ?"
+msgstr "Che cosa bisogna spostare?"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Les documents"
+msgstr "I documenti"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Nombre de cartons (environ)"
+msgstr "Numero di scatole (circa)"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Que faire des documents ?"
+msgstr "Che cosa fare dei documenti?"
+
+#: src/Data/BranchFormCatalog.php
+msgid "À conserver jusqu'au (si connu)"
+msgstr "Da conservare fino al (se noto)"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Responsable qui autorise la destruction"
+msgstr "Responsabile che autorizza la distruzione"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Poser une question sur une facture ou demander le paiement d'un fournisseur."
+msgstr "Porre una domanda su una fattura o richiedere il pagamento di un fornitore."
+
+#: src/Data/BranchFormCatalog.php
+msgid "Sans numéro, indiquez l'objet de la demande en quelques mots."
+msgstr "Senza numero, indichi l'oggetto della richiesta in poche parole."
+
+#: src/Data/BranchFormCatalog.php
+msgid "Fournisseur"
+msgstr "Fornitore"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Votre question porte sur"
+msgstr "La sua domanda riguarda"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Montant à payer, taxes comprises"
+msgstr "Importo da pagare, tasse incluse"
+
+#: src/Data/BranchFormCatalog.php
+msgid "À payer avant le"
+msgstr "Da pagare entro il"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Le fournisseur a-t-il changé de coordonnées bancaires ?"
+msgstr "Il fornitore ha cambiato coordinate bancarie?"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Un faux changement de compte est une fraude courante : appelez le fournisseur à un numéro que vous connaissez déjà, pas à celui de l'e-mail reçu."
+msgstr "Un falso cambio di conto è una frode frequente: chiami il fornitore a un numero che conosce già, non a quello dell'e-mail ricevuta."
+
+#: src/Data/BranchFormCatalog.php
+msgid "Facture à payer"
+msgstr "Fattura da pagare"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Obtenir un badge, ouvrir une zone supplémentaire ou remplacer un badge perdu. Un responsable approuve la demande."
+msgstr "Ottenere un badge, aprire una zona aggiuntiva o sostituire un badge smarrito. Un responsabile approva la richiesta."
+
+#: src/Data/BranchFormCatalog.php
+msgid "Date de la perte ou du vol"
+msgstr "Data dello smarrimento o del furto"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Appelez aussi tout de suite l'accueil ou la sécurité pour faire bloquer l'ancien badge."
+msgstr "Chiami anche subito la reception o la sicurezza per far bloccare il vecchio badge."
+
+#: src/Data/BranchFormCatalog.php
+msgid "Signaler un danger, déclarer un accident du travail ou demander un équipement de protection."
+msgstr "Segnalare un pericolo, dichiarare un infortunio sul lavoro o richiedere un dispositivo di protezione."
+
+#: src/Data/BranchFormCatalog.php
+msgid "Si quelqu'un est en danger, appelez d'abord les secours."
+msgstr "Se qualcuno è in pericolo, chiami prima i soccorsi."
+
+#: src/Data/BranchFormCatalog.php
+msgid "Le danger"
+msgstr "Il pericolo"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Le danger est-il encore présent ?"
+msgstr "Il pericolo è ancora presente?"
+
+#: src/Data/BranchFormCatalog.php
+msgid "L'accident"
+msgstr "L'infortunio"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Ne donnez aucun détail médical ici : l'employeur doit seulement connaître les faits, et vite, car les délais de déclaration sont courts."
+msgstr "Non fornisca alcun dettaglio medico qui: il datore di lavoro deve conoscere solo i fatti, e in fretta, perché i termini di dichiarazione sono brevi."
+
+#: src/Data/BranchFormCatalog.php
+msgid "Personne accidentée (prénom et nom)"
+msgstr "Persona infortunata (nome e cognome)"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Date de l'accident"
+msgstr "Data dell'infortunio"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Heure et lieu de l'accident"
+msgstr "Ora e luogo dell'infortunio"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Que s'est-il passé ?"
+msgstr "Che cosa è successo?"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Y a-t-il un témoin ?"
+msgstr "C'è un testimone?"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Nom du témoin"
+msgstr "Nome del testimone"
+
+#: src/Data/BranchFormCatalog.php
+msgid "L'équipement de protection"
+msgstr "Il dispositivo di protezione"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Équipement demandé"
+msgstr "Dispositivo richiesto"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Taille ou pointure"
+msgstr "Taglia o numero di scarpe"
+
+#: src/Data/BranchFormCatalog.php
+msgid "Bâtiment, étage, bureau ou salle."
+msgstr "Edificio, piano, ufficio o sala."
+
+#: src/Data/BranchFormCatalog.php
+msgid "Photo (facultatif)"
+msgstr "Foto (facoltativa)"

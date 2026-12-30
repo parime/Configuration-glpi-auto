@@ -19,6 +19,7 @@ namespace GlpiPlugin\Configurationglpiauto;
 
 use Glpi\Form\Destination\FormDestination;
 use Glpi\Form\Form;
+use Glpi\Form\FormTranslation;
 use Glpi\Form\Question;
 use Glpi\Form\Section;
 
@@ -101,6 +102,26 @@ final class ManagedForm
         global $DB;
 
         $DB->delete(self::TABLE, ['form_key' => $key]);
+    }
+
+    /**
+     * Vrai si le formulaire, une de ses sections ou de ses questions a été traduit dans GLPI :
+     * reconstruire les questions perdrait ces traductions.
+     */
+    public static function hasTranslations(int $formId): bool
+    {
+        $sections = array_map('intval', array_keys((new Section())->find(['forms_forms_id' => $formId])));
+        $questions = $sections === []
+            ? []
+            : array_map('intval', array_keys((new Question())->find(['forms_sections_id' => $sections])));
+        $targets = [['itemtype' => Form::class, 'items_id' => $formId]];
+        foreach ([Section::class => $sections, Question::class => $questions] as $itemtype => $ids) {
+            if ($ids !== []) {
+                $targets[] = ['itemtype' => $itemtype, 'items_id' => $ids];
+            }
+        }
+
+        return countElementsInTable(FormTranslation::getTable(), ['OR' => $targets]) > 0;
     }
 
     public static function definitionHash(array $definition): string
