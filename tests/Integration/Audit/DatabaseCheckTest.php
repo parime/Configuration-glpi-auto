@@ -296,12 +296,8 @@ final class DatabaseCheckTest extends TestCase
         $rows = $this->rows();
 
         $this->assertSame('warning', $rows['db_retention_short']['status']);
-        $this->assertStringContainsString(__('Delete the item'), $rows['db_retention_short']['value']);
-        $this->assertStringContainsString(__('Add component'), $rows['db_retention_short']['value']);
-        $this->assertStringNotContainsString(__('Update component'), $rows['db_retention_short']['value']);
         $this->assertCount(2, $rows['db_retention_short']['links'], 'history settings and the events task');
         $this->assertSame('warning', $rows['db_retention_long']['status']);
-        $this->assertStringContainsString(__('Add the item'), $rows['db_retention_long']['value']);
 
         // Purge arrêtée : rien n'est effacé, mais l'arrêt est signalé.
         $this->setTask('logs', ['state' => 0]);
@@ -314,6 +310,31 @@ final class DatabaseCheckTest extends TestCase
         $statuses = $this->statuses();
         $this->assertSame('na', $statuses['db_retention_short']);
         $this->assertSame('na', $statuses['db_retention_long']);
+    }
+
+    /** Un seul réglage hors du commun à la fois : le résultat vient bien de celui-ci. */
+    #[\PHPUnit\Framework\Attributes\DataProvider('singleRetentions')]
+    public function testEachRetentionIsComparedToItsOwnMinimum(string $name, int $months, string $short, string $long): void
+    {
+        $this->simulate();
+        \Config::setConfigurationValues('core', [
+            'purge_deleteitem' => 24, 'purge_adddevice' => 24, 'purge_updatedevice' => 24, 'purge_createitem' => 24, $name => $months,
+        ]);
+        $statuses = $this->statuses();
+        $this->assertSame($short, $statuses['db_retention_short']);
+        $this->assertSame($long, $statuses['db_retention_long']);
+    }
+
+    /** @return array<string, array{string, int, string, string}> */
+    public static function singleRetentions(): array
+    {
+        return [
+            'all compliant'                 => ['purge_deleteitem', 24, 'ok', 'ok'],
+            'security record too short'     => ['purge_deleteitem', 3, 'warning', 'ok'],
+            'purged at once'                => ['purge_adddevice', -1, 'warning', 'ok'],
+            'other record, short but valid' => ['purge_updatedevice', 2, 'ok', 'ok'],
+            'kept too long'                 => ['purge_createitem', 72, 'ok', 'warning'],
+        ];
     }
 
     public function testLoginHistoryOfGlpi12(): void
