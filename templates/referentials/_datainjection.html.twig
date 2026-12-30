@@ -1,0 +1,66 @@
+{#
+ # -------------------------------------------------------------------------
+ # Configuration GLPI Auto plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/Configuration-glpi-auto
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #595 : modèles du plugin Data Injection pour ce que cette page n'importe pas #}
+<div class="card mt-3" id="cga-datainjection">
+   <div class="card-header"><h3 class="card-title"><i class="ti ti-file-import me-1" aria-hidden="true"></i>{{ __('Fournisseurs, contacts et matériel : plugin Data Injection', 'configurationglpiauto') }}</h3></div>
+   <div class="card-body">
+      {% if datainjection.state == 'ready' and datainjection.models is not empty %}
+         <p class="text-muted small">{{ __('Préparez ici un modèle d\'import prêt à l\'emploi, puis utilisez-le dans Outils > Data Injection. Le modèle est privé et n\'autorise que la création : rien d\'existant n\'est modifié. Une ligne dont une colonne de liaison est vide est refusée.', 'configurationglpiauto') }}</p>
+         <form method="post" action="{{ action }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <div class="form-check form-switch mb-2">
+               <input type="checkbox" class="form-check-input" id="cga-di-dropdowns" name="create_dropdowns" value="1">
+               <label class="form-check-label" for="cga-di-dropdowns">{{ __('Les nouveaux modèles créent aussi les intitulés manquants (type, fabricant, lieu...)', 'configurationglpiauto') }}</label>
+            </div>
+            <div class="table-responsive">
+               <table class="table table-vcenter mb-0">
+                  <thead><tr>
+                     <th scope="col">{{ __('Type', 'configurationglpiauto') }}</th>
+                     <th scope="col">{{ __('Colonnes du fichier', 'configurationglpiauto') }}</th>
+                     <th scope="col">{{ __('Liaison (évite les doublons)', 'configurationglpiauto') }}</th>
+                     <th scope="col"><span class="visually-hidden">{{ __('Actions', 'configurationglpiauto') }}</span></th>
+                  </tr></thead>
+                  <tbody>
+                  {% for itemtype, model in datainjection.models %}
+                     <tr>
+                        <td>{{ model.label }}</td>
+                        <td class="small text-muted">{{ model.columns|join(', ') }}</td>
+                        <td class="small">{{ model.links|join(' + ') }}</td>
+                        <td class="text-end">
+                           {% if model.url %}
+                              <a href="{{ model.sample_url }}" class="btn btn-sm btn-outline-secondary"><i class="ti ti-file-download me-1" aria-hidden="true"></i>{{ __('Fichier à remplir', 'configurationglpiauto') }}</a>
+                              <a href="{{ model.url }}" class="btn btn-sm btn-outline-secondary"><i class="ti ti-external-link me-1" aria-hidden="true"></i>{{ __('Ouvrir le modèle', 'configurationglpiauto') }}</a>
+                           {% else %}
+                              <button type="submit" name="prepare_model" value="{{ itemtype }}" class="btn btn-sm btn-primary"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Préparer le modèle', 'configurationglpiauto') }}</button>
+                           {% endif %}
+                        </td>
+                     </tr>
+                  {% endfor %}
+                  </tbody>
+               </table>
+            </div>
+         </form>
+      {% elseif datainjection.state == 'missing' %}
+         <p class="mb-0">{{ __('Ces objets s\'importent avec le plugin gratuit Data Injection, absent de cette instance. Installez-le depuis Configuration > Plugins (version %s ou plus récente pour votre GLPI) : ses modèles se prépareront ici.', 'configurationglpiauto')|format(datainjection.minimal) }}</p>
+      {% elseif datainjection.state == 'inactive' %}
+         <div class="alert alert-warning mb-0"><i class="ti ti-plug-off me-1" aria-hidden="true"></i>{{ __('Data Injection %1$s est installé mais pas actif. Activez-le dans Configuration > Plugins ; si GLPI refuse, installez la version %2$s ou plus récente, compatible avec votre GLPI.', 'configurationglpiauto')|format(datainjection.version, datainjection.minimal) }}</div>
+      {% elseif datainjection.state == 'unsupported' %}
+         <div class="alert alert-warning mb-0"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('Data Injection %1$s n\'est pas reconnu : aucun modèle n\'est préparé. Installez la version %2$s ou plus récente, compatible avec votre GLPI.', 'configurationglpiauto')|format(datainjection.version, datainjection.minimal) }}</div>
+      {% else %}
+         <p class="mb-0">{{ __('Data Injection est actif, mais votre profil ne permet pas d\'y créer un modèle, ou de créer ces objets.', 'configurationglpiauto') }}</p>
+      {% endif %}
+   </div>
+</div>

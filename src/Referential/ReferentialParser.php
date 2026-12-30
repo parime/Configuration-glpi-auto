@@ -19,6 +19,7 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Configurationglpiauto\Referential;
 
+use GlpiPlugin\Configurationglpiauto\Import\CsvColumns;
 use GlpiPlugin\Configurationglpiauto\Import\CsvReader;
 
 /**
@@ -162,52 +163,115 @@ final class ReferentialParser
     }
 
     /**
+     * Champs que l'on peut relier à une colonne, avec leurs titres reconnus.
+     *
+     * @return array<string, list<string>>
+     */
+    public static function mappable(string $type): array
+    {
+        $fields = array_merge(self::fields($type), self::isTree($type) ? ['completename'] : []);
+
+        return array_intersect_key(self::ALIASES, array_flip($fields));
+    }
+
+    /**
+     * @param array<array-key, mixed>|null $chosen colonnes choisies à l'écran (champ => position), ou
+     *        null pour reprendre la correspondance enregistrée, à défaut les titres reconnus
+     * @param array<string, string> $saved correspondance enregistrée (champ => titre)
      * @return array{
      *     header: list<string>,
      *     columns: array<string, int>,
+     *     samples: list<string>,
      *     ignored: list<string>,
+     *     duplicates: list<string>,
      *     missing_name: bool,
+     *     unclosed_quote: bool,
      *     truncated: bool,
      *     rows: list<array{line: int, name: string, parent: string, path: string, depth: int,
      *         fields: array<string, string>, values: list<string>, errors: list<string>}>
      * }
      */
-    public static function parse(string $content, string $type): array
+    public static function parse(string $content, string $type, ?array $chosen = null, array $saved = []): array
     {
         $read = CsvReader::read($content, self::MAX_ROWS + 1);
-        $truncated = count($read['rows']) > self::MAX_ROWS;
-        $columns = [];
-        $ignored = [];
-        $allowed = self::isType($type) ? array_merge(self::fields($type), self::isTree($type) ? ['completename'] : []) : [];
-        foreach ($read['header'] as $index => $label) {
-            $field = self::fieldFor($label, $allowed);
-            if ($field === null || isset($columns[$field])) {
-                if (trim($label) !== '') {
-                    $ignored[] = $label;
-                }
+        $header = $read['header'];
+        $fields = self::mappable($type);
+        $columns = match (true) {
+            $chosen !== null => CsvColumns::normalize($chosen, count($header), $fields),
+            $saved !== []    => CsvColumns::fromProfile($header, $saved, $fields),
+            default          => self::suggest($header, $fields),
+        };
+        $missingName = !isset($columns['name']) && !isset($columns['completename']);
+        // Guillemet ouvert et jamais refermé : tout ce qui suit est lu comme une seule cellule.
+        $unclosed = substr_count(CsvReader::toUtf8($content), '"') % 2 === 1;
+        $rows = [];
+        foreach ($missingName ? [] : array_slice($read['rows'], 0, self::MAX_ROWS) as $raw) {
+            $row = self::row($raw['line'], $raw['values'], $columns, $type);
+            if ($row === null) {
                 continue;
             }
-            $columns[$field] = $index;
+            if (trim(implode('', array_slice($raw['values'], count($header)))) !== '') {
+                $row['errors'][] = 'too_many_cells';
+            }
+            if ($unclosed && str_contains(implode('', $raw['values']), "\n")) {
+                $row['errors'][] = 'unclosed_quote';
+            }
+            $rows[] = $row;
         }
-        $missingName = !isset($columns['name']) && !isset($columns['completename']);
+        $slugs = array_map([CsvReader::class, 'slug'], $header);
+        $repeated = array_filter(array_count_values(array_filter($slugs)), static fn (int $count): bool => $count > 1);
+
+        return [
+            'header'         => $header,
+            'columns'        => $columns,
+            'samples'        => CsvColumns::samples($header, array_slice($read['rows'], 0, 50), 2),
+            'ignored'        => array_values(array_filter(array_diff_key($header, array_flip($columns)), static fn (string $label): bool => $label !== '')),
+            'duplicates'     => array_values(array_intersect_key($header, array_unique(array_intersect($slugs, array_keys($repeated))))),
+            'missing_name'   => $missingName,
+            'unclosed_quote' => $unclosed && str_contains(implode('', $header), "\n"),
+            'truncated'      => count($read['rows']) > self::MAX_ROWS,
+            'rows'           => self::markDuplicates($rows),
+        ];
+    }
+
+    /**
+     * Colonnes choisies dont le titre est vide ou porté par plusieurs colonnes : enregistrées par leur
+     * titre, elles ne pourraient pas être retrouvées dans le fichier suivant.
+     *
+     * @param list<string> $header
+     * @param array<string, int> $columns
+     * @return list<int> positions
+     */
+    public static function unsavable(array $header, array $columns): array
+    {
+        $slugs = array_map([CsvReader::class, 'slug'], $header);
+
+        return array_values(array_unique(array_filter(
+            $columns,
+            static fn (int $position): bool => $slugs[$position] === '' || count(array_keys($slugs, $slugs[$position], true)) > 1
+        )));
+    }
+
+    /**
+     * Lignes gardées dans un Blueprint (champ => valeur), revérifiées comme celles d'un tableau.
+     *
+     * @param list<array<string, string>> $records
+     * @return list<array{line: int, name: string, parent: string, path: string, depth: int,
+     *     fields: array<string, string>, values: list<string>, errors: list<string>}>
+     */
+    public static function fromRecords(string $type, array $records): array
+    {
+        $columns = array_flip(self::fields($type));
         $rows = [];
-        if (!$missingName) {
-            foreach (array_slice($read['rows'], 0, self::MAX_ROWS) as $raw) {
-                $row = self::row($raw['line'], $raw['values'], $columns, $type);
-                if ($row !== null) {
-                    $rows[] = $row;
-                }
+        foreach ($records as $index => $record) {
+            $values = array_map(static fn (string $field): string => $record[$field] ?? '', array_keys($columns));
+            $row = self::row($index + 1, $values, $columns, $type);
+            if ($row !== null) {
+                $rows[] = $row;
             }
         }
 
-        return [
-            'header'       => $read['header'],
-            'columns'      => $columns,
-            'ignored'      => $ignored,
-            'missing_name' => $missingName,
-            'truncated'    => $truncated,
-            'rows'         => self::markDuplicates($rows),
-        ];
+        return self::markDuplicates($rows);
     }
 
     /** Chemin normalisé : niveaux séparés par « > », espaces superflues retirées. */
@@ -237,18 +301,26 @@ final class ReferentialParser
     }
 
     /**
-     * @param list<string> $allowed
+     * Première colonne dont le titre est reconnu, pour chaque champ.
+     *
+     * @param list<string> $header
+     * @param array<string, list<string>> $fields
+     * @return array<string, int>
      */
-    private static function fieldFor(string $label, array $allowed): ?string
+    private static function suggest(array $header, array $fields): array
     {
-        $slug = CsvReader::slug($label);
-        foreach ($allowed as $field) {
-            if (in_array($slug, self::ALIASES[$field], true)) {
-                return $field;
+        $columns = [];
+        foreach ($header as $position => $label) {
+            $slug = CsvReader::slug($label);
+            foreach ($fields as $field => $aliases) {
+                if (in_array($slug, $aliases, true)) {
+                    $columns[$field] ??= $position;
+                    break;
+                }
             }
         }
 
-        return null;
+        return $columns;
     }
 
     /**

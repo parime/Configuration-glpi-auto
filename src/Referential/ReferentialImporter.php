@@ -187,6 +187,19 @@ final class ReferentialImporter
     }
 
     /**
+     * Empreinte d'un aperçu : l'import n'est accepté que si le résultat est encore celui qui a été
+     * montré (colonnes, entité, données de GLPI).
+     *
+     * @param list<array<string, mixed>> $rows Lignes issues de preview().
+     */
+    public static function fingerprint(string $type, array $rows, int $entitiesId, bool $recursive): string
+    {
+        $seen = array_map(static fn (array $row): array => [$row['line'], $row['path'], $row['fields'], $row['action'], $row['errors']], $rows);
+
+        return hash('sha256', (string) json_encode([$type, $entitiesId, $recursive, $seen], JSON_INVALID_UTF8_SUBSTITUTE));
+    }
+
+    /**
      * Crée ou complète les objets des lignes valides, parents d'abord.
      *
      * @param list<array<string, mixed>> $rows Lignes issues de preview().
@@ -334,6 +347,8 @@ final class ReferentialImporter
             'too_long'          => sprintf(__('Valeur trop longue (255 caractères au plus) : %s.', 'configurationglpiauto'), self::fieldLabel($detail)),
             'coordinate'        => sprintf(__('%s illisible : nombre décimal attendu, par exemple 48.8566.', 'configurationglpiauto'), self::fieldLabel($detail)),
             'email'             => __('Adresse de courriel invalide.', 'configurationglpiauto'),
+            'too_many_cells'    => __('Plus de valeurs que de titres : une valeur contient sans doute le séparateur. Mettez-la entre guillemets.', 'configurationglpiauto'),
+            'unclosed_quote'    => __('Un guillemet ouvert n\'est pas refermé : cette ligne et les suivantes sont lues comme une seule. Corrigez le fichier.', 'configurationglpiauto'),
             'duplicate_in_file' => sprintf(__('Doublon de la ligne %s du tableau.', 'configurationglpiauto'), $detail),
             'parent_unknown'    => sprintf(__('Parent « %s » introuvable : ajoutez-le dans le tableau ou créez-le d\'abord.', 'configurationglpiauto'), $detail),
             'parent_in_error'   => sprintf(__('Le parent dépend de la ligne %s, qui est en erreur.', 'configurationglpiauto'), $detail),

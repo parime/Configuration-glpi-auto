@@ -263,6 +263,7 @@ final class Installer
                 `audit_unused_months` int NOT NULL DEFAULT 12,
                 `audit_unused_exceptions` text,
                 `audit_custom_checks` mediumtext,
+                `referentials` mediumtext,
                 `instance_environment` varchar(255) NOT NULL DEFAULT 'production',
                 `instance_environment_label` varchar(255) NOT NULL DEFAULT '',
                 `instance_banner_text` text,
@@ -504,6 +505,8 @@ final class Installer
             $migration->addField(self::CONFIGS_TABLE, 'audit_unused_exceptions', 'text');
             // #614 : contrôles personnalisés de l'audit (JSON).
             $migration->addField(self::CONFIGS_TABLE, 'audit_custom_checks', 'mediumtext');
+            // #595 : référentiels importés repris dans un Blueprint (JSON).
+            $migration->addField(self::CONFIGS_TABLE, 'referentials', 'mediumtext');
             // #581 : environnement de l'instance ; production par défaut, donc aucun bandeau sur
             // une instance mise à jour tant que l'administrateur ne choisit pas un autre environnement.
             $migration->addField(self::CONFIGS_TABLE, 'instance_environment', 'string', ['value' => 'production']);
@@ -745,12 +748,13 @@ final class Installer
 
             $query = "CREATE TABLE `" . self::CSV_IMPORT_PROFILES_TABLE . "` (
                 `id` int {$keySign} NOT NULL AUTO_INCREMENT,
+                `type` varchar(255) NOT NULL DEFAULT 'ticket',
                 `name` varchar(255) NOT NULL DEFAULT '',
                 `settings` text,
                 `date_creation` timestamp NULL DEFAULT NULL,
                 `date_mod` timestamp NULL DEFAULT NULL,
                 PRIMARY KEY (`id`),
-                UNIQUE KEY `name` (`name`)
+                UNIQUE KEY `type_name` (`type`,`name`)
             ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}";
 
             if (!$DB->doQuery($query)) {
@@ -758,6 +762,12 @@ final class Installer
 
                 return false;
             }
+        } else {
+            // Issue #595 : la table garde aussi les correspondances de l'import des référentiels ; le
+            // même nom peut servir pour chaque type d'import.
+            $migration->addField(self::CSV_IMPORT_PROFILES_TABLE, 'type', 'string', ['value' => 'ticket', 'after' => 'id']);
+            $migration->dropKey(self::CSV_IMPORT_PROFILES_TABLE, 'name');
+            $migration->addKey(self::CSV_IMPORT_PROFILES_TABLE, ['type', 'name'], 'type_name', 'UNIQUE');
         }
 
         // Issue #320 : empreintes des formulaires du catalogue construits par le plugin, pour les

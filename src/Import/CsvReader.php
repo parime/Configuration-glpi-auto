@@ -51,6 +51,10 @@ final class CsvReader
     /** Contenu en UTF-8, sans marque d'ordre des octets (un fichier de tableur est souvent en Windows-1252). */
     public static function toUtf8(string $content): string
     {
+        // « Texte Unicode » d'Excel : UTF-16 avec sa marque.
+        if (str_starts_with($content, "\xFF\xFE") || str_starts_with($content, "\xFE\xFF")) {
+            $content = mb_convert_encoding(substr($content, 2), 'UTF-8', $content[0] === "\xFF" ? 'UTF-16LE' : 'UTF-16BE');
+        }
         $content = preg_replace('/^\xEF\xBB\xBF/', '', $content) ?? $content;
         if (!mb_check_encoding($content, 'UTF-8')) {
             $content = mb_convert_encoding($content, 'UTF-8', 'Windows-1252');
