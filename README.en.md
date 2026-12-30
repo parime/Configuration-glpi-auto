@@ -129,6 +129,9 @@ All other screenshots (all 20 steps in detail) are in the [tutorial](docs/TUTORI
   consistency checks
 - Reference data imported from a CSV table (entities, locations, groups, ticket and knowledge base
   categories, manufacturers): downloadable templates, mandatory preview, no duplicates
+- Rules created in bulk from a CSV table: authorizations (LDAP or SSO attribute to profile, entity,
+  group), tickets (category or requester to technician group), inventory entity; mandatory preview,
+  rules disabled by default, no duplicates, undo from the history
 - Merging of duplicate dropdown entries (models, types, operating systems, software)
 - Interface translated into 7 languages (French, English, German, Italian, Spanish, Polish,
   Portuguese)

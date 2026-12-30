@@ -20,6 +20,7 @@ namespace GlpiPlugin\Configurationglpiauto;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Configurationglpiauto\AddressPlan\AddressPlanImporter;
 use GlpiPlugin\Configurationglpiauto\Referential\ReferentialImporter;
+use GlpiPlugin\Configurationglpiauto\RuleImport\RuleImporter;
 use Session;
 use Ticket;
 
@@ -49,6 +50,7 @@ final class UsageTabs
             'addressplan' => [__('Plan d\'adressage', 'configurationglpiauto'), 'addressplan.php', 'ti ti-network'],
             'import'      => [__('Importer des tickets', 'configurationglpiauto'), 'jiraimport.php', 'ti ti-file-import'],
             // Issue #583 : import des référentiels depuis un tableau CSV.
+            // Issue #609 : le même onglet couvre l'import de règles.
             'referentials' => [__('Référentiels', 'configurationglpiauto'), 'referentials.php', 'ti ti-table-import'],
         ];
     }
@@ -67,9 +69,43 @@ final class UsageTabs
             'audit'             => $read && (bool) Session::haveRight('config', READ),
             'addressplan'       => $update && AddressPlanImporter::canImport(),
             'import'            => $update && (bool) Session::haveRight(Ticket::$rightname, CREATE),
-            'referentials'      => $update && ReferentialImporter::importableTypes() !== [],
+            'referentials'      => $update && (self::canOpenPage('referentials.php') || self::canOpenPage('ruleimport.php')),
             default             => false,
         };
+    }
+
+    /** Droit natif exigé par chacune des deux pages de l'onglet « Référentiels ». */
+    private static function canOpenPage(string $page): bool
+    {
+        return $page === 'ruleimport.php'
+            ? RuleImporter::importableTypes() !== []
+            : ReferentialImporter::importableTypes() !== [];
+    }
+
+    /**
+     * Pages réunies sous un même onglet : choix affiché sous la barre d'onglets.
+     *
+     * @return array{label: string, pages: list<array{label: string, url: string, icon: string, active: bool}>}
+     */
+    public static function subPages(string $current, ?string $page): array
+    {
+        [$label, $pages] = match ($current) {
+            'import'       => [__('Source des tickets', 'configurationglpiauto'), [
+                'jiraimport.php' => [__('Depuis Jira', 'configurationglpiauto'), 'ti ti-transfer-in'],
+                'csvimport.php'  => [__('Depuis un fichier CSV', 'configurationglpiauto'), 'ti ti-file-spreadsheet'],
+            ]],
+            'referentials' => [__('Contenu à importer', 'configurationglpiauto'), array_filter([
+                'referentials.php' => [__('Référentiels', 'configurationglpiauto'), 'ti ti-table-import'],
+                'ruleimport.php'   => [__('Règles', 'configurationglpiauto'), 'ti ti-list-check'],
+            ], self::canOpenPage(...), ARRAY_FILTER_USE_KEY)],
+            default        => ['', []],
+        };
+        $subPages = [];
+        foreach ($page === null ? [] : $pages as $file => [$title, $icon]) {
+            $subPages[] = ['label' => $title, 'url' => FrontUrl::get($file), 'icon' => $icon, 'active' => $file === $page];
+        }
+
+        return ['label' => $label, 'pages' => $subPages];
     }
 
     /**
@@ -87,7 +123,8 @@ final class UsageTabs
             $visible[] = [
                 'key'    => $key,
                 'label'  => $label,
-                'url'    => FrontUrl::get($page),
+                // Règles seulement, sans droit sur les référentiels : l'onglet ouvre la page permise.
+                'url'    => FrontUrl::get($key === 'referentials' && !self::canOpenPage($page) ? 'ruleimport.php' : $page),
                 'icon'   => $icon,
                 'active' => $key === $current,
             ];
@@ -100,16 +137,13 @@ final class UsageTabs
      * Affiche la barre, juste après Html::header() de la page.
      *
      * @param string $current clé de l'onglet de la page (voir tabs())
-     * @param string|null $importPage page d'import affichée (jiraimport.php ou csvimport.php), pour
-     *                                le choix entre les deux imports sous l'onglet « import »
+     * @param string|null $page page affichée, pour les onglets qui en réunissent plusieurs (subPages())
      */
-    public static function display(string $current, ?string $importPage = null): void
+    public static function display(string $current, ?string $page = null): void
     {
         TemplateRenderer::getInstance()->display('@configurationglpiauto/_usage_tabs.html.twig', [
-            'usage_tabs'  => self::visible($current),
-            'import_page' => $current === 'import' ? $importPage : null,
-            'jira_url'    => FrontUrl::get('jiraimport.php'),
-            'csv_url'     => FrontUrl::get('csvimport.php'),
+            'usage_tabs' => self::visible($current),
+            'sub_pages'  => self::subPages($current, $page),
         ]);
     }
 }

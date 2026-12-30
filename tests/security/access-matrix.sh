@@ -86,6 +86,10 @@ expect "front/jiraimport.php"                   $JIRA "$(code "$P/jiraimport.php
 expect "front/csvimport.php"                    $JIRA "$(code "$P/csvimport.php")"
 expect "front/referentials.php"                 $JIRA "$(code "$P/referentials.php")"
 expect "front/referentials.php (modele)"        $JIRA "$(code "$P/referentials.php?template=location")"
+# Issue #609 : import de regles, exige aussi le droit natif de creer un des types de regle.
+expect "front/ruleimport.php"                   $JIRA "$(code "$P/ruleimport.php")"
+expect "front/ruleimport.php (modele)"          $JIRA "$(code "$P/ruleimport.php?template=right")"
+expect "front/ruleimport.php (creation)"        $JIRA "$(code -d "import=1&type=right&fingerprint=faux&content=critere;valeur;profil%0Amemberof;matrice-609;Super-Admin&_glpi_csrf_token=$(csrf)" "$P/ruleimport.php")"
 # Issue #343 : plan d'adressage, exige aussi les droits natifs sur les VLAN et reseaux IP.
 expect "front/addressplan.php"                  $NET "$(code "$P/addressplan.php")"
 expect "front/addressplan.php (creation)"       $NET "$(code -d "import=1&plan=Securite%091%09Securite%09192.0.2.0/24&_glpi_csrf_token=$(csrf)" "$P/addressplan.php")"

@@ -430,6 +430,18 @@ planifiée. Vous pouvez relancer l'assistant à tout moment (par exemple pour aj
 site ou ajuster un SLA) : les réglages déjà en place ne sont pas dupliqués, seuls les éléments
 manquants sont créés.
 
+**Créer des règles depuis un tableur** : des centaines de règles « département de l'annuaire vers
+groupe GLPI » à créer ? Ouvrez Configuration > Configuration GLPI Auto, onglet « Référentiels », puis
+« Règles ». Téléchargez le modèle du type voulu (habilitations, tickets, entité à l'inventaire) et
+remplissez une ligne par règle : un critère, un opérateur, une valeur, et ce que la règle attribue.
+L'aperçu dit pour chaque ligne si la règle sera créée, si elle existe déjà ou pourquoi elle est
+refusée, et rappelle les profils attribués. Vous ne pouvez pas donner par un tableau un profil ou une
+entité que vous ne pourriez pas donner dans GLPI. Les règles sont créées désactivées : relisez-les dans
+GLPI, testez-les, puis activez-les (ou cochez l'activation avant de confirmer). Un attribut absent de
+la liste des critères se déclare d'abord dans les critères LDAP de GLPI. Pour revenir en arrière,
+ouvrez l'import dans l'onglet « Historique » : seules les règles créées par lui et inchangées depuis
+sont supprimées. GLPI 12 demande de confirmer votre mot de passe à l'ouverture de cette page.
+
 **Note de durcissement** : en haut de l'audit de configuration, une note en pourcentage résume
 les contrôles applicables, globalement et par domaine (vert à partir de 80, orange de 50 à 79,
 rouge en dessous). Les contrôles de sécurité pèsent 3, ceux d'exploitation 2, ceux de qualité des
@@ -809,6 +821,17 @@ SLAs, categories, service catalog, statuses, templates and rights are in place a
 next login; no need to restart GLPI or wait for a scheduled task. You can re-run the wizard at
 any time (for example to add a new site or adjust an SLA): settings already in place aren't
 duplicated, only missing elements are created.
+
+**Creating rules from a spreadsheet**: hundreds of "directory department to GLPI group" rules to
+create? Open Setup > Configuration GLPI Auto, "Reference data" tab, then "Rules". Download the template
+for the type you need (authorizations, tickets, inventory entity) and fill in one line per rule: a
+criterion, an operator, a value, and what the rule assigns. For each line the preview tells whether the
+rule will be created, already exists or why it is refused, and lists the profiles being granted. A table
+cannot grant a profile or an entity that you could not grant in GLPI yourself. Rules are created
+disabled: review them in GLPI, test them, then enable them (or tick activation before confirming). An
+attribute missing from the list of criteria must first be declared in GLPI's LDAP criteria. To go back,
+open the import in the "History" tab: only the rules it created and that have not changed since are
+deleted. GLPI 12 asks you to confirm your password when this page opens.
 
 **Hardening score**: at the top of the configuration audit, a percentage sums up the applicable
 controls, overall and per domain (green from 80, orange from 50 to 79, red below). Security controls

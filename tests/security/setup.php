@@ -91,6 +91,18 @@ if (($argv[1] ?? '') === 'xss') {
         'history'  => \GlpiPlugin\Configurationglpiauto\ConfigHistory::captureManual($config, $canary),
         'fueltype' => (int) (new \GlpiPlugin\Configurationglpiauto\FuelType())->add(['name' => $canary, 'comment' => $canary]),
     ];
+    // #609 : règle créée par un import (préfixe et valeur piégés), relue depuis l'historique.
+    $rows = \GlpiPlugin\Configurationglpiauto\RuleImport\RuleTableParser::parse(
+        "critere;valeur;profil\nmemberof;" . $canary . ";Self-Service\n",
+        'right',
+        \GlpiPlugin\Configurationglpiauto\RuleImport\RuleImportLabels::criteria('right')
+    )['rows'];
+    $ids['rule_import'] = \GlpiPlugin\Configurationglpiauto\RuleImport\RuleImporter::import(
+        'right',
+        $rows,
+        \GlpiPlugin\Configurationglpiauto\RuleImport\RuleImporter::options(0, true, $canary, false),
+        false
+    )['journal'];
     echo json_encode($ids), "\n";
     exit(0);
 }

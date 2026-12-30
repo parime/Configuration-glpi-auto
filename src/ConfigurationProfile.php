@@ -109,6 +109,8 @@ class ConfigurationProfile extends Compat\Base\ConfigurationProfileBase
             'csvimport'   => [__('Importer des tickets (CSV)', 'configurationglpiauto'), 'csvimport.php', 'ti ti-file-spreadsheet'],
             // Issue #583 : import des référentiels depuis un tableau CSV.
             'referentials' => [__('Importer des référentiels', 'configurationglpiauto'), 'referentials.php', 'ti ti-table-import'],
+            // Issue #609 : import de règles depuis un tableau CSV.
+            'ruleimport' => [__('Importer des règles', 'configurationglpiauto'), 'ruleimport.php', 'ti ti-list-check'],
         ];
         foreach ($pages as $key => [$title, $page, $icon]) {
             $menu['options'][$key] = [

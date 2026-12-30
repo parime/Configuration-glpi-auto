@@ -56,7 +56,7 @@ final class NavigationTest extends TestCase
         $this->assertNotSame(ConfigurationProfile::getTypeName(2), $menu['title'], 'l\'entrée porte le nom du plugin');
 
         $pages = array_map(static fn (array $option): string => basename((string) $option['page']), $menu['options']);
-        foreach (['profile.php', 'history.php', 'audit.php', 'addressplan.php', 'jiraimport.php', 'csvimport.php', 'referentials.php'] as $page) {
+        foreach (['profile.php', 'history.php', 'audit.php', 'addressplan.php', 'jiraimport.php', 'csvimport.php', 'referentials.php', 'ruleimport.php'] as $page) {
             $this->assertContains($page, $pages);
             $this->assertFileExists(self::ROOT . '/front/' . $page);
         }
@@ -81,16 +81,24 @@ final class NavigationTest extends TestCase
     public function testUsageTabsRenderAsAnAccessibleTabBar(): void
     {
         $html = TemplateRenderer::getInstance()->render('@configurationglpiauto/_usage_tabs.html.twig', [
-            'usage_tabs'  => UsageTabs::visible('import'),
-            'import_page' => 'csvimport.php',
-            'jira_url'    => '/plugins/configurationglpiauto/front/jiraimport.php',
-            'csv_url'     => '/plugins/configurationglpiauto/front/csvimport.php',
+            'usage_tabs' => UsageTabs::visible('import'),
+            'sub_pages'  => UsageTabs::subPages('import', 'csvimport.php'),
         ]);
 
         $this->assertStringContainsString('role="tablist"', $html);
         $this->assertSame(count(UsageTabs::tabs()), substr_count($html, 'role="tab"'));
         $this->assertSame(1, substr_count($html, 'aria-selected="true"'));
         $this->assertStringContainsString('aria-current="page"', $html);
+    }
+
+    /** Issue #609 : référentiels et règles sous le même onglet, sans onglet ni menu en plus. */
+    public function testReferentialsTabGathersReferentialsAndRules(): void
+    {
+        $pages = UsageTabs::subPages('referentials', 'ruleimport.php')['pages'];
+        $this->assertSame(['referentials.php', 'ruleimport.php'], array_map(static fn (array $page): string => basename($page['url']), $pages));
+        $this->assertSame([false, true], array_column($pages, 'active'));
+        $this->assertSame([], UsageTabs::subPages('audit', 'audit.php')['pages']);
+        $this->assertSame([], UsageTabs::subPages('import', null)['pages']);
     }
 
     public function testSettingsPageTabsRenderWithoutAnyOperationalAction(): void
