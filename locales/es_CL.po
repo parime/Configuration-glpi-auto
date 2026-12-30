@@ -14342,3 +14342,7 @@ msgstr "Para cada campo de GLPI, elija la columna del archivo y actualice la vis
 #: templates/referentials/_mapping.html.twig
 msgid "Un nom déjà utilisé pour ce type est remplacé. Les colonnes sont retrouvées par leur titre, dans n'importe quel ordre."
 msgstr "Un nombre ya usado para este tipo se reemplaza. Las columnas se encuentran por su título, en cualquier orden."
+
+#: src/Referential/DataInjectionModels.php
+msgid "Modèle de matériel"
+msgstr "Modelo de equipo"

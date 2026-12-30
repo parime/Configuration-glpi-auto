@@ -14024,3 +14024,7 @@ msgstr "For each GLPI field, choose the file column, then update the preview."
 #: templates/referentials/_mapping.html.twig
 msgid "Un nom déjà utilisé pour ce type est remplacé. Les colonnes sont retrouvées par leur titre, dans n'importe quel ordre."
 msgstr "A name already used for this type is replaced. Columns are found by their title, in any order."
+
+#: src/Referential/DataInjectionModels.php
+msgid "Modèle de matériel"
+msgstr "Equipment model"

@@ -4217,7 +4217,7 @@ msgid ""
 msgstr ""
 
 #: src/Data/RequestFormLibraryCatalog.php:855
-#: src/Referential/DataInjectionModels.php:308 templates/csv_import.html.twig
+#: templates/csv_import.html.twig
 msgid "Modèle"
 msgstr ""
 
@@ -14910,4 +14910,8 @@ msgstr ""
 msgid ""
 "Un nom déjà utilisé pour ce type est remplacé. Les colonnes sont retrouvées "
 "par leur titre, dans n'importe quel ordre."
+msgstr ""
+
+#: src/Referential/DataInjectionModels.php:308
+msgid "Modèle de matériel"
 msgstr ""

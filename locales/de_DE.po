@@ -14486,3 +14486,7 @@ msgstr "Wählen Sie für jedes GLPI-Feld die Spalte der Datei und aktualisieren 
 #: templates/referentials/_mapping.html.twig
 msgid "Un nom déjà utilisé pour ce type est remplacé. Les colonnes sont retrouvées par leur titre, dans n'importe quel ordre."
 msgstr "Ein für diesen Typ bereits verwendeter Name wird ersetzt. Die Spalten werden in beliebiger Reihenfolge anhand ihres Titels gefunden."
+
+#: src/Referential/DataInjectionModels.php
+msgid "Modèle de matériel"
+msgstr "Gerätemodell"

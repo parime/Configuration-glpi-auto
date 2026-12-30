@@ -305,7 +305,7 @@ final class DataInjectionModels
             'otherserial'      => __('Numéro d\'inventaire', 'configurationglpiauto'),
             $key . 'types_id'  => __('Type', 'configurationglpiauto'),
             'manufacturers_id' => __('Fabricant', 'configurationglpiauto'),
-            $key . 'models_id' => __('Modèle', 'configurationglpiauto'),
+            $key . 'models_id' => __('Modèle de matériel', 'configurationglpiauto'),
             'states_id'        => __('Statut', 'configurationglpiauto'),
             'locations_id'     => __('Lieu', 'configurationglpiauto'),
             'users_id'         => __('Utilisateur', 'configurationglpiauto'),
