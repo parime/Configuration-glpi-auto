@@ -151,6 +151,11 @@ final class UnusedConfiguration
         $eligible = $class === ITILCategory::class
             ? array_intersect_key($nodes, $reader->nodes($table, ['OR' => ['is_incident' => 1, 'is_request' => 1]]))
             : $nodes;
+        foreach (UnusedTypes::SHIPPED[$class] ?? [] as $id) {
+            if (isset($eligible[$id]) && $eligible[$id]['created'] === null) {
+                unset($eligible[$id]);
+            }
+        }
         if ($class === Profile::class) {
             // Le profil par défaut est donné aux nouveaux comptes.
             $eligible = array_diff_key($eligible, $reader->nodes($table, ['is_default' => 1]));
@@ -672,14 +677,23 @@ final class UnusedConfiguration
             __('Dernier usage daté', 'configurationglpiauto'),
         ]];
         foreach (self::scans(self::rows(), self::filter($query)) as [$row, $scan, $reasons]) {
+            $omitted = count($reasons);
             foreach (array_chunk($reasons, 1000, true) as $chunk) {
                 foreach (self::describe($row['key'], $scan, $chunk, false) as $item) {
+                    $omitted--;
                     $lines[] = [
                         $row['label'], $item['id'], $item['name'],
                         $item['sure'] ? __('Inutilisé', 'configurationglpiauto') : __('À vérifier', 'configurationglpiauto'),
                         $item['why'], $item['created'], $item['last'],
                     ];
                 }
+            }
+            if ($omitted > 0) {
+                // Une liste incomplète le dit.
+                $message = self::confirmUrl(UnusedTypes::all()[$row['key']]['class'] ?? null) !== ''
+                    ? __("%d élément(s) non affiché(s) : GLPI demande d'abord de confirmer votre mot de passe.", 'configurationglpiauto')
+                    : __('%d élément(s) non affiché(s) : votre profil ne permet pas de les ouvrir.', 'configurationglpiauto');
+                $lines[] = [$row['label'], '', '', '', sprintf($message, $omitted), '', ''];
             }
         }
         fwrite($handle, "\xEF\xBB\xBF");

@@ -40,7 +40,7 @@
               {% for key, label in unused.labels %}<option value="{{ key }}" {{ unused.filter.type == key ? 'selected' }}>{{ label }}</option>{% endfor %}
             </select>
           </div>
-          <div class="col-md-3">
+          <div class="col-md-2">
             <label class="form-label" for="cga-unused-state">{{ __('État', 'configurationglpiauto') }}</label>
             <select name="unused_state" id="cga-unused-state" class="form-select">
               <option value="">{{ __('Tous les états', 'configurationglpiauto') }}</option>
@@ -52,7 +52,7 @@
             <label class="form-label" for="cga-unused-text">{{ __('Le nom contient', 'configurationglpiauto') }}</label>
             <input type="text" name="unused_text" id="cga-unused-text" class="form-control" maxlength="100" value="{{ unused.filter.text }}">
           </div>
-          <div class="col-md-3 d-flex flex-wrap gap-2">
+          <div class="col-md-4 d-flex flex-wrap gap-2">
             <button type="submit" class="btn btn-outline-primary"><i class="ti ti-filter me-1" aria-hidden="true"></i>{{ __('Filtrer', 'configurationglpiauto') }}</button>
             <a href="{{ unused.export_url }}" class="btn btn-outline-secondary"><i class="ti ti-file-spreadsheet me-1" aria-hidden="true"></i>{{ __('Exporter en CSV', 'configurationglpiauto') }}</a>
           </div>
@@ -73,6 +73,7 @@
               <a href="{{ unused.history_url }}" class="text-decoration-underline">{{ __('Rétablir des éléments masqués', 'configurationglpiauto') }}</a>
             </p>
           {% endif %}
+          {% if list.items is not empty %}
           <div class="table-responsive mt-2">
             <table class="table table-sm table-striped mb-0">
               <thead>
@@ -105,6 +106,7 @@
               </tbody>
             </table>
           </div>
+          {% endif %}
           {% if list.can_hide %}
             <button type="submit" name="hide_unused" value="{{ list.key }}" class="btn btn-sm btn-outline-danger my-2" data-confirm="{{ __('Masquer les éléments cochés ? Ils ne seront plus proposés dans les listes de choix. Rien n\'est supprimé : vous pourrez les rétablir depuis l\'historique du plugin.', 'configurationglpiauto') }}" onclick="return confirm(this.dataset.confirm)"><i class="ti ti-eye-off me-1" aria-hidden="true"></i>{{ __('Masquer les éléments cochés', 'configurationglpiauto') }}</button>
           </form>

@@ -278,6 +278,15 @@ final class UnusedConfigurationTest extends TestCase
         $this->assertSame('unused', $this->state('unused_task_templates', $task));
         $this->assertSame('unused', $this->state('unused_profiles', $profile));
         $this->assertSame('kept', $this->state('unused_profiles', $default));
+        // Livrés par GLPI, sans date de création : un profil d'origine sans utilisateur est normal.
+        foreach (UnusedTypes::SHIPPED[Profile::class] as $shipped) {
+            $DB->update('glpi_profiles', ['date_creation' => null], ['id' => $shipped]);
+        }
+        $DB->update('glpi_profiles_users', ['profiles_id' => (int) $_SESSION['glpiactiveprofile']['id']], ['id' => ['>', 0]]);
+        UnusedConfiguration::reset();
+        foreach (UnusedTypes::SHIPPED[Profile::class] as $shipped) {
+            $this->assertSame('kept', $this->state('unused_profiles', $shipped));
+        }
         $this->assertSame('kept', $this->state('unused_profiles', (int) $_SESSION['glpiactiveprofile']['id']));
     }
 
@@ -612,6 +621,25 @@ final class UnusedConfigurationTest extends TestCase
         $this->assertSame([(string) $category, $mark . 'a'], [$lines[1][1], $lines[1][2]]);
         // Une cellule qui commence par « = » n'est pas une formule pour le tableur.
         $this->assertSame("'=" . $mark, $lines[2][2]);
+    }
+
+    /** Une règle que la personne ne peut pas ouvrir n'est pas nommée, mais la liste dit qu'elle manque. */
+    public function testAnIncompleteExportSaysSo(): void
+    {
+        global $DB;
+
+        $mark = 'cga616-' . bin2hex(random_bytes(4));
+        $rule = $this->add(RuleTicket::class, ['name' => $mark, 'sub_type' => 'RuleTicket', 'match' => 'AND', 'is_active' => 0, 'condition' => 1]);
+        $DB->update('glpi_rules', ['date_mod' => self::OLD], ['id' => $rule]);
+        $query = ['unused_type' => UnusedTypes::RULES, 'unused_text' => $mark];
+        $this->assertStringContainsString($mark, UnusedConfiguration::csv($query));
+
+        $_SESSION['glpiactiveprofile'][RuleTicket::$rightname] = 0;
+        UnusedConfiguration::reset();
+        $this->assertSame(1, $this->list(UnusedTypes::RULES, $query)['closed']);
+        $csv = UnusedConfiguration::csv($query);
+        $this->assertStringNotContainsString($mark, $csv);
+        $this->assertCount(2, explode("\n", trim($csv)));
     }
 
     /** Au-delà du nombre affiché, le total reste donné et la requête ne dépend pas du nombre d'éléments. */
