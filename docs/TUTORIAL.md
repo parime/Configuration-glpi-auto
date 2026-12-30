@@ -453,6 +453,21 @@ planifiée. Vous pouvez relancer l'assistant à tout moment (par exemple pour aj
 site ou ajuster un SLA) : les réglages déjà en place ne sont pas dupliqués, seuls les éléments
 manquants sont créés.
 
+**Reprendre les tickets d'iTop** : ouvrez Configuration > Configuration GLPI Auto, onglet « Importer des
+tickets », puis « Depuis iTop ». Il faut l'adresse d'iTop (2.7 ou plus récent) et un compte qui a le profil
+« REST Services User » et le droit de lire les tickets et les contacts, ou un jeton. Rien n'est écrit
+dans iTop, et le mot de passe n'est pas gardé. Dans l'aperçu, choisissez l'entité de chaque organisation :
+celle du même nom est proposée, sinon cochez « Créer ». Le journal privé d'iTop devient des suivis privés.
+Au-delà de 5 000 tickets, importez période par période avec les dates d'ouverture. Les pièces jointes et
+les liens entre tickets et matériel ne sont pas repris. Si iTop est sur un réseau privé et que GLPI 12
+refuse l'appel, le message affiché indique le réglage à demander à l'administrateur du serveur.
+
+**Reprendre les tickets d'osTicket** : dans osTicket, ouvrez une file de tickets, puis « Export ». Dans
+l'onglet « Importer des tickets », « Depuis un fichier CSV », choisissez le modèle « osTicket » : les colonnes
+sont reconnues. Cet export ne contient pas les réponses ; l'aperçu le rappelle. Pour les reprendre, ajoutez un
+second fichier avec une ligne par réponse et vérifiez que la colonne choisie est bien celle du numéro de
+ticket, pas celle du message. L'aperçu compte les lignes qui ne correspondent à aucun ticket.
+
 **Importer des référentiels depuis un tableur** : ouvrez Configuration > Configuration GLPI Auto,
 onglet « Référentiels ». Choisissez le type (entités, lieux, groupes, catégories, fabricants), donnez le
 fichier CSV et cliquez sur « Aperçu ». Si vos titres ne sont pas ceux du modèle, dépliez « Correspondance
@@ -889,6 +904,21 @@ SLAs, categories, service catalog, statuses, templates and rights are in place a
 next login; no need to restart GLPI or wait for a scheduled task. You can re-run the wizard at
 any time (for example to add a new site or adjust an SLA): settings already in place aren't
 duplicated, only missing elements are created.
+
+**Bringing over iTop tickets**: open Setup > Configuration GLPI Auto, "Import tickets" tab, then "From
+iTop". You need the iTop address (2.7 or later) and an account with the "REST Services User" profile and
+the right to read tickets and contacts, or a token. Nothing is written in iTop, and the password is not kept.
+In the preview, choose the entity of each organization: the one with the same name is suggested, otherwise
+tick "Create". The iTop private log becomes private followups. Beyond 5,000 tickets, import period by
+period with the opening dates. Attachments and links between tickets and assets are not imported. If iTop is
+on a private network and GLPI 12 refuses the call, the message shown gives the setting to ask the server
+administrator for.
+
+**Bringing over osTicket tickets**: in osTicket, open a ticket queue, then "Export". In the "Import tickets"
+tab, "From a CSV file", choose the "osTicket" template: the columns are recognised. This export does not
+contain the replies; the preview says so. To bring them over, add a second file with one line per reply and
+check that the chosen column is the ticket number, not the message number. The preview counts the lines that
+match no ticket.
 
 **Importing reference data from a spreadsheet**: open Setup > Configuration GLPI Auto, "Reference data"
 tab. Choose the type (entities, locations, groups, categories, manufacturers), give the CSV file and click

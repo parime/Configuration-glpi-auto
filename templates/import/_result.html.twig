@@ -23,6 +23,8 @@
       {% if result.labels %} {{ __('%d étiquette(s) posée(s).', 'configurationglpiauto')|format(result.labels) }}{% endif %}
       {% if result.security %} {{ __('%d ticket(s) relié(s) à un incident de sécurité.', 'configurationglpiauto')|format(result.security) }}{% endif %}</div>
 {% endif %}
+{# Issue #617 : entités et matériel importés avec les tickets. #}
+{% for note in result.notes|default([]) %}<div class="alert alert-info py-2"><i class="ti ti-info-circle me-1"></i>{{ note }}</div>{% endfor %}
 {# Issue #533 : techniciens du fichier que GLPI n'a pas attribués. #}
 {% for warning in result.warnings|default([]) %}<div class="alert alert-warning py-2"><i class="ti ti-user-exclamation me-1"></i>{{ warning }}</div>{% endfor %}
 {% for error in result.errors %}<div class="alert alert-danger py-2">{{ error }}</div>{% endfor %}

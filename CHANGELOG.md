@@ -9,6 +9,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Import direct depuis iTop** (#617). Demandes et incidents sont lus par l'API REST/JSON d'iTop, en
+  lecture seule, avec un compte ou un jeton jamais enregistré. L'aperçu à blanc propose les organisations
+  en entités et les correspondances ; le journal public devient des suivis, le journal privé des suivis
+  privés, la solution et les dates d'origine sont gardées. Serveurs, PC et logiciels en option. Un
+  réimport ne crée pas de doublon et aucune notification n'est envoyée.
+- **Import depuis osTicket** (#617). Dans l'import CSV, le modèle « osTicket » reconnaît seul les
+  colonnes de l'export d'une file de tickets. L'aperçu dit « historique non fourni » sans second
+  fichier, et compte les lignes de commentaires sans ticket correspondant.
+
+### Fixed
+
+- **Import CSV, fichier des commentaires** (#617). Quand ce fichier avait à la fois une colonne « ID »
+  (numéro du message) et une colonne « Ticket Number », aucun commentaire n'était rattaché à son
+  ticket. La colonne qui nomme le ticket passe d'abord, et elle peut être choisie à l'écran.
+
 ## [1.56.0] - 2026-12-30
 
 ### Added

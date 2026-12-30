@@ -14364,3 +14364,298 @@ msgstr "Un nom déjà utilisé pour ce type est remplacé. Les colonnes sont ret
 #: src/Referential/DataInjectionModels.php
 msgid "Modèle de matériel"
 msgstr "Modèle de matériel"
+
+#: front/itopimport.php
+msgid "iTop refuse l'accès : vérifiez l'identifiant et le mot de passe (ou le jeton), le profil « REST Services User » du compte et ses droits de lecture."
+msgstr "iTop refuse l'accès : vérifiez l'identifiant et le mot de passe (ou le jeton), le profil « REST Services User » du compte et ses droits de lecture."
+
+#: front/itopimport.php
+msgid "Cette version d'iTop ne propose pas la version 1.4 de l'API : iTop 2.7 ou plus récent est nécessaire."
+msgstr "Cette version d'iTop ne propose pas la version 1.4 de l'API : iTop 2.7 ou plus récent est nécessaire."
+
+#: front/itopimport.php
+msgid "iTop refuse la lecture."
+msgstr "iTop refuse la lecture."
+
+#: front/itopimport.php
+msgid "Classe absente de cet iTop."
+msgstr "Classe absente de cet iTop."
+
+#: front/itopimport.php
+msgid "Champ absent de cet iTop, ignoré."
+msgstr "Champ absent de cet iTop, ignoré."
+
+#: front/itopimport.php
+msgid "Adresse introuvable : indiquez l'adresse de la page d'accueil d'iTop, sans redirection."
+msgstr "Adresse introuvable : indiquez l'adresse de la page d'accueil d'iTop, sans redirection."
+
+#: front/itopimport.php
+msgid "Réponse inattendue : ce n'est pas l'API d'iTop."
+msgstr "Réponse inattendue : ce n'est pas l'API d'iTop."
+
+#: front/itopimport.php
+msgid "iTop injoignable depuis le serveur GLPI (réseau, proxy ou certificat)."
+msgstr "iTop injoignable depuis le serveur GLPI (réseau, proxy ou certificat)."
+
+#: front/itopimport.php
+msgid "Adresse refusée par les réglages de sécurité de GLPI."
+msgstr "Adresse refusée par les réglages de sécurité de GLPI."
+
+#: front/itopimport.php
+#, php-format
+msgid "GLPI refuse par défaut les appels vers un réseau privé. Pour un iTop interne, un administrateur ajoute %s à la constante GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (fichier config/local_define.php)."
+msgstr "GLPI refuse par défaut les appels vers un réseau privé. Pour un iTop interne, un administrateur ajoute %s à la constante GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (fichier config/local_define.php)."
+
+#: front/itopimport.php
+msgid "Des éléments ont changé pendant la lecture : relancez l'aperçu pour les reprendre tous."
+msgstr "Des éléments ont changé pendant la lecture : relancez l'aperçu pour les reprendre tous."
+
+#: front/itopimport.php
+#, php-format
+msgid "Plus de %d éléments : seuls les premiers sont repris."
+msgstr "Plus de %d éléments : seuls les premiers sont repris."
+
+#: front/itopimport.php
+msgid "Contacts illisibles avec ce compte : les personnes sont reconnues par leur nom seulement."
+msgstr "Contacts illisibles avec ce compte : les personnes sont reconnues par leur nom seulement."
+
+#: front/itopimport.php
+msgid "Ticket sans référence ou sans titre : ignoré."
+msgstr "Ticket sans référence ou sans titre : ignoré."
+
+#: front/itopimport.php
+msgid "Renseignez l'adresse d'iTop (HTTPS), un identifiant et son mot de passe ou un jeton, et une entité à laquelle vous avez accès."
+msgstr "Renseignez l'adresse d'iTop (HTTPS), un identifiant et son mot de passe ou un jeton, et une entité à laquelle vous avez accès."
+
+#: front/itopimport.php
+msgid "Date invalide : utilisez le format AAAA-MM-JJ."
+msgstr "Date invalide : utilisez le format AAAA-MM-JJ."
+
+#: front/itopimport.php
+msgid "Aucun ticket trouvé dans iTop pour ces dates, avec les droits de ce compte."
+msgstr "Aucun ticket trouvé dans iTop pour ces dates, avec les droits de ce compte."
+
+#: front/itopimport.php
+#, php-format
+msgid "Plus de %d tickets : seuls les premiers sont importés, choisissez des dates plus proches pour le reste."
+msgstr "Plus de %d tickets : seuls les premiers sont importés, choisissez des dates plus proches pour le reste."
+
+#: front/itopimport.php
+#, php-format
+msgid "Entités créées : %s"
+msgstr "Entités créées : %s"
+
+#: front/itopimport.php
+#, php-format
+msgid "Entités refusées par GLPI : %s"
+msgstr "Entités refusées par GLPI : %s"
+
+#: front/itopimport.php
+#, php-format
+msgid "Ordinateurs : %1$d créé(s), %2$d déjà présent(s)."
+msgstr "Ordinateurs : %1$d créé(s), %2$d déjà présent(s)."
+
+#: front/itopimport.php
+#, php-format
+msgid "Logiciels : %1$d créé(s), %2$d déjà présent(s)."
+msgstr "Logiciels : %1$d créé(s), %2$d déjà présent(s)."
+
+#: front/itopimport.php
+#, php-format
+msgid "Logiciels refusés par GLPI : %s"
+msgstr "Logiciels refusés par GLPI : %s"
+
+#: front/itopimport.php src/ConfigurationProfile.php templates/itop_import.html.twig
+msgid "Importer depuis iTop"
+msgstr "Importer depuis iTop"
+
+#: src/Itop/ItopAssets.php
+msgid "Logiciel importé d'iTop"
+msgstr "Logiciel importé d'iTop"
+
+#: src/Itop/ItopImporter.php
+msgid "Organisation importée d'iTop"
+msgstr "Organisation importée d'iTop"
+
+#: src/UsageTabs.php
+msgid "Depuis iTop"
+msgstr "Depuis iTop"
+
+#: templates/csv_import.html.twig
+#, php-format
+msgid "%1$d ligne(s) du fichier des commentaires sans ticket correspondant, non importée(s) (par exemple : %2$s). Vérifiez la colonne du numéro de ticket."
+msgstr "%1$d ligne(s) du fichier des commentaires sans ticket correspondant, non importée(s) (par exemple : %2$s). Vérifiez la colonne du numéro de ticket."
+
+#: templates/csv_import.html.twig
+#, php-format
+msgid "Fichier des commentaires : %d commentaire(s) lus, rattachés aux tickets par la colonne choisie ci-dessous."
+msgstr "Fichier des commentaires : %d commentaire(s) lus, rattachés aux tickets par la colonne choisie ci-dessous."
+
+#: templates/csv_import.html.twig
+#, php-format
+msgid "Fichier des commentaires : %d ligne(s) rattachée(s) à un ticket."
+msgstr "Fichier des commentaires : %d ligne(s) rattachée(s) à un ticket."
+
+#: templates/csv_import.html.twig
+msgid "Fichier des commentaires : colonne du numéro de ticket"
+msgstr "Fichier des commentaires : colonne du numéro de ticket"
+
+#: templates/csv_import.html.twig
+msgid "Fichier des commentaires : colonne du ticket ou du commentaire non reconnue. Choisissez celle du ticket ci-dessous ; celle du texte doit s'appeler « Commentaire »."
+msgstr "Fichier des commentaires : colonne du ticket ou du commentaire non reconnue. Choisissez celle du ticket ci-dessous ; celle du texte doit s'appeler « Commentaire »."
+
+#: templates/csv_import.html.twig
+msgid "Historique non fourni : les tickets seront importés sans suivi."
+msgstr "Historique non fourni : les tickets seront importés sans suivi."
+
+#: templates/csv_import.html.twig
+msgid "L'export d'une file osTicket ne contient pas les réponses ; un second fichier CSV permet de les reprendre."
+msgstr "L'export d'une file osTicket ne contient pas les réponses ; un second fichier CSV permet de les reprendre."
+
+#: templates/csv_import.html.twig
+msgid "Les mêmes valeurs que l'identifiant d'origine des tickets, et non le numéro du message."
+msgstr "Les mêmes valeurs que l'identifiant d'origine des tickets, et non le numéro du message."
+
+#: templates/csv_import.html.twig
+msgid "Une ligne par commentaire, avec les colonnes « Identifiant du ticket », « Date », « Auteur » et « Commentaire »."
+msgstr "Une ligne par commentaire, avec les colonnes « Identifiant du ticket », « Date », « Auteur » et « Commentaire »."
+
+#: templates/csv_import.html.twig
+msgid "osTicket (export CSV d'une file de tickets)"
+msgstr "osTicket (export CSV d'une file de tickets)"
+
+#: templates/csv_import.html.twig
+msgid "osTicket : ouvrez une file de tickets, puis « Export ». Ce fichier ne contient pas les réponses ; pour les reprendre, ajoutez un second fichier dans les options."
+msgstr "osTicket : ouvrez une file de tickets, puis « Export ». Ce fichier ne contient pas les réponses ; pour les reprendre, ajoutez un second fichier dans les options."
+
+#: templates/itop_import.html.twig
+#, php-format
+msgid "%d logiciel(s) lus : il faut le droit de créer des logiciels pour les importer."
+msgstr "%d logiciel(s) lus : il faut le droit de créer des logiciels pour les importer."
+
+#: templates/itop_import.html.twig
+#, php-format
+msgid "%d ordinateur(s)"
+msgstr "%d ordinateur(s)"
+
+#: templates/itop_import.html.twig
+#, php-format
+msgid "%d serveur(s) et PC lus : il faut le droit de créer des ordinateurs pour les importer."
+msgstr "%d serveur(s) et PC lus : il faut le droit de créer des ordinateurs pour les importer."
+
+#: templates/itop_import.html.twig
+#, php-format
+msgid "%d tickets au plus par lecture : pour un historique plus long, importez-le période par période."
+msgstr "%d tickets au plus par lecture : pour un historique plus long, importez-le période par période."
+
+#: templates/itop_import.html.twig
+msgid "Adresse d'iTop"
+msgstr "Adresse d'iTop"
+
+#: templates/itop_import.html.twig
+msgid "Autoriser HTTP (mot de passe transmis en clair : réseau interne seulement)"
+msgstr "Autoriser HTTP (mot de passe transmis en clair : réseau interne seulement)"
+
+#: templates/itop_import.html.twig
+#, php-format
+msgid "Créer « %1$s » sous %2$s"
+msgstr "Créer « %1$s » sous %2$s"
+
+#: templates/itop_import.html.twig
+msgid "Entité des tickets et du matériel de chaque organisation : celle du même nom est proposée. Un ticket déjà importé garde son entité."
+msgstr "Entité des tickets et du matériel de chaque organisation : celle du même nom est proposée. Un ticket déjà importé garde son entité."
+
+#: templates/itop_import.html.twig
+msgid "Entité par défaut"
+msgstr "Entité par défaut"
+
+#: templates/itop_import.html.twig
+#, php-format
+msgid "Historique : %1$d suivi(s) public(s) et %2$d suivi(s) privé(s)."
+msgstr "Historique : %1$d suivi(s) public(s) et %2$d suivi(s) privé(s)."
+
+#: templates/itop_import.html.twig
+msgid "Identifiant iTop"
+msgstr "Identifiant iTop"
+
+#: templates/itop_import.html.twig
+#, php-format
+msgid "Importer les %d logiciel(s) et leur version ; un logiciel déjà présent n'est pas recréé"
+msgstr "Importer les %d logiciel(s) et leur version ; un logiciel déjà présent n'est pas recréé"
+
+#: templates/itop_import.html.twig
+#, php-format
+msgid "Importer les serveurs et PC comme ordinateurs : %1$d à créer, %2$d déjà présent(s)"
+msgstr "Importer les serveurs et PC comme ordinateurs : %1$d à créer, %2$d déjà présent(s)"
+
+#: templates/itop_import.html.twig
+msgid "Indiquez l'adresse d'iTop et un compte en lecture, vérifiez dans l'aperçu à blanc les entités et les correspondances, puis lancez l'import. Rien n'est écrit avant cette dernière étape, et jamais rien dans iTop."
+msgstr "Indiquez l'adresse d'iTop et un compte en lecture, vérifiez dans l'aperçu à blanc les entités et les correspondances, puis lancez l'import. Rien n'est écrit avant cette dernière étape, et jamais rien dans iTop."
+
+#: templates/itop_import.html.twig
+msgid "L'API d'iTop n'est pas accessible depuis GLPI ?"
+msgstr "L'API d'iTop n'est pas accessible depuis GLPI ?"
+
+#: templates/itop_import.html.twig
+msgid "Lecture seule. Le compte iTop doit avoir le profil « REST Services User » et le droit de lire les tickets et les contacts. Le mot de passe ou le jeton sert uniquement à cette lecture : il n'est jamais enregistré. Aucune notification n'est envoyée."
+msgstr "Lecture seule. Le compte iTop doit avoir le profil « REST Services User » et le droit de lire les tickets et les contacts. Le mot de passe ou le jeton sert uniquement à cette lecture : il n'est jamais enregistré. Aucune notification n'est envoyée."
+
+#: templates/itop_import.html.twig
+msgid "Lire aussi les serveurs, les PC et les logiciels"
+msgstr "Lire aussi les serveurs, les PC et les logiciels"
+
+#: templates/itop_import.html.twig
+msgid "Mot de passe iTop"
+msgstr "Mot de passe iTop"
+
+#: templates/itop_import.html.twig
+msgid "Nouvelle entité"
+msgstr "Nouvelle entité"
+
+#: templates/itop_import.html.twig
+msgid "Ordinateurs non importables (valeur ambiguë, en double ou intitulé que vous ne pouvez pas créer) :"
+msgstr "Ordinateurs non importables (valeur ambiguë, en double ou intitulé que vous ne pouvez pas créer) :"
+
+#: templates/itop_import.html.twig
+msgid "Organisation"
+msgstr "Organisation"
+
+#: templates/itop_import.html.twig
+msgid "Organisations"
+msgstr "Organisations"
+
+#: templates/itop_import.html.twig
+msgid "Ou jeton iTop"
+msgstr "Ou jeton iTop"
+
+#: templates/itop_import.html.twig
+msgid "Ouverts jusqu'au (facultatif)"
+msgstr "Ouverts jusqu'au (facultatif)"
+
+#: templates/itop_import.html.twig
+msgid "Ouverts à partir du (facultatif)"
+msgstr "Ouverts à partir du (facultatif)"
+
+#: templates/itop_import.html.twig
+msgid "Reprendre dans GLPI les demandes et incidents d'iTop, avec leur historique, lus directement par son API."
+msgstr "Reprendre dans GLPI les demandes et incidents d'iTop, avec leur historique, lus directement par son API."
+
+#: templates/itop_import.html.twig
+msgid "Un jeton d'application ou personnel d'iTop remplace l'identifiant et le mot de passe."
+msgstr "Un jeton d'application ou personnel d'iTop remplace l'identifiant et le mot de passe."
+
+#: templates/itop_import.html.twig
+msgid "Un ordinateur au même numéro de série ou d'inventaire n'est ni recréé ni modifié. Fabricants, modèles, types et lieux absents sont créés. L'import peut être annulé depuis l'historique."
+msgstr "Un ordinateur au même numéro de série ou d'inventaire n'est ni recréé ni modifié. Fabricants, modèles, types et lieux absents sont créés. L'import peut être annulé depuis l'historique."
+
+#: templates/itop_import.html.twig
+msgid "aucune entité du même nom"
+msgstr "aucune entité du même nom"
+
+#: templates/itop_import.html.twig
+msgid "entité du même nom trouvée"
+msgstr "entité du même nom trouvée"
+
+#: templates/itop_import.html.twig
+msgid "Éléments de configuration"
+msgstr "Éléments de configuration"

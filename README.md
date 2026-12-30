@@ -115,10 +115,14 @@ Toutes les autres captures d'écran (les 20 étapes en détail) sont dans le [tu
 - Import de tickets depuis Jira, par export CSV ou directement par l'API REST (Jira Cloud ou Data
   Center, jeton jamais enregistre) : apercu a blanc des correspondances de statuts et de types,
   commentaires en suivis, dates d'origine, reimport sans doublon, aucune notification envoyee
+- Import de tickets depuis iTop par son API REST/JSON, en lecture seule (compte ou jeton jamais
+  enregistre) : organisations proposees en entites, journaux public et prive en suivis, solution et
+  dates d'origine, serveurs, PC et logiciels en option, reimport sans doublon
 - Import generique de tickets depuis un fichier CSV (autre outil d'assistance, tableur) :
   correspondance des colonnes proposee d'apres les en-tetes et enregistrable comme modele
   (export/import JSON), apercu a blanc avec correspondance des statuts, types, priorites et
-  categories, commentaires et pieces jointes, reimport sans doublon par identifiant d'origine
+  categories, commentaires et pieces jointes, reimport sans doublon par identifiant d'origine ;
+  modele osTicket pret a l'emploi
 - Note de durcissement en %, historique et comparaison de deux audits, fin de support du materiel et
   des systemes, sessions actives et re-authentification, exposition de l'instance (HTTPS, cookies,
   dossiers files/ et config/, mode debogage), acces par API (clients, jetons, OAuth), sante des actions automatiques et de la file des notifications,
@@ -236,7 +240,7 @@ d'intégrité, commandes.
 
 **Ce qui est sauvegardé** : toutes les tables du plugin (structure et lignes : réglages de
 l'assistant, Blueprints, historique et points de sauvegarde, profils d'import CSV, correspondance
-des tickets importés de Jira, historique des audits, essais et blocages de connexion, journal
+des tickets importés (Jira, iTop, CSV), historique des audits, essais et blocages de connexion, journal
 antivirus...), ses réglages rangés dans la configuration de GLPI (antivirus, arrivées et départs,
 catégories de sécurité, couleur des notifications) et ses droits dans chaque profil. Les objets que
 l'assistant crée dans GLPI (entités, lieux, catégories, SLA, gabarits, formulaires...) sont des

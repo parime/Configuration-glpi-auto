@@ -82,6 +82,8 @@ expect "front/blueprint_import.php"             $OPEN "$(code "$P/blueprint_impo
 expect "front/history.php"                      $OPEN "$(code "$P/history.php")"
 # Issue #345 : import Jira, exige aussi le droit natif de creer des tickets (absent du delegue).
 expect "front/jiraimport.php"                   $JIRA "$(code "$P/jiraimport.php")"
+# Issue #617 : import iTop, memes droits que l import Jira.
+expect "front/itopimport.php"                   $JIRA "$(code "$P/itopimport.php")"
 # Issue #430 : import CSV generique, memes droits que l import Jira (dont la creation de tickets).
 expect "front/csvimport.php"                    $JIRA "$(code "$P/csvimport.php")"
 expect "front/referentials.php"                 $JIRA "$(code "$P/referentials.php")"

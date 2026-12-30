@@ -43,7 +43,8 @@ class TicketMapping
         [['attente', 'att retour', 'retour', 'feedback', 'waiting', 'pending', 'blocked', 'bloque', 'on hold'],
             self::STATUS_WAITING],
         [['en cours', 'in progress', 'progress', 'review', 'revue', 'test', 'recette'], self::STATUS_ASSIGNED],
-        [['fini', 'termine', 'done', 'resolved', 'resolu', 'closed', 'clos', 'clotur', 'complete', 'ferme', 'livre'], self::STATUS_CLOSED],
+        [['fini', 'termine', 'done', 'resolved', 'resolu', 'closed', 'clos', 'clotur', 'complete', 'ferme', 'livre',
+            'archiv', 'deleted'], self::STATUS_CLOSED],
         [['a faire', 'to do', 'todo', 'open', 'ouvert', 'backlog', 'nouveau', 'new', 'selected'], self::STATUS_NEW],
     ];
 
@@ -57,7 +58,8 @@ class TicketMapping
 
     /** Mots-clés de priorité Jira => priorité GLPI (1 très basse à 5 très haute). */
     private const PRIORITY_KEYWORDS = [
-        [['highest', 'critique', 'critical', 'bloquant', 'blocker', 'urgent', 'tres haute'], 5],
+        [['highest', 'critique', 'critical', 'bloquant', 'blocker', 'urgent', 'tres haute',
+            'emergency', 'urgence'], 5],
         [['lowest', 'tres basse', 'trivial'], 1],
         [['high', 'haute', 'elevee', 'major', 'majeure'], 4],
         [['low', 'basse', 'faible', 'minor', 'mineure'], 2],

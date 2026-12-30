@@ -1,0 +1,82 @@
+{#
+ # -------------------------------------------------------------------------
+ # Configuration GLPI Auto plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/Configuration-glpi-auto
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Correspondances des valeurs d'origine (statuts, types, priorités, catégories) et groupes de
+   techniciens. Commun aux imports CSV et iTop (issue #617). #}
+<div class="row g-4">
+   <div class="col-lg-6">
+      <h4><i class="ti ti-progress me-1"></i>{{ __('Statuts', 'configurationglpiauto') }}</h4>
+      <table class="table table-sm align-middle">
+         {% for row in statuses %}
+            <tr>
+               <td>{{ row.empty ? __('(vide)', 'configurationglpiauto') : row.value }} <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ row.count }}</span></td>
+               <td><select name="status_map[{{ row.key }}]" class="form-select form-select-sm" aria-label="{{ row.value }}">
+                  {% for value, label in status_labels %}<option value="{{ value }}" {{ value ~ '' == row.default ~ '' ? 'selected' }}>{{ label }}</option>{% endfor %}
+               </select></td>
+            </tr>
+         {% endfor %}
+      </table>
+   </div>
+   <div class="col-lg-6">
+      <h4><i class="ti ti-category me-1"></i>{{ __('Types', 'configurationglpiauto') }}</h4>
+      <table class="table table-sm align-middle">
+         {% for row in types %}
+            <tr>
+               <td>{{ row.empty ? __('(vide)', 'configurationglpiauto') : row.value }} <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ row.count }}</span></td>
+               <td><select name="type_map[{{ row.key }}]" class="form-select form-select-sm" aria-label="{{ row.value }}">
+                  {% for value, label in type_labels %}<option value="{{ value }}" {{ value == row.default ? 'selected' }}>{{ label }}</option>{% endfor %}
+               </select></td>
+            </tr>
+         {% endfor %}
+      </table>
+   </div>
+   {% if priorities is not empty %}
+      <div class="col-lg-6">
+         <h4><i class="ti ti-flag me-1"></i>{{ __('Priorités', 'configurationglpiauto') }}</h4>
+         <table class="table table-sm align-middle">
+            {% for row in priorities %}
+               <tr>
+                  <td>{{ row.value }} <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ row.count }}</span></td>
+                  <td><select name="priority_map[{{ row.key }}]" class="form-select form-select-sm" aria-label="{{ row.value }}">
+                     {% for value, label in priority_labels %}<option value="{{ value }}" {{ value == row.default ? 'selected' }}>{{ label }}</option>{% endfor %}
+                  </select></td>
+               </tr>
+            {% endfor %}
+         </table>
+      </div>
+   {% endif %}
+   {% if categories is not empty %}
+      <div class="col-lg-6">
+         <h4><i class="ti ti-folders me-1"></i>{{ __('Catégories', 'configurationglpiauto') }}</h4>
+         <p class="text-muted small">{{ __('Une catégorie GLPI du même nom est proposée ; sinon, choisissez-en une ou laissez vide.', 'configurationglpiauto') }}</p>
+         <table class="table table-sm align-middle">
+            {% for row in categories %}
+               {# Liste produite par le cœur GLPI (ITILCategory::dropdown()). #}
+               {% set category_dropdown = row.dropdown %}
+               <tr>
+                  <td>{{ row.value }} <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ row.count }}</span></td>
+                  <td>{{ category_dropdown|raw }}</td>
+               </tr>
+            {% endfor %}
+         </table>
+      </div>
+   {% endif %}
+</div>
+{% if values.groups_found is not empty or values.groups_missing is not empty %}
+   <h4 class="mt-3"><i class="ti ti-users-group me-1"></i>{{ __('Groupes de techniciens', 'configurationglpiauto') }}</h4>
+   <p>{{ __('%1$d reconnu(s) dans GLPI, %2$d inconnu(s).', 'configurationglpiauto')|format(values.groups_found|length, values.groups_missing|length) }}</p>
+   {% if values.groups_missing is not empty %}
+      <div class="alert alert-warning py-2">{{ __('Groupes inconnus (aucun groupe créé ; le ticket sera importé sans eux) :', 'configurationglpiauto') }} {{ values.groups_missing|join(', ') }}</div>
+   {% endif %}
+{% endif %}
