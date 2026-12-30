@@ -184,7 +184,7 @@ TemplateRenderer::getInstance()->display('@configurationglpiauto/referentials.ht
     'mappings'        => $mappings,
     'mapping'         => $mapping,
     'other_type'      => $otherType,
-    'absent_columns'  => array_map(ReferentialImporter::fieldLabel(...), array_keys(array_diff_key($mapping === null || $otherType ? [] : $mapping['columns'], $parsed['columns'] ?? []))),
+    'absent_columns'  => array_map(ReferentialImporter::fieldLabel(...), array_keys(array_diff_key($mapping === null || $otherType || $chosen !== null ? [] : $mapping['columns'], $parsed['columns'] ?? []))),
     'blueprints'      => ReferentialBlueprint::choices(),
     'can_create_blueprint' => ReferentialBlueprint::canCreate(),
     'datainjection'   => DataInjectionModels::status() + [

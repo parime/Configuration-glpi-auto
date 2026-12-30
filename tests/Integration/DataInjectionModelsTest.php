@@ -94,7 +94,7 @@ final class DataInjectionModelsTest extends TestCase
         $this->assertSame($real, isset($models['Phone']), 'Sans numéro de série importable, aucun modèle.');
         $this->assertSame('', $models['Contact']['url']);
         $this->assertCount(2, $models['Contact']['links']);
-        $this->assertCount(7, $models['Contact']['columns']);
+        $this->assertCount(6, $models['Contact']['columns']);
 
         $id = DataInjectionModels::prepare('Contact', false);
         $this->assertGreaterThan(0, $id);
@@ -102,7 +102,7 @@ final class DataInjectionModelsTest extends TestCase
         $model = $DB->request(['FROM' => 'glpi_plugin_datainjection_models', 'WHERE' => ['id' => $id]])->current();
         $this->assertSame([5, 1, 1, 0, 0], array_map(intval(...), [$model['step'], $model['is_private'], $model['behavior_add'], $model['behavior_update'], $model['can_add_dropdown']]));
         $mappings = iterator_to_array($DB->request(['FROM' => 'glpi_plugin_datainjection_mappings', 'WHERE' => ['models_id' => $id], 'ORDER' => 'rank']), false);
-        $this->assertSame(['name', 'firstname', 'phone', 'mobile', 'email', 'comment', 'suppliers_id'], array_column($mappings, 'value'));
+        $this->assertSame(['name', 'firstname', 'phone', 'mobile', 'email', 'comment'], array_column($mappings, 'value'));
         $this->assertSame(['name', 'firstname'], array_column(array_filter($mappings, static fn (array $row): bool => (int) $row['is_mandatory'] === 1), 'value'));
         $this->assertStringContainsString('?sample=' . $id, DataInjectionModels::all()['Contact']['sample_url']);
     }

@@ -18,7 +18,7 @@
    <div class="card-header"><h3 class="card-title"><i class="ti ti-file-import me-1" aria-hidden="true"></i>{{ __('Fournisseurs, contacts et matériel : plugin Data Injection', 'configurationglpiauto') }}</h3></div>
    <div class="card-body">
       {% if datainjection.state == 'ready' and datainjection.models is not empty %}
-         <p class="text-muted small">{{ __('Préparez ici un modèle d\'import prêt à l\'emploi, puis utilisez-le dans Outils > Data Injection. Le modèle est privé et n\'autorise que la création : rien d\'existant n\'est modifié. Une ligne dont une colonne de liaison est vide est refusée.', 'configurationglpiauto') }}</p>
+         <p class="text-muted small">{{ __('Préparez ici un modèle d\'import prêt à l\'emploi, puis utilisez-le dans Outils > Data Injection. Le modèle est privé et n\'autorise que la création : rien d\'existant n\'est modifié. Une ligne dont une colonne de liaison est vide est refusée. Data Injection ne relie pas les contacts à leur fournisseur : ce lien se fait ensuite, dans la fiche du fournisseur.', 'configurationglpiauto') }}</p>
          <form method="post" action="{{ action }}">
             <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
             <div class="form-check form-switch mb-2">

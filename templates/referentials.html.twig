@@ -130,6 +130,7 @@
          <input type="hidden" name="entities_id" value="{{ entity_id }}">
          <input type="hidden" name="fingerprint" value="{{ fingerprint }}">
          {% if recursive %}<input type="hidden" name="recursive" value="1">{% endif %}
+         {% if mapping and not other_type %}<input type="hidden" name="mapping_id" value="{{ mapping.id }}">{% endif %}
          <textarea name="content" hidden>{{ content }}</textarea>
          <div class="card-header d-flex flex-wrap align-items-center gap-2">
             <h3 class="card-title mb-0"><i class="ti ti-list-check me-1"></i>{{ __('Aperçu', 'configurationglpiauto') }} : {{ types[type] }}</h3>

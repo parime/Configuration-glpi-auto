@@ -86,6 +86,10 @@ expect "front/jiraimport.php"                   $JIRA "$(code "$P/jiraimport.php
 expect "front/csvimport.php"                    $JIRA "$(code "$P/csvimport.php")"
 expect "front/referentials.php"                 $JIRA "$(code "$P/referentials.php")"
 expect "front/referentials.php (modele)"        $JIRA "$(code "$P/referentials.php?template=location")"
+# Issue #595 : creation, correspondance enregistree et reprise dans un Blueprint, memes droits.
+for action in import save_mapping to_blueprint; do
+  expect "front/referentials.php ($action)"     $JIRA "$(code -d "$action=1&type=location&entities_id=0&fingerprint=faux&content=nom%0Amatrice-595&_glpi_csrf_token=$(csrf)" "$P/referentials.php")"
+done
 # Issue #608 : import du parc, exige aussi le droit natif de creer un des types de materiel.
 expect "front/assetimport.php"                  $JIRA "$(code "$P/assetimport.php")"
 expect "front/assetimport.php (modele)"         $JIRA "$(code "$P/assetimport.php?template=1")"

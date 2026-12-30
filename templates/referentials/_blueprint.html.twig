@@ -18,12 +18,12 @@
 {% if present and (can_create_blueprint or blueprints is not empty) %}
    <details class="mb-3"{{ result ? ' open' : '' }}>
       <summary>{{ __('Reprendre dans un Blueprint', 'configurationglpiauto') }} ({{ present }})</summary>
-      <p class="text-muted small mt-2 mb-1">{{ __('Garde les lignes présentes dans GLPI, avec les valeurs du tableau, pour les recréer sur une autre instance au déploiement du Blueprint. Le fichier exporté contiendra ces données : vérifiez-les avant de le partager.', 'configurationglpiauto') }}</p>
+      <p class="text-muted small mt-2 mb-1">{{ __('Garde les lignes présentes dans GLPI, avec les valeurs du tableau, pour les recréer sur une autre instance au déploiement du Blueprint. Un nouveau Blueprint reprend aussi la configuration actuelle. Le fichier exporté contiendra ces données : vérifiez-les avant de le partager.', 'configurationglpiauto') }}</p>
       <div class="row g-2 align-items-end">
          <div class="col-md-4 col-xl-3">
             <label class="form-label mb-1" for="cga-blueprint">{{ __('Blueprint', 'configurationglpiauto') }}</label>
             <select class="form-select form-select-sm" id="cga-blueprint" name="blueprint_id">
-               {% if can_create_blueprint %}<option value="0">{{ __('Nouveau, avec la configuration actuelle', 'configurationglpiauto') }}</option>{% endif %}
+               {% if can_create_blueprint %}<option value="0">{{ __('Nouveau Blueprint', 'configurationglpiauto') }}</option>{% endif %}
                {% for id, name in blueprints %}<option value="{{ id }}">{{ __('Compléter « %s »', 'configurationglpiauto')|format(name) }}</option>{% endfor %}
             </select>
          </div>
@@ -34,7 +34,7 @@
             </div>
          {% endif %}
          <div class="col-auto">
-            <button type="submit" name="to_blueprint" value="1" class="btn btn-sm btn-outline-primary"><i class="ti ti-template me-1" aria-hidden="true"></i>{{ __('Garder dans le Blueprint', 'configurationglpiauto') }}</button>
+            <button type="submit" name="to_blueprint" value="1" class="btn btn-sm btn-outline-secondary"><i class="ti ti-template me-1" aria-hidden="true"></i>{{ __('Garder dans le Blueprint', 'configurationglpiauto') }}</button>
          </div>
       </div>
    </details>

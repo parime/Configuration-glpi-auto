@@ -129,7 +129,9 @@ All other screenshots (all 20 steps in detail) are in the [tutorial](docs/TUTORI
 - Address plan pasted from a spreadsheet or imported as CSV: VLANs and IP networks created,
   consistency checks
 - Reference data imported from a CSV table (entities, locations, groups, ticket and knowledge base
-  categories, manufacturers): downloadable templates, mandatory preview, no duplicates
+  categories, manufacturers): downloadable templates, column mapping saved for the next file, mandatory
+  preview, no duplicates, rows kept in a Blueprint; ready-to-use models for the Data Injection plugin
+  (suppliers, contacts, equipment)
 - Asset fleet imported from a CSV table, with a Snipe-IT preset: native types and custom assets, type
   chosen per category, mandatory preview, no duplicates, undo from the history
 - Rules created in bulk from a CSV table: authorizations (LDAP or SSO attribute to profile, entity,

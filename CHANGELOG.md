@@ -16,9 +16,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   catégories et les groupes « Inutilisés » peuvent être masqués après confirmation : ils ne sont plus
   proposés dans les listes de choix, rien n'est supprimé. L'audit revérifie chaque élément juste avant.
   Chaque masquage est noté dans l'historique du plugin, d'où les anciens réglages sont rétablis.
+- **Import des référentiels : correspondance des colonnes** (#595). Dans l'aperçu, chaque champ de GLPI
+  se relie à la colonne voulue du fichier, avec un extrait de son contenu. Le choix s'enregistre sous un
+  nom et se réutilise au prochain fichier : les colonnes sont retrouvées par leur titre, dans n'importe
+  quel ordre.
+- **Import repris dans un Blueprint** (#595). Les entités, lieux, groupes, catégories et fabricants
+  importés se gardent dans un Blueprint, nouveau ou existant, et voyagent avec son export. Au
+  déploiement, un aperçu montre ce qui sera créé ou complété ; relancer ne crée pas de doublon.
+- **Modèles pour le plugin Data Injection** (#595). Quand ce plugin est actif, l'onglet « Référentiels »
+  prépare un modèle prêt à l'emploi pour les fournisseurs, les contacts et le matériel, avec son
+  fichier à remplir. Sinon, la page dit quelle version installer pour votre GLPI.
 
 ### Fixed
 
+- **Imports CSV : fichiers mal formés** (#595). Un classeur Excel ou LibreOffice donné à la place d'un CSV
+  est refusé avec la marche à suivre, le texte Unicode enregistré par Excel (UTF-16) est lu, et les titres
+  en double, les lignes trop longues et les guillemets non refermés sont signalés dans l'aperçu des
+  référentiels.
+- **Import des référentiels** (#595). Rien n'est créé si le tableau ou les données de GLPI ont changé
+  depuis l'aperçu affiché : un nouvel aperçu est présenté.
 - **Configuration inutilisée** (#616). Une catégorie ou un groupe inutilisé n'était plus signalé dès
   qu'un de ses sous-éléments, lui aussi inutilisé, était retiré des formulaires.
 - **Éléments livrés par GLPI** (#616). Les profils, le calendrier et les modèles créés par

@@ -158,15 +158,23 @@ final class DataInjectionModels
 
     private static function activeState(): string
     {
-        $model = getItemForItemtype(self::MODEL);
-
         return match (true) {
-            !$model instanceof CommonDBTM || !getItemForItemtype(self::MAPPING) instanceof CommonDBTM => self::UNSUPPORTED,
-            !is_callable([self::LIBRARY, 'getInjectionClassInstance'])                                => self::UNSUPPORTED,
-            !defined(self::MODEL . '::READY_TO_USE_STEP')                                             => self::UNSUPPORTED,
-            !$model::canCreate()                                                                      => self::DENIED,
-            default                                                                                   => self::READY,
+            !self::known(self::MODEL), !self::known(self::MAPPING) => self::UNSUPPORTED,
+            !self::has(self::LIBRARY, 'getInjectionClassInstance') => self::UNSUPPORTED,
+            !defined(self::MODEL . '::READY_TO_USE_STEP')          => self::UNSUPPORTED,
+            !self::model()::canCreate()                            => self::DENIED,
+            default                                                => self::READY,
         };
+    }
+
+    private static function has(string $class, string $method): bool
+    {
+        return method_exists($class, $method);
+    }
+
+    private static function known(string $class): bool
+    {
+        return getItemForItemtype($class) instanceof CommonDBTM;
     }
 
     private static function model(): CommonDBTM
@@ -186,7 +194,7 @@ final class DataInjectionModels
 
     /**
      * @param array<string, int|string> $input
-     * @param list<array{itemtype: string, field: string, label: string, link: bool}> $columns
+     * @param list<array{field: string, label: string, link: bool}> $columns
      */
     private static function create(array $input, array $columns): int
     {
@@ -200,7 +208,7 @@ final class DataInjectionModels
                 'models_id'    => $id,
                 'rank'         => $rank,
                 'name'         => $column['label'],
-                'itemtype'     => $column['itemtype'],
+                'itemtype'     => $input['itemtype'],
                 'value'        => $column['field'],
                 'is_mandatory' => $column['link'] ? 1 : 0,
             ]);
@@ -241,26 +249,23 @@ final class DataInjectionModels
      * Colonnes du modèle que la version installée de Data Injection sait importer ; aucune si une
      * colonne de liaison manque.
      *
-     * @return list<array{itemtype: string, field: string, label: string, link: bool}>
+     * @return list<array{field: string, label: string, link: bool}>
      */
     private static function columns(string $itemtype): array
     {
         $links = self::LINKS[$itemtype] ?? ['serial'];
         $columns = [];
-        foreach (self::wanted($itemtype) as $class => $fields) {
-            $known = $class::canCreate() ? self::injectable($class, $itemtype) : [];
-            foreach (array_intersect_key($fields, array_flip($known)) as $field => $label) {
-                $columns[] = ['itemtype' => $class, 'field' => $field, 'label' => $label, 'link' => $class === $itemtype && in_array($field, $links, true)];
-            }
+        foreach (array_intersect_key(self::wanted($itemtype), array_flip(self::injectable($itemtype))) as $field => $label) {
+            $columns[] = ['field' => $field, 'label' => $label, 'link' => in_array($field, $links, true)];
         }
 
         return count(array_filter(array_column($columns, 'link'))) === count($links) ? $columns : [];
     }
 
     /**
-     * Colonnes souhaitées : classe => champ de Data Injection => titre dans le fichier.
+     * Colonnes souhaitées : champ de Data Injection => titre dans le fichier.
      *
-     * @return array<class-string<CommonDBTM>, array<string, string>>
+     * @return array<string, string>
      */
     private static function wanted(string $itemtype): array
     {
@@ -268,19 +273,18 @@ final class DataInjectionModels
         $email = __('Courriel', 'configurationglpiauto');
         $comment = ['comment' => __('Commentaire', 'configurationglpiauto')];
         if ($itemtype === 'Contact') {
+            // Pas de colonne « Fournisseur » : Data Injection 2.15.13 et 2.17.0 la proposent, mais
+            // n'enregistrent pas le lien (effectiveAddOrUpdate() écarte suppliers_id) sans le dire.
             return [
-                'Contact'          => [
-                    'name'      => __('Nom', 'configurationglpiauto'),
-                    'firstname' => __('Prénom', 'configurationglpiauto'),
-                    'phone'     => $phone,
-                    'mobile'    => __('Téléphone mobile', 'configurationglpiauto'),
-                    'email'     => $email,
-                ] + $comment,
-                'Contact_Supplier' => ['suppliers_id' => __('Fournisseur', 'configurationglpiauto')],
-            ];
+                'name'      => __('Nom', 'configurationglpiauto'),
+                'firstname' => __('Prénom', 'configurationglpiauto'),
+                'phone'     => $phone,
+                'mobile'    => __('Téléphone mobile', 'configurationglpiauto'),
+                'email'     => $email,
+            ] + $comment;
         }
         if ($itemtype === 'Supplier') {
-            return ['Supplier' => [
+            return [
                 'name'                => __('Nom', 'configurationglpiauto'),
                 'suppliertypes_id'    => __('Type de fournisseur', 'configurationglpiauto'),
                 'address'             => __('Adresse', 'configurationglpiauto'),
@@ -291,11 +295,11 @@ final class DataInjectionModels
                 'email'               => $email,
                 'website'             => __('Site web', 'configurationglpiauto'),
                 'registration_number' => __('Numéro d\'enregistrement (SIRET)', 'configurationglpiauto'),
-            ] + $comment];
+            ] + $comment;
         }
         $key = strtolower($itemtype);
 
-        return [$itemtype => [
+        return [
             'name'             => __('Nom', 'configurationglpiauto'),
             'serial'           => __('Numéro de série', 'configurationglpiauto'),
             'otherserial'      => __('Numéro d\'inventaire', 'configurationglpiauto'),
@@ -305,7 +309,7 @@ final class DataInjectionModels
             'states_id'        => __('Statut', 'configurationglpiauto'),
             'locations_id'     => __('Lieu', 'configurationglpiauto'),
             'users_id'         => __('Utilisateur', 'configurationglpiauto'),
-        ] + $comment];
+        ] + $comment;
     }
 
     /**
@@ -313,10 +317,10 @@ final class DataInjectionModels
      *
      * @return list<string>
      */
-    private static function injectable(string $class, string $primaryType): array
+    private static function injectable(string $itemtype): array
     {
-        $injection = call_user_func([self::LIBRARY, 'getInjectionClassInstance'], $class);
-        $options = is_object($injection) && method_exists($injection, 'getOptions') ? $injection->getOptions($primaryType) : [];
+        $injection = call_user_func([self::LIBRARY, 'getInjectionClassInstance'], $itemtype);
+        $options = method_exists($injection, 'getOptions') ? $injection->getOptions($itemtype) : [];
         $fields = [];
         foreach (is_array($options) ? $options : [] as $option) {
             if (is_array($option) && (int) ($option['injectable'] ?? 0) === 1 && is_string($option['linkfield'] ?? null)) {

@@ -63,6 +63,16 @@ if grep -qF "$CANARY" <<< "$preview" || ! grep -q "xss-canary" <<< "$preview"; t
 else
   echo "OK  front/ruleimport.php (apercu)"
 fi
+# Issue #595 : titres, valeurs, titres en double et nom de correspondance pieges ; la correspondance
+# enregistree est ensuite affichee par la page elle-meme (boucle plus bas).
+token=$(curl -s -c "$JAR" -b "$JAR" "$BASE/front/central.php" | grep -o 'glpi:csrf_token" content="[^"]*"' | sed 's/.*content="//;s/"//')
+preview=$(curl -s -c "$JAR" -b "$JAR" -d "save_mapping=1&type=location&entities_id=0&column[name]=0" --data-urlencode "mapping_name=$CANARY" --data-urlencode "_glpi_csrf_token=$token" \
+  --data-urlencode "content=$(printf 'nom;ville;%s;%s\n%s;%s;%s;\n' "$CANARY" "$CANARY" "$CANARY" "$CANARY" "$CANARY")" "$P/referentials.php")
+if grep -qF "$CANARY" <<< "$preview" || [ "$(grep -c "xss-canary" <<< "$preview")" -lt 5 ]; then
+  echo "::error::front/referentials.php (apercu) : charge XSS restituee sans echappement, ou apercu absent"; FAIL=1
+else
+  echo "OK  front/referentials.php (apercu)"
+fi
 # Issue #608 : apercu d'un parc piege (toutes les colonnes, colonne inconnue, objets introuvables).
 token=$(curl -s -c "$JAR" -b "$JAR" "$BASE/front/central.php" | grep -o 'glpi:csrf_token" content="[^"]*"' | sed 's/.*content="//;s/"//')
 preview=$(curl -s -c "$JAR" -b "$JAR" -d "preview=1&preset=generic&default_type=Computer&create_missing=1" --data-urlencode "_glpi_csrf_token=$token" \

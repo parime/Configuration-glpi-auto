@@ -60,12 +60,11 @@ class PluginDatainjectionCommonInjectionLib
             public function getOptions(string $primaryType = ''): array
             {
                 $fields = match ($this->itemtype) {
-                    'Supplier'         => ['name', 'suppliertypes_id', 'address', 'postcode', 'town', 'country', 'phonenumber', 'email', 'website', 'registration_number', 'comment'],
-                    'Contact'          => ['name', 'firstname', 'phone', 'mobile', 'email', 'comment'],
-                    'Contact_Supplier' => $primaryType === 'Contact' ? ['suppliers_id'] : [],
+                    'Supplier' => ['name', 'suppliertypes_id', 'address', 'postcode', 'town', 'country', 'phonenumber', 'email', 'website', 'registration_number', 'comment'],
+                    'Contact'  => ['name', 'firstname', 'phone', 'mobile', 'email', 'comment'],
                     // Version imaginaire qui n'importe plus le numéro de série : aucun modèle proposé.
-                    'Phone'            => ['name'],
-                    default            => ['name', 'serial', 'otherserial', 'manufacturers_id', 'states_id', 'locations_id', 'users_id', 'comment'],
+                    'Phone'    => ['name'],
+                    default    => ['name', 'serial', 'otherserial', 'manufacturers_id', 'states_id', 'locations_id', 'users_id', 'comment'],
                 };
                 $options = array_map(static fn (string $field): array => ['linkfield' => $field, 'injectable' => 1], $fields);
                 $options[] = ['linkfield' => 'date_mod', 'injectable' => 0];
