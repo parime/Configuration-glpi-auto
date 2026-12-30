@@ -6580,10 +6580,28 @@ msgstr ""
 msgid "%d services créés dans le catalogue."
 msgstr ""
 
+#: front/wizard.php:932
+msgid ""
+"Service \"Demande de droit d'accès / mission à l'étranger\" créé (titre de "
+"ticket calculé automatiquement)."
+msgstr ""
+
+#: front/wizard.php:935
+msgid ""
+"Service \"Demande de badge d'accès\" enrichi (titre de ticket calculé "
+"automatiquement)."
+msgstr ""
+
 #: front/wizard.php:938
 msgid ""
 "Service \"Demande de congé ou absence\" enrichi (question conditionnelle, "
 "titre de ticket calculé automatiquement)."
+msgstr ""
+
+#: front/wizard.php:941
+msgid ""
+"Service \"Déclarer une arrivée, un départ ou une mutation\" enrichi "
+"(question conditionnelle, titre de ticket calculé automatiquement)."
 msgstr ""
 
 #: front/wizard.php:944
@@ -13041,6 +13059,10 @@ msgstr ""
 msgid "Le parent dépend de la ligne %s, qui est en erreur."
 msgstr ""
 
+#: src/RelocationArchivingFormBuilder.php:69
+msgid "Localisation concernée (départ et/ou arrivée)"
+msgstr ""
+
 #: src/RemoteWorkFormBuilder.php:111
 msgid "Date concernée"
 msgstr ""
@@ -13101,8 +13123,20 @@ msgstr ""
 msgid "Date de publication souhaitée"
 msgstr ""
 
+#: src/StaffMovementFormBuilder.php:86
+msgid "Nom du salarié concerné"
+msgstr ""
+
 #: src/StaffMovementFormBuilder.php:121
 msgid "Date d'effet"
+msgstr ""
+
+#: src/StaffMovementFormBuilder.php:138
+msgid "le"
+msgstr ""
+
+#: src/SupplyOrderFormBuilder.php:59
+msgid "Article ou référence souhaité"
 msgstr ""
 
 #: src/TrainingRequestFormBuilder.php:64
@@ -13227,8 +13261,795 @@ msgstr ""
 msgid "Type de modification"
 msgstr ""
 
+#: templates/rule_import.html.twig front/ruleimport.php:92
+#: src/ConfigurationProfile.php:115
+msgid "Importer des règles"
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid ""
+"Créez en une fois les règles déjà listées dans un tableur : droits et "
+"groupes donnés à la connexion, groupe chargé des tickets, entité du matériel "
+"inventorié. Une ligne du tableau donne une règle de GLPI. Les règles "
+"existantes ne sont jamais modifiées, et relancer l'import avec le même "
+"fichier ne crée aucun doublon."
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid ""
+"Téléchargez le modèle, remplissez-le dans votre tableur, enregistrez-le en "
+"CSV, puis vérifiez l'aperçu avant de créer les règles. Elles sont créées "
+"désactivées : relisez-les dans GLPI, puis activez-les."
+msgstr ""
+
+#: templates/rule_import.html.twig
+#, php-format
+msgid "%1$d règle(s) créée(s), %2$d déjà présente(s), %3$d groupe(s) créé(s)."
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid "Voir les règles dans GLPI"
+msgstr ""
+
+#: templates/rule_import.html.twig templates/asset_import.html.twig
+msgid "Revoir ou annuler cet import"
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid ""
+"Choisissez une entité à laquelle vous avez accès, ou décochez les sous-"
+"entités si vous n'y avez pas accès."
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid ""
+"Rien n'a été créé : des données de GLPI ont changé depuis l'aperçu. Vérifiez "
+"le nouvel aperçu ci-dessous, puis confirmez."
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid "Quelles règles voulez-vous créer ?"
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid "Début du nom des règles"
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid "Pour les retrouver facilement dans la liste des règles de GLPI."
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid ""
+"Où s'appliquent les règles de tickets et où sont créés les groupes "
+"manquants. Sans effet sur les autres règles."
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid "Aussi dans les sous-entités de cette entité"
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid "Créer les groupes qui n'existent pas encore"
+msgstr ""
+
+#: templates/rule_import.html.twig templates/asset_import.html.twig
+msgid "Rien n'est créé à cette étape."
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid ""
+"Un modèle par type de règle, avec des lignes d'exemple fictives à remplacer. "
+"Groupes, entités et profils s'écrivent avec leur nom dans GLPI (nom complet "
+"si plusieurs se ressemblent : Support > Niveau 1)."
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid "Critères acceptés"
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid ""
+"Un autre attribut de l'annuaire (« department » par exemple) se déclare "
+"d'abord dans GLPI :"
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid "Opérateurs acceptés"
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid "catégories de tickets"
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid "adresses IP"
+msgstr ""
+
+#: templates/rule_import.html.twig templates/asset_import.html.twig
+#, php-format
+msgid "%d refusée(s)"
+msgstr ""
+
+#: templates/rule_import.html.twig
+#, php-format
+msgid ""
+"Colonnes obligatoires introuvables dans la première ligne : %s. Partez du "
+"modèle téléchargeable : sa première ligne porte les titres attendus."
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid "Ces règles donnent des droits. Profils attribués :"
+msgstr ""
+
+#: templates/rule_import.html.twig templates/rule_import_undo.html.twig
+#, php-format
+msgid "%d règle"
+msgid_plural "%d règles"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/rule_import.html.twig
+#, php-format
+msgid "Groupes à créer : %s"
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid ""
+"GLPI s'arrête à la première règle d'entité qui correspond, et les nouvelles "
+"règles sont placées après les autres. Si une règle plus générale existe "
+"déjà, remontez les nouvelles avant elle :"
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid ""
+"Activer les règles dès leur création (sinon elles restent sans effet jusqu'à "
+"ce que vous les activiez)"
+msgstr ""
+
+#: templates/rule_import.html.twig
+#, php-format
+msgid "Créer %d règle"
+msgid_plural "Créer %d règles"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/rule_import.html.twig templates/asset_import.html.twig
+msgid "Exporter les lignes refusées"
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid "Si"
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid "Alors attribuer"
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid "Nom de la règle"
+msgstr ""
+
+#: templates/rule_import.html.twig templates/asset_import.html.twig
+msgid "refusée"
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid "déjà présente"
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid "et ses sous-entités"
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid "groupe à créer"
+msgstr ""
+
+#: templates/rule_import_undo.html.twig front/history_restore.php:79
+msgid "Import de règles"
+msgstr ""
+
+#: templates/rule_import_undo.html.twig
+msgid ""
+"Revoir les règles créées par un import et, si besoin, annuler cet import."
+msgstr ""
+
+#: templates/rule_import_undo.html.twig
+msgid ""
+"Annuler supprime seulement les règles créées par cet import et inchangées "
+"depuis. Une règle dont vous avez modifié les critères ou les actions est "
+"gardée. Les groupes créés avec l'import restent en place ; vérifiez aussi "
+"les habilitations des personnes connectées entre-temps si les règles étaient "
+"actives."
+msgstr ""
+
+#: templates/rule_import_undo.html.twig
+msgid "Supprimer les règles créées par cet import ?"
+msgstr ""
+
+#: templates/rule_import_undo.html.twig
+#, php-format
+msgid "Annuler l'import (%d règle à supprimer)"
+msgid_plural "Annuler l'import (%d règles à supprimer)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/rule_import_undo.html.twig
+msgid "Règle"
+msgstr ""
+
+#: templates/rule_import_undo.html.twig
+#, php-format
+msgid "Règle n° %d"
+msgstr ""
+
+#: templates/rule_import_undo.html.twig
+msgid "supprimée"
+msgstr ""
+
+#: templates/rule_import_undo.html.twig
+msgid "modifiée depuis l'import, sera gardée"
+msgstr ""
+
+#: templates/rule_import_undo.html.twig
+msgid "active"
+msgstr ""
+
+#: templates/rule_import_undo.html.twig
+msgid "Aucune règle dans cet import."
+msgstr ""
+
+#: templates/rule_import_undo.html.twig templates/asset_import_undo.html.twig
+msgid "Retour à l'historique"
+msgstr ""
+
+#: templates/asset_import_undo.html.twig front/history_restore.php:107
+msgid "Import de matériels"
+msgstr ""
+
+#: templates/asset_import_undo.html.twig
+msgid ""
+"Revoir les matériels créés par un import et, si besoin, annuler cet import."
+msgstr ""
+
+#: templates/asset_import_undo.html.twig
+msgid ""
+"Annuler supprime définitivement les matériels créés par cet import et "
+"inchangés depuis. Un matériel modifié, inventorié ou lié à un ticket, un "
+"contrat ou un document est gardé. Les intitulés créés avec l'import "
+"(modèles, lieux, fabricants...) restent en place."
+msgstr ""
+
+#: templates/asset_import_undo.html.twig
+#, php-format
+msgid "%d matériel"
+msgid_plural "%d matériels"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/asset_import_undo.html.twig
+msgid "Supprimer définitivement les matériels créés par cet import ?"
+msgstr ""
+
+#: templates/asset_import_undo.html.twig
+#, php-format
+msgid "Annuler l'import (%d matériel à supprimer)"
+msgid_plural "Annuler l'import (%d matériels à supprimer)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/asset_import_undo.html.twig
+#, php-format
+msgid "Matériel n° %d"
+msgstr ""
+
+#: templates/asset_import_undo.html.twig
+msgid "supprimé"
+msgstr ""
+
+#: templates/asset_import_undo.html.twig
+msgid "modifié ou utilisé depuis l'import, sera gardé"
+msgstr ""
+
+#: templates/asset_import_undo.html.twig
+msgid "inchangé, mais vous n'avez pas le droit de le supprimer"
+msgstr ""
+
+#: templates/asset_import_undo.html.twig
+msgid "inchangé"
+msgstr ""
+
+#: templates/asset_import_undo.html.twig
+msgid "Aucun matériel dans cet import."
+msgstr ""
+
+#: templates/asset_import.html.twig front/assetimport.php:117
+#: src/ConfigurationProfile.php:113
+msgid "Importer un parc"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid ""
+"Créez en une fois les matériels d'un autre outil (Snipe-IT) ou d'un "
+"tableur : ordinateurs, écrans, imprimantes, téléphones, réseau, "
+"périphériques et actifs personnalisés. Les matériels déjà présents ne sont "
+"jamais modifiés, et relancer l'import avec le même fichier ne crée aucun "
+"doublon."
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid ""
+"Choisissez le fichier, demandez l'aperçu, vérifiez le type GLPI de chaque "
+"catégorie et les lignes refusées, puis créez les matériels."
+msgstr ""
+
+#: templates/asset_import.html.twig
+#, php-format
+msgid ""
+"%1$d matériel(s) créé(s), %2$d déjà présent(s), %3$d intitulé(s) créé(s)."
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "Ce fichier n'est pas une correspondance enregistrée par cette page."
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid ""
+"Rien n'a été créé : vos choix ou des données de GLPI ont changé depuis "
+"l'aperçu. Vérifiez le nouvel aperçu ci-dessous, puis confirmez."
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "D'où vient le fichier ?"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "Autre outil ou tableur"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "Dates écrites avec des barres"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "Où sont créés les matériels et les intitulés manquants."
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "Correspondance enregistrée (facultatif)"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "Le fichier JSON téléchargé depuis un aperçu précédent."
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid ""
+"Créer les intitulés manquants (fabricants, modèles, types, lieux, statuts, "
+"fournisseurs) que vous avez le droit de créer"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "Préparer le fichier"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid ""
+"ouvrez « Reports > Custom Asset Report », cochez les colonnes utiles "
+"(étiquette, numéro de série, modèle, catégorie, fabricant, statut, lieu, "
+"identifiant de l'utilisateur, achat, garantie), puis générez le rapport CSV. "
+"L'export de la liste des actifs convient aussi."
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "télécharger un modèle à remplir"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid ""
+"Un matériel est reconnu par son numéro de série ou d'inventaire, à défaut "
+"par son nom, parmi ceux des entités auxquelles vous avez accès."
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid ""
+"Un utilisateur introuvable ne bloque pas la ligne : son nom est gardé en "
+"texte sur la fiche."
+msgstr ""
+
+#: templates/asset_import.html.twig
+#, php-format
+msgid "%d écartée(s) par votre choix"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "Quel type de matériel GLPI pour chaque catégorie ?"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "Type par défaut"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "Aucun : refuser la ligne"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "Correspondance des colonnes"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "Non importé"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid ""
+"Aucune colonne reconnue : vérifiez l'origine du fichier, ou choisissez les "
+"colonnes ci-dessus puis mettez l'aperçu à jour."
+msgstr ""
+
+#: templates/asset_import.html.twig
+#, php-format
+msgid "Colonnes non importées : %s"
+msgstr ""
+
+#: templates/asset_import.html.twig
+#, php-format
+msgid "À créer, %1$s : %2$s"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "Mettre à jour l'aperçu"
+msgstr ""
+
+#: templates/asset_import.html.twig
+#, php-format
+msgid "Créer %d matériel"
+msgid_plural "Créer %d matériels"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/asset_import.html.twig
+msgid "Enregistrer la correspondance (JSON)"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "Caractéristiques"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "Affectation"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "Achat"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "déjà présent, ignoré"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "dans la corbeille"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "écartée"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "Ne pas importer"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "jour/mois/année (31/12/2025)"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "mois/jour/année (12/31/2025)"
+msgstr ""
+
+#: front/history_restore.php:70
+#, php-format
+msgid ""
+"%1$d règle(s) supprimée(s), %2$d modifiée(s) depuis l'import et gardée(s), "
+"%3$d déjà absente(s), %4$d refusée(s) par GLPI."
+msgstr ""
+
+#: front/history_restore.php:102
+#, php-format
+msgid ""
+"%1$d matériel(s) supprimé(s), %2$d modifié(s) ou utilisé(s) depuis l'import "
+"et gardé(s), %3$d déjà absent(s), %4$d refusé(s) par GLPI."
+msgstr ""
+
+#: front/ruleimport.php:55
+msgid "Import :"
+msgstr ""
+
+#: src/AssetImport/AssetImporter.php:259
+msgid "matériel créé, mais données d'achat refusées par GLPI."
+msgstr ""
+
+#: src/AssetImport/AssetImportJournal.php:61
+#, php-format
+msgid "Import de matériels (%d)"
+msgstr ""
+
+#: src/AssetImport/AssetImportLabels.php:45
+msgid "Catégorie d'origine (type)"
+msgstr ""
+
+#: src/AssetImport/AssetImportLabels.php:48
+msgid "Référence du modèle"
+msgstr ""
+
+#: src/AssetImport/AssetImportLabels.php:51
+msgid "Lieu par défaut (si le lieu est vide)"
+msgstr ""
+
+#: src/AssetImport/AssetImportLabels.php:52
+msgid "Utilisateur (identifiant)"
+msgstr ""
+
+#: src/AssetImport/AssetImportLabels.php:53
+msgid "Courriel de l'utilisateur"
+msgstr ""
+
+#: src/AssetImport/AssetImportLabels.php:55
+msgid "Confié à : personne, lieu ou matériel"
+msgstr ""
+
+#: src/AssetImport/AssetImportLabels.php:60
+msgid "Prix d'achat"
+msgstr ""
+
+#: src/AssetImport/AssetImportLabels.php:61
+msgid "Garantie (mois)"
+msgstr ""
+
+#: src/AssetImport/AssetImportLabels.php:110
+msgid "Type de matériel inconnu : choisissez un type par défaut."
+msgstr ""
+
+#: src/AssetImport/AssetImportLabels.php:111
+#, php-format
+msgid "Choisissez le type GLPI de la catégorie « %s »."
+msgstr ""
+
+#: src/AssetImport/AssetImportLabels.php:113
+#: src/RuleImport/RuleImportLabels.php:178
+#, php-format
+msgid ""
+"%1$s « %2$s » : plusieurs portent ce nom, écrivez le nom complet (par "
+"exemple Support > Niveau 1)."
+msgstr ""
+
+#: src/AssetImport/AssetImportLabels.php:114
+#, php-format
+msgid ""
+"Le groupe « %s » ne peut pas contenir de matériel (réglage de sa fiche)."
+msgstr ""
+
+#: src/AssetImport/AssetImportLabels.php:115
+#, php-format
+msgid ""
+"Le statut « %s » n'est pas proposé pour ce type de matériel (réglage de sa "
+"fiche dans GLPI)."
+msgstr ""
+
+#: src/AssetImport/AssetImportLabels.php:116
+#, php-format
+msgid ""
+"« %s » n'est pas dans la liste des types de GLPI : ce champ restera vide."
+msgstr ""
+
+#: src/AssetImport/AssetImportLabels.php:117
+#, php-format
+msgid ""
+"Utilisateur « %s » introuvable parmi ceux que vous pouvez consulter : le nom "
+"sera gardé en texte."
+msgstr ""
+
+#: src/AssetImport/AssetImportLabels.php:118
+msgid ""
+"Données d'achat non reprises : ce type ne les accepte pas, ou vous n'avez "
+"pas le droit de les créer."
+msgstr ""
+
+#: src/AssetImport/AssetImportLabels.php:127
+#: src/RuleImport/RuleImportLabels.php:177
+#, php-format
+msgid "%1$s « %2$s » introuvable parmi ceux que vous pouvez consulter."
+msgstr ""
+
+#: src/AssetImport/AssetImportLabels.php:128
+#, php-format
+msgid ""
+"%1$s « %2$s » introuvable : cochez la création des intitulés manquants, ou "
+"créez-le d'abord (import des référentiels pour une arborescence)."
+msgstr ""
+
+#: src/AssetImport/AssetImportLabels.php:135
+msgid "Ni nom, ni numéro de série, ni numéro d'inventaire."
+msgstr ""
+
+#: src/AssetImport/AssetImportLabels.php:137
+#, php-format
+msgid ""
+"Date « %s » illisible : écrivez-la sous la forme 2025-09-01, ou changez le "
+"format des dates."
+msgstr ""
+
+#: src/AssetImport/AssetImportLabels.php:138
+#, php-format
+msgid "Prix « %s » illisible ou ambigu : écrivez-le sous la forme 1234.50."
+msgstr ""
+
+#: src/AssetImport/AssetImportLabels.php:139
+#, php-format
+msgid "Garantie « %s » illisible : nombre de mois attendu, 600 au plus."
+msgstr ""
+
+#: src/RuleImport/RuleImportJournal.php:54
+#, php-format
+msgid "Import de règles : %1$s (%2$d)"
+msgstr ""
+
+#: src/RuleImport/RuleImportLabels.php:64
+msgid ""
+"Habilitations : profil, entité ou groupe donnés à la connexion (LDAP, SSO)"
+msgstr ""
+
+#: src/RuleImport/RuleImportLabels.php:65
+msgid "Tickets : groupe de techniciens selon la catégorie ou le demandeur"
+msgstr ""
+
+#: src/RuleImport/RuleImportLabels.php:66
+msgid "Inventaire : entité du matériel selon son adresse IP ou son tag"
+msgstr ""
+
+#: src/RuleImport/RuleImportLabels.php:74
+msgid "Règles d'habilitation"
+msgstr ""
+
+#: src/RuleImport/RuleImportLabels.php:75
+msgid "Règles de tickets"
+msgstr ""
+
+#: src/RuleImport/RuleImportLabels.php:76
+msgid "Règles d'entité à l'inventaire"
+msgstr ""
+
+#: src/RuleImport/RuleImportLabels.php:139
+msgid "Critère"
+msgstr ""
+
+#: src/RuleImport/RuleImportLabels.php:140
+msgid "Opérateur"
+msgstr ""
+
+#: src/RuleImport/RuleImportLabels.php:141
+msgid "Valeur"
+msgstr ""
+
+#: src/RuleImport/RuleImportLabels.php:187
+#, php-format
+msgid ""
+"Vous ne pouvez pas attribuer le profil « %s » : il donne plus de droits que "
+"le vôtre."
+msgstr ""
+
+#: src/RuleImport/RuleImportLabels.php:188
+msgid ""
+"Indiquez une entité : sans elle, le profil s'appliquerait à toutes les "
+"entités, ce qui demande un accès à l'entité racine et à ses sous-entités."
+msgstr ""
+
+#: src/RuleImport/RuleImportLabels.php:189
+#, php-format
+msgid ""
+"Vous n'avez pas accès aux sous-entités de « %s » : écrivez « non » dans la "
+"colonne « sous-entités »."
+msgstr ""
+
+#: src/RuleImport/RuleImportLabels.php:190
+#, php-format
+msgid "Le groupe « %s » n'accepte pas d'utilisateurs (réglage de sa fiche)."
+msgstr ""
+
+#: src/RuleImport/RuleImportLabels.php:191
+#, php-format
+msgid ""
+"Le groupe « %s » ne peut pas être chargé d'un ticket (réglage de sa fiche)."
+msgstr ""
+
+#: src/RuleImport/RuleImportLabels.php:192
+#, php-format
+msgid ""
+"Groupe « %s » introuvable : un sous-groupe se crée avec l'import des "
+"référentiels."
+msgstr ""
+
+#: src/RuleImport/RuleImportLabels.php:201
+msgid "Critère manquant."
+msgstr ""
+
+#: src/RuleImport/RuleImportLabels.php:202
+#, php-format
+msgid "Critère « %s » non accepté : voir la liste des critères de cette page."
+msgstr ""
+
+#: src/RuleImport/RuleImportLabels.php:203
+#, php-format
+msgid "Opérateur « %s » inconnu : voir la liste des opérateurs de cette page."
+msgstr ""
+
+#: src/RuleImport/RuleImportLabels.php:204
+#, php-format
+msgid "Opérateur « %s » non accepté pour ce critère."
+msgstr ""
+
+#: src/RuleImport/RuleImportLabels.php:205
+msgid "Valeur manquante."
+msgstr ""
+
+#: src/RuleImport/RuleImportLabels.php:206
+msgid "La valeur « * » appliquerait la règle à tout le monde."
+msgstr ""
+
+#: src/RuleImport/RuleImportLabels.php:207
+msgid ""
+"Expression régulière invalide : écrivez-la entre deux barres, par exemple /"
+"^GRP-/."
+msgstr ""
+
+#: src/RuleImport/RuleImportLabels.php:208
+msgid ""
+"Cette expression régulière accepte une valeur vide : la règle s'appliquerait "
+"à tout le monde."
+msgstr ""
+
+#: src/RuleImport/RuleImportLabels.php:209
+msgid "Plage d'adresses invalide : écrivez-la sous la forme 192.0.2.0/24."
+msgstr ""
+
+#: src/RuleImport/RuleImportLabels.php:210
+msgid "Aucune action : indiquez ce que la règle doit attribuer."
+msgstr ""
+
+#: src/RuleImport/RuleImportLabels.php:211
+msgid "Colonne « sous-entités » : écrivez « oui » ou « non »."
+msgstr ""
+
+#: src/RuleImport/RuleImportLabels.php:212
+msgid "« Sous-entités » demande une entité sur la même ligne."
+msgstr ""
+
+#: src/RuleImport/RuleImportLabels.php:215
+#, php-format
+msgid "Même nom que la ligne %s du tableau, avec un contenu différent."
+msgstr ""
+
+#: src/RuleImport/RuleImportLabels.php:216
+#, php-format
+msgid ""
+"Une règle « %s » existe déjà avec un autre contenu : elle n'est pas "
+"modifiée. Changez le nom ou le préfixe."
+msgstr ""
+
+#: src/UsageTabs.php:112
+msgid "Contenu à importer"
+msgstr ""
+
+#: src/UsageTabs.php:115
+msgid "Règles"
+msgstr ""
+
 #: src/Data/BranchFormCatalog.php
-msgid "Trop chaud, trop froid, panne ou bruit du chauffage ou de la climatisation."
+msgid ""
+"Trop chaud, trop froid, panne ou bruit du chauffage ou de la climatisation."
 msgstr ""
 
 #: src/Data/BranchFormCatalog.php
@@ -13248,11 +14069,15 @@ msgid "Quelle zone est privée de courant ?"
 msgstr ""
 
 #: src/Data/BranchFormCatalog.php
-msgid "Voyez-vous des étincelles, une trace de brûlure, ou sentez-vous une odeur de brûlé ?"
+msgid ""
+"Voyez-vous des étincelles, une trace de brûlure, ou sentez-vous une odeur de "
+"brûlé ?"
 msgstr ""
 
 #: src/Data/BranchFormCatalog.php
-msgid "Si oui, n'y touchez pas, éloignez-vous et prévenez tout de suite quelqu'un sur place, par téléphone ou de vive voix."
+msgid ""
+"Si oui, n'y touchez pas, éloignez-vous et prévenez tout de suite quelqu'un "
+"sur place, par téléphone ou de vive voix."
 msgstr ""
 
 #: src/Data/BranchFormCatalog.php
@@ -13304,15 +14129,20 @@ msgid "Y a-t-il un danger pour les personnes ?"
 msgstr ""
 
 #: src/Data/BranchFormCatalog.php
-msgid "Prévenir les ressources humaines de l'arrivée, du départ ou du changement de poste d'un salarié."
+msgid ""
+"Prévenir les ressources humaines de l'arrivée, du départ ou du changement de "
+"poste d'un salarié."
 msgstr ""
 
 #: src/Data/BranchFormCatalog.php
-msgid "Pour le matériel et les comptes informatiques, faites aussi la demande au service informatique."
+msgid ""
+"Pour le matériel et les comptes informatiques, faites aussi la demande au "
+"service informatique."
 msgstr ""
 
 #: src/Data/BranchFormCatalog.php
-msgid "Premier jour au nouveau poste, ou dernier jour travaillé pour un départ."
+msgid ""
+"Premier jour au nouveau poste, ou dernier jour travaillé pour un départ."
 msgstr ""
 
 #: src/Data/BranchFormCatalog.php
@@ -13320,7 +14150,8 @@ msgid "Collègue qui reprend les dossiers en cours"
 msgstr ""
 
 #: src/Data/BranchFormCatalog.php
-msgid "Demander une formation. Votre responsable est mis en copie de la demande."
+msgid ""
+"Demander une formation. Votre responsable est mis en copie de la demande."
 msgstr ""
 
 #: src/Data/BranchFormCatalog.php
@@ -13344,7 +14175,9 @@ msgid "Programme ou devis"
 msgstr ""
 
 #: src/Data/BranchFormCatalog.php
-msgid "Préparer un déplacement professionnel à l'étranger. Votre responsable est mis en copie de la demande."
+msgid ""
+"Préparer un déplacement professionnel à l'étranger. Votre responsable est "
+"mis en copie de la demande."
 msgstr ""
 
 #: src/Data/BranchFormCatalog.php
@@ -13352,7 +14185,9 @@ msgid "De quoi avez-vous besoin ?"
 msgstr ""
 
 #: src/Data/BranchFormCatalog.php
-msgid "Certains pays bloquent ou surveillent les connexions : le service informatique vérifie avant votre départ."
+msgid ""
+"Certains pays bloquent ou surveillent les connexions : le service "
+"informatique vérifie avant votre départ."
 msgstr ""
 
 #: src/Data/BranchFormCatalog.php
@@ -13392,11 +14227,14 @@ msgid "Lieu de livraison ou de la prestation"
 msgstr ""
 
 #: src/Data/BranchFormCatalog.php
-msgid "Renvoyer un article reçu, ou faire réparer un article en panne sous garantie."
+msgid ""
+"Renvoyer un article reçu, ou faire réparer un article en panne sous garantie."
 msgstr ""
 
 #: src/Data/BranchFormCatalog.php
-msgid "Il figure sur le bon de livraison ou l'e-mail de confirmation ; il évite une recherche au service achats."
+msgid ""
+"Il figure sur le bon de livraison ou l'e-mail de confirmation ; il évite une "
+"recherche au service achats."
 msgstr ""
 
 #: src/Data/BranchFormCatalog.php
@@ -13448,7 +14286,8 @@ msgid "Responsable qui autorise la destruction"
 msgstr ""
 
 #: src/Data/BranchFormCatalog.php
-msgid "Poser une question sur une facture ou demander le paiement d'un fournisseur."
+msgid ""
+"Poser une question sur une facture ou demander le paiement d'un fournisseur."
 msgstr ""
 
 #: src/Data/BranchFormCatalog.php
@@ -13476,7 +14315,10 @@ msgid "Le fournisseur a-t-il changé de coordonnées bancaires ?"
 msgstr ""
 
 #: src/Data/BranchFormCatalog.php
-msgid "Un faux changement de compte est une fraude courante : appelez le fournisseur à un numéro que vous connaissez déjà, pas à celui de l'e-mail reçu."
+msgid ""
+"Un faux changement de compte est une fraude courante : appelez le "
+"fournisseur à un numéro que vous connaissez déjà, pas à celui de l'e-mail "
+"reçu."
 msgstr ""
 
 #: src/Data/BranchFormCatalog.php
@@ -13484,7 +14326,9 @@ msgid "Facture à payer"
 msgstr ""
 
 #: src/Data/BranchFormCatalog.php
-msgid "Obtenir un badge, ouvrir une zone supplémentaire ou remplacer un badge perdu. Un responsable approuve la demande."
+msgid ""
+"Obtenir un badge, ouvrir une zone supplémentaire ou remplacer un badge "
+"perdu. Un responsable approuve la demande."
 msgstr ""
 
 #: src/Data/BranchFormCatalog.php
@@ -13492,11 +14336,15 @@ msgid "Date de la perte ou du vol"
 msgstr ""
 
 #: src/Data/BranchFormCatalog.php
-msgid "Appelez aussi tout de suite l'accueil ou la sécurité pour faire bloquer l'ancien badge."
+msgid ""
+"Appelez aussi tout de suite l'accueil ou la sécurité pour faire bloquer "
+"l'ancien badge."
 msgstr ""
 
 #: src/Data/BranchFormCatalog.php
-msgid "Signaler un danger, déclarer un accident du travail ou demander un équipement de protection."
+msgid ""
+"Signaler un danger, déclarer un accident du travail ou demander un "
+"équipement de protection."
 msgstr ""
 
 #: src/Data/BranchFormCatalog.php
@@ -13516,7 +14364,9 @@ msgid "L'accident"
 msgstr ""
 
 #: src/Data/BranchFormCatalog.php
-msgid "Ne donnez aucun détail médical ici : l'employeur doit seulement connaître les faits, et vite, car les délais de déclaration sont courts."
+msgid ""
+"Ne donnez aucun détail médical ici : l'employeur doit seulement connaître "
+"les faits, et vite, car les délais de déclaration sont courts."
 msgstr ""
 
 #: src/Data/BranchFormCatalog.php
