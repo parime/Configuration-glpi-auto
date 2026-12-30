@@ -67,6 +67,7 @@ final class HiddenConfiguration
      * Masque des éléments, seulement ceux que l'audit, refait à cet instant, dit encore inutilisés.
      * Le droit de modifier la configuration est vérifié par l'appelant, celui sur chaque élément ici.
      *
+     * @phpstan-impure
      * @param list<int> $ids
      * @return array{hidden: int, refused: int, journal: int}
      */
@@ -172,6 +173,7 @@ final class HiddenConfiguration
     /**
      * Rend à chaque élément encore masqué ses réglages d'avant.
      *
+     * @phpstan-impure
      * @param list<Entry> $journal
      * @return array{restored: int, shown: int, gone: int, denied: int}
      */
