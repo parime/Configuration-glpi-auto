@@ -148,4 +148,5 @@ trait OrganizationEntities
         ];
 
         return $entity->can(-1, CREATE, $input) ? (int) $entity->add($input) : 0;
-    }}
+    }
+}
