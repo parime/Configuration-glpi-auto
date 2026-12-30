@@ -107,6 +107,9 @@ expect "front/audit.php (correction)"           $AUDIT_FIX "$(code -d "fix=notif
 # Issues #614 et #615 : exports de la correspondance et controles personnalises, memes droits.
 expect "front/audit.php (export CSV)"           $AUDIT "$(code "$P/audit.php?export=csv&framework=cis")"
 expect "front/audit.php (export JSON)"          $AUDIT "$(code "$P/audit.php?export=json")"
+# Issue #616 : liste de la configuration inutilisee et masquage confirme, memes droits que l audit.
+expect "front/audit.php (export inutilises)"    $AUDIT "$(code "$P/audit.php?export=unused")"
+expect "front/audit.php (masquage)"             $AUDIT_FIX "$(code -d "hide_unused=unused_categories&_glpi_csrf_token=$(csrf)" "$P/audit.php")"
 expect "front/config.php (controle perso)"     $AUDIT_FIX "$(code -d "delete_custom_check=absent&_glpi_csrf_token=$(csrf)" "$P/config.php")"
 # Issue #580 : journal de l analyse antivirus, memes droits que l audit.
 expect "front/antivirus.php"                    $AUDIT "$(code "$P/antivirus.php")"

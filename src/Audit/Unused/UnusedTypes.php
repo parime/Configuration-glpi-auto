@@ -42,6 +42,18 @@ final class UnusedTypes
     public const RULES = 'unused_rules';
 
     /**
+     * Éléments créés par l'installation de GLPI 11 et 12 (install/empty_data.php), sans date de création :
+     * un profil ou un calendrier d'origine jamais utilisé est un état normal.
+     */
+    public const SHIPPED = [
+        Calendar::class        => [1],
+        ChangeTemplate::class  => [1],
+        ProblemTemplate::class => [1],
+        Profile::class         => [1, 2, 3, 4, 5, 6, 7, 8],
+        TicketTemplate::class  => [1],
+    ];
+
+    /**
      * - ignored : tables qui font partie de l'élément (champs d'un modèle, plages d'un calendrier...) ;
      * - history : table dont les lignes anciennes prouvent que la période est couverte ; null si seul
      *   l'état actuel compte (un calendrier, un profil ou une entité est cité ou ne l'est pas) ;

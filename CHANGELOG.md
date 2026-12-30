@@ -9,6 +9,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Configuration inutilisée : filtrer, exporter, masquer** (#616). Dans la section « Configuration
+  inutilisée » de l'audit, la liste se filtre par type, état et nom, et s'exporte en entier en CSV. Les
+  catégories et les groupes « Inutilisés » peuvent être masqués après confirmation : ils ne sont plus
+  proposés dans les listes de choix, rien n'est supprimé. L'audit revérifie chaque élément juste avant.
+  Chaque masquage est noté dans l'historique du plugin, d'où les anciens réglages sont rétablis.
+
+### Fixed
+
+- **Configuration inutilisée** (#616). Une catégorie ou un groupe inutilisé n'était plus signalé dès
+  qu'un de ses sous-éléments, lui aussi inutilisé, était retiré des formulaires.
+- **Éléments livrés par GLPI** (#616). Les profils, le calendrier et les modèles créés par
+  l'installation de GLPI ne sont plus signalés « à vérifier » quand ils n'ont jamais servi.
+
 ## [1.54.0] - 2026-12-30
 
 - Publiée dans le catalogue de la marketplace GLPI (`configurationglpiauto.xml`).

@@ -32,6 +32,7 @@ use GlpiPlugin\Configurationglpiauto\Audit\EndOfLife\EndOfLifeMapping;
 use GlpiPlugin\Configurationglpiauto\Audit\Framework\ReferenceReport;
 use GlpiPlugin\Configurationglpiauto\Audit\Health\CronHealth;
 use GlpiPlugin\Configurationglpiauto\Audit\Health\HealthReport;
+use GlpiPlugin\Configurationglpiauto\Audit\Unused\HiddenConfiguration;
 use GlpiPlugin\Configurationglpiauto\Audit\Unused\UnusedConfiguration;
 use GlpiPlugin\Configurationglpiauto\Config;
 use GlpiPlugin\Configurationglpiauto\ConfigSettings;
@@ -100,6 +101,30 @@ if (isset($_POST['reenable_cron_task'])) {
     Html::redirect(\GlpiPlugin\Configurationglpiauto\FrontUrl::get('audit.php') . '#cga-health');
 }
 
+// Issue #616 : masquer, après confirmation, des catégories ou des groupes qui ne servent plus (preuve
+// relue au moment de l'action, droit de GLPI vérifié sur chacun). Rétablis depuis l'historique.
+if (isset($_POST['hide_unused'])) {
+    Session::checkRight(Config::$rightname, UPDATE);
+    Session::checkRight('config', UPDATE);
+    $unusedKey = UnusedConfiguration::filter(['unused_type' => $_POST['hide_unused']])['type'];
+    $selected  = array_values(array_filter(array_map('intval', (array) ($_POST['unused_ids'] ?? []))));
+    $url       = \GlpiPlugin\Configurationglpiauto\FrontUrl::get('audit.php') . '?unused_type=' . $unusedKey . '#cga-unused';
+    if ($selected === []) {
+        Session::addMessageAfterRedirect(__('Aucun élément coché : rien n\'a été masqué.', 'configurationglpiauto'), false, WARNING);
+        Html::redirect($url);
+    }
+    $done = HiddenConfiguration::hide($unusedKey, $selected);
+    if ($done['refused'] > 0) {
+        Session::addMessageAfterRedirect(sprintf(__('%d élément(s) non masqué(s) : utilisé(s) ou modifié(s) entre-temps, ou refusé(s) par GLPI.', 'configurationglpiauto'), $done['refused']), false, WARNING);
+    }
+    if ($done['hidden'] > 0) {
+        Session::addMessageAfterRedirect(sprintf(__('%d élément(s) masqué(s). Cette page permet de les rétablir.', 'configurationglpiauto'), $done['hidden']));
+        $url = \GlpiPlugin\Configurationglpiauto\FrontUrl::get('history_restore.php') . '?id=' . $done['journal'];
+    }
+
+    Html::redirect($url);
+}
+
 // Issue #495 : les réglages (contrôles du parc, fin de support, rapport périodique) sont dans la page
 // de configuration du plugin. Les formulaires de l'ancienne page restent acceptés pendant une
 // version : enregistrés de la même façon (mêmes droits), puis renvoyés vers l'onglet du réglage.
@@ -151,6 +176,17 @@ if (in_array($_GET['export'] ?? '', ['csv', 'json'], true)) {
     header('Content-Disposition: attachment; filename="audit-' . date('Ymd-His') . ($isCsv ? '.csv"' : '.json"'));
     header('X-Content-Type-Options: nosniff');
     echo $isCsv ? ReferenceReport::csv($exported, $framework) : ReferenceReport::json($exported, $framework);
+
+    return;
+}
+
+// Issue #616 : liste complète de la configuration inutilisée, avec le filtre affiché (lecture seule).
+if (($_GET['export'] ?? '') === 'unused') {
+    $csv = UnusedConfiguration::csv($_GET);
+    header('Content-Type: text/csv; charset=UTF-8');
+    header('Content-Disposition: attachment; filename="configuration-inutilisee-' . date('Ymd-His') . '.csv"');
+    header('X-Content-Type-Options: nosniff');
+    echo $csv;
 
     return;
 }
@@ -298,8 +334,8 @@ if ($reportTaskFound && (int) $reportTask->fields['state'] !== CronTask::STATE_D
     'health'                => HealthReport::view(),
     // Issues #607 et #613 : état de la base, conservation des journaux et taille (lecture seule).
     'database'              => DatabaseReport::view(),
-    // Issue #616 : configuration qui ne sert plus (lecture seule).
-    'unused'                => UnusedConfiguration::view(),
+    // Issue #616 : configuration qui ne sert plus.
+    'unused'                => UnusedConfiguration::view($_GET),
     'eol'                   => [
         'enabled' => !empty($config->fields['audit_eol_enabled']),
         'offline' => !empty($config->fields['audit_eol_offline']),

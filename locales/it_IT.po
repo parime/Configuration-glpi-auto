@@ -12683,18 +12683,6 @@ msgid ""
 msgstr ""
 "Controllo disattivato: indicare un periodo nelle impostazioni per attivarlo."
 
-#, php-format
-msgid ""
-"Ce qui alourdit les listes sans plus servir. L'audit regarde les tickets, "
-"changements et problèmes créés depuis le %s, ainsi que les règles, modèles, "
-"formulaires, entités et plugins. Les éléments créés après cette date ne sont "
-"pas signalés. Rien n'est masqué, désactivé ni supprimé."
-msgstr ""
-"Ciò che appesantisce gli elenchi senza più servire. L'audit esamina i "
-"ticket, i cambiamenti e i problemi creati dal %s, oltre a regole, modelli, "
-"moduli, entità e plugin. Gli elementi creati dopo questa data non vengono "
-"segnalati. Nulla viene nascosto, disattivato o eliminato."
-
 msgid "Pourquoi"
 msgstr "Perché"
 
@@ -12709,10 +12697,6 @@ msgstr "Inutilizzato"
 
 msgid "À vérifier"
 msgstr "Da verificare"
-
-#, php-format
-msgid "Et %d autre(s) : la liste montre les premiers."
-msgstr "E altri %d: l'elenco mostra i primi."
 
 #, php-format
 msgid ""
@@ -12830,13 +12814,6 @@ msgstr "Alcuni elementi di configurazione non servono più"
 
 msgid "Des éléments de configuration servent peut-être encore"
 msgstr "Alcuni elementi di configurazione forse servono ancora"
-
-msgid ""
-"Ouvrez la liste, puis chaque fiche, avant de décider. L'audit ne masque, ne "
-"désactive et ne supprime rien."
-msgstr ""
-"Apra l'elenco, poi ogni scheda, prima di decidere. L'audit non nasconde, non "
-"disattiva e non elimina nulla."
 
 msgid "Voir la liste et les raisons"
 msgstr "Vedere l'elenco e i motivi"
@@ -13972,3 +13949,152 @@ msgstr "Edificio, piano, ufficio o sala."
 #: src/Data/BranchFormCatalog.php
 msgid "Photo (facultatif)"
 msgstr "Foto (facoltativa)"
+
+#: front/audit.php
+msgid "Aucun élément coché : rien n'a été masqué."
+msgstr "Nessun elemento selezionato: non è stato nascosto nulla."
+
+#: front/audit.php
+#, php-format
+msgid "%d élément(s) non masqué(s) : utilisé(s) ou modifié(s) entre-temps, ou refusé(s) par GLPI."
+msgstr "%d elemento/i non nascosto/i: usato/i o modificato/i nel frattempo, o rifiutato/i da GLPI."
+
+#: front/audit.php
+#, php-format
+msgid "%d élément(s) masqué(s). Cette page permet de les rétablir."
+msgstr "%d elemento/i nascosto/i. Questa pagina permette di ripristinarli."
+
+#: front/history_restore.php
+#, php-format
+msgid "%1$d élément(s) rétabli(s), %2$d déjà proposé(s) de nouveau, %3$d supprimé(s) depuis, %4$d refusé(s) par GLPI."
+msgstr "%1$d elemento/i ripristinato/i, %2$d già proposto/i di nuovo, %3$d eliminato/i nel frattempo, %4$d rifiutato/i da GLPI."
+
+#: front/history_restore.php templates/hidden_items.html.twig
+msgid "Éléments masqués"
+msgstr "Elementi nascosti"
+
+#: src/Audit/Unused/HiddenConfiguration.php
+#, php-format
+msgid "Éléments masqués : %1$s (%2$d)"
+msgstr "Elementi nascosti: %1$s (%2$d)"
+
+#: src/Audit/Unused/UnusedConfiguration.php
+msgid "Ouvrez la liste, puis chaque fiche, avant de décider. L'audit ne change rien de lui-même et ne supprime jamais un élément."
+msgstr "Aprite l'elenco, poi ogni scheda, prima di decidere. L'audit non cambia nulla da solo e non elimina mai un elemento."
+
+#: src/Audit/Unused/UnusedConfiguration.php
+msgid "Ces règles sont déjà désactivées : il n'y a rien d'autre à masquer."
+msgstr "Queste regole sono già disattivate: non c'è altro da nascondere."
+
+#: src/Audit/Unused/UnusedConfiguration.php
+msgid "GLPI ne permet pas de masquer ce type d'élément : décidez depuis sa fiche."
+msgstr "GLPI non permette di nascondere questo tipo di elemento: decidete dalla sua scheda."
+
+#: src/Audit/Unused/UnusedConfiguration.php templates/audit/_unused.html.twig templates/hidden_items.html.twig
+msgid "Type d'élément"
+msgstr "Tipo di elemento"
+
+#: src/Audit/Unused/UnusedConfiguration.php
+msgid "Identifiant"
+msgstr "Identificativo"
+
+#: templates/audit/_unused.html.twig
+msgid "Aucun élément ne correspond à ce filtre."
+msgstr "Nessun elemento corrisponde a questo filtro."
+
+#: templates/audit/_unused.html.twig
+#, php-format
+msgid "Ce qui alourdit les listes sans plus servir. L'audit regarde les tickets, changements et problèmes créés depuis le %s, ainsi que les règles, modèles, formulaires, entités et plugins. Les éléments créés après cette date ne sont pas signalés. L'audit ne change rien de lui-même et ne supprime jamais un élément."
+msgstr "Ciò che allunga gli elenchi senza più servire. L'audit esamina ticket, cambiamenti e problemi creati dal %s, oltre a regole, modelli, moduli, entità e plugin. Gli elementi creati dopo questa data non sono segnalati. L'audit non cambia nulla da solo e non elimina mai un elemento."
+
+#: templates/audit/_unused.html.twig
+#, php-format
+msgid "Choisir %s"
+msgstr "Scegli %s"
+
+#: templates/audit/_unused.html.twig
+msgid "Effacer le filtre"
+msgstr "Cancella il filtro"
+
+#: templates/audit/_unused.html.twig
+#, php-format
+msgid "Et %d autre(s) : la liste montre les premiers, l'export CSV les contient tous."
+msgstr "E altri %d: l'elenco mostra i primi, l'esportazione CSV li contiene tutti."
+
+#: templates/audit/_unused.html.twig
+msgid "Le nom contient"
+msgstr "Il nome contiene"
+
+#: templates/audit/_unused.html.twig
+msgid "Masquer les éléments cochés"
+msgstr "Nascondi gli elementi selezionati"
+
+#: templates/audit/_unused.html.twig
+msgid "Masquer les éléments cochés ? Ils ne seront plus proposés dans les listes de choix. Rien n'est supprimé : vous pourrez les rétablir depuis l'historique du plugin."
+msgstr "Nascondere gli elementi selezionati? Non saranno più proposti negli elenchi di scelta. Nulla viene eliminato: potrete ripristinarli dalla cronologia del plugin."
+
+#: templates/audit/_unused.html.twig
+msgid "Masquer un élément le retire des listes de choix de GLPI ; sa fiche et les anciens tickets ne changent pas. Seul un élément « Inutilisé » peut être coché."
+msgstr "Nascondere un elemento lo toglie dagli elenchi di scelta di GLPI; la sua scheda e i vecchi ticket non cambiano. Si può selezionare solo un elemento «Inutilizzato»."
+
+#: templates/audit/_unused.html.twig
+msgid "Rétablir des éléments masqués"
+msgstr "Ripristinare elementi nascosti"
+
+#: templates/audit/_unused.html.twig
+msgid "Tous les types"
+msgstr "Tutti i tipi"
+
+#: templates/audit/_unused.html.twig
+msgid "Tous les états"
+msgstr "Tutti gli stati"
+
+#: templates/audit/_unused.html.twig
+msgid "Tout cocher"
+msgstr "Seleziona tutto"
+
+#: templates/hidden_items.html.twig
+msgid "Aucun élément."
+msgstr "Nessun elemento."
+
+#: templates/hidden_items.html.twig
+msgid "GLPI demande de confirmer votre mot de passe avant de montrer certains éléments."
+msgstr "GLPI chiede di confermare la password prima di mostrare alcuni elementi."
+
+#: templates/hidden_items.html.twig
+msgid "Masqué"
+msgstr "Nascosto"
+
+#: templates/hidden_items.html.twig
+msgid "Masqué, mais GLPI ne vous permet pas de le modifier"
+msgstr "Nascosto, ma GLPI non vi permette di modificarlo"
+
+#: templates/hidden_items.html.twig
+msgid "Proposer de nouveau ces éléments dans les listes de choix ?"
+msgstr "Proporre di nuovo questi elementi negli elenchi di scelta?"
+
+#: templates/hidden_items.html.twig
+msgid "Proposé de nouveau"
+msgstr "Proposto di nuovo"
+
+#: templates/hidden_items.html.twig
+msgid "Revoir les catégories ou les groupes masqués depuis l'audit et, si besoin, les rétablir."
+msgstr "Rivedere le categorie o i gruppi nascosti dall'audit e, se serve, ripristinarli."
+
+#: templates/hidden_items.html.twig
+#, php-format
+msgid "Rétablir les éléments masqués (%d)"
+msgstr "Ripristina gli elementi nascosti (%d)"
+
+#: templates/hidden_items.html.twig
+msgid "Rétablir rend à chaque élément encore masqué les réglages qu'il avait avant. Un élément déjà proposé de nouveau, même en partie, n'est pas touché."
+msgstr "Il ripristino restituisce a ogni elemento ancora nascosto le impostazioni che aveva prima. Un elemento già proposto di nuovo, anche in parte, non viene toccato."
+
+#: templates/hidden_items.html.twig
+msgid "Supprimé depuis"
+msgstr "Eliminato nel frattempo"
+
+#: templates/hidden_items.html.twig
+#, php-format
+msgid "Élément n° %d"
+msgstr "Elemento n. %d"

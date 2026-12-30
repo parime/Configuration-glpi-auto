@@ -22,7 +22,7 @@ use GlpiPlugin\Configurationglpiauto\Audit\Unused\UnusedConfiguration;
 
 /**
  * Issue #616 : catégories, groupes, modèles, règles, profils, SLA, calendriers et entités qui ne servent plus.
- * Lecture seule : rien n'est masqué, désactivé ni supprimé.
+ * Lecture seule : masquer un élément est une action à part, confirmée (HiddenConfiguration).
  */
 final class UnusedConfigurationCheck implements AuditCheckInterface
 {

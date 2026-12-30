@@ -26,18 +26,21 @@ use GlpiPlugin\Configurationglpiauto\Audit\Health\HealthReport;
 use GlpiPlugin\Configurationglpiauto\Audit\Health\HealthRules;
 use GlpiPlugin\Configurationglpiauto\Config;
 use GlpiPlugin\Configurationglpiauto\ConfigSettings;
+use GlpiPlugin\Configurationglpiauto\CsvCell;
 use GlpiPlugin\Configurationglpiauto\FrontUrl;
 use Group;
 use Html;
 use ITILCategory;
 use Profile;
 use Rule;
+use Session;
 use Throwable;
 
 /**
  * Issue #616 : configuration qui ne sert plus (catégories, groupes, modèles, gabarits, profils, SLA et
- * OLA, calendriers, entités, règles désactivées). Lecture seule : rien n'est masqué, désactivé ni
- * supprimé. Chaque élément dit pourquoi il est signalé et mène à sa fiche.
+ * OLA, calendriers, entités, règles désactivées). Lecture seule : l'action « Masquer » est dans
+ * HiddenConfiguration, rien n'est jamais supprimé. Chaque élément dit pourquoi il est signalé et mène à
+ * sa fiche.
  *
  * Les usages sont cherchés dans toute l'instance. Une personne qui ne voit pas toutes les entités, ou
  * pas ce type d'objet, obtient donc « non vérifiable » : sa vue partielle ne permet pas de conclure.
@@ -45,7 +48,8 @@ use Throwable;
  * @phpstan-import-type Type from UnusedTypes
  * @phpstan-import-type Row from HealthReport
  * @phpstan-type Scan array{checked: int, unused: array<int, list<string>>, doubtful: array<int, list<string>>, created: array<int, ?string>, columns: list<array{0: string, 1: string}>}
- * @phpstan-type Item array{name: string, url: string, sure: bool, why: string, created: string, last: string}
+ * @phpstan-type Item array{id: int, name: string, url: string, sure: bool, can_hide: bool, why: string, created: string, last: string}
+ * @phpstan-type Filter array{type: string, state: string, text: string}
  */
 final class UnusedConfiguration
 {
@@ -147,12 +151,23 @@ final class UnusedConfiguration
         $eligible = $class === ITILCategory::class
             ? array_intersect_key($nodes, $reader->nodes($table, ['OR' => ['is_incident' => 1, 'is_request' => 1]]))
             : $nodes;
+        foreach (UnusedTypes::SHIPPED[$class] ?? [] as $id) {
+            if (isset($eligible[$id]) && $eligible[$id]['created'] === null) {
+                unset($eligible[$id]);
+            }
+        }
         if ($class === Profile::class) {
             // Le profil par défaut est donné aux nouveaux comptes.
             $eligible = array_diff_key($eligible, $reader->nodes($table, ['is_default' => 1]));
         }
+        if ($class === Group::class) {
+            // Un groupe déjà proposé nulle part n'encombre plus personne.
+            $eligible = array_diff_key($eligible, $reader->nodes($table, HiddenConfiguration::criteria($class)));
+        }
 
-        [$left, $undated] = self::oldEnough($reader, $class, $eligible, $since);
+        // Les éléments déjà masqués sont jugés aussi : un sous-élément masqué et inutilisé ne doit pas
+        // faire passer son parent pour utilisé. Ils sont retirés à la fin.
+        [$left, $undated] = self::oldEnough($reader, $class, $nodes, $since);
         $left = array_diff_key($left, $left === [] ? [] : $reader->written()[$table] ?? []);
 
         $dated = [];
@@ -175,7 +190,7 @@ final class UnusedConfiguration
             // Des membres sans ticket ne disent rien d'un groupe qui n'en reçoit pas.
             $left = array_diff_key($left, array_diff_key($members, $reader->nodes($table, ['is_assign' => 1])));
         }
-        $left = UnusedRules::withoutParentsOfUsed($left, $nodes);
+        $left = array_intersect_key(UnusedRules::withoutParentsOfUsed($left, $nodes), $eligible);
 
         $scan = ['checked' => count($eligible), 'unused' => [], 'doubtful' => [], 'created' => array_map(static fn (array $node): ?string => $node['created'], array_intersect_key($nodes, $left)), 'columns' => $dated];
         if ($left === []) {
@@ -419,7 +434,7 @@ final class UnusedConfiguration
                     ? __('Des éléments de configuration ne servent plus', 'configurationglpiauto')
                     : __('Des éléments de configuration servent peut-être encore', 'configurationglpiauto'),
                 description: implode(' ; ', $lines) . '.',
-                recommendation: __('Ouvrez la liste, puis chaque fiche, avant de décider. L\'audit ne masque, ne désactive et ne supprime rien.', 'configurationglpiauto'),
+                recommendation: __('Ouvrez la liste, puis chaque fiche, avant de décider. L\'audit ne change rien de lui-même et ne supprime jamais un élément.', 'configurationglpiauto'),
                 links: [__('Voir la liste et les raisons', 'configurationglpiauto') => FrontUrl::get('audit.php') . '#cga-unused']
             );
         }
@@ -433,20 +448,68 @@ final class UnusedConfiguration
     }
 
     /**
+     * Éléments dont l'audit prouve, à cet instant, qu'ils ne servent plus. Vide si la personne connectée
+     * ne voit pas tout, ou si l'écart est accepté par une exception justifiée.
+     *
+     * @return list<int>
+     */
+    public static function provenUnused(string $key): array
+    {
+        if (self::months() === 0 || self::isPartial() || !self::canRead($key) || (self::exceptions()[$key] ?? '') !== '') {
+            return [];
+        }
+        self::reset();
+
+        return array_keys(self::scan($key)['unused'] ?? []);
+    }
+
+    /**
+     * Filtre demandé ; une valeur inconnue est ignorée.
+     *
+     * @param array<array-key, mixed> $query
+     * @return Filter
+     */
+    public static function filter(array $query): array
+    {
+        $type  = $query['unused_type'] ?? '';
+        $state = $query['unused_state'] ?? '';
+        $text  = $query['unused_text'] ?? '';
+
+        return [
+            'type'  => in_array($type, UnusedTypes::keys(), true) ? $type : '',
+            'state' => in_array($state, ['unused', 'doubtful'], true) ? $state : '',
+            'text'  => is_string($text) ? mb_substr(trim($text), 0, 100) : '',
+        ];
+    }
+
+    /**
      * Données de la section « Configuration inutilisée » de la page d'audit.
      *
-     * @return array{enabled: bool, months: int, since: string, rows: list<Row>, lists: list<array{key: string, label: string, items: list<Item>, more: int, closed: int, confirm_url: string}>, settings_url: string}
+     * @param array<array-key, mixed> $query paramètres de la page, dont le filtre
+     * @return array{enabled: bool, months: int, since: string, rows: list<Row>, lists: list<array{key: string, label: string, items: list<Item>, more: int, closed: int, confirm_url: string, can_hide: bool, hint: string}>, settings_url: string, filter: Filter, labels: array<string, string>, page_url: string, export_url: string, history_url: string}
      */
-    public static function view(): array
+    public static function view(array $query = []): array
     {
-        $rows  = self::rows();
-        $lists = [];
-        foreach ($rows as $row) {
-            $scan = in_array($row['status'], [ExposureRules::STATUS_WARNING, ExposureRules::STATUS_INFO], true) ? self::scan($row['key']) : null;
-            if ($scan !== null) {
-                $lists[] = ['key' => $row['key'], 'label' => $row['label']] + self::items($row['key'], $scan);
-            }
+        $rows      = self::rows();
+        $filter    = self::filter($query);
+        $canChange = (bool) Session::haveRight(Config::$rightname, UPDATE) && (bool) Session::haveRight('config', UPDATE);
+        $lists     = [];
+        foreach (self::scans($rows, $filter) as [$row, $scan, $reasons]) {
+            $class   = UnusedTypes::all()[$row['key']]['class'] ?? null;
+            $hides   = HiddenConfiguration::supports($class);
+            $list    = self::items($row['key'], $scan, $reasons, $canChange && $hides && $row['exception'] === '');
+            $lists[] = $list + [
+                'key'      => $row['key'],
+                'label'    => $row['label'],
+                'can_hide' => in_array(true, array_column($list['items'], 'can_hide'), true),
+                'hint'     => match (true) {
+                    $hides                             => '',
+                    $row['key'] === UnusedTypes::RULES => __('Ces règles sont déjà désactivées : il n\'y a rien d\'autre à masquer.', 'configurationglpiauto'),
+                    default                            => __('GLPI ne permet pas de masquer ce type d\'élément : décidez depuis sa fiche.', 'configurationglpiauto'),
+                },
+            ];
         }
+        $page = FrontUrl::get('audit.php');
 
         return [
             'enabled'      => self::months() > 0,
@@ -455,30 +518,117 @@ final class UnusedConfiguration
             'rows'         => $rows,
             'lists'        => $lists,
             'settings_url' => self::settingsUrl(),
+            'filter'       => $filter,
+            'labels'       => UnusedTypes::labels(),
+            'page_url'     => $page,
+            'export_url'   => $page . '?' . http_build_query(['export' => 'unused'] + self::query($filter)),
+            'history_url'  => FrontUrl::get('history.php'),
         ];
     }
 
     /**
-     * Éléments affichés, chacun lisible par la personne connectée.
-     *
-     * @param Scan $scan
-     * @return array{items: list<Item>, more: int, closed: int, confirm_url: string}
+     * @param Filter $filter
+     * @return array<string, string>
      */
-    private static function items(string $key, array $scan): array
+    private static function query(array $filter): array
+    {
+        return array_filter(['unused_type' => $filter['type'], 'unused_state' => $filter['state'], 'unused_text' => $filter['text']], static fn (string $value): bool => $value !== '');
+    }
+
+    /**
+     * Résultats à montrer, par type : la ligne du contrôle, la recherche et les raisons des éléments
+     * retenus par le filtre.
+     *
+     * @param list<Row> $rows
+     * @param Filter    $filter
+     * @return iterable<array{0: Row, 1: Scan, 2: array<int, list<string>>}>
+     */
+    private static function scans(array $rows, array $filter): iterable
+    {
+        foreach ($rows as $row) {
+            $listed = in_array($row['status'], [ExposureRules::STATUS_WARNING, ExposureRules::STATUS_INFO], true);
+            $scan   = $listed && in_array($filter['type'], ['', $row['key']], true) ? self::scan($row['key']) : null;
+            if ($scan === null) {
+                continue;
+            }
+            $reasons = $filter['state'] === '' ? $scan['unused'] + $scan['doubtful'] : $scan[$filter['state']];
+            if ($filter['text'] !== '' && $reasons !== []) {
+                $reasons = array_intersect_key($reasons, self::named($row['key'], $filter['text']));
+            }
+            if ($reasons !== []) {
+                yield [$row, $scan, $reasons];
+            }
+        }
+    }
+
+    /**
+     * Identifiants des éléments dont le nom contient un texte.
+     *
+     * @return array<int, true>
+     */
+    private static function named(string $key, string $text): array
     {
         global $DB;
 
-        $reasons = $scan['unused'] + $scan['doubtful'];
-        $shown   = array_slice(array_keys($reasons), 0, UnusedRules::MAX_SHOWN);
-        $class   = UnusedTypes::all()[$key]['class'] ?? null;
-        $last    = self::reader()->lastUses($scan['columns'], $shown);
-        $fields  = [];
-        foreach ($DB->request(['FROM' => $class === null ? Rule::getTable() : $class::getTable(), 'WHERE' => ['id' => $shown]]) as $row) {
+        $table = self::table($key);
+        $field = $DB->fieldExists($table, 'completename') ? 'completename' : 'name';
+        $found = [];
+        foreach ($DB->request(['SELECT' => ['id'], 'FROM' => $table, 'WHERE' => [$field => ['LIKE', '%' . addcslashes($text, '%_\\') . '%']]]) as $row) {
+            $found[(int) $row['id']] = true;
+        }
+
+        return $found;
+    }
+
+    private static function table(string $key): string
+    {
+        $class = UnusedTypes::all()[$key]['class'] ?? Rule::class;
+
+        return $class::getTable();
+    }
+
+    /**
+     * Premiers éléments d'un type.
+     *
+     * @param Scan                      $scan
+     * @param array<int, list<string>> $reasons
+     * @return array{items: list<Item>, more: int, closed: int, confirm_url: string}
+     */
+    private static function items(string $key, array $scan, array $reasons, bool $canHide): array
+    {
+        $shown  = array_slice(array_keys($reasons), 0, UnusedRules::MAX_SHOWN);
+        $items  = self::describe($key, $scan, array_intersect_key($reasons, array_flip($shown)), $canHide);
+        $closed = count($shown) - count($items);
+
+        return [
+            'items'       => $items,
+            'more'        => count($reasons) - count($shown),
+            'closed'      => $closed,
+            'confirm_url' => $closed > 0 ? self::confirmUrl(UnusedTypes::all()[$key]['class'] ?? null) : '',
+        ];
+    }
+
+    /**
+     * Éléments demandés, chacun lisible par la personne connectée.
+     *
+     * @param Scan                      $scan
+     * @param array<int, list<string>> $reasons
+     * @return list<Item>
+     */
+    private static function describe(string $key, array $scan, array $reasons, bool $canHide): array
+    {
+        global $DB;
+
+        $ids    = array_keys($reasons);
+        $class  = UnusedTypes::all()[$key]['class'] ?? null;
+        $last   = self::reader()->lastUses($scan['columns'], $ids);
+        $fields = [];
+        foreach ($DB->request(['FROM' => self::table($key), 'WHERE' => ['id' => $ids]]) as $row) {
             $fields[(int) $row['id']] = $row;
         }
 
         $items = [];
-        foreach ($shown as $id) {
+        foreach ($ids as $id) {
             $itemclass = $class ?? (string) ($fields[$id]['sub_type'] ?? '');
             $item      = $id > 0 && isset($fields[$id]) ? getItemForItemtype($itemclass) : false;
             if (!$item instanceof CommonDBTM) {
@@ -490,37 +640,85 @@ final class UnusedConfiguration
                 continue;
             }
             $name    = (string) ($fields[$id]['completename'] ?? $fields[$id]['name'] ?? '');
+            $sure    = isset($scan['unused'][$id]);
             $items[] = [
-                'name'    => $name === '' ? '#' . $id : $name,
-                'url'     => $itemclass::getFormURLWithID($id),
-                'sure'    => isset($scan['unused'][$id]),
-                'why'     => implode(' ', $reasons[$id]),
-                'created' => (string) Html::convDate($scan['created'][$id] ?? null),
-                'last'    => (string) Html::convDate($last[$id] ?? null),
+                'id'       => $id,
+                'name'     => $name === '' ? '#' . $id : $name,
+                'url'      => $itemclass::getFormURLWithID($id),
+                'sure'     => $sure,
+                'can_hide' => $canHide && $sure && (bool) $item->can($id, UPDATE),
+                'why'      => implode(' ', $reasons[$id]),
+                'created'  => (string) Html::convDate($scan['created'][$id] ?? null),
+                'last'     => (string) Html::convDate($last[$id] ?? null),
             ];
         }
 
-        $closed = count($shown) - count($items);
+        return $items;
+    }
 
-        return [
-            'items'       => $items,
-            'more'        => count($reasons) - count($shown),
-            'closed'      => $closed,
-            'confirm_url' => $closed > 0 && $class !== null && $class::canView() && self::needsConfirmation($class) ? $class::getSearchURL() : '',
-        ];
+    /**
+     * Liste complète en CSV (sans la limite d'affichage), avec le même filtre et les mêmes droits.
+     *
+     * @param array<array-key, mixed> $query
+     */
+    public static function csv(array $query): string
+    {
+        $handle = fopen('php://temp', 'w+');
+        if ($handle === false) {
+            return '';
+        }
+        $lines = [[
+            __('Type d\'élément', 'configurationglpiauto'),
+            __('Identifiant', 'configurationglpiauto'),
+            __('Élément', 'configurationglpiauto'),
+            __('État', 'configurationglpiauto'),
+            __('Pourquoi', 'configurationglpiauto'),
+            __('Créé le', 'configurationglpiauto'),
+            __('Dernier usage daté', 'configurationglpiauto'),
+        ]];
+        foreach (self::scans(self::rows(), self::filter($query)) as [$row, $scan, $reasons]) {
+            $omitted = count($reasons);
+            foreach (array_chunk($reasons, 1000, true) as $chunk) {
+                foreach (self::describe($row['key'], $scan, $chunk, false) as $item) {
+                    $omitted--;
+                    $lines[] = [
+                        $row['label'], $item['id'], $item['name'],
+                        $item['sure'] ? __('Inutilisé', 'configurationglpiauto') : __('À vérifier', 'configurationglpiauto'),
+                        $item['why'], $item['created'], $item['last'],
+                    ];
+                }
+            }
+            if ($omitted > 0) {
+                // Une liste incomplète le dit.
+                $message = self::confirmUrl(UnusedTypes::all()[$row['key']]['class'] ?? null) !== ''
+                    ? __("%d élément(s) non affiché(s) : GLPI demande d'abord de confirmer votre mot de passe.", 'configurationglpiauto')
+                    : __('%d élément(s) non affiché(s) : votre profil ne permet pas de les ouvrir.', 'configurationglpiauto');
+                $lines[] = [$row['label'], '', '', '', sprintf($message, $omitted), '', ''];
+            }
+        }
+        fwrite($handle, "\xEF\xBB\xBF");
+        foreach ($lines as $line) {
+            fputcsv($handle, CsvCell::neutralizeRow($line), ';', '"', '');
+        }
+        rewind($handle);
+        $csv = (string) stream_get_contents($handle);
+        fclose($handle);
+
+        return $csv;
     }
 
     /**
      * GLPI 12 redemande le mot de passe avant d'ouvrir certaines fiches (groupes, profils) : can() les
      * refuse jusque-là. La méthode n'existe pas dans GLPI 11.
      *
-     * @param class-string<CommonDBTM> $class
+     * @param class-string<CommonDBTM>|null $class
+     * @return string liste GLPI où le confirmer, vide si ce n'est pas demandé
      */
-    private static function needsConfirmation(string $class): bool
+    public static function confirmUrl(?string $class): string
     {
         $check = $class . '::isUserReauthenticationNeeded';
 
-        return is_callable($check) && (bool) call_user_func($check);
+        return $class !== null && $class::canView() && is_callable($check) && (bool) call_user_func($check) ? $class::getSearchURL() : '';
     }
 
     /**

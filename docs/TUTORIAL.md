@@ -309,7 +309,13 @@ dire que l'audit a cherché partout sans rien trouver : tickets, changements, pr
 formulaires, entités, plugins. « À vérifier » veut dire que GLPI ne permet pas de le prouver ; par
 exemple, il n'enregistre pas quel gabarit de solution a été choisi. Un élément récent, ou dont un
 sous-élément sert encore, n'est pas signalé. L'audit ne regarde ni les recherches enregistrées, ni les
-scripts externes : ouvrez la fiche avant de décider. Il ne masque, ne désactive et ne supprime rien. Si
+scripts externes : ouvrez la fiche avant de décider. Il ne change rien de lui-même et ne supprime jamais
+un élément. Filtrez la liste par type, par état ou par nom ; « Exporter en CSV » la donne en entier. Pour
+une catégorie ou un groupe « Inutilisé », cochez-le puis cliquez sur « Masquer les éléments cochés » : il
+n'est plus proposé dans les listes de choix, sa fiche et les anciens tickets ne changent pas. L'audit
+revérifie chaque élément avant de le masquer. Pour revenir en arrière, ouvrez l'entrée « Éléments masqués »
+dans l'historique du plugin et cliquez sur « Rétablir les éléments masqués ». GLPI ne permet pas de masquer
+les autres types : décidez depuis leur fiche. Si
 vous ne voyez pas toutes les entités, il indique « Non vérifiable ». Avec GLPI 12, confirmez d'abord votre
 mot de passe pour voir les groupes et les profils : un lien y mène. La période et les exceptions
 justifiées se règlent dans l'onglet « Audit » des réglages du plugin.
@@ -773,7 +779,12 @@ links to its page, with the reason and the last dated use. "Unused" means that t
 everywhere and found nothing: tickets, changes, problems, rules, templates, forms, entities, plugins.
 "To check" means that GLPI cannot prove it; for example, it does not record which solution template was
 chosen. A recent item, or one with a child still in use, is not reported. The audit does not look at saved
-searches or external scripts: open the item before deciding. It does not hide, disable or delete anything.
+searches or external scripts: open the item before deciding. It changes nothing by itself and never deletes
+an item. Filter the list by type, status or name; "Export as CSV" gives all of it. For an "Unused" category
+or group, tick it, then click "Hide the ticked items": it is no longer offered in the selection lists, its
+page and the old tickets do not change. The audit checks each item again before hiding it. To undo, open the
+"Hidden items" entry in the plugin history and click "Restore the hidden items". GLPI cannot hide the other
+types: decide from their page.
 If you do not see all entities, it says "Cannot be verified". With GLPI 12, first confirm your password to
 see groups and profiles: a link takes you there. The period and the justified exceptions are
 set in the "Audit" tab of the plugin settings.
