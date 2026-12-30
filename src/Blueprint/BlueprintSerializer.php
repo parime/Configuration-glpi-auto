@@ -18,6 +18,8 @@
 namespace GlpiPlugin\Configurationglpiauto\Blueprint;
 
 use DateTimeImmutable;
+use GlpiPlugin\Configurationglpiauto\Audit\Custom\CustomCheckRules;
+use GlpiPlugin\Configurationglpiauto\Audit\Custom\CustomChecks;
 use InvalidArgumentException;
 
 /**
@@ -42,7 +44,7 @@ final class BlueprintSerializer
     private const JSON_ENCODED_FIELDS = [
         'entity_tree', 'calendar_days', 'calendar_day_hours', 'sla_tiers',
         'ola_tiers', 'category_branches', 'state_names', 'ldap_function_rights',
-        'mail_collectors', 'twofa_profiles',
+        'mail_collectors', 'twofa_profiles', CustomChecks::FIELD,
     ];
 
     /**
@@ -97,6 +99,12 @@ final class BlueprintSerializer
 
         foreach ($configFields as $key => $value) {
             if (in_array($key, self::INSTANCE_SPECIFIC_FIELDS, true)) {
+                continue;
+            }
+
+            // Issue #614 : l'identifiant d'une recherche enregistrée n'a de sens que sur son instance.
+            if ($key === CustomChecks::FIELD) {
+                $config[$key] = CustomCheckRules::portable($value);
                 continue;
             }
 
@@ -156,6 +164,11 @@ final class BlueprintSerializer
         }
         foreach (self::KEPT_ON_IMPORT_FIELDS as $field) {
             unset($result[$field]);
+        }
+        // Issue #614 : un Blueprint plus ancien ne connaît pas les contrôles personnalisés ; ceux que
+        // l'administrateur a écrits sont alors gardés, pas effacés.
+        if (!array_key_exists(CustomChecks::FIELD, $imported)) {
+            unset($result[CustomChecks::FIELD]);
         }
 
         foreach ($currentDefaults as $key => $defaultValue) {
@@ -222,6 +235,10 @@ final class BlueprintSerializer
             }
 
             $currentValue = $currentFields[$key] ?? null;
+
+            if ($key === CustomChecks::FIELD) {
+                [$currentValue, $snapshotValue] = [json_encode(CustomCheckRules::portable($currentValue)), json_encode(CustomCheckRules::portable($snapshotValue))];
+            }
 
             if (in_array($key, self::JSON_ENCODED_FIELDS, true)) {
                 $decodedCurrent = json_decode((string) $currentValue, true);

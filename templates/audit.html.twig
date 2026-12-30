@@ -39,7 +39,28 @@
       </div>
     {% endif %}
 
-    {% if findings is empty %}
+    {# Issue #615 : filtre par référentiel ; la note et l'historique portent toujours sur tout l'audit. #}
+    {% if references is defined %}
+    <form method="get" action="{{ references.url }}" class="d-flex flex-wrap align-items-end gap-2 mb-3" id="cga-framework-filter">
+      <div>
+        <label class="form-label" for="cga-framework">{{ __('Afficher les constats liés à', 'configurationglpiauto') }}</label>
+        <select class="form-select" id="cga-framework" name="framework">
+          <option value="">{{ __('Tous les constats', 'configurationglpiauto') }}</option>
+          {% for key, label in references.frameworks %}
+            <option value="{{ key }}" {{ key == references.framework ? 'selected' : '' }}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <button type="submit" class="btn btn-outline-primary"><i class="ti ti-filter me-1" aria-hidden="true"></i>{{ __('Filtrer', 'configurationglpiauto') }}</button>
+    </form>
+    {% endif %}
+
+    {% if findings is empty and references.framework|default('') is not empty %}
+      <div class="alert alert-info">
+        <i class="ti ti-info-circle me-1" aria-hidden="true"></i>
+        {{ __('Aucun constat n\'est lié à ce référentiel. Cela ne prouve pas une conformité.', 'configurationglpiauto') }}
+      </div>
+    {% elseif findings is empty %}
       <div class="alert alert-success">
         <i class="ti ti-circle-check me-1"></i>
         {{ __('Aucun problème détecté par cet audit.', 'configurationglpiauto') }}
@@ -71,6 +92,11 @@
             <strong>{{ finding.title }}</strong>
             <p class="mb-1">{{ finding.description }}</p>
             <p class="mb-0 small">{{ finding.recommendation }}</p>
+            {% if (references.badges|default({}))[finding.checkKey]|default([]) is not empty %}
+              <div class="mt-1" data-testid="finding-references">
+                {% for short in references.badges[finding.checkKey] %}<span class="badge bg-secondary-subtle text-secondary-emphasis me-1">{{ short }}</span>{% endfor %}
+              </div>
+            {% endif %}
             {% if finding.links is not empty %}
               <ul class="mb-0 mt-1 small">
                 {% for label, url in finding.links %}<li><a href="{{ url }}">{{ label }}</a></li>{% endfor %}
@@ -92,6 +118,8 @@
   </div>
 </div>
 
+{% if custom_checks is defined %}{% include '@configurationglpiauto/audit/_custom_checks.html.twig' %}{% endif %}
+{% if references is defined %}{% include '@configurationglpiauto/audit/_references.html.twig' %}{% endif %}
 {% if drift is defined %}{% include '@configurationglpiauto/audit/_blueprint_drift.html.twig' %}{% endif %}
 {% if exposure is defined %}{% include '@configurationglpiauto/audit/_exposure.html.twig' %}{% endif %}
 {% if api_access is defined %}{% include '@configurationglpiauto/audit/_api_access.html.twig' %}{% endif %}

@@ -1,0 +1,72 @@
+{#
+ # -------------------------------------------------------------------------
+ # Configuration GLPI Auto plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/Configuration-glpi-auto
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #615 : audit vu par mesure. Numéros officiels seulement, intitulés rédigés par le projet. #}
+{% set measureBadges = {
+  'ok': ['info', __('Aucun constat', 'configurationglpiauto')],
+  'warning': ['warning', __('À surveiller', 'configurationglpiauto')],
+  'critical': ['danger', __('Critique', 'configurationglpiauto')],
+  'unverifiable': ['neutral', __('Non vérifiable', 'configurationglpiauto')],
+  'na': ['neutral', __('Sans objet', 'configurationglpiauto')]
+} %}
+<div class="card mt-3" id="cga-references">
+  <div class="card-header">
+    <h3 class="card-title"><i class="ti ti-books me-2" aria-hidden="true"></i>{{ __('Correspondance avec les référentiels', 'configurationglpiauto') }}</h3>
+    <div class="card-actions d-flex gap-2">
+      <a href="{{ references.export_url }}csv" class="btn btn-sm btn-outline-secondary"><i class="ti ti-file-spreadsheet me-1" aria-hidden="true"></i>{{ __('Exporter en CSV', 'configurationglpiauto') }}</a>
+      <a href="{{ references.export_url }}json" class="btn btn-sm btn-outline-secondary"><i class="ti ti-file-code me-1" aria-hidden="true"></i>{{ __('Exporter en JSON', 'configurationglpiauto') }}</a>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="alert alert-warning">
+      <i class="ti ti-alert-circle me-1" aria-hidden="true"></i>
+      <strong>{{ __('Ces correspondances sont indicatives : elles ne prouvent pas une conformité.', 'configurationglpiauto') }}</strong>
+      {{ __('Elles sont établies par le projet pour vous aider à préparer une revue. « Aucun constat » veut seulement dire que l\'audit n\'a rien trouvé à signaler dans GLPI. Un contrôle sans correspondance claire n\'en affiche pas.', 'configurationglpiauto') }}
+    </div>
+    <p class="text-muted">
+      {{ __('Seuls les numéros sont ceux des documents officiels ; les intitulés sont rédigés par le projet. Documents officiels :', 'configurationglpiauto') }}
+      {% for key, label in references.frameworks %}<a href="{{ references.sources[key] }}" class="text-decoration-underline" target="_blank" rel="noopener noreferrer">{{ label }}</a>{{ loop.last ? '.' : ', ' }}{% endfor %}
+    </p>
+    {% if references.measures is empty %}
+      <p class="mb-0">{{ __('Aucune mesure de ce référentiel n\'est liée à un contrôle.', 'configurationglpiauto') }}</p>
+    {% else %}
+      <div class="table-responsive">
+        <table class="table table-sm table-striped mb-0" data-testid="reference-measures">
+          <thead>
+            <tr>
+              <th scope="col">{{ __('Mesure', 'configurationglpiauto') }}</th>
+              <th scope="col">{{ __('Intitulé rédigé par le projet', 'configurationglpiauto') }}</th>
+              <th scope="col">{{ __('État', 'configurationglpiauto') }}</th>
+              <th scope="col">{{ __('Constats ouverts', 'configurationglpiauto') }}</th>
+              <th scope="col">{{ __('Contrôles de l\'audit', 'configurationglpiauto') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for measure in references.measures %}
+              {% set badge = measureBadges[measure.status]|default(['neutral', measure.status]) %}
+              <tr data-measure="{{ measure.short }}" data-status="{{ measure.status }}">
+                <td class="text-nowrap"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ measure.short }}</span></td>
+                <td>{{ measure.label ?: '-' }}</td>
+                <td>{% include '@configurationglpiauto/_badge.html.twig' with {kind: badge[0], label: badge[1]} %}</td>
+                <td>{{ measure.open }}</td>
+                <td class="small text-break">{{ measure.checks|map(check => check.label)|join(', ') }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+  </div>
+</div>

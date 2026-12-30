@@ -19,6 +19,7 @@ namespace GlpiPlugin\Configurationglpiauto;
 
 use CommonDBTM;
 use GlpiPlugin\Configurationglpiauto\Audit\Api\ApiAccessRules;
+use GlpiPlugin\Configurationglpiauto\Audit\Custom\CustomCheckRules;
 use GlpiPlugin\Configurationglpiauto\Audit\Database\DatabaseReport;
 use GlpiPlugin\Configurationglpiauto\Audit\Database\DatabaseRules;
 use GlpiPlugin\Configurationglpiauto\Audit\Exposure\ExposureRules;
@@ -290,6 +291,8 @@ class Config extends Compat\Base\ConfigBase
             'audit_retention_min_other' => DatabaseRules::DEFAULT_MIN_OTHER,
             'audit_retention_max' => DatabaseRules::DEFAULT_MAX,
             'audit_database_exceptions' => '',
+            // Issue #614 : contrôles personnalisés de l'audit (JSON, CustomCheckRules).
+            'audit_custom_checks' => '[]',
             // Issue #581 : environnement de l'instance, production par défaut (aucun bandeau).
             'instance_environment' => 'production',
             'instance_environment_label' => '',
@@ -788,6 +791,12 @@ class Config extends Compat\Base\ConfigBase
         if (isset($input['audit_database_exceptions'])) {
             $exceptions = HealthRules::exceptions($input['audit_database_exceptions'], DatabaseReport::exceptionKeys());
             $input['audit_database_exceptions'] = $exceptions === [] ? '' : json_encode($exceptions, JSON_UNESCAPED_UNICODE);
+        }
+
+        // Issue #614 : contrôles personnalisés, réduits aux sources et valeurs admises (formulaire,
+        // Blueprint importé ou restauration).
+        if (isset($input['audit_custom_checks'])) {
+            $input['audit_custom_checks'] = json_encode(CustomCheckRules::sanitizeList($input['audit_custom_checks']), JSON_UNESCAPED_UNICODE);
         }
 
         // Issue #606 : exceptions justifiées de l'exposition (contrôles connus, texte sans balise).

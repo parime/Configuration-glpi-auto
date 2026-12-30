@@ -22,12 +22,14 @@ use GlpiPlugin\Configurationglpiauto\Audit\AuditReportCron;
 use GlpiPlugin\Configurationglpiauto\Audit\AuditService;
 use GlpiPlugin\Configurationglpiauto\Audit\BlueprintDrift;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\EndOfLifeCheck;
+use GlpiPlugin\Configurationglpiauto\Audit\Custom\CustomChecks;
 use GlpiPlugin\Configurationglpiauto\Audit\Database\DatabaseReport;
 use GlpiPlugin\Configurationglpiauto\Audit\Database\DatabaseRetention;
 use GlpiPlugin\Configurationglpiauto\Audit\Database\DatabaseState;
 use GlpiPlugin\Configurationglpiauto\Audit\EndOfLife\EndOfLifeCache;
 use GlpiPlugin\Configurationglpiauto\Audit\EndOfLife\EndOfLifeClient;
 use GlpiPlugin\Configurationglpiauto\Audit\EndOfLife\EndOfLifeMapping;
+use GlpiPlugin\Configurationglpiauto\Audit\Framework\ReferenceReport;
 use GlpiPlugin\Configurationglpiauto\Audit\Health\CronHealth;
 use GlpiPlugin\Configurationglpiauto\Audit\Health\HealthReport;
 use GlpiPlugin\Configurationglpiauto\Config;
@@ -138,6 +140,20 @@ if (isset($_POST['refresh_eol'])) {
     Html::redirect(\GlpiPlugin\Configurationglpiauto\FrontUrl::get('audit.php'));
 }
 
+// Issue #615 : export de l'audit vu par mesure (lecture seule, mêmes droits que la page). Les constats
+// y sont résumés par leur titre, sans nombre d'éléments.
+$framework = ReferenceReport::framework($_GET['framework'] ?? '');
+if (in_array($_GET['export'] ?? '', ['csv', 'json'], true)) {
+    $isCsv = $_GET['export'] === 'csv';
+    $exported = AuditControlCatalog::evaluate();
+    header($isCsv ? 'Content-Type: text/csv; charset=UTF-8' : 'Content-Type: application/json; charset=UTF-8');
+    header('Content-Disposition: attachment; filename="audit-' . date('Ymd-His') . ($isCsv ? '.csv"' : '.json"'));
+    header('X-Content-Type-Options: nosniff');
+    echo $isCsv ? ReferenceReport::csv($exported, $framework) : ReferenceReport::json($exported, $framework);
+
+    return;
+}
+
 // Issue #285 : rapport d'audit périodique par e-mail. Fréquence et destinataires se règlent dans la
 // page de configuration ; l'envoi immédiat reste ici (action d'usage).
 $reportTask = new CronTask();
@@ -172,8 +188,9 @@ Html::header(__('Audit de configuration', 'configurationglpiauto'), \GlpiPlugin\
 
 // Issue #466 : note de durcissement (lecture seule) et photo du jour dans l'historique des audits.
 $evaluation = AuditControlCatalog::evaluate();
-$findings = $evaluation['findings'];
-AuditHistory::record($evaluation['score'], $evaluation['statuses'], 'page', DatabaseRetention::currentSize());
+// Issue #615 : filtre facultatif sur un référentiel ; la note porte toujours sur tous les contrôles.
+$findings = ReferenceReport::filter($evaluation['findings'], $framework);
+AuditHistory::record($evaluation['score'], $evaluation['statuses'], 'page', DatabaseRetention::currentSize(), CustomChecks::limitedByRights());
 $auditRuns = AuditHistory::list(30);
 $compareFrom = (int) ($_GET['compare_from'] ?? ($auditRuns[1]['id'] ?? 0));
 $compareTo = (int) ($_GET['compare_to'] ?? ($auditRuns[0]['id'] ?? 0));
@@ -237,6 +254,10 @@ if ($reportTaskFound && (int) $reportTask->fields['state'] !== CronTask::STATE_D
         'notifications_on' => !empty($CFG_GLPI['use_notifications']) && !empty($CFG_GLPI['notifications_mailing']),
     ],
     'findings'              => $findings,
+    // Issue #615 : correspondance avec ISO 27001, CIS Controls et le guide de l'ANSSI (indicative).
+    'references'            => ReferenceReport::view($evaluation['statuses'], $evaluation['findings'], $framework, \GlpiPlugin\Configurationglpiauto\FrontUrl::get('audit.php')),
+    // Issue #614 : contrôles définis par l'administrateur.
+    'custom_checks'         => CustomChecks::view(),
     'hardening'             => [
         'score'          => $evaluation['score'],
         'level'          => $evaluation['level'],

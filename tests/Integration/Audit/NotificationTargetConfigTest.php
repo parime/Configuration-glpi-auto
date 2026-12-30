@@ -126,7 +126,7 @@ final class NotificationTargetConfigTest extends TestCase
         $this->assertCount(count($expected['problems']), $problems);
         foreach ($problems as $problem) {
             $this->assertSame(
-                ['##problem.severity##', '##problem.domain##', '##problem.title##', '##problem.recommendation##'],
+                ['##problem.severity##', '##problem.domain##', '##problem.title##', '##problem.recommendation##', '##problem.references##'],
                 array_keys($problem)
             );
         }

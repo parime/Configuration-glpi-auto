@@ -18,6 +18,7 @@
 namespace GlpiPlugin\Configurationglpiauto\Audit;
 
 use CronTask;
+use GlpiPlugin\Configurationglpiauto\Audit\Custom\CustomChecks;
 use GlpiPlugin\Configurationglpiauto\Audit\Database\DatabaseRetention;
 use GlpiPlugin\Configurationglpiauto\Config;
 use NotificationEvent;
@@ -71,15 +72,15 @@ final class AuditReportCron
     {
         $config = Config::getConfig();
         $checkKeys = array_map(
-            static fn (string $checkClass): string => (new $checkClass())->getKey(),
-            AuditService::getRegisteredChecks()
+            static fn (AuditCheckInterface $check): string => $check->getKey(),
+            AuditService::checks()
         );
         $findings = AuditService::runAll();
         $report = AuditReport::build($checkKeys, $findings);
 
         // Issue #466 : le rapport périodique alimente aussi l'historique des audits.
         $statuses = HardeningScore::statuses($checkKeys, $findings, AuditControlCatalog::notApplicable($config->fields, SessionSecurity::isAvailable()));
-        AuditHistory::record(HardeningScore::score($statuses, AuditControlCatalog::weights($checkKeys)), $statuses, 'report', DatabaseRetention::currentSize());
+        AuditHistory::record(HardeningScore::score($statuses, AuditControlCatalog::weights($checkKeys)), $statuses, 'report', DatabaseRetention::currentSize(), CustomChecks::limitedByRights());
 
         $state = json_decode((string) ($config->fields['audit_report_state'] ?? ''), true);
         $previousStatuses = is_array($state) && is_array($state['statuses'] ?? null) ? $state['statuses'] : null;

@@ -44,7 +44,7 @@ final class AuditReport
      * @return array{
      *     statuses: array<string, string>,
      *     counts: array{ok: int, warning: int, critical: int, unverifiable: int, total: int},
-     *     problems: list<array{severity: string, domain: string, title: string, recommendation: string}>
+     *     problems: list<array{severity: string, domain: string, title: string, recommendation: string, check: string}>
      * }
      */
     public static function build(array $checkKeys, array $findings): array
@@ -66,6 +66,8 @@ final class AuditReport
                 'domain'         => $finding->domain,
                 'title'          => $finding->title,
                 'recommendation' => $finding->recommendation,
+                // Issue #615 : contrôle d'origine, pour ses références.
+                'check'          => $finding->checkKey,
             ];
         }
 

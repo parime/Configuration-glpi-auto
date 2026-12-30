@@ -1,0 +1,32 @@
+{#
+ # -------------------------------------------------------------------------
+ # Configuration GLPI Auto plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/Configuration-glpi-auto
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #614 : contrôles définis par l'administrateur, avec ce que la personne connectée peut lire. #}
+<div class="card mt-3" id="cga-custom">
+  <div class="card-header">
+    <h3 class="card-title"><i class="ti ti-list-check me-2" aria-hidden="true"></i>{{ __('Contrôles personnalisés', 'configurationglpiauto') }}</h3>
+    <div class="card-actions">
+      <a href="{{ custom_checks.settings_url }}" class="btn btn-sm btn-outline-secondary"><i class="ti ti-settings me-1" aria-hidden="true"></i>{{ __('Ouvrir les réglages', 'configurationglpiauto') }}</a>
+    </div>
+  </div>
+  <div class="card-body">
+    {% if custom_checks.rows is empty %}
+      <p class="text-muted mb-0">{{ __('Aucun contrôle personnalisé actif. Vous pouvez surveiller vos propres règles à partir d\'une recherche enregistrée de GLPI ou d\'une valeur de configuration : ajoutez-les dans les réglages.', 'configurationglpiauto') }}</p>
+    {% else %}
+      <p class="text-muted">{{ __('Vos propres règles. Les nombres sont comptés avec vos droits : une autre personne peut voir un résultat différent.', 'configurationglpiauto') }}</p>
+      {% include '@configurationglpiauto/audit/_control_rows.html.twig' with {rows: custom_checks.rows, testid: 'custom-controls'} only %}
+    {% endif %}
+  </div>
+</div>
