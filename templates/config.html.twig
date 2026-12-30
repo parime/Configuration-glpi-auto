@@ -145,6 +145,7 @@
 
    {% include '@configurationglpiauto/audit/_api_access_settings.html.twig' %}
    {% if health is not null %}{% include '@configurationglpiauto/audit/_health_settings.html.twig' %}{% endif %}
+   {% include '@configurationglpiauto/audit/_database_settings.html.twig' %}
 
    {# Issue #468 : éléments comparés au dernier Blueprint appliqué. #}
    <div class="card mt-3" id="cga-drift-settings">

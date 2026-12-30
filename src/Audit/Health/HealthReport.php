@@ -72,16 +72,27 @@ final class HealthReport
      */
     public static function row(string $key, string $status, array $texts = []): array
     {
-        $exception = '';
-        if (in_array($status, [ExposureRules::STATUS_WARNING, ExposureRules::STATUS_CRITICAL], true)) {
-            $exception = self::exceptions()[$key] ?? '';
-            $status = $exception === '' ? $status : ExposureRules::STATUS_INFO;
+        return self::build($key, self::ICONS[$key], self::labels()[$key], self::exceptions()[$key] ?? '', $status, $texts);
+    }
+
+    /**
+     * Ligne d'une section d'audit, commune à la santé de GLPI et à la base de données (#607, #613).
+     *
+     * @param array{value?: string, title?: string, description?: string, advice?: string, links?: array<string, string>} $texts
+     * @return Row
+     */
+    public static function build(string $key, string $icon, string $label, string $exception, string $status, array $texts): array
+    {
+        if (!in_array($status, [ExposureRules::STATUS_WARNING, ExposureRules::STATUS_CRITICAL], true)) {
+            $exception = '';
+        } elseif ($exception !== '') {
+            $status = ExposureRules::STATUS_INFO;
         }
 
         return [
             'key'         => $key,
-            'icon'        => self::ICONS[$key],
-            'label'       => self::labels()[$key],
+            'icon'        => $icon,
+            'label'       => $label,
             'status'      => $status,
             'value'       => $texts['value'] ?? '',
             'title'       => $texts['title'] ?? '',
@@ -98,7 +109,7 @@ final class HealthReport
      * @param list<Row> $rows
      * @return list<AuditFinding>
      */
-    public static function findings(array $rows, string $checkKey, string $domain): array
+    public static function findings(array $rows, string $checkKey, string $domain, ?string $settingsUrl = null): array
     {
         $findings = [];
         $unverifiable = [];
@@ -126,9 +137,9 @@ final class HealthReport
                 domain: $domain,
                 severity: AuditFinding::SEVERITY_INFO,
                 title: sprintf(__('Non vérifiable : %s', 'configurationglpiauto'), implode(', ', array_column($unverifiable, 'label'))),
-                description: implode(' ', array_column($unverifiable, 'description')),
-                recommendation: implode(' ', array_column($unverifiable, 'advice')),
-                links: [__('Réglages de ce contrôle', 'configurationglpiauto') => self::settingsUrl()],
+                description: implode(' ', array_unique(array_column($unverifiable, 'description'))),
+                recommendation: implode(' ', array_unique(array_column($unverifiable, 'advice'))),
+                links: array_merge([__('Réglages de ce contrôle', 'configurationglpiauto') => $settingsUrl ?? self::settingsUrl()], ...array_column($unverifiable, 'links')),
                 unverifiable: true
             );
         }

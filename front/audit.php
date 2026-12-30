@@ -22,6 +22,9 @@ use GlpiPlugin\Configurationglpiauto\Audit\AuditReportCron;
 use GlpiPlugin\Configurationglpiauto\Audit\AuditService;
 use GlpiPlugin\Configurationglpiauto\Audit\BlueprintDrift;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\EndOfLifeCheck;
+use GlpiPlugin\Configurationglpiauto\Audit\Database\DatabaseReport;
+use GlpiPlugin\Configurationglpiauto\Audit\Database\DatabaseRetention;
+use GlpiPlugin\Configurationglpiauto\Audit\Database\DatabaseState;
 use GlpiPlugin\Configurationglpiauto\Audit\EndOfLife\EndOfLifeCache;
 use GlpiPlugin\Configurationglpiauto\Audit\EndOfLife\EndOfLifeClient;
 use GlpiPlugin\Configurationglpiauto\Audit\EndOfLife\EndOfLifeMapping;
@@ -111,7 +114,8 @@ if (isset($_POST['refresh_eol'])) {
     Session::checkRight('config', UPDATE);
 
     $config = Config::getConfig();
-    $products = EndOfLifeMapping::products(EndOfLifeCheck::mappingText());
+    // Issue #607 : le serveur de base de données est toujours du nombre.
+    $products = array_values(array_unique(array_merge(EndOfLifeMapping::products(EndOfLifeCheck::mappingText()), DatabaseState::endOfLifeProducts())));
     if (!EndOfLifeCheck::enabled()) {
         Session::addMessageAfterRedirect(__('Activez d\'abord le contrôle de fin de support.', 'configurationglpiauto'), false, ERROR);
     } elseif (!empty($config->fields['audit_eol_offline'])) {
@@ -169,7 +173,7 @@ Html::header(__('Audit de configuration', 'configurationglpiauto'), \GlpiPlugin\
 // Issue #466 : note de durcissement (lecture seule) et photo du jour dans l'historique des audits.
 $evaluation = AuditControlCatalog::evaluate();
 $findings = $evaluation['findings'];
-AuditHistory::record($evaluation['score'], $evaluation['statuses'], 'page');
+AuditHistory::record($evaluation['score'], $evaluation['statuses'], 'page', DatabaseRetention::currentSize());
 $auditRuns = AuditHistory::list(30);
 $compareFrom = (int) ($_GET['compare_from'] ?? ($auditRuns[1]['id'] ?? 0));
 $compareTo = (int) ($_GET['compare_to'] ?? ($auditRuns[0]['id'] ?? 0));
@@ -270,6 +274,8 @@ if ($reportTaskFound && (int) $reportTask->fields['state'] !== CronTask::STATE_D
     'api_access'            => ApiAccess::view(),
     // Issue #605 : actions automatiques et file des notifications (nombres et dates seulement).
     'health'                => HealthReport::view(),
+    // Issues #607 et #613 : état de la base, conservation des journaux et taille (lecture seule).
+    'database'              => DatabaseReport::view(),
     'eol'                   => [
         'enabled' => !empty($config->fields['audit_eol_enabled']),
         'offline' => !empty($config->fields['audit_eol_offline']),

@@ -49,6 +49,7 @@ final class AuditControlCatalog
         'api_access'                       => self::WEIGHT_SECURITY,
         'cron_health'                      => self::WEIGHT_OPERATIONS,
         'notification_queue'               => self::WEIGHT_OPERATIONS,
+        'database_state'                   => self::WEIGHT_OPERATIONS,
         'notifications_disabled'           => self::WEIGHT_OPERATIONS,
         'default_admin_email'              => self::WEIGHT_OPERATIONS,
         'ghost_assets'                     => self::WEIGHT_OPERATIONS,
@@ -114,6 +115,8 @@ final class AuditControlCatalog
             'api_access'                       => __('Accès par API', 'configurationglpiauto'),
             'cron_health'                      => __('Actions automatiques', 'configurationglpiauto'),
             'notification_queue'               => __('File des notifications', 'configurationglpiauto'),
+            'database_state'                   => __('État de la base de données', 'configurationglpiauto'),
+            'database_retention'               => __('Conservation des journaux et taille de la base', 'configurationglpiauto'),
         ];
 
         return $labels[$key] ?? $key;

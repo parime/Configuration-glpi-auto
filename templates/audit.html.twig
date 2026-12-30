@@ -96,6 +96,7 @@
 {% if exposure is defined %}{% include '@configurationglpiauto/audit/_exposure.html.twig' %}{% endif %}
 {% if api_access is defined %}{% include '@configurationglpiauto/audit/_api_access.html.twig' %}{% endif %}
 {% if health is defined %}{% include '@configurationglpiauto/audit/_health.html.twig' %}{% endif %}
+{% if database is defined %}{% include '@configurationglpiauto/audit/_database.html.twig' %}{% endif %}
 {% if sessions is defined %}{% include '@configurationglpiauto/audit/_session_security.html.twig' %}{% endif %}
 
 {# Issue #495 : les délais des contrôles du parc, la fin de support et le rapport périodique se règlent

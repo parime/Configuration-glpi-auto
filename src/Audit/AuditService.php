@@ -21,6 +21,8 @@ use GlpiPlugin\Configurationglpiauto\Audit\Checks\AntivirusCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\ApiAccessCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\BlueprintDriftCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\CronHealthCheck;
+use GlpiPlugin\Configurationglpiauto\Audit\Checks\DatabaseRetentionCheck;
+use GlpiPlugin\Configurationglpiauto\Audit\Checks\DatabaseStateCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\DefaultAdminEmailCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\DefaultCredentialsCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\DictionaryRulesCheck;
@@ -111,6 +113,9 @@ final class AuditService
             // Issue #605 : actions automatiques et file des notifications.
             CronHealthCheck::class,
             NotificationQueueCheck::class,
+            // Issues #607 et #613 : état de la base, conservation des journaux et taille.
+            DatabaseStateCheck::class,
+            DatabaseRetentionCheck::class,
         ];
     }
 

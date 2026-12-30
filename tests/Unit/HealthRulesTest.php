@@ -55,7 +55,7 @@ final class HealthRulesTest extends TestCase
         $task = $values + [
             'id' => 1, 'itemtype' => 'CronTask', 'name' => 'session', 'frequency' => 3600, 'state' => HealthRules::STATE_WAITING,
             'mode' => HealthRules::MODE_CLI, 'allowmode' => 3, 'hourmin' => 0, 'hourmax' => 24, 'lastrun' => null,
-            'next_run' => null, 'created' => null, 'failures' => 0,
+            'next_run' => null, 'created' => null, 'failures' => 0, 'param' => 0,
         ];
 
         return $task;

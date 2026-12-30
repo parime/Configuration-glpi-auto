@@ -18,6 +18,7 @@
 namespace GlpiPlugin\Configurationglpiauto\Audit;
 
 use CronTask;
+use GlpiPlugin\Configurationglpiauto\Audit\Database\DatabaseRetention;
 use GlpiPlugin\Configurationglpiauto\Config;
 use NotificationEvent;
 
@@ -78,7 +79,7 @@ final class AuditReportCron
 
         // Issue #466 : le rapport périodique alimente aussi l'historique des audits.
         $statuses = HardeningScore::statuses($checkKeys, $findings, AuditControlCatalog::notApplicable($config->fields, SessionSecurity::isAvailable()));
-        AuditHistory::record(HardeningScore::score($statuses, AuditControlCatalog::weights($checkKeys)), $statuses, 'report');
+        AuditHistory::record(HardeningScore::score($statuses, AuditControlCatalog::weights($checkKeys)), $statuses, 'report', DatabaseRetention::currentSize());
 
         $state = json_decode((string) ($config->fields['audit_report_state'] ?? ''), true);
         $previousStatuses = is_array($state) && is_array($state['statuses'] ?? null) ? $state['statuses'] : null;

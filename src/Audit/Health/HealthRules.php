@@ -26,7 +26,7 @@ use GlpiPlugin\Configurationglpiauto\Audit\Exposure\ExposureRules;
  * Les règles de lancement sont celles de CronTask::getNeedToRun() (GLPI 11 et 12) : une action ne
  * part que si elle est « Planifiée », dans sa plage horaire et une fois sa fréquence écoulée.
  *
- * @phpstan-type Task array{id: int, itemtype: string, name: string, frequency: int, state: int, mode: int, allowmode: int, hourmin: int, hourmax: int, lastrun: ?int, next_run: ?int, created: ?int, failures: int}
+ * @phpstan-type Task array{id: int, itemtype: string, name: string, frequency: int, state: int, mode: int, allowmode: int, hourmin: int, hourmax: int, lastrun: ?int, next_run: ?int, created: ?int, failures: int, param: int}
  */
 final class HealthRules
 {
@@ -124,15 +124,16 @@ final class HealthRules
     /**
      * Exceptions justifiées : contrôles connus seulement, texte sur une ligne sans balise.
      *
+     * @param list<string>|null $keys contrôles admis (par défaut ceux de la santé de GLPI)
      * @return array<string, string>
      */
-    public static function exceptions(mixed $value): array
+    public static function exceptions(mixed $value, ?array $keys = null): array
     {
         if (is_string($value)) {
             $value = json_decode($value, true);
         }
         $exceptions = [];
-        foreach (array_merge(self::CRON_KEYS, self::QUEUE_KEYS) as $key) {
+        foreach ($keys ?? array_merge(self::CRON_KEYS, self::QUEUE_KEYS) as $key) {
             $reason = is_array($value) && is_string($value[$key] ?? null) ? $value[$key] : '';
             $reason = trim((string) preg_replace('/\s+/u', ' ', strip_tags($reason)));
             if ($reason !== '') {

@@ -136,6 +136,9 @@
               {{ comparison.delta > 0 ? '+' : '' }}{{ comparison.delta }} {{ __('points', 'configurationglpiauto') }}
             </span>
           {% endif %}
+          {% if comparison.database_trend is not null %}
+            <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-database me-1" aria-hidden="true"></i>{{ __('Taille de la base : %s', 'configurationglpiauto')|format(comparison.database_trend) }}</span>
+          {% endif %}
         </p>
         {% set groups = [
           ['worsened', 'danger', 'ti-trending-down', __('Contrôles dégradés', 'configurationglpiauto')],

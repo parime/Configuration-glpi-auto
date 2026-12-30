@@ -1,0 +1,56 @@
+{#
+ # -------------------------------------------------------------------------
+ # Configuration GLPI Auto plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/Configuration-glpi-auto
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Lignes d'une section d'audit : contrôle, état, constaté, que faire. Commun à la santé de GLPI (#605)
+   et à la base de données (#607, #613). Attend rows et testid. #}
+{% set rowBadges = {
+  'ok': ['ok', __('Conforme', 'configurationglpiauto')],
+  'info': ['info', __('Information', 'configurationglpiauto')],
+  'warning': ['warning', __('À surveiller', 'configurationglpiauto')],
+  'critical': ['danger', __('Critique', 'configurationglpiauto')],
+  'unverifiable': ['neutral', __('Non vérifiable', 'configurationglpiauto')],
+  'na': ['neutral', __('Sans objet', 'configurationglpiauto')]
+} %}
+<div class="table-responsive">
+  <table class="table table-sm table-striped mb-0" data-testid="{{ testid }}">
+    <thead>
+      <tr>
+        <th scope="col">{{ __('Contrôle', 'configurationglpiauto') }}</th>
+        <th scope="col">{{ __('État', 'configurationglpiauto') }}</th>
+        <th scope="col">{{ __('Constaté', 'configurationglpiauto') }}</th>
+        <th scope="col">{{ __('Que faire ?', 'configurationglpiauto') }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+        {% set badge = rowBadges[row.status]|default(['neutral', row.status]) %}
+        <tr data-control="{{ row.key }}" data-status="{{ row.status }}">
+          <td><i class="ti {{ row.icon }} me-1" aria-hidden="true"></i>{{ row.label }}</td>
+          <td>{% include '@configurationglpiauto/_badge.html.twig' with {kind: badge[0], label: badge[1]} %}</td>
+          <td class="small text-break">
+            {{ row.value ?: (row.title ?: row.description) }}
+            {% if row.exception %}<div><i class="ti ti-message-check me-1" aria-hidden="true"></i>{{ __('Exception acceptée : %s', 'configurationglpiauto')|format(row.exception) }}</div>{% endif %}
+          </td>
+          <td class="small text-break">
+            {{ row.advice }}
+            {% if row.links is not empty %}
+              <div>{% for label, url in row.links %}<a href="{{ url }}" class="text-decoration-underline">{{ label }}</a>{{ loop.last ? '' : ', ' }}{% endfor %}</div>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
