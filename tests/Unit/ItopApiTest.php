@@ -111,7 +111,7 @@ final class ItopApiTest extends TestCase
         $this->assertSame([false, true, false], array_column($request['comments'], 'private'));
         $this->assertSame('Groupe <G_QUALITE> manquant', $request['comments'][1]['body']);
         $this->assertSame(['alex@exemple.invalid', ''], [$request['comments'][0]['author_email'], $request['comments'][1]['author_email']]);
-        $this->assertSame(['incident', 'medium', '2026-03-05 08:00:00'], [$incident['type'], $incident['priority'], $incident['resolved']]);
+        $this->assertSame(['incident', 'medium', '2026-03-05 08:00:00', '2026-03-05 08:00:00'], [$incident['type'], $incident['priority'], $incident['resolved'], $incident['closed']]);
 
         foreach ($this->queries as $query) {
             $this->assertSame('core/get', $query['operation'], 'Lecture seule.');

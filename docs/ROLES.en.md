@@ -5,8 +5,8 @@
 Each guide is a few steps: what the person does, where they click and what they get. Paths are
 those of the English interface. The plugin has a single menu entry, **Setup > Configuration GLPI
 Auto**, which opens the wizard; its other screens are tabs at the top of the page: **Profiles and
-Blueprints**, **Configuration audit**, **History**, **Address plan** and **Import tickets** (Jira
-or CSV). The plugin settings (check thresholds, periodic report, end of support) are on its
+Blueprints**, **Configuration audit**, **History**, **Address plan** and **Import tickets** (Jira,
+iTop or CSV). The plugin settings (check thresholds, periodic report, end of support) are on its
 configuration page: **Setup > Plugins**, "Configuration GLPI Auto" row, **Configure** icon. For the steps in detail, with
 screenshots, see the [tutorial](TUTORIAL.md#-english); for the ITIL reasoning behind each step,
 the [ITIL guide](ITIL_GUIDE.md) (in French).
@@ -108,7 +108,8 @@ email.
    Receivers**) **created disabled** until **Enable collection now** is ticked.
 7. After the wizard, come back to step 19: each saved receiver has a **Test the connection** button
    (GLPI counts the messages without collecting them).
-8. **Bring over the history** of another tool: **Import from Jira** (CSV export or API) or **Import
+8. **Bring over the history** of another tool: **Import from Jira** (CSV export or API), **Import
+   from iTop** (API) or **Import
    tickets (CSV)**, **Import tickets** tab of **Setup > Configuration GLPI Auto**. Each import shows a dry-run preview
    before writing, and re-importing creates no duplicates.
 

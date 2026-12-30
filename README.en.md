@@ -113,10 +113,13 @@ All other screenshots (all 20 steps in detail) are in the [tutorial](docs/TUTORI
 - Ticket import from Jira, from a CSV export or directly through the REST API (Jira Cloud or Data
   Center, token never stored): dry-run preview of status and type mappings, comments as
   follow-ups, original dates, re-import without duplicates, no notification sent
+- Ticket import from iTop through its REST/JSON API, read only (account or token never stored):
+  organizations suggested as entities, public and private logs as followups, solution and original
+  dates, optional servers, PCs and software, re-import without duplicates
 - Generic ticket import from a CSV file (another helpdesk tool, a spreadsheet): column mapping
   suggested from the headers and savable as a template (JSON export/import), dry-run preview with
   status, type, priority and category mappings, comments and attachments, re-import without
-  duplicates by original identifier
+  duplicates by original identifier; ready-made osTicket template
 - Hardening score as a %, history and comparison of two audits, end of support of hardware and
   systems, active sessions and re-authentication, instance exposure (HTTPS, cookies, files/ and
   config/ folders, debug mode), API access (clients, tokens, OAuth), health of automatic actions and of the notification queue,
@@ -228,7 +231,7 @@ Plugins > Configuration GLPI Auto** sums it up: content, location, existing file
 integrity check, commands.
 
 **What is saved**: every table of the plugin (structure and rows: wizard settings, Blueprints,
-history and checkpoints, CSV import profiles, mapping of tickets imported from Jira, audit history,
+history and checkpoints, CSV import profiles, mapping of imported tickets (Jira, iTop, CSV), audit history,
 login attempts and blocks, antivirus log...), its settings stored in the GLPI configuration
 (antivirus, arrivals and departures, security categories, notification colour) and its rights in
 each profile. The objects the wizard creates in GLPI (entities, locations, categories, SLAs,

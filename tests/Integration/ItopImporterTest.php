@@ -101,7 +101,7 @@ final class ItopImporterTest extends TestCase
                     ['date' => '2026-03-02 11:00:00', 'author' => 'Personne partie', 'author_email' => '', 'body' => 'Note interne', 'private' => true],
                 ],
             ]),
-            $this->issue(2, ['type' => 'incident', 'status' => 'rejected']),
+            $this->issue(2, ['type' => 'incident', 'status' => 'rejected', 'resolved' => '2026-03-04 08:00:00', 'closed' => '2026-03-08 10:00:00']),
         ];
         $importer = new ItopImporter(self::BASE_URL);
         $preview = $importer->preview($issues, 0);
@@ -125,6 +125,10 @@ final class ItopImporterTest extends TestCase
         $this->assertCount(1, $solutions);
         $this->assertStringContainsString('Droits rétablis.', $solutions[0]['content']);
         $this->assertStringNotContainsString('<A>', $solutions[0]['content']);
+
+        $rejected = new Ticket();
+        $this->assertTrue($rejected->getFromDB($importer->findTicket($this->prefix . '-2')));
+        $this->assertSame(['2026-03-04 08:00:00', '2026-03-08 10:00:00'], [$rejected->fields['solvedate'], $rejected->fields['closedate']]);
 
         $again = (new ItopImporter(self::BASE_URL))->import($issues, $statuses, [], 0);
         $this->assertSame([0, 2], [$again['created'], $again['updated']]);

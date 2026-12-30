@@ -22,6 +22,7 @@ use GlpiPlugin\Configurationglpiauto\Import\CsvColumns;
 use GlpiPlugin\Configurationglpiauto\Import\CsvImportProfile;
 use GlpiPlugin\Configurationglpiauto\Import\CsvReader;
 use GlpiPlugin\Configurationglpiauto\Import\CsvTicketImporter;
+use GlpiPlugin\Configurationglpiauto\Import\OsTicketPreset;
 use GlpiPlugin\Configurationglpiauto\Import\TicketImporter;
 use GlpiPlugin\Configurationglpiauto\Import\TicketMapping;
 use GlpiPlugin\Configurationglpiauto\Jira\JiraCsvParser;
@@ -202,6 +203,28 @@ final class CsvTicketImporterTest extends TestCase
         // Troisième passage identique : rien n'est ajouté, même le commentaire sans date.
         (new CsvTicketImporter($this->source))->import($again['issues'], $preview['statuses'], $preview['types'], 0);
         $this->assertCount(2, (new ITILFollowup())->find(['itemtype' => Ticket::class, 'items_id' => $first->getID()]));
+    }
+
+    /** Issue #617 : export d'osTicket et second fichier où « ID » est le numéro du message. */
+    public function testOsTicketCommentsFollowTheTicketNumberAndLostLinesAreCounted(): void
+    {
+        $p = $this->prefix;
+        $csv = "Ticket Number,Date Created,Subject,Priority,Current Status,Thread Count\n"
+            . "$p-1,2026-11-03 09:15:00,'=Titre,Emergency,Resolved,3\n$p-2,2026-11-05 08:00:00,Autre,Low,Open,1\n";
+        CsvTicketImporter::storePending($csv, 0, ['source_name' => $this->source, 'preset' => OsTicketPreset::KEY]);
+        CsvTicketImporter::updatePending(['mapping' => OsTicketPreset::suggest((array) (CsvTicketImporter::pendingTable()['header'] ?? []))]);
+        $issues = CsvTicketImporter::loadPending()['issues'] ?? [];
+        $this->assertSame(['provided' => false, 'file' => false, 'matched' => 0, 'unmatched' => 0, 'examples' => []], CsvTicketImporter::historySummary($issues));
+
+        CsvTicketImporter::storeComments("ID,Ticket Number,Body\n71,$p-1,Prêt\n72,$p-1,Envoyé\n73,$p-9,Perdu\n");
+        $issues = CsvTicketImporter::loadPending()['issues'] ?? [];
+        $this->assertSame(['provided' => true, 'file' => true, 'matched' => 2, 'unmatched' => 1, 'examples' => ["$p-9"]], CsvTicketImporter::historySummary($issues));
+        $importer = new CsvTicketImporter($this->source);
+        $this->assertSame(2, $importer->import($issues, [], [], 0)['created']);
+        $ticket = new Ticket();
+        $this->assertTrue($ticket->getFromDB($importer->findTicket("$p-1")));
+        $this->assertSame('=Titre', $ticket->fields['name']);
+        $this->assertCount(2, (new ITILFollowup())->find(['itemtype' => Ticket::class, 'items_id' => $ticket->getID()]));
     }
 
     public function testSameIdentifierInAnotherSourceOrInJiraIsAnotherTicket(): void

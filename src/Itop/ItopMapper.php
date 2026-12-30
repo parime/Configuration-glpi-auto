@@ -134,6 +134,7 @@ final class ItopMapper
             'assignee_email' => $emails['ids'][(int) $get('agent_id')] ?? '',
             'created'        => CsvReader::parseDate($get('start_date')),
             'resolved'       => CsvReader::parseDate($get('resolution_date')) ?? CsvReader::parseDate($get('close_date')),
+            'closed'         => CsvReader::parseDate($get('close_date')),
             'solution'       => self::htmlToText($get('solution')),
             'labels'         => [],
             'comments'       => $comments,

@@ -1329,7 +1329,8 @@ abstract class TicketImporter
             $fields['solvedate'] = $closingDate;
         }
         if ($status === CommonITILObject::CLOSED) {
-            $fields['closedate'] = $closingDate;
+            // Issue #617 : date de clôture propre, quand la source la distingue de la résolution.
+            $fields['closedate'] = $issue['closed'] ?? $closingDate;
         }
         $DB->update(Ticket::getTable(), $fields, ['id' => $ticketsId]);
     }
