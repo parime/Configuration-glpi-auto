@@ -67,8 +67,8 @@ final class UnusedConfigurationTest extends TestCase
         $DB->beginTransaction();
         Session::changeActiveEntities('all');
         // Rien de déjà présent ne doit empêcher de conclure ; un vieux ticket prouve l'historique.
-        $DB->update('glpi_entities', ['autopurge_delay' => Entity::CONFIG_NEVER], [1]);
-        $DB->update('glpi_rules', ['is_active' => 0, 'date_mod' => date('Y-m-d H:i:s')], [1]);
+        $DB->update('glpi_entities', ['autopurge_delay' => Entity::CONFIG_NEVER], ['id' => ['>=', 0]]);
+        $DB->update('glpi_rules', ['is_active' => 0, 'date_mod' => date('Y-m-d H:i:s')], ['id' => ['>=', 0]]);
         $this->ticket([], self::OLD);
         $this->settings(12);
     }
@@ -216,7 +216,7 @@ final class UnusedConfigurationTest extends TestCase
         $DB->update('glpi_entities', ['autopurge_delay' => Entity::CONFIG_NEVER], ['id' => 0]);
 
         // Historique plus court que la période.
-        $DB->update('glpi_tickets', ['date_creation' => date('Y-m-d H:i:s')], [1]);
+        $DB->update('glpi_tickets', ['date_creation' => date('Y-m-d H:i:s')], ['id' => ['>=', 0]]);
         UnusedConfiguration::reset();
         $this->assertSame('doubtful', $this->state('unused_categories', $category));
         $this->assertSame('info', $this->row('unused_categories')['status']);
