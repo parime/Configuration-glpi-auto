@@ -142,6 +142,22 @@ final class HelpDeskImporterTest extends TestCase
         $this->assertCount(count($followups), (new ITILFollowup())->find(['itemtype' => Ticket::class, 'items_id' => $ticketsId]));
     }
 
+    /** GLPI a un compte interne nommé « Support » : une réponse signée ainsi ne lui est pas attribuée. */
+    public function testASenderNamedSupportIsNotTheInternalAccount(): void
+    {
+        $importer = new ZnunyImporter($this->address);
+        $comment = ['date' => '2026-02-10 10:00:00', 'author' => 'Support', 'author_email' => 'support@example.test', 'body' => 'Bonjour', 'private' => false];
+        $importer->import([[
+            'key' => '1', 'summary' => 'Demande', 'description' => 'Texte', 'type' => '', 'status' => 'open', 'priority' => '', 'project' => '',
+            'category' => '', 'group' => '', 'reporter' => '', 'reporter_email' => '', 'assignee' => '', 'assignee_email' => '',
+            'created' => '2026-02-10 09:00:00', 'resolved' => null, 'solution' => '', 'labels' => [], 'comments' => [$comment],
+        ]], ['open' => TicketMapping::STATUS_ASSIGNED], [], 0);
+        $followups = array_values((new ITILFollowup())->find(['itemtype' => Ticket::class, 'items_id' => $importer->findTicket('1')]));
+        $this->assertCount(1, $followups);
+        $this->assertSame(0, (int) $followups[0]['users_id']);
+        $this->assertStringContainsString('Support', $followups[0]['content']);
+    }
+
     public function testAReadingResumesAfterAPauseAndAnError(): void
     {
         $form = $this->form();

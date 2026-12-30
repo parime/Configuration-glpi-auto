@@ -35,6 +35,9 @@ final class FakeHelpDesk
     /** @var array<string, string> en-têtes ajoutés aux réponses normales */
     public array $headers = [];
 
+    /** @var list<int> tickets de Znuny supprimés après la recherche */
+    public array $removed = [];
+
     /** @param int $tickets nombre de tickets de chaque outil */
     public function __construct(private readonly int $tickets = 3, private readonly string $secret = 'cle-fictive')
     {
@@ -197,6 +200,9 @@ final class FakeHelpDesk
             return self::response(200, $this->tickets === 0 ? [] : ['TicketID' => array_map(strval(...), range(1, min($this->tickets, (int) $json['Limit'])))]);
         }
         $tickets = [];
+        if (array_intersect((array) $json['TicketID'], $this->removed) !== []) {
+            return $error('AccessDenied');
+        }
         foreach ((array) $json['TicketID'] as $id) {
             $id = (int) $id;
             $article = static fn (int $n, string $from, string $sender, string $body, int $visible, string $mime = 'text/plain'): array => [

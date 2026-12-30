@@ -21,6 +21,7 @@ namespace GlpiPlugin\Configurationglpiauto\Itop;
 
 use GlpiPlugin\Configurationglpiauto\Import\GenericSource;
 use GlpiPlugin\Configurationglpiauto\Import\OrganizationEntities;
+use GlpiPlugin\Configurationglpiauto\Import\OrganizationSource;
 use GlpiPlugin\Configurationglpiauto\Import\TicketImporter;
 
 /**
@@ -28,7 +29,7 @@ use GlpiPlugin\Configurationglpiauto\Import\TicketImporter;
  * moteur (aperçu, lots, journal, réimport sans doublon) est commun à tous les imports de tickets ;
  * seules les organisations, proposées en entités, sont propres à iTop.
  */
-final class ItopImporter extends TicketImporter
+final class ItopImporter extends TicketImporter implements OrganizationSource
 {
     use GenericSource;
     use OrganizationEntities;

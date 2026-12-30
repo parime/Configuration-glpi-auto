@@ -462,6 +462,29 @@ Au-delà de 5 000 tickets, importez période par période avec les dates d'ouver
 les liens entre tickets et matériel ne sont pas repris. Si iTop est sur un réseau privé et que GLPI 12
 refuse l'appel, le message affiché indique le réglage à demander à l'administrateur du serveur.
 
+**Reprendre les tickets de Zendesk, Freshdesk, Znuny ou OTRS 6** : onglet « Importer des tickets », puis
+« Depuis Zendesk, Freshdesk ou Znuny ». Choisissez l'outil, donnez son adresse et un accès en lecture.
+Gardez la page ouverte pendant la lecture : elle avance par étapes de quelques secondes et attend quand
+l'outil limite le débit. Si elle s'interrompt, rouvrez la page et saisissez de nouveau l'accès : elle
+reprend où elle s'était arrêtée. Vérifiez ensuite l'aperçu, puis lancez l'import. Rien n'est écrit dans
+l'outil d'origine et l'accès n'est jamais enregistré. Les notes internes deviennent des suivis privés ; un
+premier message interne devient lui aussi un suivi privé, jamais la description du ticket.
+
+- Zendesk : il faut l'accès d'un administrateur, par un jeton OAuth (portée « read ») ou un jeton d'API
+  avec l'adresse e-mail du compte. Comptez jusqu'à une requête par ticket pour lire les conversations :
+  plusieurs milliers de tickets demandent du temps, selon la limite de votre offre.
+- Freshdesk : il faut la clé d'API d'un compte qui voit tous les tickets. Les tickets archivés (clos et
+  sans activité depuis 120 jours) ne sont pas dans la liste de l'API : reprenez-les par l'import CSV.
+- Znuny (ou OTRS 6) : téléchargez le service web `GLPI-Import.yml` depuis la page. Dans Znuny, ouvrez Admin >
+  Web Services > Add Web Service > Import web service et choisissez ce fichier sans le renommer. Il n'offre
+  que deux opérations, chercher et lire des tickets. Créez un agent qui a seulement le droit « ro » sur les
+  files à reprendre. L'adresse se termine par le dossier de Znuny, par exemple
+  `https://support.example.test/znuny`. Une fois l'import fini, désactivez le service web et l'agent.
+
+Les pièces jointes ne sont pas reprises (l'aperçu en donne le nombre pour Zendesk et Freshdesk). Ces outils n'ont pas de texte de
+solution : la date de résolution est gardée, la réponse finale reste dans les suivis. Au-delà de 5 000
+tickets, importez période par période avec les dates d'ouverture.
+
 **Reprendre les tickets d'osTicket** : dans osTicket, ouvrez une file de tickets, puis « Export ». Dans
 l'onglet « Importer des tickets », « Depuis un fichier CSV », choisissez le modèle « osTicket » : les colonnes
 sont reconnues. Cet export ne contient pas les réponses ; l'aperçu le rappelle. Pour les reprendre, ajoutez un
@@ -913,6 +936,28 @@ tick "Create". The iTop private log becomes private followups. Beyond 5,000 tick
 period with the opening dates. Attachments and links between tickets and assets are not imported. If iTop is
 on a private network and GLPI 12 refuses the call, the message shown gives the setting to ask the server
 administrator for.
+
+**Bringing over Zendesk, Freshdesk, Znuny or OTRS 6 tickets**: "Import tickets" tab, then "From Zendesk,
+Freshdesk or Znuny". Choose the tool, give its address and a read access. Keep the page open during the
+reading: it moves on in steps of a few seconds and waits when the tool limits the rate. If it stops, open the
+page again and enter the access again: it resumes where it stopped. Then check the preview and start the
+import. Nothing is written in the original tool and the access is never stored. Internal notes become private
+followups; an internal first message also becomes a private followup, never the ticket description.
+
+- Zendesk: an administrator access is required, with an OAuth token ("read" scope) or an API token and the
+  account email address. Reading conversations takes up to one request per ticket: several thousand tickets
+  take time, depending on the limit of your plan.
+- Freshdesk: the API key of an account that sees all tickets is required. Archived tickets (closed and
+  inactive for 120 days) are not in the API list: bring them over with the CSV import.
+- Znuny (or OTRS 6): download the `GLPI-Import.yml` web service from the page. In Znuny, open Admin > Web
+  Services > Add Web Service > Import web service and choose this file without renaming it. It offers only two
+  operations, searching and reading tickets. Create an agent that only has the "ro" permission on the queues
+  to import. The address ends with the Znuny folder, for example `https://support.example.test/znuny`. Once
+  the import is done, disable the web service and the agent.
+
+Attachments are not imported (the preview gives their number for Zendesk and Freshdesk). These tools have no solution text: the
+resolution date is kept, the final answer stays in the followups. Beyond 5,000 tickets, import period by
+period with the opening dates.
 
 **Bringing over osTicket tickets**: in osTicket, open a ticket queue, then "Export". In the "Import tickets"
 tab, "From a CSV file", choose the "osTicket" template: the columns are recognised. This export does not

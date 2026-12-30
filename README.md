@@ -118,6 +118,9 @@ Toutes les autres captures d'écran (les 20 étapes en détail) sont dans le [tu
 - Import de tickets depuis iTop par son API REST/JSON, en lecture seule (compte ou jeton jamais
   enregistre) : organisations proposees en entites, journaux public et prive en suivis, solution et
   dates d'origine, serveurs, PC et logiciels en option, reimport sans doublon
+- Import de tickets depuis Zendesk, Freshdesk et Znuny (ou OTRS 6) par leur API, en lecture seule (acces
+  jamais enregistre) : conversations en suivis, notes internes en suivis prives, dates d'origine, limites
+  de debit respectees, lecture reprise apres une coupure, reimport sans doublon
 - Import generique de tickets depuis un fichier CSV (autre outil d'assistance, tableur) :
   correspondance des colonnes proposee d'apres les en-tetes et enregistrable comme modele
   (export/import JSON), apercu a blanc avec correspondance des statuts, types, priorites et
@@ -240,7 +243,7 @@ d'intégrité, commandes.
 
 **Ce qui est sauvegardé** : toutes les tables du plugin (structure et lignes : réglages de
 l'assistant, Blueprints, historique et points de sauvegarde, profils d'import CSV, correspondance
-des tickets importés (Jira, iTop, CSV), historique des audits, essais et blocages de connexion, journal
+des tickets importés (Jira, iTop, Zendesk, Freshdesk, Znuny, CSV), historique des audits, essais et blocages de connexion, journal
 antivirus...), ses réglages rangés dans la configuration de GLPI (antivirus, arrivées et départs,
 catégories de sécurité, couleur des notifications) et ses droits dans chaque profil. Les objets que
 l'assistant crée dans GLPI (entités, lieux, catégories, SLA, gabarits, formulaires...) sont des

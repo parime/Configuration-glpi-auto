@@ -121,6 +121,9 @@ final class TicketImportPage
     public function startWithOrganizations(array $parsed, array $organizations, array $posted, ?callable $between = null): never
     {
         $importer = $this->importer;
+        if (!is_subclass_of($importer, OrganizationSource::class)) {
+            throw new \LogicException($importer . ' : import sans organisations.');
+        }
         $entitiesId = $importer::pendingEntity();
         $choice = static fn (string $name): array => (array) ($posted[$name] ?? []);
         $entities = $importer::entityMap($organizations, $choice('project_entity'), $choice('project_create'), $entitiesId);

@@ -16,7 +16,7 @@
 {# Issue #575, étape 1 : outil, adresse, identifiants, dates et entité. La lecture avance par tranches
    (ajax/helpdesk_read.php) : les identifiants restent dans ce formulaire, le serveur ne les garde pas. #}
 <div class="btn-group mb-3" role="group" aria-label="{{ __('Outil d\'origine', 'configurationglpiauto') }}">
-   {% for item in tools %}<a href="{{ item.url }}" class="btn {{ item.active ? 'btn-primary' : 'btn-outline-primary' }}"{{ item.active ? ' aria-current="true"' }}>{{ item.name }}</a>{% endfor %}
+   {% for item in tools %}<a href="{{ item.url }}" class="btn {{ item.active ? 'btn-primary' : 'btn-outline-secondary' }}"{{ item.active ? ' aria-current="true"' }}>{{ item.name }}</a>{% endfor %}
 </div>
 <p>{{ __('Lecture seule. Les identifiants servent uniquement à cette lecture : ils ne sont jamais enregistrés. Aucune notification n\'est envoyée. Les notes internes deviennent des suivis privés. Les pièces jointes ne sont pas reprises.', 'configurationglpiauto') }}</p>
 {% if tool == 'zendesk' %}

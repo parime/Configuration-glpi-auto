@@ -205,6 +205,16 @@ final class HelpDeskReadingTest extends TestCase
         $this->assertSame([], $this->readAll(new ZnunyReader(), new FakeHelpDesk(0, self::SECRET))['issues']);
     }
 
+    public function testZnunySkipsOnlyTheTicketRemovedDuringTheReading(): void
+    {
+        $server = new FakeHelpDesk(45, self::SECRET);
+        $server->removed = [22];
+        $read = $this->readAll(new ZnunyReader(), $server);
+        $this->assertCount(44, $read['issues']);
+        $this->assertSame([['line' => 0, 'message' => 'ticket_removed', 'detail' => '22']], $read['errors']);
+        $this->assertCount(24, $server->requests, 'Une recherche, trois groupes dont un refusé, puis vingt tickets un par un.');
+    }
+
     public function testWaitsAsLongAsTheVendorAsks(): void
     {
         $reader = new ZendeskReader();

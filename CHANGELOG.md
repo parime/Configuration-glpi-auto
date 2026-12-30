@@ -11,6 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Import direct depuis Zendesk, Freshdesk et Znuny** (#575). Tickets, conversations, notes internes et
+  dates sont lus par l'API de l'outil, en lecture seule, avec un accès jamais enregistré. La lecture avance
+  par étapes, respecte les limites de débit et reprend après une coupure. L'aperçu à blanc propose les
+  entités et les correspondances ; les notes internes deviennent des suivis privés. Un service web en
+  lecture seule est fourni pour Znuny et OTRS 6. Un réimport ne crée pas de doublon et aucune notification
+  n'est envoyée. Les pièces jointes ne sont pas reprises.
 - **Import direct depuis iTop** (#617). Demandes et incidents sont lus par l'API REST/JSON d'iTop, en
   lecture seule, avec un compte ou un jeton jamais enregistré. L'aperçu à blanc propose les organisations
   en entités et les correspondances ; le journal public devient des suivis, le journal privé des suivis

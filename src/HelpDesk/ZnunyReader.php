@@ -79,6 +79,11 @@ final class ZnunyReader extends HelpDeskReader
         return 'search';
     }
 
+    public function begin(array $dates): array
+    {
+        return ['alone' => 0] + parent::begin($dates);
+    }
+
     public function step(array &$state, HelpDeskApi $api): void
     {
         match ($state['phase']) {
@@ -110,14 +115,30 @@ final class ZnunyReader extends HelpDeskReader
     }
 
     /**
-     * Tickets avec leur conversation, plusieurs par requête.
+     * Tickets avec leur conversation, plusieurs par requête. Un seul ticket devenu illisible (supprimé ou
+     * déplacé pendant la lecture) fait refuser toute la requête : ses voisins sont alors lus un par un.
      *
      * @param array<string, mixed> $state
      */
     private function tickets(array &$state, HelpDeskApi $api): void
     {
-        $ids = array_slice($state['queue'], 0, self::TICKETS_PER_REQUEST);
-        $answer = $this->call($api, 'TicketGet', ['TicketID' => $ids, 'AllArticles' => 1, 'Extended' => 1]);
+        $size = $state['alone'] > 0 ? 1 : self::TICKETS_PER_REQUEST;
+        $ids = array_slice($state['queue'], 0, $size);
+        try {
+            $answer = $this->call($api, 'TicketGet', ['TicketID' => $ids, 'AllArticles' => 1, 'Extended' => 1]);
+        } catch (HelpDeskError $e) {
+            if ($e->detail !== 'TicketGet.AccessDenied') {
+                throw $e;
+            }
+            if (count($ids) > 1) {
+                $state['alone'] = count($ids);
+
+                return;
+            }
+            $state['notes'][] = self::note('ticket_removed', (string) $ids[0]);
+            $answer = ['Ticket' => []];
+        }
+        $state['alone'] = max(0, $state['alone'] - 1);
         if (!is_array($answer['Ticket'] ?? null)) {
             throw new HelpDeskError('api_unexpected');
         }
@@ -125,7 +146,7 @@ final class ZnunyReader extends HelpDeskReader
         foreach (self::rows($answer['Ticket']) as $ticket) {
             $room = $room && self::keep($state, (int) self::text($ticket, 'TicketID'), self::issue($state, $ticket));
         }
-        $state['queue'] = $room ? array_slice($state['queue'], self::TICKETS_PER_REQUEST) : [];
+        $state['queue'] = $room ? array_slice($state['queue'], $size) : [];
         if ($state['queue'] === []) {
             $state['phase'] = 'done';
         }

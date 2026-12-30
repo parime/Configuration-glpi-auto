@@ -116,6 +116,9 @@ All other screenshots (all 20 steps in detail) are in the [tutorial](docs/TUTORI
 - Ticket import from iTop through its REST/JSON API, read only (account or token never stored):
   organizations suggested as entities, public and private logs as followups, solution and original
   dates, optional servers, PCs and software, re-import without duplicates
+- Ticket import from Zendesk, Freshdesk and Znuny (or OTRS 6) through their API, read only (access never
+  stored): conversations as followups, internal notes as private followups, original dates, rate limits
+  respected, reading resumed after an interruption, re-import without duplicates
 - Generic ticket import from a CSV file (another helpdesk tool, a spreadsheet): column mapping
   suggested from the headers and savable as a template (JSON export/import), dry-run preview with
   status, type, priority and category mappings, comments and attachments, re-import without
@@ -233,7 +236,7 @@ Plugins > Configuration GLPI Auto** sums it up: content, location, existing file
 integrity check, commands.
 
 **What is saved**: every table of the plugin (structure and rows: wizard settings, Blueprints,
-history and checkpoints, CSV import profiles, mapping of imported tickets (Jira, iTop, CSV), audit history,
+history and checkpoints, CSV import profiles, mapping of imported tickets (Jira, iTop, Zendesk, Freshdesk, Znuny, CSV), audit history,
 login attempts and blocks, antivirus log...), its settings stored in the GLPI configuration
 (antivirus, arrivals and departures, security categories, notification colour) and its rights in
 each profile. The objects the wizard creates in GLPI (entities, locations, categories, SLAs,

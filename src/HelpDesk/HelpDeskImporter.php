@@ -21,6 +21,7 @@ namespace GlpiPlugin\Configurationglpiauto\HelpDesk;
 
 use GlpiPlugin\Configurationglpiauto\Import\GenericSource;
 use GlpiPlugin\Configurationglpiauto\Import\OrganizationEntities;
+use GlpiPlugin\Configurationglpiauto\Import\OrganizationSource;
 use GlpiPlugin\Configurationglpiauto\Import\TicketImporter;
 use GlpiPlugin\Configurationglpiauto\Itop\ItopQuery;
 use GlpiPlugin\Configurationglpiauto\Jira\JiraApiMapper;
@@ -31,7 +32,7 @@ use GlpiPlugin\Configurationglpiauto\Jira\JiraApiMapper;
  * en plusieurs appels de la page. Le fichier de l'import en attente contient d'abord la lecture en cours
  * (`reading`), puis les tickets : loadPending() n'en rend donc aucun avant la fin de la lecture.
  */
-abstract class HelpDeskImporter extends TicketImporter
+abstract class HelpDeskImporter extends TicketImporter implements OrganizationSource
 {
     use GenericSource;
     use OrganizationEntities;
@@ -164,10 +165,10 @@ abstract class HelpDeskImporter extends TicketImporter
         $api = new HelpDeskApi((string) static::pending()['base_url'], $credentials['headers'], $credentials['body'], $transport);
         $progress = HelpDeskReading::advance(static::reader(), $api, $state);
         $done = $progress['state']['phase'] === 'done';
-        $content = $done ? static::reader()->finish($progress['state']) : ['reading' => $progress['state']];
+        $read = $done ? static::reader()->finish($progress['state']) : null;
         ftruncate($handle, 0);
         rewind($handle);
-        fwrite($handle, (string) json_encode($content, JSON_INVALID_UTF8_SUBSTITUTE));
+        fwrite($handle, (string) json_encode($read ?? ['reading' => $progress['state']], JSON_INVALID_UTF8_SUBSTITUTE));
         fclose($handle);
 
         return [
@@ -175,7 +176,7 @@ abstract class HelpDeskImporter extends TicketImporter
             'wait'    => $progress['wait'],
             'error'   => $progress['error'],
             'reading' => $done ? null : $progress['state'],
-            'empty'   => $done && ($content['issues'] ?? []) === [],
+            'empty'   => $read !== null && $read['issues'] === [],
         ];
     }
 }
