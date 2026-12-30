@@ -10808,3 +10808,332 @@ msgstr "On the form of the automatic action \"queuednotificationclean\", keep e-
 
 msgid "Contrôle de la santé de GLPI enregistré."
 msgstr "GLPI health control saved."
+
+msgid "État de la base de données"
+msgstr "State of the database"
+
+msgid "Conservation des journaux et taille de la base"
+msgstr "Log retention and database size"
+
+msgid "Base de données"
+msgstr "Database"
+
+msgid "Version du serveur acceptée par GLPI"
+msgstr "Server version accepted by GLPI"
+
+msgid "Serveur de base de données encore maintenu"
+msgstr "Database server still maintained"
+
+msgid "Moteur de stockage InnoDB"
+msgstr "InnoDB storage engine"
+
+msgid "Format de ligne « Dynamic »"
+msgstr "\"Dynamic\" row format"
+
+msgid "Dates au format « timestamp » (fuseaux horaires)"
+msgstr "Dates stored as \"timestamp\" (time zones)"
+
+msgid "Jeu de caractères « utf8mb4 »"
+msgstr "\"utf8mb4\" character set"
+
+msgid "Clés en entiers non signés"
+msgstr "Keys stored as unsigned integers"
+
+msgid "Clé primaire sur chaque table"
+msgstr "Primary key on every table"
+
+msgid "Compteurs d'identifiants loin de leur limite"
+msgstr "Identifier counters far from their limit"
+
+msgid "Traces conservées assez longtemps"
+msgstr "Records kept long enough"
+
+msgid "Traces conservées moins que le maximum"
+msgstr "Records kept no longer than the maximum"
+
+msgid "Purges automatiques en marche"
+msgstr "Automatic purges running"
+
+msgid "Tables de journaux maîtrisées"
+msgstr "Log tables under control"
+
+msgid "Taille de la base"
+msgstr "Database size"
+
+msgid "Le serveur n'a pas donné cette information à GLPI."
+msgstr "The server did not give this information to GLPI."
+
+msgid "Demandez à la personne qui gère le serveur si le compte SQL de GLPI peut lire « information_schema » pour toutes les tables de sa base."
+msgstr "Ask the person who manages the server whether GLPI's SQL account can read \"information_schema\" for all the tables of its database."
+
+msgid "Journal des événements"
+msgstr "Event log"
+
+msgid "Historique des connexions"
+msgstr "Login history"
+
+msgid "tout est effacé"
+msgstr "everything is deleted"
+
+#, php-format
+msgid "%d mois"
+msgid_plural "%d mois"
+msgstr[0] "%d month"
+msgstr[1] "%d months"
+
+#, php-format
+msgid "%d jour"
+msgid_plural "%d jours"
+msgstr[0] "%d day"
+msgstr[1] "%d days"
+
+#, php-format
+msgid "%1$s (%2$s)"
+msgstr "%1$s (%2$s)"
+
+msgid "Durée de l'historique des connexions"
+msgstr "Login history duration"
+
+msgid "Durées de l'historique"
+msgstr "History durations"
+
+#, php-format
+msgid "%d durée de conservation est trop courte"
+msgid_plural "%d durées de conservation sont trop courtes"
+msgstr[0] "%d retention period is too short"
+msgstr[1] "%d retention periods are too short"
+
+#, php-format
+msgid "Trop court : %s."
+msgstr "Too short: %s."
+
+#, php-format
+msgid "Minimum conseillé : %1$d mois pour les traces de sécurité, %2$d mois pour les autres. Une trace effacée manque le jour d'une enquête ou d'un contrôle (ISO 27001 A.8.15, NIS2)."
+msgstr "Recommended minimum: %1$d months for security records, %2$d months for the others. A deleted record is missing on the day of an investigation or an inspection (ISO 27001 A.8.15, NIS2)."
+
+msgid "Allongez ces durées dans GLPI, ou changez le minimum dans les réglages du plugin si vos règles internes demandent moins."
+msgstr "Extend these periods in GLPI, or change the minimum in the plugin settings if your internal rules require less."
+
+#, php-format
+msgid "%1$d durée de conservation dépasse %2$d mois"
+msgid_plural "%1$d durées de conservation dépassent %2$d mois"
+msgstr[0] "%1$d retention period exceeds %2$d months"
+msgstr[1] "%1$d retention periods exceed %2$d months"
+
+#, php-format
+msgid "Trop long : %s."
+msgstr "Too long: %s."
+
+msgid "Des traces gardées sans besoin font grossir la base et concernent des personnes."
+msgstr "Records kept without need make the database grow and relate to people."
+
+msgid "Réduisez ces durées dans GLPI, ou changez le maximum dans les réglages du plugin si une obligation vous demande de les garder."
+msgstr "Shorten these periods in GLPI, or change the maximum in the plugin settings if an obligation requires you to keep them."
+
+#, php-format
+msgid "%d purge automatique ne tourne pas"
+msgid_plural "%d purges automatiques ne tournent pas"
+msgstr[0] "%d automatic purge is not running"
+msgstr[1] "%d automatic purges are not running"
+
+msgid "Arrêtées, jamais lancées ou en retard : les durées réglées dans GLPI ne sont pas appliquées et les tables grossissent."
+msgstr "Stopped, never run or late: the periods set in GLPI are not applied and the tables grow."
+
+msgid "Ouvrez la fiche de l'action : vérifiez qu'elle est « Planifiée » et que le cron du serveur tourne. Le contrôle « Actions automatiques » donne la cause."
+msgstr "Open the action's form: check that it is \"Scheduled\" and that the server's cron is running. The \"Automatic actions\" check gives the cause."
+
+#, php-format
+msgid "%1$s (%2$s, environ %3$s lignes)"
+msgstr "%1$s (%2$s, about %3$s rows)"
+
+#, php-format
+msgid "Plus grosses tables : %s"
+msgstr "Largest tables: %s"
+
+#, php-format
+msgid "%1$d table de journaux dépasse %2$s sans purge complète"
+msgid_plural "%1$d tables de journaux dépassent %2$s sans purge complète"
+msgstr[0] "%1$d log table exceeds %2$s without a complete purge"
+msgstr[1] "%1$d log tables exceed %2$s without a complete purge"
+
+#, php-format
+msgid "Tables : %s."
+msgstr "Tables: %s."
+
+msgid "GLPI garde tout ou partie de leur contenu sans limite de durée : les sauvegardes s'allongent et GLPI ralentit."
+msgstr "GLPI keeps all or part of their content with no time limit: backups take longer and GLPI slows down."
+
+msgid "Choisissez une durée de conservation dans GLPI et vérifiez que la purge automatique est activée. La première purge peut être longue : sauvegardez la base et prévoyez-la hors des heures de travail."
+msgstr "Choose a retention period in GLPI and check that the automatic purge is enabled. The first purge can take a long time: back up the database and plan it outside working hours."
+
+#, php-format
+msgid "%1$s, %2$d tables"
+msgstr "%1$s, %2$d tables"
+
+msgid "L'évolution sera affichée à partir du prochain audit, un autre jour."
+msgstr "The trend will be shown from the next audit, on another day."
+
+#, php-format
+msgid "%1$s depuis l'audit du %2$s."
+msgstr "%1$s since the audit of %2$s."
+
+#, php-format
+msgid "%1$s, %2$s %%"
+msgstr "%1$s, %2$s %%"
+
+#, php-format
+msgid "%s est trop ancien pour cette version de GLPI"
+msgstr "%s is too old for this version of GLPI"
+
+msgid "GLPI contrôle la version du serveur de base de données avant une mise à jour et s'arrête si elle est trop ancienne."
+msgstr "GLPI checks the database server version before an update and stops if it is too old."
+
+msgid "Sauvegardez la base, puis faites mettre à jour le serveur de base de données avant la prochaine mise à jour de GLPI."
+msgstr "Back up the database, then have the database server updated before the next GLPI update."
+
+msgid "Dates de fin de support"
+msgstr "End-of-support dates"
+
+#, php-format
+msgid "Date de fin de support inconnue pour %s."
+msgstr "Unknown end-of-support date for %s."
+
+msgid "Regardez la page officielle du serveur, ou activez le contrôle « Fin de support » du plugin puis téléchargez les dates. Une version à support long (LTS) convient mieux à GLPI."
+msgstr "Look at the server's official page, or enable the plugin's \"End of support\" check and then download the dates. A long-term support (LTS) version suits GLPI better."
+
+#, php-format
+msgid "%1$s, maintenu jusqu'au %2$s"
+msgstr "%1$s, maintained until %2$s"
+
+#, php-format
+msgid "%s n'est plus maintenu par son éditeur"
+msgstr "%s is no longer maintained by its publisher"
+
+#, php-format
+msgid "%s ne sera bientôt plus maintenu par son éditeur"
+msgstr "%s will soon no longer be maintained by its publisher"
+
+#, php-format
+msgid "Fin de support : %s."
+msgstr "End of support: %s."
+
+msgid "Après cette date, les failles de sécurité du serveur ne sont plus corrigées."
+msgstr "After this date, the server's security flaws are no longer fixed."
+
+msgid "Prévoyez le passage à une version à support long (LTS) acceptée par GLPI, après une sauvegarde. Si le serveur vient de votre système Linux ou de votre hébergeur, demandez-lui jusqu'à quand il le corrige : sa date peut être différente."
+msgstr "Plan the move to a long-term support (LTS) version accepted by GLPI, after a backup. If the server comes from your Linux system or your hosting provider, ask them how long they will fix it: their date may be different."
+
+#, php-format
+msgid "%d table utilise encore l'ancien moteur MyISAM"
+msgid_plural "%d tables utilisent encore l'ancien moteur MyISAM"
+msgstr[0] "%d table still uses the old MyISAM engine"
+msgstr[1] "%d tables still use the old MyISAM engine"
+
+msgid "Ce moteur supporte mal les coupures et bloque toute la table à chaque écriture. Les autres migrations l'attendent."
+msgstr "This engine copes badly with outages and locks the whole table on every write. The other migrations depend on it."
+
+#, php-format
+msgid "%d table garde un ancien format de ligne"
+msgid_plural "%d tables gardent un ancien format de ligne"
+msgstr[0] "%d table keeps an old row format"
+msgstr[1] "%d tables keep an old row format"
+
+msgid "Ce format empêche la migration vers « utf8mb4 »."
+msgstr "This format prevents the migration to \"utf8mb4\"."
+
+#, php-format
+msgid "%d table garde des dates sans fuseau horaire"
+msgid_plural "%d tables gardent des dates sans fuseau horaire"
+msgstr[0] "%d table keeps dates without a time zone"
+msgstr[1] "%d tables keep dates without a time zone"
+
+msgid "Les fuseaux horaires ne peuvent pas être activés dans GLPI tant qu'il en reste."
+msgstr "Time zones cannot be enabled in GLPI as long as any remain."
+
+#, php-format
+msgid "%d table n'est pas en « utf8mb4 »"
+msgid_plural "%d tables ne sont pas en « utf8mb4 »"
+msgstr[0] "%d table is not in \"utf8mb4\""
+msgstr[1] "%d tables are not in \"utf8mb4\""
+
+msgid "Certains caractères, comme les émojis des courriels, y sont perdus ou refusés."
+msgstr "Some characters, such as emojis in e-mails, are lost or refused there."
+
+#, php-format
+msgid "%d table garde des clés en entiers signés"
+msgid_plural "%d tables gardent des clés en entiers signés"
+msgstr[0] "%d table keeps keys as signed integers"
+msgstr[1] "%d tables keep keys as signed integers"
+
+msgid "GLPI attend des clés non signées : ces tables peuvent gêner une prochaine mise à jour."
+msgstr "GLPI expects unsigned keys: these tables may hinder a future update."
+
+#, php-format
+msgid "Sauvegardez la base, puis faites lancer sur le serveur, hors des heures de travail : « php bin/console %1$s ». La commande « php bin/console %2$s » fait toutes les migrations dans le bon ordre. Ce plugin n'en lance aucune."
+msgstr "Back up the database, then have this run on the server, outside working hours: \"php bin/console %1$s\". The command \"php bin/console %2$s\" does all the migrations in the right order. This plugin runs none of them."
+
+msgid "Documentation des migrations de GLPI"
+msgstr "GLPI migration documentation"
+
+#, php-format
+msgid "%d table(s) viennent de plugins : demandez d'abord à leur éditeur si elles acceptent ce changement."
+msgstr "%d table(s) come from plugins: first ask their publisher whether they accept this change."
+
+#, php-format
+msgid "%d table n'a pas de clé primaire"
+msgid_plural "%d tables n'ont pas de clé primaire"
+msgstr[0] "%d table has no primary key"
+msgstr[1] "%d tables have no primary key"
+
+msgid "Sans elle, la copie de la base vers un second serveur est lente ou refusée."
+msgstr "Without it, copying the database to a second server is slow or refused."
+
+msgid "Une table de GLPI sans clé primaire vient souvent d'une restauration incomplète : lancez « php bin/console database:check_schema_integrity » sur le serveur pour voir les différences."
+msgstr "A GLPI table without a primary key often comes from an incomplete restore: run \"php bin/console database:check_schema_integrity\" on the server to see the differences."
+
+#, php-format
+msgid "%1$s (%2$d %%)"
+msgstr "%1$s (%2$d %%)"
+
+#, php-format
+msgid "%1$d table a utilisé plus de %2$d %% de ses identifiants"
+msgid_plural "%1$d tables ont utilisé plus de %2$d %% de leurs identifiants"
+msgstr[0] "%1$d table has used more than %2$d %% of its identifiers"
+msgstr[1] "%1$d tables have used more than %2$d %% of their identifiers"
+
+msgid "À 100 %, GLPI ne pourra plus rien y ajouter."
+msgstr "At 100%, GLPI will no longer be able to add anything to it."
+
+msgid "Si la migration des clés en entiers non signés est en attente, faites-la d'abord : elle double la limite. Sinon, demandez conseil à la personne qui gère la base avant d'atteindre la limite."
+msgstr "If the migration of keys to unsigned integers is pending, do it first: it doubles the limit. Otherwise, ask the person who manages the database for advice before reaching the limit."
+
+msgid "Contrôle de la base de données enregistré."
+msgstr "Database check saved."
+
+msgid "Ce qui peut bloquer la prochaine mise à jour de GLPI, effacer des traces trop tôt ou faire grossir la base. L'audit regarde seulement : aucune migration ni purge n'est lancée, et les nombres de lignes sont des estimations du serveur."
+msgstr "What may block the next GLPI update, delete records too early or make the database grow. The audit only looks: no migration or purge is run, and the row counts are estimates from the server."
+
+msgid "Autres traces : garder au moins (mois)"
+msgstr "Other records: keep at least (months)"
+
+msgid "Base de données et conservation des journaux"
+msgstr "Database and log retention"
+
+msgid "Identifiants utilisés, au plus (%)"
+msgstr "Identifiers used, at most (%)"
+
+msgid "Mettre 0 pour ne pas faire un contrôle. Traces de sécurité : connexions, événements, création, modification et suppression, droits et groupes des utilisateurs. Une conservation illimitée n'est signalée que si la table dépasse la taille indiquée."
+msgstr "Set 0 to skip a check. Security records: logins, events, creation, change and deletion, user rights and groups. Unlimited retention is only reported if the table exceeds the size given."
+
+msgid "Table de journaux trop grosse à partir de (Mio)"
+msgstr "Log table too large from (MiB)"
+
+msgid "Toutes les traces : garder au plus (mois)"
+msgstr "All records: keep at most (months)"
+
+msgid "Traces de sécurité : garder au moins (mois)"
+msgstr "Security records: keep at least (months)"
+
+#, php-format
+msgid "Taille de la base : %s"
+msgstr "Database size: %s"

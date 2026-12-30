@@ -9,6 +9,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Audit : état de la base de données** (#607). Nouveau contrôle en lecture seule (poids
+  exploitation) et section « Base de données » dans la page d'audit : version du serveur acceptée par
+  GLPI, fin de support de MariaDB et MySQL (dates officielles de la MariaDB Foundation et d'Oracle ;
+  cache endoflife.date pour les séries courtes, si ce contrôle est activé), migrations structurelles
+  en attente avec la commande exacte à lancer (InnoDB, format de ligne, horodatages, utf8mb4, clés non
+  signées), tables sans clé primaire, compteurs d'identifiants proches de leur limite. Le plugin ne
+  lance aucune migration. « Télécharger les dates » inclut maintenant le serveur de base de données.
+- **Audit : conservation des journaux et taille de la base** (#613). Nouveau contrôle (poids données)
+  dans la même section : durées de purge de GLPI comparées à une fourchette réglable (un an au moins
+  pour les traces de sécurité), purges automatiques arrêtées ou en retard, tables de journaux trop
+  grosses sans purge, plus grosses tables et évolution de la taille de la base entre deux audits.
+  Aucune purge n'est lancée ; les nombres de lignes sont des estimations du serveur. Sans droit de
+  lecture suffisant, le résultat est « Non vérifiable ». Seuils et exceptions justifiées dans l'onglet
+  « Audit » des réglages.
+
 ## [1.49.0] - 2026-12-29
 
 - Publiée dans le catalogue de la marketplace GLPI (`configurationglpiauto.xml`).
