@@ -9606,7 +9606,6 @@ msgstr "Allgemeine Einrichtung öffnen"
 msgid "L'audit vérifie aussi ce qui, sur cette instance, agit encore à l'extérieur : notifications par courriel, collecteurs de courriels, actions automatiques."
 msgstr "Das Audit prüft auch, was auf dieser Instanz noch nach außen wirkt: E-Mail-Benachrichtigungen, E-Mail-Sammler, automatische Aktionen."
 
-
 msgid "Entités et sous-entités"
 msgstr "Entitäten und Untereinheiten"
 
@@ -12006,3 +12005,533 @@ msgstr "%d Element(e) nicht angezeigt: GLPI verlangt zuerst die Bestätigung Ihr
 
 msgid "Ouvrir la liste pour le confirmer"
 msgstr "Liste zum Bestätigen öffnen"
+
+#, php-format
+msgid "%1$d règle(s) supprimée(s), %2$d modifiée(s) depuis l'import et gardée(s), %3$d déjà absente(s), %4$d refusée(s) par GLPI."
+msgstr "%1$d Regel(n) gelöscht, %2$d seit dem Import geändert und behalten, %3$d bereits entfernt, %4$d von GLPI abgelehnt."
+
+msgid "Import de règles"
+msgstr "Regelimport"
+
+msgid "Import :"
+msgstr "Import:"
+
+msgid "Importer des règles"
+msgstr "Regeln importieren"
+
+#, php-format
+msgid "Import de règles : %1$s (%2$d)"
+msgstr "Regelimport: %1$s (%2$d)"
+
+msgid "Habilitations : profil, entité ou groupe donnés à la connexion (LDAP, SSO)"
+msgstr "Berechtigungen: Profil, Entität oder Gruppe bei der Anmeldung (LDAP, SSO)"
+
+msgid "Tickets : groupe de techniciens selon la catégorie ou le demandeur"
+msgstr "Tickets: Technikergruppe nach Kategorie oder Anforderer"
+
+msgid "Inventaire : entité du matériel selon son adresse IP ou son tag"
+msgstr "Inventar: Entität der Geräte nach IP-Adresse oder Tag"
+
+msgid "Règles d'habilitation"
+msgstr "Berechtigungsregeln"
+
+msgid "Règles de tickets"
+msgstr "Ticketregeln"
+
+msgid "Règles d'entité à l'inventaire"
+msgstr "Entitätsregeln für das Inventar"
+
+msgid "Critère"
+msgstr "Kriterium"
+
+msgid "Opérateur"
+msgstr "Operator"
+
+msgid "Valeur"
+msgstr "Wert"
+
+#, php-format
+msgid "%1$s « %2$s » introuvable parmi ceux que vous pouvez consulter."
+msgstr "%1$s „%2$s“ wurde unter den für Sie sichtbaren Einträgen nicht gefunden."
+
+#, php-format
+msgid "%1$s « %2$s » : plusieurs portent ce nom, écrivez le nom complet (par exemple Support > Niveau 1)."
+msgstr "%1$s „%2$s“: Mehrere Einträge tragen diesen Namen, geben Sie den vollständigen Namen an (zum Beispiel Support > Stufe 1)."
+
+#, php-format
+msgid "Vous ne pouvez pas attribuer le profil « %s » : il donne plus de droits que le vôtre."
+msgstr "Sie können das Profil „%s“ nicht zuweisen: Es gewährt mehr Rechte als Ihr eigenes."
+
+msgid "Indiquez une entité : sans elle, le profil s'appliquerait à toutes les entités, ce qui demande un accès à l'entité racine et à ses sous-entités."
+msgstr "Geben Sie eine Entität an: Ohne sie würde das Profil für alle Entitäten gelten, wofür Zugriff auf die Stammentität und ihre Unterentitäten nötig ist."
+
+#, php-format
+msgid "Vous n'avez pas accès aux sous-entités de « %s » : écrivez « non » dans la colonne « sous-entités »."
+msgstr "Sie haben keinen Zugriff auf die Unterentitäten von „%s“: Schreiben Sie „no“ in die Spalte „recursive“."
+
+#, php-format
+msgid "Le groupe « %s » n'accepte pas d'utilisateurs (réglage de sa fiche)."
+msgstr "Die Gruppe „%s“ kann keine Benutzer enthalten (Einstellung in ihrem Formular)."
+
+#, php-format
+msgid "Le groupe « %s » ne peut pas être chargé d'un ticket (réglage de sa fiche)."
+msgstr "Der Gruppe „%s“ können keine Tickets zugewiesen werden (Einstellung in ihrem Formular)."
+
+#, php-format
+msgid "Groupe « %s » introuvable : un sous-groupe se crée avec l'import des référentiels."
+msgstr "Gruppe „%s“ nicht gefunden: Eine Untergruppe wird mit dem Import der Stammdaten angelegt."
+
+msgid "Critère manquant."
+msgstr "Kriterium fehlt."
+
+#, php-format
+msgid "Critère « %s » non accepté : voir la liste des critères de cette page."
+msgstr "Kriterium „%s“ nicht zulässig: siehe Liste der Kriterien auf dieser Seite."
+
+#, php-format
+msgid "Opérateur « %s » inconnu : voir la liste des opérateurs de cette page."
+msgstr "Unbekannter Operator „%s“: siehe Liste der Operatoren auf dieser Seite."
+
+#, php-format
+msgid "Opérateur « %s » non accepté pour ce critère."
+msgstr "Operator „%s“ ist für dieses Kriterium nicht zulässig."
+
+msgid "Valeur manquante."
+msgstr "Wert fehlt."
+
+msgid "La valeur « * » appliquerait la règle à tout le monde."
+msgstr "Der Wert „*“ würde die Regel auf alle anwenden."
+
+msgid "Expression régulière invalide : écrivez-la entre deux barres, par exemple /^GRP-/."
+msgstr "Ungültiger regulärer Ausdruck: Schreiben Sie ihn zwischen zwei Schrägstriche, zum Beispiel /^GRP-/."
+
+msgid "Cette expression régulière accepte une valeur vide : la règle s'appliquerait à tout le monde."
+msgstr "Dieser reguläre Ausdruck akzeptiert einen leeren Wert: Die Regel würde für alle gelten."
+
+msgid "Plage d'adresses invalide : écrivez-la sous la forme 192.0.2.0/24."
+msgstr "Ungültiger Adressbereich: Schreiben Sie ihn in der Form 192.0.2.0/24."
+
+msgid "Aucune action : indiquez ce que la règle doit attribuer."
+msgstr "Keine Aktion: Geben Sie an, was die Regel zuweisen soll."
+
+msgid "Colonne « sous-entités » : écrivez « oui » ou « non »."
+msgstr "Spalte „recursive“: Schreiben Sie „yes“ oder „no“."
+
+msgid "« Sous-entités » demande une entité sur la même ligne."
+msgstr "„recursive“ erfordert eine Entität in derselben Zeile."
+
+#, php-format
+msgid "Même nom que la ligne %s du tableau, avec un contenu différent."
+msgstr "Gleicher Name wie Zeile %s der Tabelle, aber anderer Inhalt."
+
+#, php-format
+msgid "Une règle « %s » existe déjà avec un autre contenu : elle n'est pas modifiée. Changez le nom ou le préfixe."
+msgstr "Eine Regel „%s“ existiert bereits mit anderem Inhalt: Sie wird nicht geändert. Ändern Sie den Namen oder das Präfix."
+
+msgid "Contenu à importer"
+msgstr "Zu importierender Inhalt"
+
+msgid "Règles"
+msgstr "Regeln"
+
+#, php-format
+msgid "%1$d règle(s) créée(s), %2$d déjà présente(s), %3$d groupe(s) créé(s)."
+msgstr "%1$d Regel(n) angelegt, %2$d bereits vorhanden, %3$d Gruppe(n) angelegt."
+
+#, php-format
+msgid "%d refusée(s)"
+msgstr "%d abgelehnt"
+
+msgid "Activer les règles dès leur création (sinon elles restent sans effet jusqu'à ce que vous les activiez)"
+msgstr "Regeln sofort nach dem Anlegen aktivieren (sonst bleiben sie wirkungslos, bis Sie sie aktivieren)"
+
+msgid "Alors attribuer"
+msgstr "Dann zuweisen"
+
+msgid "Aussi dans les sous-entités de cette entité"
+msgstr "Auch in den Unterentitäten dieser Entität"
+
+msgid "Ces règles donnent des droits. Profils attribués :"
+msgstr "Diese Regeln gewähren Rechte. Zugewiesene Profile:"
+
+msgid "Choisissez une entité à laquelle vous avez accès, ou décochez les sous-entités si vous n'y avez pas accès."
+msgstr "Wählen Sie eine Entität, auf die Sie Zugriff haben, oder deaktivieren Sie die Unterentitäten, wenn Sie darauf keinen Zugriff haben."
+
+#, php-format
+msgid "Colonnes obligatoires introuvables dans la première ligne : %s. Partez du modèle téléchargeable : sa première ligne porte les titres attendus."
+msgstr "Pflichtspalten in der ersten Zeile nicht gefunden: %s. Gehen Sie von der herunterladbaren Vorlage aus: Ihre erste Zeile enthält die erwarteten Titel."
+
+msgid "Critères acceptés"
+msgstr "Zulässige Kriterien"
+
+msgid "Créer les groupes qui n'existent pas encore"
+msgstr "Noch nicht vorhandene Gruppen anlegen"
+
+msgid "Créez en une fois les règles déjà listées dans un tableur : droits et groupes donnés à la connexion, groupe chargé des tickets, entité du matériel inventorié. Une ligne du tableau donne une règle de GLPI. Les règles existantes ne sont jamais modifiées, et relancer l'import avec le même fichier ne crée aucun doublon."
+msgstr "Legen Sie die bereits in einer Tabelle aufgeführten Regeln in einem Schritt an: Rechte und Gruppen bei der Anmeldung, für Tickets zuständige Gruppe, Entität der inventarisierten Geräte. Eine Tabellenzeile ergibt eine GLPI-Regel. Vorhandene Regeln werden nie geändert, und ein erneuter Import derselben Datei erzeugt keine Duplikate."
+
+msgid "Début du nom des règles"
+msgstr "Anfang der Regelnamen"
+
+msgid "Exporter les lignes refusées"
+msgstr "Abgelehnte Zeilen exportieren"
+
+msgid "GLPI s'arrête à la première règle d'entité qui correspond, et les nouvelles règles sont placées après les autres. Si une règle plus générale existe déjà, remontez les nouvelles avant elle :"
+msgstr "GLPI hält bei der ersten passenden Entitätsregel an, und neue Regeln werden hinter den anderen eingefügt. Wenn es bereits eine allgemeinere Regel gibt, verschieben Sie die neuen davor:"
+
+#, php-format
+msgid "Groupes à créer : %s"
+msgstr "Anzulegende Gruppen: %s"
+
+msgid "Nom de la règle"
+msgstr "Name der Regel"
+
+msgid "Opérateurs acceptés"
+msgstr "Zulässige Operatoren"
+
+msgid "Où s'appliquent les règles de tickets et où sont créés les groupes manquants. Sans effet sur les autres règles."
+msgstr "Wo Ticketregeln gelten und fehlende Gruppen angelegt werden. Ohne Wirkung auf die anderen Regeln."
+
+msgid "Pour les retrouver facilement dans la liste des règles de GLPI."
+msgstr "Um sie in der Regelliste von GLPI leicht wiederzufinden."
+
+msgid "Quelles règles voulez-vous créer ?"
+msgstr "Welche Regeln möchten Sie anlegen?"
+
+msgid "Revoir ou annuler cet import"
+msgstr "Diesen Import ansehen oder rückgängig machen"
+
+msgid "Rien n'a été créé : des données de GLPI ont changé depuis l'aperçu. Vérifiez le nouvel aperçu ci-dessous, puis confirmez."
+msgstr "Es wurde nichts angelegt: GLPI-Daten haben sich seit der Vorschau geändert. Prüfen Sie die neue Vorschau unten und bestätigen Sie dann."
+
+msgid "Rien n'est créé à cette étape."
+msgstr "In diesem Schritt wird nichts angelegt."
+
+msgid "Si"
+msgstr "Wenn"
+
+msgid "Téléchargez le modèle, remplissez-le dans votre tableur, enregistrez-le en CSV, puis vérifiez l'aperçu avant de créer les règles. Elles sont créées désactivées : relisez-les dans GLPI, puis activez-les."
+msgstr "Laden Sie die Vorlage herunter, füllen Sie sie in Ihrer Tabellenkalkulation aus, speichern Sie sie als CSV und prüfen Sie die Vorschau, bevor Sie die Regeln anlegen. Sie werden deaktiviert angelegt: Prüfen Sie sie in GLPI und aktivieren Sie sie dann."
+
+msgid "Un autre attribut de l'annuaire (« department » par exemple) se déclare d'abord dans GLPI :"
+msgstr "Ein weiteres Verzeichnisattribut (zum Beispiel „department“) muss zuerst in GLPI angelegt werden:"
+
+msgid "Un modèle par type de règle, avec des lignes d'exemple fictives à remplacer. Groupes, entités et profils s'écrivent avec leur nom dans GLPI (nom complet si plusieurs se ressemblent : Support > Niveau 1)."
+msgstr "Eine Vorlage pro Regeltyp mit fiktiven Beispielzeilen zum Ersetzen. Gruppen, Entitäten und Profile werden mit ihrem Namen in GLPI angegeben (vollständiger Name, wenn sich mehrere ähneln: Support > Stufe 1)."
+
+msgid "Voir les règles dans GLPI"
+msgstr "Regeln in GLPI ansehen"
+
+msgid "adresses IP"
+msgstr "IP-Adressen"
+
+msgid "catégories de tickets"
+msgstr "Ticketkategorien"
+
+msgid "déjà présente"
+msgstr "bereits vorhanden"
+
+msgid "et ses sous-entités"
+msgstr "und ihre Unterentitäten"
+
+msgid "groupe à créer"
+msgstr "anzulegende Gruppe"
+
+msgid "refusée"
+msgstr "abgelehnt"
+
+msgid "Annuler supprime seulement les règles créées par cet import et inchangées depuis. Une règle dont vous avez modifié les critères ou les actions est gardée. Les groupes créés avec l'import restent en place ; vérifiez aussi les habilitations des personnes connectées entre-temps si les règles étaient actives."
+msgstr "Beim Rückgängigmachen werden nur die von diesem Import angelegten und seitdem unveränderten Regeln gelöscht. Eine Regel, deren Kriterien oder Aktionen Sie geändert haben, bleibt erhalten. Mit dem Import angelegte Gruppen bleiben bestehen; prüfen Sie auch die Berechtigungen von Personen, die sich inzwischen angemeldet haben, falls die Regeln aktiv waren."
+
+msgid "Aucune règle dans cet import."
+msgstr "Keine Regel in diesem Import."
+
+msgid "Retour à l'historique"
+msgstr "Zurück zum Verlauf"
+
+msgid "Revoir les règles créées par un import et, si besoin, annuler cet import."
+msgstr "Die von einem Import angelegten Regeln ansehen und den Import bei Bedarf rückgängig machen."
+
+msgid "Règle"
+msgstr "Regel"
+
+#, php-format
+msgid "Règle n° %d"
+msgstr "Regel Nr. %d"
+
+msgid "Supprimer les règles créées par cet import ?"
+msgstr "Die von diesem Import angelegten Regeln löschen?"
+
+msgid "active"
+msgstr "aktiv"
+
+msgid "modifiée depuis l'import, sera gardée"
+msgstr "seit dem Import geändert, bleibt erhalten"
+
+msgid "supprimée"
+msgstr "gelöscht"
+
+#, php-format
+msgid "%d règle"
+msgid_plural "%d règles"
+msgstr[0] "%d Regel"
+msgstr[1] "%d Regeln"
+
+#, php-format
+msgid "Créer %d règle"
+msgid_plural "Créer %d règles"
+msgstr[0] "%d Regel anlegen"
+msgstr[1] "%d Regeln anlegen"
+
+#, php-format
+msgid "Annuler l'import (%d règle à supprimer)"
+msgid_plural "Annuler l'import (%d règles à supprimer)"
+msgstr[0] "Import rückgängig machen (%d Regel zu löschen)"
+msgstr[1] "Import rückgängig machen (%d Regeln zu löschen)"
+
+msgid "Import de matériels"
+msgstr "Import von Geräten"
+
+msgid "Revoir les matériels créés par un import et, si besoin, annuler cet import."
+msgstr "Die durch einen Import angelegten Geräte prüfen und den Import bei Bedarf rückgängig machen."
+
+msgid "Annuler supprime définitivement les matériels créés par cet import et inchangés depuis. Un matériel modifié, inventorié ou lié à un ticket, un contrat ou un document est gardé. Les intitulés créés avec l'import (modèles, lieux, fabricants...) restent en place."
+msgstr "Das Rückgängigmachen löscht endgültig die durch diesen Import angelegten und seither unveränderten Geräte. Ein geändertes, inventarisiertes oder mit einem Ticket, Vertrag oder Dokument verknüpftes Gerät bleibt erhalten. Mit dem Import angelegte Auswahllistenwerte (Modelle, Standorte, Hersteller...) bleiben bestehen."
+
+#, php-format
+msgid "%d matériel"
+msgid_plural "%d matériels"
+msgstr[0] "%d Gerät"
+msgstr[1] "%d Geräte"
+
+msgid "Supprimer définitivement les matériels créés par cet import ?"
+msgstr "Die durch diesen Import angelegten Geräte endgültig löschen?"
+
+#, php-format
+msgid "Annuler l'import (%d matériel à supprimer)"
+msgid_plural "Annuler l'import (%d matériels à supprimer)"
+msgstr[0] "Import rückgängig machen (%d Gerät zu löschen)"
+msgstr[1] "Import rückgängig machen (%d Geräte zu löschen)"
+
+#, php-format
+msgid "Matériel n° %d"
+msgstr "Gerät Nr. %d"
+
+msgid "supprimé"
+msgstr "gelöscht"
+
+msgid "modifié ou utilisé depuis l'import, sera gardé"
+msgstr "seit dem Import geändert oder verwendet, bleibt erhalten"
+
+msgid "inchangé, mais vous n'avez pas le droit de le supprimer"
+msgstr "unverändert, aber Sie dürfen es nicht löschen"
+
+msgid "inchangé"
+msgstr "unverändert"
+
+msgid "Aucun matériel dans cet import."
+msgstr "Kein Gerät in diesem Import."
+
+msgid "Importer un parc"
+msgstr "Gerätebestand importieren"
+
+msgid "Créez en une fois les matériels d'un autre outil (Snipe-IT) ou d'un tableur : ordinateurs, écrans, imprimantes, téléphones, réseau, périphériques et actifs personnalisés. Les matériels déjà présents ne sont jamais modifiés, et relancer l'import avec le même fichier ne crée aucun doublon."
+msgstr "Legen Sie die Geräte aus einem anderen Werkzeug (Snipe-IT) oder einer Tabelle auf einmal an: Computer, Monitore, Drucker, Telefone, Netzwerkgeräte, Peripheriegeräte und benutzerdefinierte Assets. Bereits vorhandene Geräte werden nie geändert, und ein erneuter Import derselben Datei erzeugt keine Duplikate."
+
+msgid "Choisissez le fichier, demandez l'aperçu, vérifiez le type GLPI de chaque catégorie et les lignes refusées, puis créez les matériels."
+msgstr "Wählen Sie die Datei, rufen Sie die Vorschau auf, prüfen Sie den GLPI-Typ jeder Kategorie und die abgelehnten Zeilen und legen Sie dann die Geräte an."
+
+#, php-format
+msgid "%1$d matériel(s) créé(s), %2$d déjà présent(s), %3$d intitulé(s) créé(s)."
+msgstr "%1$d Gerät(e) angelegt, %2$d bereits vorhanden, %3$d Listenwert(e) angelegt."
+
+msgid "Ce fichier n'est pas une correspondance enregistrée par cette page."
+msgstr "Diese Datei ist keine von dieser Seite gespeicherte Zuordnung."
+
+msgid "Rien n'a été créé : vos choix ou des données de GLPI ont changé depuis l'aperçu. Vérifiez le nouvel aperçu ci-dessous, puis confirmez."
+msgstr "Es wurde nichts angelegt: Ihre Auswahl oder GLPI-Daten haben sich seit der Vorschau geändert. Prüfen Sie die neue Vorschau unten und bestätigen Sie dann."
+
+msgid "D'où vient le fichier ?"
+msgstr "Woher stammt die Datei?"
+
+msgid "Autre outil ou tableur"
+msgstr "Anderes Werkzeug oder Tabelle"
+
+msgid "Dates écrites avec des barres"
+msgstr "Mit Schrägstrichen geschriebene Daten"
+
+msgid "Où sont créés les matériels et les intitulés manquants."
+msgstr "Wo die Geräte und fehlenden Listenwerte angelegt werden."
+
+msgid "Correspondance enregistrée (facultatif)"
+msgstr "Gespeicherte Zuordnung (optional)"
+
+msgid "Le fichier JSON téléchargé depuis un aperçu précédent."
+msgstr "Die aus einer früheren Vorschau heruntergeladene JSON-Datei."
+
+msgid "Créer les intitulés manquants (fabricants, modèles, types, lieux, statuts, fournisseurs) que vous avez le droit de créer"
+msgstr "Fehlende Listenwerte (Hersteller, Modelle, Typen, Standorte, Status, Lieferanten) anlegen, die Sie anlegen dürfen"
+
+msgid "Préparer le fichier"
+msgstr "Datei vorbereiten"
+
+msgid "ouvrez « Reports > Custom Asset Report », cochez les colonnes utiles (étiquette, numéro de série, modèle, catégorie, fabricant, statut, lieu, identifiant de l'utilisateur, achat, garantie), puis générez le rapport CSV. L'export de la liste des actifs convient aussi."
+msgstr "öffnen Sie „Reports > Custom Asset Report“, wählen Sie die nützlichen Spalten (Asset Tag, Seriennummer, Modell, Kategorie, Hersteller, Status, Standort, Benutzername, Kauf, Garantie) und erzeugen Sie den CSV-Bericht. Der Export der Asset-Liste eignet sich ebenfalls."
+
+msgid "télécharger un modèle à remplir"
+msgstr "eine Vorlage zum Ausfüllen herunterladen"
+
+msgid "Un matériel est reconnu par son numéro de série ou d'inventaire, à défaut par son nom, parmi ceux des entités auxquelles vous avez accès."
+msgstr "Ein Gerät wird an seiner Serien- oder Inventarnummer erkannt, andernfalls an seinem Namen, unter denen der Entitäten, auf die Sie Zugriff haben."
+
+msgid "Un utilisateur introuvable ne bloque pas la ligne : son nom est gardé en texte sur la fiche."
+msgstr "Ein nicht gefundener Benutzer blockiert die Zeile nicht: Der Name wird als Text am Gerät gespeichert."
+
+#, php-format
+msgid "%d écartée(s) par votre choix"
+msgstr "%d durch Ihre Auswahl ausgelassen"
+
+msgid "Quel type de matériel GLPI pour chaque catégorie ?"
+msgstr "Welcher GLPI-Gerätetyp für jede Kategorie?"
+
+msgid "Type par défaut"
+msgstr "Standardtyp"
+
+msgid "Aucun : refuser la ligne"
+msgstr "Keiner: Zeile ablehnen"
+
+msgid "Correspondance des colonnes"
+msgstr "Spaltenzuordnung"
+
+msgid "Non importé"
+msgstr "Nicht importiert"
+
+msgid "Aucune colonne reconnue : vérifiez l'origine du fichier, ou choisissez les colonnes ci-dessus puis mettez l'aperçu à jour."
+msgstr "Keine Spalte erkannt: Prüfen Sie die Herkunft der Datei oder wählen Sie oben die Spalten und aktualisieren Sie die Vorschau."
+
+#, php-format
+msgid "Colonnes non importées : %s"
+msgstr "Nicht importierte Spalten: %s"
+
+#, php-format
+msgid "À créer, %1$s : %2$s"
+msgstr "Anzulegen, %1$s: %2$s"
+
+msgid "Mettre à jour l'aperçu"
+msgstr "Vorschau aktualisieren"
+
+#, php-format
+msgid "Créer %d matériel"
+msgid_plural "Créer %d matériels"
+msgstr[0] "%d Gerät anlegen"
+msgstr[1] "%d Geräte anlegen"
+
+msgid "Enregistrer la correspondance (JSON)"
+msgstr "Zuordnung speichern (JSON)"
+
+msgid "Caractéristiques"
+msgstr "Merkmale"
+
+msgid "Affectation"
+msgstr "Zuweisung"
+
+msgid "Achat"
+msgstr "Kauf"
+
+msgid "déjà présent, ignoré"
+msgstr "bereits vorhanden, ignoriert"
+
+msgid "dans la corbeille"
+msgstr "im Papierkorb"
+
+msgid "écartée"
+msgstr "ausgelassen"
+
+msgid "Ne pas importer"
+msgstr "Nicht importieren"
+
+msgid "jour/mois/année (31/12/2025)"
+msgstr "Tag/Monat/Jahr (31/12/2025)"
+
+msgid "mois/jour/année (12/31/2025)"
+msgstr "Monat/Tag/Jahr (12/31/2025)"
+
+#, php-format
+msgid "%1$d matériel(s) supprimé(s), %2$d modifié(s) ou utilisé(s) depuis l'import et gardé(s), %3$d déjà absent(s), %4$d refusé(s) par GLPI."
+msgstr "%1$d Gerät(e) gelöscht, %2$d seit dem Import geändert oder verwendet und behalten, %3$d bereits nicht mehr vorhanden, %4$d von GLPI abgelehnt."
+
+msgid "matériel créé, mais données d'achat refusées par GLPI."
+msgstr "Gerät angelegt, aber Kaufdaten von GLPI abgelehnt."
+
+#, php-format
+msgid "Import de matériels (%d)"
+msgstr "Import von Geräten (%d)"
+
+msgid "Catégorie d'origine (type)"
+msgstr "Ursprüngliche Kategorie (Typ)"
+
+msgid "Référence du modèle"
+msgstr "Modellnummer"
+
+msgid "Lieu par défaut (si le lieu est vide)"
+msgstr "Standardstandort (wenn der Standort leer ist)"
+
+msgid "Utilisateur (identifiant)"
+msgstr "Benutzer (Anmeldename)"
+
+msgid "Courriel de l'utilisateur"
+msgstr "E-Mail des Benutzers"
+
+msgid "Confié à : personne, lieu ou matériel"
+msgstr "Ausgegeben an: Person, Standort oder Gerät"
+
+msgid "Prix d'achat"
+msgstr "Kaufpreis"
+
+msgid "Garantie (mois)"
+msgstr "Garantie (Monate)"
+
+msgid "Type de matériel inconnu : choisissez un type par défaut."
+msgstr "Unbekannter Gerätetyp: Wählen Sie einen Standardtyp."
+
+#, php-format
+msgid "Choisissez le type GLPI de la catégorie « %s »."
+msgstr "Wählen Sie den GLPI-Typ der Kategorie „%s“."
+
+#, php-format
+msgid "Le groupe « %s » ne peut pas contenir de matériel (réglage de sa fiche)."
+msgstr "Die Gruppe „%s“ kann keine Geräte enthalten (Einstellung der Gruppe)."
+
+#, php-format
+msgid "Le statut « %s » n'est pas proposé pour ce type de matériel (réglage de sa fiche dans GLPI)."
+msgstr "Der Status „%s“ wird für diesen Gerätetyp nicht angeboten (Einstellung des Status in GLPI)."
+
+#, php-format
+msgid "« %s » n'est pas dans la liste des types de GLPI : ce champ restera vide."
+msgstr "„%s“ ist nicht in der Typenliste von GLPI: Dieses Feld bleibt leer."
+
+#, php-format
+msgid "Utilisateur « %s » introuvable parmi ceux que vous pouvez consulter : le nom sera gardé en texte."
+msgstr "Benutzer „%s“ nicht unter den für Sie sichtbaren gefunden: Der Name wird als Text gespeichert."
+
+msgid "Données d'achat non reprises : ce type ne les accepte pas, ou vous n'avez pas le droit de les créer."
+msgstr "Kaufdaten nicht übernommen: Dieser Typ akzeptiert sie nicht, oder Sie dürfen sie nicht anlegen."
+
+#, php-format
+msgid "%1$s « %2$s » introuvable : cochez la création des intitulés manquants, ou créez-le d'abord (import des référentiels pour une arborescence)."
+msgstr "%1$s „%2$s“ nicht gefunden: Aktivieren Sie das Anlegen fehlender Listenwerte oder legen Sie den Wert zuerst an (Stammdatenimport für eine Baumstruktur)."
+
+msgid "Ni nom, ni numéro de série, ni numéro d'inventaire."
+msgstr "Weder Name noch Seriennummer noch Inventarnummer."
+
+#, php-format
+msgid "Date « %s » illisible : écrivez-la sous la forme 2025-09-01, ou changez le format des dates."
+msgstr "Datum „%s“ nicht lesbar: Schreiben Sie es als 2025-09-01 oder ändern Sie das Datumsformat."
+
+#, php-format
+msgid "Prix « %s » illisible ou ambigu : écrivez-le sous la forme 1234.50."
+msgstr "Preis „%s“ nicht lesbar oder mehrdeutig: Schreiben Sie ihn als 1234.50."
+
+#, php-format
+msgid "Garantie « %s » illisible : nombre de mois attendu, 600 au plus."
+msgstr "Garantie „%s“ nicht lesbar: Anzahl der Monate erwartet, höchstens 600."

@@ -16,7 +16,8 @@
 {# Issue #495 : onglets des écrans d'usage, sous la seule entrée de menu du plugin
    (Configuration > Configuration GLPI Auto). usage_tabs : liste de {key, label, url, icon, active},
    déjà filtrée selon les droits (UsageTabs::visible()). Chaque onglet est un lien vers sa page :
-   Tab passe d'un onglet à l'autre, Entrée l'ouvre. #}
+   Tab passe d'un onglet à l'autre, Entrée l'ouvre.
+   sub_pages : pages réunies sous l'onglet actif (UsageTabs::subPages()). #}
 {% if usage_tabs|length > 1 %}
 <nav aria-label="{{ __('Écrans de Configuration GLPI Auto', 'configurationglpiauto') }}">
    <ul class="nav nav-tabs mb-3 cga-usage-tabs" role="tablist">
@@ -30,13 +31,12 @@
    </ul>
 </nav>
 {% endif %}
-{% if import_page %}
-   <div class="btn-group mb-3" role="group" aria-label="{{ __('Source des tickets', 'configurationglpiauto') }}">
-      <a href="{{ jira_url }}" class="btn btn-sm {{ import_page == 'jiraimport.php' ? 'btn-secondary' : 'btn-outline-secondary' }}"{% if import_page == 'jiraimport.php' %} aria-current="page"{% endif %}>
-         <i class="ti ti-transfer-in me-1" aria-hidden="true"></i>{{ __('Depuis Jira', 'configurationglpiauto') }}
-      </a>
-      <a href="{{ csv_url }}" class="btn btn-sm {{ import_page == 'csvimport.php' ? 'btn-secondary' : 'btn-outline-secondary' }}"{% if import_page == 'csvimport.php' %} aria-current="page"{% endif %}>
-         <i class="ti ti-file-spreadsheet me-1" aria-hidden="true"></i>{{ __('Depuis un fichier CSV', 'configurationglpiauto') }}
-      </a>
+{% if sub_pages.pages|length > 1 %}
+   <div class="btn-group mb-3" role="group" aria-label="{{ sub_pages.label }}">
+      {% for page in sub_pages.pages %}
+         <a href="{{ page.url }}" class="btn btn-sm {{ page.active ? 'btn-secondary' : 'btn-outline-secondary' }}"{% if page.active %} aria-current="page"{% endif %}>
+            <i class="{{ page.icon }} me-1" aria-hidden="true"></i>{{ page.label }}
+         </a>
+      {% endfor %}
    </div>
 {% endif %}

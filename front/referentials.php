@@ -17,11 +17,11 @@
 
 use Glpi\Application\View\TemplateRenderer;
 use Glpi\Exception\Http\AccessDeniedHttpException;
+use GlpiPlugin\Configurationglpiauto\Compat\ReAuth;
 use GlpiPlugin\Configurationglpiauto\Config;
 use GlpiPlugin\Configurationglpiauto\ConfigurationProfile;
-use GlpiPlugin\Configurationglpiauto\CsvCell;
 use GlpiPlugin\Configurationglpiauto\FrontUrl;
-use GlpiPlugin\Configurationglpiauto\Import\CsvReader;
+use GlpiPlugin\Configurationglpiauto\Import\CsvForm;
 use GlpiPlugin\Configurationglpiauto\Referential\ReferentialImporter;
 use GlpiPlugin\Configurationglpiauto\Referential\ReferentialParser;
 
@@ -40,43 +40,21 @@ if (!isset($types[$type])) {
     throw new AccessDeniedHttpException();
 }
 
-/** Envoie un CSV (séparateur « ; » et marque UTF-8 pour les tableurs), cellules neutralisées. */
-$sendCsv = static function (string $filename, array $lines): never {
-    header('Content-Type: text/csv; charset=UTF-8');
-    header('Content-Disposition: attachment; filename="' . $filename . '"');
-    $out = fopen('php://output', 'w');
-    if ($out !== false) {
-        fwrite($out, "\xEF\xBB\xBF");
-        foreach ($lines as $line) {
-            fputcsv($out, CsvCell::neutralizeRow($line), ';', '"', '');
-        }
-        fclose($out);
-    }
-    exit;
-};
-
 // Modèle téléchargeable : titres reconnus et lignes d'exemple fictives.
 if (isset($_GET['template'])) {
-    $sendCsv('modele-' . $type . '.csv', ReferentialParser::template($type));
+    CsvForm::send('modele-' . $type . '.csv', ReferentialParser::template($type));
+    exit;
+}
+
+// GLPI 12 demande de confirmer le mot de passe avant de créer un groupe : sans cela, chaque ligne
+// serait refusée comme un droit manquant.
+if ($type === 'group' && isset($_POST['import'])) {
+    ReAuth::confirmFor(Group::class);
 }
 
 $entitiesId = (int) ($_POST['entities_id'] ?? Session::getActiveEntity());
 $recursive = !isset($_POST['type']) || !empty($_POST['recursive']);
-$content = (string) ($_POST['content'] ?? '');
-$fileError = false;
-$file = $_FILES['referential_file'] ?? null;
-if (is_array($file) && ($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
-    $ok = $file['error'] === UPLOAD_ERR_OK && is_uploaded_file((string) $file['tmp_name'])
-        && (int) $file['size'] <= ReferentialParser::MAX_BYTES;
-    $content = $ok ? (string) file_get_contents((string) $file['tmp_name']) : '';
-    $fileError = !$ok;
-}
-if (strlen($content) > ReferentialParser::MAX_BYTES) {
-    $content = '';
-    $fileError = true;
-}
-// Fichier de tableur souvent en Windows-1252 : réaffiché et renvoyé en UTF-8.
-$content = CsvReader::toUtf8($content);
+['content' => $content, 'error' => $fileError] = CsvForm::read($_FILES['referential_file'] ?? null, (string) ($_POST['content'] ?? ''), ReferentialParser::MAX_BYTES);
 
 $parsed = null;
 $rows = null;
@@ -90,13 +68,8 @@ if ((isset($_POST['preview']) || isset($_POST['import']) || isset($_POST['export
         $rows = ReferentialImporter::preview($type, $parsed['rows'], $entitiesId);
         if (isset($_POST['export_errors'])) {
             // Lignes en erreur, à corriger dans le tableur puis à réimporter (colonne « erreur » en plus).
-            $lines = [array_merge($parsed['header'], [__('Erreur', 'configurationglpiauto')])];
-            foreach (ReferentialImporter::withMessages($rows) as $row) {
-                if ($row['errors'] !== []) {
-                    $lines[] = array_merge($row['values'], [implode(' ', $row['messages'])]);
-                }
-            }
-            $sendCsv('erreurs-' . $type . '.csv', $lines);
+            CsvForm::send('erreurs-' . $type . '.csv', CsvForm::refusedRows($parsed['header'], ReferentialImporter::withMessages($rows)));
+            exit;
         }
         if (isset($_POST['import'])) {
             $result = ReferentialImporter::import($type, $rows, $entitiesId, $recursive);
@@ -112,7 +85,7 @@ foreach ($rows ?? [] as $row) {
 $fields = ReferentialParser::fields($type);
 
 Html::header(__('Importer des référentiels', 'configurationglpiauto'), $url, 'config', ConfigurationProfile::class, 'referentials');
-\GlpiPlugin\Configurationglpiauto\UsageTabs::display('referentials');
+\GlpiPlugin\Configurationglpiauto\UsageTabs::display('referentials', 'referentials.php');
 
 TemplateRenderer::getInstance()->display('@configurationglpiauto/referentials.html.twig', [
     'action'          => $url,

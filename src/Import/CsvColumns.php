@@ -97,16 +97,17 @@ final class CsvColumns
 
     /**
      * @param list<string> $header
-     * @param array<string, list<string>> $fields
+     * @param array<string, list<string>> $fields champ => titres reconnus (CsvReader::slug())
+     * @param bool $prefix accepter aussi un titre qui commence par un titre reconnu
      * @return array<string, int>
      */
-    private static function match(array $header, array $fields): array
+    public static function match(array $header, array $fields, bool $prefix = true): array
     {
         $slugs = array_map([CsvReader::class, 'slug'], $header);
         $mapping = [];
         $used = [];
         // Égalité exacte d'abord, dans l'ordre des alias (le plus précis gagne), puis préfixe.
-        foreach ([true, false] as $exact) {
+        foreach ($prefix ? [true, false] : [true] as $exact) {
             foreach ($fields as $field => $aliases) {
                 if (isset($mapping[$field])) {
                     continue;
@@ -136,15 +137,16 @@ final class CsvColumns
      *
      * @param list<string> $header
      * @param array<mixed> $columns champ => libellé d'en-tête
+     * @param array<string, list<string>> $fields champs connus
      * @return array<string, int>
      */
-    public static function fromProfile(array $header, array $columns): array
+    public static function fromProfile(array $header, array $columns, array $fields = self::FIELDS): array
     {
         $slugs = array_map([CsvReader::class, 'slug'], $header);
         $mapping = [];
         foreach ($columns as $field => $label) {
             $position = array_search(CsvReader::slug((string) $label), $slugs, true);
-            if (isset(self::FIELDS[$field]) && is_int($position)) {
+            if (isset($fields[$field]) && is_int($position)) {
                 $mapping[(string) $field] = $position;
             }
         }
@@ -157,12 +159,13 @@ final class CsvColumns
      * réduite aux champs connus et aux colonnes du fichier.
      *
      * @param array<mixed> $posted
+     * @param array<string, list<string>> $fields champs connus
      * @return array<string, int>
      */
-    public static function normalize(array $posted, int $columnCount): array
+    public static function normalize(array $posted, int $columnCount, array $fields = self::FIELDS): array
     {
         $mapping = [];
-        foreach (array_keys(self::FIELDS) as $field) {
+        foreach (array_keys($fields) as $field) {
             $value = $posted[$field] ?? '';
             if (!is_numeric($value)) {
                 continue;

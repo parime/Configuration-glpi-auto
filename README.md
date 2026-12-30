@@ -132,6 +132,11 @@ Toutes les autres captures d'écran (les 20 étapes en détail) sont dans le [tu
   de coherence
 - Referentiels importes depuis un tableau CSV (entites, lieux, groupes, categories de tickets et de
   la base de connaissances, fabricants) : modeles a telecharger, apercu obligatoire, sans doublon
+- Parc importe depuis un tableau CSV, avec prereglage Snipe-IT : types natifs et actifs personnalises,
+  type choisi par categorie, apercu obligatoire, sans doublon, annulation depuis l'historique
+- Regles creees en masse depuis un tableau CSV : habilitations (attribut LDAP ou SSO vers profil,
+  entite, groupe), tickets (categorie ou demandeur vers groupe technicien), entite a l'inventaire ;
+  apercu obligatoire, regles desactivees par defaut, sans doublon, annulation depuis l'historique
 - Fusion des doublons dans les intitules (modeles, types, systemes, logiciels)
 - Interface traduite en 7 langues (francais, anglais, allemand, italien, espagnol, polonais,
   portugais)

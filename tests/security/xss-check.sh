@@ -54,10 +54,28 @@ for try in 1 2 3 4 5; do
 done
 
 P=$BASE/plugins/configurationglpiauto/front
+# Issue #609 : apercu d'un tableau de regles piege (nom, valeur, colonne inconnue, objets introuvables).
+token=$(curl -s -c "$JAR" -b "$JAR" "$BASE/front/central.php" | grep -o 'glpi:csrf_token" content="[^"]*"' | sed 's/.*content="//;s/"//')
+preview=$(curl -s -c "$JAR" -b "$JAR" -d "preview=1&type=right" --data-urlencode "prefix=$CANARY" --data-urlencode "_glpi_csrf_token=$token" \
+  --data-urlencode "content=$(printf 'nom;critere;valeur;profil;groupe;%s\n%s;memberof;%s;Self-Service;%s;\n%s;%s;x;%s;;\n' "$CANARY" "$CANARY" "$CANARY" "$CANARY" "$CANARY" "$CANARY" "$CANARY")" "$P/ruleimport.php")
+if grep -qF "$CANARY" <<< "$preview" || ! grep -q "xss-canary" <<< "$preview"; then
+  echo "::error::front/ruleimport.php (apercu) : charge XSS restituee sans echappement, ou apercu absent"; FAIL=1
+else
+  echo "OK  front/ruleimport.php (apercu)"
+fi
+# Issue #608 : apercu d'un parc piege (toutes les colonnes, colonne inconnue, objets introuvables).
+token=$(curl -s -c "$JAR" -b "$JAR" "$BASE/front/central.php" | grep -o 'glpi:csrf_token" content="[^"]*"' | sed 's/.*content="//;s/"//')
+preview=$(curl -s -c "$JAR" -b "$JAR" -d "preview=1&preset=generic&default_type=Computer&create_missing=1" --data-urlencode "_glpi_csrf_token=$token" \
+  --data-urlencode "content=$(printf 'nom;numero de serie;categorie;modele;lieu;utilisateur;groupe;prix;%s\n%s;1;%s;%s;%s;%s;;;\nx;2;;;;;%s;%s;\n' "$CANARY" "$CANARY" "$CANARY" "$CANARY" "$CANARY" "$CANARY" "$CANARY" "$CANARY")" "$P/assetimport.php")
+if grep -qF "$CANARY" <<< "$preview" || [ "$(grep -c "xss-canary" <<< "$preview")" -lt 5 ]; then
+  echo "::error::front/assetimport.php (apercu) : charge XSS restituee sans echappement, ou apercu absent"; FAIL=1
+else
+  echo "OK  front/assetimport.php (apercu)"
+fi
 for url in wizard.php profile.php "profile.form.php?id=$(id profile)" "profile.form.php?id=$(id profile)&export_snapshot=1" \
   history.php "history_restore.php?id=$(id history)" \
   "history_restore.php?itemtype=GlpiPlugin%5CConfigurationglpiauto%5CConfigurationProfile&id=$(id profile)" \
-  fueltype.php "fueltype.form.php?id=$(id fueltype)" audit.php antivirus.php blueprint_import.php deploy.php referentials.php \
+  fueltype.php "fueltype.form.php?id=$(id fueltype)" audit.php antivirus.php blueprint_import.php deploy.php referentials.php assetimport.php ruleimport.php "history_restore.php?id=$(id rule_import)" "history_restore.php?id=$(id asset_import)" \
   "config.php?tab=general" "config.php?tab=controls" "config.php?tab=eol"; do
   check "front/$url" "$P/$url"
 done

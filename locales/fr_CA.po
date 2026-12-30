@@ -9530,7 +9530,6 @@ msgstr "Ouvrir la configuration générale"
 msgid "L'audit vérifie aussi ce qui, sur cette instance, agit encore à l'extérieur : notifications par courriel, collecteurs de courriels, actions automatiques."
 msgstr "L'audit vérifie aussi ce qui, sur cette instance, agit encore à l'extérieur : notifications par courriel, collecteurs de courriels, actions automatiques."
 
-
 msgid "Entités et sous-entités"
 msgstr "Entités et sous-entités"
 
@@ -11925,3 +11924,533 @@ msgstr "%d élément(s) non affiché(s) : GLPI demande d'abord de confirmer votr
 
 msgid "Ouvrir la liste pour le confirmer"
 msgstr "Ouvrir la liste pour le confirmer"
+
+#, php-format
+msgid "%1$d règle(s) supprimée(s), %2$d modifiée(s) depuis l'import et gardée(s), %3$d déjà absente(s), %4$d refusée(s) par GLPI."
+msgstr "%1$d règle(s) supprimée(s), %2$d modifiée(s) depuis l'import et gardée(s), %3$d déjà absente(s), %4$d refusée(s) par GLPI."
+
+msgid "Import de règles"
+msgstr "Import de règles"
+
+msgid "Import :"
+msgstr "Import :"
+
+msgid "Importer des règles"
+msgstr "Importer des règles"
+
+#, php-format
+msgid "Import de règles : %1$s (%2$d)"
+msgstr "Import de règles : %1$s (%2$d)"
+
+msgid "Habilitations : profil, entité ou groupe donnés à la connexion (LDAP, SSO)"
+msgstr "Habilitations : profil, entité ou groupe donnés à la connexion (LDAP, SSO)"
+
+msgid "Tickets : groupe de techniciens selon la catégorie ou le demandeur"
+msgstr "Tickets : groupe de techniciens selon la catégorie ou le demandeur"
+
+msgid "Inventaire : entité du matériel selon son adresse IP ou son tag"
+msgstr "Inventaire : entité du matériel selon son adresse IP ou son tag"
+
+msgid "Règles d'habilitation"
+msgstr "Règles d'habilitation"
+
+msgid "Règles de tickets"
+msgstr "Règles de tickets"
+
+msgid "Règles d'entité à l'inventaire"
+msgstr "Règles d'entité à l'inventaire"
+
+msgid "Critère"
+msgstr "Critère"
+
+msgid "Opérateur"
+msgstr "Opérateur"
+
+msgid "Valeur"
+msgstr "Valeur"
+
+#, php-format
+msgid "%1$s « %2$s » introuvable parmi ceux que vous pouvez consulter."
+msgstr "%1$s « %2$s » introuvable parmi ceux que vous pouvez consulter."
+
+#, php-format
+msgid "%1$s « %2$s » : plusieurs portent ce nom, écrivez le nom complet (par exemple Support > Niveau 1)."
+msgstr "%1$s « %2$s » : plusieurs portent ce nom, écrivez le nom complet (par exemple Support > Niveau 1)."
+
+#, php-format
+msgid "Vous ne pouvez pas attribuer le profil « %s » : il donne plus de droits que le vôtre."
+msgstr "Vous ne pouvez pas attribuer le profil « %s » : il donne plus de droits que le vôtre."
+
+msgid "Indiquez une entité : sans elle, le profil s'appliquerait à toutes les entités, ce qui demande un accès à l'entité racine et à ses sous-entités."
+msgstr "Indiquez une entité : sans elle, le profil s'appliquerait à toutes les entités, ce qui demande un accès à l'entité racine et à ses sous-entités."
+
+#, php-format
+msgid "Vous n'avez pas accès aux sous-entités de « %s » : écrivez « non » dans la colonne « sous-entités »."
+msgstr "Vous n'avez pas accès aux sous-entités de « %s » : écrivez « non » dans la colonne « sous-entités »."
+
+#, php-format
+msgid "Le groupe « %s » n'accepte pas d'utilisateurs (réglage de sa fiche)."
+msgstr "Le groupe « %s » n'accepte pas d'utilisateurs (réglage de sa fiche)."
+
+#, php-format
+msgid "Le groupe « %s » ne peut pas être chargé d'un ticket (réglage de sa fiche)."
+msgstr "Le groupe « %s » ne peut pas être chargé d'un ticket (réglage de sa fiche)."
+
+#, php-format
+msgid "Groupe « %s » introuvable : un sous-groupe se crée avec l'import des référentiels."
+msgstr "Groupe « %s » introuvable : un sous-groupe se crée avec l'import des référentiels."
+
+msgid "Critère manquant."
+msgstr "Critère manquant."
+
+#, php-format
+msgid "Critère « %s » non accepté : voir la liste des critères de cette page."
+msgstr "Critère « %s » non accepté : voir la liste des critères de cette page."
+
+#, php-format
+msgid "Opérateur « %s » inconnu : voir la liste des opérateurs de cette page."
+msgstr "Opérateur « %s » inconnu : voir la liste des opérateurs de cette page."
+
+#, php-format
+msgid "Opérateur « %s » non accepté pour ce critère."
+msgstr "Opérateur « %s » non accepté pour ce critère."
+
+msgid "Valeur manquante."
+msgstr "Valeur manquante."
+
+msgid "La valeur « * » appliquerait la règle à tout le monde."
+msgstr "La valeur « * » appliquerait la règle à tout le monde."
+
+msgid "Expression régulière invalide : écrivez-la entre deux barres, par exemple /^GRP-/."
+msgstr "Expression régulière invalide : écrivez-la entre deux barres, par exemple /^GRP-/."
+
+msgid "Cette expression régulière accepte une valeur vide : la règle s'appliquerait à tout le monde."
+msgstr "Cette expression régulière accepte une valeur vide : la règle s'appliquerait à tout le monde."
+
+msgid "Plage d'adresses invalide : écrivez-la sous la forme 192.0.2.0/24."
+msgstr "Plage d'adresses invalide : écrivez-la sous la forme 192.0.2.0/24."
+
+msgid "Aucune action : indiquez ce que la règle doit attribuer."
+msgstr "Aucune action : indiquez ce que la règle doit attribuer."
+
+msgid "Colonne « sous-entités » : écrivez « oui » ou « non »."
+msgstr "Colonne « sous-entités » : écrivez « oui » ou « non »."
+
+msgid "« Sous-entités » demande une entité sur la même ligne."
+msgstr "« Sous-entités » demande une entité sur la même ligne."
+
+#, php-format
+msgid "Même nom que la ligne %s du tableau, avec un contenu différent."
+msgstr "Même nom que la ligne %s du tableau, avec un contenu différent."
+
+#, php-format
+msgid "Une règle « %s » existe déjà avec un autre contenu : elle n'est pas modifiée. Changez le nom ou le préfixe."
+msgstr "Une règle « %s » existe déjà avec un autre contenu : elle n'est pas modifiée. Changez le nom ou le préfixe."
+
+msgid "Contenu à importer"
+msgstr "Contenu à importer"
+
+msgid "Règles"
+msgstr "Règles"
+
+#, php-format
+msgid "%1$d règle(s) créée(s), %2$d déjà présente(s), %3$d groupe(s) créé(s)."
+msgstr "%1$d règle(s) créée(s), %2$d déjà présente(s), %3$d groupe(s) créé(s)."
+
+#, php-format
+msgid "%d refusée(s)"
+msgstr "%d refusée(s)"
+
+msgid "Activer les règles dès leur création (sinon elles restent sans effet jusqu'à ce que vous les activiez)"
+msgstr "Activer les règles dès leur création (sinon elles restent sans effet jusqu'à ce que vous les activiez)"
+
+msgid "Alors attribuer"
+msgstr "Alors attribuer"
+
+msgid "Aussi dans les sous-entités de cette entité"
+msgstr "Aussi dans les sous-entités de cette entité"
+
+msgid "Ces règles donnent des droits. Profils attribués :"
+msgstr "Ces règles donnent des droits. Profils attribués :"
+
+msgid "Choisissez une entité à laquelle vous avez accès, ou décochez les sous-entités si vous n'y avez pas accès."
+msgstr "Choisissez une entité à laquelle vous avez accès, ou décochez les sous-entités si vous n'y avez pas accès."
+
+#, php-format
+msgid "Colonnes obligatoires introuvables dans la première ligne : %s. Partez du modèle téléchargeable : sa première ligne porte les titres attendus."
+msgstr "Colonnes obligatoires introuvables dans la première ligne : %s. Partez du modèle téléchargeable : sa première ligne porte les titres attendus."
+
+msgid "Critères acceptés"
+msgstr "Critères acceptés"
+
+msgid "Créer les groupes qui n'existent pas encore"
+msgstr "Créer les groupes qui n'existent pas encore"
+
+msgid "Créez en une fois les règles déjà listées dans un tableur : droits et groupes donnés à la connexion, groupe chargé des tickets, entité du matériel inventorié. Une ligne du tableau donne une règle de GLPI. Les règles existantes ne sont jamais modifiées, et relancer l'import avec le même fichier ne crée aucun doublon."
+msgstr "Créez en une fois les règles déjà listées dans un tableur : droits et groupes donnés à la connexion, groupe chargé des tickets, entité du matériel inventorié. Une ligne du tableau donne une règle de GLPI. Les règles existantes ne sont jamais modifiées, et relancer l'import avec le même fichier ne crée aucun doublon."
+
+msgid "Début du nom des règles"
+msgstr "Début du nom des règles"
+
+msgid "Exporter les lignes refusées"
+msgstr "Exporter les lignes refusées"
+
+msgid "GLPI s'arrête à la première règle d'entité qui correspond, et les nouvelles règles sont placées après les autres. Si une règle plus générale existe déjà, remontez les nouvelles avant elle :"
+msgstr "GLPI s'arrête à la première règle d'entité qui correspond, et les nouvelles règles sont placées après les autres. Si une règle plus générale existe déjà, remontez les nouvelles avant elle :"
+
+#, php-format
+msgid "Groupes à créer : %s"
+msgstr "Groupes à créer : %s"
+
+msgid "Nom de la règle"
+msgstr "Nom de la règle"
+
+msgid "Opérateurs acceptés"
+msgstr "Opérateurs acceptés"
+
+msgid "Où s'appliquent les règles de tickets et où sont créés les groupes manquants. Sans effet sur les autres règles."
+msgstr "Où s'appliquent les règles de tickets et où sont créés les groupes manquants. Sans effet sur les autres règles."
+
+msgid "Pour les retrouver facilement dans la liste des règles de GLPI."
+msgstr "Pour les retrouver facilement dans la liste des règles de GLPI."
+
+msgid "Quelles règles voulez-vous créer ?"
+msgstr "Quelles règles voulez-vous créer ?"
+
+msgid "Revoir ou annuler cet import"
+msgstr "Revoir ou annuler cet import"
+
+msgid "Rien n'a été créé : des données de GLPI ont changé depuis l'aperçu. Vérifiez le nouvel aperçu ci-dessous, puis confirmez."
+msgstr "Rien n'a été créé : des données de GLPI ont changé depuis l'aperçu. Vérifiez le nouvel aperçu ci-dessous, puis confirmez."
+
+msgid "Rien n'est créé à cette étape."
+msgstr "Rien n'est créé à cette étape."
+
+msgid "Si"
+msgstr "Si"
+
+msgid "Téléchargez le modèle, remplissez-le dans votre tableur, enregistrez-le en CSV, puis vérifiez l'aperçu avant de créer les règles. Elles sont créées désactivées : relisez-les dans GLPI, puis activez-les."
+msgstr "Téléchargez le modèle, remplissez-le dans votre tableur, enregistrez-le en CSV, puis vérifiez l'aperçu avant de créer les règles. Elles sont créées désactivées : relisez-les dans GLPI, puis activez-les."
+
+msgid "Un autre attribut de l'annuaire (« department » par exemple) se déclare d'abord dans GLPI :"
+msgstr "Un autre attribut de l'annuaire (« department » par exemple) se déclare d'abord dans GLPI :"
+
+msgid "Un modèle par type de règle, avec des lignes d'exemple fictives à remplacer. Groupes, entités et profils s'écrivent avec leur nom dans GLPI (nom complet si plusieurs se ressemblent : Support > Niveau 1)."
+msgstr "Un modèle par type de règle, avec des lignes d'exemple fictives à remplacer. Groupes, entités et profils s'écrivent avec leur nom dans GLPI (nom complet si plusieurs se ressemblent : Support > Niveau 1)."
+
+msgid "Voir les règles dans GLPI"
+msgstr "Voir les règles dans GLPI"
+
+msgid "adresses IP"
+msgstr "adresses IP"
+
+msgid "catégories de tickets"
+msgstr "catégories de tickets"
+
+msgid "déjà présente"
+msgstr "déjà présente"
+
+msgid "et ses sous-entités"
+msgstr "et ses sous-entités"
+
+msgid "groupe à créer"
+msgstr "groupe à créer"
+
+msgid "refusée"
+msgstr "refusée"
+
+msgid "Annuler supprime seulement les règles créées par cet import et inchangées depuis. Une règle dont vous avez modifié les critères ou les actions est gardée. Les groupes créés avec l'import restent en place ; vérifiez aussi les habilitations des personnes connectées entre-temps si les règles étaient actives."
+msgstr "Annuler supprime seulement les règles créées par cet import et inchangées depuis. Une règle dont vous avez modifié les critères ou les actions est gardée. Les groupes créés avec l'import restent en place ; vérifiez aussi les habilitations des personnes connectées entre-temps si les règles étaient actives."
+
+msgid "Aucune règle dans cet import."
+msgstr "Aucune règle dans cet import."
+
+msgid "Retour à l'historique"
+msgstr "Retour à l'historique"
+
+msgid "Revoir les règles créées par un import et, si besoin, annuler cet import."
+msgstr "Revoir les règles créées par un import et, si besoin, annuler cet import."
+
+msgid "Règle"
+msgstr "Règle"
+
+#, php-format
+msgid "Règle n° %d"
+msgstr "Règle n° %d"
+
+msgid "Supprimer les règles créées par cet import ?"
+msgstr "Supprimer les règles créées par cet import ?"
+
+msgid "active"
+msgstr "active"
+
+msgid "modifiée depuis l'import, sera gardée"
+msgstr "modifiée depuis l'import, sera gardée"
+
+msgid "supprimée"
+msgstr "supprimée"
+
+#, php-format
+msgid "%d règle"
+msgid_plural "%d règles"
+msgstr[0] "%d règle"
+msgstr[1] "%d règles"
+
+#, php-format
+msgid "Créer %d règle"
+msgid_plural "Créer %d règles"
+msgstr[0] "Créer %d règle"
+msgstr[1] "Créer %d règles"
+
+#, php-format
+msgid "Annuler l'import (%d règle à supprimer)"
+msgid_plural "Annuler l'import (%d règles à supprimer)"
+msgstr[0] "Annuler l'import (%d règle à supprimer)"
+msgstr[1] "Annuler l'import (%d règles à supprimer)"
+
+msgid "Import de matériels"
+msgstr "Import de matériels"
+
+msgid "Revoir les matériels créés par un import et, si besoin, annuler cet import."
+msgstr "Revoir les matériels créés par un import et, si besoin, annuler cet import."
+
+msgid "Annuler supprime définitivement les matériels créés par cet import et inchangés depuis. Un matériel modifié, inventorié ou lié à un ticket, un contrat ou un document est gardé. Les intitulés créés avec l'import (modèles, lieux, fabricants...) restent en place."
+msgstr "Annuler supprime définitivement les matériels créés par cet import et inchangés depuis. Un matériel modifié, inventorié ou lié à un ticket, un contrat ou un document est gardé. Les intitulés créés avec l'import (modèles, lieux, fabricants...) restent en place."
+
+#, php-format
+msgid "%d matériel"
+msgid_plural "%d matériels"
+msgstr[0] "%d matériel"
+msgstr[1] "%d matériels"
+
+msgid "Supprimer définitivement les matériels créés par cet import ?"
+msgstr "Supprimer définitivement les matériels créés par cet import ?"
+
+#, php-format
+msgid "Annuler l'import (%d matériel à supprimer)"
+msgid_plural "Annuler l'import (%d matériels à supprimer)"
+msgstr[0] "Annuler l'import (%d matériel à supprimer)"
+msgstr[1] "Annuler l'import (%d matériels à supprimer)"
+
+#, php-format
+msgid "Matériel n° %d"
+msgstr "Matériel n° %d"
+
+msgid "supprimé"
+msgstr "supprimé"
+
+msgid "modifié ou utilisé depuis l'import, sera gardé"
+msgstr "modifié ou utilisé depuis l'import, sera gardé"
+
+msgid "inchangé, mais vous n'avez pas le droit de le supprimer"
+msgstr "inchangé, mais vous n'avez pas le droit de le supprimer"
+
+msgid "inchangé"
+msgstr "inchangé"
+
+msgid "Aucun matériel dans cet import."
+msgstr "Aucun matériel dans cet import."
+
+msgid "Importer un parc"
+msgstr "Importer un parc"
+
+msgid "Créez en une fois les matériels d'un autre outil (Snipe-IT) ou d'un tableur : ordinateurs, écrans, imprimantes, téléphones, réseau, périphériques et actifs personnalisés. Les matériels déjà présents ne sont jamais modifiés, et relancer l'import avec le même fichier ne crée aucun doublon."
+msgstr "Créez en une fois les matériels d'un autre outil (Snipe-IT) ou d'un tableur : ordinateurs, écrans, imprimantes, téléphones, réseau, périphériques et actifs personnalisés. Les matériels déjà présents ne sont jamais modifiés, et relancer l'import avec le même fichier ne crée aucun doublon."
+
+msgid "Choisissez le fichier, demandez l'aperçu, vérifiez le type GLPI de chaque catégorie et les lignes refusées, puis créez les matériels."
+msgstr "Choisissez le fichier, demandez l'aperçu, vérifiez le type GLPI de chaque catégorie et les lignes refusées, puis créez les matériels."
+
+#, php-format
+msgid "%1$d matériel(s) créé(s), %2$d déjà présent(s), %3$d intitulé(s) créé(s)."
+msgstr "%1$d matériel(s) créé(s), %2$d déjà présent(s), %3$d intitulé(s) créé(s)."
+
+msgid "Ce fichier n'est pas une correspondance enregistrée par cette page."
+msgstr "Ce fichier n'est pas une correspondance enregistrée par cette page."
+
+msgid "Rien n'a été créé : vos choix ou des données de GLPI ont changé depuis l'aperçu. Vérifiez le nouvel aperçu ci-dessous, puis confirmez."
+msgstr "Rien n'a été créé : vos choix ou des données de GLPI ont changé depuis l'aperçu. Vérifiez le nouvel aperçu ci-dessous, puis confirmez."
+
+msgid "D'où vient le fichier ?"
+msgstr "D'où vient le fichier ?"
+
+msgid "Autre outil ou tableur"
+msgstr "Autre outil ou tableur"
+
+msgid "Dates écrites avec des barres"
+msgstr "Dates écrites avec des barres"
+
+msgid "Où sont créés les matériels et les intitulés manquants."
+msgstr "Où sont créés les matériels et les intitulés manquants."
+
+msgid "Correspondance enregistrée (facultatif)"
+msgstr "Correspondance enregistrée (facultatif)"
+
+msgid "Le fichier JSON téléchargé depuis un aperçu précédent."
+msgstr "Le fichier JSON téléchargé depuis un aperçu précédent."
+
+msgid "Créer les intitulés manquants (fabricants, modèles, types, lieux, statuts, fournisseurs) que vous avez le droit de créer"
+msgstr "Créer les intitulés manquants (fabricants, modèles, types, lieux, statuts, fournisseurs) que vous avez le droit de créer"
+
+msgid "Préparer le fichier"
+msgstr "Préparer le fichier"
+
+msgid "ouvrez « Reports > Custom Asset Report », cochez les colonnes utiles (étiquette, numéro de série, modèle, catégorie, fabricant, statut, lieu, identifiant de l'utilisateur, achat, garantie), puis générez le rapport CSV. L'export de la liste des actifs convient aussi."
+msgstr "ouvrez « Reports > Custom Asset Report », cochez les colonnes utiles (étiquette, numéro de série, modèle, catégorie, fabricant, statut, lieu, identifiant de l'utilisateur, achat, garantie), puis générez le rapport CSV. L'export de la liste des actifs convient aussi."
+
+msgid "télécharger un modèle à remplir"
+msgstr "télécharger un modèle à remplir"
+
+msgid "Un matériel est reconnu par son numéro de série ou d'inventaire, à défaut par son nom, parmi ceux des entités auxquelles vous avez accès."
+msgstr "Un matériel est reconnu par son numéro de série ou d'inventaire, à défaut par son nom, parmi ceux des entités auxquelles vous avez accès."
+
+msgid "Un utilisateur introuvable ne bloque pas la ligne : son nom est gardé en texte sur la fiche."
+msgstr "Un utilisateur introuvable ne bloque pas la ligne : son nom est gardé en texte sur la fiche."
+
+#, php-format
+msgid "%d écartée(s) par votre choix"
+msgstr "%d écartée(s) par votre choix"
+
+msgid "Quel type de matériel GLPI pour chaque catégorie ?"
+msgstr "Quel type de matériel GLPI pour chaque catégorie ?"
+
+msgid "Type par défaut"
+msgstr "Type par défaut"
+
+msgid "Aucun : refuser la ligne"
+msgstr "Aucun : refuser la ligne"
+
+msgid "Correspondance des colonnes"
+msgstr "Correspondance des colonnes"
+
+msgid "Non importé"
+msgstr "Non importé"
+
+msgid "Aucune colonne reconnue : vérifiez l'origine du fichier, ou choisissez les colonnes ci-dessus puis mettez l'aperçu à jour."
+msgstr "Aucune colonne reconnue : vérifiez l'origine du fichier, ou choisissez les colonnes ci-dessus puis mettez l'aperçu à jour."
+
+#, php-format
+msgid "Colonnes non importées : %s"
+msgstr "Colonnes non importées : %s"
+
+#, php-format
+msgid "À créer, %1$s : %2$s"
+msgstr "À créer, %1$s : %2$s"
+
+msgid "Mettre à jour l'aperçu"
+msgstr "Mettre à jour l'aperçu"
+
+#, php-format
+msgid "Créer %d matériel"
+msgid_plural "Créer %d matériels"
+msgstr[0] "Créer %d matériel"
+msgstr[1] "Créer %d matériels"
+
+msgid "Enregistrer la correspondance (JSON)"
+msgstr "Enregistrer la correspondance (JSON)"
+
+msgid "Caractéristiques"
+msgstr "Caractéristiques"
+
+msgid "Affectation"
+msgstr "Affectation"
+
+msgid "Achat"
+msgstr "Achat"
+
+msgid "déjà présent, ignoré"
+msgstr "déjà présent, ignoré"
+
+msgid "dans la corbeille"
+msgstr "dans la corbeille"
+
+msgid "écartée"
+msgstr "écartée"
+
+msgid "Ne pas importer"
+msgstr "Ne pas importer"
+
+msgid "jour/mois/année (31/12/2025)"
+msgstr "jour/mois/année (31/12/2025)"
+
+msgid "mois/jour/année (12/31/2025)"
+msgstr "mois/jour/année (12/31/2025)"
+
+#, php-format
+msgid "%1$d matériel(s) supprimé(s), %2$d modifié(s) ou utilisé(s) depuis l'import et gardé(s), %3$d déjà absent(s), %4$d refusé(s) par GLPI."
+msgstr "%1$d matériel(s) supprimé(s), %2$d modifié(s) ou utilisé(s) depuis l'import et gardé(s), %3$d déjà absent(s), %4$d refusé(s) par GLPI."
+
+msgid "matériel créé, mais données d'achat refusées par GLPI."
+msgstr "matériel créé, mais données d'achat refusées par GLPI."
+
+#, php-format
+msgid "Import de matériels (%d)"
+msgstr "Import de matériels (%d)"
+
+msgid "Catégorie d'origine (type)"
+msgstr "Catégorie d'origine (type)"
+
+msgid "Référence du modèle"
+msgstr "Référence du modèle"
+
+msgid "Lieu par défaut (si le lieu est vide)"
+msgstr "Lieu par défaut (si le lieu est vide)"
+
+msgid "Utilisateur (identifiant)"
+msgstr "Utilisateur (identifiant)"
+
+msgid "Courriel de l'utilisateur"
+msgstr "Courriel de l'utilisateur"
+
+msgid "Confié à : personne, lieu ou matériel"
+msgstr "Confié à : personne, lieu ou matériel"
+
+msgid "Prix d'achat"
+msgstr "Prix d'achat"
+
+msgid "Garantie (mois)"
+msgstr "Garantie (mois)"
+
+msgid "Type de matériel inconnu : choisissez un type par défaut."
+msgstr "Type de matériel inconnu : choisissez un type par défaut."
+
+#, php-format
+msgid "Choisissez le type GLPI de la catégorie « %s »."
+msgstr "Choisissez le type GLPI de la catégorie « %s »."
+
+#, php-format
+msgid "Le groupe « %s » ne peut pas contenir de matériel (réglage de sa fiche)."
+msgstr "Le groupe « %s » ne peut pas contenir de matériel (réglage de sa fiche)."
+
+#, php-format
+msgid "Le statut « %s » n'est pas proposé pour ce type de matériel (réglage de sa fiche dans GLPI)."
+msgstr "Le statut « %s » n'est pas proposé pour ce type de matériel (réglage de sa fiche dans GLPI)."
+
+#, php-format
+msgid "« %s » n'est pas dans la liste des types de GLPI : ce champ restera vide."
+msgstr "« %s » n'est pas dans la liste des types de GLPI : ce champ restera vide."
+
+#, php-format
+msgid "Utilisateur « %s » introuvable parmi ceux que vous pouvez consulter : le nom sera gardé en texte."
+msgstr "Utilisateur « %s » introuvable parmi ceux que vous pouvez consulter : le nom sera gardé en texte."
+
+msgid "Données d'achat non reprises : ce type ne les accepte pas, ou vous n'avez pas le droit de les créer."
+msgstr "Données d'achat non reprises : ce type ne les accepte pas, ou vous n'avez pas le droit de les créer."
+
+#, php-format
+msgid "%1$s « %2$s » introuvable : cochez la création des intitulés manquants, ou créez-le d'abord (import des référentiels pour une arborescence)."
+msgstr "%1$s « %2$s » introuvable : cochez la création des intitulés manquants, ou créez-le d'abord (import des référentiels pour une arborescence)."
+
+msgid "Ni nom, ni numéro de série, ni numéro d'inventaire."
+msgstr "Ni nom, ni numéro de série, ni numéro d'inventaire."
+
+#, php-format
+msgid "Date « %s » illisible : écrivez-la sous la forme 2025-09-01, ou changez le format des dates."
+msgstr "Date « %s » illisible : écrivez-la sous la forme 2025-09-01, ou changez le format des dates."
+
+#, php-format
+msgid "Prix « %s » illisible ou ambigu : écrivez-le sous la forme 1234.50."
+msgstr "Prix « %s » illisible ou ambigu : écrivez-le sous la forme 1234.50."
+
+#, php-format
+msgid "Garantie « %s » illisible : nombre de mois attendu, 600 au plus."
+msgstr "Garantie « %s » illisible : nombre de mois attendu, 600 au plus."
