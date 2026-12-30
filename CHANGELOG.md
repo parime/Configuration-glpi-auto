@@ -28,6 +28,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Import de tickets, auteur nommé « Support »** (#575). Un message signé de ce nom n'est plus attribué au
+  compte interne de GLPI, qui porte le même nom : le nom d'origine reste affiché.
 - **Import CSV, fichier des commentaires** (#617). Quand ce fichier avait à la fois une colonne « ID »
   (numéro du message) et une colonne « Ticket Number », aucun commentaire n'était rattaché à son
   ticket. La colonne qui nomme le ticket passe d'abord, et elle peut être choisie à l'écran.
