@@ -62,6 +62,7 @@ final class HttpAllowlistTest extends TestCase
             $this->codeOf(static fn () => Http::get(self::REFUSED, ['query' => ['q' => 'fictif']]))
         );
         $this->assertSame(Http::ERROR_URL_NOT_ALLOWED, $this->codeOf(static fn () => Http::getResponse(self::REFUSED)));
+        $this->assertSame(Http::ERROR_URL_NOT_ALLOWED, $this->codeOf(static fn () => Http::post(self::REFUSED, ['a' => 'b'], [], 5)));
     }
 
     public function testRedirectTargetsAreChecked(): void

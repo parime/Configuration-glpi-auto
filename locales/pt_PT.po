@@ -14033,7 +14033,7 @@ msgstr "Item nº %d"
 
 #: front/itopimport.php
 msgid "iTop refuse l'accès : vérifiez l'identifiant et le mot de passe (ou le jeton), le profil « REST Services User » du compte et ses droits de lecture."
-msgstr "O iTop recusa o acesso: verifique o utilizador e a palavra-passe (ou o token), o perfil «REST Services User» da conta e as suas permissões de leitura."
+msgstr "O iTop recusa o acesso: verifique o usuário e a senha (ou o token), o perfil «REST Services User» da conta e as suas permissões de leitura."
 
 #: front/itopimport.php
 msgid "Cette version d'iTop ne propose pas la version 1.4 de l'API : iTop 2.7 ou plus récent est nécessaire."
@@ -14065,12 +14065,12 @@ msgstr "iTop inacessível a partir do servidor GLPI (rede, proxy ou certificado)
 
 #: front/itopimport.php
 msgid "Adresse refusée par les réglages de sécurité de GLPI."
-msgstr "Endereço recusado pelas definições de segurança do GLPI."
+msgstr "Endereço recusado pelas configurações de segurança do GLPI."
 
 #: front/itopimport.php
 #, php-format
 msgid "GLPI refuse par défaut les appels vers un réseau privé. Pour un iTop interne, un administrateur ajoute %s à la constante GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (fichier config/local_define.php)."
-msgstr "O GLPI recusa por predefinição as chamadas para uma rede privada. Para um iTop interno, um administrador adiciona %s à constante GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (ficheiro config/local_define.php)."
+msgstr "O GLPI recusa por padrão as chamadas para uma rede privada. Para um iTop interno, um administrador adiciona %s à constante GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (arquivo config/local_define.php)."
 
 #: front/itopimport.php
 msgid "Des éléments ont changé pendant la lecture : relancez l'aperçu pour les reprendre tous."
@@ -14083,7 +14083,7 @@ msgstr "Mais de %d elementos: apenas os primeiros são importados."
 
 #: front/itopimport.php
 msgid "Contacts illisibles avec ce compte : les personnes sont reconnues par leur nom seulement."
-msgstr "Contactos ilegíveis com esta conta: as pessoas são reconhecidas apenas pelo nome."
+msgstr "Contatos ilegíveis com esta conta: as pessoas são reconhecidas apenas pelo nome."
 
 #: front/itopimport.php
 msgid "Ticket sans référence ou sans titre : ignoré."
@@ -14091,7 +14091,7 @@ msgstr "Ticket sem referência ou sem título: ignorado."
 
 #: front/itopimport.php
 msgid "Renseignez l'adresse d'iTop (HTTPS), un identifiant et son mot de passe ou un jeton, et une entité à laquelle vous avez accès."
-msgstr "Indique o endereço do iTop (HTTPS), um utilizador e a respetiva palavra-passe ou um token, e uma entidade à qual tenha acesso."
+msgstr "Indique o endereço do iTop (HTTPS), um usuário e a respectiva senha ou um token, e uma entidade à qual tenha acesso."
 
 #: front/itopimport.php
 msgid "Date invalide : utilisez le format AAAA-MM-JJ."
@@ -14150,25 +14150,25 @@ msgstr "Do iTop"
 #: templates/csv_import.html.twig
 #, php-format
 msgid "%1$d ligne(s) du fichier des commentaires sans ticket correspondant, non importée(s) (par exemple : %2$s). Vérifiez la colonne du numéro de ticket."
-msgstr "%1$d linha(s) do ficheiro de comentários sem ticket correspondente, não importada(s) (por exemplo: %2$s). Verifique a coluna do número do ticket."
+msgstr "%1$d linha(s) do arquivo de comentários sem ticket correspondente, não importada(s) (por exemplo: %2$s). Verifique a coluna do número do ticket."
 
 #: templates/csv_import.html.twig
 #, php-format
 msgid "Fichier des commentaires : %d commentaire(s) lus, rattachés aux tickets par la colonne choisie ci-dessous."
-msgstr "Ficheiro de comentários: %d comentário(s) lido(s), associados aos tickets pela coluna escolhida abaixo."
+msgstr "Arquivo de comentários: %d comentário(s) lido(s), associados aos tickets pela coluna escolhida abaixo."
 
 #: templates/csv_import.html.twig
 #, php-format
 msgid "Fichier des commentaires : %d ligne(s) rattachée(s) à un ticket."
-msgstr "Ficheiro de comentários: %d linha(s) associada(s) a um ticket."
+msgstr "Arquivo de comentários: %d linha(s) associada(s) a um ticket."
 
 #: templates/csv_import.html.twig
 msgid "Fichier des commentaires : colonne du numéro de ticket"
-msgstr "Ficheiro de comentários: coluna do número do ticket"
+msgstr "Arquivo de comentários: coluna do número do ticket"
 
 #: templates/csv_import.html.twig
 msgid "Fichier des commentaires : colonne du ticket ou du commentaire non reconnue. Choisissez celle du ticket ci-dessous ; celle du texte doit s'appeler « Commentaire »."
-msgstr "Ficheiro de comentários: coluna do ticket ou do comentário não reconhecida. Escolha abaixo a do ticket; a do texto deve chamar-se «Comentário»."
+msgstr "Arquivo de comentários: coluna do ticket ou do comentário não reconhecida. Escolha abaixo a do ticket; a do texto deve chamar-se «Comentário»."
 
 #: templates/csv_import.html.twig
 msgid "Historique non fourni : les tickets seront importés sans suivi."
@@ -14176,7 +14176,7 @@ msgstr "Histórico não fornecido: os tickets serão importados sem acompanhamen
 
 #: templates/csv_import.html.twig
 msgid "L'export d'une file osTicket ne contient pas les réponses ; un second fichier CSV permet de les reprendre."
-msgstr "A exportação de uma fila do osTicket não contém as respostas; um segundo ficheiro CSV permite recuperá-las."
+msgstr "A exportação de uma fila do osTicket não contém as respostas; um segundo arquivo CSV permite recuperá-las."
 
 #: templates/csv_import.html.twig
 msgid "Les mêmes valeurs que l'identifiant d'origine des tickets, et non le numéro du message."
@@ -14192,7 +14192,7 @@ msgstr "osTicket (exportação CSV de uma fila de tickets)"
 
 #: templates/csv_import.html.twig
 msgid "osTicket : ouvrez une file de tickets, puis « Export ». Ce fichier ne contient pas les réponses ; pour les reprendre, ajoutez un second fichier dans les options."
-msgstr "osTicket: abra uma fila de tickets e depois «Export». Este ficheiro não contém as respostas; para as recuperar, adicione um segundo ficheiro nas opções."
+msgstr "osTicket: abra uma fila de tickets e depois «Export». Este arquivo não contém as respostas; para as recuperar, adicione um segundo arquivo nas opções."
 
 #: templates/itop_import.html.twig
 #, php-format
@@ -14212,7 +14212,7 @@ msgstr "%d servidor(es) e PC lidos: é necessária a permissão de criar computa
 #: templates/itop_import.html.twig
 #, php-format
 msgid "%d tickets au plus par lecture : pour un historique plus long, importez-le période par période."
-msgstr "%d tickets no máximo por leitura: para um histórico mais longo, importe-o período a período."
+msgstr "%d tickets no máximo por leitura: para um histórico mais longo, importe-o período por período."
 
 #: templates/itop_import.html.twig
 msgid "Adresse d'iTop"
@@ -14220,7 +14220,7 @@ msgstr "Endereço do iTop"
 
 #: templates/itop_import.html.twig
 msgid "Autoriser HTTP (mot de passe transmis en clair : réseau interne seulement)"
-msgstr "Permitir HTTP (palavra-passe transmitida em claro: apenas rede interna)"
+msgstr "Permitir HTTP (senha transmitida sem criptografia: apenas rede interna)"
 
 #: templates/itop_import.html.twig
 #, php-format
@@ -14233,7 +14233,7 @@ msgstr "Entidade dos tickets e do equipamento de cada organização: é proposta
 
 #: templates/itop_import.html.twig
 msgid "Entité par défaut"
-msgstr "Entidade predefinida"
+msgstr "Entidade padrão"
 
 #: templates/itop_import.html.twig
 #, php-format
@@ -14242,7 +14242,7 @@ msgstr "Histórico: %1$d acompanhamento(s) público(s) e %2$d acompanhamento(s) 
 
 #: templates/itop_import.html.twig
 msgid "Identifiant iTop"
-msgstr "Utilizador do iTop"
+msgstr "Usuário do iTop"
 
 #: templates/itop_import.html.twig
 #, php-format
@@ -14264,7 +14264,7 @@ msgstr "A API do iTop não é acessível a partir do GLPI?"
 
 #: templates/itop_import.html.twig
 msgid "Lecture seule. Le compte iTop doit avoir le profil « REST Services User » et le droit de lire les tickets et les contacts. Le mot de passe ou le jeton sert uniquement à cette lecture : il n'est jamais enregistré. Aucune notification n'est envoyée."
-msgstr "Apenas leitura. A conta do iTop deve ter o perfil «REST Services User» e a permissão de ler os tickets e os contactos. A palavra-passe ou o token servem apenas para esta leitura: nunca são guardados. Nenhuma notificação é enviada."
+msgstr "Apenas leitura. A conta do iTop deve ter o perfil «REST Services User» e a permissão de ler os tickets e os contatos. A senha ou o token servem apenas para esta leitura: nunca são guardados. Nenhuma notificação é enviada."
 
 #: templates/itop_import.html.twig
 msgid "Lire aussi les serveurs, les PC et les logiciels"
@@ -14272,7 +14272,7 @@ msgstr "Ler também os servidores, os PC e o software"
 
 #: templates/itop_import.html.twig
 msgid "Mot de passe iTop"
-msgstr "Palavra-passe do iTop"
+msgstr "Senha do iTop"
 
 #: templates/itop_import.html.twig
 msgid "Nouvelle entité"
@@ -14296,19 +14296,19 @@ msgstr "Ou token do iTop"
 
 #: templates/itop_import.html.twig
 msgid "Ouverts jusqu'au (facultatif)"
-msgstr "Abertos até (facultativo)"
+msgstr "Abertos até (opcional)"
 
 #: templates/itop_import.html.twig
 msgid "Ouverts à partir du (facultatif)"
-msgstr "Abertos a partir de (facultativo)"
+msgstr "Abertos a partir de (opcional)"
 
 #: templates/itop_import.html.twig
 msgid "Reprendre dans GLPI les demandes et incidents d'iTop, avec leur historique, lus directement par son API."
-msgstr "Recuperar no GLPI os pedidos e incidentes do iTop, com o seu histórico, lidos diretamente pela sua API."
+msgstr "Recuperar no GLPI as solicitações e incidentes do iTop, com o seu histórico, lidos diretamente pela sua API."
 
 #: templates/itop_import.html.twig
 msgid "Un jeton d'application ou personnel d'iTop remplace l'identifiant et le mot de passe."
-msgstr "Um token de aplicação ou pessoal do iTop substitui o utilizador e a palavra-passe."
+msgstr "Um token de aplicação ou pessoal do iTop substitui o usuário e a senha."
 
 #: templates/itop_import.html.twig
 msgid "Un ordinateur au même numéro de série ou d'inventaire n'est ni recréé ni modifié. Fabricants, modèles, types et lieux absents sont créés. L'import peut être annulé depuis l'historique."

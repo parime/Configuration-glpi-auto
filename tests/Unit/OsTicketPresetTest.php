@@ -38,7 +38,7 @@ final class OsTicketPresetTest extends TestCase
 
     private const EXPORT = "\xEF\xBB\xBF" . self::HEADER . "\n"
         . '00201,2026-11-03 09:15:00,Étiquette à imprimer,Camille Durand,camille.durand@exemple.invalid,Emergency,Support,'
-        . "Matériel,Web,Resolved,2026-11-04 10:00:00,,,,2026-11-04 10:00:00,No,No,No,Yes,Alex Martin,Support N1,3,0,0,0\n"
+        . "Postes fictifs,Web,Resolved,2026-11-04 10:00:00,,,,2026-11-04 10:00:00,No,No,No,Yes,Alex Martin,Support N1,3,0,0,0\n"
         . "00202,2026-11-05 08:00:00,'=Titre en formule,Lou Petit,lou.petit@exemple.invalid,Low,Support,,Email,Open,,,,,,"
         . "No,No,No,No,,,1,0,0,0\n";
 
@@ -95,7 +95,7 @@ final class OsTicketPresetTest extends TestCase
         $this->assertSame('camille.durand@exemple.invalid', $first['reporter_email']);
         $this->assertSame('Alex Martin', $first['assignee']);
         $this->assertSame('Support N1', $first['group']);
-        $this->assertSame('Matériel', $first['category']);
+        $this->assertSame('Postes fictifs', $first['category']);
         $this->assertSame('2026-11-03 09:15:00', $first['created']);
         $this->assertSame('2026-11-04 10:00:00', $first['resolved']);
         $this->assertSame([], $first['comments'], 'Le nombre de messages n\'est pas un commentaire.');
