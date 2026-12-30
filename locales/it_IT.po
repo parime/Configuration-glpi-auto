@@ -12068,3 +12068,250 @@ msgid "Annuler l'import (%d règle à supprimer)"
 msgid_plural "Annuler l'import (%d règles à supprimer)"
 msgstr[0] "Annullare l'importazione (%d regola da eliminare)"
 msgstr[1] "Annullare l'importazione (%d regole da eliminare)"
+
+msgid "Import de matériels"
+msgstr "Importazione di apparati"
+
+msgid "Revoir les matériels créés par un import et, si besoin, annuler cet import."
+msgstr "Rivedere gli apparati creati da un'importazione e, se necessario, annullarla."
+
+msgid "Annuler supprime définitivement les matériels créés par cet import et inchangés depuis. Un matériel modifié, inventorié ou lié à un ticket, un contrat ou un document est gardé. Les intitulés créés avec l'import (modèles, lieux, fabricants...) restent en place."
+msgstr "L'annullamento elimina definitivamente gli apparati creati da questa importazione e rimasti invariati. Un apparato modificato, inventariato o collegato a un ticket, un contratto o un documento viene conservato. I valori di elenco creati con l'importazione (modelli, luoghi, produttori...) restano."
+
+#, php-format
+msgid "%d matériel"
+msgid_plural "%d matériels"
+msgstr[0] "%d apparato"
+msgstr[1] "%d apparati"
+
+msgid "Supprimer définitivement les matériels créés par cet import ?"
+msgstr "Eliminare definitivamente gli apparati creati da questa importazione?"
+
+#, php-format
+msgid "Annuler l'import (%d matériel à supprimer)"
+msgid_plural "Annuler l'import (%d matériels à supprimer)"
+msgstr[0] "Annullare l'importazione (%d apparato da eliminare)"
+msgstr[1] "Annullare l'importazione (%d apparati da eliminare)"
+
+#, php-format
+msgid "Matériel n° %d"
+msgstr "Apparato n. %d"
+
+msgid "supprimé"
+msgstr "eliminato"
+
+msgid "modifié ou utilisé depuis l'import, sera gardé"
+msgstr "modificato o utilizzato dopo l'importazione, sarà conservato"
+
+msgid "inchangé, mais vous n'avez pas le droit de le supprimer"
+msgstr "invariato, ma non ha il diritto di eliminarlo"
+
+msgid "inchangé"
+msgstr "invariato"
+
+msgid "Aucun matériel dans cet import."
+msgstr "Nessun apparato in questa importazione."
+
+msgid "Importer un parc"
+msgstr "Importare un parco"
+
+msgid "Créez en une fois les matériels d'un autre outil (Snipe-IT) ou d'un tableur : ordinateurs, écrans, imprimantes, téléphones, réseau, périphériques et actifs personnalisés. Les matériels déjà présents ne sont jamais modifiés, et relancer l'import avec le même fichier ne crée aucun doublon."
+msgstr "Crei in una sola volta gli apparati di un altro strumento (Snipe-IT) o di un foglio di calcolo: computer, monitor, stampanti, telefoni, rete, periferiche e asset personalizzati. Gli apparati già presenti non vengono mai modificati, e ripetere l'importazione con lo stesso file non crea duplicati."
+
+msgid "Choisissez le fichier, demandez l'aperçu, vérifiez le type GLPI de chaque catégorie et les lignes refusées, puis créez les matériels."
+msgstr "Scelga il file, richieda l'anteprima, verifichi il tipo GLPI di ogni categoria e le righe rifiutate, poi crei gli apparati."
+
+#, php-format
+msgid "%1$d matériel(s) créé(s), %2$d déjà présent(s), %3$d intitulé(s) créé(s)."
+msgstr "%1$d apparato/i creato/i, %2$d già presente/i, %3$d valore/i di elenco creato/i."
+
+msgid "Ce fichier n'est pas une correspondance enregistrée par cette page."
+msgstr "Questo file non è una corrispondenza salvata da questa pagina."
+
+msgid "Rien n'a été créé : vos choix ou des données de GLPI ont changé depuis l'aperçu. Vérifiez le nouvel aperçu ci-dessous, puis confirmez."
+msgstr "Non è stato creato nulla: le sue scelte o i dati di GLPI sono cambiati dopo l'anteprima. Verifichi la nuova anteprima qui sotto, poi confermi."
+
+msgid "D'où vient le fichier ?"
+msgstr "Da dove proviene il file?"
+
+msgid "Autre outil ou tableur"
+msgstr "Altro strumento o foglio di calcolo"
+
+msgid "Dates écrites avec des barres"
+msgstr "Date scritte con le barre"
+
+msgid "Où sont créés les matériels et les intitulés manquants."
+msgstr "Dove vengono creati gli apparati e i valori di elenco mancanti."
+
+msgid "Correspondance enregistrée (facultatif)"
+msgstr "Corrispondenza salvata (facoltativo)"
+
+msgid "Le fichier JSON téléchargé depuis un aperçu précédent."
+msgstr "Il file JSON scaricato da un'anteprima precedente."
+
+msgid "Créer les intitulés manquants (fabricants, modèles, types, lieux, statuts, fournisseurs) que vous avez le droit de créer"
+msgstr "Creare i valori di elenco mancanti (produttori, modelli, tipi, luoghi, stati, fornitori) che ha il diritto di creare"
+
+msgid "Préparer le fichier"
+msgstr "Preparare il file"
+
+msgid "ouvrez « Reports > Custom Asset Report », cochez les colonnes utiles (étiquette, numéro de série, modèle, catégorie, fabricant, statut, lieu, identifiant de l'utilisateur, achat, garantie), puis générez le rapport CSV. L'export de la liste des actifs convient aussi."
+msgstr "apra «Reports > Custom Asset Report», selezioni le colonne utili (etichetta, numero di serie, modello, categoria, produttore, stato, luogo, nome utente, acquisto, garanzia), poi generi il report CSV. Va bene anche l'esportazione dell'elenco degli asset."
+
+msgid "télécharger un modèle à remplir"
+msgstr "scaricare un modello da compilare"
+
+msgid "Un matériel est reconnu par son numéro de série ou d'inventaire, à défaut par son nom, parmi ceux des entités auxquelles vous avez accès."
+msgstr "Un apparato è riconosciuto dal numero di serie o di inventario, altrimenti dal nome, tra quelli delle entità a cui ha accesso."
+
+msgid "Un utilisateur introuvable ne bloque pas la ligne : son nom est gardé en texte sur la fiche."
+msgstr "Un utente non trovato non blocca la riga: il suo nome è conservato come testo nella scheda."
+
+#, php-format
+msgid "%d écartée(s) par votre choix"
+msgstr "%d esclusa/e per sua scelta"
+
+msgid "Quel type de matériel GLPI pour chaque catégorie ?"
+msgstr "Quale tipo di apparato GLPI per ogni categoria?"
+
+msgid "Type par défaut"
+msgstr "Tipo predefinito"
+
+msgid "Aucun : refuser la ligne"
+msgstr "Nessuno: rifiutare la riga"
+
+msgid "Correspondance des colonnes"
+msgstr "Corrispondenza delle colonne"
+
+msgid "Non importé"
+msgstr "Non importato"
+
+msgid "Aucune colonne reconnue : vérifiez l'origine du fichier, ou choisissez les colonnes ci-dessus puis mettez l'aperçu à jour."
+msgstr "Nessuna colonna riconosciuta: verifichi l'origine del file, oppure scelga le colonne qui sopra e aggiorni l'anteprima."
+
+#, php-format
+msgid "Colonnes non importées : %s"
+msgstr "Colonne non importate: %s"
+
+#, php-format
+msgid "À créer, %1$s : %2$s"
+msgstr "Da creare, %1$s: %2$s"
+
+msgid "Mettre à jour l'aperçu"
+msgstr "Aggiornare l'anteprima"
+
+#, php-format
+msgid "Créer %d matériel"
+msgid_plural "Créer %d matériels"
+msgstr[0] "Creare %d apparato"
+msgstr[1] "Creare %d apparati"
+
+msgid "Enregistrer la correspondance (JSON)"
+msgstr "Salvare la corrispondenza (JSON)"
+
+msgid "Caractéristiques"
+msgstr "Caratteristiche"
+
+msgid "Affectation"
+msgstr "Assegnazione"
+
+msgid "Achat"
+msgstr "Acquisto"
+
+msgid "déjà présent, ignoré"
+msgstr "già presente, ignorato"
+
+msgid "dans la corbeille"
+msgstr "nel cestino"
+
+msgid "écartée"
+msgstr "esclusa"
+
+msgid "Ne pas importer"
+msgstr "Non importare"
+
+msgid "jour/mois/année (31/12/2025)"
+msgstr "giorno/mese/anno (31/12/2025)"
+
+msgid "mois/jour/année (12/31/2025)"
+msgstr "mese/giorno/anno (12/31/2025)"
+
+#, php-format
+msgid "%1$d matériel(s) supprimé(s), %2$d modifié(s) ou utilisé(s) depuis l'import et gardé(s), %3$d déjà absent(s), %4$d refusé(s) par GLPI."
+msgstr "%1$d apparato/i eliminato/i, %2$d modificato/i o utilizzato/i dopo l'importazione e conservato/i, %3$d già assente/i, %4$d rifiutato/i da GLPI."
+
+msgid "matériel créé, mais données d'achat refusées par GLPI."
+msgstr "apparato creato, ma dati di acquisto rifiutati da GLPI."
+
+#, php-format
+msgid "Import de matériels (%d)"
+msgstr "Importazione di apparati (%d)"
+
+msgid "Catégorie d'origine (type)"
+msgstr "Categoria di origine (tipo)"
+
+msgid "Référence du modèle"
+msgstr "Riferimento del modello"
+
+msgid "Lieu par défaut (si le lieu est vide)"
+msgstr "Luogo predefinito (se il luogo è vuoto)"
+
+msgid "Utilisateur (identifiant)"
+msgstr "Utente (nome di accesso)"
+
+msgid "Courriel de l'utilisateur"
+msgstr "Email dell'utente"
+
+msgid "Confié à : personne, lieu ou matériel"
+msgstr "Affidato a: persona, luogo o apparato"
+
+msgid "Prix d'achat"
+msgstr "Prezzo di acquisto"
+
+msgid "Garantie (mois)"
+msgstr "Garanzia (mesi)"
+
+msgid "Type de matériel inconnu : choisissez un type par défaut."
+msgstr "Tipo di apparato sconosciuto: scelga un tipo predefinito."
+
+#, php-format
+msgid "Choisissez le type GLPI de la catégorie « %s »."
+msgstr "Scelga il tipo GLPI della categoria «%s»."
+
+#, php-format
+msgid "Le groupe « %s » ne peut pas contenir de matériel (réglage de sa fiche)."
+msgstr "Il gruppo «%s» non può contenere apparati (impostazione della sua scheda)."
+
+#, php-format
+msgid "Le statut « %s » n'est pas proposé pour ce type de matériel (réglage de sa fiche dans GLPI)."
+msgstr "Lo stato «%s» non è proposto per questo tipo di apparato (impostazione della sua scheda in GLPI)."
+
+#, php-format
+msgid "« %s » n'est pas dans la liste des types de GLPI : ce champ restera vide."
+msgstr "«%s» non è nell'elenco dei tipi di GLPI: questo campo resterà vuoto."
+
+#, php-format
+msgid "Utilisateur « %s » introuvable parmi ceux que vous pouvez consulter : le nom sera gardé en texte."
+msgstr "Utente «%s» non trovato tra quelli che può consultare: il nome sarà conservato come testo."
+
+msgid "Données d'achat non reprises : ce type ne les accepte pas, ou vous n'avez pas le droit de les créer."
+msgstr "Dati di acquisto non ripresi: questo tipo non li accetta, o non ha il diritto di crearli."
+
+#, php-format
+msgid "%1$s « %2$s » introuvable : cochez la création des intitulés manquants, ou créez-le d'abord (import des référentiels pour une arborescence)."
+msgstr "%1$s «%2$s» non trovato: selezioni la creazione dei valori di elenco mancanti, o lo crei prima (importazione dei dati di riferimento per una struttura ad albero)."
+
+msgid "Ni nom, ni numéro de série, ni numéro d'inventaire."
+msgstr "Né nome, né numero di serie, né numero di inventario."
+
+#, php-format
+msgid "Date « %s » illisible : écrivez-la sous la forme 2025-09-01, ou changez le format des dates."
+msgstr "Data «%s» illeggibile: la scriva nella forma 2025-09-01, o cambi il formato delle date."
+
+#, php-format
+msgid "Prix « %s » illisible ou ambigu : écrivez-le sous la forme 1234.50."
+msgstr "Prezzo «%s» illeggibile o ambiguo: lo scriva nella forma 1234.50."
+
+#, php-format
+msgid "Garantie « %s » illisible : nombre de mois attendu, 600 au plus."
+msgstr "Garanzia «%s» illeggibile: atteso un numero di mesi, 600 al massimo."

@@ -11,6 +11,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Import du parc depuis un tableau, préréglage Snipe-IT** (#608). Dans « Référentiels », sous-page
+  « Parc » : un fichier CSV crée en une fois ordinateurs, écrans, imprimantes, téléphones, réseau,
+  périphériques et actifs personnalisés. Les colonnes de l'export de Snipe-IT sont reconnues (titres
+  anglais et français), celles d'un autre tableau se choisissent à l'écran, et la correspondance
+  s'enregistre dans un fichier JSON. Le type GLPI se choisit par catégorie d'origine. Aperçu obligatoire
+  ligne par ligne (créé, déjà présent, écarté, refusé avec la raison), création des intitulés manquants
+  sur demande, données d'achat et de garantie, export des lignes refusées. Un matériel déjà présent
+  (numéro de série, numéro d'inventaire, à défaut nom) n'est jamais modifié et relancer le même fichier
+  ne crée pas de doublon. Il faut le droit GLPI de créer chaque type. L'import figure dans l'historique
+  et s'annule pour les matériels inchangés depuis.
 - **Import de règles depuis un tableau** (#609). Dans « Référentiels », sous-page « Règles » : un
   fichier CSV crée en une fois les règles d'habilitation (profil, entité ou groupe donnés à la
   connexion), les règles d'affectation des tickets à un groupe et les règles d'entité de

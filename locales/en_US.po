@@ -11852,3 +11852,250 @@ msgid "Annuler l'import (%d règle à supprimer)"
 msgid_plural "Annuler l'import (%d règles à supprimer)"
 msgstr[0] "Undo the import (%d rule to delete)"
 msgstr[1] "Undo the import (%d rules to delete)"
+
+msgid "Import de matériels"
+msgstr "Asset import"
+
+msgid "Revoir les matériels créés par un import et, si besoin, annuler cet import."
+msgstr "Review the assets created by an import and, if needed, undo that import."
+
+msgid "Annuler supprime définitivement les matériels créés par cet import et inchangés depuis. Un matériel modifié, inventorié ou lié à un ticket, un contrat ou un document est gardé. Les intitulés créés avec l'import (modèles, lieux, fabricants...) restent en place."
+msgstr "Undoing permanently deletes the assets created by this import and unchanged since. An asset that was modified, inventoried or linked to a ticket, a contract or a document is kept. Dropdown values created with the import (models, locations, manufacturers...) stay in place."
+
+#, php-format
+msgid "%d matériel"
+msgid_plural "%d matériels"
+msgstr[0] "%d asset"
+msgstr[1] "%d assets"
+
+msgid "Supprimer définitivement les matériels créés par cet import ?"
+msgstr "Permanently delete the assets created by this import?"
+
+#, php-format
+msgid "Annuler l'import (%d matériel à supprimer)"
+msgid_plural "Annuler l'import (%d matériels à supprimer)"
+msgstr[0] "Undo the import (%d asset to delete)"
+msgstr[1] "Undo the import (%d assets to delete)"
+
+#, php-format
+msgid "Matériel n° %d"
+msgstr "Asset no. %d"
+
+msgid "supprimé"
+msgstr "deleted"
+
+msgid "modifié ou utilisé depuis l'import, sera gardé"
+msgstr "modified or used since the import, will be kept"
+
+msgid "inchangé, mais vous n'avez pas le droit de le supprimer"
+msgstr "unchanged, but you are not allowed to delete it"
+
+msgid "inchangé"
+msgstr "unchanged"
+
+msgid "Aucun matériel dans cet import."
+msgstr "No asset in this import."
+
+msgid "Importer un parc"
+msgstr "Import an asset fleet"
+
+msgid "Créez en une fois les matériels d'un autre outil (Snipe-IT) ou d'un tableur : ordinateurs, écrans, imprimantes, téléphones, réseau, périphériques et actifs personnalisés. Les matériels déjà présents ne sont jamais modifiés, et relancer l'import avec le même fichier ne crée aucun doublon."
+msgstr "Create all the assets from another tool (Snipe-IT) or a spreadsheet at once: computers, monitors, printers, phones, network equipment, peripherals and custom assets. Assets already present are never modified, and running the import again with the same file creates no duplicate."
+
+msgid "Choisissez le fichier, demandez l'aperçu, vérifiez le type GLPI de chaque catégorie et les lignes refusées, puis créez les matériels."
+msgstr "Choose the file, ask for the preview, check the GLPI type of each category and the refused lines, then create the assets."
+
+#, php-format
+msgid "%1$d matériel(s) créé(s), %2$d déjà présent(s), %3$d intitulé(s) créé(s)."
+msgstr "%1$d asset(s) created, %2$d already present, %3$d dropdown value(s) created."
+
+msgid "Ce fichier n'est pas une correspondance enregistrée par cette page."
+msgstr "This file is not a mapping saved by this page."
+
+msgid "Rien n'a été créé : vos choix ou des données de GLPI ont changé depuis l'aperçu. Vérifiez le nouvel aperçu ci-dessous, puis confirmez."
+msgstr "Nothing was created: your choices or GLPI data changed since the preview. Check the new preview below, then confirm."
+
+msgid "D'où vient le fichier ?"
+msgstr "Where does the file come from?"
+
+msgid "Autre outil ou tableur"
+msgstr "Other tool or spreadsheet"
+
+msgid "Dates écrites avec des barres"
+msgstr "Dates written with slashes"
+
+msgid "Où sont créés les matériels et les intitulés manquants."
+msgstr "Where the assets and missing dropdown values are created."
+
+msgid "Correspondance enregistrée (facultatif)"
+msgstr "Saved mapping (optional)"
+
+msgid "Le fichier JSON téléchargé depuis un aperçu précédent."
+msgstr "The JSON file downloaded from a previous preview."
+
+msgid "Créer les intitulés manquants (fabricants, modèles, types, lieux, statuts, fournisseurs) que vous avez le droit de créer"
+msgstr "Create the missing dropdown values (manufacturers, models, types, locations, statuses, suppliers) that you are allowed to create"
+
+msgid "Préparer le fichier"
+msgstr "Prepare the file"
+
+msgid "ouvrez « Reports > Custom Asset Report », cochez les colonnes utiles (étiquette, numéro de série, modèle, catégorie, fabricant, statut, lieu, identifiant de l'utilisateur, achat, garantie), puis générez le rapport CSV. L'export de la liste des actifs convient aussi."
+msgstr "open \"Reports > Custom Asset Report\", tick the useful columns (asset tag, serial, model, category, manufacturer, status, location, username, purchase, warranty), then generate the CSV report. The export of the asset list works too."
+
+msgid "télécharger un modèle à remplir"
+msgstr "download a template to fill in"
+
+msgid "Un matériel est reconnu par son numéro de série ou d'inventaire, à défaut par son nom, parmi ceux des entités auxquelles vous avez accès."
+msgstr "An asset is recognised by its serial or inventory number, otherwise by its name, among those of the entities you have access to."
+
+msgid "Un utilisateur introuvable ne bloque pas la ligne : son nom est gardé en texte sur la fiche."
+msgstr "A user who cannot be found does not block the line: the name is kept as text on the asset."
+
+#, php-format
+msgid "%d écartée(s) par votre choix"
+msgstr "%d left out by your choice"
+
+msgid "Quel type de matériel GLPI pour chaque catégorie ?"
+msgstr "Which GLPI asset type for each category?"
+
+msgid "Type par défaut"
+msgstr "Default type"
+
+msgid "Aucun : refuser la ligne"
+msgstr "None: refuse the line"
+
+msgid "Correspondance des colonnes"
+msgstr "Column mapping"
+
+msgid "Non importé"
+msgstr "Not imported"
+
+msgid "Aucune colonne reconnue : vérifiez l'origine du fichier, ou choisissez les colonnes ci-dessus puis mettez l'aperçu à jour."
+msgstr "No column recognised: check where the file comes from, or choose the columns above then update the preview."
+
+#, php-format
+msgid "Colonnes non importées : %s"
+msgstr "Columns not imported: %s"
+
+#, php-format
+msgid "À créer, %1$s : %2$s"
+msgstr "To create, %1$s: %2$s"
+
+msgid "Mettre à jour l'aperçu"
+msgstr "Update the preview"
+
+#, php-format
+msgid "Créer %d matériel"
+msgid_plural "Créer %d matériels"
+msgstr[0] "Create %d asset"
+msgstr[1] "Create %d assets"
+
+msgid "Enregistrer la correspondance (JSON)"
+msgstr "Save the mapping (JSON)"
+
+msgid "Caractéristiques"
+msgstr "Characteristics"
+
+msgid "Affectation"
+msgstr "Assignment"
+
+msgid "Achat"
+msgstr "Purchase"
+
+msgid "déjà présent, ignoré"
+msgstr "already present, ignored"
+
+msgid "dans la corbeille"
+msgstr "in the trash bin"
+
+msgid "écartée"
+msgstr "left out"
+
+msgid "Ne pas importer"
+msgstr "Do not import"
+
+msgid "jour/mois/année (31/12/2025)"
+msgstr "day/month/year (31/12/2025)"
+
+msgid "mois/jour/année (12/31/2025)"
+msgstr "month/day/year (12/31/2025)"
+
+#, php-format
+msgid "%1$d matériel(s) supprimé(s), %2$d modifié(s) ou utilisé(s) depuis l'import et gardé(s), %3$d déjà absent(s), %4$d refusé(s) par GLPI."
+msgstr "%1$d asset(s) deleted, %2$d modified or used since the import and kept, %3$d already gone, %4$d refused by GLPI."
+
+msgid "matériel créé, mais données d'achat refusées par GLPI."
+msgstr "asset created, but purchase data refused by GLPI."
+
+#, php-format
+msgid "Import de matériels (%d)"
+msgstr "Asset import (%d)"
+
+msgid "Catégorie d'origine (type)"
+msgstr "Source category (type)"
+
+msgid "Référence du modèle"
+msgstr "Model number"
+
+msgid "Lieu par défaut (si le lieu est vide)"
+msgstr "Default location (if the location is empty)"
+
+msgid "Utilisateur (identifiant)"
+msgstr "User (login)"
+
+msgid "Courriel de l'utilisateur"
+msgstr "User's email"
+
+msgid "Confié à : personne, lieu ou matériel"
+msgstr "Checked out to: person, location or asset"
+
+msgid "Prix d'achat"
+msgstr "Purchase price"
+
+msgid "Garantie (mois)"
+msgstr "Warranty (months)"
+
+msgid "Type de matériel inconnu : choisissez un type par défaut."
+msgstr "Unknown asset type: choose a default type."
+
+#, php-format
+msgid "Choisissez le type GLPI de la catégorie « %s »."
+msgstr "Choose the GLPI type of the category \"%s\"."
+
+#, php-format
+msgid "Le groupe « %s » ne peut pas contenir de matériel (réglage de sa fiche)."
+msgstr "The group \"%s\" cannot contain assets (setting on the group)."
+
+#, php-format
+msgid "Le statut « %s » n'est pas proposé pour ce type de matériel (réglage de sa fiche dans GLPI)."
+msgstr "The status \"%s\" is not offered for this asset type (setting on the status in GLPI)."
+
+#, php-format
+msgid "« %s » n'est pas dans la liste des types de GLPI : ce champ restera vide."
+msgstr "\"%s\" is not in GLPI's list of types: this field will stay empty."
+
+#, php-format
+msgid "Utilisateur « %s » introuvable parmi ceux que vous pouvez consulter : le nom sera gardé en texte."
+msgstr "User \"%s\" not found among those you can view: the name will be kept as text."
+
+msgid "Données d'achat non reprises : ce type ne les accepte pas, ou vous n'avez pas le droit de les créer."
+msgstr "Purchase data not imported: this type does not accept it, or you are not allowed to create it."
+
+#, php-format
+msgid "%1$s « %2$s » introuvable : cochez la création des intitulés manquants, ou créez-le d'abord (import des référentiels pour une arborescence)."
+msgstr "%1$s \"%2$s\" not found: tick the creation of missing dropdown values, or create it first (reference data import for a tree)."
+
+msgid "Ni nom, ni numéro de série, ni numéro d'inventaire."
+msgstr "No name, serial number or inventory number."
+
+#, php-format
+msgid "Date « %s » illisible : écrivez-la sous la forme 2025-09-01, ou changez le format des dates."
+msgstr "Unreadable date \"%s\": write it as 2025-09-01, or change the date format."
+
+#, php-format
+msgid "Prix « %s » illisible ou ambigu : écrivez-le sous la forme 1234.50."
+msgstr "Unreadable or ambiguous price \"%s\": write it as 1234.50."
+
+#, php-format
+msgid "Garantie « %s » illisible : nombre de mois attendu, 600 au plus."
+msgstr "Unreadable warranty \"%s\": number of months expected, 600 at most."

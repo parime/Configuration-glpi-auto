@@ -430,6 +430,18 @@ planifiée. Vous pouvez relancer l'assistant à tout moment (par exemple pour aj
 site ou ajuster un SLA) : les réglages déjà en place ne sont pas dupliqués, seuls les éléments
 manquants sont créés.
 
+**Importer un parc depuis Snipe-IT ou un tableur** : ouvrez Configuration > Configuration GLPI Auto,
+onglet « Référentiels », puis « Parc ». Dans Snipe-IT, générez le rapport « Reports > Custom Asset
+Report » au format CSV ; pour un autre outil, partez du modèle à télécharger. L'aperçu propose un type
+GLPI pour chaque catégorie (ordinateur, écran, actif personnalisé...) : corrigez-le, choisissez « Ne pas
+importer » pour ce qui ne vous intéresse pas, puis mettez l'aperçu à jour. Chaque ligne dit si le
+matériel sera créé, s'il existe déjà ou pourquoi il est refusé ; les lignes refusées s'exportent pour
+être corrigées. Les fabricants, modèles, lieux ou statuts absents de GLPI ne sont créés que si vous
+cochez la case. Un utilisateur introuvable est gardé en texte sur la fiche. Un fichier contient 1000
+lignes au plus : découpez un parc plus grand, relancer un fichier ne crée pas de doublon. Pour revenir
+en arrière, ouvrez l'import dans l'onglet « Historique » : seuls les matériels inchangés depuis sont
+supprimés.
+
 **Créer des règles depuis un tableur** : des centaines de règles « département de l'annuaire vers
 groupe GLPI » à créer ? Ouvrez Configuration > Configuration GLPI Auto, onglet « Référentiels », puis
 « Règles ». Téléchargez le modèle du type voulu (habilitations, tickets, entité à l'inventaire) et
@@ -821,6 +833,16 @@ SLAs, categories, service catalog, statuses, templates and rights are in place a
 next login; no need to restart GLPI or wait for a scheduled task. You can re-run the wizard at
 any time (for example to add a new site or adjust an SLA): settings already in place aren't
 duplicated, only missing elements are created.
+
+**Importing an asset fleet from Snipe-IT or a spreadsheet**: open Setup > Configuration GLPI Auto,
+"Reference data" tab, then the assets page. In Snipe-IT, generate "Reports > Custom Asset Report" as CSV;
+for another tool, start from the downloadable template. The preview suggests a GLPI type for each
+category (computer, monitor, custom asset...): correct it, choose "Do not import" for what you do not
+need, then update the preview. Each line tells whether the asset will be created, already exists or why
+it is refused; refused lines can be exported and fixed. Manufacturers, models, locations or statuses
+missing from GLPI are only created if you tick the box. A user who cannot be found is kept as text on the
+asset. A file holds 1000 lines at most: split a larger fleet, running a file again creates no duplicate.
+To go back, open the import in the "History" tab: only assets unchanged since are deleted.
 
 **Creating rules from a spreadsheet**: hundreds of "directory department to GLPI group" rules to
 create? Open Setup > Configuration GLPI Auto, "Reference data" tab, then "Rules". Download the template

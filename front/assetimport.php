@@ -120,7 +120,7 @@ UsageTabs::display('referentials', 'assetimport.php');
 TemplateRenderer::getInstance()->display('@configurationglpiauto/asset_import.html.twig', [
     'action'                    => $url,
     'types'                     => AssetTypes::importable(),
-    'none'                      => AssetTypes::NONE,
+    'skip_value'                => AssetTypes::NONE,
     'fields'                    => AssetImportLabels::fields(),
     'labels'                    => array_map(AssetImportLabels::field(...), array_combine(array_keys(AssetTableParser::COLUMNS), array_keys(AssetTableParser::COLUMNS))),
     'preset'                    => $preset,

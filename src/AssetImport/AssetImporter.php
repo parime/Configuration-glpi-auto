@@ -163,10 +163,11 @@ final class AssetImporter
 
     /**
      * Empreinte d'un aperçu : l'import n'est accepté que si le résultat est encore celui qui a été
-     * montré.
+     * montré. Les choix de types y sont par leur effet sur chaque ligne : un type proposé puis confirmé
+     * tel quel ne change rien.
      *
      * @param list<array<string, mixed>> $rows
-     * @param array<string, mixed> $options
+     * @param array{entities_id: int, create_missing: bool, default_type: string, types: array<string, string>} $options
      */
     public static function fingerprint(array $rows, array $options): string
     {
@@ -174,7 +175,7 @@ final class AssetImporter
             $row['line'], $row['action'], $row['itemtype'], $row['input'], $row['infocom'], $row['missing'], $row['errors'], $row['notes'],
         ], $rows);
 
-        return hash('sha256', (string) json_encode([$options, $seen], JSON_INVALID_UTF8_SUBSTITUTE));
+        return hash('sha256', (string) json_encode([$options['entities_id'], $options['create_missing'], $seen], JSON_INVALID_UTF8_SUBSTITUTE));
     }
 
     /**

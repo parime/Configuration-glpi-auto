@@ -56,7 +56,7 @@ final class NavigationTest extends TestCase
         $this->assertNotSame(ConfigurationProfile::getTypeName(2), $menu['title'], 'l\'entrée porte le nom du plugin');
 
         $pages = array_map(static fn (array $option): string => basename((string) $option['page']), $menu['options']);
-        foreach (['profile.php', 'history.php', 'audit.php', 'addressplan.php', 'jiraimport.php', 'csvimport.php', 'referentials.php', 'ruleimport.php'] as $page) {
+        foreach (['profile.php', 'history.php', 'audit.php', 'addressplan.php', 'jiraimport.php', 'csvimport.php', 'referentials.php', 'assetimport.php', 'ruleimport.php'] as $page) {
             $this->assertContains($page, $pages);
             $this->assertFileExists(self::ROOT . '/front/' . $page);
         }
@@ -91,12 +91,12 @@ final class NavigationTest extends TestCase
         $this->assertStringContainsString('aria-current="page"', $html);
     }
 
-    /** Issue #609 : référentiels et règles sous le même onglet, sans onglet ni menu en plus. */
-    public function testReferentialsTabGathersReferentialsAndRules(): void
+    /** Issues #608 et #609 : référentiels, parc et règles sous le même onglet, sans onglet ni menu en plus. */
+    public function testReferentialsTabGathersReferentialsAssetsAndRules(): void
     {
         $pages = UsageTabs::subPages('referentials', 'ruleimport.php')['pages'];
-        $this->assertSame(['referentials.php', 'ruleimport.php'], array_map(static fn (array $page): string => basename($page['url']), $pages));
-        $this->assertSame([false, true], array_column($pages, 'active'));
+        $this->assertSame(['referentials.php', 'assetimport.php', 'ruleimport.php'], array_map(static fn (array $page): string => basename($page['url']), $pages));
+        $this->assertSame([false, false, true], array_column($pages, 'active'));
         $this->assertSame([], UsageTabs::subPages('audit', 'audit.php')['pages']);
         $this->assertSame([], UsageTabs::subPages('import', null)['pages']);
     }

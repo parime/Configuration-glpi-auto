@@ -103,6 +103,16 @@ if (($argv[1] ?? '') === 'xss') {
         \GlpiPlugin\Configurationglpiauto\RuleImport\RuleImporter::options(0, true, $canary, false),
         false
     )['journal'];
+    // #608 : matériel créé par un import (nom et modèle piégés), relu depuis l'historique.
+    $rows = \GlpiPlugin\Configurationglpiauto\AssetImport\AssetTableParser::parse(
+        "nom;modele\n" . $canary . ';' . $canary . "\n",
+        'generic',
+        'dmy'
+    )['rows'];
+    $ids['asset_import'] = \GlpiPlugin\Configurationglpiauto\AssetImport\AssetImporter::import(
+        $rows,
+        \GlpiPlugin\Configurationglpiauto\AssetImport\AssetImporter::options(0, true, 'Computer', [])
+    )['journal'];
     echo json_encode($ids), "\n";
     exit(0);
 }

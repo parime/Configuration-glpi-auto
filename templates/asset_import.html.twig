@@ -15,10 +15,10 @@
 
 {# Issue #608 : import du parc depuis un tableau CSV (préréglage Snipe-IT ou tableau quelconque), avec
    correspondance des colonnes, type GLPI choisi par catégorie et aperçu obligatoire. #}
-{% macro type_options(types, none, selected, empty_label) %}
+{% macro type_options(types, skip_value, selected, empty_label) %}
    <option value="">{{ empty_label }}</option>
    {% for class, label in types %}<option value="{{ class }}"{{ class == selected ? ' selected' : '' }}>{{ label }}</option>{% endfor %}
-   {% if none %}<option value="{{ none }}"{{ none == selected ? ' selected' : '' }}>{{ __('Ne pas importer', 'configurationglpiauto') }}</option>{% endif %}
+   {% if skip_value %}<option value="{{ skip_value }}"{{ skip_value == selected ? ' selected' : '' }}>{{ __('Ne pas importer', 'configurationglpiauto') }}</option>{% endif %}
 {% endmacro %}
 {% macro date_options(selected) %}
    <option value="dmy"{{ selected == 'dmy' ? ' selected' : '' }}>{{ __('jour/mois/année (31/12/2025)', 'configurationglpiauto') }}</option>
@@ -144,7 +144,7 @@
                {% for key, category in categories %}
                   <div class="col-md-4 col-xl-3">
                      <label class="form-label mb-1" for="cga-type-{{ loop.index }}">{{ category.name }} <span class="text-muted">({{ category.count }})</span></label>
-                     <select class="form-select form-select-sm" id="cga-type-{{ loop.index }}" name="types[{{ key }}]">{{ ui.type_options(types, none, category.type, __('Type par défaut', 'configurationglpiauto')) }}</select>
+                     <select class="form-select form-select-sm" id="cga-type-{{ loop.index }}" name="types[{{ key }}]">{{ ui.type_options(types, skip_value, category.type, __('Type par défaut', 'configurationglpiauto')) }}</select>
                   </div>
                {% endfor %}
                <div class="col-md-4 col-xl-3">

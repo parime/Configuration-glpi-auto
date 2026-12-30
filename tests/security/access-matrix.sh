@@ -86,6 +86,10 @@ expect "front/jiraimport.php"                   $JIRA "$(code "$P/jiraimport.php
 expect "front/csvimport.php"                    $JIRA "$(code "$P/csvimport.php")"
 expect "front/referentials.php"                 $JIRA "$(code "$P/referentials.php")"
 expect "front/referentials.php (modele)"        $JIRA "$(code "$P/referentials.php?template=location")"
+# Issue #608 : import du parc, exige aussi le droit natif de creer un des types de materiel.
+expect "front/assetimport.php"                  $JIRA "$(code "$P/assetimport.php")"
+expect "front/assetimport.php (modele)"         $JIRA "$(code "$P/assetimport.php?template=1")"
+expect "front/assetimport.php (creation)"       $JIRA "$(code -d "import=1&preset=generic&default_type=Computer&fingerprint=faux&content=nom%0Amatrice-608&_glpi_csrf_token=$(csrf)" "$P/assetimport.php")"
 # Issue #609 : import de regles, exige aussi le droit natif de creer un des types de regle.
 expect "front/ruleimport.php"                   $JIRA "$(code "$P/ruleimport.php")"
 expect "front/ruleimport.php (modele)"          $JIRA "$(code "$P/ruleimport.php?template=right")"
