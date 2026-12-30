@@ -35,12 +35,30 @@ final class ReferentialBlueprintTest extends TestCase
 {
     private string $prefix;
 
+    private mixed $configured;
+
     protected function setUp(): void
     {
         $this->prefix = 'PHPUNIT Bp ' . random_int(1000, 9999);
+        // Un nouveau Blueprint reprend la configuration en cours : sans référentiels pour ce test.
+        $this->configured = Config::getConfig()->fields[ReferentialSets::FIELD];
+        $this->configure('[]');
     }
 
     protected function tearDown(): void
+    {
+        $this->configure($this->configured);
+        $this->removeCreated();
+    }
+
+    private function configure(mixed $value): void
+    {
+        global $DB;
+
+        $DB->update(Config::getTable(), [ReferentialSets::FIELD => $value], ['id' => Config::getConfig()->getID()]);
+    }
+
+    private function removeCreated(): void
     {
         global $DB;
 
@@ -98,7 +116,7 @@ final class ReferentialBlueprintTest extends TestCase
         $this->assertSame([[0, 2], [0, 2]], array_map(static fn (array $set): array => [$set['create'], $set['same']], ReferentialBlueprint::preview($sets)));
 
         // Instance vierge : l'entité cible sera créée par le même déploiement.
-        $this->tearDown();
+        $this->removeCreated();
         $preview = ReferentialBlueprint::preview($sets);
         $this->assertSame([[2, []], [2, []]], array_map(static fn (array $set): array => [$set['create'], $set['errors']], $preview));
         $this->assertSame(['created' => 4, 'updated' => 0, 'unchanged' => 0, 'errors' => []], ReferentialBlueprint::deploy($sets));
