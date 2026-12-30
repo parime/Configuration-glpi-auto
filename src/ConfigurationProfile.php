@@ -107,6 +107,8 @@ class ConfigurationProfile extends Compat\Base\ConfigurationProfileBase
             'jiraimport'  => [__('Importer depuis Jira', 'configurationglpiauto'), 'jiraimport.php', 'ti ti-file-import'],
             // Issue #617 : import de tickets par l'API d'iTop.
             'itopimport'  => [__('Importer depuis iTop', 'configurationglpiauto'), 'itopimport.php', 'ti ti-file-import'],
+            // Issue #575 : import de tickets par l'API de Zendesk, Freshdesk ou Znuny.
+            'helpdeskimport' => [__('Importer depuis Zendesk, Freshdesk ou Znuny', 'configurationglpiauto'), 'helpdeskimport.php', 'ti ti-headset'],
             // Issue #430 : import générique de tickets depuis un fichier CSV.
             'csvimport'   => [__('Importer des tickets (CSV)', 'configurationglpiauto'), 'csvimport.php', 'ti ti-file-spreadsheet'],
             // Issue #583 : import des référentiels depuis un tableau CSV.

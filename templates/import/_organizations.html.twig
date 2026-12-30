@@ -1,0 +1,37 @@
+{#
+ # -------------------------------------------------------------------------
+ # Configuration GLPI Auto plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/Configuration-glpi-auto
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Organisations de l'outil d'origine proposées en entités. Commun aux imports par API (issues #617, #575). #}
+{% if organizations is not empty %}
+   <h4><i class="ti ti-building me-1"></i>{{ __('Organisations', 'configurationglpiauto') }}</h4>
+   <p class="text-muted small">{{ assets_count is defined
+      ? __('Entité des tickets et du matériel de chaque organisation : celle du même nom est proposée. Un ticket déjà importé garde son entité.', 'configurationglpiauto')
+      : __('Entité des tickets de chaque organisation : celle du même nom est proposée. Un ticket déjà importé garde son entité.', 'configurationglpiauto') }}</p>
+   <table class="table table-sm align-middle">
+      <thead><tr><th>{{ __('Organisation', 'configurationglpiauto') }}</th><th>{{ __('Entité', 'configurationglpiauto') }}</th><th>{{ __('Nouvelle entité', 'configurationglpiauto') }}</th></tr></thead>
+      {% for row in organizations %}
+         {# Liste produite par le cœur GLPI (Entity::dropdown()). #}
+         {% set organization_dropdown = row.dropdown %}
+         <tr>
+            <td>{{ row.name }}
+               <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ __('%d ticket(s)', 'configurationglpiauto')|format(row.tickets) }}</span>
+               {% if row.assets %}<span class="badge bg-blue-subtle text-blue-emphasis">{{ __('%d ordinateur(s)', 'configurationglpiauto')|format(row.assets) }}</span>{% endif %}</td>
+            <td>{{ organization_dropdown|raw }}</td>
+            <td>{% if row.found %}<span class="badge bg-green-subtle text-green-emphasis"><i class="ti ti-check me-1"></i>{{ __('entité du même nom trouvée', 'configurationglpiauto') }}</span>
+               {% elseif row.can_create %}<div class="form-check mb-0"><input class="form-check-input" type="checkbox" id="create_{{ row.key }}" name="project_create[{{ row.key }}]" value="1"><label class="form-check-label" for="create_{{ row.key }}">{{ __('Créer « %1$s » sous %2$s', 'configurationglpiauto')|format(row.name, entity_name) }}</label></div>
+               {% else %}<span class="text-muted small">{{ __('aucune entité du même nom', 'configurationglpiauto') }}</span>{% endif %}</td>
+         </tr>
+      {% endfor %}
+   </table>
+{% endif %}

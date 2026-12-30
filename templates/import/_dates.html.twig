@@ -1,0 +1,19 @@
+{#
+ # -------------------------------------------------------------------------
+ # Configuration GLPI Auto plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/Configuration-glpi-auto
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Dates facultatives d'une lecture par API. Commun aux imports par API (issues #617, #575). #}
+<div class="col-md-4"><label class="form-label" for="opened_from">{{ __('Ouverts à partir du (facultatif)', 'configurationglpiauto') }}</label><input type="date" id="opened_from" name="opened_from" class="form-control"></div>
+<div class="col-md-4"><label class="form-label" for="opened_to">{{ __('Ouverts jusqu\'au (facultatif)', 'configurationglpiauto') }}</label><input type="date" id="opened_to" name="opened_to" class="form-control"></div>
+<div class="col-md-4"><label class="form-label" for="updated_since">{{ __('Mis à jour depuis (facultatif)', 'configurationglpiauto') }}</label><input type="date" id="updated_since" name="updated_since" class="form-control"></div>
+<div class="col-12"><p class="text-muted small mb-0"><i class="ti ti-filter me-1"></i>{{ __('%d tickets au plus par lecture : pour un historique plus long, importez-le période par période.', 'configurationglpiauto')|format(max_tickets) }}</p></div>

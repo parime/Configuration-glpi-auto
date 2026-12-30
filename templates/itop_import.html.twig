@@ -38,10 +38,7 @@
          <div class="col-md-4"><label class="form-label" for="itop_password">{{ __('Mot de passe iTop', 'configurationglpiauto') }}</label><input type="password" id="itop_password" name="itop_password" class="form-control" autocomplete="new-password"></div>
          <div class="col-md-4"><label class="form-label" for="itop_token">{{ __('Ou jeton iTop', 'configurationglpiauto') }}</label><input type="password" id="itop_token" name="itop_token" class="form-control" autocomplete="new-password" aria-describedby="itop_token_help"></div>
          <div class="col-12"><p id="itop_token_help" class="text-muted small mb-0"><i class="ti ti-key me-1"></i>{{ __('Un jeton d\'application ou personnel d\'iTop remplace l\'identifiant et le mot de passe.', 'configurationglpiauto') }}</p></div>
-         <div class="col-md-4"><label class="form-label" for="opened_from">{{ __('Ouverts à partir du (facultatif)', 'configurationglpiauto') }}</label><input type="date" id="opened_from" name="opened_from" class="form-control"></div>
-         <div class="col-md-4"><label class="form-label" for="opened_to">{{ __('Ouverts jusqu\'au (facultatif)', 'configurationglpiauto') }}</label><input type="date" id="opened_to" name="opened_to" class="form-control"></div>
-         <div class="col-md-4"><label class="form-label" for="updated_since">{{ __('Mis à jour depuis (facultatif)', 'configurationglpiauto') }}</label><input type="date" id="updated_since" name="updated_since" class="form-control"></div>
-         <div class="col-12"><p class="text-muted small mb-0"><i class="ti ti-filter me-1"></i>{{ __('%d tickets au plus par lecture : pour un historique plus long, importez-le période par période.', 'configurationglpiauto')|format(max_tickets) }}</p></div>
+         {{ include('@configurationglpiauto/import/_dates.html.twig') }}
          <div class="col-md-5"><div class="form-label">{{ __('Entité par défaut', 'configurationglpiauto') }}</div>{{ entity_dropdown|raw }}</div>
          <div class="col-md-4"><div class="form-check"><input class="form-check-input" type="checkbox" id="with_assets" name="with_assets" value="1"><label class="form-check-label" for="with_assets">{{ __('Lire aussi les serveurs, les PC et les logiciels', 'configurationglpiauto') }}</label></div></div>
          <div class="col-md-3"><button type="submit" name="fetch_api" value="1" class="btn btn-primary"><i class="ti ti-eye me-1"></i>{{ __('Aperçu (rien n\'est écrit)', 'configurationglpiauto') }}</button></div>
@@ -49,31 +46,10 @@
 
    {% else %}
       {# Étape 2 : aperçu à blanc et correspondances. #}
-      <div class="alert alert-info">{{ __('%1$d ticket(s) lus, dont %2$d déjà importé(s) (mis à jour plutôt que recréés). Entité : %3$s.', 'configurationglpiauto')|format(preview.total, preview.already_imported, entity_name) }}</div>
-      {% for error in parse_errors %}<div class="alert alert-warning py-2"><i class="ti ti-alert-triangle me-1"></i>{{ error }}</div>{% endfor %}
-      <p><i class="ti ti-messages me-1"></i>{{ __('Historique : %1$d suivi(s) public(s) et %2$d suivi(s) privé(s).', 'configurationglpiauto')|format(comments.public, comments.private) }}</p>
+      {{ include('@configurationglpiauto/import/_preview_head.html.twig') }}
       <form method="post" action="{{ url }}">
          <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
-         {% if organizations is not empty %}
-            <h4><i class="ti ti-building me-1"></i>{{ __('Organisations', 'configurationglpiauto') }}</h4>
-            <p class="text-muted small">{{ __('Entité des tickets et du matériel de chaque organisation : celle du même nom est proposée. Un ticket déjà importé garde son entité.', 'configurationglpiauto') }}</p>
-            <table class="table table-sm align-middle">
-               <thead><tr><th>{{ __('Organisation', 'configurationglpiauto') }}</th><th>{{ __('Entité', 'configurationglpiauto') }}</th><th>{{ __('Nouvelle entité', 'configurationglpiauto') }}</th></tr></thead>
-               {% for row in organizations %}
-                  {# Liste produite par le cœur GLPI (Entity::dropdown()). #}
-                  {% set organization_dropdown = row.dropdown %}
-                  <tr>
-                     <td>{{ row.name }}
-                        <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ __('%d ticket(s)', 'configurationglpiauto')|format(row.tickets) }}</span>
-                        {% if row.assets %}<span class="badge bg-blue-subtle text-blue-emphasis">{{ __('%d ordinateur(s)', 'configurationglpiauto')|format(row.assets) }}</span>{% endif %}</td>
-                     <td>{{ organization_dropdown|raw }}</td>
-                     <td>{% if row.found %}<span class="badge bg-green-subtle text-green-emphasis"><i class="ti ti-check me-1"></i>{{ __('entité du même nom trouvée', 'configurationglpiauto') }}</span>
-                        {% elseif row.can_create %}<div class="form-check mb-0"><input class="form-check-input" type="checkbox" id="create_{{ row.key }}" name="project_create[{{ row.key }}]" value="1"><label class="form-check-label" for="create_{{ row.key }}">{{ __('Créer « %1$s » sous %2$s', 'configurationglpiauto')|format(row.name, entity_name) }}</label></div>
-                        {% else %}<span class="text-muted small">{{ __('aucune entité du même nom', 'configurationglpiauto') }}</span>{% endif %}</td>
-                  </tr>
-               {% endfor %}
-            </table>
-         {% endif %}
+         {{ include('@configurationglpiauto/import/_organizations.html.twig') }}
          {{ include('@configurationglpiauto/import/_value_maps.html.twig') }}
          {{ include('@configurationglpiauto/import/_preview_common.html.twig') }}
          {% if assets_count > 0 or software_count > 0 %}
@@ -93,10 +69,7 @@
                <p class="text-muted"><i class="ti ti-info-circle me-1"></i>{{ __('%d logiciel(s) lus : il faut le droit de créer des logiciels pour les importer.', 'configurationglpiauto')|format(software_count) }}</p>
             {% endif %}
          {% endif %}
-         <div class="d-flex gap-2 mt-3">
-            <button type="submit" name="import" value="1" class="btn btn-primary"><i class="ti ti-transfer-in me-1"></i>{{ __('Importer %d ticket(s)', 'configurationglpiauto')|format(preview.total) }}</button>
-            <button type="submit" name="cancel" value="1" class="btn btn-outline-secondary" formnovalidate>{{ __('Annuler', 'configurationglpiauto') }}</button>
-         </div>
+         {{ include('@configurationglpiauto/import/_preview_buttons.html.twig') }}
       </form>
    {% endif %}
 </div></div>

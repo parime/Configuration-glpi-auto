@@ -1,0 +1,42 @@
+# Service web en lecture seule pour l'import des tickets dans GLPI (plugin Configuration GLPI Auto).
+# Read-only web service for the ticket import into GLPI (Configuration GLPI Auto plugin).
+# https://github.com/parime/Configuration-glpi-auto (GPL-3.0-or-later)
+---
+Debugger:
+  DebugThreshold: error
+  TestMode: '0'
+Description: GLPI, read only (TicketSearch, TicketGet)
+FrameworkVersion: 6.0.x
+Provider:
+  Operation:
+    TicketGet:
+      Description: Read tickets and their articles
+      MappingInbound: {}
+      MappingOutbound: {}
+      Type: Ticket::TicketGet
+    TicketSearch:
+      Description: List ticket identifiers
+      MappingInbound: {}
+      MappingOutbound: {}
+      Type: Ticket::TicketSearch
+  Transport:
+    Config:
+      AdditionalHeaders: ~
+      KeepAlive: ''
+      MaxLength: '100000'
+      RouteOperationMapping:
+        TicketGet:
+          ParserBackend: JSON
+          RequestMethod:
+          - POST
+          Route: /TicketGet
+        TicketSearch:
+          ParserBackend: JSON
+          RequestMethod:
+          - POST
+          Route: /TicketSearch
+    Type: HTTP::REST
+RemoteSystem: ''
+Requester:
+  Transport:
+    Type: ''

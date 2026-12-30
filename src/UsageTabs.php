@@ -37,7 +37,7 @@ final class UsageTabs
 {
     /**
      * Onglets dans l'ordre d'affichage : clé => [libellé, page, icône]. Sept onglets, sept au plus
-     * (charte, section 9). L'onglet « import » couvre les deux imports de tickets (Jira et CSV).
+     * (charte, section 9). L'onglet « import » couvre tous les imports de tickets.
      *
      * @return array<string, array{0: string, 1: string, 2: string}>
      */
@@ -108,6 +108,8 @@ final class UsageTabs
             'import'       => [__('Source des tickets', 'configurationglpiauto'), [
                 'jiraimport.php' => [__('Depuis Jira', 'configurationglpiauto'), 'ti ti-transfer-in'],
                 'itopimport.php' => [__('Depuis iTop', 'configurationglpiauto'), 'ti ti-cloud-download'],
+                // Issue #575 : trois outils sur une même page, pour garder une barre courte.
+                'helpdeskimport.php' => [__('Depuis Zendesk, Freshdesk ou Znuny', 'configurationglpiauto'), 'ti ti-headset'],
                 'csvimport.php'  => [__('Depuis un fichier CSV', 'configurationglpiauto'), 'ti ti-file-spreadsheet'],
             ]],
             'referentials' => [__('Contenu à importer', 'configurationglpiauto'), array_filter([

@@ -1,0 +1,42 @@
+{#
+ # -------------------------------------------------------------------------
+ # Configuration GLPI Auto plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/Configuration-glpi-auto
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #575 : import des tickets de Zendesk, Freshdesk ou Znuny par leur API, en deux temps. #}
+{% include '@configurationglpiauto/_page_help.html.twig' with {
+   page: 'helpdeskimport',
+   purpose: __('Reprendre dans GLPI les tickets d\'un autre outil d\'assistance, avec leurs échanges, lus directement par son API.', 'configurationglpiauto'),
+   expected: __('Choisissez l\'outil, donnez son adresse et un accès en lecture, vérifiez dans l\'aperçu à blanc les entités et les correspondances, puis lancez l\'import. Rien n\'est écrit avant cette dernière étape, et jamais rien dans l\'outil d\'origine.', 'configurationglpiauto'),
+} %}
+<div class="card"><div class="card-body">
+   <h3 class="card-title"><i class="ti ti-transfer-in me-1"></i>{{ __('Importer depuis %s', 'configurationglpiauto')|format(tool_name) }}</h3>
+
+   {% if step == 'run' %}
+      {{ include('@configurationglpiauto/import/_run.html.twig') }}
+   {% elseif step == 'result' %}
+      {{ include('@configurationglpiauto/import/_result.html.twig') }}
+   {% elseif step == 'connect' %}
+      {{ include('@configurationglpiauto/import/_helpdesk_connect.html.twig') }}
+   {% else %}
+      {# Étape 2 : aperçu à blanc et correspondances. #}
+      {{ include('@configurationglpiauto/import/_preview_head.html.twig') }}
+      <form method="post" action="{{ url }}">
+         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+         {{ include('@configurationglpiauto/import/_organizations.html.twig') }}
+         {{ include('@configurationglpiauto/import/_value_maps.html.twig') }}
+         {{ include('@configurationglpiauto/import/_preview_common.html.twig') }}
+         {{ include('@configurationglpiauto/import/_preview_buttons.html.twig') }}
+      </form>
+   {% endif %}
+</div></div>

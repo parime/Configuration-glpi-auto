@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Configurationglpiauto\Import;
 
 use CommonITILObject;
+use Entity;
 use Html;
 use ITILCategory;
 use Session;
@@ -42,6 +43,12 @@ final class TicketImportPage
     ) {
     }
 
+    /** Adresse d'une étape de la page, qui peut déjà porter un paramètre (« ?source=zendesk »). */
+    public function link(string $query): string
+    {
+        return $this->url . (str_contains($this->url, '?') ? '&' : '?') . $query;
+    }
+
     /** Annulation et téléchargement du journal, demandés depuis n'importe quelle étape. */
     public function handleCommonActions(): void
     {
@@ -50,7 +57,7 @@ final class TicketImportPage
             // Import par lots en cours : on l'arrête, les tickets déjà importés et le journal restent.
             if ($importer::job() !== null) {
                 $importer::abandonJob();
-                Html::redirect($this->url . '?step=result');
+                Html::redirect($this->link('step=result'));
             }
             $importer::forgetPending();
             Html::redirect($this->url);
@@ -81,10 +88,10 @@ final class TicketImportPage
         }
         if (!Session::haveAccessToEntity($importer::pendingEntity())) {
             $importer::abandonJob();
-            Html::redirect($this->url . '?step=result');
+            Html::redirect($this->link('step=result'));
         }
         $done = (new $importer())->runNextBatch();
-        Html::redirect($this->url . ($done ? '?step=result' : '?step=run'));
+        Html::redirect($this->link($done ? 'step=result' : 'step=run'));
     }
 
     /**
@@ -100,6 +107,46 @@ final class TicketImportPage
         }
 
         return $parsed;
+    }
+
+    /**
+     * Issues #617 et #575 : entités de l'aperçu, puis import par lots des tickets avec les correspondances
+     * choisies. Le matériel d'iTop est importé entre les deux ($between).
+     *
+     * @param array{issues: list<array<string, mixed>>, errors: list<array{line: int, message: string}>} $parsed
+     * @param array<string, array{tickets: int, assets: int, entity: int, found: bool}> $organizations
+     * @param array<array-key, mixed> $posted formulaire de l'aperçu
+     * @param (callable(array<string, array{entities_id: int, itilcategories_id: int}>): array{notes: list<string>, errors: list<string>})|null $between
+     */
+    public function startWithOrganizations(array $parsed, array $organizations, array $posted, ?callable $between = null): never
+    {
+        $importer = $this->importer;
+        $entitiesId = $importer::pendingEntity();
+        $choice = static fn (string $name): array => (array) ($posted[$name] ?? []);
+        $entities = $importer::entityMap($organizations, $choice('project_entity'), $choice('project_create'), $entitiesId);
+        $notes = [];
+        $errors = [];
+        if ($entities['created'] !== []) {
+            $notes[] = sprintf(__('Entités créées : %s', 'configurationglpiauto'), implode(', ', $entities['created']));
+        }
+        if ($entities['refused'] !== []) {
+            $errors[] = sprintf(__('Entités refusées par GLPI : %s', 'configurationglpiauto'), implode(', ', $entities['refused']));
+        }
+        $more = $between === null ? ['notes' => [], 'errors' => []] : $between($entities['map']);
+        $values = static fn (string $field): array => self::values($parsed['issues'], $field);
+        $importer::startJob([
+            'status_map'       => $importer::statusMap($values('status'), $choice('status_map')),
+            'type_map'         => $importer::valueMap($values('type'), $choice('type_map')),
+            'import_labels'    => !empty($posted['import_labels']),
+            'project_map'      => $entities['map'],
+            'qualify_security' => !empty($posted['qualify_security']),
+            'value_maps'       => [
+                'priority' => array_map('intval', $importer::valueMap($values('priority'), $choice('priority_map'))),
+                'category' => $importer::categoryMap($values('category'), $choice('category_map'), $entitiesId),
+            ],
+        ], count($parsed['issues']));
+        $importer::addJobNotes(array_merge($notes, $more['notes']), array_merge($errors, $more['errors']));
+        Html::redirect($this->link('step=run'));
     }
 
     /** Message d'erreur, puis retour à la première étape. */
@@ -119,7 +166,7 @@ final class TicketImportPage
     {
         $job = $this->importer::job();
         $last = $this->importer::last();
-        $logUrl = $this->url . '?download_log=1';
+        $logUrl = $this->link('download_log=1');
         if ($job !== null) {
             return [
                 'step'       => 'run',
@@ -143,6 +190,38 @@ final class TicketImportPage
             'log_url'     => $logUrl,
             'tickets_url' => Ticket::getSearchURL(),
         ];
+    }
+
+    /**
+     * Lignes du tableau des organisations de l'aperçu (templates/import/_organizations.html.twig).
+     *
+     * @param array<string, array{tickets: int, assets: int, entity: int, found: bool}> $organizations
+     * @return list<array<string, mixed>>
+     */
+    public static function organizationRows(array $organizations, bool $canCreateEntity): array
+    {
+        $rows = [];
+        foreach ($organizations as $name => $organization) {
+            $key = TicketMapping::projectKey((string) $name);
+            $rows[] = [
+                'name'       => (string) $name,
+                'key'        => $key,
+                'tickets'    => $organization['tickets'],
+                'assets'     => $organization['assets'],
+                'found'      => $organization['found'],
+                'can_create' => $canCreateEntity && !$organization['found'],
+                'dropdown'   => Entity::dropdown([
+                    'name'    => 'project_entity[' . $key . ']',
+                    'width'   => '100%',
+                    'value'   => $organization['entity'],
+                    'entity'  => $_SESSION['glpiactiveentities'],
+                    'display' => false,
+                    'rand'    => mt_rand(),
+                ]),
+            ];
+        }
+
+        return $rows;
     }
 
     /**
