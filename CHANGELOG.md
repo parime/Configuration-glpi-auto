@@ -9,6 +9,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Formulaires conditionnels hors informatique** (#320). Quatorze formulaires du catalogue de services
+  sont revus question par question et n'affichent que ce qui sert au cas choisi : chauffage,
+  électricité, fuite d'eau, porte ou badge de local, panne d'équipement, mouvement de personnel,
+  formation, mission à l'étranger, achat, retour ou SAV, déménagement ou archivage, facture ou
+  paiement, badge d'accès, santé et sécurité au travail. Aides courtes, présentation dans le catalogue,
+  réponses contrôlées, urgence et responsable repris sur le ticket. Une demande de badge est désormais
+  approuvée par le responsable désigné. Relancer l'assistant met à jour ces formulaires s'ils n'ont pas
+  été modifiés dans GLPI.
+
+### Fixed
+
+- **Formulaires adaptés par l'organisation** (#320). Un formulaire créé par une ancienne version, dont
+  seule la destination (attribution, second ticket) avait été réglée dans GLPI, pouvait être
+  reconstruit à la relance de l'assistant ; un formulaire traduit perdait ses traductions. Tous deux
+  sont maintenant laissés tels quels.
+
 ## [1.52.0] - 2026-12-30
 
 ### Added
