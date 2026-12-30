@@ -177,7 +177,7 @@ if ($progress !== null) {
             'value'   => Session::getActiveEntity(),
             'entity'  => $_SESSION['glpiactiveentities'],
             'display' => false,
-            'rand'    => mt_rand(),
+            'rand'    => random_int(1, 999_999_999),
         ]), 'csv_url' => FrontUrl::get('csvimport.php')];
     } else {
         // Étape 2 : aperçu à blanc et correspondances.
@@ -194,14 +194,14 @@ if ($progress !== null) {
                     'value'   => JiraImporter::pendingEntity(),
                     'entity'  => $_SESSION['glpiactiveentities'],
                     'display' => false,
-                    'rand'    => mt_rand(),
+                    'rand'    => random_int(1, 999_999_999),
                 ]),
                 'category' => ITILCategory::dropdown([
                     'name'    => 'project_category[' . $key . ']',
                     'value'   => 0,
                     'entity'  => JiraImporter::pendingEntity(),
                     'display' => false,
-                    'rand'    => mt_rand(),
+                    'rand'    => random_int(1, 999_999_999),
                 ]),
             ];
         }

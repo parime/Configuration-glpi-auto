@@ -25,6 +25,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Import depuis osTicket** (#617). Dans l'import CSV, le modèle « osTicket » reconnaît seul les
   colonnes de l'export d'une file de tickets. L'aperçu dit « historique non fourni » sans second
   fichier, et compte les lignes de commentaires sans ticket correspondant.
+
+### Fixed
+
+- **Import CSV, fichier des commentaires** (#617). Quand ce fichier avait à la fois une colonne « ID »
+  (numéro du message) et une colonne « Ticket Number », aucun commentaire n'était rattaché à son
+  ticket. La colonne qui nomme le ticket passe d'abord, et elle peut être choisie à l'écran.
+
+## [1.56.0] - 2026-12-30
+
+### Added
+
 - **Import des référentiels : correspondance des colonnes** (#595). Dans l'aperçu, chaque champ de GLPI
   se relie à la colonne voulue du fichier, avec un extrait de son contenu. Le choix s'enregistre sous un
   nom et se réutilise au prochain fichier : les colonnes sont retrouvées par leur titre, dans n'importe
@@ -38,9 +49,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- **Import CSV, fichier des commentaires** (#617). Quand ce fichier avait à la fois une colonne « ID »
-  (numéro du message) et une colonne « Ticket Number », aucun commentaire n'était rattaché à son
-  ticket. La colonne qui nomme le ticket passe d'abord, et elle peut être choisie à l'écran.
 - **Imports CSV : fichiers mal formés** (#595). Un classeur Excel ou LibreOffice donné à la place d'un CSV
   est refusé avec la marche à suivre, le texte Unicode enregistré par Excel (UTF-16) est lu, et les titres
   en double, les lignes trop longues et les guillemets non refermés sont signalés dans l'aperçu des

@@ -219,7 +219,7 @@ final class TicketImportPage
                     'value'   => $organization['entity'],
                     'entity'  => $_SESSION['glpiactiveentities'],
                     'display' => false,
-                    'rand'    => mt_rand(),
+                    'rand'    => random_int(1, 999_999_999),
                 ]),
             ];
         }
@@ -291,7 +291,7 @@ final class TicketImportPage
                     'value'   => $category['default'],
                     'entity'  => $entitiesId,
                     'display' => false,
-                    'rand'    => mt_rand(),
+                    'rand'    => random_int(1, 999_999_999),
                 ]),
             ];
         }
