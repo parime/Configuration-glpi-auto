@@ -98,7 +98,7 @@ final class DatabaseCheckTest extends TestCase
     private function save(array $post): void
     {
         $defaults = array_map(static fn (array $setting): int => $setting[0], DatabaseReport::SETTINGS);
-        ConfigSettings::handle($post + ['save_database' => 1, 'audit_database_exceptions' => []] + $defaults, []);
+        ConfigSettings::save($post + ['save_database' => 1, 'audit_database_exceptions' => []] + $defaults, []);
     }
 
     /** @param array<string, mixed> $values */

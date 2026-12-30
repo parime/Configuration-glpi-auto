@@ -207,7 +207,7 @@ final class DatabaseState
         $ordered = array_merge(array_values(array_diff($tables, $plugins)), array_values($plugins));
         $listed = sprintf(__('Tables : %s.', 'configurationglpiauto'), ParkAudit::summarize($ordered));
         if ($plugins !== []) {
-            $listed .= ' ' . sprintf(__('Dont %d ajoutée(s) par des plugins : demandez d\'abord à leur éditeur si elles acceptent ce changement.', 'configurationglpiauto'), count($plugins));
+            $advice = sprintf(__('%d table(s) viennent de plugins : demandez d\'abord à leur éditeur si elles acceptent ce changement.', 'configurationglpiauto'), count($plugins)) . ' ' . $advice;
         }
 
         return DatabaseReport::row($key, count($plugins) === count($tables) ? ExposureRules::STATUS_INFO : ExposureRules::STATUS_WARNING, [
