@@ -138,15 +138,21 @@ abstract class TicketImporter
      *
      * @param list<array<string, mixed>> $issues
      * @param list<array{line: int, message: string}> $errors
+     * @param array<string, mixed> $extra issue #617 : autres données lues (pendingData())
      */
-    public static function storePendingIssues(array $issues, array $errors, int $entitiesId, string $attachmentsDir = ''): void
-    {
+    public static function storePendingIssues(
+        array $issues,
+        array $errors,
+        int $entitiesId,
+        string $attachmentsDir = '',
+        array $extra = []
+    ): void {
         $dir = $_SESSION[static::SESSION_KEY]['attachments_dir'] ?? '';
         // Le dossier des pièces jointes vient d'être rempli pour cet import : il n'est pas effacé.
         unset($_SESSION[static::SESSION_KEY]['attachments_dir']);
         static::forgetPending();
         $path = GLPI_TMP_DIR . '/' . static::FILE_PREFIX . '-' . bin2hex(random_bytes(8)) . '.json';
-        file_put_contents($path, (string) json_encode(['issues' => $issues, 'errors' => $errors]));
+        file_put_contents($path, (string) json_encode(['issues' => $issues, 'errors' => $errors] + $extra));
         $_SESSION[static::SESSION_KEY] = [
             'file'            => $path,
             'entities_id'     => $entitiesId,
@@ -190,14 +196,27 @@ abstract class TicketImporter
             return null;
         }
         if (str_ends_with($file, '.json')) {
-            $data = json_decode((string) file_get_contents($file), true);
+            $data = static::pendingData();
 
-            return is_array($data) && is_array($data['issues'] ?? null)
+            return is_array($data['issues'] ?? null)
                 ? ['issues' => array_values($data['issues']), 'errors' => array_values((array) ($data['errors'] ?? []))]
                 : null;
         }
 
         return static::parseFile((string) file_get_contents($file), static::pending());
+    }
+
+    /**
+     * Contenu du fichier en attente écrit par storePendingIssues(), ou tableau vide.
+     *
+     * @return array<string, mixed>
+     */
+    protected static function pendingData(): array
+    {
+        $file = (string) (static::pending()['file'] ?? '');
+        $data = static::isOurPendingFile($file) ? json_decode((string) file_get_contents($file), true) : null;
+
+        return is_array($data) ? $data : [];
     }
 
     /**
@@ -227,6 +246,25 @@ abstract class TicketImporter
                 'warnings' => [],
             ],
         ];
+    }
+
+    /**
+     * Issue #617 : ce qui a été fait avant les tickets (entités, matériel), repris dans le résultat et
+     * dans le journal de l'import en cours.
+     *
+     * @param list<string> $notes
+     * @param list<string> $errors
+     */
+    public static function addJobNotes(array $notes, array $errors): void
+    {
+        $job = static::job();
+        if ($job === null) {
+            return;
+        }
+        static::appendLog((string) $job['log'], array_merge($notes, $errors));
+        $job['result']['notes'] = array_merge((array) ($job['result']['notes'] ?? []), $notes);
+        $job['result']['errors'] = array_merge((array) $job['result']['errors'], $errors);
+        $_SESSION[static::SESSION_KEY]['job'] = $job;
     }
 
     /**
@@ -976,6 +1014,7 @@ abstract class TicketImporter
             'date_creation' => date('Y-m-d H:i:s'),
         ]);
         $this->addComments($ticketsId, $issue, null, false);
+        $this->addSolution($ticketsId, $issue, $status);
         $this->applyStatus($ticketsId, $issue, $status);
 
         return $ticketsId;
@@ -992,6 +1031,7 @@ abstract class TicketImporter
         $mapping = $DB->request(['FROM' => self::TABLE, 'WHERE' => $where])->current();
         $DB->update(Ticket::getTable(), ['name' => (string) $issue['summary']], ['id' => $ticketsId]);
         $this->addComments($ticketsId, $issue, $mapping['last_comment_date'] ?? null, true);
+        $this->addSolution($ticketsId, $issue, $status);
         $this->applyStatus($ticketsId, $issue, $status);
         $DB->update(self::TABLE, ['date_mod' => date('Y-m-d H:i:s')], $where);
     }
@@ -1134,6 +1174,9 @@ abstract class TicketImporter
      * commentaires plus récents que le dernier importé sont ajoutés, et jamais un suivi déjà
      * présent à l'identique (commentaires sans date d'un fichier CSV, issue #430).
      *
+     * Issue #617 : un commentaire peut porter `private` (suivi privé, visible des seuls techniciens) et
+     * `author_email` (adresse de son auteur, qui l'emporte sur son nom).
+     *
      * @param array<string, mixed> $issue
      */
     private function addComments(int $ticketsId, array $issue, ?string $after, bool $isUpdate): void
@@ -1148,14 +1191,16 @@ abstract class TicketImporter
                 continue;
             }
             $author = (string) $comment['author'];
-            $usersId = $author !== '' ? $this->resolveUser($author) : 0;
+            $usersId = $author !== '' ? $this->resolveUser($author, (string) ($comment['author_email'] ?? '')) : 0;
             // Auteur nommé seulement quand il n'a pas de compte GLPI.
             $body = $this->commentContent($usersId <= 0 ? $author : '', (string) $comment['body']);
+            // Visibilité comparée seulement quand la source la donne.
+            $visibility = isset($comment['private']) ? ['is_private' => $comment['private'] ? 1 : 0] : [];
             $known = $isUpdate && countElementsInTable(ITILFollowup::getTable(), [
                 'itemtype' => Ticket::class,
                 'items_id' => $ticketsId,
                 'content'  => $body,
-            ]) > 0;
+            ] + $visibility) > 0;
             if ($known) {
                 continue;
             }
@@ -1165,7 +1210,7 @@ abstract class TicketImporter
                 'content'       => $body,
                 'users_id'      => $usersId,
                 '_disablenotif' => true,
-            ];
+            ] + $visibility;
             if ($date !== null) {
                 $input['date'] = $date;
                 $input['date_creation'] = $date;
@@ -1204,6 +1249,56 @@ abstract class TicketImporter
     }
 
     /**
+     * Issue #617 : texte de la solution d'origine, pour un ticket résolu ou clos. Le statut et les dates
+     * du ticket sont posés ensuite par applyStatus(), sans passer par la clôture de GLPI.
+     *
+     * @param array<string, mixed> $issue
+     */
+    private function addSolution(int $ticketsId, array $issue, int|string $status): void
+    {
+        $text = trim((string) ($issue['solution'] ?? ''));
+        $ticket = new Ticket();
+        $solved = [CommonITILObject::SOLVED, CommonITILObject::CLOSED];
+        if (
+            $text === '' || !in_array($status, $solved, true) || !$ticket->getFromDB($ticketsId)
+            || in_array((int) $ticket->fields['status'], $solved, true)
+        ) {
+            return;
+        }
+        $solution = [
+            'itemtype'             => Ticket::class,
+            'items_id'             => $ticketsId,
+            'content'              => $this->commentContent('', $text),
+            'users_id'             => $this->resolveUser((string) $issue['assignee'], (string) ($issue['assignee_email'] ?? '')),
+            '_disablenotif'        => true,
+            '_linked_ticket'       => true,
+            '_disable_auto_assign' => true,
+        ];
+        if (($issue['resolved'] ?? null) !== null) {
+            $solution['date_creation'] = $issue['resolved'];
+        }
+        $this->addSolutionOnce($solution);
+    }
+
+    /**
+     * Ajoute la solution si le ticket n'en a pas. GLPI peut la refuser (champs obligatoires du gabarit,
+     * ex. catégorie) : son texte reste alors tracé par un suivi.
+     *
+     * @param array<string, mixed> $solution
+     */
+    private function addSolutionOnce(array $solution): void
+    {
+        $parent = ['itemtype' => Ticket::class, 'items_id' => $solution['items_id']];
+        if (countElementsInTable(ITILSolution::getTable(), $parent) > 0 || (new ITILSolution())->add($solution)) {
+            return;
+        }
+        $followup = $parent + ['content' => $solution['content']];
+        if (countElementsInTable(ITILFollowup::getTable(), $followup) === 0) {
+            (new ITILFollowup())->add($followup + ['_disablenotif' => true]);
+        }
+    }
+
+    /**
      * Statut posé directement (le ticket importé reflète l'état d'origine, sans rejouer le cycle de
      * vie GLPI ni notifier) ; « Non retenu » ajoute la solution « Demande non retenue ».
      *
@@ -1226,27 +1321,7 @@ abstract class TicketImporter
             if ($type->getFromDBByCrit(['name' => self::NOT_RETAINED_SOLUTION])) {
                 $solution['solutiontypes_id'] = $type->getID();
             }
-            $hasSolution = countElementsInTable(
-                ITILSolution::getTable(),
-                ['itemtype' => Ticket::class, 'items_id' => $ticketsId]
-            ) > 0;
-            // GLPI peut refuser la solution (champs obligatoires du gabarit, ex. catégorie) : le motif
-            // reste alors tracé par un suivi, et le ticket est clos comme à l'origine.
-            if (!$hasSolution && !(new ITILSolution())->add($solution)) {
-                $hasFollowup = countElementsInTable(ITILFollowup::getTable(), [
-                    'itemtype' => Ticket::class,
-                    'items_id' => $ticketsId,
-                    'content'  => $solution['content'],
-                ]) > 0;
-                if (!$hasFollowup) {
-                    (new ITILFollowup())->add([
-                        'itemtype'      => Ticket::class,
-                        'items_id'      => $ticketsId,
-                        'content'       => $solution['content'],
-                        '_disablenotif' => true,
-                    ]);
-                }
-            }
+            $this->addSolutionOnce($solution);
             $status = TicketMapping::STATUS_CLOSED;
         }
         $fields = ['status' => (int) $status];

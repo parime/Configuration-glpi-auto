@@ -107,6 +107,7 @@ final class UsageTabs
         [$label, $pages] = match ($current) {
             'import'       => [__('Source des tickets', 'configurationglpiauto'), [
                 'jiraimport.php' => [__('Depuis Jira', 'configurationglpiauto'), 'ti ti-transfer-in'],
+                'itopimport.php' => [__('Depuis iTop', 'configurationglpiauto'), 'ti ti-cloud-download'],
                 'csvimport.php'  => [__('Depuis un fichier CSV', 'configurationglpiauto'), 'ti ti-file-spreadsheet'],
             ]],
             'referentials' => [__('Contenu à importer', 'configurationglpiauto'), array_filter([

@@ -19,6 +19,7 @@ use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Configurationglpiauto\Config;
 use GlpiPlugin\Configurationglpiauto\ConfigurationProfile;
 use GlpiPlugin\Configurationglpiauto\FrontUrl;
+use GlpiPlugin\Configurationglpiauto\Import\TicketImportPage;
 use GlpiPlugin\Configurationglpiauto\Jira\JiraApiClient;
 use GlpiPlugin\Configurationglpiauto\Jira\JiraApiMapper;
 use GlpiPlugin\Configurationglpiauto\Jira\JiraConnection;
@@ -33,28 +34,8 @@ Session::checkRight(Ticket::$rightname, CREATE);
 
 $url = FrontUrl::get('jiraimport.php');
 
-if (isset($_POST['cancel'])) {
-    // Import par lots en cours : on l'arrête, les tickets déjà importés et le journal restent.
-    if (JiraImporter::job() !== null) {
-        JiraImporter::abandonJob();
-        Html::redirect($url . '?step=result');
-    }
-    JiraImporter::forgetPending();
-    Html::redirect($url);
-}
-
-// Issue #345 : journal CSV du dernier import (ou de l'import en cours).
-if (isset($_GET['download_log'])) {
-    $log = JiraImporter::logFile();
-    if ($log === '') {
-        Html::redirect($url);
-    }
-    header('Content-Type: text/csv; charset=UTF-8');
-    header('Content-Disposition: attachment; filename="jira-import-journal-' . date('Ymd-His') . '.csv"');
-    header('Content-Length: ' . (string) filesize($log));
-    readfile($log);
-    exit;
-}
+$page = new TicketImportPage($url, JiraImporter::class, 'jira-import-journal');
+$page->handleCommonActions();
 
 if (isset($_POST['upload'])) {
     $file = $_FILES['jira_csv'] ?? null;
@@ -151,12 +132,8 @@ if (isset($_POST['fetch_api'])) {
 // Issue #345 : import par lots avec reprise. Les correspondances choisies sont gardées en session,
 // chaque requête traite un lot puis la page suivante enchaîne (ou l'utilisateur reprend plus tard).
 if (isset($_POST['import'])) {
-    $parsed = JiraImporter::loadPending();
+    $parsed = $page->requirePending();
     $entitiesId = JiraImporter::pendingEntity();
-    if ($parsed === null || !Session::haveAccessToEntity($entitiesId)) {
-        Session::addMessageAfterRedirect(htmlescape(__('Fichier d\'import expiré : recommencez.', 'configurationglpiauto')), false, ERROR);
-        Html::redirect($url);
-    }
     JiraImporter::startJob([
         'status_map'       => (array) ($_POST['status_map'] ?? []),
         'type_map'         => (array) ($_POST['type_map'] ?? []),
@@ -172,68 +149,20 @@ if (isset($_POST['import'])) {
     Html::redirect($url . '?step=run');
 }
 
-if (isset($_POST['continue_import'])) {
-    if (JiraImporter::job() === null) {
-        Html::redirect($url);
-    }
-    if (!Session::haveAccessToEntity(JiraImporter::pendingEntity())) {
-        JiraImporter::abandonJob();
-        Html::redirect($url . '?step=result');
-    }
-    $done = (new JiraImporter())->runNextBatch();
-    Html::redirect($url . ($done ? '?step=result' : '?step=run'));
-}
+$page->handleContinue();
 
 Html::header(__('Importer depuis Jira', 'configurationglpiauto'), $url, 'config', ConfigurationProfile::class, 'jiraimport');
 \GlpiPlugin\Configurationglpiauto\UsageTabs::display('import', 'jiraimport.php');
 
-$statusLabels = [
-    JiraMapping::STATUS_NEW          => __('Nouveau', 'configurationglpiauto'),
-    JiraMapping::STATUS_ASSIGNED     => __('En cours (attribué)', 'configurationglpiauto'),
-    JiraMapping::STATUS_WAITING      => __('En attente', 'configurationglpiauto'),
-    JiraMapping::STATUS_SOLVED       => __('Résolu', 'configurationglpiauto'),
-    JiraMapping::STATUS_CLOSED       => __('Clos', 'configurationglpiauto'),
-    JiraMapping::STATUS_NOT_RETAINED => __('Clos: « Demande non retenue »', 'configurationglpiauto'),
-];
-$typeLabels = [
-    JiraMapping::TYPE_INCIDENT => __('Incident', 'configurationglpiauto'),
-    JiraMapping::TYPE_REQUEST  => __('Demande', 'configurationglpiauto'),
-];
 $errorLabels = [
     'missing_columns'        => __('En-tête sans colonnes « Clé » et « Résumé » : ce n\'est pas un export Jira.', 'configurationglpiauto'),
     'empty'                  => __('Fichier vide.', 'configurationglpiauto'),
     'missing_key_or_summary' => __('Ligne sans clé ou sans résumé : ignorée.', 'configurationglpiauto'),
 ];
-$data = [
-    'url'           => $url,
-    'status_labels' => $statusLabels,
-    'type_labels'   => $typeLabels,
-];
-$job = JiraImporter::job();
-$last = JiraImporter::last();
-if ($job !== null) {
-    // Import en cours, y compris après une interruption : la page reprend où il s'est arrêté.
-    $data += [
-        'step'       => 'run',
-        'job'        => [
-            'done'     => (int) $job['cursor'],
-            'total'    => (int) $job['total'],
-            'percent'  => (int) $job['total'] > 0 ? (int) floor(100 * (int) $job['cursor'] / (int) $job['total']) : 100,
-            'result'   => $job['result'],
-            'resumed'  => ($_GET['step'] ?? '') !== 'run',
-        ],
-        'batch_size' => JiraImporter::BATCH_SIZE,
-        'log_url'    => $url . '?download_log=1',
-    ];
-} elseif (($_GET['step'] ?? '') === 'result' && $last !== null) {
-    $data += [
-        'step'        => 'result',
-        'result'      => $last['result'],
-        'total'       => (int) $last['total'],
-        'log'         => JiraImporter::logLines(),
-        'log_url'     => $url . '?download_log=1',
-        'tickets_url' => Ticket::getSearchURL(),
-    ];
+$data = ['url' => $url] + TicketImportPage::labels();
+$progress = $page->progress((string) ($_GET['step'] ?? ''));
+if ($progress !== null) {
+    $data += $progress;
 } else {
     $parsed = ($_GET['step'] ?? '') === 'preview' ? JiraImporter::loadPending() : null;
     if ($parsed === null) {

@@ -171,6 +171,42 @@ final class Http
     }
 
     /**
+     * Issue #617 : envoi d'un formulaire (POST) dont les valeurs restent hors de l'adresse, et donc hors
+     * des journaux des serveurs : utilisé quand une API reçoit ses identifiants en paramètres. Mêmes
+     * contrôles que get(), redirections jamais suivies.
+     *
+     * @param array<string, string> $fields
+     * @param array<string, string> $headers
+     * @param class-string<\CommonGLPI>|null $context voir get()
+     * @throws \Throwable échec réseau ou réponse autre que 2xx
+     */
+    public static function post(string $url, array $fields, array $headers, int $timeout, ?string $context = null): string
+    {
+        self::assertAllowedByGlpi($url);
+        if (class_exists(\Glpi\Toolbox\HttpClient::class)) {
+            return (new \Glpi\Toolbox\HttpClient($context))->post($url, [
+                'body'          => $fields,
+                'headers'       => $headers,
+                'timeout'       => $timeout,
+                'max_redirects' => 0,
+            ])->getContent();
+        }
+
+        $response = \Toolbox::getGuzzleClient()->request('POST', $url, [
+            'form_params'     => $fields,
+            'headers'         => $headers,
+            'timeout'         => $timeout,
+            'allow_redirects' => false,
+            'http_errors'     => true,
+        ]);
+        if ($response->getStatusCode() >= 300) {
+            throw new \RuntimeException('HTTP ' . $response->getStatusCode());
+        }
+
+        return (string) $response->getBody();
+    }
+
+    /**
      * GET dont le code HTTP (2xx à 5xx) est renvoyé tel quel, jamais levé en exception : utilisé
      * par le composant commun « Version du plugin » (PluginVersion), qui doit distinguer une
      * réponse 304 (ETag), 403/429 (limite de l'API GitHub) ou 404. Un échec réseau (nom inconnu,

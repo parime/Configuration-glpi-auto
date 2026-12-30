@@ -23,7 +23,7 @@ use GlpiPlugin\Configurationglpiauto\Import\CsvColumns;
 use GlpiPlugin\Configurationglpiauto\Import\CsvImportProfile;
 use GlpiPlugin\Configurationglpiauto\Import\CsvTicketImporter;
 use GlpiPlugin\Configurationglpiauto\Import\OsTicketPreset;
-use GlpiPlugin\Configurationglpiauto\Import\TicketMapping;
+use GlpiPlugin\Configurationglpiauto\Import\TicketImportPage;
 
 // Issue #430 : import générique de tickets depuis un fichier CSV (autre outil d'assistance,
 // tableur). Mêmes droits que l'import Jira : modification de la configuration du plugin ET droit
@@ -43,28 +43,8 @@ $uploaded = static function (string $field, int $max): ?string {
     return $ok ? (string) $file['tmp_name'] : null;
 };
 
-if (isset($_POST['cancel'])) {
-    // Import par lots en cours : on l'arrête, les tickets déjà importés et le journal restent.
-    if (CsvTicketImporter::job() !== null) {
-        CsvTicketImporter::abandonJob();
-        Html::redirect($url . '?step=result');
-    }
-    CsvTicketImporter::forgetPending();
-    Html::redirect($url);
-}
-
-// Journal CSV du dernier import (ou de l'import en cours).
-if (isset($_GET['download_log'])) {
-    $log = CsvTicketImporter::logFile();
-    if ($log === '') {
-        Html::redirect($url);
-    }
-    header('Content-Type: text/csv; charset=UTF-8');
-    header('Content-Disposition: attachment; filename="csv-import-journal-' . date('Ymd-His') . '.csv"');
-    header('Content-Length: ' . (string) filesize($log));
-    readfile($log);
-    exit;
-}
+$page = new TicketImportPage($url, CsvTicketImporter::class, 'csv-import-journal');
+$page->handleCommonActions();
 
 // Modèles de correspondance : export JSON, suppression, import JSON.
 if (isset($_POST['export_profile'])) {
@@ -182,16 +162,9 @@ if (isset($_POST['save_columns'])) {
 
 // Étape 3 : import par lots avec les correspondances de valeurs choisies dans l'aperçu.
 if (isset($_POST['import'])) {
-    $parsed = CsvTicketImporter::loadPending();
+    $parsed = $page->requirePending();
     $entitiesId = CsvTicketImporter::pendingEntity();
-    if ($parsed === null || !Session::haveAccessToEntity($entitiesId)) {
-        Session::addMessageAfterRedirect(htmlescape(__('Fichier d\'import expiré : recommencez.', 'configurationglpiauto')), false, ERROR);
-        Html::redirect($url);
-    }
-    $values = static fn (string $field): array => array_values(array_unique(array_map(
-        static fn (array $issue): string => (string) ($issue[$field] ?? ''),
-        $parsed['issues']
-    )));
+    $values = static fn (string $field): array => TicketImportPage::values($parsed['issues'], $field);
     CsvTicketImporter::startJob([
         'status_map'       => CsvTicketImporter::valueMap($values('status'), (array) ($_POST['status_map'] ?? [])),
         'type_map'         => CsvTicketImporter::valueMap($values('type'), (array) ($_POST['type_map'] ?? [])),
@@ -206,17 +179,7 @@ if (isset($_POST['import'])) {
     Html::redirect($url . '?step=run');
 }
 
-if (isset($_POST['continue_import'])) {
-    if (CsvTicketImporter::job() === null) {
-        Html::redirect($url);
-    }
-    if (!Session::haveAccessToEntity(CsvTicketImporter::pendingEntity())) {
-        CsvTicketImporter::abandonJob();
-        Html::redirect($url . '?step=result');
-    }
-    $done = (new CsvTicketImporter())->runNextBatch();
-    Html::redirect($url . ($done ? '?step=result' : '?step=run'));
-}
+$page->handleContinue();
 
 Html::header(__('Importer des tickets (CSV)', 'configurationglpiauto'), $url, 'config', ConfigurationProfile::class, 'csvimport');
 \GlpiPlugin\Configurationglpiauto\UsageTabs::display('import', 'csvimport.php');
@@ -239,62 +202,19 @@ $fieldLabels = [
     'comments'       => __('Commentaires', 'configurationglpiauto'),
     'labels'         => __('Étiquettes', 'configurationglpiauto'),
 ];
-$statusLabels = [
-    TicketMapping::STATUS_NEW          => __('Nouveau', 'configurationglpiauto'),
-    TicketMapping::STATUS_ASSIGNED     => __('En cours (attribué)', 'configurationglpiauto'),
-    TicketMapping::STATUS_WAITING      => __('En attente', 'configurationglpiauto'),
-    TicketMapping::STATUS_SOLVED       => __('Résolu', 'configurationglpiauto'),
-    TicketMapping::STATUS_CLOSED       => __('Clos', 'configurationglpiauto'),
-    TicketMapping::STATUS_NOT_RETAINED => __('Clos: « Demande non retenue »', 'configurationglpiauto'),
-];
-$typeLabels = [
-    TicketMapping::TYPE_INCIDENT => __('Incident', 'configurationglpiauto'),
-    TicketMapping::TYPE_REQUEST  => __('Demande', 'configurationglpiauto'),
-];
-$priorityLabels = [];
-foreach ([5, 4, 3, 2, 1] as $priority) {
-    $priorityLabels[$priority] = CommonITILObject::getPriorityName($priority);
-}
 $errorLabels = [
     'missing_columns'        => __('Colonnes de l\'identifiant d\'origine et du titre non choisies.', 'configurationglpiauto'),
     'empty'                  => __('Fichier vide.', 'configurationglpiauto'),
     'missing_key_or_summary' => __('Ligne sans identifiant ou sans titre : ignorée.', 'configurationglpiauto'),
     'duplicate_key'          => __('Identifiant déjà présent plus haut dans le fichier : ligne ignorée.', 'configurationglpiauto'),
 ];
-$data = [
-    'url'             => $url,
-    'status_labels'   => $statusLabels,
-    'type_labels'     => $typeLabels,
-    'priority_labels' => $priorityLabels,
-];
+$data = ['url' => $url] + TicketImportPage::labels();
 $step = (string) ($_GET['step'] ?? '');
-$job = CsvTicketImporter::job();
-$last = CsvTicketImporter::last();
+$progress = $page->progress($step);
 $pending = CsvTicketImporter::pending();
 $table = in_array($step, ['columns', 'preview'], true) ? CsvTicketImporter::pendingTable() : null;
-if ($job !== null) {
-    // Import en cours, y compris après une interruption : la page reprend où il s'est arrêté.
-    $data += [
-        'step'       => 'run',
-        'job'        => [
-            'done'     => (int) $job['cursor'],
-            'total'    => (int) $job['total'],
-            'percent'  => (int) $job['total'] > 0 ? (int) floor(100 * (int) $job['cursor'] / (int) $job['total']) : 100,
-            'result'   => $job['result'],
-            'resumed'  => $step !== 'run',
-        ],
-        'batch_size' => CsvTicketImporter::BATCH_SIZE,
-        'log_url'    => $url . '?download_log=1',
-    ];
-} elseif ($step === 'result' && $last !== null) {
-    $data += [
-        'step'        => 'result',
-        'result'      => $last['result'],
-        'total'       => (int) $last['total'],
-        'log'         => CsvTicketImporter::logLines(),
-        'log_url'     => $url . '?download_log=1',
-        'tickets_url' => Ticket::getSearchURL(),
-    ];
+if ($progress !== null) {
+    $data += $progress;
 } elseif ($step === 'columns' && $table !== null) {
     // Étape 2 : correspondance des colonnes, proposée d'après les en-têtes ou le modèle choisi.
     $mapping = isset($pending['mapping']) ? array_map('intval', (array) $pending['mapping']) : null;
@@ -355,49 +275,9 @@ if ($job !== null) {
     $entitiesId = CsvTicketImporter::pendingEntity();
     $importer = new CsvTicketImporter();
     $preview = $importer->preview($parsed['issues']);
-    $values = $importer->previewValues($parsed['issues'], $entitiesId);
-    $maps = static function (array $defaults, array $counts): array {
-        $rows = [];
-        foreach ($defaults as $value => $default) {
-            // « - » : cellule vide (TicketMapping::summarize()), à qui l'on peut aussi donner une valeur.
-            $rows[] = [
-                'value'   => (string) $value,
-                'empty'   => $value === '-',
-                'key'     => TicketMapping::projectKey($value === '-' ? '' : (string) $value),
-                'count'   => (int) ($counts[$value] ?? 0),
-                'default' => $default,
-            ];
-        }
-
-        return $rows;
-    };
-    $categories = [];
-    foreach ($values['categories'] as $value => $category) {
-        $key = TicketMapping::projectKey((string) $value);
-        $categories[] = [
-            'value'    => (string) $value,
-            'count'    => $category['count'],
-            'dropdown' => ITILCategory::dropdown([
-                'name'    => 'category_map[' . $key . ']',
-                'width'   => '100%',
-                'value'   => $category['default'],
-                'entity'  => $entitiesId,
-                'display' => false,
-                'rand'    => mt_rand(),
-            ]),
-        ];
-    }
     $data += [
         'step'          => 'preview',
         'preview'       => $preview,
-        'values'        => $values,
-        'statuses'      => $maps($preview['statuses'], $preview['summary']['statuses']),
-        'types'         => $maps($preview['types'], $preview['summary']['types']),
-        'priorities'    => $maps(
-            array_map(static fn (array $p): int => $p['default'], $values['priorities']),
-            array_map(static fn (array $p): int => $p['count'], $values['priorities'])
-        ),
-        'categories'    => $categories,
         'mapped'        => array_keys(array_map('intval', (array) $pending['mapping'])),
         // Issue #617 : historique rattaché ou non.
         'history'       => CsvTicketImporter::historySummary($parsed['issues']),
@@ -408,7 +288,7 @@ if ($job !== null) {
             static fn (array $error): array => $error + ['label' => $errorLabels[$error['message']] ?? $error['message']],
             $parsed['errors']
         ),
-    ];
+    ] + TicketImportPage::valueMaps($preview, $importer->previewValues($parsed['issues'], $entitiesId), $entitiesId);
 } else {
     // Étape 1 : fichiers, entité, outil d'origine ; modèles enregistrés.
     $profiles = array_map(static fn (array $profile): array => [
