@@ -86,6 +86,9 @@ rules:
         # (plugin_assetsign_config / plugin_grcmanager en modification, front/wizard.php).
         - /src/AssetsignSetupBuilder.php
         - /src/GrcmanagerCisoGroupBuilder.php
+        # Issue #609 : import() exige le droit natif de creer ce type de regle (canImport), createRule()
+        # le verifie de nouveau par can(-1, CREATE) ; profils et entites limites a ceux de la personne.
+        - /src/RuleImport/RuleImporter.php
         # Issue #345 : coupe les notifications EN MEMOIRE le temps de l'import (retablies dans un
         # finally), jamais en base ; front/jiraimport.php exige le droit natif ticket CREATE.
         - /src/Jira/JiraImporter.php
