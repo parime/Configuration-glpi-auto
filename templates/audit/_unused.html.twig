@@ -14,7 +14,8 @@
  #}
 
 
-{# Issue #616 : configuration qui ne sert plus. Lecture seule : chaque élément mène à sa fiche. #}
+{# Issue #616 : configuration qui ne sert plus. Chaque élément mène à sa fiche ; les catégories et les
+   groupes peuvent être masqués, après confirmation, puis rétablis depuis l'historique du plugin. #}
 <div class="card mt-3" id="cga-unused">
   <div class="card-header">
     <h3 class="card-title"><i class="ti ti-archive me-2" aria-hidden="true"></i>{{ __('Configuration inutilisée', 'configurationglpiauto') }}</h3>
@@ -26,16 +27,57 @@
     {% if not unused.enabled %}
       <p class="text-muted mb-0">{{ __('Contrôle désactivé : indiquez une période dans les réglages pour l\'activer.', 'configurationglpiauto') }}</p>
     {% else %}
-      <p class="text-muted">{{ __('Ce qui alourdit les listes sans plus servir. L\'audit regarde les tickets, changements et problèmes créés depuis le %s, ainsi que les règles, modèles, formulaires, entités et plugins. Les éléments créés après cette date ne sont pas signalés. Rien n\'est masqué, désactivé ni supprimé.', 'configurationglpiauto')|format(unused.since) }}</p>
+      <p class="text-muted">{{ __('Ce qui alourdit les listes sans plus servir. L\'audit regarde les tickets, changements et problèmes créés depuis le %s, ainsi que les règles, modèles, formulaires, entités et plugins. Les éléments créés après cette date ne sont pas signalés. L\'audit ne change rien de lui-même et ne supprime jamais un élément.', 'configurationglpiauto')|format(unused.since) }}</p>
       {% include '@configurationglpiauto/audit/_control_rows.html.twig' with {rows: unused.rows, testid: 'unused-controls'} only %}
 
+      {% set filtered = unused.filter.type or unused.filter.state or unused.filter.text %}
+      {% if unused.lists is not empty or filtered %}
+        <form method="get" action="{{ unused.page_url }}#cga-unused" class="row g-2 align-items-end mt-2" data-testid="unused-filter">
+          <div class="col-md-3">
+            <label class="form-label" for="cga-unused-type">{{ __('Type d\'élément', 'configurationglpiauto') }}</label>
+            <select name="unused_type" id="cga-unused-type" class="form-select">
+              <option value="">{{ __('Tous les types', 'configurationglpiauto') }}</option>
+              {% for key, label in unused.labels %}<option value="{{ key }}" {{ unused.filter.type == key ? 'selected' }}>{{ label }}</option>{% endfor %}
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label" for="cga-unused-state">{{ __('État', 'configurationglpiauto') }}</label>
+            <select name="unused_state" id="cga-unused-state" class="form-select">
+              <option value="">{{ __('Tous les états', 'configurationglpiauto') }}</option>
+              <option value="unused" {{ unused.filter.state == 'unused' ? 'selected' }}>{{ __('Inutilisé', 'configurationglpiauto') }}</option>
+              <option value="doubtful" {{ unused.filter.state == 'doubtful' ? 'selected' }}>{{ __('À vérifier', 'configurationglpiauto') }}</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label" for="cga-unused-text">{{ __('Le nom contient', 'configurationglpiauto') }}</label>
+            <input type="text" name="unused_text" id="cga-unused-text" class="form-control" maxlength="100" value="{{ unused.filter.text }}">
+          </div>
+          <div class="col-md-3 d-flex flex-wrap gap-2">
+            <button type="submit" class="btn btn-outline-primary"><i class="ti ti-filter me-1" aria-hidden="true"></i>{{ __('Filtrer', 'configurationglpiauto') }}</button>
+            <a href="{{ unused.export_url }}" class="btn btn-outline-secondary"><i class="ti ti-file-spreadsheet me-1" aria-hidden="true"></i>{{ __('Exporter en CSV', 'configurationglpiauto') }}</a>
+          </div>
+        </form>
+        {% if filtered %}<p class="mt-2 mb-0"><a href="{{ unused.page_url }}#cga-unused" class="text-decoration-underline">{{ __('Effacer le filtre', 'configurationglpiauto') }}</a></p>{% endif %}
+        {% if unused.lists is empty %}<p class="text-muted mt-2 mb-0">{{ __('Aucun élément ne correspond à ce filtre.', 'configurationglpiauto') }}</p>{% endif %}
+      {% endif %}
+
       {% for list in unused.lists %}
-        <details class="mt-3" data-unused="{{ list.key }}">
+        <details class="mt-3" data-unused="{{ list.key }}" {{ filtered ? 'open' }}>
           <summary class="fw-bold">{{ list.label }} ({{ list.items|length + list.more + list.closed }})</summary>
+          {% if list.hint %}<p class="text-muted small mt-2 mb-0">{{ list.hint }}</p>{% endif %}
+          {% if list.can_hide %}
+          <form method="post" action="{{ unused.page_url }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <p class="text-muted small mt-2 mb-0">
+              {{ __('Masquer un élément le retire des listes de choix de GLPI ; sa fiche et les anciens tickets ne changent pas. Seul un élément « Inutilisé » peut être coché.', 'configurationglpiauto') }}
+              <a href="{{ unused.history_url }}" class="text-decoration-underline">{{ __('Rétablir des éléments masqués', 'configurationglpiauto') }}</a>
+            </p>
+          {% endif %}
           <div class="table-responsive mt-2">
             <table class="table table-sm table-striped mb-0">
               <thead>
                 <tr>
+                  {% if list.can_hide %}<th scope="col"><input type="checkbox" class="form-check-input" aria-label="{{ __('Tout cocher', 'configurationglpiauto') }}" title="{{ __('Tout cocher', 'configurationglpiauto') }}" onclick="this.closest('table').querySelectorAll('input[name=\'unused_ids[]\']').forEach(box => { box.checked = this.checked; })"></th>{% endif %}
                   <th scope="col">{{ __('Élément', 'configurationglpiauto') }}</th>
                   <th scope="col">{{ __('État', 'configurationglpiauto') }}</th>
                   <th scope="col">{{ __('Pourquoi', 'configurationglpiauto') }}</th>
@@ -46,6 +88,7 @@
               <tbody>
                 {% for item in list.items %}
                   <tr data-sure="{{ item.sure ? 1 : 0 }}">
+                    {% if list.can_hide %}<td>{% if item.can_hide %}<input type="checkbox" class="form-check-input" name="unused_ids[]" value="{{ item.id }}" aria-label="{{ __('Choisir %s', 'configurationglpiauto')|format(item.name) }}">{% endif %}</td>{% endif %}
                     <td class="text-break"><a href="{{ item.url }}" class="text-decoration-underline">{{ item.name }}</a></td>
                     <td>
                       {% if item.sure %}
@@ -62,7 +105,11 @@
               </tbody>
             </table>
           </div>
-          {% if list.more > 0 %}<p class="text-muted small mb-0">{{ __('Et %d autre(s) : la liste montre les premiers.', 'configurationglpiauto')|format(list.more) }}</p>{% endif %}
+          {% if list.can_hide %}
+            <button type="submit" name="hide_unused" value="{{ list.key }}" class="btn btn-sm btn-outline-danger my-2" data-confirm="{{ __('Masquer les éléments cochés ? Ils ne seront plus proposés dans les listes de choix. Rien n\'est supprimé : vous pourrez les rétablir depuis l\'historique du plugin.', 'configurationglpiauto') }}" onclick="return confirm(this.dataset.confirm)"><i class="ti ti-eye-off me-1" aria-hidden="true"></i>{{ __('Masquer les éléments cochés', 'configurationglpiauto') }}</button>
+          </form>
+          {% endif %}
+          {% if list.more > 0 %}<p class="text-muted small mb-0">{{ __('Et %d autre(s) : la liste montre les premiers, l\'export CSV les contient tous.', 'configurationglpiauto')|format(list.more) }}</p>{% endif %}
           {% if list.confirm_url %}
             <p class="text-muted small mb-0">
               {{ __("%d élément(s) non affiché(s) : GLPI demande d'abord de confirmer votre mot de passe.", 'configurationglpiauto')|format(list.closed) }}

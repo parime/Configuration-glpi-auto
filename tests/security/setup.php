@@ -113,6 +113,14 @@ if (($argv[1] ?? '') === 'xss') {
         $rows,
         \GlpiPlugin\Configurationglpiauto\AssetImport\AssetImporter::options(0, true, 'Computer', [])
     )['journal'];
+    // #616 : catégorie masquée depuis l'audit (nom piégé), relue depuis l'historique.
+    $category = (int) (new ITILCategory())->add(['name' => $canary . ' 616', 'entities_id' => 0, 'is_recursive' => 1, 'is_incident' => 1]);
+    $DB->update('glpi_itilcategories', ['date_creation' => '2015-01-01 00:00:00'], ['id' => $category]);
+    $oldTicket = (int) (new Ticket())->add(['name' => 'Ancien', 'content' => 'Ancien', 'entities_id' => 0]);
+    $DB->update('glpi_tickets', ['date_creation' => '2015-01-01 00:00:00'], ['id' => $oldTicket]);
+    $DB->update('glpi_entities', ['autopurge_delay' => Entity::CONFIG_NEVER], ['id' => 0]);
+    Session::changeActiveEntities('all');
+    $ids['hidden_items'] = \GlpiPlugin\Configurationglpiauto\Audit\Unused\HiddenConfiguration::hide('unused_categories', [$category])['journal'];
     echo json_encode($ids), "\n";
     exit(0);
 }

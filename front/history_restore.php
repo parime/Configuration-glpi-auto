@@ -17,6 +17,7 @@
 
 use Glpi\Exception\Http\AccessDeniedHttpException;
 use GlpiPlugin\Configurationglpiauto\AssetImport\AssetImportJournal;
+use GlpiPlugin\Configurationglpiauto\Audit\Unused\HiddenConfiguration;
 use GlpiPlugin\Configurationglpiauto\Blueprint\BlueprintSerializer;
 use GlpiPlugin\Configurationglpiauto\Blueprint\FieldGroupLabel;
 use GlpiPlugin\Configurationglpiauto\Config;
@@ -113,6 +114,33 @@ if ($assets !== null) {
         'date'        => $item->fields['date_creation'],
         'assets'      => AssetImportJournal::status($assets),
         'can_undo'    => Session::haveRight(Config::$rightname, UPDATE),
+    ]);
+    Html::footer();
+
+    return;
+}
+
+// Issue #616 : éléments masqués depuis l'audit. Le droit de modifier est contrôlé sur chacun.
+$hidden = $itemtype === ConfigHistory::class ? HiddenConfiguration::decode($decoded) : null;
+if ($hidden !== null) {
+    $page = \GlpiPlugin\Configurationglpiauto\FrontUrl::get('history_restore.php');
+    if (isset($_POST['restore_hidden'])) {
+        Session::checkRight(Config::$rightname, UPDATE);
+        $restored = HiddenConfiguration::restore($hidden);
+        $message = __('%1$d élément(s) rétabli(s), %2$d déjà proposé(s) de nouveau, %3$d supprimé(s) depuis, %4$d refusé(s) par GLPI.', 'configurationglpiauto');
+        Session::addMessageAfterRedirect(htmlescape(vsprintf($message, array_values($restored))), false, $restored['denied'] > 0 ? WARNING : INFO);
+        Html::redirect($page . '?id=' . $id);
+    }
+
+    Html::header(__('Éléments masqués', 'configurationglpiauto'), $page, 'config', ConfigurationProfile::class, 'history');
+    \GlpiPlugin\Configurationglpiauto\UsageTabs::display('history');
+    \Glpi\Application\View\TemplateRenderer::getInstance()->display('@configurationglpiauto/hidden_items.html.twig', [
+        'action'      => $page,
+        'history_url' => \GlpiPlugin\Configurationglpiauto\FrontUrl::get('history.php'),
+        'item_id'     => $id,
+        'date'        => $item->fields['date_creation'],
+        'items'       => HiddenConfiguration::status($hidden),
+        'can_restore' => Session::haveRight(Config::$rightname, UPDATE),
     ]);
     Html::footer();
 

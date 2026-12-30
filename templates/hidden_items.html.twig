@@ -1,0 +1,84 @@
+{#
+ # -------------------------------------------------------------------------
+ # Configuration GLPI Auto plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/Configuration-glpi-auto
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #616 : éléments masqués depuis l'audit, vus depuis l'historique : état actuel, rétablissement. #}
+{% set restorable = items|filter(item => item.can_restore)|length %}
+{% set confirm_url = items|map(item => item.confirm_url)|filter(url => url)|first %}
+<div class="container-fluid">
+   <h2 class="mb-3"><i class="ti ti-eye-off me-1" aria-hidden="true"></i>{{ __('Éléments masqués', 'configurationglpiauto') }}</h2>
+
+   {% include '@configurationglpiauto/_page_help.html.twig' with {
+      page: 'hidden_items',
+      purpose: __('Revoir les catégories ou les groupes masqués depuis l\'audit et, si besoin, les rétablir.', 'configurationglpiauto'),
+      expected: __('Rétablir rend à chaque élément encore masqué les réglages qu\'il avait avant. Un élément déjà proposé de nouveau, même en partie, n\'est pas touché.', 'configurationglpiauto'),
+   } %}
+
+   <div class="card">
+      <div class="card-header d-flex flex-wrap align-items-center gap-2">
+         <h3 class="card-title mb-0">{{ date|formatted_datetime }}</h3>
+         {% if can_restore and restorable > 0 %}
+            <form method="post" action="{{ action }}" class="ms-auto">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="id" value="{{ item_id }}">
+               <button type="submit" name="restore_hidden" value="1" class="btn btn-primary" data-confirm="{{ __('Proposer de nouveau ces éléments dans les listes de choix ?', 'configurationglpiauto') }}" onclick="return confirm(this.dataset.confirm)"><i class="ti ti-arrow-back-up me-1" aria-hidden="true"></i>{{ __('Rétablir les éléments masqués (%d)', 'configurationglpiauto')|format(restorable) }}</button>
+            </form>
+         {% endif %}
+      </div>
+      {% if confirm_url %}
+         <div class="card-body">
+            {{ __('GLPI demande de confirmer votre mot de passe avant de montrer certains éléments.', 'configurationglpiauto') }}
+            <a href="{{ confirm_url }}" class="text-decoration-underline">{{ __('Ouvrir la liste pour le confirmer', 'configurationglpiauto') }}</a>
+         </div>
+      {% endif %}
+      <div class="table-responsive">
+         <table class="table table-vcenter card-table">
+            <thead>
+               <tr>
+                  <th scope="col">{{ __('Type d\'élément', 'configurationglpiauto') }}</th>
+                  <th scope="col">{{ __('Élément', 'configurationglpiauto') }}</th>
+                  <th scope="col">{{ __('État', 'configurationglpiauto') }}</th>
+               </tr>
+            </thead>
+            <tbody>
+            {% for item in items %}
+               <tr>
+                  <td>{{ item.type }}</td>
+                  <td class="text-break">
+                     {% if item.url %}<a href="{{ item.url }}" class="text-decoration-underline">{{ item.name }}</a>
+                     {% else %}<span class="text-muted">{{ __('Élément n° %d', 'configurationglpiauto')|format(item.id) }}</span>{% endif %}
+                  </td>
+                  <td>
+                     {% if item.state == 'gone' %}
+                        <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-trash me-1" aria-hidden="true"></i>{{ __('Supprimé depuis', 'configurationglpiauto') }}</span>
+                     {% elseif item.state == 'shown' %}
+                        <span class="badge bg-green-subtle text-green-emphasis"><i class="ti ti-eye me-1" aria-hidden="true"></i>{{ __('Proposé de nouveau', 'configurationglpiauto') }}</span>
+                     {% elseif item.can_restore %}
+                        <span class="badge bg-orange-subtle text-orange-emphasis"><i class="ti ti-eye-off me-1" aria-hidden="true"></i>{{ __('Masqué', 'configurationglpiauto') }}</span>
+                     {% else %}
+                        <span class="badge bg-orange-subtle text-orange-emphasis"><i class="ti ti-lock me-1" aria-hidden="true"></i>{{ __('Masqué, mais GLPI ne vous permet pas de le modifier', 'configurationglpiauto') }}</span>
+                     {% endif %}
+                  </td>
+               </tr>
+            {% else %}
+               <tr><td colspan="3" class="text-muted">{{ __('Aucun élément.', 'configurationglpiauto') }}</td></tr>
+            {% endfor %}
+            </tbody>
+         </table>
+      </div>
+      <div class="card-footer">
+         <a href="{{ history_url }}" class="text-decoration-underline"><i class="ti ti-arrow-left me-1" aria-hidden="true"></i>{{ __('Retour à l\'historique', 'configurationglpiauto') }}</a>
+      </div>
+   </div>
+</div>

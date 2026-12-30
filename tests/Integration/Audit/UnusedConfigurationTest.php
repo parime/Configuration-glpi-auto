@@ -26,11 +26,13 @@ use Glpi\Form\Form;
 use GlpiPlugin\Configurationglpiauto\Audit\AuditControlCatalog;
 use GlpiPlugin\Configurationglpiauto\Audit\AuditFinding;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\UnusedConfigurationCheck;
+use GlpiPlugin\Configurationglpiauto\Audit\Unused\HiddenConfiguration;
 use GlpiPlugin\Configurationglpiauto\Audit\Unused\ReferenceReader;
 use GlpiPlugin\Configurationglpiauto\Audit\Unused\UnusedConfiguration;
 use GlpiPlugin\Configurationglpiauto\Audit\Unused\UnusedRules;
 use GlpiPlugin\Configurationglpiauto\Audit\Unused\UnusedTypes;
 use GlpiPlugin\Configurationglpiauto\Config;
+use GlpiPlugin\Configurationglpiauto\ConfigHistory;
 use GlpiPlugin\Configurationglpiauto\ConfigSettings;
 use Group;
 use Group_User;
@@ -407,6 +409,209 @@ final class UnusedConfigurationTest extends TestCase
         $this->assertSame(UnusedRules::MAX_MONTHS, UnusedConfiguration::settingsView()['months']);
         $this->expectException(\LogicException::class);
         (new UnusedConfigurationCheck())->fix();
+    }
+
+    /** @return array<int, string> identifiant => état */
+    private function journalStates(int $history): array
+    {
+        return array_column(HiddenConfiguration::status($this->journal($history)), 'state', 'id');
+    }
+
+    /** @return list<array{itemtype: class-string<CommonDBTM>, id: int, before: array<string, int>}> */
+    private function journal(int $history): array
+    {
+        $entry = new ConfigHistory();
+        $this->assertTrue($entry->getFromDB($history));
+        $this->assertSame(1, (int) $entry->fields['is_manual']);
+
+        return (array) HiddenConfiguration::decode((array) json_decode((string) $entry->fields['snapshot'], true));
+    }
+
+    /**
+     * @param class-string<CommonDBTM> $class
+     * @return array<string, int>
+     */
+    private function flags(string $class, int $id): array
+    {
+        $item = new $class();
+        $this->assertTrue($item->getFromDB($id));
+
+        return array_map(intval(...), array_intersect_key($item->fields, HiddenConfiguration::criteria($class)));
+    }
+
+    public function testHideThenRestoreCategories(): void
+    {
+        $dead    = $this->add(ITILCategory::class, ['is_incident' => 1, 'is_request' => 0, 'is_problem' => 1, 'is_change' => 0, 'is_helpdeskvisible' => 1]);
+        $reopen  = $this->add(ITILCategory::class, ['is_incident' => 1]);
+        $gone    = $this->add(ITILCategory::class, ['is_incident' => 1]);
+        $active  = $this->add(ITILCategory::class, ['is_incident' => 1]);
+        $other   = $this->add(ITILCategory::class, ['is_incident' => 1]);
+        $before  = $this->flags(ITILCategory::class, $dead);
+        UnusedConfiguration::reset();
+        $this->assertSame('unused', $this->state('unused_categories', $active));
+        // Sert entre l'affichage de la page et l'action : la preuve est relue, l'élément est gardé.
+        $this->ticket(['itilcategories_id' => $active]);
+
+        $done = HiddenConfiguration::hide('unused_categories', [$dead, $reopen, $gone, $active, $active, 99999999]);
+        $this->assertSame(['hidden' => 3, 'refused' => 2], array_diff_key($done, ['journal' => 0]));
+        $this->assertSame(0, array_sum($this->flags(ITILCategory::class, $dead)));
+        $this->assertSame(1, $this->flags(ITILCategory::class, $active)['is_incident']);
+        $this->assertSame(1, $this->flags(ITILCategory::class, $other)['is_incident']);
+        $this->assertSame('kept', $this->state('unused_categories', $dead));
+        $this->assertSame('unused', $this->state('unused_categories', $other));
+
+        $this->assertTrue((new ITILCategory())->update(['id' => $reopen, 'is_request' => 1]));
+        $this->assertTrue((new ITILCategory())->delete(['id' => $gone], true));
+        $this->assertSame(
+            [$dead => HiddenConfiguration::STATE_HIDDEN, $reopen => HiddenConfiguration::STATE_SHOWN, $gone => HiddenConfiguration::STATE_GONE],
+            $this->journalStates($done['journal'])
+        );
+        $html = $this->undoPage($done['journal']);
+        $this->assertStringContainsString('name="restore_hidden"', $html);
+        $this->assertStringContainsString(ITILCategory::getFormURLWithID($dead), $html);
+
+        $journal = $this->journal($done['journal']);
+        $this->assertSame(['restored' => 1, 'shown' => 1, 'gone' => 1, 'denied' => 0], HiddenConfiguration::restore($journal));
+        $this->assertSame($before, $this->flags(ITILCategory::class, $dead));
+        // Une seconde fois : plus rien à faire.
+        $this->assertSame(['restored' => 0, 'shown' => 2, 'gone' => 1, 'denied' => 0], HiddenConfiguration::restore($journal));
+        $this->assertStringNotContainsString('name="restore_hidden"', $this->undoPage($done['journal']));
+    }
+
+    private function undoPage(int $history): string
+    {
+        return TemplateRenderer::getInstance()->render('@configurationglpiauto/hidden_items.html.twig', [
+            'action' => '/undo', 'history_url' => '/history', 'item_id' => $history, 'date' => date('Y-m-d H:i:s'),
+            'items' => HiddenConfiguration::status($this->journal($history)), 'can_restore' => true,
+        ]);
+    }
+
+    /** Une branche se masque en plusieurs fois : un sous-élément déjà masqué ne protège pas son parent. */
+    public function testAHiddenChildDoesNotKeepItsParent(): void
+    {
+        $parent = $this->add(ITILCategory::class, ['is_incident' => 1]);
+        $child  = $this->add(ITILCategory::class, ['is_incident' => 1, 'itilcategories_id' => $parent]);
+        UnusedConfiguration::reset();
+        $this->assertSame(1, HiddenConfiguration::hide('unused_categories', [$child])['hidden']);
+        $this->assertSame('unused', $this->state('unused_categories', $parent));
+
+        // Masqué, mais il sert encore : le parent est gardé.
+        $this->ticket(['itilcategories_id' => $child]);
+        UnusedConfiguration::reset();
+        $this->assertSame('kept', $this->state('unused_categories', $parent));
+    }
+
+    public function testHideGroupsOnlyWhenProven(): void
+    {
+        $empty  = $this->add(Group::class, ['is_assign' => 1, 'is_requester' => 0]);
+        $synced = $this->add(Group::class, ['is_assign' => 1, 'ldap_group_dn' => 'cn=demo,dc=example,dc=org']);
+        $before = $this->flags(Group::class, $empty);
+        $done   = HiddenConfiguration::hide('unused_groups', [$empty, $synced]);
+        $this->assertSame(['hidden' => 1, 'refused' => 1], array_diff_key($done, ['journal' => 0]));
+        $this->assertSame('kept', $this->state('unused_groups', $empty));
+        $this->assertSame('doubtful', $this->state('unused_groups', $synced));
+        $this->assertSame(1, HiddenConfiguration::restore($this->journal($done['journal']))['restored']);
+        $this->assertSame($before, $this->flags(Group::class, $empty));
+        $this->assertSame('unused', $this->state('unused_groups', $empty));
+    }
+
+    public function testHidingIsRefusedWithoutProofOrRight(): void
+    {
+        $category = $this->add(ITILCategory::class, ['is_incident' => 1]);
+        $calendar = $this->add(Calendar::class, []);
+        $refused  = ['hidden' => 0, 'refused' => 1, 'journal' => 0];
+        $entries  = countElementsInTable(ConfigHistory::getTable());
+
+        // Type que GLPI ne permet pas de masquer, type inconnu.
+        $this->assertSame($refused, HiddenConfiguration::hide('unused_calendars', [$calendar]));
+        $this->assertSame($refused, HiddenConfiguration::hide('unknown', [$category]));
+        // Écart accepté par une exception justifiée.
+        $this->settings(12, ['unused_categories' => 'cga616']);
+        $this->assertSame($refused, HiddenConfiguration::hide('unused_categories', [$category]));
+        // Contrôle désactivé.
+        $this->settings(0);
+        $this->assertSame($refused, HiddenConfiguration::hide('unused_categories', [$category]));
+        $this->settings(12);
+
+        // Lecture seule sur les catégories.
+        $right = $_SESSION['glpiactiveprofile'][ITILCategory::$rightname];
+        $_SESSION['glpiactiveprofile'][ITILCategory::$rightname] = READ;
+        UnusedConfiguration::reset();
+        $this->assertSame('unused', $this->state('unused_categories', $category));
+        $this->assertFalse($this->list('unused_categories')['can_hide']);
+        $this->assertSame($refused, HiddenConfiguration::hide('unused_categories', [$category]));
+        $_SESSION['glpiactiveprofile'][ITILCategory::$rightname] = $right;
+
+        // Vue partielle des entités.
+        Session::changeActiveEntities(0, false);
+        if (countElementsInTable('glpi_entities') > 1) {
+            $this->assertSame($refused, HiddenConfiguration::hide('unused_categories', [$category]));
+        }
+        Session::changeActiveEntities('all');
+        $this->assertSame($entries, countElementsInTable(ConfigHistory::getTable()));
+
+        // Rétablir demande aussi le droit de modifier chaque élément.
+        $journal = $this->journal(HiddenConfiguration::hide('unused_categories', [$category])['journal']);
+        $_SESSION['glpiactiveprofile'][ITILCategory::$rightname] = 0;
+        $this->assertSame(['restored' => 0, 'shown' => 0, 'gone' => 0, 'denied' => 1], HiddenConfiguration::restore($journal));
+        $status = HiddenConfiguration::status($journal)[0];
+        $this->assertSame(['', '', false], [$status['name'], $status['url'], $status['can_restore']]);
+    }
+
+    public function testDecodeKeepsOnlyKnownTypesAndFlags(): void
+    {
+        $this->assertNull(HiddenConfiguration::decode(['format' => 'configurationglpiauto-rule-import']));
+        $this->assertSame(
+            [['itemtype' => Group::class, 'id' => 3, 'before' => ['is_assign' => 1]]],
+            HiddenConfiguration::decode(['format' => 'configurationglpiauto-hidden-items', 'items' => [
+                ['itemtype' => 'User', 'id' => 2, 'before' => ['is_active' => 1]],
+                'x',
+                ['itemtype' => Group::class, 'id' => '3', 'before' => ['is_assign' => '1', 'entities_id' => 9]],
+            ]])
+        );
+    }
+
+    /**
+     * @param array<string, string> $query
+     * @return array<string, mixed>
+     */
+    private function list(string $key, array $query = []): array
+    {
+        return array_column(UnusedConfiguration::view($query)['lists'], null, 'key')[$key] ?? [];
+    }
+
+    public function testFilterAndExport(): void
+    {
+        $mark     = 'cga616%' . bin2hex(random_bytes(4));
+        $category = $this->add(ITILCategory::class, ['name' => $mark . 'a', 'is_incident' => 1]);
+        $this->add(ITILCategory::class, ['name' => str_replace('%', '-', $mark), 'is_incident' => 1]);
+        $solution = $this->add(SolutionTemplate::class, ['name' => '=' . $mark, 'content' => 'cga616']);
+        UnusedConfiguration::reset();
+
+        // Le signe % est un caractère comme un autre ; une valeur inconnue est ignorée.
+        $found = UnusedConfiguration::view(['unused_text' => $mark, 'unused_state' => 'x', 'unused_type' => ['y']]);
+        $this->assertSame(['type' => '', 'state' => '', 'text' => $mark], $found['filter']);
+        $this->assertSame(['unused_categories' => [$category], 'unused_solution_templates' => [$solution]], array_map(
+            static fn (array $items): array => array_column($items, 'id'),
+            array_column($found['lists'], 'items', 'key')
+        ));
+        $this->assertStringContainsString('export=unused', $found['export_url']);
+        $this->assertSame([], $this->list('unused_categories', ['unused_text' => $mark, 'unused_state' => 'doubtful']));
+        $this->assertSame([], $this->list('unused_categories', ['unused_type' => 'unused_groups']));
+
+        $html = TemplateRenderer::getInstance()->render('@configurationglpiauto/audit/_unused.html.twig', ['unused' => $found]);
+        $this->assertStringContainsString('name="unused_ids[]" value="' . $category . '"', $html);
+        $this->assertStringNotContainsString('name="unused_ids[]" value="' . $solution . '"', $html);
+        $this->assertStringContainsString('name="hide_unused" value="unused_categories"', $html);
+
+        $lines = array_map(
+            static fn (string $line): array => str_getcsv($line, ';', '"', ''),
+            explode("\n", trim(UnusedConfiguration::csv(['unused_text' => $mark])))
+        );
+        $this->assertCount(3, $lines);
+        $this->assertSame([(string) $category, $mark . 'a'], [$lines[1][1], $lines[1][2]]);
+        // Une cellule qui commence par « = » n'est pas une formule pour le tableur.
+        $this->assertSame("'=" . $mark, $lines[2][2]);
     }
 
     /** Au-delà du nombre affiché, le total reste donné et la requête ne dépend pas du nombre d'éléments. */
