@@ -84,7 +84,14 @@ final class SearchSource
         }
         $itemtype = $search->fields['itemtype'];
 
-        return self::isSystem() || ((new SavedSearch())->can($id, READ) && (bool) $itemtype::canView());
+        if (self::isSystem()) {
+            return true;
+        }
+        // can() laisse lire une recherche publique sans le droit « recherches publiques » ; la liste de
+        // GLPI (SavedSearch::getVisibilityCriteria()), elle, l'exige : même règle ici.
+        $listed = Session::haveRight(SavedSearch::$rightname, READ) || Session::haveRight(\Config::$rightname, UPDATE);
+
+        return $listed && (new SavedSearch())->can($id, READ) && (bool) $itemtype::canView();
     }
 
     /** Publique, de type « recherche », sur un type d'objet installé. */

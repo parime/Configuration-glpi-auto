@@ -66,6 +66,12 @@ if (($argv[1] ?? '') === 'xss') {
         // (onglet Fin de support, #495).
         'audit_eol_enabled'          => 1,
         'audit_eol_mapping'          => $canary . ' = windows',
+        // #614 : contrôle personnalisé non respecté, affiché dans l'audit et dans ses réglages.
+        'audit_custom_checks'        => json_encode([[
+            'id' => 'c0ffee00', 'name' => $canary, 'description' => $canary, 'recommendation' => $canary,
+            'enabled' => 1, 'source' => 'config', 'config' => 'password_min_length',
+            'operator' => 'min', 'threshold' => 9999, 'severity' => 'warning',
+        ]]),
         'entity_tree'                => json_encode([['name' => $canary, 'children' => [['name' => $canary, 'children' => []]]]]),
     ], ['id' => $config->getID()]);
     $config->getFromDB($config->getID());

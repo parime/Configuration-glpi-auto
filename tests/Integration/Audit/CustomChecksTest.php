@@ -109,7 +109,7 @@ final class CustomChecksTest extends TestCase
         $id = (int) (new SavedSearch())->add($values + [
             'name' => 'cga614-recherche', 'type' => SavedSearch::SEARCH, 'itemtype' => Computer::class, 'is_private' => 0,
             'users_id' => Session::getLoginUserID(), 'entities_id' => 0, 'is_recursive' => 1,
-            'query' => http_build_query(['is_deleted' => 0, 'criteria' => $criteria]),
+            'url' => '/front/computer.php?' . http_build_query(['is_deleted' => 0, 'criteria' => $criteria]),
         ]);
         $this->assertGreaterThan(0, $id);
         $this->searches[] = $id;
@@ -295,6 +295,8 @@ final class CustomChecksTest extends TestCase
         foreach ([Computer::$rightname, SavedSearch::$rightname] as $right) {
             $rights = $_SESSION['glpiactiveprofile'];
             $_SESSION['glpiactiveprofile'][$right] = 0;
+            // Consultation seule de l'audit : le droit de modifier la configuration ouvre toutes les recherches.
+            $_SESSION['glpiactiveprofile']['config'] = READ;
             $this->assertSame(['state' => 'unverifiable', 'reason' => 'rights', 'value' => null], $this->outcome(), $right);
             $this->assertSame([$key], CustomChecks::hiddenKeys());
             $this->assertArrayNotHasKey($key, AuditHistory::list(1)[0]['statuses']);
@@ -305,6 +307,7 @@ final class CustomChecksTest extends TestCase
             $this->assertSame([], CustomChecks::view()['rows'][0]['links']);
             $_SESSION['glpiactiveprofile'] = $rights;
         }
+        CustomChecks::reset();
         $this->assertFalse(CustomChecks::limitedByRights());
     }
 
