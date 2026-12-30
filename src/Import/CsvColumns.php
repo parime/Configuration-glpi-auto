@@ -75,8 +75,12 @@ final class CsvColumns
 
     /** Colonnes du second fichier de commentaires => en-têtes reconnus. */
     private const COMMENT_FILE_FIELDS = [
-        'key'    => ['identifiant', 'id', 'numero', 'ticket', 'ticket id', 'id ticket', 'n ticket', 'numero de ticket',
-            'ref', 'reference', 'key', 'cle', 'request id', 'issue key', 'identifiant du ticket', 'identifiant d origine'],
+        // Issue #617 : les titres qui nomment le ticket d'abord. « ID » seul y est souvent le numéro du
+        // message : retenu avant « Ticket Number », il ne rattachait aucun commentaire.
+        'key'    => ['identifiant du ticket', 'id du ticket', 'numero du ticket', 'reference du ticket', 'ticket id',
+            'ticket number', 'ticket no', 'ticket n', 'ticket ref', 'ticket key', 'id ticket', 'n ticket', 'no ticket',
+            'num ticket', 'n de ticket', 'numero de ticket', 'request id', 'case id', 'incident id', 'issue key',
+            'identifiant d origine', 'identifiant', 'ticket', 'id', 'numero', 'ref', 'reference', 'key', 'cle'],
         'date'   => ['date', 'date du commentaire', 'cree le', 'created', 'created at', 'date de creation', 'le'],
         'author' => ['auteur', 'author', 'par', 'redacteur', 'utilisateur', 'user', 'cree par', 'created by', 'nom'],
         'body'   => ['commentaire', 'texte', 'contenu', 'message', 'comment', 'body', 'text', 'content', 'suivi', 'note'],
@@ -227,10 +231,16 @@ final class CsvColumns
      * @param array<string, int> $mapping champ => position de la colonne
      * @param array<string, list<array{date: ?string, author: string, body: string}>> $extraComments
      *     commentaires du second fichier, par identifiant d'origine
+     * @param (callable(string): string)|null $cell nettoyage de chaque cellule, propre à l'outil d'origine
      * @return array{issues: list<array<string, mixed>>, errors: list<array{line: int, message: string}>}
      */
-    public static function parse(string $content, array $mapping, string $separator = '', array $extraComments = []): array
-    {
+    public static function parse(
+        string $content,
+        array $mapping,
+        string $separator = '',
+        array $extraComments = [],
+        ?callable $cell = null
+    ): array {
         $table = CsvReader::read($content);
         if ($table['header'] === []) {
             return ['issues' => [], 'errors' => [['line' => 1, 'message' => 'empty']]];
@@ -242,7 +252,8 @@ final class CsvColumns
         $errors = [];
         $seen = [];
         foreach ($table['rows'] as $row) {
-            $issue = self::buildIssue($mapping, $row['values'], $separator);
+            $values = $cell === null ? $row['values'] : array_map($cell, $row['values']);
+            $issue = self::buildIssue($mapping, $values, $separator);
             if ($issue['key'] === '' || $issue['summary'] === '') {
                 $errors[] = ['line' => $row['line'], 'message' => 'missing_key_or_summary'];
                 continue;
@@ -310,30 +321,59 @@ final class CsvColumns
      * Second fichier de commentaires (une ligne par commentaire, lié au ticket par l'identifiant
      * d'origine), colonnes reconnues d'après leur en-tête.
      *
+     * @param int|null $keyColumn colonne de l'identifiant du ticket choisie à l'écran, null : proposée
+     * @param (callable(string): string)|null $cell nettoyage de chaque cellule, propre à l'outil d'origine
      * @return array{comments: array<string, list<array{date: ?string, author: string, body: string}>>, count: int,
-     *     columns_found: bool}
+     *     columns_found: bool, header: list<string>, key_column: int|null}
      */
-    public static function parseCommentsFile(string $content): array
+    public static function parseCommentsFile(string $content, ?int $keyColumn = null, ?callable $cell = null): array
     {
         $table = CsvReader::read($content);
         $columns = self::match($table['header'], self::COMMENT_FILE_FIELDS);
-        if (!isset($columns['key'], $columns['body'])) {
-            return ['comments' => [], 'count' => 0, 'columns_found' => false];
+        if ($keyColumn !== null && isset($table['header'][$keyColumn])) {
+            $columns['key'] = $keyColumn;
         }
-        $comments = [];
-        $count = 0;
+        $result = [
+            'comments'      => [],
+            'count'         => 0,
+            'columns_found' => isset($columns['key'], $columns['body']),
+            'header'        => $table['header'],
+            'key_column'    => $columns['key'] ?? null,
+        ];
+        if (!$result['columns_found']) {
+            return $result;
+        }
         foreach ($table['rows'] as $row) {
-            $get = static fn (string $field): string => isset($columns[$field]) ? trim($row['values'][$columns[$field]] ?? '') : '';
+            $values = $cell === null ? $row['values'] : array_map($cell, $row['values']);
+            $get = static fn (string $field): string => isset($columns[$field]) ? trim($values[$columns[$field]] ?? '') : '';
             $key = $get('key');
             $body = $get('body');
             if ($key === '' || $body === '') {
                 continue;
             }
-            $comments[$key][] = ['date' => CsvReader::parseDate($get('date')), 'author' => $get('author'), 'body' => $body];
-            $count++;
+            $result['comments'][$key][] = ['date' => CsvReader::parseDate($get('date')), 'author' => $get('author'), 'body' => $body];
+            $result['count']++;
         }
 
-        return ['comments' => $comments, 'count' => $count, 'columns_found' => true];
+        return $result;
+    }
+
+    /**
+     * Issue #617 : commentaires du second fichier dont l'identifiant ne correspond à aucun ticket lu
+     * (mauvaise colonne, zéros de tête perdus dans un tableur, autre export).
+     *
+     * @param array<array-key, list<mixed>> $comments commentaires par identifiant (parseCommentsFile())
+     * @param list<array<string, mixed>> $issues tickets lus
+     * @return array{count: int, examples: list<string>} nombre de lignes, premiers identifiants concernés
+     */
+    public static function unmatchedComments(array $comments, array $issues): array
+    {
+        $unknown = array_diff_key($comments, array_flip(array_column($issues, 'key')));
+
+        return [
+            'count'    => array_sum(array_map(count(...), $unknown)),
+            'examples' => array_map(strval(...), array_slice(array_keys($unknown), 0, 5)),
+        ];
     }
 
     /**

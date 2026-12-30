@@ -48,14 +48,16 @@
          <div class="col-md-6"><label class="form-label" for="profile_id">{{ __('Modèle de correspondance', 'configurationglpiauto') }}</label>
             <select id="profile_id" name="profile_id" class="form-select">
                <option value="0">{{ __('Aucun : proposer d\'après les en-têtes', 'configurationglpiauto') }}</option>
+               <option value="{{ osticket_preset }}">{{ __('osTicket (export CSV d\'une file de tickets)', 'configurationglpiauto') }}</option>
                {% for profile in profiles %}<option value="{{ profile.id }}">{{ profile.name }}</option>{% endfor %}
-            </select></div>
+            </select>
+            <div class="form-text">{{ __('osTicket : ouvrez une file de tickets, puis « Export ». Ce fichier ne contient pas les réponses ; pour les reprendre, ajoutez un second fichier dans les options.', 'configurationglpiauto') }}</div></div>
          <div class="col-12">
             <details>
                <summary>{{ __('Options : commentaires dans un second fichier, pièces jointes', 'configurationglpiauto') }}</summary>
                <div class="row g-3 mt-1">
                   <div class="col-md-6"><label class="form-label" for="comments_csv">{{ __('Fichier CSV des commentaires (facultatif)', 'configurationglpiauto') }}</label><input type="file" id="comments_csv" name="comments_csv" accept=".csv,.txt,text/csv" class="form-control">
-                     <div class="form-text">{{ __('Une ligne par commentaire, avec les colonnes « Identifiant » (celui du ticket), « Date », « Auteur » et « Commentaire ».', 'configurationglpiauto') }}</div></div>
+                     <div class="form-text">{{ __('Une ligne par commentaire, avec les colonnes « Identifiant du ticket », « Date », « Auteur » et « Commentaire ».', 'configurationglpiauto') }}</div></div>
                   {% if zip_available %}
                      <div class="col-md-6"><label class="form-label" for="attachments_zip">{{ __('Archive ZIP des pièces jointes (facultatif)', 'configurationglpiauto') }}</label><input type="file" id="attachments_zip" name="attachments_zip" accept=".zip,application/zip" class="form-control">
                         <div class="form-text">{{ __('Un dossier par ticket, nommé d\'après son identifiant d\'origine (par exemple 1042/capture.png). 10 Mo par fichier, 200 Mo en tout ; extensions autorisées par GLPI seulement.', 'configurationglpiauto') }}</div></div>
@@ -139,10 +141,17 @@
 
          {% if has_comments_file %}
             {% if comments.columns_found %}
-               <div class="alert alert-info py-2"><i class="ti ti-messages me-1"></i>{{ __('Fichier des commentaires : %d commentaire(s) lus, rattachés aux tickets par leur identifiant d\'origine.', 'configurationglpiauto')|format(comments.count) }}</div>
+               <div class="alert alert-info py-2"><i class="ti ti-messages me-1"></i>{{ __('Fichier des commentaires : %d commentaire(s) lus, rattachés aux tickets par la colonne choisie ci-dessous.', 'configurationglpiauto')|format(comments.count) }}</div>
             {% else %}
-               <div class="alert alert-warning py-2"><i class="ti ti-alert-triangle me-1"></i>{{ __('Fichier des commentaires ignoré : colonnes « Identifiant » et « Commentaire » introuvables.', 'configurationglpiauto') }}</div>
+               <div class="alert alert-warning py-2"><i class="ti ti-alert-triangle me-1"></i>{{ __('Fichier des commentaires : colonne du ticket ou du commentaire non reconnue. Choisissez celle du ticket ci-dessous ; celle du texte doit s\'appeler « Commentaire ».', 'configurationglpiauto') }}</div>
             {% endif %}
+            {# Issue #617 : clé de rapprochement explicite, à choisir quand le fichier a plusieurs identifiants. #}
+            <div class="row g-3 mb-3"><div class="col-md-6"><label class="form-label" for="comments_key">{{ __('Fichier des commentaires : colonne du numéro de ticket', 'configurationglpiauto') }}</label>
+               <select id="comments_key" name="comments_key" class="form-select">
+                  {% if comments.key_column is null %}<option value="">{{ __('Choisissez une colonne', 'configurationglpiauto') }}</option>{% endif %}
+                  {% for position, label in comments.header %}<option value="{{ position }}" {{ position is same as(comments.key_column) ? 'selected' }}>{{ label }}</option>{% endfor %}
+               </select>
+               <div class="form-text">{{ __('Les mêmes valeurs que l\'identifiant d\'origine des tickets, et non le numéro du message.', 'configurationglpiauto') }}</div></div></div>
          {% endif %}
          {% if attachments_count > 0 %}
             <div class="alert alert-info py-2"><i class="ti ti-paperclip me-1"></i>{{ __('Archive des pièces jointes : %d fichier(s) prêts.', 'configurationglpiauto')|format(attachments_count) }}</div>
@@ -173,6 +182,16 @@
       <div class="alert alert-info">{{ __('%1$d ticket(s) lus, dont %2$d déjà importé(s) (mis à jour plutôt que recréés). Entité : %3$s.', 'configurationglpiauto')|format(preview.total, preview.already_imported, entity_name) }}
          {{ __('Outil d\'origine : %s.', 'configurationglpiauto')|format(source_name) }}</div>
       {% for error in parse_errors %}<div class="alert alert-warning py-2">{{ __('Ligne %1$d : %2$s', 'configurationglpiauto')|format(error.line, error.label) }}</div>{% endfor %}
+      {# Issue #617 : historique rattaché, lignes sans ticket correspondant, ou historique non fourni. #}
+      {% if not history.provided %}
+         <div class="alert alert-info py-2"><i class="ti ti-message-off me-1"></i>{{ __('Historique non fourni : les tickets seront importés sans suivi.', 'configurationglpiauto') }}
+            {% if osticket %}{{ __('L\'export d\'une file osTicket ne contient pas les réponses ; un second fichier CSV permet de les reprendre.', 'configurationglpiauto') }}{% endif %}</div>
+      {% elseif history.file %}
+         <p><i class="ti ti-messages me-1"></i>{{ __('Fichier des commentaires : %d ligne(s) rattachée(s) à un ticket.', 'configurationglpiauto')|format(history.matched) }}</p>
+         {% if history.unmatched > 0 %}
+            <div class="alert alert-warning py-2"><i class="ti ti-alert-triangle me-1"></i>{{ __('%1$d ligne(s) du fichier des commentaires sans ticket correspondant, non importée(s) (par exemple : %2$s). Vérifiez la colonne du numéro de ticket.', 'configurationglpiauto')|format(history.unmatched, history.examples|join(', ')) }}</div>
+         {% endif %}
+      {% endif %}
       <form method="post" action="{{ url }}">
          <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
          <div class="row g-4">

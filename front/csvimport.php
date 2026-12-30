@@ -22,6 +22,7 @@ use GlpiPlugin\Configurationglpiauto\FrontUrl;
 use GlpiPlugin\Configurationglpiauto\Import\CsvColumns;
 use GlpiPlugin\Configurationglpiauto\Import\CsvImportProfile;
 use GlpiPlugin\Configurationglpiauto\Import\CsvTicketImporter;
+use GlpiPlugin\Configurationglpiauto\Import\OsTicketPreset;
 use GlpiPlugin\Configurationglpiauto\Import\TicketMapping;
 
 // Issue #430 : import générique de tickets depuis un fichier CSV (autre outil d'assistance,
@@ -109,14 +110,17 @@ if (isset($_POST['upload'])) {
         );
         Html::redirect($url);
     }
-    $profile = CsvImportProfile::get((int) ($_POST['profile_id'] ?? 0));
+    // Issue #617 : préréglage osTicket, proposé avec les modèles enregistrés.
+    $preset = ($_POST['profile_id'] ?? '') === OsTicketPreset::KEY ? OsTicketPreset::KEY : '';
+    $profile = $preset === '' ? CsvImportProfile::get((int) ($_POST['profile_id'] ?? 0)) : null;
     $sourceName = trim((string) ($_POST['source_name'] ?? ''));
-    if ($sourceName === '' && $profile !== null) {
-        $sourceName = $profile['settings']['source_name'];
+    if ($sourceName === '') {
+        $sourceName = $preset !== '' ? OsTicketPreset::SOURCE_NAME : ($profile['settings']['source_name'] ?? '');
     }
     CsvTicketImporter::storePending((string) file_get_contents($tmp), $entitiesId, [
         'source_name' => mb_substr($sourceName !== '' ? $sourceName : CsvTicketImporter::DEFAULT_SOURCE_NAME, 0, 100),
         'profile_id'  => $profile['id'] ?? 0,
+        'preset'      => $preset,
     ]);
     $comments = $uploaded('comments_csv', $maxSize);
     if ($comments !== null) {
@@ -154,7 +158,9 @@ if (isset($_POST['save_columns'])) {
         'separator'        => in_array($separator, CsvColumns::SEPARATORS, true) ? $separator : 'none',
         'separator_custom' => mb_substr((string) ($_POST['separator_custom'] ?? ''), 0, 20),
     ];
-    CsvTicketImporter::updatePending($settings);
+    // Issue #617 : colonne du second fichier qui rattache chaque commentaire à son ticket.
+    $commentsKey = $_POST['comments_key'] ?? '';
+    CsvTicketImporter::updatePending($settings + ['comments_key' => is_numeric($commentsKey) ? (int) $commentsKey : null]);
     if (CsvColumns::missingRequired($mapping) !== []) {
         Session::addMessageAfterRedirect(
             htmlescape(__('Choisissez au moins la colonne de l\'identifiant d\'origine et celle du titre.', 'configurationglpiauto')),
@@ -296,7 +302,9 @@ if ($job !== null) {
         $profile = CsvImportProfile::get((int) ($pending['profile_id'] ?? 0));
         $mapping = $profile !== null
             ? CsvColumns::fromProfile($table['header'], $profile['settings']['columns']) + CsvColumns::suggest($table['header'])
-            : CsvColumns::suggest($table['header']);
+            : ($pending['preset'] === OsTicketPreset::KEY
+                ? OsTicketPreset::suggest($table['header'])
+                : CsvColumns::suggest($table['header']));
         $pending += $profile !== null ? [
             'separator'        => $profile['settings']['separator'],
             'separator_custom' => $profile['settings']['separator_custom'],
@@ -340,7 +348,7 @@ if ($job !== null) {
         'comments'          => $comments,
         'attachments_count' => array_sum(array_map('count', (array) ($pending['attachments_index'] ?? []))),
         'profile_name'      => $profile['name'] ?? (string) ($pending['source_name'] ?? ''),
-        'profile_loaded'    => $profile['name'] ?? '',
+        'profile_loaded'    => $profile['name'] ?? ($pending['preset'] === OsTicketPreset::KEY ? OsTicketPreset::SOURCE_NAME : ''),
     ];
 } elseif ($step === 'preview' && ($parsed = CsvTicketImporter::loadPending()) !== null && isset($pending['mapping'])) {
     // Étape 3 : aperçu à blanc et correspondances des valeurs.
@@ -391,6 +399,9 @@ if ($job !== null) {
         ),
         'categories'    => $categories,
         'mapped'        => array_keys(array_map('intval', (array) $pending['mapping'])),
+        // Issue #617 : historique rattaché ou non.
+        'history'       => CsvTicketImporter::historySummary($parsed['issues']),
+        'osticket'      => CsvTicketImporter::preset() === OsTicketPreset::KEY,
         'source_name'   => $importer->sourceName(),
         'entity_name'   => Dropdown::getDropdownName('glpi_entities', $entitiesId),
         'parse_errors'  => array_map(
@@ -415,6 +426,7 @@ if ($job !== null) {
             'display' => false,
         ]),
         'profiles'        => $profiles,
+        'osticket_preset' => OsTicketPreset::KEY,
         'zip_available'   => class_exists(ZipArchive::class),
         'jira_url'        => FrontUrl::get('jiraimport.php'),
     ];

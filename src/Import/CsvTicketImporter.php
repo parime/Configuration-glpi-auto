@@ -78,7 +78,7 @@ final class CsvTicketImporter extends TicketImporter
     {
         $mapping = array_map('intval', (array) ($pending['mapping'] ?? []));
         $separator = CsvColumns::separator((string) ($pending['separator'] ?? 'none'), (string) ($pending['separator_custom'] ?? ''));
-        $parsed = CsvColumns::parse($content, $mapping, $separator, self::pendingComments()['comments']);
+        $parsed = CsvColumns::parse($content, $mapping, $separator, self::pendingComments()['comments'], self::cellCleaner());
         // Pièces jointes de l'archive, par identifiant d'origine.
         $index = (array) ($pending['attachments_index'] ?? []);
         foreach ($parsed['issues'] as $i => $issue) {
@@ -108,16 +108,55 @@ final class CsvTicketImporter extends TicketImporter
      * Commentaires du second fichier de l'import en attente.
      *
      * @return array{comments: array<string, list<array{date: ?string, author: string, body: string}>>, count: int,
-     *     columns_found: bool}
+     *     columns_found: bool, header: list<string>, key_column: int|null}
      */
     public static function pendingComments(): array
     {
         $file = (string) (self::pending()['comments_file'] ?? '');
         if (!self::isOurPendingFile($file)) {
-            return ['comments' => [], 'count' => 0, 'columns_found' => true];
+            return ['comments' => [], 'count' => 0, 'columns_found' => true, 'header' => [], 'key_column' => null];
         }
+        $keyColumn = self::pending()['comments_key'] ?? null;
 
-        return CsvColumns::parseCommentsFile((string) file_get_contents($file));
+        return CsvColumns::parseCommentsFile(
+            (string) file_get_contents($file),
+            is_int($keyColumn) ? $keyColumn : null,
+            self::cellCleaner()
+        );
+    }
+
+    /**
+     * Issue #617 : ce que l'aperçu dit de l'historique : commentaires rattachés, lignes sans ticket
+     * correspondant, ou rien de fourni (ni colonne « Commentaires », ni second fichier).
+     *
+     * @param list<array<string, mixed>> $issues
+     * @return array{provided: bool, file: bool, matched: int, unmatched: int, examples: list<string>}
+     */
+    public static function historySummary(array $issues): array
+    {
+        $file = self::isOurPendingFile((string) (self::pending()['comments_file'] ?? ''));
+        $comments = self::pendingComments();
+        $unmatched = CsvColumns::unmatchedComments($comments['comments'], $issues);
+
+        return [
+            'provided'  => $file || isset(self::pending()['mapping']['comments']),
+            'file'      => $file,
+            'matched'   => $comments['count'] - $unmatched['count'],
+            'unmatched' => $unmatched['count'],
+            'examples'  => $unmatched['examples'],
+        ];
+    }
+
+    /** Issue #617 : préréglage choisi pour l'import en attente (OsTicketPreset::KEY), ou ''. */
+    public static function preset(): string
+    {
+        return (string) (self::pending()['preset'] ?? '');
+    }
+
+    /** @return (callable(string): string)|null */
+    private static function cellCleaner(): ?callable
+    {
+        return self::preset() === OsTicketPreset::KEY ? OsTicketPreset::cell(...) : null;
     }
 
     /** Fichier de commentaires gardé avec l'import en attente (nom imposé, dossier temporaire de GLPI). */
