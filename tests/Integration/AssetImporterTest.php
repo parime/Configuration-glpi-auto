@@ -60,20 +60,24 @@ final class AssetImporterTest extends TestCase
     /** @var array<string, mixed> */
     private array $session;
 
+    /** @var array<string, mixed> */
+    private array $config;
+
     private int $lastHistory;
 
     protected function setUp(): void
     {
-        global $DB;
+        global $CFG_GLPI, $DB;
 
         $this->prefix = 'PHPUNIT608-' . random_int(10000, 99999) . ' ';
         $this->session = $_SESSION;
+        $this->config = $CFG_GLPI;
         $this->lastHistory = (int) ($DB->request(['SELECT' => ['MAX' => 'id AS last'], 'FROM' => ConfigHistory::getTable()])->current()['last'] ?? 0);
     }
 
     protected function tearDown(): void
     {
-        global $DB;
+        global $CFG_GLPI, $DB;
 
         $_SESSION = $this->session;
         foreach (AssetDefinition::getDefinitionManagerClass()::getInstance()->getDefinitions() as $definition) {
@@ -81,6 +85,8 @@ final class AssetImporterTest extends TestCase
                 (new AssetDefinition())->delete(['id' => $definition->getID()], true);
             }
         }
+        // GLPI ajoute l'actif personnalisé à ses listes de types en mémoire et ne l'en retire pas.
+        $CFG_GLPI = $this->config;
         $itemtypes = [Computer::class, Monitor::class, Phone::class, Printer::class, NetworkEquipment::class, 'ComputerModel', 'ComputerType',
             'MonitorType', 'MonitorModel', Location::class, State::class, Manufacturer::class, Supplier::class, Group::class, User::class, Entity::class];
         foreach ($itemtypes as $itemtype) {
