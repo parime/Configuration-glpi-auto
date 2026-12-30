@@ -15,7 +15,8 @@
 
 {# Issue #615 : audit vu par mesure. Numéros officiels seulement, intitulés rédigés par le projet. #}
 {% set measureBadges = {
-  'ok': ['info', __('Aucun constat', 'configurationglpiauto')],
+  'info': ['info', __('Information', 'configurationglpiauto')],
+  'ok': ['neutral', __('Aucun constat', 'configurationglpiauto')],
   'warning': ['warning', __('À surveiller', 'configurationglpiauto')],
   'critical': ['danger', __('Critique', 'configurationglpiauto')],
   'unverifiable': ['neutral', __('Non vérifiable', 'configurationglpiauto')],

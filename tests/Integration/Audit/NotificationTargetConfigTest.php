@@ -25,7 +25,9 @@ use GlpiPlugin\Configurationglpiauto\Audit\AuditService;
 use GlpiPlugin\Configurationglpiauto\Config;
 use GlpiPlugin\Configurationglpiauto\LoginGuard\LoginGuard;
 use GlpiPlugin\Configurationglpiauto\NotificationTargetConfig;
+use GlpiPlugin\Configurationglpiauto\PluginTemplate;
 use NotificationEventMailing;
+use NotificationTemplate;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -102,6 +104,30 @@ final class NotificationTargetConfigTest extends TestCase
         $this->assertSame('-', $target->data['##antivirus.item##']);
         $this->assertStringEndsWith('/front/antivirus.php', $target->data['##antivirus.url##']);
         $this->assertArrayNotHasKey('##audit.total##', $target->data, 'le rapport d\'audit n\'est pas recalculé');
+    }
+
+    /**
+     * Issue #615 : le modèle livré n'affiche la ligne des mesures que pour les constats qui en ont.
+     */
+    public function testTheDeliveredTemplateShowsMeasuresOnlyWhenThereAreSome(): void
+    {
+        $labels = array_fill_keys(['title', 'intro', 'summary', 'todo', 'reco', 'link', 'sep'], 'x') + ['refs' => 'cga615-mesures'];
+        $html   = PluginTemplate::render('notifications/audit_report.html.twig', ['t' => $labels]);
+        $row    = [
+            '##problem.severity##' => 's', '##problem.domain##' => 'd', '##problem.title##' => 'cga615-avec',
+            '##problem.recommendation##' => 'r', '##problem.references##' => 'cga615-numeros',
+        ];
+        $without = ['##problem.title##' => 'cga615-sans', '##problem.references##' => ''] + $row;
+
+        $body = NotificationTemplate::process($html, ['problems' => [$row, $without]]);
+
+        $this->assertStringContainsString('cga615-avec', $body);
+        $this->assertStringContainsString('cga615-sans', $body);
+        $this->assertSame(1, substr_count($body, 'cga615-mesures'));
+        $this->assertSame(1, substr_count($body, 'cga615-numeros'));
+        $this->assertStringNotContainsString('##problem.', $body);
+        $this->assertStringNotContainsString('##IF', $body);
+        $this->assertStringNotContainsString('##ENDIF', $body);
     }
 
     public function testReportDataCarriesTheCountsTheProblemsAndTheEvolution(): void

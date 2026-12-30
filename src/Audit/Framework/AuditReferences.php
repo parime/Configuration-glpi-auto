@@ -140,7 +140,7 @@ final class AuditReferences
                 }
             }
             usort($kept, strnatcmp(...));
-            $clean[$framework] = array_slice(array_values($kept), 0, self::MAX_PER_FRAMEWORK);
+            $clean[$framework] = array_slice($kept, 0, self::MAX_PER_FRAMEWORK);
         }
 
         return $clean;

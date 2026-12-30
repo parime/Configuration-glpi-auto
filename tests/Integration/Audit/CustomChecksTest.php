@@ -139,12 +139,15 @@ final class CustomChecksTest extends TestCase
         return $all[0];
     }
 
-    /** @return array{state: string, reason: string, value: ?int} */
+    /**
+     * @phpstan-impure
+     * @return array{state: string, reason: string, value: ?int}
+     */
     private function outcome(): array
     {
         CustomChecks::reset();
 
-        return CustomChecks::outcome($this->only()); // @phpstan-ignore argument.type
+        return CustomChecks::outcome($this->only());
     }
 
     /** Se place dans une tâche planifiée : GLPI accorde alors tous les droits de profil. */
@@ -180,7 +183,7 @@ final class CustomChecksTest extends TestCase
         // Seuil relevé : le contrôle est respecté, sans constat.
         ConfigSettings::save($this->form($check['search']['id'], ['id' => $check['id'], 'threshold' => '3']), []);
         $this->assertSame('ok', $this->outcome()['state']);
-        $this->assertSame([], (new CustomCheck($this->only()))->analyze()); // @phpstan-ignore argument.type
+        $this->assertSame([], (new CustomCheck($this->only()))->analyze());
         $this->assertSame('ok', CustomChecks::view()['rows'][0]['status']);
 
         // Désactivé, il sort de l'audit ; supprimé, il garde une ligne lisible dans l'historique.
@@ -261,7 +264,7 @@ final class CustomChecksTest extends TestCase
         // L'audit continue : contrôle hors de la note, constat « non vérifiable » sans gravité.
         $evaluation = AuditControlCatalog::evaluate();
         $this->assertSame('unverifiable', $evaluation['statuses']['custom_' . $check['id']]);
-        $finding = (new CustomCheck($this->only()))->analyze()[0]; // @phpstan-ignore argument.type
+        $finding = (new CustomCheck($this->only()))->analyze()[0];
         $this->assertTrue($finding->unverifiable);
         $this->assertSame(AuditFinding::SEVERITY_INFO, $finding->severity);
         $this->assertSame([], CustomChecks::view()['rows'][0]['links']);
@@ -331,7 +334,7 @@ final class CustomChecksTest extends TestCase
         }
         $this->store([$check]);
 
-        $finding = (new CustomCheck($this->only()))->analyze()[0]; // @phpstan-ignore argument.type
+        $finding = (new CustomCheck($this->only()))->analyze()[0];
         $this->assertStringNotContainsString('3', $finding->title . $finding->description . $finding->recommendation);
 
         // Rapport par e-mail : titre et état, sans nombre ni nom d'élément.

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 06:04+0000\n"
+"POT-Creation-Date: 2026-12-30 06:31+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3450,7 +3450,7 @@ msgstr ""
 #: templates/audit/_api_access.html.twig templates/audit/_references.html.twig
 #: templates/audit/_control_rows.html.twig templates/audit/_exposure.html.twig
 #: src/Audit/Custom/CustomChecks.php:314
-#: src/Audit/Framework/ReferenceReport.php:240
+#: src/Audit/Framework/ReferenceReport.php:251
 msgid "Critique"
 msgstr ""
 
@@ -3458,21 +3458,22 @@ msgstr ""
 #: templates/audit/_api_access.html.twig templates/audit/_references.html.twig
 #: templates/audit/_control_rows.html.twig templates/audit/_exposure.html.twig
 #: src/Audit/Custom/CustomChecks.php:313
-#: src/Audit/Framework/ReferenceReport.php:239
+#: src/Audit/Framework/ReferenceReport.php:250
 msgid "À surveiller"
 msgstr ""
 
 #: templates/audit.html.twig templates/audit/_session_security.html.twig
-#: templates/audit/_api_access.html.twig
+#: templates/audit/_api_access.html.twig templates/audit/_references.html.twig
 #: templates/audit/_control_rows.html.twig templates/audit/_exposure.html.twig
 #: src/Audit/Custom/CustomChecks.php:315
+#: src/Audit/Framework/ReferenceReport.php:249
 msgid "Information"
 msgstr ""
 
 #: templates/audit.html.twig templates/audit/_api_access.html.twig
 #: templates/audit/_references.html.twig
 #: templates/audit/_control_rows.html.twig templates/audit/_exposure.html.twig
-#: src/Audit/Framework/ReferenceReport.php:241
+#: src/Audit/Framework/ReferenceReport.php:252
 #: src/NotificationTargetConfig.php:128
 msgid "Non vérifiable"
 msgstr ""
@@ -5389,7 +5390,7 @@ msgstr ""
 #: templates/audit/_api_access.html.twig templates/audit/_references.html.twig
 #: templates/audit/_control_rows.html.twig templates/audit/_exposure.html.twig
 #: templates/audit/_custom_checks_settings.html.twig
-#: src/Audit/Framework/ReferenceReport.php:194
+#: src/Audit/Framework/ReferenceReport.php:197
 msgid "État"
 msgstr ""
 
@@ -5469,7 +5470,7 @@ msgstr ""
 
 #: templates/audit/_api_access.html.twig templates/audit/_references.html.twig
 #: templates/audit/_control_rows.html.twig
-#: src/Audit/Framework/ReferenceReport.php:242
+#: src/Audit/Framework/ReferenceReport.php:253
 msgid "Sans objet"
 msgstr ""
 
@@ -5488,7 +5489,7 @@ msgstr ""
 
 #: templates/audit/_api_access.html.twig
 #: templates/audit/_control_rows.html.twig templates/audit/_exposure.html.twig
-#: src/Audit/Framework/ReferenceReport.php:193
+#: src/Audit/Framework/ReferenceReport.php:196
 msgid "Contrôle"
 msgstr ""
 
@@ -5529,7 +5530,7 @@ msgid "Désactiver"
 msgstr ""
 
 #: templates/audit/_references.html.twig
-#: src/Audit/Framework/ReferenceReport.php:238
+#: src/Audit/Framework/ReferenceReport.php:248
 msgid "Aucun constat"
 msgstr ""
 
@@ -5568,12 +5569,12 @@ msgid "Aucune mesure de ce référentiel n'est liée à un contrôle."
 msgstr ""
 
 #: templates/audit/_references.html.twig
-#: src/Audit/Framework/ReferenceReport.php:191
+#: src/Audit/Framework/ReferenceReport.php:194
 msgid "Mesure"
 msgstr ""
 
 #: templates/audit/_references.html.twig
-#: src/Audit/Framework/ReferenceReport.php:192
+#: src/Audit/Framework/ReferenceReport.php:195
 msgid "Intitulé rédigé par le projet"
 msgstr ""
 
@@ -10042,16 +10043,16 @@ msgstr ""
 msgid "Activer et régler les journaux importants"
 msgstr ""
 
-#: src/Audit/Framework/ReferenceReport.php:190
+#: src/Audit/Framework/ReferenceReport.php:193
 msgid "Référentiel"
 msgstr ""
 
-#: src/Audit/Framework/ReferenceReport.php:195 src/Console/AuditCommand.php:80
+#: src/Audit/Framework/ReferenceReport.php:198 src/Console/AuditCommand.php:80
 #: src/NotificationTargetConfig.php:168
 msgid "Constat"
 msgstr ""
 
-#: src/Audit/Framework/ReferenceReport.php:231
+#: src/Audit/Framework/ReferenceReport.php:241
 msgid ""
 "Correspondances indicatives, établies par le projet : elles aident à "
 "préparer une revue et ne prouvent pas une conformité."

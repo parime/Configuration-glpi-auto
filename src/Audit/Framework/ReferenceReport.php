@@ -33,10 +33,13 @@ use GlpiPlugin\Configurationglpiauto\CsvCell;
  */
 final class ReferenceReport
 {
+    /** Contrôle réussi dans la note, mais qui signale quand même un constat d'information. */
+    public const STATUS_INFO = 'info';
+
     /** Du plus grave au moins grave : la mesure prend l'état de son contrôle le plus grave. */
     private const ORDER = [
         HardeningScore::STATUS_CRITICAL, HardeningScore::STATUS_WARNING, HardeningScore::STATUS_UNVERIFIABLE,
-        HardeningScore::STATUS_OK, HardeningScore::STATUS_NOT_APPLICABLE,
+        self::STATUS_INFO, HardeningScore::STATUS_OK, HardeningScore::STATUS_NOT_APPLICABLE,
     ];
 
     /** @return References références d'un contrôle livré ou personnalisé */
@@ -85,7 +88,7 @@ final class ReferenceReport
                     $measures[$source][$number][] = [
                         'key'    => $key,
                         'label'  => AuditControlCatalog::label($key),
-                        'status' => $status,
+                        'status' => self::status($status, $open[$key] ?? 0),
                         'open'   => $open[$key] ?? 0,
                     ];
                 }
@@ -156,7 +159,7 @@ final class ReferenceReport
             $checks[] = [
                 'check'      => (string) $key,
                 'label'      => AuditControlCatalog::label((string) $key),
-                'status'     => $status,
+                'status'     => self::status($status, count($titles[$key] ?? [])),
                 'findings'   => $titles[$key] ?? [],
                 'references' => $references,
             ];
@@ -204,6 +207,7 @@ final class ReferenceReport
         }
         foreach ($framework === '' ? $evaluation['statuses'] : [] as $key => $status) {
             if (self::references((string) $key) === AuditReferences::NONE) {
+                $status = self::status($status, count($titles[$key] ?? []));
                 $rows[] = [
                     '', '', '', AuditControlCatalog::label((string) $key),
                     $states[$status] ?? $status, implode(' | ', $titles[$key] ?? []),
@@ -226,6 +230,12 @@ final class ReferenceReport
         return $csv;
     }
 
+    /** « Aucun constat » ne se dit que d'un contrôle qui n'a rien signalé, même pour information. */
+    private static function status(string $status, int $open): string
+    {
+        return $status === HardeningScore::STATUS_OK && $open > 0 ? self::STATUS_INFO : $status;
+    }
+
     public static function notice(): string
     {
         return __('Correspondances indicatives, établies par le projet : elles aident à préparer une revue et ne prouvent pas une conformité.', 'configurationglpiauto');
@@ -236,6 +246,7 @@ final class ReferenceReport
     {
         return [
             HardeningScore::STATUS_OK             => __('Aucun constat', 'configurationglpiauto'),
+            self::STATUS_INFO                     => __('Information', 'configurationglpiauto'),
             HardeningScore::STATUS_WARNING        => __('À surveiller', 'configurationglpiauto'),
             HardeningScore::STATUS_CRITICAL       => __('Critique', 'configurationglpiauto'),
             HardeningScore::STATUS_UNVERIFIABLE   => __('Non vérifiable', 'configurationglpiauto'),

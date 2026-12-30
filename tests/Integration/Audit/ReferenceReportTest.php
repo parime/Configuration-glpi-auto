@@ -82,6 +82,17 @@ final class ReferenceReportTest extends TestCase
         $this->assertSame(['10', '12'], array_column($anssi, 'number'));
     }
 
+    /** Un contrôle réussi peut signaler un constat d'information : « Aucun constat » serait faux. */
+    public function testAnInformationFindingIsNotShownAsNothingFound(): void
+    {
+        $evaluation = ['score' => 100, 'statuses' => ['antivirus' => 'ok', 'no_sla_configured' => 'ok'], 'findings' => [
+            $this->finding('antivirus', 'cga615-info'), $this->finding('no_sla_configured', 'cga615-info'),
+        ]];
+        $this->assertSame(['info'], array_values(array_unique(array_column(ReferenceReport::measures($evaluation['statuses'], $evaluation['findings']), 'status'))));
+        $this->assertSame(['info', 'info'], array_column(json_decode(ReferenceReport::json($evaluation), true)['checks'], 'status'));
+        $this->assertStringNotContainsString(ReferenceReport::statusLabels()['ok'], ReferenceReport::csv($evaluation));
+    }
+
     public function testTheFilterKeepsTheFindingsOfOneFramework(): void
     {
         $findings = $this->evaluation()['findings'];
