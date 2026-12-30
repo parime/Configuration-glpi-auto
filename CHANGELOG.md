@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.51.0] - 2026-12-30
+
 ### Added
 
 - **Audit : contrôles personnalisés** (#614). L'administrateur ajoute ses propres règles dans l'onglet
