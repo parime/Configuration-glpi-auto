@@ -24,7 +24,7 @@ namespace GlpiPlugin\Configurationglpiauto\Import;
  */
 final class CsvImportProfile
 {
-    public const TABLE = 'glpi_plugin_configurationglpiauto_csvimportprofiles';
+    private const TYPE = 'ticket';
 
     /** Marque du fichier JSON exporté. */
     public const FORMAT = 'configurationglpiauto-csv-import-profile';
@@ -61,18 +61,11 @@ final class CsvImportProfile
      */
     public static function all(): array
     {
-        global $DB;
-
-        $profiles = [];
-        foreach ($DB->request(['FROM' => self::TABLE, 'ORDER' => 'name']) as $row) {
-            $profiles[] = [
-                'id'       => (int) $row['id'],
-                'name'     => (string) $row['name'],
-                'settings' => self::normalize((array) json_decode((string) $row['settings'], true)),
-            ];
-        }
-
-        return $profiles;
+        return array_map(static fn (array $saved): array => [
+            'id'       => $saved['id'],
+            'name'     => $saved['name'],
+            'settings' => self::normalize($saved['settings']),
+        ], SavedMapping::all([self::TYPE]));
     }
 
     /**
@@ -98,34 +91,12 @@ final class CsvImportProfile
      */
     public static function save(string $name, array $settings): int
     {
-        global $DB;
-
-        $name = mb_substr(trim($name), 0, 255);
-        if ($name === '') {
-            return 0;
-        }
-        $json = (string) json_encode(self::normalize($settings), JSON_UNESCAPED_UNICODE);
-        $existing = $DB->request(['SELECT' => ['id'], 'FROM' => self::TABLE, 'WHERE' => ['name' => $name]])->current();
-        if ($existing !== null) {
-            $DB->update(self::TABLE, ['settings' => $json, 'date_mod' => date('Y-m-d H:i:s')], ['id' => $existing['id']]);
-
-            return (int) $existing['id'];
-        }
-        $DB->insert(self::TABLE, [
-            'name'          => $name,
-            'settings'      => $json,
-            'date_creation' => date('Y-m-d H:i:s'),
-            'date_mod'      => date('Y-m-d H:i:s'),
-        ]);
-
-        return (int) $DB->insertId();
+        return SavedMapping::save(self::TYPE, $name, self::normalize($settings));
     }
 
     public static function delete(int $id): void
     {
-        global $DB;
-
-        $DB->delete(self::TABLE, ['id' => $id]);
+        SavedMapping::delete($id, [self::TYPE]);
     }
 
     /** Fichier JSON d'un modèle, à importer sur une autre instance. */

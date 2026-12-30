@@ -19,12 +19,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Import depuis osTicket** (#617). Dans l'import CSV, le modèle « osTicket » reconnaît seul les
   colonnes de l'export d'une file de tickets. L'aperçu dit « historique non fourni » sans second
   fichier, et compte les lignes de commentaires sans ticket correspondant.
+- **Import des référentiels : correspondance des colonnes** (#595). Dans l'aperçu, chaque champ de GLPI
+  se relie à la colonne voulue du fichier, avec un extrait de son contenu. Le choix s'enregistre sous un
+  nom et se réutilise au prochain fichier : les colonnes sont retrouvées par leur titre, dans n'importe
+  quel ordre.
+- **Import repris dans un Blueprint** (#595). Les entités, lieux, groupes, catégories et fabricants
+  importés se gardent dans un Blueprint, nouveau ou existant, et voyagent avec son export. Au
+  déploiement, un aperçu montre ce qui sera créé ou complété ; relancer ne crée pas de doublon.
+- **Modèles pour le plugin Data Injection** (#595). Quand ce plugin est actif, l'onglet « Référentiels »
+  prépare un modèle prêt à l'emploi pour les fournisseurs, les contacts et le matériel, avec son
+  fichier à remplir. Sinon, la page dit quelle version installer pour votre GLPI.
 
 ### Fixed
 
 - **Import CSV, fichier des commentaires** (#617). Quand ce fichier avait à la fois une colonne « ID »
   (numéro du message) et une colonne « Ticket Number », aucun commentaire n'était rattaché à son
   ticket. La colonne qui nomme le ticket passe d'abord, et elle peut être choisie à l'écran.
+- **Imports CSV : fichiers mal formés** (#595). Un classeur Excel ou LibreOffice donné à la place d'un CSV
+  est refusé avec la marche à suivre, le texte Unicode enregistré par Excel (UTF-16) est lu, et les titres
+  en double, les lignes trop longues et les guillemets non refermés sont signalés dans l'aperçu des
+  référentiels.
+- **Import des référentiels** (#595). Rien n'est créé si le tableau ou les données de GLPI ont changé
+  depuis l'aperçu affiché : un nouvel aperçu est présenté.
 
 ## [1.55.0] - 2026-12-30
 

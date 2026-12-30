@@ -29,6 +29,9 @@
       <a class="btn btn-outline-primary" href="{{ export_url }}"><i class="ti ti-download"></i> {{ __('Exporter ce Blueprint (JSON)', 'configurationglpiauto') }}</a>
    {% endif %}
 </div>
+{% if referentials is defined and referentials %}
+   <div class="alert alert-info"><i class="ti ti-table-import me-1" aria-hidden="true"></i>{{ __('Référentiels gardés dans ce Blueprint, recréés à son déploiement : %s', 'configurationglpiauto')|format(referentials) }}</div>
+{% endif %}
 {% if has_snapshot %}
    <div class="alert alert-warning">{{ __('Ce fichier peut contenir des informations propres à votre organisation (adresses d\'entités...) : vérifiez son contenu avant de le partager.', 'configurationglpiauto') }}</div>
 {% endif %}

@@ -21,6 +21,8 @@ use GlpiPlugin\Configurationglpiauto\Config;
 use GlpiPlugin\Configurationglpiauto\ConfigurationProfile;
 use GlpiPlugin\Configurationglpiauto\DeploymentRights;
 use GlpiPlugin\Configurationglpiauto\FrontUrl;
+use GlpiPlugin\Configurationglpiauto\Referential\ReferentialBlueprint;
+use GlpiPlugin\Configurationglpiauto\Referential\ReferentialSets;
 
 // Issue #338 : récapitulatif puis déploiement de la configuration chargée, sans l'assistant. Le
 // formulaire poste vers l'étape « Terminer » de l'assistant, qui garde ses propres contrôles.
@@ -46,6 +48,8 @@ Html::header(
     'fields'             => DeploymentPlan::formFields($fields),
     'groups'             => DeploymentPlan::enabledGroups($fields),
     'entities'           => is_array($entityTree) ? count($entityTree) : 0,
+    // Issue #595 : référentiels gardés dans le Blueprint, simulés avant toute création.
+    'referentials'       => ReferentialBlueprint::preview(ReferentialSets::sanitize($fields[ReferentialSets::FIELD] ?? [])),
     'rights'             => DeploymentRights::check(),
     'wizard_url'         => FrontUrl::get('wizard.php'),
     'restore_url'        => ConfigurationProfile::getSearchURL(),

@@ -135,7 +135,9 @@ Toutes les autres captures d'écran (les 20 étapes en détail) sont dans le [tu
 - Plan d'adressage colle depuis un tableur ou importe en CSV : VLAN et reseaux IP crees, controles
   de coherence
 - Referentiels importes depuis un tableau CSV (entites, lieux, groupes, categories de tickets et de
-  la base de connaissances, fabricants) : modeles a telecharger, apercu obligatoire, sans doublon
+  la base de connaissances, fabricants) : modeles a telecharger, correspondance des colonnes
+  enregistree pour le prochain fichier, apercu obligatoire, sans doublon, lignes reprises dans un
+  Blueprint ; modeles prets a l'emploi pour le plugin Data Injection (fournisseurs, contacts, materiel)
 - Parc importe depuis un tableau CSV, avec prereglage Snipe-IT : types natifs et actifs personnalises,
   type choisi par categorie, apercu obligatoire, sans doublon, annulation depuis l'historique
 - Regles creees en masse depuis un tableau CSV : habilitations (attribut LDAP ou SSO vers profil,

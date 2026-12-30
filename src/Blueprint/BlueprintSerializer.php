@@ -20,6 +20,7 @@ namespace GlpiPlugin\Configurationglpiauto\Blueprint;
 use DateTimeImmutable;
 use GlpiPlugin\Configurationglpiauto\Audit\Custom\CustomCheckRules;
 use GlpiPlugin\Configurationglpiauto\Audit\Custom\CustomChecks;
+use GlpiPlugin\Configurationglpiauto\Referential\ReferentialSets;
 use InvalidArgumentException;
 
 /**
@@ -44,7 +45,7 @@ final class BlueprintSerializer
     private const JSON_ENCODED_FIELDS = [
         'entity_tree', 'calendar_days', 'calendar_day_hours', 'sla_tiers',
         'ola_tiers', 'category_branches', 'state_names', 'ldap_function_rights',
-        'mail_collectors', 'twofa_profiles', CustomChecks::FIELD,
+        'mail_collectors', 'twofa_profiles', CustomChecks::FIELD, ReferentialSets::FIELD,
     ];
 
     /**

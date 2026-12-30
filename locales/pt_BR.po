@@ -9802,13 +9802,6 @@ msgstr ""
 "completo do nível superior, níveis separados por «>» (por exemplo Sede > "
 "Edifício A)."
 
-msgid ""
-"Le plugin Data Injection est installé : utilisez-le pour les autres objets "
-"(fournisseurs, contacts, matériel)."
-msgstr ""
-"O plugin Data Injection está instalado: use-o para os outros objetos "
-"(fornecedores, contatos, equipamento)."
-
 #, php-format
 msgid "%d à créer"
 msgstr "%d a criar"
@@ -9827,13 +9820,6 @@ msgstr "%d com erro, ignorada(s)"
 
 msgid "Exporter les lignes en erreur"
 msgstr "Exportar as linhas com erro"
-
-msgid ""
-"Aucune colonne « nom » reconnue dans la première ligne. Partez du modèle "
-"téléchargeable : sa première ligne porte les titres attendus."
-msgstr ""
-"Nenhuma coluna «nome» reconhecida na primeira linha. Parta do modelo para "
-"download: a sua primeira linha contém os títulos esperados."
 
 #, php-format
 msgid "Colonnes non reconnues, ignorées : %s"
@@ -10569,10 +10555,6 @@ msgstr "Tipos de combustível dos veículos"
 #: src/Install/BackupPage.php
 msgid "Tickets importés de Jira (correspondance des clés)"
 msgstr "Tickets importados do Jira (correspondência de chaves)"
-
-#: src/Install/BackupPage.php
-msgid "Profils d'import CSV"
-msgstr "Perfis de importação CSV"
 
 #: src/Install/BackupPage.php
 msgid "Dates de fin de support téléchargées"
@@ -14030,6 +14012,277 @@ msgstr "Excluído desde então"
 #, php-format
 msgid "Élément n° %d"
 msgstr "Item nº %d"
+
+#: front/referentials.php
+msgid "Correspondance supprimée."
+msgstr "Correspondência excluída."
+
+#: front/referentials.php
+msgid "Modèle Data Injection prêt. Téléchargez son fichier à remplir ci-dessous."
+msgstr "Modelo do Data Injection pronto. Baixe abaixo o arquivo a preencher."
+
+#: front/referentials.php
+msgid "Data Injection a refusé ce modèle : vérifiez vos droits dans ce plugin."
+msgstr "O Data Injection recusou este modelo: verifique seus direitos nesse plugin."
+
+#: front/referentials.php
+#, php-format
+msgid "Correspondance non enregistrée : la colonne %s a un titre vide ou en double. Donnez-lui un titre unique dans le fichier."
+msgstr "Correspondência não salva: a coluna %s tem um título vazio ou repetido. Dê a ela um título único no arquivo."
+
+#: front/referentials.php
+msgid "Correspondance non enregistrée : donnez-lui un nom et choisissez au moins une colonne."
+msgstr "Correspondência não salva: dê um nome a ela e escolha ao menos uma coluna."
+
+#: front/referentials.php
+#, php-format
+msgid "Correspondance « %s » enregistrée : choisissez-la au prochain import."
+msgstr "Correspondência “%s” salva: escolha-a na próxima importação."
+
+#: front/referentials.php src/Blueprint/FieldGroupLabel.php templates/deploy.html.twig templates/referentials/_blueprint.html.twig
+msgid "Référentiels importés"
+msgstr "Dados de referência importados"
+
+#: front/referentials.php
+#, php-format
+msgid "%d ligne(s) gardée(s) dans ce Blueprint."
+msgstr "%d linha(s) guardada(s) neste Blueprint."
+
+#: front/referentials.php
+msgid "Rien à garder : importez d'abord les lignes dans GLPI."
+msgstr "Nada a guardar: importe primeiro as linhas no GLPI."
+
+#: front/referentials.php
+#, php-format
+msgid "Trop de lignes : un Blueprint en garde %d au plus par type et par entité."
+msgstr "Linhas demais: um Blueprint guarda no máximo %d por tipo e por entidade."
+
+#: front/referentials.php
+msgid "Vous n'avez pas le droit de créer ou de modifier ce Blueprint."
+msgstr "Você não tem o direito de criar ou modificar este Blueprint."
+
+#: front/wizard.php
+#, php-format
+msgid "Référentiels : %1$d créé(s), %2$d complété(s), %3$d déjà à jour."
+msgstr "Dados de referência: %1$d criado(s), %2$d completado(s), %3$d já atualizado(s)."
+
+#: src/Install/BackupPage.php
+msgid "Correspondances d'import CSV"
+msgstr "Correspondências de importação CSV"
+
+#: src/Referential/DataInjectionModels.php
+msgid "Préparé par Configuration GLPI Auto. Téléchargez le fichier d'exemple du modèle, remplissez-le, puis lancez l'import dans Outils > Data Injection."
+msgstr "Preparado pelo Configuration GLPI Auto. Baixe o arquivo de exemplo do modelo, preencha-o e inicie a importação em Ferramentas > Data Injection."
+
+#: src/Referential/DataInjectionModels.php
+msgid "Prénom"
+msgstr "Primeiro nome"
+
+#: src/Referential/DataInjectionModels.php
+msgid "Téléphone mobile"
+msgstr "Telefone celular"
+
+#: src/Referential/DataInjectionModels.php
+msgid "Type de fournisseur"
+msgstr "Tipo de fornecedor"
+
+#: src/Referential/DataInjectionModels.php
+msgid "Numéro de série"
+msgstr "Número de série"
+
+#: src/Referential/DataInjectionModels.php
+msgid "Numéro d'inventaire"
+msgstr "Número de inventário"
+
+#: src/Referential/DataInjectionModels.php
+msgid "Fabricant"
+msgstr "Fabricante"
+
+#: src/Referential/DataInjectionModels.php
+msgid "Lieu"
+msgstr "Localização"
+
+#: src/Referential/DataInjectionModels.php
+msgid "Utilisateur"
+msgstr "Usuário"
+
+#: src/Referential/ReferentialBlueprint.php
+#, php-format
+msgid "l'entité « %s » n'existe pas sur cette instance. Créez-la, puis relancez."
+msgstr "a entidade “%s” não existe nesta instância. Crie-a e tente novamente."
+
+#: src/Referential/ReferentialBlueprint.php
+msgid "vous n'avez pas accès à cette entité."
+msgstr "você não tem acesso a esta entidade."
+
+#: src/Referential/ReferentialBlueprint.php
+msgid "ce type n'existe pas dans cette version de GLPI."
+msgstr "este tipo não existe nesta versão do GLPI."
+
+#: src/Referential/ReferentialBlueprint.php
+msgid "vous n'avez pas le droit de créer ces éléments."
+msgstr "você não tem o direito de criar estes itens."
+
+#: src/Referential/ReferentialImporter.php
+msgid "Plus de valeurs que de titres : une valeur contient sans doute le séparateur. Mettez-la entre guillemets."
+msgstr "Mais valores do que títulos: um valor provavelmente contém o separador. Coloque-o entre aspas."
+
+#: src/Referential/ReferentialImporter.php
+msgid "Un guillemet ouvert n'est pas refermé : cette ligne et les suivantes sont lues comme une seule. Corrigez le fichier."
+msgstr "Uma aspa aberta não é fechada: esta linha e as seguintes são lidas como uma só. Corrija o arquivo."
+
+#: templates/deploy.html.twig
+msgid "Créer ou compléter aussi les référentiels ci-dessus (depuis cette page seulement : l'assistant ne les crée pas)"
+msgstr "Criar ou completar também os dados de referência acima (somente a partir desta página: o assistente não os cria)"
+
+#: templates/profile_form_actions.html.twig
+#, php-format
+msgid "Référentiels gardés dans ce Blueprint, recréés à son déploiement : %s"
+msgstr "Dados de referência guardados neste Blueprint, recriados na sua implantação: %s"
+
+#: templates/referentials.html.twig
+msgid "Aucune colonne « nom » reconnue : choisissez-la dans la correspondance ci-dessus, puis mettez l'aperçu à jour. Vous pouvez aussi partir du modèle téléchargeable."
+msgstr "Nenhuma coluna “nome” reconhecida: escolha-a na correspondência acima e atualize a pré-visualização. Você também pode partir do modelo para download."
+
+#: templates/referentials.html.twig
+#, php-format
+msgid "Colonnes de la correspondance « %1$s » absentes de ce fichier : %2$s"
+msgstr "Colunas da correspondência “%1$s” ausentes deste arquivo: %2$s"
+
+#: templates/referentials.html.twig
+msgid "Correspondances enregistrées"
+msgstr "Correspondências salvas"
+
+#: templates/referentials.html.twig
+msgid "Fichier refusé : il faut un fichier CSV de 2 Mo au plus. Un classeur Excel ou LibreOffice doit d'abord être enregistré au format CSV."
+msgstr "Arquivo recusado: é necessário um arquivo CSV de no máximo 2 MB. Uma pasta de trabalho do Excel ou do LibreOffice deve antes ser salva em formato CSV."
+
+#: templates/referentials.html.twig
+#, php-format
+msgid "La correspondance « %1$s » concerne « %2$s » : elle n'a pas été appliquée."
+msgstr "A correspondência “%1$s” é para “%2$s”: ela não foi aplicada."
+
+#: templates/referentials.html.twig
+msgid "Reconnaître les colonnes par leur titre"
+msgstr "Reconhecer as colunas pelo título"
+
+#: templates/referentials.html.twig
+msgid "Supprimer cette correspondance ?"
+msgstr "Excluir esta correspondência?"
+
+#: templates/referentials.html.twig
+#, php-format
+msgid "Titres portés par plusieurs colonnes : %s. Seule la première est proposée : vérifiez la correspondance."
+msgstr "Títulos usados por várias colunas: %s. Só a primeira é proposta: verifique a correspondência."
+
+#: templates/referentials.html.twig
+msgid "Un guillemet ouvert dans la ligne de titres n'est pas refermé : le tableau est illisible. Corrigez le fichier."
+msgstr "Uma aspa aberta na linha de títulos não é fechada: a tabela está ilegível. Corrija o arquivo."
+
+#: templates/referentials/_blueprint.html.twig
+#, php-format
+msgid "Compléter « %s »"
+msgstr "Completar “%s”"
+
+#: templates/referentials/_blueprint.html.twig
+msgid "Garde les lignes présentes dans GLPI, avec les valeurs du tableau, pour les recréer sur une autre instance au déploiement du Blueprint. Un nouveau Blueprint reprend aussi la configuration actuelle. Le fichier exporté contiendra ces données : vérifiez-les avant de le partager."
+msgstr "Guarda as linhas presentes no GLPI, com os valores da tabela, para recriá-las em outra instância ao implantar o Blueprint. Um novo Blueprint inclui também a configuração atual. O arquivo exportado conterá esses dados: verifique-os antes de compartilhá-lo."
+
+#: templates/referentials/_blueprint.html.twig
+msgid "Garder dans le Blueprint"
+msgstr "Guardar no Blueprint"
+
+#: templates/referentials/_blueprint.html.twig
+msgid "Nom du nouveau Blueprint"
+msgstr "Nome do novo Blueprint"
+
+#: templates/referentials/_blueprint.html.twig
+msgid "Nouveau Blueprint"
+msgstr "Novo Blueprint"
+
+#: templates/referentials/_blueprint.html.twig
+msgid "Reprendre dans un Blueprint"
+msgstr "Incluir em um Blueprint"
+
+#: templates/referentials/_datainjection.html.twig
+#, php-format
+msgid "Ces objets s'importent avec le plugin gratuit Data Injection, absent de cette instance. Installez-le depuis Configuration > Plugins (version %s ou plus récente pour votre GLPI) : ses modèles se prépareront ici."
+msgstr "Esses objetos são importados com o plugin gratuito Data Injection, ausente nesta instância. Instale-o em Configurar > Plugins (versão %s ou mais recente para o seu GLPI): os modelos dele serão preparados aqui."
+
+#: templates/referentials/_datainjection.html.twig
+msgid "Colonnes du fichier"
+msgstr "Colunas do arquivo"
+
+#: templates/referentials/_datainjection.html.twig
+#, php-format
+msgid "Data Injection %1$s est installé mais pas actif. Activez-le dans Configuration > Plugins ; si GLPI refuse, installez la version %2$s ou plus récente, compatible avec votre GLPI."
+msgstr "O Data Injection %1$s está instalado, mas não ativo. Ative-o em Configurar > Plugins; se o GLPI recusar, instale a versão %2$s ou mais recente, compatível com o seu GLPI."
+
+#: templates/referentials/_datainjection.html.twig
+#, php-format
+msgid "Data Injection %1$s n'est pas reconnu : aucun modèle n'est préparé. Installez la version %2$s ou plus récente, compatible avec votre GLPI."
+msgstr "O Data Injection %1$s não é reconhecido: nenhum modelo é preparado. Instale a versão %2$s ou mais recente, compatível com o seu GLPI."
+
+#: templates/referentials/_datainjection.html.twig
+msgid "Data Injection est actif, mais votre profil ne permet pas d'y créer un modèle, ou de créer ces objets."
+msgstr "O Data Injection está ativo, mas seu perfil não permite criar um modelo nele nem criar esses objetos."
+
+#: templates/referentials/_datainjection.html.twig
+msgid "Fichier à remplir"
+msgstr "Arquivo a preencher"
+
+#: templates/referentials/_datainjection.html.twig
+msgid "Fournisseurs, contacts et matériel : plugin Data Injection"
+msgstr "Fornecedores, contatos e equipamentos: plugin Data Injection"
+
+#: templates/referentials/_datainjection.html.twig
+msgid "Les nouveaux modèles créent aussi les intitulés manquants (type, fabricant, lieu...)"
+msgstr "Os novos modelos criam também os itens de lista ausentes (tipo, fabricante, localização...)"
+
+#: templates/referentials/_datainjection.html.twig
+msgid "Liaison (évite les doublons)"
+msgstr "Vínculo (evita duplicatas)"
+
+#: templates/referentials/_datainjection.html.twig
+msgid "Ouvrir le modèle"
+msgstr "Abrir o modelo"
+
+#: templates/referentials/_datainjection.html.twig
+msgid "Préparer le modèle"
+msgstr "Preparar o modelo"
+
+#: templates/referentials/_datainjection.html.twig
+msgid "Préparez ici un modèle d'import prêt à l'emploi, puis utilisez-le dans Outils > Data Injection. Le modèle est privé et n'autorise que la création : rien d'existant n'est modifié. Une ligne dont une colonne de liaison est vide est refusée. Data Injection ne relie pas les contacts à leur fournisseur : ce lien se fait ensuite, dans la fiche du fournisseur."
+msgstr "Prepare aqui um modelo de importação pronto para uso e utilize-o em Ferramentas > Data Injection. O modelo é privado e permite apenas a criação: nada existente é modificado. Uma linha com uma coluna de vínculo vazia é recusada. O Data Injection não vincula os contatos ao fornecedor: esse vínculo é feito depois, na ficha do fornecedor."
+
+#: templates/referentials/_mapping.html.twig
+#, php-format
+msgid "(colonne %d)"
+msgstr "(coluna %d)"
+
+#: templates/referentials/_mapping.html.twig
+msgid "Enregistrer la correspondance"
+msgstr "Salvar a correspondência"
+
+#: templates/referentials/_mapping.html.twig
+msgid "Garder ces choix pour le prochain fichier"
+msgstr "Guardar estas escolhas para o próximo arquivo"
+
+#: templates/referentials/_mapping.html.twig
+msgid "Nom, par exemple : export du siège"
+msgstr "Nome, por exemplo: exportação da sede"
+
+#: templates/referentials/_mapping.html.twig
+msgid "Pour chaque champ de GLPI, choisissez la colonne du fichier, puis mettez l'aperçu à jour."
+msgstr "Para cada campo do GLPI, escolha a coluna do arquivo e atualize a pré-visualização."
+
+#: templates/referentials/_mapping.html.twig
+msgid "Un nom déjà utilisé pour ce type est remplacé. Les colonnes sont retrouvées par leur titre, dans n'importe quel ordre."
+msgstr "Um nome já usado para este tipo é substituído. As colunas são encontradas pelo título, em qualquer ordem."
+
+#: src/Referential/DataInjectionModels.php
+msgid "Modèle de matériel"
+msgstr "Modelo do equipamento"
 
 #: front/itopimport.php
 msgid "iTop refuse l'accès : vérifiez l'identifiant et le mot de passe (ou le jeton), le profil « REST Services User » du compte et ses droits de lecture."

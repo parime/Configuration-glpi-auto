@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 20:15+0000\n"
+"POT-Creation-Date: 2026-12-30 21:05+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -151,9 +151,11 @@ msgstr ""
 msgid "Adresse de Jira"
 msgstr ""
 
-#: templates/jira_import.html.twig templates/config.html.twig
-#: front/csvimport.php:192 src/ConfigurationProfile.php:170
-#: src/Console/LoginGuardCommand.php:95
+#: templates/jira_import.html.twig
+#: templates/referentials/_datainjection.html.twig templates/deploy.html.twig
+#: templates/config.html.twig front/csvimport.php:192
+#: src/ConfigurationProfile.php:170 src/Console/LoginGuardCommand.php:95
+#: src/Referential/DataInjectionModels.php:306
 msgid "Type"
 msgstr ""
 
@@ -199,7 +201,7 @@ msgstr ""
 
 #: templates/jira_import.html.twig templates/csv_import.html.twig
 #: src/AssetImport/AssetImportLabels.php:94
-#: src/Referential/ReferentialImporter.php:346
+#: src/Referential/ReferentialImporter.php:361
 #: src/RuleImport/RuleImporter.php:225
 #, php-format
 msgid "Ligne %1$d : %2$s"
@@ -364,8 +366,63 @@ msgid ""
 msgstr ""
 
 #: templates/wizard.html.twig templates/referentials.html.twig
-#: front/referentials.php:87 src/ConfigurationProfile.php:113
+#: front/referentials.php:155 src/ConfigurationProfile.php:113
 msgid "Importer des référentiels"
+msgstr ""
+
+#: front/referentials.php:55
+msgid "Correspondance supprimée."
+msgstr ""
+
+#: front/referentials.php:63
+msgid ""
+"Modèle Data Injection prêt. Téléchargez son fichier à remplir ci-dessous."
+msgstr ""
+
+#: front/referentials.php:64
+msgid "Data Injection a refusé ce modèle : vérifiez vos droits dans ce plugin."
+msgstr ""
+
+#: front/referentials.php:106
+#, php-format
+msgid ""
+"Correspondance non enregistrée : la colonne %s a un titre vide ou en double. "
+"Donnez-lui un titre unique dans le fichier."
+msgstr ""
+
+#: front/referentials.php:110
+msgid ""
+"Correspondance non enregistrée : donnez-lui un nom et choisissez au moins "
+"une colonne."
+msgstr ""
+
+#: front/referentials.php:114
+#, php-format
+msgid "Correspondance « %s » enregistrée : choisissez-la au prochain import."
+msgstr ""
+
+#: templates/referentials/_blueprint.html.twig templates/deploy.html.twig
+#: front/referentials.php:124 src/Blueprint/FieldGroupLabel.php:65
+msgid "Référentiels importés"
+msgstr ""
+
+#: front/referentials.php:127
+#, php-format
+msgid "%d ligne(s) gardée(s) dans ce Blueprint."
+msgstr ""
+
+#: front/referentials.php:131
+msgid "Rien à garder : importez d'abord les lignes dans GLPI."
+msgstr ""
+
+#: front/referentials.php:133
+#, php-format
+msgid ""
+"Trop de lignes : un Blueprint en garde %d au plus par type et par entité."
+msgstr ""
+
+#: front/referentials.php:134
+msgid "Vous n'avez pas le droit de créer ou de modifier ce Blueprint."
 msgstr ""
 
 #: templates/wizard.html.twig src/Blueprint/FieldGroupLabel.php:47
@@ -2005,7 +2062,7 @@ msgid ""
 msgstr ""
 
 #: templates/wizard.html.twig src/Audit/Checks/MailCollectorCheck.php:59
-#: src/Blueprint/FieldGroupLabel.php:65
+#: src/Blueprint/FieldGroupLabel.php:67
 msgid "Réception des tickets par e-mail"
 msgstr ""
 
@@ -2273,6 +2330,7 @@ msgid "Suivis & validations"
 msgstr ""
 
 #: templates/wizard.html.twig templates/_entity_structure_fields.html.twig
+#: src/Referential/ReferentialBlueprint.php:294
 msgid "Entité racine"
 msgstr ""
 
@@ -2288,11 +2346,13 @@ msgstr ""
 msgid "Rue, numéro..."
 msgstr ""
 
-#: templates/wizard.html.twig src/Referential/ReferentialImporter.php:103
+#: templates/wizard.html.twig src/Referential/DataInjectionModels.php:291
+#: src/Referential/ReferentialImporter.php:103
 msgid "Code postal"
 msgstr ""
 
-#: templates/wizard.html.twig src/Referential/ReferentialImporter.php:104
+#: templates/wizard.html.twig src/Referential/DataInjectionModels.php:292
+#: src/Referential/ReferentialImporter.php:104
 msgid "Ville"
 msgstr ""
 
@@ -2300,7 +2360,8 @@ msgstr ""
 msgid "Région / État"
 msgstr ""
 
-#: templates/wizard.html.twig src/Referential/ReferentialImporter.php:106
+#: templates/wizard.html.twig src/Referential/DataInjectionModels.php:293
+#: src/Referential/ReferentialImporter.php:106
 msgid "Pays"
 msgstr ""
 
@@ -2321,6 +2382,7 @@ msgid "Alias"
 msgstr ""
 
 #: templates/wizard.html.twig src/AssetImport/AssetImportLabels.php:62
+#: src/Referential/DataInjectionModels.php:274
 #: src/Referential/ReferentialImporter.php:101
 msgid "Commentaire"
 msgstr ""
@@ -2337,7 +2399,8 @@ msgstr ""
 msgid "Altitude"
 msgstr ""
 
-#: templates/wizard.html.twig src/Referential/ReferentialImporter.php:111
+#: templates/wizard.html.twig src/Referential/DataInjectionModels.php:272
+#: src/Referential/ReferentialImporter.php:111
 msgid "Téléphone"
 msgstr ""
 
@@ -2345,7 +2408,8 @@ msgstr ""
 msgid "Fax"
 msgstr ""
 
-#: templates/wizard.html.twig src/Referential/ReferentialImporter.php:113
+#: templates/wizard.html.twig src/Referential/DataInjectionModels.php:296
+#: src/Referential/ReferentialImporter.php:113
 msgid "Site web"
 msgstr ""
 
@@ -2436,14 +2500,33 @@ msgid "Escalade automatique N2 → N3"
 msgstr ""
 
 #: templates/wizard.html.twig templates/audit/_unused.html.twig
+#: src/Referential/ReferentialBlueprint.php:209
 msgid "Aucun"
+msgstr ""
+
+#: src/Referential/ReferentialBlueprint.php:263
+#, php-format
+msgid ""
+"l'entité « %s » n'existe pas sur cette instance. Créez-la, puis relancez."
+msgstr ""
+
+#: src/Referential/ReferentialBlueprint.php:266
+msgid "vous n'avez pas accès à cette entité."
+msgstr ""
+
+#: src/Referential/ReferentialBlueprint.php:275
+msgid "ce type n'existe pas dans cette version de GLPI."
+msgstr ""
+
+#: src/Referential/ReferentialBlueprint.php:276
+msgid "vous n'avez pas le droit de créer ces éléments."
 msgstr ""
 
 #: templates/wizard.html.twig
 msgid "site(s)/client(s) avec un calendrier propre"
 msgstr ""
 
-#: templates/wizard.html.twig src/CalendarBuilder.php:76 src/Config.php:153
+#: templates/wizard.html.twig src/CalendarBuilder.php:76 src/Config.php:154
 msgid "Horaires standard"
 msgstr ""
 
@@ -3232,8 +3315,7 @@ msgstr ""
 msgid "%1$d objet(s) créé(s), %2$d complété(s), %3$d déjà à jour."
 msgstr ""
 
-#: templates/rule_import.html.twig templates/referentials.html.twig
-#: templates/asset_import.html.twig
+#: templates/rule_import.html.twig templates/asset_import.html.twig
 msgid "Fichier refusé : choisissez un fichier CSV de 2 Mo au plus."
 msgstr ""
 
@@ -3250,7 +3332,7 @@ msgstr ""
 msgid "Que voulez-vous importer ?"
 msgstr ""
 
-#: templates/referentials.html.twig
+#: templates/referentials.html.twig templates/deploy.html.twig
 msgid "Entité cible"
 msgstr ""
 
@@ -3299,30 +3381,24 @@ msgid ""
 "Siège > Bâtiment A)."
 msgstr ""
 
-#: templates/referentials.html.twig
-msgid ""
-"Le plugin Data Injection est installé : utilisez-le pour les autres objets "
-"(fournisseurs, contacts, matériel)."
-msgstr ""
-
 #: templates/rule_import.html.twig templates/referentials.html.twig
-#: templates/asset_import.html.twig
+#: templates/asset_import.html.twig templates/deploy.html.twig
 #, php-format
 msgid "%d à créer"
 msgstr ""
 
-#: templates/referentials.html.twig
+#: templates/referentials.html.twig templates/deploy.html.twig
 #, php-format
 msgid "%d à compléter"
 msgstr ""
 
 #: templates/rule_import.html.twig templates/referentials.html.twig
-#: templates/asset_import.html.twig
+#: templates/asset_import.html.twig templates/deploy.html.twig
 #, php-format
 msgid "%d déjà présent(s), ignoré(s)"
 msgstr ""
 
-#: templates/referentials.html.twig
+#: templates/referentials.html.twig templates/deploy.html.twig
 #, php-format
 msgid "%d en erreur, ignorée(s)"
 msgstr ""
@@ -3341,13 +3417,7 @@ msgstr ""
 msgid "Créer les lignes valides"
 msgstr ""
 
-#: templates/referentials.html.twig
-msgid ""
-"Aucune colonne « nom » reconnue dans la première ligne. Partez du modèle "
-"téléchargeable : sa première ligne porte les titres attendus."
-msgstr ""
-
-#: templates/rule_import.html.twig templates/referentials.html.twig
+#: templates/rule_import.html.twig
 #, php-format
 msgid "Colonnes non reconnues, ignorées : %s"
 msgstr ""
@@ -3365,6 +3435,9 @@ msgstr ""
 #: templates/address_plan.html.twig
 #: templates/audit/_custom_checks_settings.html.twig
 #: src/AssetImport/AssetImportLabels.php:42
+#: src/Referential/DataInjectionModels.php:279
+#: src/Referential/DataInjectionModels.php:288
+#: src/Referential/DataInjectionModels.php:303
 #: src/Referential/ReferentialImporter.php:97
 #: src/RuleImport/RuleImportLabels.php:138
 msgid "Nom"
@@ -3375,8 +3448,8 @@ msgid "Autres colonnes"
 msgstr ""
 
 #: templates/rule_import.html.twig templates/referentials.html.twig
-#: templates/asset_import.html.twig templates/address_plan.html.twig
-#: templates/antivirus_log.html.twig
+#: templates/asset_import.html.twig templates/deploy.html.twig
+#: templates/address_plan.html.twig templates/antivirus_log.html.twig
 msgid "Résultat"
 msgstr ""
 
@@ -3400,6 +3473,55 @@ msgstr ""
 #: templates/referentials.html.twig
 #, php-format
 msgid "Parent créé par la ligne %d."
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid ""
+"Aucune colonne « nom » reconnue : choisissez-la dans la correspondance ci-"
+"dessus, puis mettez l'aperçu à jour. Vous pouvez aussi partir du modèle "
+"téléchargeable."
+msgstr ""
+
+#: templates/referentials.html.twig
+#, php-format
+msgid "Colonnes de la correspondance « %1$s » absentes de ce fichier : %2$s"
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid "Correspondances enregistrées"
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid ""
+"Fichier refusé : il faut un fichier CSV de 2 Mo au plus. Un classeur Excel "
+"ou LibreOffice doit d'abord être enregistré au format CSV."
+msgstr ""
+
+#: templates/referentials.html.twig
+#, php-format
+msgid ""
+"La correspondance « %1$s » concerne « %2$s » : elle n'a pas été appliquée."
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid "Reconnaître les colonnes par leur titre"
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid "Supprimer cette correspondance ?"
+msgstr ""
+
+#: templates/referentials.html.twig
+#, php-format
+msgid ""
+"Titres portés par plusieurs colonnes : %s. Seule la première est proposée : "
+"vérifiez la correspondance."
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid ""
+"Un guillemet ouvert dans la ligne de titres n'est pas refermé : le tableau "
+"est illisible. Corrigez le fichier."
 msgstr ""
 
 #: templates/rule_import.html.twig templates/referentials.html.twig
@@ -3696,6 +3818,7 @@ msgid "Facultatif : à défaut, le type et l'hôte de l'adresse."
 msgstr ""
 
 #: templates/wizard_docker_inventory.html.twig
+#: src/Referential/DataInjectionModels.php:290
 #: src/Referential/ReferentialImporter.php:102
 msgid "Adresse"
 msgstr ""
@@ -3877,7 +4000,7 @@ msgid ""
 "maintenant », ou revoyez d'abord les réglages dans l'assistant."
 msgstr ""
 
-#: templates/deploy.html.twig front/deploy.php:38
+#: templates/deploy.html.twig front/deploy.php:40
 msgid "Déployer la configuration"
 msgstr ""
 
@@ -3937,6 +4060,12 @@ msgstr ""
 
 #: templates/deploy.html.twig
 msgid "Revoir dans l'assistant"
+msgstr ""
+
+#: templates/deploy.html.twig
+msgid ""
+"Créer ou compléter aussi les référentiels ci-dessus (depuis cette page "
+"seulement : l'assistant ne les crée pas)"
 msgstr ""
 
 #: templates/csv_import.html.twig
@@ -4106,7 +4235,7 @@ msgstr ""
 msgid "Supprimer ce modèle ?"
 msgstr ""
 
-#: templates/csv_import.html.twig
+#: templates/referentials.html.twig templates/csv_import.html.twig
 #: templates/audit/_custom_checks_settings.html.twig
 msgid "Supprimer"
 msgstr ""
@@ -4749,7 +4878,8 @@ msgstr ""
 msgid "Blocages répétés"
 msgstr ""
 
-#: templates/config.html.twig templates/audit/_blueprint_drift.html.twig
+#: templates/referentials/_datainjection.html.twig templates/config.html.twig
+#: templates/audit/_blueprint_drift.html.twig
 #: templates/audit/_custom_checks_settings.html.twig
 msgid "Actions"
 msgstr ""
@@ -5971,6 +6101,11 @@ msgid ""
 "(adresses d'entités...) : vérifiez son contenu avant de le partager."
 msgstr ""
 
+#: templates/profile_form_actions.html.twig
+#, php-format
+msgid "Référentiels gardés dans ce Blueprint, recréés à son déploiement : %s"
+msgstr ""
+
 #: templates/jira/comment.html.twig
 #, php-format
 msgid "Auteur Jira : %s"
@@ -6250,7 +6385,8 @@ msgstr ""
 msgid "Description"
 msgstr ""
 
-#: front/csvimport.php:191 src/WebhookTemplateBuilder.php:242
+#: front/csvimport.php:191 src/Referential/DataInjectionModels.php:309
+#: src/WebhookTemplateBuilder.php:242
 msgid "Statut"
 msgstr ""
 
@@ -6375,19 +6511,19 @@ msgstr ""
 msgid "Seuls les points de sauvegarde manuels peuvent être supprimés."
 msgstr ""
 
-#: front/history_restore.php:56
+#: front/history_restore.php:58 front/referentials.php:132
 msgid "Ce Blueprint n'est pas exploitable."
 msgstr ""
 
-#: front/history_restore.php:162
+#: front/history_restore.php:164
 msgid "Aucun champ sélectionné : rien n'a été restauré."
 msgstr ""
 
-#: front/history_restore.php:170
+#: front/history_restore.php:172
 msgid "Restauration appliquée. Vérifiez chaque étape avant de valider."
 msgstr ""
 
-#: front/history_restore.php:174
+#: front/history_restore.php:176
 msgid "Restaurer une configuration"
 msgstr ""
 
@@ -6463,162 +6599,162 @@ msgstr ""
 msgid "Ligne sans clé ou sans résumé : ignorée."
 msgstr ""
 
-#: front/profile.form.php:54
+#: front/profile.form.php:55
 msgid "Configuration actuelle enregistrée comme Blueprint."
 msgstr ""
 
-#: front/profile.form.php:69 front/profile.form.php:74
+#: front/profile.form.php:70 front/profile.form.php:75
 msgid "Ce profil ne contient aucun Blueprint exploitable."
 msgstr ""
 
-#: front/profile.form.php:88
+#: front/profile.form.php:89
 msgid "Exporter ce Blueprint"
 msgstr ""
 
-#: src/Import/CsvForm.php:63
+#: src/Import/CsvForm.php:73
 msgid "Erreur"
 msgstr ""
 
-#: front/wizard.php:351
+#: front/wizard.php:354
 msgid "Dossier des palettes personnalisées inscriptible"
 msgstr ""
 
-#: front/wizard.php:353
+#: front/wizard.php:356
 #, php-format
 msgid ""
 "nécessaire à la palette personnalisée (étape 17) : vérifiez les droits sur %s"
 msgstr ""
 
-#: front/wizard.php:356
+#: front/wizard.php:359
 msgid "Dossier de cache GLPI inscriptible"
 msgstr ""
 
-#: front/wizard.php:358
+#: front/wizard.php:361
 #, php-format
 msgid ""
 "nécessaire au bon fonctionnement général de GLPI : vérifiez les droits sur %s"
 msgstr ""
 
-#: front/wizard.php:361
+#: front/wizard.php:364
 msgid "Extension GD ou Imagick disponible"
 msgstr ""
 
-#: front/wizard.php:363
+#: front/wizard.php:366
 msgid ""
 "utile pour valider les logos uploadés (étape 17) : ni l'une ni l'autre n'est "
 "chargée"
 msgstr ""
 
-#: front/wizard.php:856
+#: front/wizard.php:868
 msgid "Aucune entité à créer (mode mono-entité, ou arborescence vide)."
 msgstr ""
 
-#: front/wizard.php:857
+#: front/wizard.php:869
 #, php-format
 msgid "Structure créée : %s."
 msgstr ""
 
-#: front/wizard.php:859
+#: front/wizard.php:871
 msgid "Calendrier créé et assigné."
 msgstr ""
 
-#: front/wizard.php:863
+#: front/wizard.php:875
 #, php-format
 msgid ""
 "%d site(s) rattaché(s) à un calendrier dédié à leur pays (partagé entre "
 "sites du même pays)."
 msgstr ""
 
-#: front/wizard.php:868
+#: front/wizard.php:880
 msgid "SLA créés et assignés."
 msgstr ""
 
-#: front/wizard.php:871
+#: front/wizard.php:883
 msgid "OLA (engagements internes) créés et assignés."
 msgstr ""
 
-#: front/wizard.php:874
+#: front/wizard.php:886
 msgid "Groupes de support N1/N2/N3 créés, escalade automatique configurée."
 msgstr ""
 
-#: front/wizard.php:877
+#: front/wizard.php:889
 #, php-format
 msgid "%d client(s) avec des réglages personnalisés."
 msgstr ""
 
-#: front/wizard.php:880
+#: front/wizard.php:892
 #, php-format
 msgid "%d catégories de tickets créées."
 msgstr ""
 
-#: front/wizard.php:883
+#: front/wizard.php:895
 msgid "Actif personnalisé \"Véhicule\" créé (branche Flotte Automobile)."
 msgstr ""
 
-#: front/wizard.php:886
+#: front/wizard.php:898
 msgid "Actif personnalisé \"Serveur\" créé (branche IT & SI)."
 msgstr ""
 
-#: front/wizard.php:889
+#: front/wizard.php:901
 msgid "Actif personnalisé \"Local\" créé (branche Bâtiment)."
 msgstr ""
 
-#: front/wizard.php:892
+#: front/wizard.php:904
 msgid ""
 "Actif personnalisé \"Sécurité incendie & premiers secours\" créé (branche "
 "Bâtiment)."
 msgstr ""
 
-#: front/wizard.php:895
+#: front/wizard.php:907
 msgid ""
 "Actif personnalisé \"Sécurité physique\" créé (branche Sécurité & Protection "
 "des Personnes)."
 msgstr ""
 
-#: front/wizard.php:898
+#: front/wizard.php:910
 #, php-format
 msgid "%d services créés dans le catalogue."
 msgstr ""
 
-#: front/wizard.php:901
+#: front/wizard.php:913
 msgid ""
 "Service \"Demande de congé ou absence\" enrichi (question conditionnelle, "
 "titre de ticket calculé automatiquement)."
 msgstr ""
 
-#: front/wizard.php:904
+#: front/wizard.php:916
 msgid ""
 "Service \"Réservation ou problème d'équipement de salle de réunion\" enrichi "
 "(question conditionnelle)."
 msgstr ""
 
-#: front/wizard.php:907
+#: front/wizard.php:919
 #, php-format
 msgid ""
 "%d autres services du catalogue enrichis avec des questions ciblées et un "
 "titre de ticket calculé automatiquement."
 msgstr ""
 
-#: front/wizard.php:910
+#: front/wizard.php:922
 #, php-format
 msgid "%d statuts d'éléments créés."
 msgstr ""
 
-#: front/wizard.php:913
+#: front/wizard.php:925
 #, php-format
 msgid "%d raisons d'attente créées."
 msgstr ""
 
-#: front/wizard.php:916
+#: front/wizard.php:928
 msgid "Personnalisation graphique appliquée."
 msgstr ""
 
-#: front/wizard.php:919
+#: front/wizard.php:931
 #, php-format
 msgid "%d logo(s) d'entité appliqué(s)."
 msgstr ""
 
-#: front/wizard.php:924
+#: front/wizard.php:936
 #, php-format
 msgid ""
 "%d logo(s) trop volumineux pour être appliqué(s) : utilisez un fichier plus "
@@ -6626,29 +6762,29 @@ msgid ""
 "Configuration > Entités > onglet Général."
 msgstr ""
 
-#: front/wizard.php:929
+#: front/wizard.php:941
 #, php-format
 msgid "%d couleur(s) par client/site appliquée(s)."
 msgstr ""
 
-#: front/wizard.php:932
+#: front/wizard.php:944
 #, php-format
 msgid "%d modèle(s) de notification personnalisés."
 msgstr ""
 
-#: front/wizard.php:936
+#: front/wizard.php:948
 msgid "Palette GLPI personnalisée créée et définie par défaut."
 msgstr ""
 
-#: front/wizard.php:937
+#: front/wizard.php:949
 msgid "Palette GLPI native définie par défaut."
 msgstr ""
 
-#: front/wizard.php:940
+#: front/wizard.php:952
 msgid "Réglages généraux GLPI appliqués."
 msgstr ""
 
-#: front/wizard.php:945
+#: front/wizard.php:957
 #, php-format
 msgid ""
 "Double authentification imposée à %d profil : chaque membre la configurera à "
@@ -6659,13 +6795,13 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: front/wizard.php:954
+#: front/wizard.php:966
 msgid ""
 "Configuration SMTP appliquée. Testez l'envoi depuis Configuration > "
 "Notifications."
 msgstr ""
 
-#: front/wizard.php:958
+#: front/wizard.php:970
 #, php-format
 msgid ""
 "Réception par e-mail : %1$d collecteur(s) créé(s), %2$d mis à jour, %3$d "
@@ -6673,68 +6809,68 @@ msgid ""
 "depuis Configuration > Collecteurs."
 msgstr ""
 
-#: front/wizard.php:965
+#: front/wizard.php:977
 #, php-format
 msgid "Réception par e-mail : %d règle(s) créée(s) ou mise(s) à jour."
 msgstr ""
 
-#: front/wizard.php:969
+#: front/wizard.php:981
 #, php-format
 msgid "Réception par e-mail : introuvable(s) dans GLPI, donc ignoré(s) : %s."
 msgstr ""
 
-#: front/wizard.php:974
+#: front/wizard.php:986
 msgid "Tableau de bord ITIL créé (Tableaux de bord > Tableau de bord ITIL)."
 msgstr ""
 
-#: front/wizard.php:977
+#: front/wizard.php:989
 msgid "Modèles de tickets créés et assignés aux profils."
 msgstr ""
 
-#: front/wizard.php:980
-msgid "Champs masqués sur les formulaires de création en libre-service."
-msgstr ""
-
-#: front/wizard.php:983
-#, php-format
-msgid "%d règle(s) de droits LDAP créées."
-msgstr ""
-
-#: front/wizard.php:986
-#, php-format
-msgid "%d règle(s) de droits par fonction créées."
-msgstr ""
-
-#: front/wizard.php:989
-#, php-format
-msgid "%d catégories de tâches créées."
-msgstr ""
-
 #: front/wizard.php:992
-#, php-format
-msgid "%d gabarits de tâche créés."
+msgid "Champs masqués sur les formulaires de création en libre-service."
 msgstr ""
 
 #: front/wizard.php:995
 #, php-format
-msgid "%d gabarits de solution créés."
+msgid "%d règle(s) de droits LDAP créées."
 msgstr ""
 
 #: front/wizard.php:998
 #, php-format
-msgid "%d gabarits de suivis créés."
+msgid "%d règle(s) de droits par fonction créées."
 msgstr ""
 
 #: front/wizard.php:1001
 #, php-format
-msgid "%d gabarits de validation créés."
+msgid "%d catégories de tâches créées."
 msgstr ""
 
 #: front/wizard.php:1004
+#, php-format
+msgid "%d gabarits de tâche créés."
+msgstr ""
+
+#: front/wizard.php:1007
+#, php-format
+msgid "%d gabarits de solution créés."
+msgstr ""
+
+#: front/wizard.php:1010
+#, php-format
+msgid "%d gabarits de suivis créés."
+msgstr ""
+
+#: front/wizard.php:1013
+#, php-format
+msgid "%d gabarits de validation créés."
+msgstr ""
+
+#: front/wizard.php:1016
 msgid "Modèles de changement et de problème créés et assignés aux profils."
 msgstr ""
 
-#: front/wizard.php:1008
+#: front/wizard.php:1020
 #, php-format
 msgid ""
 "Gestion des changements prête (%d élément(s) créé(s) : groupe CAB, "
@@ -6742,197 +6878,202 @@ msgid ""
 "Administration > Groupes."
 msgstr ""
 
-#: front/wizard.php:1013
+#: front/wizard.php:1025
 #, php-format
 msgid "%d lieux créés."
 msgstr ""
 
-#: front/wizard.php:1016
+#: front/wizard.php:1028
 #, php-format
 msgid "%d fabricants créés."
 msgstr ""
 
-#: front/wizard.php:1019
+#: front/wizard.php:1031
 #, php-format
 msgid "%d règle(s) de dictionnaire fabricant créées."
 msgstr ""
 
-#: front/wizard.php:1022
+#: front/wizard.php:1034
 #, php-format
 msgid "%d règle(s) de dictionnaire des logiciels créées."
 msgstr ""
 
-#: front/wizard.php:1025
+#: front/wizard.php:1037
 #, php-format
 msgid ""
 "%d règle(s) de rattachement à l'entité (plage IP, tag) créées ou complétées."
 msgstr ""
 
-#: front/wizard.php:1028
+#: front/wizard.php:1040
 #, php-format
 msgid "%d règle(s) de catégorie de logiciels créées."
 msgstr ""
 
-#: front/wizard.php:1031
+#: front/wizard.php:1043
 #, php-format
 msgid "%d règle(s) de dictionnaire des systèmes d'exploitation créées."
 msgstr ""
 
-#: front/wizard.php:1034
+#: front/wizard.php:1046
 #, php-format
 msgid "%d règle(s) pour ignorer les imprimantes virtuelles créées."
 msgstr ""
 
-#: front/wizard.php:1037
+#: front/wizard.php:1049
 #, php-format
 msgid "%d règle(s) de dictionnaire des types d'ordinateur créées."
 msgstr ""
 
-#: front/wizard.php:1040
+#: front/wizard.php:1052
 #, php-format
 msgid "%d opérateurs téléphoniques créés."
 msgstr ""
 
-#: front/wizard.php:1043
+#: front/wizard.php:1055
 #, php-format
 msgid "%d types de matériel créés."
 msgstr ""
 
-#: front/wizard.php:1046
+#: front/wizard.php:1058
 #, php-format
 msgid "%d types de licence logicielle créés."
 msgstr ""
 
-#: front/wizard.php:1049
+#: front/wizard.php:1061
 #, php-format
 msgid "%d types de certificat créés."
 msgstr ""
 
-#: front/wizard.php:1052
+#: front/wizard.php:1064
 #, php-format
 msgid "%d modèles de tickets récurrents créés."
 msgstr ""
 
-#: front/wizard.php:1055
+#: front/wizard.php:1067
 #, php-format
 msgid "%d catégories de base de connaissances créées."
 msgstr ""
 
-#: front/wizard.php:1058
+#: front/wizard.php:1070
 #, php-format
 msgid "%d articles de FAQ créés."
 msgstr ""
 
-#: front/wizard.php:1061
+#: front/wizard.php:1073
 #, php-format
 msgid "%d rubriques de documents/criticités créées."
 msgstr ""
 
-#: front/wizard.php:1064
+#: front/wizard.php:1076
 #, php-format
 msgid "%d catégories/gabarits d'évènements de planning créés."
 msgstr ""
 
-#: front/wizard.php:1067
+#: front/wizard.php:1079
 #, php-format
 msgid "%d types de projet/tâche de projet/statuts de projet créés."
 msgstr ""
 
-#: front/wizard.php:1070
+#: front/wizard.php:1082
 #, php-format
 msgid "%d gabarits de tâches de projets créés."
 msgstr ""
 
-#: front/wizard.php:1073
+#: front/wizard.php:1085
 #, php-format
 msgid "%d modèle(s) de projet créés, structure de tâches incluse."
 msgstr ""
 
-#: front/wizard.php:1076
+#: front/wizard.php:1088
 #, php-format
 msgid "%d source(s) de demande traduites."
 msgstr ""
 
-#: front/wizard.php:1079
+#: front/wizard.php:1091
 #, php-format
 msgid "%d fiche(s) d'entité complétées avec leur adresse."
 msgstr ""
 
-#: front/wizard.php:1082
+#: front/wizard.php:1094
 #, php-format
 msgid "%d jour(s) férié(s) créés et rattachés au(x) calendrier(s) concerné(s)."
 msgstr ""
 
-#: front/wizard.php:1085
+#: front/wizard.php:1097
 #, php-format
 msgid "%d déclencheur(s) assetsign relié(s) aux statuts d'éléments."
 msgstr ""
 
-#: front/wizard.php:1088
+#: front/wizard.php:1100
 msgid "Enquête de satisfaction créée (plugin More satisfaction)."
 msgstr ""
 
-#: front/wizard.php:1091
+#: front/wizard.php:1103
 msgid "Groupe \"VIP\" créé et activé (plugin VIP)."
 msgstr ""
 
-#: front/wizard.php:1094
+#: front/wizard.php:1106
 msgid "Groupe \"RSSI\" créé et déclaré dans GRC Manager."
 msgstr ""
 
-#: front/wizard.php:1098
+#: front/wizard.php:1110
 #, php-format
 msgid "%d réglage(s) d'assetsign renseigné(s) (entreprise, lien de la charte)."
 msgstr ""
 
-#: front/wizard.php:1104
+#: front/wizard.php:1116
 #, php-format
 msgid ""
 "%d revue(s) périodique(s) activée(s) dans GRC Manager (tickets récurrents)."
 msgstr ""
 
-#: front/wizard.php:1110
+#: front/wizard.php:1122
 #, php-format
 msgid "%d risque(s) type(s) ajouté(s) au registre de GRC Manager, à évaluer."
 msgstr ""
 
-#: front/wizard.php:1115
+#: front/wizard.php:1127
 #, php-format
 msgid "%d tag(s) créé(s) (plugin Tag)."
 msgstr ""
 
-#: front/wizard.php:1118
+#: front/wizard.php:1130
 msgid "Règle de validation automatique (supérieur hiérarchique) créée."
 msgstr ""
 
-#: front/wizard.php:1121
+#: front/wizard.php:1142
 #, php-format
 msgid "%d catégories d'utilisateur créées."
 msgstr ""
 
-#: front/wizard.php:1124
+#: front/wizard.php:1145
 #, php-format
 msgid "%d règle(s) d'unicité de numéro de série créées."
 msgstr ""
 
-#: front/wizard.php:1127
+#: front/wizard.php:1148
 #, php-format
 msgid "%d flux RSS ajouté(s)."
 msgstr ""
 
-#: front/wizard.php:1131
+#: front/wizard.php:1152
 #, php-format
 msgid ""
 "%d modèle(s) de webhook prêt(s), désactivé(s) : renseignez leur adresse dans "
 "Configuration > Webhooks avant de les activer."
 msgstr ""
 
-#: front/wizard.php:1136
+#: front/wizard.php:1157
 msgid "Clé d'enregistrement GLPI Network enregistrée."
 msgstr ""
 
-#: front/wizard.php:1143
+#: front/wizard.php:1164
 msgid "Assistant de configuration"
+msgstr ""
+
+#: front/wizard.php:1134
+#, php-format
+msgid "Référentiels : %1$d créé(s), %2$d complété(s), %3$d déjà à jour."
 msgstr ""
 
 #: hook.php:40
@@ -7691,6 +7832,7 @@ msgid ""
 "son poste."
 msgstr ""
 
+#: templates/referentials/_blueprint.html.twig
 #: src/Audit/Checks/BlueprintDriftCheck.php:40
 msgid "Blueprint"
 msgstr ""
@@ -8553,7 +8695,7 @@ msgid "%1$s (dernière connexion le %2$s)"
 msgstr ""
 
 #: src/Audit/Checks/PrivilegedAccountsWithout2faCheck.php:44
-#: src/Blueprint/FieldGroupLabel.php:66
+#: src/Blueprint/FieldGroupLabel.php:68
 msgid "Double authentification"
 msgstr ""
 
@@ -8918,7 +9060,7 @@ msgstr ""
 msgid "Classer"
 msgstr ""
 
-#: src/Audit/Checks/UnusedConfigurationCheck.php:36 src/Config.php:118
+#: src/Audit/Checks/UnusedConfigurationCheck.php:36 src/Config.php:119
 msgid "Configuration"
 msgstr ""
 
@@ -10656,15 +10798,15 @@ msgstr ""
 msgid "Type de demande"
 msgstr ""
 
-#: src/Config.php:124
+#: src/Config.php:125
 msgid "Mono-entité : une seule structure, pas de sous-entités"
 msgstr ""
 
-#: src/Config.php:125
+#: src/Config.php:126
 msgid "Multi-entité : plusieurs sites ou services d'une même entreprise"
 msgstr ""
 
-#: src/Config.php:126
+#: src/Config.php:127
 msgid "Multi-entité : infogérance de plusieurs entreprises clientes (MSP)"
 msgstr ""
 
@@ -12686,10 +12828,6 @@ msgstr ""
 msgid "Tickets importés de Jira (correspondance des clés)"
 msgstr ""
 
-#: src/Install/BackupPage.php:146
-msgid "Profils d'import CSV"
-msgstr ""
-
 #: src/Install/BackupPage.php:147
 msgid "Dates de fin de support téléchargées"
 msgstr ""
@@ -12704,6 +12842,10 @@ msgstr ""
 
 #: src/Install/BackupPage.php:150
 msgid "Essais de connexion notés"
+msgstr ""
+
+#: src/Install/BackupPage.php:146
+msgid "Correspondances d'import CSV"
 msgstr ""
 
 #: src/InstanceEnvironment.php:83
@@ -12989,75 +13131,127 @@ msgstr ""
 msgid "Salle"
 msgstr ""
 
+#: src/Referential/DataInjectionModels.php:273
 #: src/Referential/ReferentialImporter.php:112
 msgid "Courriel"
 msgstr ""
 
+#: src/Referential/DataInjectionModels.php:297
 #: src/Referential/ReferentialImporter.php:114
 msgid "Numéro d'enregistrement (SIRET)"
 msgstr ""
 
-#: src/Referential/ReferentialImporter.php:221
-msgid "modification refusée par GLPI (droits ou valeur invalide)."
+#: src/Referential/DataInjectionModels.php:137
+msgid ""
+"Préparé par Configuration GLPI Auto. Téléchargez le fichier d'exemple du "
+"modèle, remplissez-le, puis lancez l'import dans Outils > Data Injection."
+msgstr ""
+
+#: src/Referential/DataInjectionModels.php:280
+msgid "Prénom"
+msgstr ""
+
+#: src/Referential/DataInjectionModels.php:282
+msgid "Téléphone mobile"
+msgstr ""
+
+#: src/Referential/DataInjectionModels.php:289
+msgid "Type de fournisseur"
+msgstr ""
+
+#: src/Referential/DataInjectionModels.php:304
+msgid "Numéro de série"
+msgstr ""
+
+#: src/Referential/DataInjectionModels.php:305
+msgid "Numéro d'inventaire"
+msgstr ""
+
+#: src/Referential/DataInjectionModels.php:307
+msgid "Fabricant"
+msgstr ""
+
+#: src/Referential/DataInjectionModels.php:310
+msgid "Lieu"
+msgstr ""
+
+#: src/Referential/DataInjectionModels.php:311
+msgid "Utilisateur"
 msgstr ""
 
 #: src/Referential/ReferentialImporter.php:234
+msgid "modification refusée par GLPI (droits ou valeur invalide)."
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:247
 #, php-format
 msgid "parent « %s » introuvable."
 msgstr ""
 
-#: src/Referential/ReferentialImporter.php:246
+#: src/Referential/ReferentialImporter.php:259
 msgid "vous n'avez pas le droit de créer cet objet dans cette entité."
 msgstr ""
 
 #: src/AssetImport/AssetImporter.php:254
-#: src/Referential/ReferentialImporter.php:250
+#: src/Referential/ReferentialImporter.php:263
 #: src/RuleImport/RuleImporter.php:225
 msgid "création refusée par GLPI."
 msgstr ""
 
-#: src/Referential/ReferentialImporter.php:332
+#: src/Referential/ReferentialImporter.php:345
 msgid "Nom manquant."
 msgstr ""
 
-#: src/Referential/ReferentialImporter.php:333
+#: src/Referential/ReferentialImporter.php:346
 msgid ""
 "Le nom ne peut pas contenir « > » : indiquez le niveau supérieur dans la "
 "colonne « parent »."
 msgstr ""
 
 #: src/AssetImport/AssetImportLabels.php:136
-#: src/Referential/ReferentialImporter.php:334
+#: src/Referential/ReferentialImporter.php:347
 #: src/RuleImport/RuleImportLabels.php:213
 #, php-format
 msgid "Valeur trop longue (255 caractères au plus) : %s."
 msgstr ""
 
-#: src/Referential/ReferentialImporter.php:335
+#: src/Referential/ReferentialImporter.php:348
 #, php-format
 msgid "%s illisible : nombre décimal attendu, par exemple 48.8566."
 msgstr ""
 
-#: src/Referential/ReferentialImporter.php:336
+#: src/Referential/ReferentialImporter.php:349
 msgid "Adresse de courriel invalide."
 msgstr ""
 
 #: src/AssetImport/AssetImportLabels.php:140
-#: src/Referential/ReferentialImporter.php:337
+#: src/Referential/ReferentialImporter.php:352
 #: src/RuleImport/RuleImportLabels.php:214
 #, php-format
 msgid "Doublon de la ligne %s du tableau."
 msgstr ""
 
-#: src/Referential/ReferentialImporter.php:338
+#: src/Referential/ReferentialImporter.php:353
 #, php-format
 msgid ""
 "Parent « %s » introuvable : ajoutez-le dans le tableau ou créez-le d'abord."
 msgstr ""
 
-#: src/Referential/ReferentialImporter.php:339
+#: src/Referential/ReferentialImporter.php:354
 #, php-format
 msgid "Le parent dépend de la ligne %s, qui est en erreur."
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:350
+msgid ""
+"Plus de valeurs que de titres : une valeur contient sans doute le "
+"séparateur. Mettez-la entre guillemets."
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:351
+msgid ""
+"Un guillemet ouvert n'est pas refermé : cette ligne et les suivantes sont "
+"lues comme une seule. Corrigez le fichier."
 msgstr ""
 
 #: src/RemoteWorkFormBuilder.php:111
@@ -13431,7 +13625,7 @@ msgstr ""
 msgid "groupe à créer"
 msgstr ""
 
-#: templates/rule_import_undo.html.twig front/history_restore.php:80
+#: templates/rule_import_undo.html.twig front/history_restore.php:82
 msgid "Import de règles"
 msgstr ""
 
@@ -13490,7 +13684,7 @@ msgstr ""
 msgid "Retour à l'historique"
 msgstr ""
 
-#: templates/asset_import_undo.html.twig front/history_restore.php:108
+#: templates/asset_import_undo.html.twig front/history_restore.php:110
 msgid "Import de matériels"
 msgstr ""
 
@@ -13580,7 +13774,7 @@ msgstr ""
 msgid "Ce fichier n'est pas une correspondance enregistrée par cette page."
 msgstr ""
 
-#: templates/asset_import.html.twig
+#: templates/referentials.html.twig templates/asset_import.html.twig
 msgid ""
 "Rien n'a été créé : vos choix ou des données de GLPI ont changé depuis "
 "l'aperçu. Vérifiez le nouvel aperçu ci-dessous, puis confirmez."
@@ -13602,7 +13796,7 @@ msgstr ""
 msgid "Où sont créés les matériels et les intitulés manquants."
 msgstr ""
 
-#: templates/asset_import.html.twig
+#: templates/referentials.html.twig templates/asset_import.html.twig
 msgid "Correspondance enregistrée (facultatif)"
 msgstr ""
 
@@ -13661,11 +13855,11 @@ msgstr ""
 msgid "Aucun : refuser la ligne"
 msgstr ""
 
-#: templates/asset_import.html.twig
+#: templates/referentials/_mapping.html.twig templates/asset_import.html.twig
 msgid "Correspondance des colonnes"
 msgstr ""
 
-#: templates/asset_import.html.twig
+#: templates/referentials/_mapping.html.twig templates/asset_import.html.twig
 msgid "Non importé"
 msgstr ""
 
@@ -13675,7 +13869,7 @@ msgid ""
 "colonnes ci-dessus puis mettez l'aperçu à jour."
 msgstr ""
 
-#: templates/asset_import.html.twig
+#: templates/referentials.html.twig templates/asset_import.html.twig
 #, php-format
 msgid "Colonnes non importées : %s"
 msgstr ""
@@ -13685,7 +13879,7 @@ msgstr ""
 msgid "À créer, %1$s : %2$s"
 msgstr ""
 
-#: templates/asset_import.html.twig
+#: templates/referentials.html.twig templates/asset_import.html.twig
 msgid "Mettre à jour l'aperçu"
 msgstr ""
 
@@ -13736,14 +13930,14 @@ msgstr ""
 msgid "mois/jour/année (12/31/2025)"
 msgstr ""
 
-#: front/history_restore.php:71
+#: front/history_restore.php:73
 #, php-format
 msgid ""
 "%1$d règle(s) supprimée(s), %2$d modifiée(s) depuis l'import et gardée(s), "
 "%3$d déjà absente(s), %4$d refusée(s) par GLPI."
 msgstr ""
 
-#: front/history_restore.php:103
+#: front/history_restore.php:105
 #, php-format
 msgid ""
 "%1$d matériel(s) supprimé(s), %2$d modifié(s) ou utilisé(s) depuis l'import "
@@ -14409,8 +14603,22 @@ msgstr ""
 msgid "%d élément(s) masqué(s). Cette page permet de les rétablir."
 msgstr ""
 
-#: templates/hidden_items.html.twig front/history_restore.php:135
+#: front/audit.php:118
+#, php-format
+msgid ""
+"%d élément(s) non masqué(s) : utilisé(s) ou modifié(s) entre-temps, ou "
+"refusé(s) par GLPI."
+msgstr ""
+
+#: templates/hidden_items.html.twig front/history_restore.php:137
 msgid "Éléments masqués"
+msgstr ""
+
+#: front/history_restore.php:132
+#, php-format
+msgid ""
+"%1$d élément(s) rétabli(s), %2$d déjà proposé(s) de nouveau, %3$d "
+"supprimé(s) depuis, %4$d refusé(s) par GLPI."
 msgstr ""
 
 #: src/Audit/Unused/HiddenConfiguration.php:110
@@ -14429,6 +14637,17 @@ msgstr ""
 
 #: src/Audit/Unused/UnusedConfiguration.php:672
 msgid "Identifiant"
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:437
+msgid ""
+"Ouvrez la liste, puis chaque fiche, avant de décider. L'audit ne change rien "
+"de lui-même et ne supprime jamais un élément."
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:508
+msgid ""
+"GLPI ne permet pas de masquer ce type d'élément : décidez depuis sa fiche."
 msgstr ""
 
 #: templates/audit/_unused.html.twig
@@ -14468,6 +14687,37 @@ msgstr ""
 msgid "Tout cocher"
 msgstr ""
 
+#: templates/audit/_unused.html.twig
+#, php-format
+msgid ""
+"Ce qui alourdit les listes sans plus servir. L'audit regarde les tickets, "
+"changements et problèmes créés depuis le %s, ainsi que les règles, modèles, "
+"formulaires, entités et plugins. Les éléments créés après cette date ne sont "
+"pas signalés. L'audit ne change rien de lui-même et ne supprime jamais un "
+"élément."
+msgstr ""
+
+#: templates/audit/_unused.html.twig
+#, php-format
+msgid ""
+"Et %d autre(s) : la liste montre les premiers, l'export CSV les contient "
+"tous."
+msgstr ""
+
+#: templates/audit/_unused.html.twig
+msgid ""
+"Masquer les éléments cochés ? Ils ne seront plus proposés dans les listes de "
+"choix. Rien n'est supprimé : vous pourrez les rétablir depuis l'historique "
+"du plugin."
+msgstr ""
+
+#: templates/audit/_unused.html.twig
+msgid ""
+"Masquer un élément le retire des listes de choix de GLPI ; sa fiche et les "
+"anciens tickets ne changent pas. Seul un élément « Inutilisé » peut être "
+"coché."
+msgstr ""
+
 #: templates/hidden_items.html.twig
 msgid "Aucun élément."
 msgstr ""
@@ -14500,6 +14750,154 @@ msgstr ""
 #: templates/hidden_items.html.twig
 #, php-format
 msgid "Élément n° %d"
+msgstr ""
+
+#: templates/hidden_items.html.twig
+msgid ""
+"GLPI demande de confirmer votre mot de passe avant de montrer certains "
+"éléments."
+msgstr ""
+
+#: templates/hidden_items.html.twig
+msgid ""
+"Revoir les catégories ou les groupes masqués depuis l'audit et, si besoin, "
+"les rétablir."
+msgstr ""
+
+#: templates/hidden_items.html.twig
+msgid ""
+"Rétablir rend à chaque élément encore masqué les réglages qu'il avait avant. "
+"Un élément déjà proposé de nouveau, même en partie, n'est pas touché."
+msgstr ""
+
+#: templates/referentials/_blueprint.html.twig
+#, php-format
+msgid "Compléter « %s »"
+msgstr ""
+
+#: templates/referentials/_blueprint.html.twig
+msgid ""
+"Garde les lignes présentes dans GLPI, avec les valeurs du tableau, pour les "
+"recréer sur une autre instance au déploiement du Blueprint. Un nouveau "
+"Blueprint reprend aussi la configuration actuelle. Le fichier exporté "
+"contiendra ces données : vérifiez-les avant de le partager."
+msgstr ""
+
+#: templates/referentials/_blueprint.html.twig
+msgid "Garder dans le Blueprint"
+msgstr ""
+
+#: templates/referentials/_blueprint.html.twig
+msgid "Nom du nouveau Blueprint"
+msgstr ""
+
+#: templates/referentials/_blueprint.html.twig
+msgid "Nouveau Blueprint"
+msgstr ""
+
+#: templates/referentials/_blueprint.html.twig
+msgid "Reprendre dans un Blueprint"
+msgstr ""
+
+#: templates/referentials/_datainjection.html.twig
+#, php-format
+msgid ""
+"Ces objets s'importent avec le plugin gratuit Data Injection, absent de "
+"cette instance. Installez-le depuis Configuration > Plugins (version %s ou "
+"plus récente pour votre GLPI) : ses modèles se prépareront ici."
+msgstr ""
+
+#: templates/referentials/_datainjection.html.twig
+msgid "Colonnes du fichier"
+msgstr ""
+
+#: templates/referentials/_datainjection.html.twig
+#, php-format
+msgid ""
+"Data Injection %1$s est installé mais pas actif. Activez-le dans "
+"Configuration > Plugins ; si GLPI refuse, installez la version %2$s ou plus "
+"récente, compatible avec votre GLPI."
+msgstr ""
+
+#: templates/referentials/_datainjection.html.twig
+#, php-format
+msgid ""
+"Data Injection %1$s n'est pas reconnu : aucun modèle n'est préparé. "
+"Installez la version %2$s ou plus récente, compatible avec votre GLPI."
+msgstr ""
+
+#: templates/referentials/_datainjection.html.twig
+msgid ""
+"Data Injection est actif, mais votre profil ne permet pas d'y créer un "
+"modèle, ou de créer ces objets."
+msgstr ""
+
+#: templates/referentials/_datainjection.html.twig
+msgid "Fichier à remplir"
+msgstr ""
+
+#: templates/referentials/_datainjection.html.twig
+msgid "Fournisseurs, contacts et matériel : plugin Data Injection"
+msgstr ""
+
+#: templates/referentials/_datainjection.html.twig
+msgid ""
+"Les nouveaux modèles créent aussi les intitulés manquants (type, fabricant, "
+"lieu...)"
+msgstr ""
+
+#: templates/referentials/_datainjection.html.twig
+msgid "Liaison (évite les doublons)"
+msgstr ""
+
+#: templates/referentials/_datainjection.html.twig
+msgid "Ouvrir le modèle"
+msgstr ""
+
+#: templates/referentials/_datainjection.html.twig
+msgid "Préparer le modèle"
+msgstr ""
+
+#: templates/referentials/_datainjection.html.twig
+msgid ""
+"Préparez ici un modèle d'import prêt à l'emploi, puis utilisez-le dans "
+"Outils > Data Injection. Le modèle est privé et n'autorise que la création : "
+"rien d'existant n'est modifié. Une ligne dont une colonne de liaison est "
+"vide est refusée. Data Injection ne relie pas les contacts à leur "
+"fournisseur : ce lien se fait ensuite, dans la fiche du fournisseur."
+msgstr ""
+
+#: templates/referentials/_mapping.html.twig
+#, php-format
+msgid "(colonne %d)"
+msgstr ""
+
+#: templates/referentials/_mapping.html.twig
+msgid "Enregistrer la correspondance"
+msgstr ""
+
+#: templates/referentials/_mapping.html.twig
+msgid "Garder ces choix pour le prochain fichier"
+msgstr ""
+
+#: templates/referentials/_mapping.html.twig
+msgid "Nom, par exemple : export du siège"
+msgstr ""
+
+#: templates/referentials/_mapping.html.twig
+msgid ""
+"Pour chaque champ de GLPI, choisissez la colonne du fichier, puis mettez "
+"l'aperçu à jour."
+msgstr ""
+
+#: templates/referentials/_mapping.html.twig
+msgid ""
+"Un nom déjà utilisé pour ce type est remplacé. Les colonnes sont retrouvées "
+"par leur titre, dans n'importe quel ordre."
+msgstr ""
+
+#: src/Referential/DataInjectionModels.php:308
+msgid "Modèle de matériel"
 msgstr ""
 
 #: templates/itop_import.html.twig
@@ -14731,69 +15129,6 @@ msgid ""
 "importée(s) (par exemple : %2$s). Vérifiez la colonne du numéro de ticket."
 msgstr ""
 
-#: templates/audit/_unused.html.twig
-#, php-format
-msgid ""
-"Ce qui alourdit les listes sans plus servir. L'audit regarde les tickets, "
-"changements et problèmes créés depuis le %s, ainsi que les règles, modèles, "
-"formulaires, entités et plugins. Les éléments créés après cette date ne sont "
-"pas signalés. L'audit ne change rien de lui-même et ne supprime jamais un "
-"élément."
-msgstr ""
-
-#: templates/audit/_unused.html.twig
-msgid ""
-"Masquer un élément le retire des listes de choix de GLPI ; sa fiche et les "
-"anciens tickets ne changent pas. Seul un élément « Inutilisé » peut être "
-"coché."
-msgstr ""
-
-#: templates/audit/_unused.html.twig
-msgid ""
-"Masquer les éléments cochés ? Ils ne seront plus proposés dans les listes de "
-"choix. Rien n'est supprimé : vous pourrez les rétablir depuis l'historique "
-"du plugin."
-msgstr ""
-
-#: templates/audit/_unused.html.twig
-#, php-format
-msgid ""
-"Et %d autre(s) : la liste montre les premiers, l'export CSV les contient "
-"tous."
-msgstr ""
-
-#: templates/hidden_items.html.twig
-msgid ""
-"Revoir les catégories ou les groupes masqués depuis l'audit et, si besoin, "
-"les rétablir."
-msgstr ""
-
-#: templates/hidden_items.html.twig
-msgid ""
-"Rétablir rend à chaque élément encore masqué les réglages qu'il avait avant. "
-"Un élément déjà proposé de nouveau, même en partie, n'est pas touché."
-msgstr ""
-
-#: templates/hidden_items.html.twig
-msgid ""
-"GLPI demande de confirmer votre mot de passe avant de montrer certains "
-"éléments."
-msgstr ""
-
-#: front/audit.php:118
-#, php-format
-msgid ""
-"%d élément(s) non masqué(s) : utilisé(s) ou modifié(s) entre-temps, ou "
-"refusé(s) par GLPI."
-msgstr ""
-
-#: front/history_restore.php:130
-#, php-format
-msgid ""
-"%1$d élément(s) rétabli(s), %2$d déjà proposé(s) de nouveau, %3$d "
-"supprimé(s) depuis, %4$d refusé(s) par GLPI."
-msgstr ""
-
 #: front/itopimport.php:41
 msgid ""
 "iTop refuse l'accès : vérifiez l'identifiant et le mot de passe (ou le "
@@ -14911,17 +15246,6 @@ msgstr ""
 #: front/itopimport.php:132
 #, php-format
 msgid "Logiciels refusés par GLPI : %s"
-msgstr ""
-
-#: src/Audit/Unused/UnusedConfiguration.php:437
-msgid ""
-"Ouvrez la liste, puis chaque fiche, avant de décider. L'audit ne change rien "
-"de lui-même et ne supprime jamais un élément."
-msgstr ""
-
-#: src/Audit/Unused/UnusedConfiguration.php:508
-msgid ""
-"GLPI ne permet pas de masquer ce type d'élément : décidez depuis sa fiche."
 msgstr ""
 
 #: src/Itop/ItopAssets.php:142
