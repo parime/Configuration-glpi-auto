@@ -287,6 +287,16 @@ destinataire ni message n'est lu. Une action indispensable désactivée peut êt
 confirmation. La liste des actions indispensables, les seuils et les exceptions justifiées se règlent
 dans l'onglet « Audit » des réglages du plugin.
 
+**Base de données** : la page d'audit regarde aussi la base de GLPI, sans rien y changer. Elle dit si le
+serveur MariaDB ou MySQL est accepté par GLPI et encore maintenu, si des migrations de GLPI restent à
+faire après une mise à jour (la commande exacte est affichée : sauvegardez la base, puis faites-la lancer
+sur le serveur), et si des tables n'ont pas de clé primaire ou approchent de leur limite. Elle vérifie
+ensuite les journaux : une durée de purge trop courte efface des traces utiles à une enquête, une purge
+arrêtée fait grossir la base. Les plus grosses tables et l'évolution de la taille entre deux audits sont
+affichées. Si le compte SQL de GLPI n'a pas le droit de lire une information, l'audit indique « Non
+vérifiable ». Les durées conseillées (12 mois au moins pour les traces de sécurité), les seuils et les
+exceptions justifiées se règlent dans l'onglet « Audit » des réglages du plugin.
+
 ![Étape 14 : Réglages généraux GLPI](screenshots/14-reglages-generaux.png)
 
 ### Étape 15 : Général & Outils
@@ -688,6 +698,16 @@ are disabled, never run, late or run in "GLPI" mode (so only when someone browse
 The queue is only counted and dated: no recipient or message is read. A disabled essential action can be
 re-enabled after confirmation. The list of essential actions, the thresholds and the justified exceptions
 are set in the "Audit" tab of the plugin settings.
+
+**Database**: the audit page also looks at the GLPI database, without changing anything in it. It tells
+whether the MariaDB or MySQL server is accepted by GLPI and still maintained, whether GLPI migrations
+remain to be done after an update (the exact command is shown: back up the database, then have it run on
+the server), and whether tables have no primary key or are close to their limit. It then checks the logs:
+a purge duration that is too short deletes records needed for an investigation, a stopped purge makes the
+database grow. The largest tables and the change in size between two audits are shown. If GLPI's SQL
+account is not allowed to read something, the audit says "Cannot be verified". The recommended durations
+(at least 12 months for security records), the thresholds and the justified exceptions are set in the
+"Audit" tab of the plugin settings.
 
 ![Étape 14 : Réglages généraux GLPI](screenshots/14-reglages-generaux.png)
 

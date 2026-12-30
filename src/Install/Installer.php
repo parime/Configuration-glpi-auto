@@ -254,6 +254,12 @@ final class Installer
                 `audit_queue_max_pending` int NOT NULL DEFAULT 100,
                 `audit_queue_max_age` int NOT NULL DEFAULT 2,
                 `audit_health_exceptions` text,
+                `audit_db_autoincrement` int NOT NULL DEFAULT 80,
+                `audit_db_big_table` int NOT NULL DEFAULT 1024,
+                `audit_retention_min` int NOT NULL DEFAULT 12,
+                `audit_retention_min_other` int NOT NULL DEFAULT 1,
+                `audit_retention_max` int NOT NULL DEFAULT 60,
+                `audit_database_exceptions` text,
                 `instance_environment` varchar(255) NOT NULL DEFAULT 'production',
                 `instance_environment_label` varchar(255) NOT NULL DEFAULT '',
                 `instance_banner_text` text,
@@ -481,6 +487,14 @@ final class Installer
             $migration->addField(self::CONFIGS_TABLE, 'audit_queue_max_pending', 'integer', ['value' => 100]);
             $migration->addField(self::CONFIGS_TABLE, 'audit_queue_max_age', 'integer', ['value' => 2]);
             $migration->addField(self::CONFIGS_TABLE, 'audit_health_exceptions', 'text');
+            // #607 et #613 : seuils de la base (%, Mio), durées conseillées des journaux (mois),
+            // 0 = contrôle désactivé ; exceptions justifiées en JSON.
+            $migration->addField(self::CONFIGS_TABLE, 'audit_db_autoincrement', 'integer', ['value' => 80]);
+            $migration->addField(self::CONFIGS_TABLE, 'audit_db_big_table', 'integer', ['value' => 1024]);
+            $migration->addField(self::CONFIGS_TABLE, 'audit_retention_min', 'integer', ['value' => 12]);
+            $migration->addField(self::CONFIGS_TABLE, 'audit_retention_min_other', 'integer', ['value' => 1]);
+            $migration->addField(self::CONFIGS_TABLE, 'audit_retention_max', 'integer', ['value' => 60]);
+            $migration->addField(self::CONFIGS_TABLE, 'audit_database_exceptions', 'text');
             // #581 : environnement de l'instance ; production par défaut, donc aucun bandeau sur
             // une instance mise à jour tant que l'administrateur ne choisit pas un autre environnement.
             $migration->addField(self::CONFIGS_TABLE, 'instance_environment', 'string', ['value' => 'production']);
@@ -906,6 +920,7 @@ final class Installer
                 `source` varchar(20) NOT NULL DEFAULT 'page',
                 `score` tinyint unsigned DEFAULT NULL,
                 `statuses` text,
+                `database_size` bigint unsigned DEFAULT NULL,
                 PRIMARY KEY (`id`),
                 KEY `date_creation` (`date_creation`),
                 KEY `users_id` (`users_id`)
@@ -916,6 +931,9 @@ final class Installer
 
                 return false;
             }
+        } else {
+            // #613 : taille de la base à chaque audit, pour en montrer l'évolution.
+            $migration->addField(\GlpiPlugin\Configurationglpiauto\Audit\AuditHistory::TABLE, 'database_size', 'bigint unsigned DEFAULT NULL');
         }
 
         Profile::install($migration);

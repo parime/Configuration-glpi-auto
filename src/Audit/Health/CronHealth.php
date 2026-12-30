@@ -39,7 +39,7 @@ use Session;
 final class CronHealth
 {
     /** @return list<Task> */
-    private static function tasks(): array
+    public static function tasks(): array
     {
         global $DB;
 
@@ -80,6 +80,7 @@ final class CronHealth
                 'next_run'  => $time($row['next_run'] ?? null),
                 'created'   => $time($row['date_creation']),
                 'failures'  => $failures[$id] ?? 0,
+                'param'     => (int) $row['param'],
             ];
         }
 
@@ -139,7 +140,7 @@ final class CronHealth
      * @param list<Task> $tasks
      * @return array{text: string, links: array<string, string>}
      */
-    private static function named(array $tasks, bool $withLastRun = false): array
+    public static function named(array $tasks, bool $withLastRun = false): array
     {
         $links = [];
         $texts = [];

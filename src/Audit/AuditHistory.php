@@ -17,13 +17,15 @@
 
 namespace GlpiPlugin\Configurationglpiauto\Audit;
 
+use GlpiPlugin\Configurationglpiauto\Audit\Database\DatabaseRetention;
 use Html;
 use Session;
 
 /**
  * Issue #466 : historique des audits (une photo par jour : note et statut de chaque contrôle),
  * pour comparer deux audits. Écrit à l'affichage de la page d'audit et par le rapport périodique ;
- * ne contient que des statuts, aucun constat détaillé ni valeur de configuration.
+ * ne contient que des statuts et la taille de la base (#613), aucun constat détaillé ni valeur de
+ * configuration.
  */
 final class AuditHistory
 {
@@ -37,7 +39,7 @@ final class AuditHistory
      *
      * @param array<string, string> $statuses
      */
-    public static function record(?int $score, array $statuses, string $source): int
+    public static function record(?int $score, array $statuses, string $source, ?int $databaseSize = null): int
     {
         global $DB;
 
@@ -52,6 +54,7 @@ final class AuditHistory
             'source'        => $source,
             'score'         => $score,
             'statuses'      => (string) json_encode($statuses),
+            'database_size' => $databaseSize,
         ];
 
         $todayId = 0;
@@ -92,7 +95,7 @@ final class AuditHistory
     /**
      * Photos les plus récentes d'abord.
      *
-     * @return list<array{id: int, date: string, date_label: string, score: ?int, level: string, source: string, statuses: array<string, string>}>
+     * @return list<array{id: int, date: string, date_label: string, score: ?int, level: string, source: string, statuses: array<string, string>, database_size: ?int}>
      */
     public static function list(int $limit = 30): array
     {
@@ -114,6 +117,7 @@ final class AuditHistory
                 'level'      => HardeningScore::level($score),
                 'source'     => (string) $row['source'],
                 'statuses'   => is_array($statuses) ? array_map('strval', $statuses) : [],
+                'database_size' => $row['database_size'] === null ? null : (int) $row['database_size'],
             ];
         }
 
@@ -121,10 +125,30 @@ final class AuditHistory
     }
 
     /**
+     * Taille de la base au dernier audit d'un jour précédent (#613) ; null s'il n'y en a pas.
+     *
+     * @return array{date: string, size: int}|null
+     */
+    public static function previousSize(): ?array
+    {
+        global $DB;
+
+        $row = $DB->request([
+            'SELECT' => ['date_creation', 'database_size'],
+            'FROM'   => self::TABLE,
+            'WHERE'  => ['date_creation' => ['<', date('Y-m-d 00:00:00')], 'NOT' => ['database_size' => null]],
+            'ORDER'  => ['date_creation DESC', 'id DESC'],
+            'LIMIT'  => 1,
+        ])->current();
+
+        return $row === null ? null : ['date' => (string) $row['date_creation'], 'size' => (int) $row['database_size']];
+    }
+
+    /**
      * Comparaison de deux photos de la liste (l'ancienne puis la récente, quel que soit l'ordre
      * choisi). Null si l'une d'elles est absente.
      *
-     * @param list<array{id: int, date: string, date_label: string, score: ?int, level: string, source: string, statuses: array<string, string>}> $runs
+     * @param list<array{id: int, date: string, date_label: string, score: ?int, level: string, source: string, statuses: array<string, string>, database_size: ?int}> $runs
      * @return array<string, mixed>|null
      */
     public static function comparison(array $runs, int $fromId, int $toId): ?array
@@ -151,6 +175,8 @@ final class AuditHistory
             'after'  => $after,
             'delta'  => $before['score'] !== null && $after['score'] !== null ? $after['score'] - $before['score'] : null,
             'groups' => $labels,
+            // Issue #613 : évolution de la taille de la base entre les deux audits.
+            'database_trend' => DatabaseRetention::trendText($before['database_size'], $after['database_size']),
         ];
     }
 }

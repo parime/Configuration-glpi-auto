@@ -23,6 +23,7 @@ use GlpiPlugin\Configurationglpiauto\Audit\Api\ApiAccess;
 use GlpiPlugin\Configurationglpiauto\Audit\Api\ApiAccessRules;
 use GlpiPlugin\Configurationglpiauto\Audit\AuditReportCron;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\EndOfLifeCheck;
+use GlpiPlugin\Configurationglpiauto\Audit\Database\DatabaseReport;
 use GlpiPlugin\Configurationglpiauto\Audit\EndOfLife\EndOfLifeCache;
 use GlpiPlugin\Configurationglpiauto\Audit\EndOfLife\EndOfLifeMapping;
 use GlpiPlugin\Configurationglpiauto\Audit\Exposure\ExposureRules;
@@ -105,7 +106,7 @@ final class ConfigSettings
     {
         return isset($post['save_park']) || isset($post['save_report'])
             || isset($post['save_eol']) || isset($post['suggest_eol']) || isset($post['import_eol'])
-            || isset($post['save_drift']) || isset($post['save_exposure']) || isset($post['save_api_access']) || isset($post['save_health']) || isset($post['save_version_check'])
+            || isset($post['save_drift']) || isset($post['save_exposure']) || isset($post['save_api_access']) || isset($post['save_health']) || isset($post['save_database']) || isset($post['save_version_check'])
             || isset($post['save_loginguard']) || isset($post['loginguard_unblock'])
             || isset($post['loginguard_unblock_all']) || isset($post['loginguard_purge'])
             || isset($post['save_environment'])
@@ -221,6 +222,18 @@ final class ConfigSettings
             }
             $config->update($input);
             Session::addMessageAfterRedirect(__('Contrôle de la santé de GLPI enregistré.', 'configurationglpiauto'));
+
+            return self::TAB_AUDIT;
+        }
+
+        // Issues #607 et #613 : seuils, durées conseillées et exceptions de la base de données.
+        if (isset($post['save_database'])) {
+            $input = ['id' => $config->getID(), 'audit_database_exceptions' => $post['audit_database_exceptions'] ?? []];
+            foreach (array_keys(DatabaseReport::SETTINGS) as $field) {
+                $input[$field] = $post[$field] ?? '';
+            }
+            $config->update($input);
+            Session::addMessageAfterRedirect(__('Contrôle de la base de données enregistré.', 'configurationglpiauto'));
 
             return self::TAB_AUDIT;
         }
@@ -537,6 +550,8 @@ final class ConfigSettings
             ],
             // Issue #612 : accès par API.
             'api_access' => ['days' => ApiAccess::days(), 'max' => ApiAccessRules::MAX_DAYS],
+            // Issues #607 et #613 : base de données et conservation des journaux.
+            'database' => DatabaseReport::settingsView(),
             // Issue #605 : santé des actions automatiques et des notifications (onglet Audit seulement).
             'health'   => $tab === self::TAB_AUDIT ? [
                 'late_factor' => CronHealth::lateFactor(),

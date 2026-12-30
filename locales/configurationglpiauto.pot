@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 00:53+0000\n"
+"POT-Creation-Date: 2026-12-30 04:42+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -60,92 +60,92 @@ msgstr ""
 msgid "Journal antivirus"
 msgstr ""
 
-#: front/audit.php:50
+#: front/audit.php:53
 msgid "Correction appliquée."
 msgstr ""
 
-#: front/audit.php:62
+#: front/audit.php:65
 msgid "Nouvelle valeur adoptée : elle devient la référence du Blueprint."
 msgstr ""
 
-#: front/audit.php:64
+#: front/audit.php:67
 msgid ""
 "Cet écart ne peut pas être adopté ici : reportez la valeur dans l'assistant."
 msgstr ""
 
-#: front/audit.php:76
+#: front/audit.php:79
 msgid "Client d'API désactivé. Vous pouvez le réactiver depuis sa fiche."
 msgstr ""
 
-#: front/audit.php:78
+#: front/audit.php:81
 msgid ""
 "Ce client d'API n'a pas été désactivé : il a servi ou changé entre-temps."
 msgstr ""
 
-#: front/audit.php:89
+#: front/audit.php:92
 msgid "Action automatique réactivée."
 msgstr ""
 
-#: front/audit.php:91
+#: front/audit.php:94
 msgid ""
 "Cette action automatique n'a pas été réactivée : elle n'est plus désactivée "
 "ou n'est pas indispensable."
 msgstr ""
 
-#: front/audit.php:102
+#: front/audit.php:105
 msgid ""
 "Ces réglages sont maintenant dans Configuration > Plugins > Configuration "
 "GLPI Auto."
 msgstr ""
 
-#: front/audit.php:116 src/ConfigSettings.php:282
+#: front/audit.php:120 src/ConfigSettings.php:295
 msgid "Activez d'abord le contrôle de fin de support."
 msgstr ""
 
-#: front/audit.php:118
+#: front/audit.php:122
 msgid ""
 "Mode hors ligne : aucun téléchargement. Importez un fichier endoflife.date à "
 "la place."
 msgstr ""
 
-#: front/audit.php:120
+#: front/audit.php:124
 msgid "Aucune correspondance : rien à télécharger."
 msgstr ""
 
-#: front/audit.php:124
+#: front/audit.php:128
 #, php-format
 msgid "Dates téléchargées pour %d produit(s)."
 msgstr ""
 
-#: front/audit.php:127
+#: front/audit.php:131
 #, php-format
 msgid ""
 "Téléchargement impossible pour : %s (produit inconnu d'endoflife.date ou "
 "site injoignable). Les dates déjà en cache sont gardées."
 msgstr ""
 
-#: front/audit.php:149 templates/audit.html.twig templates/config.html.twig
+#: front/audit.php:153 templates/audit.html.twig templates/config.html.twig
 msgid ""
 "Les notifications par e-mail de GLPI sont désactivées : activez-les dans "
 "Configuration > Notifications."
 msgstr ""
 
-#: front/audit.php:154
+#: front/audit.php:158
 msgid "Rapport d'audit mis en file d'envoi."
 msgstr ""
 
-#: front/audit.php:157
+#: front/audit.php:161
 msgid ""
 "Aucune notification active n'a pu envoyer le rapport : vérifiez la "
 "notification et ses destinataires."
 msgstr ""
 
-#: front/audit.php:166 src/Blueprint/FieldGroupLabel.php:60
+#: front/audit.php:170 src/Blueprint/FieldGroupLabel.php:60
 #: src/ConfigurationProfile.php:105 src/UsageTabs.php:47
 msgid "Audit de configuration"
 msgstr ""
 
-#: front/audit.php:208
+#: front/audit.php:212
 #, php-format
 msgid ""
 "%d nouveau constat critique détecté depuis la dernière vérification "
@@ -1207,7 +1207,7 @@ msgid ""
 "prévenez votre service informatique."
 msgstr ""
 
-#: src/Audit/Api/ApiAccess.php:331 src/Audit/Health/CronHealth.php:161
+#: src/Audit/Api/ApiAccess.php:331 src/Audit/Health/CronHealth.php:162
 #: src/Audit/ParkAudit.php:101
 #, php-format
 msgid "… et %d autre(s)"
@@ -1486,155 +1486,163 @@ msgid ""
 msgstr ""
 
 #: src/Audit/Api/ApiAccess.php:628 src/Audit/Exposure/InstanceExposure.php:221
-#: src/Audit/Health/HealthReport.php:128
+#: src/Audit/Health/HealthReport.php:139
 #, php-format
 msgid "Non vérifiable : %s"
 msgstr ""
 
 #: src/Audit/Api/ApiAccess.php:631 src/Audit/Exposure/InstanceExposure.php:224
-#: src/Audit/Health/HealthReport.php:131
+#: src/Audit/Health/HealthReport.php:142
 msgid "Réglages de ce contrôle"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:84
+#: src/Audit/AuditControlCatalog.php:85
 msgid "Notifications activées"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:85
+#: src/Audit/AuditControlCatalog.php:86
 msgid "Adresse des entités"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:86
+#: src/Audit/AuditControlCatalog.php:87
 msgid "Adresse e-mail de l'administrateur"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:87
+#: src/Audit/AuditControlCatalog.php:88
 msgid "Statuts des éléments définis"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:88
+#: src/Audit/AuditControlCatalog.php:89
 msgid "Statuts recommandés présents"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:89
+#: src/Audit/AuditControlCatalog.php:90
 msgid "Intitulés en double"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:90
+#: src/Audit/AuditControlCatalog.php:91
 msgid "Logiciels en double"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:91
+#: src/Audit/AuditControlCatalog.php:92
 msgid "Matériel qui ne remonte plus"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:92
+#: src/Audit/AuditControlCatalog.php:93
 msgid "Garanties expirées ou proches"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:93 templates/audit.html.twig
+#: src/Audit/AuditControlCatalog.php:94 templates/audit.html.twig
 #: templates/config.html.twig
 msgid "Fin de support des systèmes et du matériel"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:94
+#: src/Audit/AuditControlCatalog.php:95
 msgid "Fiches de matériel incomplètes"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:95
+#: src/Audit/AuditControlCatalog.php:96
 msgid "Cohérence du réseau"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:96
+#: src/Audit/AuditControlCatalog.php:97
 msgid "Logiciels sans catégorie"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:97
+#: src/Audit/AuditControlCatalog.php:98
 msgid "Calendrier actif"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:98
+#: src/Audit/AuditControlCatalog.php:99
 msgid "SLA définis"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:99
+#: src/Audit/AuditControlCatalog.php:100
 msgid "Catégories de tickets définies"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:100
+#: src/Audit/AuditControlCatalog.php:101
 msgid "Comptes par défaut neutralisés"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:101
+#: src/Audit/AuditControlCatalog.php:102
 msgid "Politique de mots de passe"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:102
+#: src/Audit/AuditControlCatalog.php:103
 msgid "Double authentification des comptes à privilèges"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:103
+#: src/Audit/AuditControlCatalog.php:104
 msgid "Revue des comptes à privilèges"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:104
+#: src/Audit/AuditControlCatalog.php:105
 msgid "Sessions et ré-authentification (GLPI 12)"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:105
+#: src/Audit/AuditControlCatalog.php:106
 msgid "Dictionnaires d'inventaire"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:106
+#: src/Audit/AuditControlCatalog.php:107
 msgid "Collecteurs de messagerie"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:107
+#: src/Audit/AuditControlCatalog.php:108
 msgid "Conformité au dernier Blueprint appliqué"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:108
+#: src/Audit/AuditControlCatalog.php:109
 msgid "Versions de GLPI et des plugins"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:109
+#: src/Audit/AuditControlCatalog.php:110
 msgid "Essais de connexion échoués"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:110
+#: src/Audit/AuditControlCatalog.php:111
 msgid "Instance hors production isolée"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:111
+#: src/Audit/AuditControlCatalog.php:112
 msgid "Analyse antivirus des documents"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:112
+#: src/Audit/AuditControlCatalog.php:113
 msgid "Exposition de l'instance : réglages"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:113
+#: src/Audit/AuditControlCatalog.php:114
 msgid "Exposition de l'instance : dossiers servis par le web"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:114 src/Audit/Checks/ApiAccessCheck.php:37
+#: src/Audit/AuditControlCatalog.php:115 src/Audit/Checks/ApiAccessCheck.php:37
 #: templates/audit/_api_access.html.twig
 #: templates/audit/_api_access_settings.html.twig
 msgid "Accès par API"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:115
+#: src/Audit/AuditControlCatalog.php:116
 #: src/Audit/Checks/CronHealthCheck.php:38 templates/config.html.twig
 msgid "Actions automatiques"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:116
+#: src/Audit/AuditControlCatalog.php:117
 #: src/Audit/Checks/NotificationQueueCheck.php:38
 #: src/Audit/Health/QueueHealth.php:98
 msgid "File des notifications"
 msgstr ""
 
-#: src/Audit/AuditReportCron.php:49
+#: src/Audit/AuditControlCatalog.php:118
+msgid "État de la base de données"
+msgstr ""
+
+#: src/Audit/AuditControlCatalog.php:119
+msgid "Conservation des journaux et taille de la base"
+msgstr ""
+
+#: src/Audit/AuditReportCron.php:50
 msgid "Envoie par e-mail le rapport périodique de l'audit de configuration"
 msgstr ""
 
@@ -1797,6 +1805,12 @@ msgstr ""
 
 #: src/Audit/Checks/BlueprintDriftCheck.php:72
 msgid "Voir les écarts"
+msgstr ""
+
+#: src/Audit/Checks/DatabaseRetentionCheck.php:38
+#: src/Audit/Checks/DatabaseStateCheck.php:38
+#: templates/audit/_database.html.twig
+msgid "Base de données"
 msgstr ""
 
 #: src/Audit/Checks/DefaultAdminEmailCheck.php:43
@@ -2027,7 +2041,7 @@ msgid ""
 "générés et la conformité."
 msgstr ""
 
-#: src/Audit/Checks/FailedLoginsCheck.php:45 src/ConfigSettings.php:70
+#: src/Audit/Checks/FailedLoginsCheck.php:45 src/ConfigSettings.php:71
 msgid "Connexions"
 msgstr ""
 
@@ -3092,9 +3106,436 @@ msgid ""
 "GLPI : au moins 8 caractères et une exigence de complexité."
 msgstr ""
 
+#: src/Audit/Database/DatabaseReport.php:65
+msgid "Version du serveur acceptée par GLPI"
+msgstr ""
+
+#: src/Audit/Database/DatabaseReport.php:66
+msgid "Serveur de base de données encore maintenu"
+msgstr ""
+
+#: src/Audit/Database/DatabaseReport.php:67
+msgid "Moteur de stockage InnoDB"
+msgstr ""
+
+#: src/Audit/Database/DatabaseReport.php:68
+msgid "Format de ligne « Dynamic »"
+msgstr ""
+
+#: src/Audit/Database/DatabaseReport.php:69
+msgid "Dates au format « timestamp » (fuseaux horaires)"
+msgstr ""
+
+#: src/Audit/Database/DatabaseReport.php:70
+msgid "Jeu de caractères « utf8mb4 »"
+msgstr ""
+
+#: src/Audit/Database/DatabaseReport.php:71
+msgid "Clés en entiers non signés"
+msgstr ""
+
+#: src/Audit/Database/DatabaseReport.php:72
+msgid "Clé primaire sur chaque table"
+msgstr ""
+
+#: src/Audit/Database/DatabaseReport.php:73
+msgid "Compteurs d'identifiants loin de leur limite"
+msgstr ""
+
+#: src/Audit/Database/DatabaseReport.php:74
+msgid "Traces conservées assez longtemps"
+msgstr ""
+
+#: src/Audit/Database/DatabaseReport.php:75
+msgid "Traces conservées moins que le maximum"
+msgstr ""
+
+#: src/Audit/Database/DatabaseReport.php:76
+msgid "Purges automatiques en marche"
+msgstr ""
+
+#: src/Audit/Database/DatabaseReport.php:77
+msgid "Tables de journaux maîtrisées"
+msgstr ""
+
+#: src/Audit/Database/DatabaseReport.php:78
+msgid "Taille de la base"
+msgstr ""
+
+#: src/Audit/Database/DatabaseReport.php:122
+msgid "Le serveur n'a pas donné cette information à GLPI."
+msgstr ""
+
+#: src/Audit/Database/DatabaseReport.php:123
+msgid ""
+"Demandez à la personne qui gère le serveur si le compte SQL de GLPI peut "
+"lire « information_schema » pour toutes les tables de sa base."
+msgstr ""
+
+#: src/Audit/Database/DatabaseRetention.php:143
+msgid "Journal des événements"
+msgstr ""
+
+#: src/Audit/Database/DatabaseRetention.php:144
+msgid "Historique des connexions"
+msgstr ""
+
+#: src/Audit/Database/DatabaseRetention.php:153
+msgid "tout est effacé"
+msgstr ""
+
+#: src/Audit/Database/DatabaseRetention.php:154
+#, php-format
+msgid "%d mois"
+msgid_plural "%d mois"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Audit/Database/DatabaseRetention.php:155
+#, php-format
+msgid "%d jour"
+msgid_plural "%d jours"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Audit/Database/DatabaseRetention.php:158
+#: src/Audit/Database/DatabaseRetention.php:356
+#, php-format
+msgid "%1$s (%2$s)"
+msgstr ""
+
+#: src/Audit/Database/DatabaseRetention.php:184
+msgid "Durée de l'historique des connexions"
+msgstr ""
+
+#: src/Audit/Database/DatabaseRetention.php:188
+msgid "Durées de l'historique"
+msgstr ""
+
+#: src/Audit/Database/DatabaseRetention.php:244
+#, php-format
+msgid "%d durée de conservation est trop courte"
+msgid_plural "%d durées de conservation sont trop courtes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Audit/Database/DatabaseRetention.php:245
+#, php-format
+msgid "Trop court : %s."
+msgstr ""
+
+#: src/Audit/Database/DatabaseRetention.php:246
+#, php-format
+msgid ""
+"Minimum conseillé : %1$d mois pour les traces de sécurité, %2$d mois pour "
+"les autres. Une trace effacée manque le jour d'une enquête ou d'un contrôle "
+"(ISO 27001 A.8.15, NIS2)."
+msgstr ""
+
+#: src/Audit/Database/DatabaseRetention.php:247
+msgid ""
+"Allongez ces durées dans GLPI, ou changez le minimum dans les réglages du "
+"plugin si vos règles internes demandent moins."
+msgstr ""
+
+#: src/Audit/Database/DatabaseRetention.php:271
+#, php-format
+msgid "%1$d durée de conservation dépasse %2$d mois"
+msgid_plural "%1$d durées de conservation dépassent %2$d mois"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Audit/Database/DatabaseRetention.php:272
+#, php-format
+msgid "Trop long : %s."
+msgstr ""
+
+#: src/Audit/Database/DatabaseRetention.php:273
+msgid ""
+"Des traces gardées sans besoin font grossir la base et concernent des "
+"personnes."
+msgstr ""
+
+#: src/Audit/Database/DatabaseRetention.php:274
+msgid ""
+"Réduisez ces durées dans GLPI, ou changez le maximum dans les réglages du "
+"plugin si une obligation vous demande de les garder."
+msgstr ""
+
+#: src/Audit/Database/DatabaseRetention.php:310
+#, php-format
+msgid "%d purge automatique ne tourne pas"
+msgid_plural "%d purges automatiques ne tournent pas"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Audit/Database/DatabaseRetention.php:311
+#: src/Audit/Health/CronHealth.php:182
+#, php-format
+msgid "Actions : %s."
+msgstr ""
+
+#: src/Audit/Database/DatabaseRetention.php:312
+msgid ""
+"Arrêtées, jamais lancées ou en retard : les durées réglées dans GLPI ne sont "
+"pas appliquées et les tables grossissent."
+msgstr ""
+
+#: src/Audit/Database/DatabaseRetention.php:313
+msgid ""
+"Ouvrez la fiche de l'action : vérifiez qu'elle est « Planifiée » et que le "
+"cron du serveur tourne. Le contrôle « Actions automatiques » donne la cause."
+msgstr ""
+
+#: src/Audit/Database/DatabaseRetention.php:357
+#, php-format
+msgid "%1$s (%2$s, environ %3$s lignes)"
+msgstr ""
+
+#: src/Audit/Database/DatabaseRetention.php:372
+#, php-format
+msgid "Plus grosses tables : %s"
+msgstr ""
+
+#: src/Audit/Database/DatabaseRetention.php:391
+#, php-format
+msgid "%1$d table de journaux dépasse %2$s sans purge complète"
+msgid_plural "%1$d tables de journaux dépassent %2$s sans purge complète"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Audit/Database/DatabaseRetention.php:392
+#: src/Audit/Database/DatabaseState.php:208
+#: src/Audit/Database/DatabaseState.php:278
+#, php-format
+msgid "Tables : %s."
+msgstr ""
+
+#: src/Audit/Database/DatabaseRetention.php:393
+msgid ""
+"GLPI garde tout ou partie de leur contenu sans limite de durée : les "
+"sauvegardes s'allongent et GLPI ralentit."
+msgstr ""
+
+#: src/Audit/Database/DatabaseRetention.php:394
+msgid ""
+"Choisissez une durée de conservation dans GLPI et vérifiez que la purge "
+"automatique est activée. La première purge peut être longue : sauvegardez la "
+"base et prévoyez-la hors des heures de travail."
+msgstr ""
+
+#: src/Audit/Database/DatabaseRetention.php:443
+#, php-format
+msgid "%1$s, %2$d tables"
+msgstr ""
+
+#: src/Audit/Database/DatabaseRetention.php:447
+msgid "L'évolution sera affichée à partir du prochain audit, un autre jour."
+msgstr ""
+
+#: src/Audit/Database/DatabaseRetention.php:448
+#, php-format
+msgid "%1$s depuis l'audit du %2$s."
+msgstr ""
+
+#: src/Audit/Database/DatabaseRetention.php:465
+#, php-format
+msgid "%1$s, %2$s %%"
+msgstr ""
+
+#: src/Audit/Database/DatabaseState.php:88
+#, php-format
+msgid "%s est trop ancien pour cette version de GLPI"
+msgstr ""
+
+#: src/Audit/Database/DatabaseState.php:89
+msgid ""
+"GLPI contrôle la version du serveur de base de données avant une mise à jour "
+"et s'arrête si elle est trop ancienne."
+msgstr ""
+
+#: src/Audit/Database/DatabaseState.php:90
+msgid ""
+"Sauvegardez la base, puis faites mettre à jour le serveur de base de données "
+"avant la prochaine mise à jour de GLPI."
+msgstr ""
+
+#: src/Audit/Database/DatabaseState.php:111
+msgid "Dates de fin de support"
+msgstr ""
+
+#: src/Audit/Database/DatabaseState.php:115
+#, php-format
+msgid "Date de fin de support inconnue pour %s."
+msgstr ""
+
+#: src/Audit/Database/DatabaseState.php:116
+msgid ""
+"Regardez la page officielle du serveur, ou activez le contrôle « Fin de "
+"support » du plugin puis téléchargez les dates. Une version à support long "
+"(LTS) convient mieux à GLPI."
+msgstr ""
+
+#: src/Audit/Database/DatabaseState.php:122
+#, php-format
+msgid "%1$s, maintenu jusqu'au %2$s"
+msgstr ""
+
+#: src/Audit/Database/DatabaseState.php:131
+#, php-format
+msgid "%s n'est plus maintenu par son éditeur"
+msgstr ""
+
+#: src/Audit/Database/DatabaseState.php:132
+#, php-format
+msgid "%s ne sera bientôt plus maintenu par son éditeur"
+msgstr ""
+
+#: src/Audit/Database/DatabaseState.php:133
+#, php-format
+msgid "Fin de support : %s."
+msgstr ""
+
+#: src/Audit/Database/DatabaseState.php:134
+msgid ""
+"Après cette date, les failles de sécurité du serveur ne sont plus corrigées."
+msgstr ""
+
+#: src/Audit/Database/DatabaseState.php:135
+msgid ""
+"Prévoyez le passage à une version à support long (LTS) acceptée par GLPI, "
+"après une sauvegarde. Si le serveur vient de votre système Linux ou de votre "
+"hébergeur, demandez-lui jusqu'à quand il le corrige : sa date peut être "
+"différente."
+msgstr ""
+
+#: src/Audit/Database/DatabaseState.php:145
+#, php-format
+msgid "%d table utilise encore l'ancien moteur MyISAM"
+msgid_plural "%d tables utilisent encore l'ancien moteur MyISAM"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Audit/Database/DatabaseState.php:146
+msgid ""
+"Ce moteur supporte mal les coupures et bloque toute la table à chaque "
+"écriture. Les autres migrations l'attendent."
+msgstr ""
+
+#: src/Audit/Database/DatabaseState.php:149
+#, php-format
+msgid "%d table garde un ancien format de ligne"
+msgid_plural "%d tables gardent un ancien format de ligne"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Audit/Database/DatabaseState.php:150
+msgid "Ce format empêche la migration vers « utf8mb4 »."
+msgstr ""
+
+#: src/Audit/Database/DatabaseState.php:153
+#, php-format
+msgid "%d table garde des dates sans fuseau horaire"
+msgid_plural "%d tables gardent des dates sans fuseau horaire"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Audit/Database/DatabaseState.php:154
+msgid ""
+"Les fuseaux horaires ne peuvent pas être activés dans GLPI tant qu'il en "
+"reste."
+msgstr ""
+
+#: src/Audit/Database/DatabaseState.php:157
+#, php-format
+msgid "%d table n'est pas en « utf8mb4 »"
+msgid_plural "%d tables ne sont pas en « utf8mb4 »"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Audit/Database/DatabaseState.php:158
+msgid ""
+"Certains caractères, comme les émojis des courriels, y sont perdus ou "
+"refusés."
+msgstr ""
+
+#: src/Audit/Database/DatabaseState.php:161
+#, php-format
+msgid "%d table garde des clés en entiers signés"
+msgid_plural "%d tables gardent des clés en entiers signés"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Audit/Database/DatabaseState.php:162
+msgid ""
+"GLPI attend des clés non signées : ces tables peuvent gêner une prochaine "
+"mise à jour."
+msgstr ""
+
+#: src/Audit/Database/DatabaseState.php:187
+#, php-format
+msgid ""
+"Sauvegardez la base, puis faites lancer sur le serveur, hors des heures de "
+"travail : « php bin/console %1$s ». La commande « php bin/console %2$s » "
+"fait toutes les migrations dans le bon ordre. Ce plugin n'en lance aucune."
+msgstr ""
+
+#: src/Audit/Database/DatabaseState.php:191
+msgid "Documentation des migrations de GLPI"
+msgstr ""
+
+#: src/Audit/Database/DatabaseState.php:210
+#, php-format
+msgid ""
+"%d table(s) viennent de plugins : demandez d'abord à leur éditeur si elles "
+"acceptent ce changement."
+msgstr ""
+
+#: src/Audit/Database/DatabaseState.php:239
+#, php-format
+msgid "%d table n'a pas de clé primaire"
+msgid_plural "%d tables n'ont pas de clé primaire"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Audit/Database/DatabaseState.php:240
+msgid ""
+"Sans elle, la copie de la base vers un second serveur est lente ou refusée."
+msgstr ""
+
+#: src/Audit/Database/DatabaseState.php:241
+msgid ""
+"Une table de GLPI sans clé primaire vient souvent d'une restauration "
+"incomplète : lancez « php bin/console database:check_schema_integrity » sur "
+"le serveur pour voir les différences."
+msgstr ""
+
+#: src/Audit/Database/DatabaseState.php:272
+#, php-format
+msgid "%1$s (%2$d %%)"
+msgstr ""
+
+#: src/Audit/Database/DatabaseState.php:277
+#, php-format
+msgid "%1$d table a utilisé plus de %2$d %% de ses identifiants"
+msgid_plural "%1$d tables ont utilisé plus de %2$d %% de leurs identifiants"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Audit/Database/DatabaseState.php:279
+msgid "À 100 %, GLPI ne pourra plus rien y ajouter."
+msgstr ""
+
+#: src/Audit/Database/DatabaseState.php:280
+msgid ""
+"Si la migration des clés en entiers non signés est en attente, faites-la "
+"d'abord : elle double la limite. Sinon, demandez conseil à la personne qui "
+"gère la base avant d'atteindre la limite."
+msgstr ""
+
 #: src/Audit/Exposure/InstanceExposure.php:210
-#: src/Audit/Health/HealthReport.php:118 templates/audit/_exposure.html.twig
-#: templates/audit/_health.html.twig
+#: src/Audit/Health/HealthReport.php:129
+#: templates/audit/_control_rows.html.twig templates/audit/_exposure.html.twig
 #, php-format
 msgid "Exception acceptée : %s"
 msgstr ""
@@ -3440,66 +3881,61 @@ msgid ""
 "nom inconnu ou connexion refusée), ce qui est fréquent dans un conteneur."
 msgstr ""
 
-#: src/Audit/Health/CronHealth.php:156
+#: src/Audit/Health/CronHealth.php:157
 #, php-format
 msgid "%1$s, dernière exécution le %2$s"
 msgstr ""
 
-#: src/Audit/Health/CronHealth.php:181
-#, php-format
-msgid "Actions : %s."
-msgstr ""
-
-#: src/Audit/Health/CronHealth.php:200
+#: src/Audit/Health/CronHealth.php:201
 msgid ""
 "Vérifiez que le cron du serveur lance « front/cron.php » ou « bin/console "
 "task:run » chaque minute, puis lisez l'historique de l'action."
 msgstr ""
 
-#: src/Audit/Health/CronHealth.php:215
+#: src/Audit/Health/CronHealth.php:216
 #, php-format
 msgid "%d action automatique indispensable est désactivée"
 msgid_plural "%d actions automatiques indispensables sont désactivées"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Audit/Health/CronHealth.php:216
+#: src/Audit/Health/CronHealth.php:217
 msgid ""
 "Ce qu'elles font (envoi, collecte, escalade, clôture, purge) n'a plus lieu."
 msgstr ""
 
-#: src/Audit/Health/CronHealth.php:217
+#: src/Audit/Health/CronHealth.php:218
 msgid ""
 "Réactivez-les, ou retirez-les de la liste des actions indispensables dans "
 "les réglages du plugin si l'arrêt est voulu."
 msgstr ""
 
-#: src/Audit/Health/CronHealth.php:223
+#: src/Audit/Health/CronHealth.php:224
 #, php-format
 msgid "%d action automatique indispensable n'a jamais été lancée"
 msgid_plural "%d actions automatiques indispensables n'ont jamais été lancées"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Audit/Health/CronHealth.php:224
+#: src/Audit/Health/CronHealth.php:225
 msgid "Elles sont planifiées, mais rien ne les a encore exécutées."
 msgstr ""
 
-#: src/Audit/Health/CronHealth.php:231
+#: src/Audit/Health/CronHealth.php:232
 #, php-format
 msgid "%d action automatique indispensable est en retard"
 msgid_plural "%d actions automatiques indispensables sont en retard"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Audit/Health/CronHealth.php:232
+#: src/Audit/Health/CronHealth.php:233
 #, php-format
 msgid ""
 "Retard de plus de %d fois leur fréquence, plage horaire et mode de lancement "
 "compris."
 msgstr ""
 
-#: src/Audit/Health/CronHealth.php:240
+#: src/Audit/Health/CronHealth.php:241
 #, php-format
 msgid "%1$d action automatique est « en cours » depuis plus de %2$d h"
 msgid_plural ""
@@ -3507,37 +3943,37 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Audit/Health/CronHealth.php:241
+#: src/Audit/Health/CronHealth.php:242
 msgid ""
 "Une exécution s'est sans doute arrêtée sans prévenir : l'action ne sera plus "
 "lancée."
 msgstr ""
 
-#: src/Audit/Health/CronHealth.php:242
+#: src/Audit/Health/CronHealth.php:243
 msgid ""
 "Sur la fiche de l'action, remettez-la à l'état « Planifiée », puis cherchez "
 "la cause dans les journaux du serveur."
 msgstr ""
 
-#: src/Audit/Health/CronHealth.php:249
+#: src/Audit/Health/CronHealth.php:250
 #, php-format
 msgid "%d action automatique est en échec"
 msgid_plural "%d actions automatiques sont en échec"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Audit/Health/CronHealth.php:250
+#: src/Audit/Health/CronHealth.php:251
 #, php-format
 msgid "Erreur dans les %d derniers jours, ou action que GLPI ne relance plus."
 msgstr ""
 
-#: src/Audit/Health/CronHealth.php:251
+#: src/Audit/Health/CronHealth.php:252
 msgid ""
 "Ouvrez l'historique de l'action et le journal « php-errors » du serveur ; "
 "une fois la cause réglée, remettez l'action à l'état « Planifiée » si besoin."
 msgstr ""
 
-#: src/Audit/Health/CronHealth.php:257
+#: src/Audit/Health/CronHealth.php:258
 #, php-format
 msgid "%d action indispensable dépend des visites dans GLPI (mode GLPI)"
 msgid_plural ""
@@ -3545,13 +3981,13 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Audit/Health/CronHealth.php:258
+#: src/Audit/Health/CronHealth.php:259
 msgid ""
 "Sans visiteur, elle n'est pas lancée : la nuit et le week-end, les envois et "
 "les escalades attendent."
 msgstr ""
 
-#: src/Audit/Health/CronHealth.php:259
+#: src/Audit/Health/CronHealth.php:260
 msgid ""
 "Configurez le cron du serveur (voir la documentation de GLPI), puis passez "
 "le mode d'exécution de ces actions à « CLI » sur leur fiche."
@@ -3869,7 +4305,7 @@ msgstr ""
 msgid "Espace concerné"
 msgstr ""
 
-#: src/CalendarBuilder.php:76 src/Config.php:148 templates/wizard.html.twig
+#: src/CalendarBuilder.php:76 src/Config.php:150 templates/wizard.html.twig
 msgid "Horaires standard"
 msgstr ""
 
@@ -3892,19 +4328,19 @@ msgstr ""
 msgid "Type de demande"
 msgstr ""
 
-#: src/Config.php:113
+#: src/Config.php:115
 msgid "Configuration"
 msgstr ""
 
-#: src/Config.php:119
+#: src/Config.php:121
 msgid "Mono-entité : une seule structure, pas de sous-entités"
 msgstr ""
 
-#: src/Config.php:120
+#: src/Config.php:122
 msgid "Multi-entité : plusieurs sites ou services d'une même entreprise"
 msgstr ""
 
-#: src/Config.php:121
+#: src/Config.php:123
 msgid "Multi-entité : infogérance de plusieurs entreprises clientes (MSP)"
 msgstr ""
 
@@ -3926,124 +4362,128 @@ msgstr ""
 msgid "Sauvegarde automatique avant application"
 msgstr ""
 
-#: src/ConfigSettings.php:67
+#: src/ConfigSettings.php:68
 msgid "Général"
 msgstr ""
 
-#: src/ConfigSettings.php:68
+#: src/ConfigSettings.php:69
 msgid "Audit"
 msgstr ""
 
-#: src/ConfigSettings.php:69
+#: src/ConfigSettings.php:70
 msgid "Fin de support"
 msgstr ""
 
-#: src/ConfigSettings.php:71
+#: src/ConfigSettings.php:72
 msgid "Environnement"
 msgstr ""
 
-#: src/ConfigSettings.php:72
+#: src/ConfigSettings.php:73
 msgid "Antivirus"
 msgstr ""
 
-#: src/ConfigSettings.php:74
+#: src/ConfigSettings.php:75
 msgid "Sauvegardes"
 msgstr ""
 
-#: src/ConfigSettings.php:148
+#: src/ConfigSettings.php:149
 msgid "Vérification des nouvelles versions enregistrée."
 msgstr ""
 
-#: src/ConfigSettings.php:183
+#: src/ConfigSettings.php:184
 msgid "Contrôles du parc enregistrés."
 msgstr ""
 
-#: src/ConfigSettings.php:196
+#: src/ConfigSettings.php:197
 msgid "Contrôle de l'exposition enregistré."
 msgstr ""
 
-#: src/ConfigSettings.php:207
+#: src/ConfigSettings.php:208
 msgid "Contrôle des accès par API enregistré."
 msgstr ""
 
-#: src/ConfigSettings.php:223
+#: src/ConfigSettings.php:224
 msgid "Contrôle de la santé de GLPI enregistré."
 msgstr ""
 
-#: src/ConfigSettings.php:235
+#: src/ConfigSettings.php:236
+msgid "Contrôle de la base de données enregistré."
+msgstr ""
+
+#: src/ConfigSettings.php:248
 msgid "Éléments surveillés enregistrés."
 msgstr ""
 
-#: src/ConfigSettings.php:258
+#: src/ConfigSettings.php:271
 msgid "Réglages du rapport d'audit enregistrés."
 msgstr ""
 
-#: src/ConfigSettings.php:273
+#: src/ConfigSettings.php:286
 msgid "Réglages de fin de support enregistrés."
 msgstr ""
 
-#: src/ConfigSettings.php:279
+#: src/ConfigSettings.php:292
 msgid ""
 "Correspondances proposées ajoutées : vérifiez-les avant de télécharger les "
 "dates."
 msgstr ""
 
-#: src/ConfigSettings.php:293
+#: src/ConfigSettings.php:306
 #, php-format
 msgid "%1$d cycle(s) importé(s) pour %2$s."
 msgstr ""
 
-#: src/ConfigSettings.php:295
+#: src/ConfigSettings.php:308
 msgid ""
 "Fichier refusé : choisissez le fichier JSON d'un produit endoflife.date (2 "
 "Mo au plus) et indiquez son identifiant, par exemple « windows »."
 msgstr ""
 
-#: src/ConfigSettings.php:314
+#: src/ConfigSettings.php:327
 msgid "Blocage levé."
 msgstr ""
 
-#: src/ConfigSettings.php:314
+#: src/ConfigSettings.php:327
 msgid "Ce blocage n'existe plus."
 msgstr ""
 
-#: src/ConfigSettings.php:323 src/Console/LoginGuardCommand.php:59
+#: src/ConfigSettings.php:336 src/Console/LoginGuardCommand.php:59
 #, php-format
 msgid "%d blocage(s) levé(s), essais notés effacés."
 msgstr ""
 
-#: src/ConfigSettings.php:329
+#: src/ConfigSettings.php:342
 #, php-format
 msgid "%d ancien(s) essai(s) ou blocage(s) terminé(s) supprimé(s)."
 msgstr ""
 
-#: src/ConfigSettings.php:354
+#: src/ConfigSettings.php:367
 msgid ""
 "Réglages enregistrés, mais la protection reste désactivée : ajoutez d'abord "
 "aux comptes exclus du blocage au moins un compte d'administration actif "
 "(compte de secours)."
 msgstr ""
 
-#: src/ConfigSettings.php:363
+#: src/ConfigSettings.php:376
 msgid "Protection des connexions activée."
 msgstr ""
 
-#: src/ConfigSettings.php:364
+#: src/ConfigSettings.php:377
 msgid ""
 "Réglages de la protection des connexions enregistrés (protection désactivée)."
 msgstr ""
 
-#: src/ConfigSettings.php:386
+#: src/ConfigSettings.php:399
 msgid ""
 "Adresse de production ignorée : saisissez une adresse complète commençant "
 "par http:// ou https://."
 msgstr ""
 
-#: src/ConfigSettings.php:392
+#: src/ConfigSettings.php:405
 msgid "Environnement enregistré : production, aucun bandeau n'est affiché."
 msgstr ""
 
-#: src/ConfigSettings.php:394
+#: src/ConfigSettings.php:407
 #, php-format
 msgid ""
 "Environnement enregistré : %s. Le bandeau s'affiche à la prochaine page "
@@ -6159,8 +6599,8 @@ msgid "En alerte"
 msgstr ""
 
 #: src/NotificationTargetConfig.php:126 templates/audit.html.twig
-#: templates/audit/_api_access.html.twig templates/audit/_exposure.html.twig
-#: templates/audit/_health.html.twig
+#: templates/audit/_api_access.html.twig
+#: templates/audit/_control_rows.html.twig templates/audit/_exposure.html.twig
 msgid "Non vérifiable"
 msgstr ""
 
@@ -6664,6 +7104,7 @@ msgstr ""
 
 #: templates/_antivirus_settings.html.twig
 #: templates/audit/_api_access_settings.html.twig
+#: templates/audit/_database_settings.html.twig
 #: templates/audit/_health_settings.html.twig templates/config.html.twig
 msgid "Enregistrer"
 msgstr ""
@@ -7275,7 +7716,7 @@ msgid "Corriger"
 msgstr ""
 
 #: templates/audit.html.twig templates/audit/_api_access.html.twig
-#: templates/audit/_exposure.html.twig templates/audit/_health.html.twig
+#: templates/audit/_control_rows.html.twig templates/audit/_exposure.html.twig
 #: templates/audit/_session_security.html.twig
 msgid "Critique"
 msgstr ""
@@ -7317,7 +7758,7 @@ msgid "Hors ligne"
 msgstr ""
 
 #: templates/audit.html.twig templates/audit/_api_access.html.twig
-#: templates/audit/_exposure.html.twig templates/audit/_health.html.twig
+#: templates/audit/_control_rows.html.twig templates/audit/_exposure.html.twig
 #: templates/audit/_session_security.html.twig
 msgid "Information"
 msgstr ""
@@ -7331,7 +7772,8 @@ msgid "Mis à jour le"
 msgstr ""
 
 #: templates/audit.html.twig templates/audit/_api_access.html.twig
-#: templates/audit/_exposure.html.twig templates/audit/_health.html.twig
+#: templates/audit/_database.html.twig templates/audit/_exposure.html.twig
+#: templates/audit/_health.html.twig
 msgid "Ouvrir les réglages"
 msgstr ""
 
@@ -7356,7 +7798,7 @@ msgid "Télécharger les dates"
 msgstr ""
 
 #: templates/audit.html.twig templates/audit/_api_access.html.twig
-#: templates/audit/_exposure.html.twig templates/audit/_health.html.twig
+#: templates/audit/_control_rows.html.twig templates/audit/_exposure.html.twig
 #: templates/audit/_session_security.html.twig
 msgid "À surveiller"
 msgstr ""
@@ -7365,19 +7807,19 @@ msgstr ""
 msgid "Clients d'API jamais utilisés"
 msgstr ""
 
-#: templates/audit/_api_access.html.twig templates/audit/_exposure.html.twig
-#: templates/audit/_health.html.twig
+#: templates/audit/_api_access.html.twig
+#: templates/audit/_control_rows.html.twig templates/audit/_exposure.html.twig
 #: templates/audit/_session_security.html.twig
 msgid "Conforme"
 msgstr ""
 
-#: templates/audit/_api_access.html.twig templates/audit/_exposure.html.twig
-#: templates/audit/_health.html.twig
+#: templates/audit/_api_access.html.twig
+#: templates/audit/_control_rows.html.twig templates/audit/_exposure.html.twig
 msgid "Constaté"
 msgstr ""
 
-#: templates/audit/_api_access.html.twig templates/audit/_exposure.html.twig
-#: templates/audit/_health.html.twig
+#: templates/audit/_api_access.html.twig
+#: templates/audit/_control_rows.html.twig templates/audit/_exposure.html.twig
 msgid "Contrôle"
 msgstr ""
 
@@ -7410,17 +7852,18 @@ msgid ""
 "client qui en a un."
 msgstr ""
 
-#: templates/audit/_api_access.html.twig templates/audit/_exposure.html.twig
-#: templates/audit/_health.html.twig
+#: templates/audit/_api_access.html.twig
+#: templates/audit/_control_rows.html.twig templates/audit/_exposure.html.twig
 msgid "Que faire ?"
 msgstr ""
 
-#: templates/audit/_api_access.html.twig templates/audit/_health.html.twig
+#: templates/audit/_api_access.html.twig
+#: templates/audit/_control_rows.html.twig
 msgid "Sans objet"
 msgstr ""
 
-#: templates/audit/_api_access.html.twig templates/audit/_exposure.html.twig
-#: templates/audit/_health.html.twig
+#: templates/audit/_api_access.html.twig
+#: templates/audit/_control_rows.html.twig templates/audit/_exposure.html.twig
 #: templates/audit/_session_security.html.twig
 msgid "État"
 msgstr ""
@@ -7535,6 +7978,59 @@ msgstr ""
 
 #: templates/audit/_blueprint_drift.html.twig templates/wizard.html.twig
 msgid "Élément"
+msgstr ""
+
+#: templates/audit/_database.html.twig
+msgid ""
+"Ce qui peut bloquer la prochaine mise à jour de GLPI, effacer des traces "
+"trop tôt ou faire grossir la base. L'audit regarde seulement : aucune "
+"migration ni purge n'est lancée, et les nombres de lignes sont des "
+"estimations du serveur."
+msgstr ""
+
+#: templates/audit/_database_settings.html.twig
+msgid "Autres traces : garder au moins (mois)"
+msgstr ""
+
+#: templates/audit/_database_settings.html.twig
+msgid "Base de données et conservation des journaux"
+msgstr ""
+
+#: templates/audit/_database_settings.html.twig
+#: templates/audit/_health_settings.html.twig templates/config.html.twig
+msgid "Exceptions justifiées"
+msgstr ""
+
+#: templates/audit/_database_settings.html.twig
+msgid "Identifiants utilisés, au plus (%)"
+msgstr ""
+
+#: templates/audit/_database_settings.html.twig
+msgid ""
+"Mettre 0 pour ne pas faire un contrôle. Traces de sécurité : connexions, "
+"événements, création, modification et suppression, droits et groupes des "
+"utilisateurs. Une conservation illimitée n'est signalée que si la table "
+"dépasse la taille indiquée."
+msgstr ""
+
+#: templates/audit/_database_settings.html.twig
+#: templates/audit/_health_settings.html.twig
+msgid ""
+"Si un écart est voulu, écrivez pourquoi : il reste affiché avec cette "
+"justification, comme simple information, et ne baisse plus la note. Laissez "
+"vide sinon."
+msgstr ""
+
+#: templates/audit/_database_settings.html.twig
+msgid "Table de journaux trop grosse à partir de (Mio)"
+msgstr ""
+
+#: templates/audit/_database_settings.html.twig
+msgid "Toutes les traces : garder au plus (mois)"
+msgstr ""
+
+#: templates/audit/_database_settings.html.twig
+msgid "Traces de sécurité : garder au moins (mois)"
 msgstr ""
 
 #: templates/audit/_exposure.html.twig
@@ -7666,6 +8162,11 @@ msgid "Rapport périodique"
 msgstr ""
 
 #: templates/audit/_hardening_score.html.twig
+#, php-format
+msgid "Taille de la base : %s"
+msgstr ""
+
+#: templates/audit/_hardening_score.html.twig
 msgid ""
 "Un contrôle sans constat rapporte tout son poids, un contrôle à surveiller "
 "la moitié, un contrôle critique rien ; une simple information ne retire "
@@ -7739,10 +8240,6 @@ msgstr ""
 msgid "Actions jugées indispensables"
 msgstr ""
 
-#: templates/audit/_health_settings.html.twig templates/config.html.twig
-msgid "Exceptions justifiées"
-msgstr ""
-
 #: templates/audit/_health_settings.html.twig
 msgid ""
 "Mettre 0 pour ne pas faire un contrôle. Une action en mode GLPI, lancée par "
@@ -7763,13 +8260,6 @@ msgid ""
 "en retard ou en mode GLPI. La collecte, l'escalade et l'envoi ne comptent "
 "que s'il y a un collecteur actif, des niveaux d'escalade ou les "
 "notifications par e-mail."
-msgstr ""
-
-#: templates/audit/_health_settings.html.twig
-msgid ""
-"Si un écart est voulu, écrivez pourquoi : il reste affiché avec cette "
-"justification, comme simple information, et ne baisse plus la note. Laissez "
-"vide sinon."
 msgstr ""
 
 #: templates/audit/_session_security.html.twig
