@@ -305,7 +305,8 @@ formulaires, entités, plugins. « À vérifier » veut dire que GLPI ne permet 
 exemple, il n'enregistre pas quel gabarit de solution a été choisi. Un élément récent, ou dont un
 sous-élément sert encore, n'est pas signalé. L'audit ne regarde ni les recherches enregistrées, ni les
 scripts externes : ouvrez la fiche avant de décider. Il ne masque, ne désactive et ne supprime rien. Si
-vous ne voyez pas toutes les entités, il indique « Non vérifiable ». La période et les exceptions
+vous ne voyez pas toutes les entités, il indique « Non vérifiable ». Avec GLPI 12, confirmez d'abord votre
+mot de passe pour voir les groupes et les profils : un lien y mène. La période et les exceptions
 justifiées se règlent dans l'onglet « Audit » des réglages du plugin.
 
 **Vos propres contrôles** : dans l'onglet « Audit » des réglages du plugin, « Ajouter un contrôle »
@@ -744,7 +745,8 @@ everywhere and found nothing: tickets, changes, problems, rules, templates, form
 "To check" means that GLPI cannot prove it; for example, it does not record which solution template was
 chosen. A recent item, or one with a child still in use, is not reported. The audit does not look at saved
 searches or external scripts: open the item before deciding. It does not hide, disable or delete anything.
-If you do not see all entities, it says "Cannot be verified". The period and the justified exceptions are
+If you do not see all entities, it says "Cannot be verified". With GLPI 12, first confirm your password to
+see groups and profiles: a link takes you there. The period and the justified exceptions are
 set in the "Audit" tab of the plugin settings.
 
 **Your own checks**: in the "Audit" tab of the plugin settings, "Add a check" monitors a rule of your

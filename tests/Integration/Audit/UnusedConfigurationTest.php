@@ -422,6 +422,12 @@ final class UnusedConfigurationTest extends TestCase
         $this->assertCount(UnusedRules::MAX_SHOWN, $list['items']);
         $this->assertGreaterThanOrEqual(5, $list['more']);
         $this->assertSame(0, $list['closed']);
+        $this->assertSame('', $list['confirm_url']);
+        // Fiches fermées tant que le mot de passe n'est pas confirmé (GLPI 12) : un lien pour le faire.
+        $view             = UnusedConfiguration::view();
+        $view['lists'][0] = ['items' => [], 'closed' => 1, 'confirm_url' => '/front/group.php?cga616'] + $view['lists'][0];
+        $html             = TemplateRenderer::getInstance()->render('@configurationglpiauto/audit/_unused.html.twig', ['unused' => $view]);
+        $this->assertStringContainsString('href="/front/group.php?cga616"', $html);
 
         // Au-delà de mille identifiants, la colonne est lue sans les citer.
         $wanted = array_fill_keys(range(900001, 901500), true);

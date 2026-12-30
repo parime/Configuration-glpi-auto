@@ -435,7 +435,7 @@ final class UnusedConfiguration
     /**
      * Données de la section « Configuration inutilisée » de la page d'audit.
      *
-     * @return array{enabled: bool, months: int, since: string, rows: list<Row>, lists: list<array{key: string, label: string, items: list<Item>, more: int, closed: int}>, settings_url: string}
+     * @return array{enabled: bool, months: int, since: string, rows: list<Row>, lists: list<array{key: string, label: string, items: list<Item>, more: int, closed: int, confirm_url: string}>, settings_url: string}
      */
     public static function view(): array
     {
@@ -462,7 +462,7 @@ final class UnusedConfiguration
      * Éléments affichés, chacun lisible par la personne connectée.
      *
      * @param Scan $scan
-     * @return array{items: list<Item>, more: int, closed: int}
+     * @return array{items: list<Item>, more: int, closed: int, confirm_url: string}
      */
     private static function items(string $key, array $scan): array
     {
@@ -500,7 +500,27 @@ final class UnusedConfiguration
             ];
         }
 
-        return ['items' => $items, 'more' => count($reasons) - count($shown), 'closed' => count($shown) - count($items)];
+        $closed = count($shown) - count($items);
+
+        return [
+            'items'       => $items,
+            'more'        => count($reasons) - count($shown),
+            'closed'      => $closed,
+            'confirm_url' => $closed > 0 && $class !== null && $class::canView() && self::needsConfirmation($class) ? $class::getSearchURL() : '',
+        ];
+    }
+
+    /**
+     * GLPI 12 redemande le mot de passe avant d'ouvrir certaines fiches (groupes, profils) : can() les
+     * refuse jusque-là. La méthode n'existe pas dans GLPI 11.
+     *
+     * @param class-string<CommonDBTM> $class
+     */
+    private static function needsConfirmation(string $class): bool
+    {
+        $check = $class . '::isUserReauthenticationNeeded';
+
+        return is_callable($check) && (bool) call_user_func($check);
     }
 
     /**

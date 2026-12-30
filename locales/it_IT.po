@@ -11913,3 +11913,10 @@ msgstr "Regole disattivate"
 
 msgid "Contrôle de la configuration inutilisée enregistré."
 msgstr "Controllo della configurazione inutilizzata salvato."
+
+#, php-format
+msgid "%d élément(s) non affiché(s) : GLPI demande d'abord de confirmer votre mot de passe."
+msgstr "%d elemento/i non mostrato/i: GLPI chiede prima di confermare la password."
+
+msgid "Ouvrir la liste pour le confirmer"
+msgstr "Aprire l'elenco per confermarla"

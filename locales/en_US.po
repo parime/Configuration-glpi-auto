@@ -11697,3 +11697,10 @@ msgstr "Disabled rules"
 
 msgid "Contrôle de la configuration inutilisée enregistré."
 msgstr "Unused configuration check saved."
+
+#, php-format
+msgid "%d élément(s) non affiché(s) : GLPI demande d'abord de confirmer votre mot de passe."
+msgstr "%d item(s) not shown: GLPI first asks you to confirm your password."
+
+msgid "Ouvrir la liste pour le confirmer"
+msgstr "Open the list to confirm it"

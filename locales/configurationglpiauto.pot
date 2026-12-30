@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 07:56+0000\n"
+"POT-Creation-Date: 2026-12-30 08:30+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -5923,6 +5923,17 @@ msgstr ""
 #: templates/audit/_unused.html.twig
 #, php-format
 msgid "Et %d autre(s) : la liste montre les premiers."
+msgstr ""
+
+#: templates/audit/_unused.html.twig
+#, php-format
+msgid ""
+"%d élément(s) non affiché(s) : GLPI demande d'abord de confirmer votre mot "
+"de passe."
+msgstr ""
+
+#: templates/audit/_unused.html.twig
+msgid "Ouvrir la liste pour le confirmer"
 msgstr ""
 
 #: templates/audit/_unused.html.twig

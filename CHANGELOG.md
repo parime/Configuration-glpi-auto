@@ -32,7 +32,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   élément mène à sa fiche avec la raison et le dernier usage daté. Un élément récent, cité ailleurs
   (règle, modèle, formulaire, notification, entité, plugin) ou dont un sous-élément sert encore n'est pas
   signalé ; ce que GLPI ne permet pas de prouver est « À vérifier ». Rien n'est masqué, désactivé ni
-  supprimé. Exceptions justifiées dans l'onglet « Audit » des réglages.
+  supprimé. Exceptions justifiées dans l'onglet « Audit » des réglages. Avec GLPI 12, un lien permet de
+  confirmer son mot de passe quand GLPI le demande avant d'ouvrir les groupes et les profils.
 
 ## [1.50.0] - 2026-12-30
 

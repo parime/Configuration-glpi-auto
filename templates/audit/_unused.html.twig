@@ -63,7 +63,12 @@
             </table>
           </div>
           {% if list.more > 0 %}<p class="text-muted small mb-0">{{ __('Et %d autre(s) : la liste montre les premiers.', 'configurationglpiauto')|format(list.more) }}</p>{% endif %}
-          {% if list.closed > 0 %}<p class="text-muted small mb-0">{{ __('%d élément(s) non affiché(s) : votre profil ne permet pas de les ouvrir.', 'configurationglpiauto')|format(list.closed) }}</p>{% endif %}
+          {% if list.confirm_url %}
+            <p class="text-muted small mb-0">
+              {{ __("%d élément(s) non affiché(s) : GLPI demande d'abord de confirmer votre mot de passe.", 'configurationglpiauto')|format(list.closed) }}
+              <a href="{{ list.confirm_url }}" class="text-decoration-underline">{{ __('Ouvrir la liste pour le confirmer', 'configurationglpiauto') }}</a>
+            </p>
+          {% elseif list.closed > 0 %}<p class="text-muted small mb-0">{{ __('%d élément(s) non affiché(s) : votre profil ne permet pas de les ouvrir.', 'configurationglpiauto')|format(list.closed) }}</p>{% endif %}
         </details>
       {% endfor %}
     {% endif %}
