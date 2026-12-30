@@ -1,0 +1,76 @@
+{#
+ # -------------------------------------------------------------------------
+ # Configuration GLPI Auto plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/Configuration-glpi-auto
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+
+{# Issue #616 : configuration qui ne sert plus. Lecture seule : chaque élément mène à sa fiche. #}
+<div class="card mt-3" id="cga-unused">
+  <div class="card-header">
+    <h3 class="card-title"><i class="ti ti-archive me-2" aria-hidden="true"></i>{{ __('Configuration inutilisée', 'configurationglpiauto') }}</h3>
+    <div class="card-actions">
+      <a href="{{ unused.settings_url }}" class="btn btn-sm btn-outline-secondary"><i class="ti ti-settings me-1" aria-hidden="true"></i>{{ __('Ouvrir les réglages', 'configurationglpiauto') }}</a>
+    </div>
+  </div>
+  <div class="card-body">
+    {% if not unused.enabled %}
+      <p class="text-muted mb-0">{{ __('Contrôle désactivé : indiquez une période dans les réglages pour l\'activer.', 'configurationglpiauto') }}</p>
+    {% else %}
+      <p class="text-muted">{{ __('Ce qui alourdit les listes sans plus servir. L\'audit regarde les tickets, changements et problèmes créés depuis le %s, ainsi que les règles, modèles, formulaires, entités et plugins. Les éléments créés après cette date ne sont pas signalés. Rien n\'est masqué, désactivé ni supprimé.', 'configurationglpiauto')|format(unused.since) }}</p>
+      {% include '@configurationglpiauto/audit/_control_rows.html.twig' with {rows: unused.rows, testid: 'unused-controls'} only %}
+
+      {% for list in unused.lists %}
+        <details class="mt-3" data-unused="{{ list.key }}">
+          <summary class="fw-bold">{{ list.label }} ({{ list.items|length + list.more + list.closed }})</summary>
+          <div class="table-responsive mt-2">
+            <table class="table table-sm table-striped mb-0">
+              <thead>
+                <tr>
+                  <th scope="col">{{ __('Élément', 'configurationglpiauto') }}</th>
+                  <th scope="col">{{ __('État', 'configurationglpiauto') }}</th>
+                  <th scope="col">{{ __('Pourquoi', 'configurationglpiauto') }}</th>
+                  <th scope="col">{{ __('Créé le', 'configurationglpiauto') }}</th>
+                  <th scope="col">{{ __('Dernier usage daté', 'configurationglpiauto') }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for item in list.items %}
+                  <tr data-sure="{{ item.sure ? 1 : 0 }}">
+                    <td class="text-break"><a href="{{ item.url }}" class="text-decoration-underline">{{ item.name }}</a></td>
+                    <td>
+                      {% if item.sure %}
+                        {% include '@configurationglpiauto/_badge.html.twig' with {kind: 'warning', label: __('Inutilisé', 'configurationglpiauto')} only %}
+                      {% else %}
+                        {% include '@configurationglpiauto/_badge.html.twig' with {kind: 'neutral', label: __('À vérifier', 'configurationglpiauto')} only %}
+                      {% endif %}
+                    </td>
+                    <td class="small">{{ item.why }}</td>
+                    <td class="text-nowrap">{{ item.created ?: __('Inconnu', 'configurationglpiauto') }}</td>
+                    <td class="text-nowrap">{{ item.last ?: __('Aucun', 'configurationglpiauto') }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          {% if list.more > 0 %}<p class="text-muted small mb-0">{{ __('Et %d autre(s) : la liste montre les premiers.', 'configurationglpiauto')|format(list.more) }}</p>{% endif %}
+          {% if list.confirm_url %}
+            <p class="text-muted small mb-0">
+              {{ __("%d élément(s) non affiché(s) : GLPI demande d'abord de confirmer votre mot de passe.", 'configurationglpiauto')|format(list.closed) }}
+              <a href="{{ list.confirm_url }}" class="text-decoration-underline">{{ __('Ouvrir la liste pour le confirmer', 'configurationglpiauto') }}</a>
+            </p>
+          {% elseif list.closed > 0 %}<p class="text-muted small mb-0">{{ __('%d élément(s) non affiché(s) : votre profil ne permet pas de les ouvrir.', 'configurationglpiauto')|format(list.closed) }}</p>{% endif %}
+        </details>
+      {% endfor %}
+    {% endif %}
+  </div>
+</div>

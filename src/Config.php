@@ -24,6 +24,8 @@ use GlpiPlugin\Configurationglpiauto\Audit\Database\DatabaseReport;
 use GlpiPlugin\Configurationglpiauto\Audit\Database\DatabaseRules;
 use GlpiPlugin\Configurationglpiauto\Audit\Exposure\ExposureRules;
 use GlpiPlugin\Configurationglpiauto\Audit\Health\HealthRules;
+use GlpiPlugin\Configurationglpiauto\Audit\Unused\UnusedRules;
+use GlpiPlugin\Configurationglpiauto\Audit\Unused\UnusedTypes;
 
 /**
  * Plugin-wide settings screen (Configuration > Plugins > wrench icon), a single row (id=1). For
@@ -291,6 +293,8 @@ class Config extends Compat\Base\ConfigBase
             'audit_retention_min_other' => DatabaseRules::DEFAULT_MIN_OTHER,
             'audit_retention_max' => DatabaseRules::DEFAULT_MAX,
             'audit_database_exceptions' => '',
+            'audit_unused_months' => UnusedRules::DEFAULT_MONTHS,
+            'audit_unused_exceptions' => '',
             // Issue #614 : contrôles personnalisés de l'audit (JSON, CustomCheckRules).
             'audit_custom_checks' => '[]',
             // Issue #581 : environnement de l'instance, production par défaut (aucun bandeau).
@@ -773,6 +777,8 @@ class Config extends Compat\Base\ConfigBase
                 'audit_cron_stuck_hours'  => [HealthRules::DEFAULT_STUCK_HOURS, HealthRules::MAX_HOURS],
                 'audit_queue_max_pending' => [HealthRules::DEFAULT_MAX_PENDING, HealthRules::MAX_PENDING],
                 'audit_queue_max_age'     => [HealthRules::DEFAULT_MAX_AGE, HealthRules::MAX_HOURS],
+                // Issue #616 : période regardée par « Configuration inutilisée ».
+                'audit_unused_months'     => [UnusedRules::DEFAULT_MONTHS, UnusedRules::MAX_MONTHS],
                 // Issues #607 et #613 : base de données et conservation des journaux.
             ] + DatabaseReport::SETTINGS as $field => [$default, $max]
         ) {
@@ -791,6 +797,11 @@ class Config extends Compat\Base\ConfigBase
         if (isset($input['audit_database_exceptions'])) {
             $exceptions = HealthRules::exceptions($input['audit_database_exceptions'], DatabaseReport::exceptionKeys());
             $input['audit_database_exceptions'] = $exceptions === [] ? '' : json_encode($exceptions, JSON_UNESCAPED_UNICODE);
+        }
+
+        if (isset($input['audit_unused_exceptions'])) {
+            $exceptions = HealthRules::exceptions($input['audit_unused_exceptions'], UnusedTypes::keys());
+            $input['audit_unused_exceptions'] = $exceptions === [] ? '' : json_encode($exceptions, JSON_UNESCAPED_UNICODE);
         }
 
         // Issue #614 : contrôles personnalisés, réduits aux sources et valeurs admises (formulaire,

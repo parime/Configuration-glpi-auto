@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 10:34+0000\n"
+"POT-Creation-Date: 2026-12-30 08:30+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -26,281 +26,20 @@ msgstr ""
 msgid "Ce qui est attendu :"
 msgstr ""
 
-#: templates/rule_import.html.twig front/ruleimport.php:92
-#: src/ConfigurationProfile.php:115
-msgid "Importer des règles"
-msgstr ""
-
-#: templates/rule_import.html.twig
-msgid ""
-"Créez en une fois les règles déjà listées dans un tableur : droits et "
-"groupes donnés à la connexion, groupe chargé des tickets, entité du matériel "
-"inventorié. Une ligne du tableau donne une règle de GLPI. Les règles "
-"existantes ne sont jamais modifiées, et relancer l'import avec le même "
-"fichier ne crée aucun doublon."
-msgstr ""
-
-#: templates/rule_import.html.twig
-msgid ""
-"Téléchargez le modèle, remplissez-le dans votre tableur, enregistrez-le en "
-"CSV, puis vérifiez l'aperçu avant de créer les règles. Elles sont créées "
-"désactivées : relisez-les dans GLPI, puis activez-les."
-msgstr ""
-
-#: templates/rule_import.html.twig
-#, php-format
-msgid "%1$d règle(s) créée(s), %2$d déjà présente(s), %3$d groupe(s) créé(s)."
-msgstr ""
-
-#: templates/rule_import.html.twig
-msgid "Voir les règles dans GLPI"
-msgstr ""
-
-#: templates/rule_import.html.twig templates/asset_import.html.twig
-msgid "Revoir ou annuler cet import"
-msgstr ""
-
-#: templates/rule_import.html.twig templates/referentials.html.twig
-#: templates/asset_import.html.twig
-msgid "Fichier refusé : choisissez un fichier CSV de 2 Mo au plus."
-msgstr ""
-
-#: templates/rule_import.html.twig
-msgid ""
-"Choisissez une entité à laquelle vous avez accès, ou décochez les sous-"
-"entités si vous n'y avez pas accès."
-msgstr ""
-
-#: templates/rule_import.html.twig
-msgid ""
-"Rien n'a été créé : des données de GLPI ont changé depuis l'aperçu. Vérifiez "
-"le nouvel aperçu ci-dessous, puis confirmez."
-msgstr ""
-
-#: templates/rule_import.html.twig templates/referentials.html.twig
-#: templates/asset_import.html.twig
-msgid "Tableau à importer"
-msgstr ""
-
-#: templates/rule_import.html.twig
-msgid "Quelles règles voulez-vous créer ?"
-msgstr ""
-
-#: templates/rule_import.html.twig templates/referentials.html.twig
-#: templates/asset_import.html.twig templates/address_plan.html.twig
-msgid "Fichier CSV"
-msgstr ""
-
-#: templates/rule_import.html.twig templates/referentials.html.twig
-#: templates/asset_import.html.twig
-#, php-format
-msgid ""
-"Ou collez le contenu du tableau ci-dessous (la première ligne porte les "
-"titres des colonnes). 2 Mo et %d lignes au plus."
-msgstr ""
-
-#: templates/rule_import.html.twig templates/referentials.html.twig
-#: templates/asset_import.html.twig
-msgid "Contenu du tableau"
-msgstr ""
-
-#: templates/rule_import.html.twig
-msgid "Début du nom des règles"
-msgstr ""
-
-#: templates/rule_import.html.twig
-msgid "Pour les retrouver facilement dans la liste des règles de GLPI."
-msgstr ""
-
-#: templates/rule_import.html.twig templates/jira_import.html.twig
-#: templates/wizard.html.twig templates/asset_import.html.twig
-#: src/WebhookTemplateBuilder.php:243
-msgid "Entité"
-msgstr ""
-
-#: templates/rule_import.html.twig
-msgid ""
-"Où s'appliquent les règles de tickets et où sont créés les groupes "
-"manquants. Sans effet sur les autres règles."
-msgstr ""
-
-#: templates/rule_import.html.twig
-msgid "Aussi dans les sous-entités de cette entité"
-msgstr ""
-
-#: templates/rule_import.html.twig
-msgid "Créer les groupes qui n'existent pas encore"
-msgstr ""
-
-#: templates/rule_import.html.twig templates/referentials.html.twig
-#: templates/_entity_structure_fields.html.twig
-#: templates/asset_import.html.twig templates/address_plan.html.twig
-msgid "Aperçu"
-msgstr ""
-
-#: templates/rule_import.html.twig templates/asset_import.html.twig
-msgid "Rien n'est créé à cette étape."
-msgstr ""
-
-#: templates/rule_import.html.twig templates/referentials.html.twig
-msgid "Modèles à remplir"
-msgstr ""
-
-#: templates/rule_import.html.twig
-msgid ""
-"Un modèle par type de règle, avec des lignes d'exemple fictives à remplacer. "
-"Groupes, entités et profils s'écrivent avec leur nom dans GLPI (nom complet "
-"si plusieurs se ressemblent : Support > Niveau 1)."
-msgstr ""
-
-#: templates/rule_import.html.twig
-msgid "Critères acceptés"
-msgstr ""
-
-#: templates/rule_import.html.twig
-msgid ""
-"Un autre attribut de l'annuaire (« department » par exemple) se déclare "
-"d'abord dans GLPI :"
-msgstr ""
-
-#: templates/rule_import.html.twig
-msgid "Opérateurs acceptés"
-msgstr ""
-
-#: templates/rule_import.html.twig
-msgid "catégories de tickets"
-msgstr ""
-
-#: templates/rule_import.html.twig
-msgid "adresses IP"
-msgstr ""
-
-#: templates/rule_import.html.twig templates/referentials.html.twig
-#: templates/asset_import.html.twig
-#, php-format
-msgid "%d à créer"
-msgstr ""
-
-#: templates/rule_import.html.twig templates/referentials.html.twig
-#: templates/asset_import.html.twig
-#, php-format
-msgid "%d déjà présent(s), ignoré(s)"
-msgstr ""
-
-#: templates/rule_import.html.twig templates/asset_import.html.twig
-#, php-format
-msgid "%d refusée(s)"
-msgstr ""
-
-#: templates/rule_import.html.twig templates/referentials.html.twig
-#: templates/asset_import.html.twig templates/address_plan.html.twig
-#, php-format
-msgid "Seules les %d premières lignes sont lues."
-msgstr ""
-
-#: templates/rule_import.html.twig
-#, php-format
-msgid ""
-"Colonnes obligatoires introuvables dans la première ligne : %s. Partez du "
-"modèle téléchargeable : sa première ligne porte les titres attendus."
-msgstr ""
-
-#: templates/rule_import.html.twig templates/referentials.html.twig
-#, php-format
-msgid "Colonnes non reconnues, ignorées : %s"
-msgstr ""
-
-#: templates/rule_import.html.twig
-msgid "Ces règles donnent des droits. Profils attribués :"
-msgstr ""
-
-#: templates/rule_import.html.twig templates/rule_import_undo.html.twig
-#, php-format
-msgid "%d règle"
-msgid_plural "%d règles"
-msgstr[0] ""
-msgstr[1] ""
-
-#: templates/rule_import.html.twig
-#, php-format
-msgid "Groupes à créer : %s"
-msgstr ""
-
-#: templates/rule_import.html.twig
-msgid ""
-"GLPI s'arrête à la première règle d'entité qui correspond, et les nouvelles "
-"règles sont placées après les autres. Si une règle plus générale existe "
-"déjà, remontez les nouvelles avant elle :"
-msgstr ""
-
-#: templates/rule_import.html.twig
-msgid ""
-"Activer les règles dès leur création (sinon elles restent sans effet jusqu'à "
-"ce que vous les activiez)"
-msgstr ""
-
-#: templates/rule_import.html.twig
-#, php-format
-msgid "Créer %d règle"
-msgid_plural "Créer %d règles"
-msgstr[0] ""
-msgstr[1] ""
-
-#: templates/rule_import.html.twig templates/asset_import.html.twig
-msgid "Exporter les lignes refusées"
-msgstr ""
-
-#: templates/rule_import.html.twig templates/referentials.html.twig
-#: templates/asset_import.html.twig templates/address_plan.html.twig
-msgid "Ligne"
-msgstr ""
-
-#: templates/rule_import.html.twig templates/referentials.html.twig
-#: templates/asset_import.html.twig templates/address_plan.html.twig
-#: templates/antivirus_log.html.twig
-msgid "Résultat"
-msgstr ""
-
-#: templates/rule_import.html.twig
-msgid "Si"
-msgstr ""
-
-#: templates/rule_import.html.twig
-msgid "Alors attribuer"
-msgstr ""
-
-#: templates/rule_import.html.twig
-msgid "Nom de la règle"
-msgstr ""
-
-#: templates/rule_import.html.twig templates/asset_import.html.twig
-msgid "refusée"
-msgstr ""
-
-#: templates/rule_import.html.twig
-msgid "déjà présente"
-msgstr ""
-
-#: templates/rule_import.html.twig templates/referentials.html.twig
-#: templates/asset_import.html.twig templates/address_plan.html.twig
-msgid "à créer"
-msgstr ""
-
-#: templates/rule_import.html.twig
-msgid "et ses sous-entités"
-msgstr ""
-
-#: templates/rule_import.html.twig
-msgid "groupe à créer"
-msgstr ""
-
-#: templates/rule_import.html.twig templates/referentials.html.twig
-#: templates/asset_import.html.twig
-msgid "Aucune ligne à importer sous les titres."
+#: templates/_usage_tabs.html.twig
+msgid "Écrans de Configuration GLPI Auto"
 msgstr ""
 
 #: templates/_usage_tabs.html.twig
-msgid "Écrans de Configuration GLPI Auto"
+msgid "Source des tickets"
+msgstr ""
+
+#: templates/_usage_tabs.html.twig
+msgid "Depuis Jira"
+msgstr ""
+
+#: templates/_usage_tabs.html.twig
+msgid "Depuis un fichier CSV"
 msgstr ""
 
 #: templates/history_checkpoint.html.twig
@@ -347,77 +86,6 @@ msgstr ""
 
 #: templates/profile_export.html.twig
 msgid "Exporter l'intégralité"
-msgstr ""
-
-#: templates/rule_import_undo.html.twig front/history_restore.php:79
-msgid "Import de règles"
-msgstr ""
-
-#: templates/rule_import_undo.html.twig
-msgid ""
-"Revoir les règles créées par un import et, si besoin, annuler cet import."
-msgstr ""
-
-#: templates/rule_import_undo.html.twig
-msgid ""
-"Annuler supprime seulement les règles créées par cet import et inchangées "
-"depuis. Une règle dont vous avez modifié les critères ou les actions est "
-"gardée. Les groupes créés avec l'import restent en place ; vérifiez aussi "
-"les habilitations des personnes connectées entre-temps si les règles étaient "
-"actives."
-msgstr ""
-
-#: templates/rule_import_undo.html.twig
-msgid "Supprimer les règles créées par cet import ?"
-msgstr ""
-
-#: templates/rule_import_undo.html.twig
-#, php-format
-msgid "Annuler l'import (%d règle à supprimer)"
-msgid_plural "Annuler l'import (%d règles à supprimer)"
-msgstr[0] ""
-msgstr[1] ""
-
-#: templates/rule_import_undo.html.twig
-msgid "Règle"
-msgstr ""
-
-#: templates/rule_import_undo.html.twig templates/asset_import_undo.html.twig
-#: templates/audit/_session_security.html.twig
-#: templates/audit/_api_access.html.twig templates/audit/_references.html.twig
-#: templates/audit/_control_rows.html.twig templates/audit/_exposure.html.twig
-#: templates/audit/_custom_checks_settings.html.twig
-#: src/Audit/Framework/ReferenceReport.php:197
-msgid "État"
-msgstr ""
-
-#: templates/rule_import_undo.html.twig
-#, php-format
-msgid "Règle n° %d"
-msgstr ""
-
-#: templates/rule_import_undo.html.twig
-msgid "supprimée"
-msgstr ""
-
-#: templates/rule_import_undo.html.twig
-msgid "modifiée depuis l'import, sera gardée"
-msgstr ""
-
-#: templates/rule_import_undo.html.twig
-msgid "active"
-msgstr ""
-
-#: templates/rule_import_undo.html.twig src/Console/LoginGuardCommand.php:84
-msgid "désactivée"
-msgstr ""
-
-#: templates/rule_import_undo.html.twig
-msgid "Aucune règle dans cet import."
-msgstr ""
-
-#: templates/rule_import_undo.html.twig templates/asset_import_undo.html.twig
-msgid "Retour à l'historique"
 msgstr ""
 
 #: templates/jira_import.html.twig
@@ -483,7 +151,7 @@ msgid "Adresse de Jira"
 msgstr ""
 
 #: templates/jira_import.html.twig templates/config.html.twig
-#: front/csvimport.php:223 src/ConfigurationProfile.php:168
+#: front/csvimport.php:223 src/ConfigurationProfile.php:164
 #: src/Console/LoginGuardCommand.php:95
 msgid "Type"
 msgstr ""
@@ -528,9 +196,7 @@ msgid ""
 msgstr ""
 
 #: templates/jira_import.html.twig templates/csv_import.html.twig
-#: src/AssetImport/AssetImportLabels.php:94
 #: src/Referential/ReferentialImporter.php:346
-#: src/RuleImport/RuleImporter.php:225
 #, php-format
 msgid "Ligne %1$d : %2$s"
 msgstr ""
@@ -555,6 +221,11 @@ msgstr ""
 
 #: templates/jira_import.html.twig
 msgid "Projet"
+msgstr ""
+
+#: templates/jira_import.html.twig templates/wizard.html.twig
+#: src/WebhookTemplateBuilder.php:243
+msgid "Entité"
 msgstr ""
 
 #: templates/jira_import.html.twig templates/wizard.html.twig
@@ -687,7 +358,7 @@ msgid ""
 msgstr ""
 
 #: templates/wizard.html.twig templates/referentials.html.twig
-#: front/referentials.php:87 src/ConfigurationProfile.php:111
+#: front/referentials.php:114 src/ConfigurationProfile.php:111
 msgid "Importer des référentiels"
 msgstr ""
 
@@ -904,6 +575,7 @@ msgid "Différences entre les SLA existants et la configuration enregistrée :"
 msgstr ""
 
 #: templates/wizard.html.twig templates/audit/_blueprint_drift.html.twig
+#: templates/audit/_unused.html.twig
 msgid "Élément"
 msgstr ""
 
@@ -2641,8 +2313,7 @@ msgstr ""
 msgid "Alias"
 msgstr ""
 
-#: templates/wizard.html.twig src/AssetImport/AssetImportLabels.php:62
-#: src/Referential/ReferentialImporter.php:101
+#: templates/wizard.html.twig src/Referential/ReferentialImporter.php:101
 msgid "Commentaire"
 msgstr ""
 
@@ -2756,7 +2427,7 @@ msgstr ""
 msgid "Escalade automatique N2 → N3"
 msgstr ""
 
-#: templates/wizard.html.twig
+#: templates/wizard.html.twig templates/audit/_unused.html.twig
 msgid "Aucun"
 msgstr ""
 
@@ -2764,7 +2435,7 @@ msgstr ""
 msgid "site(s)/client(s) avec un calendrier propre"
 msgstr ""
 
-#: templates/wizard.html.twig src/CalendarBuilder.php:76 src/Config.php:151
+#: templates/wizard.html.twig src/CalendarBuilder.php:76 src/Config.php:153
 msgid "Horaires standard"
 msgstr ""
 
@@ -3552,8 +3223,16 @@ msgstr ""
 msgid "%1$d objet(s) créé(s), %2$d complété(s), %3$d déjà à jour."
 msgstr ""
 
-#: templates/referentials.html.twig templates/asset_import.html.twig
+#: templates/referentials.html.twig
+msgid "Fichier refusé : choisissez un fichier CSV de 2 Mo au plus."
+msgstr ""
+
+#: templates/referentials.html.twig
 msgid "Choisissez une entité à laquelle vous avez accès."
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid "Tableau à importer"
 msgstr ""
 
 #: templates/referentials.html.twig
@@ -3573,6 +3252,31 @@ msgstr ""
 msgid "Visibles aussi dans les sous-entités (lieux, groupes, catégories)"
 msgstr ""
 
+#: templates/referentials.html.twig templates/address_plan.html.twig
+msgid "Fichier CSV"
+msgstr ""
+
+#: templates/referentials.html.twig
+#, php-format
+msgid ""
+"Ou collez le contenu du tableau ci-dessous (la première ligne porte les "
+"titres des colonnes). 2 Mo et %d lignes au plus."
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid "Contenu du tableau"
+msgstr ""
+
+#: templates/referentials.html.twig
+#: templates/_entity_structure_fields.html.twig
+#: templates/address_plan.html.twig
+msgid "Aperçu"
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid "Modèles à remplir"
+msgstr ""
+
 #: templates/referentials.html.twig
 msgid ""
 "Un modèle par type, avec les colonnes reconnues et des lignes d'exemple "
@@ -3589,12 +3293,27 @@ msgstr ""
 
 #: templates/referentials.html.twig
 #, php-format
+msgid "%d à créer"
+msgstr ""
+
+#: templates/referentials.html.twig
+#, php-format
 msgid "%d à compléter"
 msgstr ""
 
 #: templates/referentials.html.twig
 #, php-format
+msgid "%d déjà présent(s), ignoré(s)"
+msgstr ""
+
+#: templates/referentials.html.twig
+#, php-format
 msgid "%d en erreur, ignorée(s)"
+msgstr ""
+
+#: templates/referentials.html.twig templates/address_plan.html.twig
+#, php-format
+msgid "Seules les %d premières lignes sont lues."
 msgstr ""
 
 #: templates/referentials.html.twig
@@ -3611,6 +3330,15 @@ msgid ""
 "téléchargeable : sa première ligne porte les titres attendus."
 msgstr ""
 
+#: templates/referentials.html.twig
+#, php-format
+msgid "Colonnes non reconnues, ignorées : %s"
+msgstr ""
+
+#: templates/referentials.html.twig templates/address_plan.html.twig
+msgid "Ligne"
+msgstr ""
+
 #: templates/referentials.html.twig src/Referential/ReferentialImporter.php:99
 msgid "Nom complet"
 msgstr ""
@@ -3618,14 +3346,21 @@ msgstr ""
 #: templates/referentials.html.twig templates/wizard_docker_inventory.html.twig
 #: templates/address_plan.html.twig
 #: templates/audit/_custom_checks_settings.html.twig
-#: src/AssetImport/AssetImportLabels.php:42
 #: src/Referential/ReferentialImporter.php:97
-#: src/RuleImport/RuleImportLabels.php:138
 msgid "Nom"
 msgstr ""
 
 #: templates/referentials.html.twig
 msgid "Autres colonnes"
+msgstr ""
+
+#: templates/referentials.html.twig templates/address_plan.html.twig
+#: templates/antivirus_log.html.twig
+msgid "Résultat"
+msgstr ""
+
+#: templates/referentials.html.twig templates/address_plan.html.twig
+msgid "à créer"
 msgstr ""
 
 #: templates/referentials.html.twig
@@ -3643,6 +3378,10 @@ msgstr ""
 #: templates/referentials.html.twig
 #, php-format
 msgid "Parent créé par la ligne %d."
+msgstr ""
+
+#: templates/referentials.html.twig
+msgid "Aucune ligne à importer sous les titres."
 msgstr ""
 
 #: templates/blueprint_import.html.twig
@@ -3753,11 +3492,12 @@ msgstr ""
 #: templates/audit.html.twig templates/audit/_database.html.twig
 #: templates/audit/_health.html.twig templates/audit/_custom_checks.html.twig
 #: templates/audit/_api_access.html.twig templates/audit/_exposure.html.twig
+#: templates/audit/_unused.html.twig
 msgid "Ouvrir les réglages"
 msgstr ""
 
 #: templates/audit.html.twig templates/config.html.twig
-#: src/Audit/AuditControlCatalog.php:104
+#: src/Audit/AuditControlCatalog.php:105
 msgid "Fin de support des systèmes et du matériel"
 msgstr ""
 
@@ -3819,7 +3559,7 @@ msgstr ""
 msgid "Mensuel"
 msgstr ""
 
-#: templates/audit.html.twig templates/config.html.twig front/audit.php:169
+#: templates/audit.html.twig templates/config.html.twig front/audit.php:170
 msgid ""
 "Les notifications par e-mail de GLPI sont désactivées : activez-les dans "
 "Configuration > Notifications."
@@ -4052,71 +3792,6 @@ msgstr ""
 msgid "En cours"
 msgstr ""
 
-#: templates/asset_import_undo.html.twig front/history_restore.php:107
-msgid "Import de matériels"
-msgstr ""
-
-#: templates/asset_import_undo.html.twig
-msgid ""
-"Revoir les matériels créés par un import et, si besoin, annuler cet import."
-msgstr ""
-
-#: templates/asset_import_undo.html.twig
-msgid ""
-"Annuler supprime définitivement les matériels créés par cet import et "
-"inchangés depuis. Un matériel modifié, inventorié ou lié à un ticket, un "
-"contrat ou un document est gardé. Les intitulés créés avec l'import "
-"(modèles, lieux, fabricants...) restent en place."
-msgstr ""
-
-#: templates/asset_import_undo.html.twig
-#, php-format
-msgid "%d matériel"
-msgid_plural "%d matériels"
-msgstr[0] ""
-msgstr[1] ""
-
-#: templates/asset_import_undo.html.twig
-msgid "Supprimer définitivement les matériels créés par cet import ?"
-msgstr ""
-
-#: templates/asset_import_undo.html.twig
-#, php-format
-msgid "Annuler l'import (%d matériel à supprimer)"
-msgid_plural "Annuler l'import (%d matériels à supprimer)"
-msgstr[0] ""
-msgstr[1] ""
-
-#: templates/asset_import_undo.html.twig templates/asset_import.html.twig
-#: src/Data/RequestFormLibraryCatalog.php:326
-msgid "Matériel"
-msgstr ""
-
-#: templates/asset_import_undo.html.twig
-#, php-format
-msgid "Matériel n° %d"
-msgstr ""
-
-#: templates/asset_import_undo.html.twig
-msgid "supprimé"
-msgstr ""
-
-#: templates/asset_import_undo.html.twig
-msgid "modifié ou utilisé depuis l'import, sera gardé"
-msgstr ""
-
-#: templates/asset_import_undo.html.twig
-msgid "inchangé, mais vous n'avez pas le droit de le supprimer"
-msgstr ""
-
-#: templates/asset_import_undo.html.twig
-msgid "inchangé"
-msgstr ""
-
-#: templates/asset_import_undo.html.twig
-msgid "Aucun matériel dans cet import."
-msgstr ""
-
 #: templates/_entity_structure_fields.html.twig
 msgid ""
 "Se met à jour en direct pendant que vous réglez les options à gauche : rien "
@@ -4165,192 +3840,6 @@ msgstr ""
 
 #: templates/_entity_structure_fields.html.twig
 msgid "Aucune entité ajoutée pour l'instant."
-msgstr ""
-
-#: templates/asset_import.html.twig front/assetimport.php:117
-#: src/ConfigurationProfile.php:113
-msgid "Importer un parc"
-msgstr ""
-
-#: templates/asset_import.html.twig
-msgid ""
-"Créez en une fois les matériels d'un autre outil (Snipe-IT) ou d'un "
-"tableur : ordinateurs, écrans, imprimantes, téléphones, réseau, "
-"périphériques et actifs personnalisés. Les matériels déjà présents ne sont "
-"jamais modifiés, et relancer l'import avec le même fichier ne crée aucun "
-"doublon."
-msgstr ""
-
-#: templates/asset_import.html.twig
-msgid ""
-"Choisissez le fichier, demandez l'aperçu, vérifiez le type GLPI de chaque "
-"catégorie et les lignes refusées, puis créez les matériels."
-msgstr ""
-
-#: templates/asset_import.html.twig
-#, php-format
-msgid ""
-"%1$d matériel(s) créé(s), %2$d déjà présent(s), %3$d intitulé(s) créé(s)."
-msgstr ""
-
-#: templates/asset_import.html.twig
-msgid "Ce fichier n'est pas une correspondance enregistrée par cette page."
-msgstr ""
-
-#: templates/asset_import.html.twig
-msgid ""
-"Rien n'a été créé : vos choix ou des données de GLPI ont changé depuis "
-"l'aperçu. Vérifiez le nouvel aperçu ci-dessous, puis confirmez."
-msgstr ""
-
-#: templates/asset_import.html.twig
-msgid "D'où vient le fichier ?"
-msgstr ""
-
-#: templates/asset_import.html.twig
-msgid "Autre outil ou tableur"
-msgstr ""
-
-#: templates/asset_import.html.twig
-msgid "Dates écrites avec des barres"
-msgstr ""
-
-#: templates/asset_import.html.twig
-msgid "Où sont créés les matériels et les intitulés manquants."
-msgstr ""
-
-#: templates/asset_import.html.twig
-msgid "Correspondance enregistrée (facultatif)"
-msgstr ""
-
-#: templates/asset_import.html.twig
-msgid "Le fichier JSON téléchargé depuis un aperçu précédent."
-msgstr ""
-
-#: templates/asset_import.html.twig
-msgid ""
-"Créer les intitulés manquants (fabricants, modèles, types, lieux, statuts, "
-"fournisseurs) que vous avez le droit de créer"
-msgstr ""
-
-#: templates/asset_import.html.twig
-msgid "Préparer le fichier"
-msgstr ""
-
-#: templates/asset_import.html.twig
-msgid ""
-"ouvrez « Reports > Custom Asset Report », cochez les colonnes utiles "
-"(étiquette, numéro de série, modèle, catégorie, fabricant, statut, lieu, "
-"identifiant de l'utilisateur, achat, garantie), puis générez le rapport CSV. "
-"L'export de la liste des actifs convient aussi."
-msgstr ""
-
-#: templates/asset_import.html.twig
-msgid "télécharger un modèle à remplir"
-msgstr ""
-
-#: templates/asset_import.html.twig
-msgid ""
-"Un matériel est reconnu par son numéro de série ou d'inventaire, à défaut "
-"par son nom, parmi ceux des entités auxquelles vous avez accès."
-msgstr ""
-
-#: templates/asset_import.html.twig
-msgid ""
-"Un utilisateur introuvable ne bloque pas la ligne : son nom est gardé en "
-"texte sur la fiche."
-msgstr ""
-
-#: templates/asset_import.html.twig
-#, php-format
-msgid "%d écartée(s) par votre choix"
-msgstr ""
-
-#: templates/asset_import.html.twig
-msgid "Quel type de matériel GLPI pour chaque catégorie ?"
-msgstr ""
-
-#: templates/asset_import.html.twig
-msgid "Type par défaut"
-msgstr ""
-
-#: templates/asset_import.html.twig
-msgid "Aucun : refuser la ligne"
-msgstr ""
-
-#: templates/asset_import.html.twig
-msgid "Correspondance des colonnes"
-msgstr ""
-
-#: templates/asset_import.html.twig
-msgid "Non importé"
-msgstr ""
-
-#: templates/asset_import.html.twig
-msgid ""
-"Aucune colonne reconnue : vérifiez l'origine du fichier, ou choisissez les "
-"colonnes ci-dessus puis mettez l'aperçu à jour."
-msgstr ""
-
-#: templates/asset_import.html.twig
-#, php-format
-msgid "Colonnes non importées : %s"
-msgstr ""
-
-#: templates/asset_import.html.twig
-#, php-format
-msgid "À créer, %1$s : %2$s"
-msgstr ""
-
-#: templates/asset_import.html.twig
-msgid "Mettre à jour l'aperçu"
-msgstr ""
-
-#: templates/asset_import.html.twig
-#, php-format
-msgid "Créer %d matériel"
-msgid_plural "Créer %d matériels"
-msgstr[0] ""
-msgstr[1] ""
-
-#: templates/asset_import.html.twig
-msgid "Enregistrer la correspondance (JSON)"
-msgstr ""
-
-#: templates/asset_import.html.twig
-msgid "Caractéristiques"
-msgstr ""
-
-#: templates/asset_import.html.twig
-msgid "Affectation"
-msgstr ""
-
-#: templates/asset_import.html.twig
-msgid "Achat"
-msgstr ""
-
-#: templates/asset_import.html.twig
-msgid "déjà présent, ignoré"
-msgstr ""
-
-#: templates/asset_import.html.twig
-msgid "dans la corbeille"
-msgstr ""
-
-#: templates/asset_import.html.twig
-msgid "écartée"
-msgstr ""
-
-#: templates/asset_import.html.twig
-msgid "Ne pas importer"
-msgstr ""
-
-#: templates/asset_import.html.twig
-msgid "jour/mois/année (31/12/2025)"
-msgstr ""
-
-#: templates/asset_import.html.twig
-msgid "mois/jour/année (12/31/2025)"
 msgstr ""
 
 #: templates/deploy.html.twig
@@ -4756,7 +4245,7 @@ msgid "Revenir aux colonnes"
 msgstr ""
 
 #: templates/address_plan.html.twig front/addressplan.php:71
-#: src/ConfigurationProfile.php:106 src/UsageTabs.php:51
+#: src/ConfigurationProfile.php:106 src/UsageTabs.php:49
 msgid "Plan d'adressage"
 msgstr ""
 
@@ -4885,6 +4374,7 @@ msgstr ""
 #: templates/config.html.twig templates/_antivirus_settings.html.twig
 #: templates/audit/_database_settings.html.twig
 #: templates/audit/_health_settings.html.twig
+#: templates/audit/_unused_settings.html.twig
 #: templates/audit/_custom_checks_settings.html.twig
 #: templates/audit/_api_access_settings.html.twig
 msgid "Enregistrer"
@@ -4915,7 +4405,7 @@ msgstr ""
 msgid "Modèle et destinataires du rapport d'audit périodique."
 msgstr ""
 
-#: templates/config.html.twig src/Audit/AuditControlCatalog.php:126
+#: templates/config.html.twig src/Audit/AuditControlCatalog.php:127
 #: src/Audit/Checks/CronHealthCheck.php:38
 msgid "Actions automatiques"
 msgstr ""
@@ -4981,6 +4471,7 @@ msgstr ""
 
 #: templates/config.html.twig templates/audit/_database_settings.html.twig
 #: templates/audit/_health_settings.html.twig
+#: templates/audit/_unused_settings.html.twig
 msgid "Exceptions justifiées"
 msgstr ""
 
@@ -5900,6 +5391,15 @@ msgid "Valeur actuelle"
 msgstr ""
 
 #: templates/audit/_session_security.html.twig
+#: templates/audit/_api_access.html.twig templates/audit/_references.html.twig
+#: templates/audit/_control_rows.html.twig templates/audit/_exposure.html.twig
+#: templates/audit/_custom_checks_settings.html.twig
+#: templates/audit/_unused.html.twig
+#: src/Audit/Framework/ReferenceReport.php:197
+msgid "État"
+msgstr ""
+
+#: templates/audit/_session_security.html.twig
 msgid "Pourquoi c'est important"
 msgstr ""
 
@@ -5967,6 +5467,7 @@ msgstr ""
 
 #: templates/audit/_database_settings.html.twig
 #: templates/audit/_health_settings.html.twig
+#: templates/audit/_unused_settings.html.twig
 msgid ""
 "Si un écart est voulu, écrivez pourquoi : il reste affiché avec cette "
 "justification, comme simple information, et ne baisse plus la note. Laissez "
@@ -5981,7 +5482,7 @@ msgstr ""
 
 #: templates/audit/_api_access.html.twig
 #: templates/audit/_api_access_settings.html.twig
-#: src/Audit/AuditControlCatalog.php:125 src/Audit/Checks/ApiAccessCheck.php:37
+#: src/Audit/AuditControlCatalog.php:126 src/Audit/Checks/ApiAccessCheck.php:37
 msgid "Accès par API"
 msgstr ""
 
@@ -6094,6 +5595,7 @@ msgstr ""
 #: templates/audit/_control_rows.html.twig templates/audit/_exposure.html.twig
 #: src/Audit/Exposure/InstanceExposure.php:210
 #: src/Audit/Health/HealthReport.php:129
+#: src/Audit/Unused/UnusedConfiguration.php:409
 #, php-format
 msgid "Exception acceptée : %s"
 msgstr ""
@@ -6152,6 +5654,21 @@ msgstr ""
 #: templates/audit/_exposure.html.twig
 #: src/Audit/Exposure/InstanceExposure.php:213
 msgid "Documentation officielle de GLPI"
+msgstr ""
+
+#: templates/audit/_unused_settings.html.twig templates/audit/_unused.html.twig
+#: src/Audit/AuditControlCatalog.php:131
+msgid "Configuration inutilisée"
+msgstr ""
+
+#: templates/audit/_unused_settings.html.twig
+msgid "Période regardée (mois)"
+msgstr ""
+
+#: templates/audit/_unused_settings.html.twig
+msgid ""
+"Un élément est signalé s'il existait avant cette période et n'a pas servi "
+"depuis. Mettre 0 pour ne pas faire ce contrôle."
 msgstr ""
 
 #: templates/audit/_blueprint_drift.html.twig
@@ -6365,6 +5882,66 @@ msgid ""
 "indicatif). Un numéro qui n'existe pas dans le référentiel est ignoré."
 msgstr ""
 
+#: templates/audit/_unused.html.twig
+msgid ""
+"Contrôle désactivé : indiquez une période dans les réglages pour l'activer."
+msgstr ""
+
+#: templates/audit/_unused.html.twig
+#, php-format
+msgid ""
+"Ce qui alourdit les listes sans plus servir. L'audit regarde les tickets, "
+"changements et problèmes créés depuis le %s, ainsi que les règles, modèles, "
+"formulaires, entités et plugins. Les éléments créés après cette date ne sont "
+"pas signalés. Rien n'est masqué, désactivé ni supprimé."
+msgstr ""
+
+#: templates/audit/_unused.html.twig
+msgid "Pourquoi"
+msgstr ""
+
+#: templates/audit/_unused.html.twig
+msgid "Créé le"
+msgstr ""
+
+#: templates/audit/_unused.html.twig
+msgid "Dernier usage daté"
+msgstr ""
+
+#: templates/audit/_unused.html.twig
+msgid "Inutilisé"
+msgstr ""
+
+#: templates/audit/_unused.html.twig
+msgid "À vérifier"
+msgstr ""
+
+#: templates/audit/_unused.html.twig src/Install/BackupPage.php:98
+msgid "Inconnu"
+msgstr ""
+
+#: templates/audit/_unused.html.twig
+#, php-format
+msgid "Et %d autre(s) : la liste montre les premiers."
+msgstr ""
+
+#: templates/audit/_unused.html.twig
+#, php-format
+msgid ""
+"%d élément(s) non affiché(s) : GLPI demande d'abord de confirmer votre mot "
+"de passe."
+msgstr ""
+
+#: templates/audit/_unused.html.twig
+msgid "Ouvrir la liste pour le confirmer"
+msgstr ""
+
+#: templates/audit/_unused.html.twig
+#, php-format
+msgid ""
+"%d élément(s) non affiché(s) : votre profil ne permet pas de les ouvrir."
+msgstr ""
+
 #: templates/audit/_api_access_settings.html.twig
 msgid "Signaler un accès par API inutilisé depuis (jours)"
 msgstr ""
@@ -6497,86 +6074,86 @@ msgstr ""
 msgid "Journal antivirus"
 msgstr ""
 
-#: front/audit.php:55
+#: front/audit.php:56
 msgid "Correction appliquée."
 msgstr ""
 
-#: front/audit.php:67
+#: front/audit.php:68
 msgid "Nouvelle valeur adoptée : elle devient la référence du Blueprint."
 msgstr ""
 
-#: front/audit.php:69
+#: front/audit.php:70
 msgid ""
 "Cet écart ne peut pas être adopté ici : reportez la valeur dans l'assistant."
 msgstr ""
 
-#: front/audit.php:81
+#: front/audit.php:82
 msgid "Client d'API désactivé. Vous pouvez le réactiver depuis sa fiche."
 msgstr ""
 
-#: front/audit.php:83
+#: front/audit.php:84
 msgid ""
 "Ce client d'API n'a pas été désactivé : il a servi ou changé entre-temps."
 msgstr ""
 
-#: front/audit.php:94
+#: front/audit.php:95
 msgid "Action automatique réactivée."
 msgstr ""
 
-#: front/audit.php:96
+#: front/audit.php:97
 msgid ""
 "Cette action automatique n'a pas été réactivée : elle n'est plus désactivée "
 "ou n'est pas indispensable."
 msgstr ""
 
-#: front/audit.php:107
+#: front/audit.php:108
 msgid ""
 "Ces réglages sont maintenant dans Configuration > Plugins > Configuration "
 "GLPI Auto."
 msgstr ""
 
-#: front/audit.php:122 src/ConfigSettings.php:320
+#: front/audit.php:123 src/ConfigSettings.php:334
 msgid "Activez d'abord le contrôle de fin de support."
 msgstr ""
 
-#: front/audit.php:124
+#: front/audit.php:125
 msgid ""
 "Mode hors ligne : aucun téléchargement. Importez un fichier endoflife.date à "
 "la place."
 msgstr ""
 
-#: front/audit.php:126
+#: front/audit.php:127
 msgid "Aucune correspondance : rien à télécharger."
 msgstr ""
 
-#: front/audit.php:130
+#: front/audit.php:131
 #, php-format
 msgid "Dates téléchargées pour %d produit(s)."
 msgstr ""
 
-#: front/audit.php:133
+#: front/audit.php:134
 #, php-format
 msgid ""
 "Téléchargement impossible pour : %s (produit inconnu d'endoflife.date ou "
 "site injoignable). Les dates déjà en cache sont gardées."
 msgstr ""
 
-#: front/audit.php:174
+#: front/audit.php:175
 msgid "Rapport d'audit mis en file d'envoi."
 msgstr ""
 
-#: front/audit.php:177
+#: front/audit.php:178
 msgid ""
 "Aucune notification active n'a pu envoyer le rapport : vérifiez la "
 "notification et ses destinataires."
 msgstr ""
 
-#: front/audit.php:186 src/Blueprint/FieldGroupLabel.php:60
-#: src/ConfigurationProfile.php:105 src/UsageTabs.php:49
+#: front/audit.php:187 src/Blueprint/FieldGroupLabel.php:60
+#: src/ConfigurationProfile.php:105 src/UsageTabs.php:47
 msgid "Audit de configuration"
 msgstr ""
 
-#: front/audit.php:229
+#: front/audit.php:230
 #, php-format
 msgid ""
 "%d nouveau constat critique détecté depuis la dernière vérification "
@@ -6798,33 +6375,19 @@ msgstr ""
 msgid "Seuls les points de sauvegarde manuels peuvent être supprimés."
 msgstr ""
 
-#: front/history_restore.php:55
+#: front/history_restore.php:50
 msgid "Ce Blueprint n'est pas exploitable."
 msgstr ""
 
-#: front/history_restore.php:70
-#, php-format
-msgid ""
-"%1$d règle(s) supprimée(s), %2$d modifiée(s) depuis l'import et gardée(s), "
-"%3$d déjà absente(s), %4$d refusée(s) par GLPI."
-msgstr ""
-
-#: front/history_restore.php:102
-#, php-format
-msgid ""
-"%1$d matériel(s) supprimé(s), %2$d modifié(s) ou utilisé(s) depuis l'import "
-"et gardé(s), %3$d déjà absent(s), %4$d refusé(s) par GLPI."
-msgstr ""
-
-#: front/history_restore.php:134
+#: front/history_restore.php:66
 msgid "Aucun champ sélectionné : rien n'a été restauré."
 msgstr ""
 
-#: front/history_restore.php:142
+#: front/history_restore.php:74
 msgid "Restauration appliquée. Vérifiez chaque étape avant de valider."
 msgstr ""
 
-#: front/history_restore.php:146
+#: front/history_restore.php:78
 msgid "Restaurer une configuration"
 msgstr ""
 
@@ -6912,8 +6475,8 @@ msgstr ""
 msgid "Exporter ce Blueprint"
 msgstr ""
 
-#: front/ruleimport.php:55
-msgid "Import :"
+#: front/referentials.php:93
+msgid "Erreur"
 msgstr ""
 
 #: front/wizard.php:365
@@ -7612,150 +7175,6 @@ msgid ""
 "prévenez votre service informatique."
 msgstr ""
 
-#: src/AssetImport/AssetImporter.php:254
-#: src/Referential/ReferentialImporter.php:250
-#: src/RuleImport/RuleImporter.php:225
-msgid "création refusée par GLPI."
-msgstr ""
-
-#: src/AssetImport/AssetImporter.php:259
-msgid "matériel créé, mais données d'achat refusées par GLPI."
-msgstr ""
-
-#: src/AssetImport/AssetImportJournal.php:61
-#, php-format
-msgid "Import de matériels (%d)"
-msgstr ""
-
-#: src/AssetImport/AssetImportLabels.php:45
-msgid "Catégorie d'origine (type)"
-msgstr ""
-
-#: src/AssetImport/AssetImportLabels.php:48
-msgid "Référence du modèle"
-msgstr ""
-
-#: src/AssetImport/AssetImportLabels.php:51
-msgid "Lieu par défaut (si le lieu est vide)"
-msgstr ""
-
-#: src/AssetImport/AssetImportLabels.php:52
-msgid "Utilisateur (identifiant)"
-msgstr ""
-
-#: src/AssetImport/AssetImportLabels.php:53
-msgid "Courriel de l'utilisateur"
-msgstr ""
-
-#: src/AssetImport/AssetImportLabels.php:55
-msgid "Confié à : personne, lieu ou matériel"
-msgstr ""
-
-#: src/AssetImport/AssetImportLabels.php:60
-msgid "Prix d'achat"
-msgstr ""
-
-#: src/AssetImport/AssetImportLabels.php:61
-msgid "Garantie (mois)"
-msgstr ""
-
-#: src/AssetImport/AssetImportLabels.php:110
-msgid "Type de matériel inconnu : choisissez un type par défaut."
-msgstr ""
-
-#: src/AssetImport/AssetImportLabels.php:111
-#, php-format
-msgid "Choisissez le type GLPI de la catégorie « %s »."
-msgstr ""
-
-#: src/AssetImport/AssetImportLabels.php:113
-#: src/RuleImport/RuleImportLabels.php:178
-#, php-format
-msgid ""
-"%1$s « %2$s » : plusieurs portent ce nom, écrivez le nom complet (par "
-"exemple Support > Niveau 1)."
-msgstr ""
-
-#: src/AssetImport/AssetImportLabels.php:114
-#, php-format
-msgid ""
-"Le groupe « %s » ne peut pas contenir de matériel (réglage de sa fiche)."
-msgstr ""
-
-#: src/AssetImport/AssetImportLabels.php:115
-#, php-format
-msgid ""
-"Le statut « %s » n'est pas proposé pour ce type de matériel (réglage de sa "
-"fiche dans GLPI)."
-msgstr ""
-
-#: src/AssetImport/AssetImportLabels.php:116
-#, php-format
-msgid ""
-"« %s » n'est pas dans la liste des types de GLPI : ce champ restera vide."
-msgstr ""
-
-#: src/AssetImport/AssetImportLabels.php:117
-#, php-format
-msgid ""
-"Utilisateur « %s » introuvable parmi ceux que vous pouvez consulter : le nom "
-"sera gardé en texte."
-msgstr ""
-
-#: src/AssetImport/AssetImportLabels.php:118
-msgid ""
-"Données d'achat non reprises : ce type ne les accepte pas, ou vous n'avez "
-"pas le droit de les créer."
-msgstr ""
-
-#: src/AssetImport/AssetImportLabels.php:127
-#: src/RuleImport/RuleImportLabels.php:177
-#, php-format
-msgid "%1$s « %2$s » introuvable parmi ceux que vous pouvez consulter."
-msgstr ""
-
-#: src/AssetImport/AssetImportLabels.php:128
-#, php-format
-msgid ""
-"%1$s « %2$s » introuvable : cochez la création des intitulés manquants, ou "
-"créez-le d'abord (import des référentiels pour une arborescence)."
-msgstr ""
-
-#: src/AssetImport/AssetImportLabels.php:135
-msgid "Ni nom, ni numéro de série, ni numéro d'inventaire."
-msgstr ""
-
-#: src/AssetImport/AssetImportLabels.php:136
-#: src/Referential/ReferentialImporter.php:334
-#: src/RuleImport/RuleImportLabels.php:213
-#, php-format
-msgid "Valeur trop longue (255 caractères au plus) : %s."
-msgstr ""
-
-#: src/AssetImport/AssetImportLabels.php:137
-#, php-format
-msgid ""
-"Date « %s » illisible : écrivez-la sous la forme 2025-09-01, ou changez le "
-"format des dates."
-msgstr ""
-
-#: src/AssetImport/AssetImportLabels.php:138
-#, php-format
-msgid "Prix « %s » illisible ou ambigu : écrivez-le sous la forme 1234.50."
-msgstr ""
-
-#: src/AssetImport/AssetImportLabels.php:139
-#, php-format
-msgid "Garantie « %s » illisible : nombre de mois attendu, 600 au plus."
-msgstr ""
-
-#: src/AssetImport/AssetImportLabels.php:140
-#: src/Referential/ReferentialImporter.php:337
-#: src/RuleImport/RuleImportLabels.php:214
-#, php-format
-msgid "Doublon de la ligne %s du tableau."
-msgstr ""
-
 #: src/Audit/Api/ApiAccess.php:331 src/Audit/Health/CronHealth.php:162
 #: src/Audit/ParkAudit.php:101
 #, php-format
@@ -8045,137 +7464,137 @@ msgstr ""
 msgid "Réglages de ce contrôle"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:95 src/Audit/Custom/ConfigSource.php:69
+#: src/Audit/AuditControlCatalog.php:96 src/Audit/Custom/ConfigSource.php:69
 msgid "Notifications activées"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:96
+#: src/Audit/AuditControlCatalog.php:97
 msgid "Adresse des entités"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:97
+#: src/Audit/AuditControlCatalog.php:98
 msgid "Adresse e-mail de l'administrateur"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:98
+#: src/Audit/AuditControlCatalog.php:99
 msgid "Statuts des éléments définis"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:99
+#: src/Audit/AuditControlCatalog.php:100
 msgid "Statuts recommandés présents"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:100
+#: src/Audit/AuditControlCatalog.php:101
 msgid "Intitulés en double"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:101
+#: src/Audit/AuditControlCatalog.php:102
 msgid "Logiciels en double"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:102
+#: src/Audit/AuditControlCatalog.php:103
 msgid "Matériel qui ne remonte plus"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:103
+#: src/Audit/AuditControlCatalog.php:104
 msgid "Garanties expirées ou proches"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:105
+#: src/Audit/AuditControlCatalog.php:106
 msgid "Fiches de matériel incomplètes"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:106
+#: src/Audit/AuditControlCatalog.php:107
 msgid "Cohérence du réseau"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:107
+#: src/Audit/AuditControlCatalog.php:108
 msgid "Logiciels sans catégorie"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:108
+#: src/Audit/AuditControlCatalog.php:109
 msgid "Calendrier actif"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:109
+#: src/Audit/AuditControlCatalog.php:110
 msgid "SLA définis"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:110
+#: src/Audit/AuditControlCatalog.php:111
 msgid "Catégories de tickets définies"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:111
+#: src/Audit/AuditControlCatalog.php:112
 msgid "Comptes par défaut neutralisés"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:112
+#: src/Audit/AuditControlCatalog.php:113
 msgid "Politique de mots de passe"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:113
+#: src/Audit/AuditControlCatalog.php:114
 msgid "Double authentification des comptes à privilèges"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:114
+#: src/Audit/AuditControlCatalog.php:115
 msgid "Revue des comptes à privilèges"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:115
+#: src/Audit/AuditControlCatalog.php:116
 msgid "Sessions et ré-authentification (GLPI 12)"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:116
+#: src/Audit/AuditControlCatalog.php:117
 msgid "Dictionnaires d'inventaire"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:117
+#: src/Audit/AuditControlCatalog.php:118
 msgid "Collecteurs de messagerie"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:118
+#: src/Audit/AuditControlCatalog.php:119
 msgid "Conformité au dernier Blueprint appliqué"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:119
+#: src/Audit/AuditControlCatalog.php:120
 msgid "Versions de GLPI et des plugins"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:120
+#: src/Audit/AuditControlCatalog.php:121
 msgid "Essais de connexion échoués"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:121
+#: src/Audit/AuditControlCatalog.php:122
 msgid "Instance hors production isolée"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:122
+#: src/Audit/AuditControlCatalog.php:123
 msgid "Analyse antivirus des documents"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:123
+#: src/Audit/AuditControlCatalog.php:124
 msgid "Exposition de l'instance : réglages"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:124
+#: src/Audit/AuditControlCatalog.php:125
 msgid "Exposition de l'instance : dossiers servis par le web"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:127
+#: src/Audit/AuditControlCatalog.php:128
 #: src/Audit/Checks/NotificationQueueCheck.php:38
 #: src/Audit/Health/QueueHealth.php:98
 msgid "File des notifications"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:128
+#: src/Audit/AuditControlCatalog.php:129
 msgid "État de la base de données"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:129
+#: src/Audit/AuditControlCatalog.php:130
 msgid "Conservation des journaux et taille de la base"
 msgstr ""
 
-#: src/Audit/AuditReportCron.php:51
+#: src/Audit/AuditReportCron.php:52
 msgid "Envoie par e-mail le rapport périodique de l'audit de configuration"
 msgstr ""
 
@@ -8366,7 +7785,7 @@ msgstr ""
 #: src/Audit/Checks/GhostAssetsCheck.php:49
 #: src/Audit/Checks/IncompleteAssetsCheck.php:43
 #: src/Audit/Checks/UncategorizedSoftwareCheck.php:41
-#: src/Audit/Checks/WarrantyCheck.php:45 src/UsageTabs.php:114
+#: src/Audit/Checks/WarrantyCheck.php:45
 msgid "Parc"
 msgstr ""
 
@@ -8541,7 +7960,7 @@ msgid ""
 "générés et la conformité."
 msgstr ""
 
-#: src/Audit/Checks/FailedLoginsCheck.php:45 src/ConfigSettings.php:72
+#: src/Audit/Checks/FailedLoginsCheck.php:45 src/ConfigSettings.php:73
 msgid "Connexions"
 msgstr ""
 
@@ -9513,6 +8932,10 @@ msgstr ""
 
 #: src/Audit/Checks/UncategorizedSoftwareCheck.php:91
 msgid "Classer"
+msgstr ""
+
+#: src/Audit/Checks/UnusedConfigurationCheck.php:36 src/Config.php:118
+msgid "Configuration"
 msgstr ""
 
 #: src/Audit/Checks/WarrantyCheck.php:105
@@ -10954,6 +10377,140 @@ msgid ""
 "Aucun nouveau ticket : les matériels concernés ont déjà un ticket ouvert."
 msgstr ""
 
+#: src/Audit/Unused/UnusedConfiguration.php:190
+msgid "Date de création inconnue."
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:193
+msgid ""
+"Rempli automatiquement d'après un annuaire, un domaine ou une étiquette : il "
+"peut encore servir."
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:196
+#, php-format
+msgid "Ce groupe a des membres, mais n'a reçu aucun ticket depuis le %s."
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:241
+msgid ""
+"GLPI n'enregistre pas l'utilisation de ce gabarit : un technicien le choisit "
+"peut-être."
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:246
+msgid "L'historique de GLPI ne couvre pas toute la période regardée."
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:249
+msgid ""
+"Des tickets fermés sont supprimés automatiquement : un usage a pu "
+"disparaître."
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:253
+msgid ""
+"Une règle active choisit ce type d'élément d'après un texte : cet usage ne "
+"peut pas être vérifié."
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:285
+#, php-format
+msgid ""
+"Aucun membre, aucun ticket depuis le %s, et rien d'autre dans GLPI ne cite "
+"ce groupe."
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:286
+msgid "Aucun utilisateur n'a ce profil, et rien d'autre dans GLPI ne le cite."
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:287
+msgid ""
+"Aucun utilisateur, aucun élément et aucun ticket dans cette entité ni dans "
+"ses sous-entités."
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:288
+msgid ""
+"Rien dans GLPI ne cite cet élément : ni entité, ni règle, ni modèle, ni "
+"formulaire."
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:289
+#, php-format
+msgid ""
+"Aucun ticket, changement ni problème depuis le %s, et aucune règle, aucun "
+"modèle ni formulaire ne cite cet élément."
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:321
+msgid "Règle désactivée, mais GLPI ne dit pas depuis quand."
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:323
+#, php-format
+msgid "Règle désactivée, sans aucune modification depuis le %s."
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:366
+msgid ""
+"Vous ne voyez pas toutes les entités : un élément peut servir dans une autre."
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:367
+msgid ""
+"Demandez l'audit à une personne qui voit toutes les entités, ou affichez "
+"toute l'arborescence."
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:371
+msgid "Votre profil ne permet pas de lire ces éléments."
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:372
+msgid "Demandez l'audit à une personne qui a ce droit."
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:376
+msgid "La base de données n'a pas permis cette recherche."
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:377
+msgid "Regardez le journal des erreurs de GLPI, puis relancez l'audit."
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:384
+#, php-format
+msgid "%1$d inutilisé(s), %2$d à vérifier, sur %3$d"
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:385
+msgid "Ouvrez chaque fiche avant de décider."
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:419
+msgid "Des éléments de configuration ne servent plus"
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:420
+msgid "Des éléments de configuration servent peut-être encore"
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:422
+msgid ""
+"Ouvrez la liste, puis chaque fiche, avant de décider. L'audit ne masque, ne "
+"désactive et ne supprime rien."
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:423
+msgid "Voir la liste et les raisons"
+msgstr ""
+
+#: src/Audit/Unused/UnusedTypes.php:82
+msgid "Règles désactivées"
+msgstr ""
+
 #: src/AuditRequestFormBuilder.php:66
 msgid "Type d'audit"
 msgstr ""
@@ -11124,19 +10681,15 @@ msgstr ""
 msgid "Type de demande"
 msgstr ""
 
-#: src/Config.php:116
-msgid "Configuration"
-msgstr ""
-
-#: src/Config.php:122
+#: src/Config.php:124
 msgid "Mono-entité : une seule structure, pas de sous-entités"
 msgstr ""
 
-#: src/Config.php:123
+#: src/Config.php:125
 msgid "Multi-entité : plusieurs sites ou services d'une même entreprise"
 msgstr ""
 
-#: src/Config.php:124
+#: src/Config.php:126
 msgid "Multi-entité : infogérance de plusieurs entreprises clientes (MSP)"
 msgstr ""
 
@@ -11154,146 +10707,150 @@ msgstr ""
 msgid "Sauvegarde automatique avant application"
 msgstr ""
 
-#: src/ConfigSettings.php:69
+#: src/ConfigSettings.php:70
 msgid "Général"
 msgstr ""
 
-#: src/ConfigSettings.php:70
+#: src/ConfigSettings.php:71
 msgid "Audit"
 msgstr ""
 
-#: src/ConfigSettings.php:71
+#: src/ConfigSettings.php:72
 msgid "Fin de support"
 msgstr ""
 
-#: src/ConfigSettings.php:73
+#: src/ConfigSettings.php:74
 msgid "Environnement"
 msgstr ""
 
-#: src/ConfigSettings.php:74
+#: src/ConfigSettings.php:75
 msgid "Antivirus"
 msgstr ""
 
-#: src/ConfigSettings.php:76
+#: src/ConfigSettings.php:77
 msgid "Sauvegardes"
 msgstr ""
 
-#: src/ConfigSettings.php:150
+#: src/ConfigSettings.php:151
 msgid "Vérification des nouvelles versions enregistrée."
 msgstr ""
 
-#: src/ConfigSettings.php:185
+#: src/ConfigSettings.php:186
 msgid "Contrôles du parc enregistrés."
 msgstr ""
 
-#: src/ConfigSettings.php:198
+#: src/ConfigSettings.php:199
 msgid "Contrôle de l'exposition enregistré."
 msgstr ""
 
-#: src/ConfigSettings.php:209
+#: src/ConfigSettings.php:210
 msgid "Contrôle des accès par API enregistré."
 msgstr ""
 
-#: src/ConfigSettings.php:225
+#: src/ConfigSettings.php:226
 msgid "Contrôle de la santé de GLPI enregistré."
 msgstr ""
 
-#: src/ConfigSettings.php:237
+#: src/ConfigSettings.php:238
 msgid "Contrôle de la base de données enregistré."
 msgstr ""
 
-#: src/ConfigSettings.php:247
+#: src/ConfigSettings.php:251
+msgid "Contrôle de la configuration inutilisée enregistré."
+msgstr ""
+
+#: src/ConfigSettings.php:261
 msgid "Contrôle personnalisé enregistré."
 msgstr ""
 
-#: src/ConfigSettings.php:248
+#: src/ConfigSettings.php:262
 msgid ""
 "Contrôle personnalisé refusé : indiquez un nom, un seuil et une source que "
 "vous pouvez lire."
 msgstr ""
 
-#: src/ConfigSettings.php:258
+#: src/ConfigSettings.php:272
 msgid "Contrôle personnalisé supprimé."
 msgstr ""
 
-#: src/ConfigSettings.php:258
+#: src/ConfigSettings.php:272
 msgid "Ce contrôle personnalisé n'existe plus."
 msgstr ""
 
-#: src/ConfigSettings.php:273
+#: src/ConfigSettings.php:287
 msgid "Éléments surveillés enregistrés."
 msgstr ""
 
-#: src/ConfigSettings.php:296
+#: src/ConfigSettings.php:310
 msgid "Réglages du rapport d'audit enregistrés."
 msgstr ""
 
-#: src/ConfigSettings.php:311
+#: src/ConfigSettings.php:325
 msgid "Réglages de fin de support enregistrés."
 msgstr ""
 
-#: src/ConfigSettings.php:317
+#: src/ConfigSettings.php:331
 msgid ""
 "Correspondances proposées ajoutées : vérifiez-les avant de télécharger les "
 "dates."
 msgstr ""
 
-#: src/ConfigSettings.php:331
+#: src/ConfigSettings.php:345
 #, php-format
 msgid "%1$d cycle(s) importé(s) pour %2$s."
 msgstr ""
 
-#: src/ConfigSettings.php:333
+#: src/ConfigSettings.php:347
 msgid ""
 "Fichier refusé : choisissez le fichier JSON d'un produit endoflife.date (2 "
 "Mo au plus) et indiquez son identifiant, par exemple « windows »."
 msgstr ""
 
-#: src/ConfigSettings.php:352
+#: src/ConfigSettings.php:366
 msgid "Blocage levé."
 msgstr ""
 
-#: src/ConfigSettings.php:352
+#: src/ConfigSettings.php:366
 msgid "Ce blocage n'existe plus."
 msgstr ""
 
-#: src/ConfigSettings.php:361 src/Console/LoginGuardCommand.php:59
+#: src/ConfigSettings.php:375 src/Console/LoginGuardCommand.php:59
 #, php-format
 msgid "%d blocage(s) levé(s), essais notés effacés."
 msgstr ""
 
-#: src/ConfigSettings.php:367
+#: src/ConfigSettings.php:381
 #, php-format
 msgid "%d ancien(s) essai(s) ou blocage(s) terminé(s) supprimé(s)."
 msgstr ""
 
-#: src/ConfigSettings.php:392
+#: src/ConfigSettings.php:406
 msgid ""
 "Réglages enregistrés, mais la protection reste désactivée : ajoutez d'abord "
 "aux comptes exclus du blocage au moins un compte d'administration actif "
 "(compte de secours)."
 msgstr ""
 
-#: src/ConfigSettings.php:401
+#: src/ConfigSettings.php:415
 msgid "Protection des connexions activée."
 msgstr ""
 
-#: src/ConfigSettings.php:402
+#: src/ConfigSettings.php:416
 msgid ""
 "Réglages de la protection des connexions enregistrés (protection désactivée)."
 msgstr ""
 
-#: src/ConfigSettings.php:424
+#: src/ConfigSettings.php:438
 msgid ""
 "Adresse de production ignorée : saisissez une adresse complète commençant "
 "par http:// ou https://."
 msgstr ""
 
-#: src/ConfigSettings.php:430
+#: src/ConfigSettings.php:444
 msgid "Environnement enregistré : production, aucun bandeau n'est affiché."
 msgstr ""
 
-#: src/ConfigSettings.php:432
+#: src/ConfigSettings.php:446
 #, php-format
 msgid ""
 "Environnement enregistré : %s. Le bandeau s'affiche à la prochaine page "
@@ -11306,51 +10863,51 @@ msgid_plural "Profils de configuration"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/ConfigurationProfile.php:103 src/UsageTabs.php:48
+#: src/ConfigurationProfile.php:103 src/UsageTabs.php:46
 msgid "Profils et Blueprints"
 msgstr ""
 
-#: src/ConfigurationProfile.php:104 src/UsageTabs.php:50
+#: src/ConfigurationProfile.php:104 src/UsageTabs.php:48
 msgid "Historique"
 msgstr ""
 
-#: src/ConfigurationProfile.php:132 src/ConfigurationProfile.php:147
+#: src/ConfigurationProfile.php:128 src/ConfigurationProfile.php:143
 msgid "Installation simple"
 msgstr ""
 
-#: src/ConfigurationProfile.php:133
+#: src/ConfigurationProfile.php:129
 msgid "Plusieurs sites ou services (une seule entreprise)"
 msgstr ""
 
-#: src/ConfigurationProfile.php:134
+#: src/ConfigurationProfile.php:130
 msgid "Plusieurs entreprises clientes (infogérance)"
 msgstr ""
 
-#: src/ConfigurationProfile.php:135 src/ConfigurationProfile.php:153
+#: src/ConfigurationProfile.php:131 src/ConfigurationProfile.php:149
 msgid "Personnalisé"
 msgstr ""
 
-#: src/ConfigurationProfile.php:148
+#: src/ConfigurationProfile.php:144
 msgid "Un seul site, pas de sous-structure"
 msgstr ""
 
-#: src/ConfigurationProfile.php:149
+#: src/ConfigurationProfile.php:145
 msgid "Plusieurs sites ou services"
 msgstr ""
 
-#: src/ConfigurationProfile.php:150
+#: src/ConfigurationProfile.php:146
 msgid "Une seule entreprise, plusieurs équipes ou sites"
 msgstr ""
 
-#: src/ConfigurationProfile.php:151
+#: src/ConfigurationProfile.php:147
 msgid "Plusieurs entreprises clientes"
 msgstr ""
 
-#: src/ConfigurationProfile.php:152
+#: src/ConfigurationProfile.php:148
 msgid "Vous gérez GLPI pour le compte d'autres entreprises"
 msgstr ""
 
-#: src/ConfigurationProfile.php:154
+#: src/ConfigurationProfile.php:150
 msgid "Je configure tout moi-même"
 msgstr ""
 
@@ -11624,6 +11181,10 @@ msgstr ""
 
 #: src/Console/LoginGuardCommand.php:83
 msgid "activée"
+msgstr ""
+
+#: src/Console/LoginGuardCommand.php:84
+msgid "désactivée"
 msgstr ""
 
 #: src/Console/LoginGuardCommand.php:86
@@ -12050,6 +11611,10 @@ msgstr ""
 
 #: src/Data/RequestFormLibraryCatalog.php:322
 msgid "Site de travail"
+msgstr ""
+
+#: src/Data/RequestFormLibraryCatalog.php:326
+msgid "Matériel"
 msgstr ""
 
 #: src/Data/RequestFormLibraryCatalog.php:328
@@ -13022,10 +12587,6 @@ msgstr ""
 msgid "Localisation précise (bâtiment, étage, bureau ou salle)"
 msgstr ""
 
-#: src/Import/CsvForm.php:63
-msgid "Erreur"
-msgstr ""
-
 #: src/Import/CsvTicketImporter.php:353
 #, php-format
 msgid "Demande non retenue (importé de %s)."
@@ -13109,10 +12670,6 @@ msgstr ""
 
 #: src/Install/BackupPage.php:97
 msgid "À la demande"
-msgstr ""
-
-#: src/Install/BackupPage.php:98
-msgid "Inconnu"
 msgstr ""
 
 #: src/Install/BackupPage.php:141
@@ -13458,6 +13015,10 @@ msgstr ""
 msgid "vous n'avez pas le droit de créer cet objet dans cette entité."
 msgstr ""
 
+#: src/Referential/ReferentialImporter.php:250
+msgid "création refusée par GLPI."
+msgstr ""
+
 #: src/Referential/ReferentialImporter.php:332
 msgid "Nom manquant."
 msgstr ""
@@ -13468,6 +13029,11 @@ msgid ""
 "colonne « parent »."
 msgstr ""
 
+#: src/Referential/ReferentialImporter.php:334
+#, php-format
+msgid "Valeur trop longue (255 caractères au plus) : %s."
+msgstr ""
+
 #: src/Referential/ReferentialImporter.php:335
 #, php-format
 msgid "%s illisible : nombre décimal attendu, par exemple 48.8566."
@@ -13475,6 +13041,11 @@ msgstr ""
 
 #: src/Referential/ReferentialImporter.php:336
 msgid "Adresse de courriel invalide."
+msgstr ""
+
+#: src/Referential/ReferentialImporter.php:337
+#, php-format
+msgid "Doublon de la ligne %s du tableau."
 msgstr ""
 
 #: src/Referential/ReferentialImporter.php:338
@@ -13498,6 +13069,828 @@ msgstr ""
 
 #: src/RemoteWorkFormBuilder.php:117
 msgid "Jour(s) souhaité(s)"
+msgstr ""
+
+#: src/SlaBuilder.php:120
+#, php-format
+msgid "Calendrier du niveau de service « %s »"
+msgstr ""
+
+#: src/SlaBuilder.php:158 src/SlaBuilder.php:426
+#, php-format
+msgid "Prise en charge - %s"
+msgstr ""
+
+#: src/SlaBuilder.php:159 src/SlaBuilder.php:427
+#, php-format
+msgid "Résolution - %s"
+msgstr ""
+
+#: src/SlaBuilder.php:162 src/SlaBuilder.php:433
+#, php-format
+msgid "OLA prise en charge - %s"
+msgstr ""
+
+#: src/SlaBuilder.php:163 src/SlaBuilder.php:434
+#, php-format
+msgid "OLA résolution - %s"
+msgstr ""
+
+#: src/SlaBuilder.php:190
+msgid "Aucun (24h/24, 7j/7)"
+msgstr ""
+
+#: src/SlaBuilder.php:250
+#, php-format
+msgid "SLA - %s"
+msgstr ""
+
+#: src/SlaBuilder.php:487
+#, php-format
+msgid "Escalade - %s"
+msgstr ""
+
+#: src/SlaBuilder.php:498
+#, php-format
+msgid "Escalade N3 - %s"
+msgstr ""
+
+#: src/SocialMediaPostFormBuilder.php:70
+msgid "Réseau(x) concerné(s)"
+msgstr ""
+
+#: src/SocialMediaPostFormBuilder.php:74
+msgid "Date de publication souhaitée"
+msgstr ""
+
+#: src/StaffMovementFormBuilder.php:86
+msgid "Nom du salarié concerné"
+msgstr ""
+
+#: src/StaffMovementFormBuilder.php:121
+msgid "Date d'effet"
+msgstr ""
+
+#: src/StaffMovementFormBuilder.php:138
+msgid "le"
+msgstr ""
+
+#: src/SupplyOrderFormBuilder.php:59
+msgid "Article ou référence souhaité"
+msgstr ""
+
+#: src/TrainingRequestFormBuilder.php:64
+msgid "Intitulé de la formation souhaitée"
+msgstr ""
+
+#: src/UsageTabs.php:45
+msgid "Assistant"
+msgstr ""
+
+#: src/UsageTabs.php:50
+msgid "Importer des tickets"
+msgstr ""
+
+#: src/UsageTabs.php:52
+msgid "Référentiels"
+msgstr ""
+
+#: src/VehicleIncidentFormBuilder.php:137
+msgid "Date du sinistre"
+msgstr ""
+
+#: src/VehicleIncidentFormBuilder.php:141
+msgid "Dans quelle mesure le véhicule est-il immobilisé ou inutilisable ?"
+msgstr ""
+
+#: src/VehicleIncidentFormBuilder.php:143
+msgid "Un tiers est-il impliqué ?"
+msgstr ""
+
+#: src/VehicleIncidentFormBuilder.php:159
+msgid "Coordonnées et informations du tiers"
+msgstr ""
+
+#: src/VehicleIncidentFormBuilder.php:164
+msgid "Photos des dommages"
+msgstr ""
+
+#: src/VehicleMaintenanceFormBuilder.php:83
+msgid "Type d'entretien"
+msgstr ""
+
+#: src/VideoSurveillanceFormBuilder.php:101
+msgid "Localisation de l'équipement concerné"
+msgstr ""
+
+#: src/VideoSurveillanceFormBuilder.php:103
+msgid "Type de dysfonctionnement"
+msgstr ""
+
+#: src/WebhookTemplateBuilder.php:154
+msgid "Microsoft Teams (application Workflows)"
+msgstr ""
+
+#: src/WebhookTemplateBuilder.php:155
+msgid "Mattermost (webhook entrant)"
+msgstr ""
+
+#: src/WebhookTemplateBuilder.php:156
+msgid "SIEM ou collecteur de journaux (JSON signé de GLPI)"
+msgstr ""
+
+#: src/WebhookTemplateBuilder.php:168
+msgid "Nouveau ticket de priorité très haute ou majeure"
+msgstr ""
+
+#: src/WebhookTemplateBuilder.php:169
+msgid "Ticket modifié alors que son temps de résolution est dépassé"
+msgstr ""
+
+#: src/WebhookTemplateBuilder.php:183
+#, php-format
+msgid "%s : nouveau ticket critique"
+msgstr ""
+
+#: src/WebhookTemplateBuilder.php:184
+#, php-format
+msgid "%s : ticket en retard sur le temps de résolution"
+msgstr ""
+
+#: src/WebhookTemplateBuilder.php:192
+msgid ""
+"Dans Teams, ajoutez au canal le flux Workflows « Send webhook alerts to a "
+"channel » et collez ici l'adresse qu'il fournit."
+msgstr ""
+
+#: src/WebhookTemplateBuilder.php:193
+msgid ""
+"Dans Mattermost, créez un webhook entrant (Intégrations > Webhooks entrants) "
+"et collez ici son adresse."
+msgstr ""
+
+#: src/WebhookTemplateBuilder.php:194
+msgid ""
+"Collez ici l'adresse de réception HTTPS de votre SIEM. Il peut vérifier l'en-"
+"tête X-GLPI-signature avec le secret de l'onglet Sécurité."
+msgstr ""
+
+#: src/WebhookTemplateBuilder.php:197
+msgid ""
+"Modèle créé désactivé par Configuration GLPI Auto : rien n'est envoyé tant "
+"que vous ne remplacez pas l'adresse d'exemple et n'activez pas le webhook."
+msgstr ""
+
+#: src/WebhookTemplateBuilder.php:236
+msgid "Ticket critique"
+msgstr ""
+
+#: src/WebhookTemplateBuilder.php:237
+msgid "Ticket en retard sur le temps de résolution"
+msgstr ""
+
+#: src/WebhookTemplateBuilder.php:251 src/WebhookTemplateBuilder.php:273
+msgid "Ouvrir le ticket"
+msgstr ""
+
+#: src/WebsiteUpdateFormBuilder.php:68
+msgid "Page ou section concernée"
+msgstr ""
+
+#: src/WebsiteUpdateFormBuilder.php:70
+msgid "Type de modification"
+msgstr ""
+
+
+#: templates/rule_import.html.twig front/ruleimport.php:92
+#: src/ConfigurationProfile.php:115
+msgid "Importer des règles"
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid ""
+"Créez en une fois les règles déjà listées dans un tableur : droits et "
+"groupes donnés à la connexion, groupe chargé des tickets, entité du matériel "
+"inventorié. Une ligne du tableau donne une règle de GLPI. Les règles "
+"existantes ne sont jamais modifiées, et relancer l'import avec le même "
+"fichier ne crée aucun doublon."
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid ""
+"Téléchargez le modèle, remplissez-le dans votre tableur, enregistrez-le en "
+"CSV, puis vérifiez l'aperçu avant de créer les règles. Elles sont créées "
+"désactivées : relisez-les dans GLPI, puis activez-les."
+msgstr ""
+
+#: templates/rule_import.html.twig
+#, php-format
+msgid "%1$d règle(s) créée(s), %2$d déjà présente(s), %3$d groupe(s) créé(s)."
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid "Voir les règles dans GLPI"
+msgstr ""
+
+#: templates/rule_import.html.twig templates/asset_import.html.twig
+msgid "Revoir ou annuler cet import"
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid ""
+"Choisissez une entité à laquelle vous avez accès, ou décochez les sous-"
+"entités si vous n'y avez pas accès."
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid ""
+"Rien n'a été créé : des données de GLPI ont changé depuis l'aperçu. Vérifiez "
+"le nouvel aperçu ci-dessous, puis confirmez."
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid "Quelles règles voulez-vous créer ?"
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid "Début du nom des règles"
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid "Pour les retrouver facilement dans la liste des règles de GLPI."
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid ""
+"Où s'appliquent les règles de tickets et où sont créés les groupes "
+"manquants. Sans effet sur les autres règles."
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid "Aussi dans les sous-entités de cette entité"
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid "Créer les groupes qui n'existent pas encore"
+msgstr ""
+
+#: templates/rule_import.html.twig templates/asset_import.html.twig
+msgid "Rien n'est créé à cette étape."
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid ""
+"Un modèle par type de règle, avec des lignes d'exemple fictives à remplacer. "
+"Groupes, entités et profils s'écrivent avec leur nom dans GLPI (nom complet "
+"si plusieurs se ressemblent : Support > Niveau 1)."
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid "Critères acceptés"
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid ""
+"Un autre attribut de l'annuaire (« department » par exemple) se déclare "
+"d'abord dans GLPI :"
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid "Opérateurs acceptés"
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid "catégories de tickets"
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid "adresses IP"
+msgstr ""
+
+#: templates/rule_import.html.twig templates/asset_import.html.twig
+#, php-format
+msgid "%d refusée(s)"
+msgstr ""
+
+#: templates/rule_import.html.twig
+#, php-format
+msgid ""
+"Colonnes obligatoires introuvables dans la première ligne : %s. Partez du "
+"modèle téléchargeable : sa première ligne porte les titres attendus."
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid "Ces règles donnent des droits. Profils attribués :"
+msgstr ""
+
+#: templates/rule_import.html.twig templates/rule_import_undo.html.twig
+#, php-format
+msgid "%d règle"
+msgid_plural "%d règles"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/rule_import.html.twig
+#, php-format
+msgid "Groupes à créer : %s"
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid ""
+"GLPI s'arrête à la première règle d'entité qui correspond, et les nouvelles "
+"règles sont placées après les autres. Si une règle plus générale existe "
+"déjà, remontez les nouvelles avant elle :"
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid ""
+"Activer les règles dès leur création (sinon elles restent sans effet jusqu'à "
+"ce que vous les activiez)"
+msgstr ""
+
+#: templates/rule_import.html.twig
+#, php-format
+msgid "Créer %d règle"
+msgid_plural "Créer %d règles"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/rule_import.html.twig templates/asset_import.html.twig
+msgid "Exporter les lignes refusées"
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid "Si"
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid "Alors attribuer"
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid "Nom de la règle"
+msgstr ""
+
+#: templates/rule_import.html.twig templates/asset_import.html.twig
+msgid "refusée"
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid "déjà présente"
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid "et ses sous-entités"
+msgstr ""
+
+#: templates/rule_import.html.twig
+msgid "groupe à créer"
+msgstr ""
+
+#: templates/rule_import_undo.html.twig front/history_restore.php:79
+msgid "Import de règles"
+msgstr ""
+
+#: templates/rule_import_undo.html.twig
+msgid ""
+"Revoir les règles créées par un import et, si besoin, annuler cet import."
+msgstr ""
+
+#: templates/rule_import_undo.html.twig
+msgid ""
+"Annuler supprime seulement les règles créées par cet import et inchangées "
+"depuis. Une règle dont vous avez modifié les critères ou les actions est "
+"gardée. Les groupes créés avec l'import restent en place ; vérifiez aussi "
+"les habilitations des personnes connectées entre-temps si les règles étaient "
+"actives."
+msgstr ""
+
+#: templates/rule_import_undo.html.twig
+msgid "Supprimer les règles créées par cet import ?"
+msgstr ""
+
+#: templates/rule_import_undo.html.twig
+#, php-format
+msgid "Annuler l'import (%d règle à supprimer)"
+msgid_plural "Annuler l'import (%d règles à supprimer)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/rule_import_undo.html.twig
+msgid "Règle"
+msgstr ""
+
+#: templates/rule_import_undo.html.twig
+#, php-format
+msgid "Règle n° %d"
+msgstr ""
+
+#: templates/rule_import_undo.html.twig
+msgid "supprimée"
+msgstr ""
+
+#: templates/rule_import_undo.html.twig
+msgid "modifiée depuis l'import, sera gardée"
+msgstr ""
+
+#: templates/rule_import_undo.html.twig
+msgid "active"
+msgstr ""
+
+#: templates/rule_import_undo.html.twig
+msgid "Aucune règle dans cet import."
+msgstr ""
+
+#: templates/rule_import_undo.html.twig templates/asset_import_undo.html.twig
+msgid "Retour à l'historique"
+msgstr ""
+
+#: templates/asset_import_undo.html.twig front/history_restore.php:107
+msgid "Import de matériels"
+msgstr ""
+
+#: templates/asset_import_undo.html.twig
+msgid ""
+"Revoir les matériels créés par un import et, si besoin, annuler cet import."
+msgstr ""
+
+#: templates/asset_import_undo.html.twig
+msgid ""
+"Annuler supprime définitivement les matériels créés par cet import et "
+"inchangés depuis. Un matériel modifié, inventorié ou lié à un ticket, un "
+"contrat ou un document est gardé. Les intitulés créés avec l'import "
+"(modèles, lieux, fabricants...) restent en place."
+msgstr ""
+
+#: templates/asset_import_undo.html.twig
+#, php-format
+msgid "%d matériel"
+msgid_plural "%d matériels"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/asset_import_undo.html.twig
+msgid "Supprimer définitivement les matériels créés par cet import ?"
+msgstr ""
+
+#: templates/asset_import_undo.html.twig
+#, php-format
+msgid "Annuler l'import (%d matériel à supprimer)"
+msgid_plural "Annuler l'import (%d matériels à supprimer)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/asset_import_undo.html.twig
+#, php-format
+msgid "Matériel n° %d"
+msgstr ""
+
+#: templates/asset_import_undo.html.twig
+msgid "supprimé"
+msgstr ""
+
+#: templates/asset_import_undo.html.twig
+msgid "modifié ou utilisé depuis l'import, sera gardé"
+msgstr ""
+
+#: templates/asset_import_undo.html.twig
+msgid "inchangé, mais vous n'avez pas le droit de le supprimer"
+msgstr ""
+
+#: templates/asset_import_undo.html.twig
+msgid "inchangé"
+msgstr ""
+
+#: templates/asset_import_undo.html.twig
+msgid "Aucun matériel dans cet import."
+msgstr ""
+
+#: templates/asset_import.html.twig front/assetimport.php:117
+#: src/ConfigurationProfile.php:113
+msgid "Importer un parc"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid ""
+"Créez en une fois les matériels d'un autre outil (Snipe-IT) ou d'un "
+"tableur : ordinateurs, écrans, imprimantes, téléphones, réseau, "
+"périphériques et actifs personnalisés. Les matériels déjà présents ne sont "
+"jamais modifiés, et relancer l'import avec le même fichier ne crée aucun "
+"doublon."
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid ""
+"Choisissez le fichier, demandez l'aperçu, vérifiez le type GLPI de chaque "
+"catégorie et les lignes refusées, puis créez les matériels."
+msgstr ""
+
+#: templates/asset_import.html.twig
+#, php-format
+msgid ""
+"%1$d matériel(s) créé(s), %2$d déjà présent(s), %3$d intitulé(s) créé(s)."
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "Ce fichier n'est pas une correspondance enregistrée par cette page."
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid ""
+"Rien n'a été créé : vos choix ou des données de GLPI ont changé depuis "
+"l'aperçu. Vérifiez le nouvel aperçu ci-dessous, puis confirmez."
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "D'où vient le fichier ?"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "Autre outil ou tableur"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "Dates écrites avec des barres"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "Où sont créés les matériels et les intitulés manquants."
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "Correspondance enregistrée (facultatif)"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "Le fichier JSON téléchargé depuis un aperçu précédent."
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid ""
+"Créer les intitulés manquants (fabricants, modèles, types, lieux, statuts, "
+"fournisseurs) que vous avez le droit de créer"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "Préparer le fichier"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid ""
+"ouvrez « Reports > Custom Asset Report », cochez les colonnes utiles "
+"(étiquette, numéro de série, modèle, catégorie, fabricant, statut, lieu, "
+"identifiant de l'utilisateur, achat, garantie), puis générez le rapport CSV. "
+"L'export de la liste des actifs convient aussi."
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "télécharger un modèle à remplir"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid ""
+"Un matériel est reconnu par son numéro de série ou d'inventaire, à défaut "
+"par son nom, parmi ceux des entités auxquelles vous avez accès."
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid ""
+"Un utilisateur introuvable ne bloque pas la ligne : son nom est gardé en "
+"texte sur la fiche."
+msgstr ""
+
+#: templates/asset_import.html.twig
+#, php-format
+msgid "%d écartée(s) par votre choix"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "Quel type de matériel GLPI pour chaque catégorie ?"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "Type par défaut"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "Aucun : refuser la ligne"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "Correspondance des colonnes"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "Non importé"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid ""
+"Aucune colonne reconnue : vérifiez l'origine du fichier, ou choisissez les "
+"colonnes ci-dessus puis mettez l'aperçu à jour."
+msgstr ""
+
+#: templates/asset_import.html.twig
+#, php-format
+msgid "Colonnes non importées : %s"
+msgstr ""
+
+#: templates/asset_import.html.twig
+#, php-format
+msgid "À créer, %1$s : %2$s"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "Mettre à jour l'aperçu"
+msgstr ""
+
+#: templates/asset_import.html.twig
+#, php-format
+msgid "Créer %d matériel"
+msgid_plural "Créer %d matériels"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/asset_import.html.twig
+msgid "Enregistrer la correspondance (JSON)"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "Caractéristiques"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "Affectation"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "Achat"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "déjà présent, ignoré"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "dans la corbeille"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "écartée"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "Ne pas importer"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "jour/mois/année (31/12/2025)"
+msgstr ""
+
+#: templates/asset_import.html.twig
+msgid "mois/jour/année (12/31/2025)"
+msgstr ""
+
+#: front/history_restore.php:70
+#, php-format
+msgid ""
+"%1$d règle(s) supprimée(s), %2$d modifiée(s) depuis l'import et gardée(s), "
+"%3$d déjà absente(s), %4$d refusée(s) par GLPI."
+msgstr ""
+
+#: front/history_restore.php:102
+#, php-format
+msgid ""
+"%1$d matériel(s) supprimé(s), %2$d modifié(s) ou utilisé(s) depuis l'import "
+"et gardé(s), %3$d déjà absent(s), %4$d refusé(s) par GLPI."
+msgstr ""
+
+#: front/ruleimport.php:55
+msgid "Import :"
+msgstr ""
+
+#: src/AssetImport/AssetImporter.php:259
+msgid "matériel créé, mais données d'achat refusées par GLPI."
+msgstr ""
+
+#: src/AssetImport/AssetImportJournal.php:61
+#, php-format
+msgid "Import de matériels (%d)"
+msgstr ""
+
+#: src/AssetImport/AssetImportLabels.php:45
+msgid "Catégorie d'origine (type)"
+msgstr ""
+
+#: src/AssetImport/AssetImportLabels.php:48
+msgid "Référence du modèle"
+msgstr ""
+
+#: src/AssetImport/AssetImportLabels.php:51
+msgid "Lieu par défaut (si le lieu est vide)"
+msgstr ""
+
+#: src/AssetImport/AssetImportLabels.php:52
+msgid "Utilisateur (identifiant)"
+msgstr ""
+
+#: src/AssetImport/AssetImportLabels.php:53
+msgid "Courriel de l'utilisateur"
+msgstr ""
+
+#: src/AssetImport/AssetImportLabels.php:55
+msgid "Confié à : personne, lieu ou matériel"
+msgstr ""
+
+#: src/AssetImport/AssetImportLabels.php:60
+msgid "Prix d'achat"
+msgstr ""
+
+#: src/AssetImport/AssetImportLabels.php:61
+msgid "Garantie (mois)"
+msgstr ""
+
+#: src/AssetImport/AssetImportLabels.php:110
+msgid "Type de matériel inconnu : choisissez un type par défaut."
+msgstr ""
+
+#: src/AssetImport/AssetImportLabels.php:111
+#, php-format
+msgid "Choisissez le type GLPI de la catégorie « %s »."
+msgstr ""
+
+#: src/AssetImport/AssetImportLabels.php:113
+#: src/RuleImport/RuleImportLabels.php:178
+#, php-format
+msgid ""
+"%1$s « %2$s » : plusieurs portent ce nom, écrivez le nom complet (par "
+"exemple Support > Niveau 1)."
+msgstr ""
+
+#: src/AssetImport/AssetImportLabels.php:114
+#, php-format
+msgid ""
+"Le groupe « %s » ne peut pas contenir de matériel (réglage de sa fiche)."
+msgstr ""
+
+#: src/AssetImport/AssetImportLabels.php:115
+#, php-format
+msgid ""
+"Le statut « %s » n'est pas proposé pour ce type de matériel (réglage de sa "
+"fiche dans GLPI)."
+msgstr ""
+
+#: src/AssetImport/AssetImportLabels.php:116
+#, php-format
+msgid ""
+"« %s » n'est pas dans la liste des types de GLPI : ce champ restera vide."
+msgstr ""
+
+#: src/AssetImport/AssetImportLabels.php:117
+#, php-format
+msgid ""
+"Utilisateur « %s » introuvable parmi ceux que vous pouvez consulter : le nom "
+"sera gardé en texte."
+msgstr ""
+
+#: src/AssetImport/AssetImportLabels.php:118
+msgid ""
+"Données d'achat non reprises : ce type ne les accepte pas, ou vous n'avez "
+"pas le droit de les créer."
+msgstr ""
+
+#: src/AssetImport/AssetImportLabels.php:127
+#: src/RuleImport/RuleImportLabels.php:177
+#, php-format
+msgid "%1$s « %2$s » introuvable parmi ceux que vous pouvez consulter."
+msgstr ""
+
+#: src/AssetImport/AssetImportLabels.php:128
+#, php-format
+msgid ""
+"%1$s « %2$s » introuvable : cochez la création des intitulés manquants, ou "
+"créez-le d'abord (import des référentiels pour une arborescence)."
+msgstr ""
+
+#: src/AssetImport/AssetImportLabels.php:135
+msgid "Ni nom, ni numéro de série, ni numéro d'inventaire."
+msgstr ""
+
+#: src/AssetImport/AssetImportLabels.php:137
+#, php-format
+msgid ""
+"Date « %s » illisible : écrivez-la sous la forme 2025-09-01, ou changez le "
+"format des dates."
+msgstr ""
+
+#: src/AssetImport/AssetImportLabels.php:138
+#, php-format
+msgid "Prix « %s » illisible ou ambigu : écrivez-le sous la forme 1234.50."
+msgstr ""
+
+#: src/AssetImport/AssetImportLabels.php:139
+#, php-format
+msgid "Garantie « %s » illisible : nombre de mois attendu, 600 au plus."
 msgstr ""
 
 #: src/RuleImport/RuleImportJournal.php:54
@@ -13647,212 +14040,10 @@ msgid ""
 "modifiée. Changez le nom ou le préfixe."
 msgstr ""
 
-#: src/SlaBuilder.php:120
-#, php-format
-msgid "Calendrier du niveau de service « %s »"
-msgstr ""
-
-#: src/SlaBuilder.php:158 src/SlaBuilder.php:426
-#, php-format
-msgid "Prise en charge - %s"
-msgstr ""
-
-#: src/SlaBuilder.php:159 src/SlaBuilder.php:427
-#, php-format
-msgid "Résolution - %s"
-msgstr ""
-
-#: src/SlaBuilder.php:162 src/SlaBuilder.php:433
-#, php-format
-msgid "OLA prise en charge - %s"
-msgstr ""
-
-#: src/SlaBuilder.php:163 src/SlaBuilder.php:434
-#, php-format
-msgid "OLA résolution - %s"
-msgstr ""
-
-#: src/SlaBuilder.php:190
-msgid "Aucun (24h/24, 7j/7)"
-msgstr ""
-
-#: src/SlaBuilder.php:250
-#, php-format
-msgid "SLA - %s"
-msgstr ""
-
-#: src/SlaBuilder.php:487
-#, php-format
-msgid "Escalade - %s"
-msgstr ""
-
-#: src/SlaBuilder.php:498
-#, php-format
-msgid "Escalade N3 - %s"
-msgstr ""
-
-#: src/SocialMediaPostFormBuilder.php:70
-msgid "Réseau(x) concerné(s)"
-msgstr ""
-
-#: src/SocialMediaPostFormBuilder.php:74
-msgid "Date de publication souhaitée"
-msgstr ""
-
-#: src/StaffMovementFormBuilder.php:86
-msgid "Nom du salarié concerné"
-msgstr ""
-
-#: src/StaffMovementFormBuilder.php:121
-msgid "Date d'effet"
-msgstr ""
-
-#: src/StaffMovementFormBuilder.php:138
-msgid "le"
-msgstr ""
-
-#: src/SupplyOrderFormBuilder.php:59
-msgid "Article ou référence souhaité"
-msgstr ""
-
-#: src/TrainingRequestFormBuilder.php:64
-msgid "Intitulé de la formation souhaitée"
-msgstr ""
-
-#: src/UsageTabs.php:47
-msgid "Assistant"
-msgstr ""
-
-#: src/UsageTabs.php:52
-msgid "Importer des tickets"
-msgstr ""
-
-#: src/UsageTabs.php:55 src/UsageTabs.php:113
-msgid "Référentiels"
-msgstr ""
-
-#: src/UsageTabs.php:108
-msgid "Source des tickets"
-msgstr ""
-
-#: src/UsageTabs.php:109
-msgid "Depuis Jira"
-msgstr ""
-
-#: src/UsageTabs.php:110
-msgid "Depuis un fichier CSV"
-msgstr ""
-
 #: src/UsageTabs.php:112
 msgid "Contenu à importer"
 msgstr ""
 
 #: src/UsageTabs.php:115
 msgid "Règles"
-msgstr ""
-
-#: src/VehicleIncidentFormBuilder.php:137
-msgid "Date du sinistre"
-msgstr ""
-
-#: src/VehicleIncidentFormBuilder.php:141
-msgid "Dans quelle mesure le véhicule est-il immobilisé ou inutilisable ?"
-msgstr ""
-
-#: src/VehicleIncidentFormBuilder.php:143
-msgid "Un tiers est-il impliqué ?"
-msgstr ""
-
-#: src/VehicleIncidentFormBuilder.php:159
-msgid "Coordonnées et informations du tiers"
-msgstr ""
-
-#: src/VehicleIncidentFormBuilder.php:164
-msgid "Photos des dommages"
-msgstr ""
-
-#: src/VehicleMaintenanceFormBuilder.php:83
-msgid "Type d'entretien"
-msgstr ""
-
-#: src/VideoSurveillanceFormBuilder.php:101
-msgid "Localisation de l'équipement concerné"
-msgstr ""
-
-#: src/VideoSurveillanceFormBuilder.php:103
-msgid "Type de dysfonctionnement"
-msgstr ""
-
-#: src/WebhookTemplateBuilder.php:154
-msgid "Microsoft Teams (application Workflows)"
-msgstr ""
-
-#: src/WebhookTemplateBuilder.php:155
-msgid "Mattermost (webhook entrant)"
-msgstr ""
-
-#: src/WebhookTemplateBuilder.php:156
-msgid "SIEM ou collecteur de journaux (JSON signé de GLPI)"
-msgstr ""
-
-#: src/WebhookTemplateBuilder.php:168
-msgid "Nouveau ticket de priorité très haute ou majeure"
-msgstr ""
-
-#: src/WebhookTemplateBuilder.php:169
-msgid "Ticket modifié alors que son temps de résolution est dépassé"
-msgstr ""
-
-#: src/WebhookTemplateBuilder.php:183
-#, php-format
-msgid "%s : nouveau ticket critique"
-msgstr ""
-
-#: src/WebhookTemplateBuilder.php:184
-#, php-format
-msgid "%s : ticket en retard sur le temps de résolution"
-msgstr ""
-
-#: src/WebhookTemplateBuilder.php:192
-msgid ""
-"Dans Teams, ajoutez au canal le flux Workflows « Send webhook alerts to a "
-"channel » et collez ici l'adresse qu'il fournit."
-msgstr ""
-
-#: src/WebhookTemplateBuilder.php:193
-msgid ""
-"Dans Mattermost, créez un webhook entrant (Intégrations > Webhooks entrants) "
-"et collez ici son adresse."
-msgstr ""
-
-#: src/WebhookTemplateBuilder.php:194
-msgid ""
-"Collez ici l'adresse de réception HTTPS de votre SIEM. Il peut vérifier l'en-"
-"tête X-GLPI-signature avec le secret de l'onglet Sécurité."
-msgstr ""
-
-#: src/WebhookTemplateBuilder.php:197
-msgid ""
-"Modèle créé désactivé par Configuration GLPI Auto : rien n'est envoyé tant "
-"que vous ne remplacez pas l'adresse d'exemple et n'activez pas le webhook."
-msgstr ""
-
-#: src/WebhookTemplateBuilder.php:236
-msgid "Ticket critique"
-msgstr ""
-
-#: src/WebhookTemplateBuilder.php:237
-msgid "Ticket en retard sur le temps de résolution"
-msgstr ""
-
-#: src/WebhookTemplateBuilder.php:251 src/WebhookTemplateBuilder.php:273
-msgid "Ouvrir le ticket"
-msgstr ""
-
-#: src/WebsiteUpdateFormBuilder.php:68
-msgid "Page ou section concernée"
-msgstr ""
-
-#: src/WebsiteUpdateFormBuilder.php:70
-msgid "Type de modification"
 msgstr ""

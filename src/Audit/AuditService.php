@@ -49,6 +49,7 @@ use GlpiPlugin\Configurationglpiauto\Audit\Checks\PrivilegedAccountsWithout2faCh
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\SessionSecurityCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\SoftwareVersionsCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\UncategorizedSoftwareCheck;
+use GlpiPlugin\Configurationglpiauto\Audit\Checks\UnusedConfigurationCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\WarrantyCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\WeakPasswordPolicyCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\WebExposureCheck;
@@ -117,6 +118,8 @@ final class AuditService
             // Issues #607 et #613 : état de la base, conservation des journaux et taille.
             DatabaseStateCheck::class,
             DatabaseRetentionCheck::class,
+            // Issue #616 : catégories, groupes, modèles, règles, profils, entités... qui ne servent plus.
+            UnusedConfigurationCheck::class,
         ];
     }
 
