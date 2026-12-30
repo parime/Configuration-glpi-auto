@@ -270,8 +270,8 @@
 /* Sept onglets sur une seule ligne à 1280 px de large, menu de GLPI ouvert (#609). */
 @media (min-width: 1200px) and (max-width: 1500px) {
     .cga-usage-tabs .nav-link {
-        padding-left: .5rem;
-        padding-right: .5rem;
-        font-size: .8125rem;
+        padding-left: .3rem;
+        padding-right: .3rem;
+        font-size: .8rem;
     }
 }

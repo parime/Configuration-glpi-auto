@@ -75,7 +75,8 @@ final class RuleTableParserTest extends TestCase
         $this->assertSame('contains', $row['operator']);
         $this->assertSame(['profile' => 'Technician', 'entity' => 'Siège > Nord', 'recursive' => '1', 'group' => 'Support'], $row['targets']);
         $this->assertSame([], $row['errors']);
-        unset($row['values'], $english['rows'][0]['values']);
+        // Le texte lu dans le tableau diffère forcément : il n'est gardé que pour l'affichage.
+        unset($row['values'], $row['criterion_cell'], $english['rows'][0]['values'], $english['rows'][0]['criterion_cell']);
         $this->assertSame($row, $english['rows'][0]);
     }
 
