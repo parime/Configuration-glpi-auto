@@ -65,6 +65,8 @@ final class UnusedRules
         '_affect_entity_by_tag'         => 'glpi_entities',
         '_affect_entity_by_domain'      => 'glpi_entities',
         '_affect_entity_by_completename' => 'glpi_entities',
+        'PROFILES'                      => 'glpi_profiles',
+        'UNIQUE_PROFILE'                => 'glpi_profiles',
         'lock_lockprofile_id'           => 'glpi_profiles',
     ];
 

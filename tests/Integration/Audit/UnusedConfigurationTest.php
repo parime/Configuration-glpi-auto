@@ -255,10 +255,10 @@ final class UnusedConfigurationTest extends TestCase
     {
         global $DB;
 
-        $slm      = $this->add(SLM::class, []);
         $calendar = $this->add(Calendar::class, []);
         $used     = $this->add(Calendar::class, []);
-        $sla      = $this->add(SLA::class, ['slms_id' => $slm, 'type' => SLM::TTR, 'number_time' => 4, 'definition_time' => 'hour', 'calendars_id' => $used]);
+        $slm      = $this->add(SLM::class, ['calendars_id' => $used]);
+        $sla      = $this->add(SLA::class, ['slms_id' => $slm, 'type' => SLM::TTR, 'number_time' => 4, 'definition_time' => 'hour']);
         $applied  = $this->add(SLA::class, ['slms_id' => $slm, 'type' => SLM::TTR, 'number_time' => 4, 'definition_time' => 'hour']);
         $this->ticket(['slas_id_ttr' => $applied]);
         $solution = $this->add(SolutionTemplate::class, ['content' => 'cga616']);
@@ -440,7 +440,8 @@ final class UnusedConfigurationTest extends TestCase
 
         $tables = array_values(UnusedTypes::classes());
         $this->assertSame(array_values(UnusedRules::TABLES), array_values(array_intersect(UnusedRules::TABLES, $tables)));
-        $seen = 0;
+        $seen   = 0;
+        $missed = [];
         foreach (array_merge($CFG_GLPI['rulecollections_types'], ['SlaLevelCollection']) as $collection) {
             if (!is_a($collection, \RuleCollection::class, true)) {
                 continue;
@@ -451,13 +452,18 @@ final class UnusedConfigurationTest extends TestCase
             }
             foreach ([$rule->getAllCriteria(), $rule->getAllActions()] as $definitions) {
                 foreach ($definitions as $field => $definition) {
-                    if (is_array($definition) && in_array($definition['table'] ?? '', $tables, true)) {
-                        $this->assertSame($definition['table'], UnusedRules::tableForField((string) $field), $rule::class . ' ' . $field);
-                        $seen++;
+                    // Un critère « oui ou non » ne porte pas d'identifiant.
+                    if (!is_array($definition) || !in_array($definition['table'] ?? '', $tables, true) || ($definition['type'] ?? '') === 'yesno') {
+                        continue;
+                    }
+                    $seen++;
+                    if (UnusedRules::tableForField((string) $field) !== $definition['table']) {
+                        $missed[] = $rule::class . ' ' . $field;
                     }
                 }
             }
         }
+        $this->assertSame([], $missed);
         $this->assertGreaterThan(20, $seen);
     }
 

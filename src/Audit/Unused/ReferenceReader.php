@@ -142,7 +142,7 @@ final class ReferenceReader
     /**
      * Éléments d'un type : parent et date de création (la plus ancienne date connue).
      *
-     * @param array<string, mixed> $criteria
+     * @param array<int|string, mixed> $criteria
      * @return array<int, Node>
      */
     public function nodes(string $table, array $criteria): array

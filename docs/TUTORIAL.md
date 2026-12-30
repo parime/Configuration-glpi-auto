@@ -297,6 +297,17 @@ affichées. Si le compte SQL de GLPI n'a pas le droit de lire une information, l
 vérifiable ». Les durées conseillées (12 mois au moins pour les traces de sécurité), les seuils et les
 exceptions justifiées se règlent dans l'onglet « Audit » des réglages du plugin.
 
+**Configuration inutilisée** : la page d'audit montre ce qui ne sert plus depuis 12 mois (durée réglable) :
+catégories de tickets, groupes, modèles et gabarits, profils, SLA et OLA, calendriers, entités, règles
+désactivées. Chaque élément mène à sa fiche, avec la raison et le dernier usage daté. « Inutilisé » veut
+dire que l'audit a cherché partout sans rien trouver : tickets, changements, problèmes, règles, modèles,
+formulaires, entités, plugins. « À vérifier » veut dire que GLPI ne permet pas de le prouver ; par
+exemple, il n'enregistre pas quel gabarit de solution a été choisi. Un élément récent, ou dont un
+sous-élément sert encore, n'est pas signalé. L'audit ne regarde ni les recherches enregistrées, ni les
+scripts externes : ouvrez la fiche avant de décider. Il ne masque, ne désactive et ne supprime rien. Si
+vous ne voyez pas toutes les entités, il indique « Non vérifiable ». La période et les exceptions
+justifiées se règlent dans l'onglet « Audit » des réglages du plugin.
+
 **Vos propres contrôles** : dans l'onglet « Audit » des réglages du plugin, « Ajouter un contrôle »
 surveille une règle de votre organisation. Exemple : dans GLPI, cherchez les ordinateurs sans lieu,
 enregistrez cette recherche et rendez-la publique ; choisissez-la ensuite dans le contrôle et indiquez
@@ -725,6 +736,16 @@ database grow. The largest tables and the change in size between two audits are 
 account is not allowed to read something, the audit says "Cannot be verified". The recommended durations
 (at least 12 months for security records), the thresholds and the justified exceptions are set in the
 "Audit" tab of the plugin settings.
+
+**Unused configuration**: the audit page shows what has not been used for 12 months (adjustable): ticket
+categories, groups, templates, profiles, SLAs and OLAs, calendars, entities, disabled rules. Each item
+links to its page, with the reason and the last dated use. "Unused" means that the audit searched
+everywhere and found nothing: tickets, changes, problems, rules, templates, forms, entities, plugins.
+"To check" means that GLPI cannot prove it; for example, it does not record which solution template was
+chosen. A recent item, or one with a child still in use, is not reported. The audit does not look at saved
+searches or external scripts: open the item before deciding. It does not hide, disable or delete anything.
+If you do not see all entities, it says "Cannot be verified". The period and the justified exceptions are
+set in the "Audit" tab of the plugin settings.
 
 **Your own checks**: in the "Audit" tab of the plugin settings, "Add a check" monitors a rule of your
 organisation. Example: in GLPI, search for computers without a location, save this search and make it

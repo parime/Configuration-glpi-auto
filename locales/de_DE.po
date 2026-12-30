@@ -11871,3 +11871,131 @@ msgstr "Maßnahmen"
 
 msgid "Mesures concernées (ISO 27001, CIS, ANSSI)"
 msgstr "Betroffene Maßnahmen (ISO 27001, CIS, ANSSI)"
+
+msgid "Configuration inutilisée"
+msgstr "Ungenutzte Konfiguration"
+
+msgid "Période regardée (mois)"
+msgstr "Geprüfter Zeitraum (Monate)"
+
+msgid "Un élément est signalé s'il existait avant cette période et n'a pas servi depuis. Mettre 0 pour ne pas faire ce contrôle."
+msgstr "Ein Element wird gemeldet, wenn es vor diesem Zeitraum bestand und seitdem nicht genutzt wurde. 0 schaltet diese Prüfung aus."
+
+msgid "Contrôle désactivé : indiquez une période dans les réglages pour l'activer."
+msgstr "Prüfung ausgeschaltet: Geben Sie in den Einstellungen einen Zeitraum an, um sie einzuschalten."
+
+#, php-format
+msgid "Ce qui alourdit les listes sans plus servir. L'audit regarde les tickets, changements et problèmes créés depuis le %s, ainsi que les règles, modèles, formulaires, entités et plugins. Les éléments créés après cette date ne sont pas signalés. Rien n'est masqué, désactivé ni supprimé."
+msgstr "Was die Listen füllt, ohne noch genutzt zu werden. Das Audit betrachtet Tickets, Changes und Probleme, die seit dem %s erstellt wurden, sowie Regeln, Vorlagen, Formulare, Entitäten und Plugins. Nach diesem Datum erstellte Elemente werden nicht gemeldet. Nichts wird ausgeblendet, deaktiviert oder gelöscht."
+
+msgid "Pourquoi"
+msgstr "Warum"
+
+msgid "Créé le"
+msgstr "Erstellt am"
+
+msgid "Dernier usage daté"
+msgstr "Letzte datierte Nutzung"
+
+msgid "Inutilisé"
+msgstr "Ungenutzt"
+
+msgid "À vérifier"
+msgstr "Zu prüfen"
+
+#, php-format
+msgid "Et %d autre(s) : la liste montre les premiers."
+msgstr "Und %d weitere: Die Liste zeigt die ersten."
+
+#, php-format
+msgid "%d élément(s) non affiché(s) : votre profil ne permet pas de les ouvrir."
+msgstr "%d Element(e) nicht angezeigt: Ihr Profil erlaubt nicht, sie zu öffnen."
+
+msgid "Date de création inconnue."
+msgstr "Erstellungsdatum unbekannt."
+
+msgid "Rempli automatiquement d'après un annuaire, un domaine ou une étiquette : il peut encore servir."
+msgstr "Wird automatisch aus einem Verzeichnis, einer Domäne oder einem Tag befüllt: Es kann noch gebraucht werden."
+
+#, php-format
+msgid "Ce groupe a des membres, mais n'a reçu aucun ticket depuis le %s."
+msgstr "Diese Gruppe hat Mitglieder, hat aber seit dem %s kein Ticket erhalten."
+
+msgid "GLPI n'enregistre pas l'utilisation de ce gabarit : un technicien le choisit peut-être."
+msgstr "GLPI zeichnet die Nutzung dieser Vorlage nicht auf: Vielleicht wählt ein Techniker sie aus."
+
+msgid "L'historique de GLPI ne couvre pas toute la période regardée."
+msgstr "Der Verlauf von GLPI deckt nicht den gesamten geprüften Zeitraum ab."
+
+msgid "Des tickets fermés sont supprimés automatiquement : un usage a pu disparaître."
+msgstr "Geschlossene Tickets werden automatisch gelöscht: Eine Nutzung kann verschwunden sein."
+
+msgid "Une règle active choisit ce type d'élément d'après un texte : cet usage ne peut pas être vérifié."
+msgstr "Eine aktive Regel wählt diese Art von Element anhand eines Textes aus: Diese Nutzung lässt sich nicht prüfen."
+
+#, php-format
+msgid "Aucun membre, aucun ticket depuis le %s, et rien d'autre dans GLPI ne cite ce groupe."
+msgstr "Kein Mitglied, kein Ticket seit dem %s, und nichts anderes in GLPI verweist auf diese Gruppe."
+
+msgid "Aucun utilisateur n'a ce profil, et rien d'autre dans GLPI ne le cite."
+msgstr "Kein Benutzer hat dieses Profil, und nichts anderes in GLPI verweist darauf."
+
+msgid "Aucun utilisateur, aucun élément et aucun ticket dans cette entité ni dans ses sous-entités."
+msgstr "Kein Benutzer, kein Element und kein Ticket in dieser Entität oder ihren Unterentitäten."
+
+msgid "Rien dans GLPI ne cite cet élément : ni entité, ni règle, ni modèle, ni formulaire."
+msgstr "Nichts in GLPI verweist auf dieses Element: weder Entität noch Regel, Vorlage oder Formular."
+
+#, php-format
+msgid "Aucun ticket, changement ni problème depuis le %s, et aucune règle, aucun modèle ni formulaire ne cite cet élément."
+msgstr "Kein Ticket, Change oder Problem seit dem %s, und keine Regel, keine Vorlage und kein Formular verweist auf dieses Element."
+
+msgid "Règle désactivée, mais GLPI ne dit pas depuis quand."
+msgstr "Regel deaktiviert, aber GLPI sagt nicht, seit wann."
+
+#, php-format
+msgid "Règle désactivée, sans aucune modification depuis le %s."
+msgstr "Regel deaktiviert, seit dem %s nicht geändert."
+
+msgid "Vous ne voyez pas toutes les entités : un élément peut servir dans une autre."
+msgstr "Sie sehen nicht alle Entitäten: Ein Element kann in einer anderen genutzt werden."
+
+msgid "Demandez l'audit à une personne qui voit toutes les entités, ou affichez toute l'arborescence."
+msgstr "Lassen Sie das Audit von jemandem ausführen, der alle Entitäten sieht, oder zeigen Sie den gesamten Baum an."
+
+msgid "Votre profil ne permet pas de lire ces éléments."
+msgstr "Ihr Profil erlaubt nicht, diese Elemente zu lesen."
+
+msgid "Demandez l'audit à une personne qui a ce droit."
+msgstr "Lassen Sie das Audit von jemandem ausführen, der dieses Recht hat."
+
+msgid "La base de données n'a pas permis cette recherche."
+msgstr "Die Datenbank hat diese Suche nicht zugelassen."
+
+msgid "Regardez le journal des erreurs de GLPI, puis relancez l'audit."
+msgstr "Sehen Sie im Fehlerprotokoll von GLPI nach und starten Sie das Audit erneut."
+
+#, php-format
+msgid "%1$d inutilisé(s), %2$d à vérifier, sur %3$d"
+msgstr "%1$d ungenutzt, %2$d zu prüfen, von %3$d"
+
+msgid "Ouvrez chaque fiche avant de décider."
+msgstr "Öffnen Sie jedes Element, bevor Sie entscheiden."
+
+msgid "Des éléments de configuration ne servent plus"
+msgstr "Einige Konfigurationselemente werden nicht mehr genutzt"
+
+msgid "Des éléments de configuration servent peut-être encore"
+msgstr "Einige Konfigurationselemente werden vielleicht noch genutzt"
+
+msgid "Ouvrez la liste, puis chaque fiche, avant de décider. L'audit ne masque, ne désactive et ne supprime rien."
+msgstr "Öffnen Sie die Liste und dann jedes Element, bevor Sie entscheiden. Das Audit blendet nichts aus, deaktiviert und löscht nichts."
+
+msgid "Voir la liste et les raisons"
+msgstr "Liste und Gründe ansehen"
+
+msgid "Règles désactivées"
+msgstr "Deaktivierte Regeln"
+
+msgid "Contrôle de la configuration inutilisée enregistré."
+msgstr "Prüfung der ungenutzten Konfiguration gespeichert."

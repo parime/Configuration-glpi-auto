@@ -120,7 +120,8 @@ All other screenshots (all 20 steps in detail) are in the [tutorial](docs/TUTORI
 - Hardening score as a %, history and comparison of two audits, end of support of hardware and
   systems, active sessions and re-authentication, instance exposure (HTTPS, cookies, files/ and
   config/ folders, debug mode), API access (clients, tokens, OAuth), health of automatic actions and of the notification queue,
-  database state, log retention, custom checks, indicative mapping to ISO/IEC 27001, CIS Controls and
+  database state, log retention, unused configuration (categories, groups, templates, rules, profiles,
+  entities), custom checks, indicative mapping to ISO/IEC 27001, CIS Controls and
   the ANSSI hygiene guide
 - Configuration exported as a JSON Blueprint and applied again on another instance, from the
   "Profiles and Blueprints" page or from the command line (`bin/console`), Blueprint drift
