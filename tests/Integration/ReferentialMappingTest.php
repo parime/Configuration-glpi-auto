@@ -52,18 +52,18 @@ final class ReferentialMappingTest extends TestCase
 
     public function testAMappingIsSavedReplacedAndKeptApartByType(): void
     {
-        $header = ['Désignation', 'Ville', ''];
+        $header = ['Col. A', 'Col. B', ''];
         $id = ReferentialMapping::save('location', $this->name, $header, ['name' => 0, 'town' => 1, 'code' => 2]);
         $this->assertGreaterThan(0, $id);
-        $this->assertEquals([['id' => $id, 'type' => 'location', 'name' => $this->name, 'columns' => ['name' => 'Désignation', 'town' => 'Ville']]], $this->own(['location']));
+        $this->assertEquals([['id' => $id, 'type' => 'location', 'name' => $this->name, 'columns' => ['name' => 'Col. A', 'town' => 'Col. B']]], $this->own(['location']));
 
         // Même nom : remplacé pour ce type, séparé pour un autre type et pour l'import de tickets.
         $this->assertSame($id, ReferentialMapping::save('location', $this->name, $header, ['name' => 1]));
-        $this->assertSame(['name' => 'Ville'], $this->own(['location'])[0]['columns']);
+        $this->assertSame(['name' => 'Col. B'], $this->own(['location'])[0]['columns']);
         $group = ReferentialMapping::save('group', $this->name, $header, ['name' => 0, 'town' => 1]);
         $ticket = CsvImportProfile::save($this->name, ['columns' => ['key' => 'Réf.']]);
         $this->assertCount(3, array_unique([$id, $group, $ticket]));
-        $this->assertSame(['name' => 'Désignation'], $this->own(['group'])[0]['columns'], 'Un groupe n\'a pas de ville.');
+        $this->assertSame(['name' => 'Col. A'], $this->own(['group'])[0]['columns'], 'Un groupe n\'a pas de ville.');
         $this->assertNull(CsvImportProfile::get($id));
         $this->assertSame([], $this->own([]));
 
