@@ -20,6 +20,7 @@ namespace GlpiPlugin\Configurationglpiauto\Tests\Integration;
 use CommonITILActor;
 use Computer;
 use Glpi\Asset\AssetDefinition;
+use Glpi\Asset\AssetDefinitionManager;
 use Glpi\Form\AnswersHandler\AnswersHandler;
 use Glpi\Form\Category as FormCategory;
 use Glpi\Form\Condition\ValueOperator;
@@ -70,12 +71,44 @@ final class RequestFormLibraryBuilderTest extends TestCase
     /** @var string[] */
     private array $tmpFiles = [];
 
+    /**
+     * Supprime un actif personnalisé et ce que GLPI en garde en mémoire : sans cela, un test suivant
+     * qui recrée le même actif ne retrouve pas sa classe (voir FireSafetyAssetBuilderTest).
+     */
+    private static function deleteAssetDefinition(int $id): void
+    {
+        global $CFG_GLPI;
+
+        $definition = new AssetDefinition();
+        if ($definition->getFromDB($id)) {
+            $classes = [
+                $definition->getAssetClassName(),
+                $definition->getAssetTypeClassName(),
+                $definition->getAssetModelClassName(),
+            ];
+            $definition->delete(['id' => $id], true);
+            $keys = [
+                'asset_types', 'assignable_types', 'location_types', 'state_types', 'ticket_types',
+                'unicity_types', 'dictionnary_types',
+            ];
+            foreach ($keys as $key) {
+                $CFG_GLPI[$key] = array_values(array_diff($CFG_GLPI[$key], $classes));
+            }
+        }
+        AssetDefinitionManager::getInstance()->clearDefinitionsCache();
+        AssetDefinitionManager::getInstance()->bootDefinitions();
+    }
+
     protected function tearDown(): void
     {
         foreach ($this->ticketIdsToDelete as $id) {
             (new Ticket())->delete(['id' => $id], true);
         }
         foreach ($this->itemsToDelete as [$itemtype, $id]) {
+            if ($itemtype === AssetDefinition::class) {
+                self::deleteAssetDefinition($id);
+                continue;
+            }
             (new $itemtype())->delete(['id' => $id], true);
         }
         foreach (RequestFormLibraryBuilder::getDefinitions() as $key => $definition) {
