@@ -176,9 +176,6 @@ final class TargetResolver
     private function loadItems(string $itemtype, array $names): array
     {
         $item = getItemForItemtype($itemtype);
-        if (!$item instanceof CommonDBTM) {
-            return [];
-        }
         $table = $itemtype::getTable();
         $tree = $item instanceof CommonTreeDropdown;
         $where = [$tree ? ['OR' => ['name' => $names, 'completename' => $names]] : ['name' => $names]];

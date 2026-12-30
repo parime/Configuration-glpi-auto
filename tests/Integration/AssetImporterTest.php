@@ -186,6 +186,7 @@ final class AssetImporterTest extends TestCase
         ]);
         $this->assertSame('L-1', $this->item(\ComputerModel::class, ['id' => $computer->fields['computermodels_id']])->fields['product_number']);
         $this->assertSame($p . 'Laptop', $this->item(\ComputerType::class, ['id' => $computer->fields['computertypes_id']])->fields['name']);
+        $this->assertInstanceOf(Computer::class, $computer);
         $this->assertTrue($computer->isStateVisible((int) $computer->fields['states_id']));
         $infocom = $this->item(Infocom::class, ['itemtype' => Computer::class, 'items_id' => $computer->getID()]);
         $this->assertSame(['CMD-1', '2025-09-01', '2025-09-01', 36, 1234.5], [

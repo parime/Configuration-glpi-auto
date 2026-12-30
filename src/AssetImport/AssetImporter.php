@@ -613,9 +613,6 @@ final class AssetImporter
         foreach ($missing as $class => $entries) {
             foreach ($entries as $entry) {
                 $item = getItemForItemtype($class);
-                if (!$item instanceof CommonDBTM) {
-                    continue;
-                }
                 $input = ['name' => $entry['name']];
                 if ($item->isEntityAssign()) {
                     $input += ['entities_id' => $entitiesId, 'is_recursive' => $recursive];

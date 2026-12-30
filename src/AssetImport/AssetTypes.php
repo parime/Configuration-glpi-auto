@@ -21,7 +21,6 @@ namespace GlpiPlugin\Configurationglpiauto\AssetImport;
 
 use CommonDBTM;
 use Computer;
-use Glpi\Asset\AssetDefinition;
 use Glpi\Asset\AssetDefinitionManager;
 use GlpiPlugin\Configurationglpiauto\Import\CsvReader;
 use Monitor;
@@ -66,9 +65,7 @@ final class AssetTypes
             $types[$itemtype] = $itemtype::getTypeName(1);
         }
         foreach (AssetDefinitionManager::getInstance()->getDefinitions(true) as $definition) {
-            if ($definition instanceof AssetDefinition) {
-                $types[$definition->getCustomObjectClassInstance()::class] = $definition->getTranslatedName(1);
-            }
+            $types[$definition->getCustomObjectClassInstance()::class] = $definition->getTranslatedName(1);
         }
 
         return $types;

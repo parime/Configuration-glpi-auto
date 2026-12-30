@@ -57,9 +57,15 @@ final class ReAuth
     public static function canRead(CommonDBTM $item, int $id): bool
     {
         $input = null;
-        $confirmationNeeded = false;
+        // GLPI 12 n'accepte que null à l'appel, puis y écrit un booléen.
+        $confirmationNeeded = null;
         $arguments = [$id, READ, &$input, &$confirmationNeeded];
 
-        return (bool) call_user_func_array([$item, 'can'], $arguments) || $confirmationNeeded === true;
+        return (bool) call_user_func_array([$item, 'can'], $arguments) || self::isTrue($confirmationNeeded);
+    }
+
+    private static function isTrue(?bool $value): bool
+    {
+        return $value === true;
     }
 }

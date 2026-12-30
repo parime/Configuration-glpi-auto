@@ -31,7 +31,7 @@ final class AssetImportModel
 
     /**
      * @param array<string, string> $columns champ => titre de colonne
-     * @param array<string, string> $types catégorie => classe GLPI ou AssetTypes::NONE
+     * @param array<array-key, string> $types catégorie => classe GLPI ou AssetTypes::NONE
      */
     public static function export(string $preset, string $dateOrder, array $columns, array $types, string $defaultType): string
     {

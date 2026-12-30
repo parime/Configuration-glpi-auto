@@ -60,10 +60,10 @@ final class AssetStore
                 'otherserial' => $tags,
                 'name'        => $names[$itemtype] ?? [],
             ], static fn (array $values): bool => $values !== []);
-            $item = getItemForItemtype($itemtype);
-            if ($or === [] || !$item instanceof CommonDBTM) {
+            if ($or === []) {
                 continue;
             }
+            $item = getItemForItemtype($itemtype);
             $restrict = getEntitiesRestrictCriteria($itemtype::getTable(), '', '', $item->maybeRecursive());
             foreach (self::rows($itemtype, [['OR' => $or], ['is_template' => 0], $restrict]) as $fields) {
                 $item->fields = $fields;
