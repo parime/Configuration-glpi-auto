@@ -143,7 +143,7 @@ final class BackupPage
             $prefix . 'history'           => __('Historique des configurations et points de sauvegarde', 'configurationglpiauto'),
             $prefix . 'fueltypes'         => __('Types de carburant des véhicules', 'configurationglpiauto'),
             $prefix . 'jiraimports'       => __('Tickets importés de Jira (correspondance des clés)', 'configurationglpiauto'),
-            $prefix . 'csvimportprofiles' => __('Profils d\'import CSV', 'configurationglpiauto'),
+            $prefix . 'csvimportprofiles' => __('Correspondances d\'import CSV', 'configurationglpiauto'),
             $prefix . 'eolcaches'         => __('Dates de fin de support téléchargées', 'configurationglpiauto'),
             $prefix . 'managedforms'      => __('Formulaires du catalogue créés par le plugin', 'configurationglpiauto'),
             $prefix . 'auditruns'         => __('Historique des audits', 'configurationglpiauto'),

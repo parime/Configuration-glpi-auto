@@ -125,4 +125,47 @@ final class ReferentialParserTest extends TestCase
         $this->assertTrue($parsed['truncated']);
         $this->assertCount(ReferentialParser::MAX_ROWS, $parsed['rows']);
     }
+
+    public function testColumnsChosenOnScreenThenSavedAreFoundByTheirTitle(): void
+    {
+        $csv = "Désignation du site;Ville du site;Rattaché à\nBât A;Paris;Siège\n";
+        $this->assertTrue(ReferentialParser::parse($csv, 'location')['missing_name']);
+
+        $chosen = ReferentialParser::parse($csv, 'location', ['name' => '0', 'town' => '1', 'parent' => '2', 'code' => '', 'pirate' => '1', 'room' => '9']);
+        $this->assertEquals(['name' => 0, 'town' => 1, 'parent' => 2], $chosen['columns']);
+        $this->assertSame('Siège > Bât A', $chosen['rows'][0]['path']);
+        $this->assertSame(['Bât A', 'Paris', 'Siège'], $chosen['samples']);
+        $this->assertSame([], $chosen['ignored']);
+
+        // Fichier suivant : colonnes dans un autre ordre, une colonne en moins, une autre en plus.
+        $saved = ['name' => 'Désignation du site', 'town' => 'Ville du site', 'parent' => 'Rattaché à'];
+        $next = ReferentialParser::parse("code;VILLE DU SITE;designation du site\nX;Lyon;Agence\n", 'location', null, $saved);
+        $this->assertEquals(['name' => 2, 'town' => 1], $next['columns']);
+        $this->assertSame(['town' => 'Lyon'], $next['rows'][0]['fields']);
+        $this->assertSame(['code'], $next['ignored']);
+    }
+
+    public function testRepeatedTitlesAreReportedAndCannotBeSaved(): void
+    {
+        $parsed = ReferentialParser::parse("nom;ville;Nom;\nA;Paris;B;x\n", 'location');
+        $this->assertSame(0, $parsed['columns']['name']);
+        $this->assertSame(['nom'], $parsed['duplicates']);
+        $this->assertSame([0], ReferentialParser::unsavable($parsed['header'], $parsed['columns']));
+        $this->assertSame([2, 3], ReferentialParser::unsavable($parsed['header'], ['name' => 2, 'code' => 3, 'town' => 1]));
+        $second = ReferentialParser::parse("nom;ville;Nom;\nA;Paris;B;x\n", 'location', ['name' => 2]);
+        $this->assertSame('B', $second['rows'][0]['name']);
+    }
+
+    public function testMalformedRowsAreRefusedWithTheirReason(): void
+    {
+        $parsed = ReferentialParser::parse("nom;commentaire\nA;un;deux\nB;ok;\nC;\"jamais refermé\nD;x\n", 'group');
+        $this->assertSame(['too_many_cells'], $parsed['rows'][0]['errors']);
+        $this->assertSame([], $parsed['rows'][1]['errors']);
+        $this->assertSame(['unclosed_quote'], $parsed['rows'][2]['errors']);
+        $this->assertFalse($parsed['unclosed_quote']);
+        // Un pouce n'est pas un guillemet ouvert ; une cellule sur deux lignes est permise.
+        $parsed = ReferentialParser::parse("nom;commentaire\nÉcran 24\";x\nB;\"sur\ndeux lignes\"\n", 'group');
+        $this->assertSame([], $parsed['rows'][0]['errors']);
+        $this->assertTrue(ReferentialParser::parse("nom;\"commentaire\nA;x\n", 'group')['unclosed_quote']);
+    }
 }

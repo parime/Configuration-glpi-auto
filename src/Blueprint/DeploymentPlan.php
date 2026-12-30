@@ -17,6 +17,8 @@
 
 namespace GlpiPlugin\Configurationglpiauto\Blueprint;
 
+use GlpiPlugin\Configurationglpiauto\Referential\ReferentialSets;
+
 /**
  * Issue #338 : déploiement direct de la configuration chargée (Blueprint importé ou historique
  * restauré), sans repasser par les étapes de l'assistant. Le déploiement lui-même reste celui de
@@ -25,8 +27,8 @@ namespace GlpiPlugin\Configurationglpiauto\Blueprint;
  */
 final class DeploymentPlan
 {
-    /** Champs techniques jamais transmis au déploiement. */
-    private const EXCLUDED = ['id', 'date_mod', 'date_creation'];
+    /** Champs techniques, ou trop gros (référentiels), jamais transmis au déploiement. */
+    private const EXCLUDED = ['id', 'date_mod', 'date_creation', ReferentialSets::FIELD];
 
     /**
      * Champs de la configuration, tels qu'enregistrés, à poster vers l'étape « Terminer ».

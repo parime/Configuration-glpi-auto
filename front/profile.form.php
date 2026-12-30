@@ -20,6 +20,7 @@ use GlpiPlugin\Configurationglpiauto\Blueprint\BlueprintSerializer;
 use GlpiPlugin\Configurationglpiauto\Blueprint\FieldGroupLabel;
 use GlpiPlugin\Configurationglpiauto\Config;
 use GlpiPlugin\Configurationglpiauto\ConfigurationProfile;
+use GlpiPlugin\Configurationglpiauto\Referential\ReferentialBlueprint;
 
 // Les pages front sont incluses depuis une méthode du routeur GLPI : $CFG_GLPI n'y est
 // visible qu'après une déclaration globale explicite.
@@ -125,6 +126,7 @@ if (isset($_POST['add'])) {
             'action'       => $formUrl,
             'profile_id'   => $id,
             'has_snapshot' => !empty($item->fields['snapshot']),
+            'referentials' => ReferentialBlueprint::describeSnapshot($item->fields['snapshot'] ?? null),
             'export_url'   => $formUrl . '?id=' . $id . '&export_snapshot=1',
         ]);
     }

@@ -453,6 +453,23 @@ planifiée. Vous pouvez relancer l'assistant à tout moment (par exemple pour aj
 site ou ajuster un SLA) : les réglages déjà en place ne sont pas dupliqués, seuls les éléments
 manquants sont créés.
 
+**Importer des référentiels depuis un tableur** : ouvrez Configuration > Configuration GLPI Auto,
+onglet « Référentiels ». Choisissez le type (entités, lieux, groupes, catégories, fabricants), donnez le
+fichier CSV et cliquez sur « Aperçu ». Si vos titres ne sont pas ceux du modèle, dépliez « Correspondance
+des colonnes », choisissez la colonne de chaque champ et mettez l'aperçu à jour. Donnez un nom à ces
+choix pour les retrouver au prochain fichier. Après l'import, « Reprendre dans un Blueprint » garde les
+lignes pour une autre instance : exportez le Blueprint, importez-le là-bas, appliquez-le, puis ouvrez
+« Déployer la configuration », qui montre ce qui sera créé et demande de confirmer. L'assistant, lui, ne
+crée pas ces référentiels. Le fichier exporté contient vos données : vérifiez-le avant de le partager.
+
+**Importer fournisseurs, contacts et matériel avec Data Injection** : le bas du même onglet prépare un
+modèle pour le [plugin gratuit Data Injection](https://github.com/pluginsGLPI/datainjection) (version
+2.15.0 ou plus récente pour GLPI 11, 2.16.0 ou plus récente pour GLPI 12). Cliquez sur « Préparer le
+modèle », téléchargez le « Fichier à remplir », puis lancez l'import dans Outils > Data Injection. Une
+ligne déjà connue (même nom de fournisseur, même nom et prénom de contact, même numéro de série) n'est
+pas créée deux fois. Data Injection ne relie pas les contacts à leur fournisseur : ajoutez ce lien dans la
+fiche du fournisseur.
+
 **Importer un parc depuis Snipe-IT ou un tableur** : ouvrez Configuration > Configuration GLPI Auto,
 onglet « Référentiels », puis « Parc ». Dans Snipe-IT, générez le rapport « Reports > Custom Asset
 Report » au format CSV ; pour un autre outil, partez du modèle à télécharger. L'aperçu propose un type
@@ -872,6 +889,21 @@ SLAs, categories, service catalog, statuses, templates and rights are in place a
 next login; no need to restart GLPI or wait for a scheduled task. You can re-run the wizard at
 any time (for example to add a new site or adjust an SLA): settings already in place aren't
 duplicated, only missing elements are created.
+
+**Importing reference data from a spreadsheet**: open Setup > Configuration GLPI Auto, "Reference data"
+tab. Choose the type (entities, locations, groups, categories, manufacturers), give the CSV file and click
+"Preview". If your titles differ from the template, open "Column mapping", choose the column of each field
+and update the preview. Give these choices a name to find them again for the next file. After the import,
+"Keep in a Blueprint" keeps the rows for another instance: export the Blueprint, import it there, apply it,
+then open the deployment page, which shows what will be created and asks you to confirm. The wizard does
+not create this reference data. The exported file contains your data: check it before sharing it.
+
+**Importing suppliers, contacts and equipment with Data Injection**: the bottom of the same tab prepares a
+model for the [free Data Injection plugin](https://github.com/pluginsGLPI/datainjection) (version 2.15.0 or
+later for GLPI 11, 2.16.0 or later for GLPI 12). Click "Prepare the model", download the "File to fill in",
+then run the import in Tools > Data Injection. A row already known (same supplier name, same contact name
+and first name, same serial number) is not created twice. Data Injection does not link contacts to their
+supplier: add that link in the supplier's record.
 
 **Importing an asset fleet from Snipe-IT or a spreadsheet**: open Setup > Configuration GLPI Auto,
 "Reference data" tab, then the assets page. In Snipe-IT, generate "Reports > Custom Asset Report" as CSV;

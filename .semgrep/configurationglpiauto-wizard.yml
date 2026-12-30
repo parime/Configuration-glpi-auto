@@ -95,7 +95,9 @@ rules:
         # Issue #430 : moteur extrait de JiraImporter et modèles de l import CSV ; appelés seulement
         # depuis front/jiraimport.php et front/csvimport.php (droit UPDATE du plugin et CREATE ticket).
         - /src/Import/TicketImporter.php
-        - /src/Import/CsvImportProfile.php
+        # Issue #595 : correspondances de colonnes (table du plugin seulement), écrites depuis
+        # front/csvimport.php et front/referentials.php (droit UPDATE du plugin).
+        - /src/Import/SavedMapping.php
         # grcmanager #380 : publie la couleur de la charte dans le contexte de ce plugin
         # (plugin:configurationglpiauto). apply() n'est appelée par front/wizard.php qu'avec le droit
         # natif config UPDATE ($canUpdateCoreConfig) ; recordExisting() et uninstall() par l'installateur.

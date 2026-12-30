@@ -43,12 +43,22 @@ final class CsvForm
             }
             $content = (string) file_get_contents($path);
         }
-        if (strlen($content) > $maxBytes) {
+        if (strlen($content) > $maxBytes || self::isNotText($content)) {
             return ['content' => '', 'error' => true];
         }
 
-        // Fichier de tableur souvent en Windows-1252 : réaffiché et renvoyé en UTF-8.
-        return ['content' => CsvReader::toUtf8($content), 'error' => false];
+        // Fichier de tableur souvent en Windows-1252 : réaffiché et renvoyé en UTF-8. Fins de ligne
+        // unifiées : le navigateur les réécrit, et l'aperçu ne correspondrait plus à l'import.
+        return ['content' => str_replace(["\r\n", "\r"], "\n", CsvReader::toUtf8($content)), 'error' => false];
+    }
+
+    /**
+     * Classeur (Excel, LibreOffice), image ou PDF envoyé à la place d'un CSV : lu comme du texte, il
+     * donnerait des centaines de lignes illisibles.
+     */
+    private static function isNotText(string $content): bool
+    {
+        return preg_match('/^(PK\x03\x04|\xD0\xCF\x11\xE0|%PDF)/', $content) === 1 || str_contains(CsvReader::toUtf8($content), "\0");
     }
 
     /**

@@ -26,6 +26,7 @@ use GlpiPlugin\Configurationglpiauto\Audit\Exposure\ExposureRules;
 use GlpiPlugin\Configurationglpiauto\Audit\Health\HealthRules;
 use GlpiPlugin\Configurationglpiauto\Audit\Unused\UnusedRules;
 use GlpiPlugin\Configurationglpiauto\Audit\Unused\UnusedTypes;
+use GlpiPlugin\Configurationglpiauto\Referential\ReferentialSets;
 
 /**
  * Plugin-wide settings screen (Configuration > Plugins > wrench icon), a single row (id=1). For
@@ -297,6 +298,8 @@ class Config extends Compat\Base\ConfigBase
             'audit_unused_exceptions' => '',
             // Issue #614 : contrôles personnalisés de l'audit (JSON, CustomCheckRules).
             'audit_custom_checks' => '[]',
+            // Issue #595 : référentiels importés, créés au déploiement (JSON, ReferentialSets).
+            'referentials' => '[]',
             // Issue #581 : environnement de l'instance, production par défaut (aucun bandeau).
             'instance_environment' => 'production',
             'instance_environment_label' => '',
@@ -808,6 +811,10 @@ class Config extends Compat\Base\ConfigBase
         // Blueprint importé ou restauration).
         if (isset($input['audit_custom_checks'])) {
             $input['audit_custom_checks'] = json_encode(CustomCheckRules::sanitizeList($input['audit_custom_checks']), JSON_UNESCAPED_UNICODE);
+        }
+
+        if (isset($input[ReferentialSets::FIELD])) {
+            $input[ReferentialSets::FIELD] = json_encode(ReferentialSets::sanitize($input[ReferentialSets::FIELD]), JSON_UNESCAPED_UNICODE);
         }
 
         // Issue #606 : exceptions justifiées de l'exposition (contrôles connus, texte sans balise).

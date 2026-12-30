@@ -39,6 +39,37 @@
       </div>
     {% endif %}
 
+    {% if referentials is defined and referentials is not empty %}
+      <h3 class="mt-3">{{ __('Référentiels importés', 'configurationglpiauto') }}</h3>
+      <div class="table-responsive">
+        <table class="table table-vcenter">
+          <thead><tr>
+            <th scope="col">{{ __('Type', 'configurationglpiauto') }}</th>
+            <th scope="col">{{ __('Entité cible', 'configurationglpiauto') }}</th>
+            <th scope="col">{{ __('Résultat', 'configurationglpiauto') }}</th>
+          </tr></thead>
+          <tbody>
+          {% for set in referentials %}
+            <tr>
+              <td>{{ set.type }}</td>
+              <td>{{ set.entity }}</td>
+              <td>
+                {% if set.create %}<span class="badge bg-green-subtle text-green-emphasis"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('%d à créer', 'configurationglpiauto')|format(set.create) }}</span>{% endif %}
+                {% if set.update %}<span class="badge bg-blue-subtle text-blue-emphasis"><i class="ti ti-pencil me-1" aria-hidden="true"></i>{{ __('%d à compléter', 'configurationglpiauto')|format(set.update) }}</span>{% endif %}
+                {% if set.same %}<span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-copy me-1" aria-hidden="true"></i>{{ __('%d déjà présent(s), ignoré(s)', 'configurationglpiauto')|format(set.same) }}</span>{% endif %}
+                {% if set.errors is not empty %}
+                  <span class="badge bg-red-subtle text-red-emphasis"><i class="ti ti-alert-circle me-1" aria-hidden="true"></i>{{ __('%d en erreur, ignorée(s)', 'configurationglpiauto')|format(set.errors|length) }}</span>
+                  {% for error in set.errors|slice(0, 5) %}<div class="small text-danger">{{ error }}</div>{% endfor %}
+                  {% if set.errors|length > 5 %}<div class="small text-muted">...</div>{% endif %}
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+
     {# Issue #468 : venue de l'audit, la page rappelle les écarts que le déploiement réalignera. #}
     {% if drift_items is defined and drift_items is not empty %}
       <h3 class="mt-3">{{ __('Écarts avec le dernier Blueprint appliqué', 'configurationglpiauto') }}</h3>
@@ -73,6 +104,12 @@
         <div class="form-check mb-3">
           <input class="form-check-input" type="checkbox" name="sla_update_existing" value="1" id="cga-deploy-sla-update"{% if sla_update_checked|default(false) %} checked{% endif %}>
           <label class="form-check-label" for="cga-deploy-sla-update">{{ __('Réaligner aussi les SLA et OLA déjà créés sur cette configuration', 'configurationglpiauto') }}</label>
+        </div>
+      {% endif %}
+      {% if referentials|default([])|filter(set => set.create or set.update) is not empty %}
+        <div class="form-check mb-3">
+          <input class="form-check-input" type="checkbox" name="deploy_referentials" value="1" id="cga-deploy-referentials" checked>
+          <label class="form-check-label" for="cga-deploy-referentials">{{ __('Créer ou compléter aussi les référentiels ci-dessus (depuis cette page seulement : l\'assistant ne les crée pas)', 'configurationglpiauto') }}</label>
         </div>
       {% endif %}
       <div class="d-flex gap-2">

@@ -28,6 +28,7 @@ use GlpiPlugin\Configurationglpiauto\CertificateTypeBuilder;
 use GlpiPlugin\Configurationglpiauto\ChangeManagementBuilder;
 use GlpiPlugin\Configurationglpiauto\ChangeProblemTemplateBuilder;
 use GlpiPlugin\Configurationglpiauto\CleanlinessRequestFormBuilder;
+use GlpiPlugin\Configurationglpiauto\Compat\ReAuth;
 use GlpiPlugin\Configurationglpiauto\ComputerTypeDictionaryBuilder;
 use GlpiPlugin\Configurationglpiauto\Config;
 use GlpiPlugin\Configurationglpiauto\ConfigHistory;
@@ -79,6 +80,8 @@ use GlpiPlugin\Configurationglpiauto\ProjectTaxonomyBuilder;
 use GlpiPlugin\Configurationglpiauto\ProjectTemplateBuilder;
 use GlpiPlugin\Configurationglpiauto\RecurringTicketLibraryBuilder;
 use GlpiPlugin\Configurationglpiauto\RecyclingRequestFormBuilder;
+use GlpiPlugin\Configurationglpiauto\Referential\ReferentialBlueprint;
+use GlpiPlugin\Configurationglpiauto\Referential\ReferentialSets;
 use GlpiPlugin\Configurationglpiauto\RemoteWorkFormBuilder;
 use GlpiPlugin\Configurationglpiauto\RequestFormLibraryBuilder;
 use GlpiPlugin\Configurationglpiauto\RequestTypeTranslationBuilder;
@@ -436,6 +439,12 @@ if (isset($_POST['finish'])) {
     }
 
     $config = Config::getConfig();
+    // Issue #595 : référentiels du Blueprint, seulement si la case de front/deploy.php est cochée.
+    // GLPI 12 demande de confirmer le mot de passe avant de créer un groupe : avant toute écriture.
+    $referentialSets = empty($_POST['deploy_referentials']) ? [] : ReferentialSets::sanitize($config->fields[ReferentialSets::FIELD] ?? []);
+    if (in_array('group', array_column($referentialSets, 'type'), true)) {
+        ReAuth::confirmFor(Group::class);
+    }
     // Fonctionnalité de Rollback (issue #114) : capture l'état COURANT (avant écrasement) comme
     // point d'historique automatique : voir ConfigHistory::captureAutomatic().
     ConfigHistory::captureAutomatic($config);
@@ -851,6 +860,9 @@ if (isset($_POST['finish'])) {
         ? (new ChangeManagementBuilder())->build($config)
         : ['group' => 0, 'categories' => 0, 'templates' => 0, 'rule' => 0];
 
+    // Après les autres étapes : un élément qu'elles ont créé est complété, pas recréé.
+    $referentialsDeployed = ReferentialBlueprint::deploy($referentialSets);
+
     $messages = [];
     $messages[] = empty($created)
         ? __('Aucune entité à créer (mode mono-entité, ou arborescence vide).', 'configurationglpiauto')
@@ -1116,6 +1128,15 @@ if (isset($_POST['finish'])) {
     }
     if ($validationRoutingCreated > 0) {
         $messages[] = __('Règle de validation automatique (supérieur hiérarchique) créée.', 'configurationglpiauto');
+    }
+    if ($referentialSets !== []) {
+        $messages[] = sprintf(
+            __('Référentiels : %1$d créé(s), %2$d complété(s), %3$d déjà à jour.', 'configurationglpiauto'),
+            $referentialsDeployed['created'],
+            $referentialsDeployed['updated'],
+            $referentialsDeployed['unchanged']
+        );
+        array_push($messages, ...array_slice($referentialsDeployed['errors'], 0, 10));
     }
     if ($userCategoriesCreated > 0) {
         $messages[] = sprintf(__('%d catégories d\'utilisateur créées.', 'configurationglpiauto'), $userCategoriesCreated);
