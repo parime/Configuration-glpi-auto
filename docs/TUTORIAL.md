@@ -98,9 +98,14 @@ e-mail suspect, et une urgence haute demande qui est touché. Le ticket reprend 
 urgence, lieu, appareil concerné, responsable en observateur, approbation du responsable désigné,
 et même la catégorie quand elle dépend de ce qui est signalé.
 
+Il en va de même hors informatique : une fuite d'eau demande si l'arrivée d'eau est coupée, un départ
+ne demande pas de contrat, une demande de paiement exige la facture et rappelle de vérifier un
+changement de coordonnées bancaires, un accident du travail demande les faits et jamais de détail
+médical.
+
 Relancer l'assistant met à jour ces formulaires quand une nouvelle version du plugin les
 améliore, sans créer de doublon. Un formulaire que vous avez modifié dans GLPI (question
-renommée, destination ajustée...) n'est plus jamais modifié par l'assistant.
+renommée, destination ajustée, traduction ajoutée...) n'est plus jamais modifié par l'assistant.
 
 ![Étape 7 : Catalogue de services](screenshots/07-catalogue-services.png)
 

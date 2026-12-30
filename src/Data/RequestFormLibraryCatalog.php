@@ -32,13 +32,13 @@ final class RequestFormLibraryCatalog
      * Validation des justifications : assez de texte pour que le support ou l'approbateur puisse
      * décider sans recontacter le demandeur (message d'erreur natif de GLPI).
      */
-    private const JUSTIFICATION_RULE = ['min_length', 15];
+    public const JUSTIFICATION_RULE = ['min_length', 15];
 
     /** Prénom et nom : au moins deux mots. */
-    private const FIRST_AND_LAST_NAME = '/^\S+(\s+\S+)+$/u';
+    public const FIRST_AND_LAST_NAME = '/^\S+(\s+\S+)+$/u';
 
     /** Numéro ou référence : au moins un chiffre. */
-    private const HAS_DIGIT = '/\d/u';
+    public const HAS_DIGIT = '/\d/u';
 
     /** Adresse MAC : six paires hexadécimales séparées par « : » ou « - ». */
     private const MAC_ADDRESS = '/^[0-9A-Fa-f]{2}([:-][0-9A-Fa-f]{2}){5}$/';
@@ -59,6 +59,11 @@ final class RequestFormLibraryCatalog
      * `['regex', motif]`, `['at_least', n]` (nombre). Conditions : `visible_if` [clé, option], `visible_if_not`,
      * `visible_if_any` [clé, [options]], `visible_if_contains` (case cochée),
      * `visible_if_at_least` [clé, valeur] (urgence).
+     *
+     * Hors IT & SI (`BranchFormCatalog`) : `branch` (branche du catalogue), `illustration` (sinon
+     * celle de la branche), `observer_supervisor` (le responsable du demandeur, connu de GLPI, est
+     * observateur) et le type de question `asset` (objet d'un type d'actif créé par ce plugin,
+     * nommé par `asset` ; la question est omise si ce type n'existe pas).
      */
     public static function definitions(): array
     {
@@ -536,6 +541,7 @@ final class RequestFormLibraryCatalog
                 ],
             ],
             ...self::workplaceDefinitions(),
+            ...BranchFormCatalog::definitions(),
         ];
     }
 
@@ -960,7 +966,7 @@ final class RequestFormLibraryCatalog
      *
      * @return list<array<string, mixed>>
      */
-    private static function urgencyQuestions(): array
+    public static function urgencyQuestions(): array
     {
         return [
             ['key' => 'urgency', 'type' => 'urgency', 'mandatory' => true, 'label' => __('Urgence', 'configurationglpiauto'),

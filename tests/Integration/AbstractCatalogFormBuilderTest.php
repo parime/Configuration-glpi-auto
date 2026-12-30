@@ -27,24 +27,24 @@ use Glpi\Form\Question;
 use Glpi\Form\Section;
 use GlpiPlugin\Configurationglpiauto\CategoryBuilder;
 use GlpiPlugin\Configurationglpiauto\Config;
-use GlpiPlugin\Configurationglpiauto\WaterLeakFormBuilder;
+use GlpiPlugin\Configurationglpiauto\BreakRoomFormBuilder;
 use ITILCategory;
 use PHPUnit\Framework\TestCase;
 
 /**
  * Déroulé commun des formulaires du catalogue (AbstractCatalogFormBuilder), vérifié sur l'un
- * d'eux (WaterLeakFormBuilder) : conditions d'activation, idempotence, section et destination
+ * d'eux (BreakRoomFormBuilder) : conditions d'activation, idempotence, section et destination
  * ticket. Les tests propres à chaque formulaire vérifient ses questions et ses tickets.
  */
 final class AbstractCatalogFormBuilderTest extends TestCase
 {
-    private const FORM_NAME = "Signaler une fuite d'eau ou un problème sanitaire";
+    private const FORM_NAME = "Signaler un problème lié à la pause ou à la restauration";
 
     private function buildConfig(array $overrides = []): Config
     {
         $config = new Config();
         $config->fields = array_merge(Config::getDefaults(), [
-            'category_branches' => json_encode(['batiment']),
+            'category_branches' => json_encode(['services_generaux']),
             'service_catalog_enabled' => 1,
         ], $overrides);
 
@@ -60,7 +60,7 @@ final class AbstractCatalogFormBuilderTest extends TestCase
     {
         $before = $this->countForms();
 
-        $built = (new WaterLeakFormBuilder())->build($this->buildConfig(['service_catalog_enabled' => 0]));
+        $built = (new BreakRoomFormBuilder())->build($this->buildConfig(['service_catalog_enabled' => 0]));
 
         $this->assertFalse($built);
         $this->assertSame($before, $this->countForms());
@@ -70,7 +70,7 @@ final class AbstractCatalogFormBuilderTest extends TestCase
     {
         $before = $this->countForms();
 
-        $built = (new WaterLeakFormBuilder())->build($this->buildConfig(['category_branches' => json_encode(['rh'])]));
+        $built = (new BreakRoomFormBuilder())->build($this->buildConfig(['category_branches' => json_encode(['rh'])]));
 
         $this->assertFalse($built);
         $this->assertSame($before, $this->countForms());
@@ -81,11 +81,11 @@ final class AbstractCatalogFormBuilderTest extends TestCase
         $config = $this->buildConfig();
         (new CategoryBuilder())->build($config);
 
-        $this->assertTrue((new WaterLeakFormBuilder())->build($config));
+        $this->assertTrue((new BreakRoomFormBuilder())->build($config));
         $form = $this->loadForm();
         $questionCount = $this->countQuestions($form);
 
-        $this->assertTrue((new WaterLeakFormBuilder())->build($config));
+        $this->assertTrue((new BreakRoomFormBuilder())->build($config));
         $this->assertSame(1, $this->countForms(), 'Relancer le builder ne doit pas créer un second formulaire.');
         $this->assertSame($questionCount, $this->countQuestions($this->loadForm()));
     }
@@ -94,13 +94,13 @@ final class AbstractCatalogFormBuilderTest extends TestCase
     {
         $config = $this->buildConfig();
         (new CategoryBuilder())->build($config);
-        (new WaterLeakFormBuilder())->build($config);
+        (new BreakRoomFormBuilder())->build($config);
 
         $form = $this->loadForm();
         $this->assertSame(1, (int) $form->fields['is_active']);
         $this->assertSame(1, (int) $form->fields['is_recursive']);
         $this->assertSame(0, (int) $form->fields['entities_id']);
-        $this->assertSame('building', $form->fields['illustration']);
+        $this->assertSame('inventory', $form->fields['illustration']);
 
         $sections = (new Section())->find(['forms_forms_id' => $form->getID()]);
         $this->assertCount(1, $sections, 'La section créée par GLPI est réutilisée, pas doublée.');
@@ -114,7 +114,7 @@ final class AbstractCatalogFormBuilderTest extends TestCase
         $this->assertIsArray($destinationConfig);
 
         $category = new ITILCategory();
-        $this->assertTrue($category->getFromDBByCrit(['name' => 'Plomberie & Sanitaires']));
+        $this->assertTrue($category->getFromDBByCrit(['name' => 'Pause & Restauration']));
         $this->assertSame(
             (int) $category->getID(),
             (int) $destinationConfig[ITILCategoryField::getKey()]['specific_itilcategory_id']

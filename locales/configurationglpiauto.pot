@@ -6580,28 +6580,10 @@ msgstr ""
 msgid "%d services créés dans le catalogue."
 msgstr ""
 
-#: front/wizard.php:932
-msgid ""
-"Service \"Demande de droit d'accès / mission à l'étranger\" créé (titre de "
-"ticket calculé automatiquement)."
-msgstr ""
-
-#: front/wizard.php:935
-msgid ""
-"Service \"Demande de badge d'accès\" enrichi (titre de ticket calculé "
-"automatiquement)."
-msgstr ""
-
 #: front/wizard.php:938
 msgid ""
 "Service \"Demande de congé ou absence\" enrichi (question conditionnelle, "
 "titre de ticket calculé automatiquement)."
-msgstr ""
-
-#: front/wizard.php:941
-msgid ""
-"Service \"Déclarer une arrivée, un départ ou une mutation\" enrichi "
-"(question conditionnelle, titre de ticket calculé automatiquement)."
 msgstr ""
 
 #: front/wizard.php:944
@@ -13059,10 +13041,6 @@ msgstr ""
 msgid "Le parent dépend de la ligne %s, qui est en erreur."
 msgstr ""
 
-#: src/RelocationArchivingFormBuilder.php:69
-msgid "Localisation concernée (départ et/ou arrivée)"
-msgstr ""
-
 #: src/RemoteWorkFormBuilder.php:111
 msgid "Date concernée"
 msgstr ""
@@ -13123,20 +13101,8 @@ msgstr ""
 msgid "Date de publication souhaitée"
 msgstr ""
 
-#: src/StaffMovementFormBuilder.php:86
-msgid "Nom du salarié concerné"
-msgstr ""
-
 #: src/StaffMovementFormBuilder.php:121
 msgid "Date d'effet"
-msgstr ""
-
-#: src/StaffMovementFormBuilder.php:138
-msgid "le"
-msgstr ""
-
-#: src/SupplyOrderFormBuilder.php:59
-msgid "Article ou référence souhaité"
 msgstr ""
 
 #: src/TrainingRequestFormBuilder.php:64
@@ -13260,7 +13226,6 @@ msgstr ""
 #: src/WebsiteUpdateFormBuilder.php:70
 msgid "Type de modification"
 msgstr ""
-
 
 #: templates/rule_import.html.twig front/ruleimport.php:92
 #: src/ConfigurationProfile.php:115
@@ -14046,4 +14011,370 @@ msgstr ""
 
 #: src/UsageTabs.php:115
 msgid "Règles"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid ""
+"Trop chaud, trop froid, panne ou bruit du chauffage ou de la climatisation."
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Température relevée (en °C, si connue)"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Quel bruit, et à quels moments ?"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Coupure de courant, prise, interrupteur ou éclairage défectueux."
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Quelle zone est privée de courant ?"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid ""
+"Voyez-vous des étincelles, une trace de brûlure, ou sentez-vous une odeur de "
+"brûlé ?"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid ""
+"Si oui, n'y touchez pas, éloignez-vous et prévenez tout de suite quelqu'un "
+"sur place, par téléphone ou de vive voix."
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Fuite d'eau, toilettes ou lavabo hors service."
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "L'arrivée d'eau a-t-elle été coupée ?"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "L'eau approche-t-elle d'appareils ou de prises électriques ?"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Un autre sanitaire est-il utilisable à proximité ?"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Une porte ferme mal, une serrure est bloquée ou un badge est refusé."
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Le local peut-il encore être fermé ?"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Sinon, ne laissez rien de précieux ou de confidentiel dans le local."
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Numéro inscrit sur le badge"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Le badge fonctionne-t-il sur d'autres portes ?"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Une machine ou une installation est à l'arrêt ou fonctionne mal."
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Bruit, fumée, fuite, voyant allumé, message affiché…"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Y a-t-il un danger pour les personnes ?"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid ""
+"Prévenir les ressources humaines de l'arrivée, du départ ou du changement de "
+"poste d'un salarié."
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid ""
+"Pour le matériel et les comptes informatiques, faites aussi la demande au "
+"service informatique."
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid ""
+"Premier jour au nouveau poste, ou dernier jour travaillé pour un départ."
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Collègue qui reprend les dossiers en cours"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid ""
+"Demander une formation. Votre responsable est mis en copie de la demande."
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Que voulez-vous savoir faire après cette formation ?"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Avez-vous déjà repéré une formation ?"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Organisme et lien vers la formation"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Prix indiqué"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Programme ou devis"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid ""
+"Préparer un déplacement professionnel à l'étranger. Votre responsable est "
+"mis en copie de la demande."
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "De quoi avez-vous besoin ?"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid ""
+"Certains pays bloquent ou surveillent les connexions : le service "
+"informatique vérifie avant votre départ."
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Ville de départ et ville d'arrivée"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Ville ou quartier souhaité pour l'hébergement"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Commander un article habituel, un nouvel article ou une prestation."
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Que faut-il acheter ?"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Article, référence ou prestation"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Fournisseur ou lien vers le produit (si connu)"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Montant estimé"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Devis (si vous en avez un)"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Lieu de livraison ou de la prestation"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid ""
+"Renvoyer un article reçu, ou faire réparer un article en panne sous garantie."
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid ""
+"Il figure sur le bon de livraison ou l'e-mail de confirmation ; il évite une "
+"recherche au service achats."
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Que souhaitez-vous ?"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Déplacer des postes ou des bureaux, archiver ou détruire des documents."
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Le déménagement"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Emplacement de départ"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Emplacement d'arrivée"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Nombre de postes de travail"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Que faut-il déplacer ?"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Les documents"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Nombre de cartons (environ)"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Que faire des documents ?"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "À conserver jusqu'au (si connu)"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Responsable qui autorise la destruction"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid ""
+"Poser une question sur une facture ou demander le paiement d'un fournisseur."
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Sans numéro, indiquez l'objet de la demande en quelques mots."
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Fournisseur"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Votre question porte sur"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Montant à payer, taxes comprises"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "À payer avant le"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Le fournisseur a-t-il changé de coordonnées bancaires ?"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid ""
+"Un faux changement de compte est une fraude courante : appelez le "
+"fournisseur à un numéro que vous connaissez déjà, pas à celui de l'e-mail "
+"reçu."
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Facture à payer"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid ""
+"Obtenir un badge, ouvrir une zone supplémentaire ou remplacer un badge "
+"perdu. Un responsable approuve la demande."
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Date de la perte ou du vol"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid ""
+"Appelez aussi tout de suite l'accueil ou la sécurité pour faire bloquer "
+"l'ancien badge."
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid ""
+"Signaler un danger, déclarer un accident du travail ou demander un "
+"équipement de protection."
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Si quelqu'un est en danger, appelez d'abord les secours."
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Le danger"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Le danger est-il encore présent ?"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "L'accident"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid ""
+"Ne donnez aucun détail médical ici : l'employeur doit seulement connaître "
+"les faits, et vite, car les délais de déclaration sont courts."
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Personne accidentée (prénom et nom)"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Date de l'accident"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Heure et lieu de l'accident"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Que s'est-il passé ?"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Y a-t-il un témoin ?"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Nom du témoin"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "L'équipement de protection"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Équipement demandé"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Taille ou pointure"
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Bâtiment, étage, bureau ou salle."
+msgstr ""
+
+#: src/Data/BranchFormCatalog.php
+msgid "Photo (facultatif)"
 msgstr ""

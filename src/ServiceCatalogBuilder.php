@@ -114,11 +114,11 @@ class ServiceCatalogBuilder
         ['branch' => 'it', 'name' => 'Signaler un e-mail suspect ou un incident de sécurité', 'path' => ['Sécurité SI', 'Phishing & Mails suspects'], 'smart' => true, 'smart_title' => true, 'smart_conditional' => true],
         ['branch' => 'it', 'name' => 'Demande de droits administrateur', 'path' => ['Comptes & Identités', 'Droits, Rôles & Groupes AD'], 'smart' => true, 'smart_title' => true, 'smart_conditional' => true],
         // Bâtiment & Moyens Généraux
-        ['branch' => 'batiment', 'name' => 'Signaler un problème de chauffage ou climatisation', 'path' => ['CVC'], 'smart' => true, 'smart_title' => true],
-        ['branch' => 'batiment', 'name' => "Demande d'intervention électricité", 'path' => ['Électricité & Éclairage'], 'smart' => true, 'smart_title' => true],
+        ['branch' => 'batiment', 'name' => 'Signaler un problème de chauffage ou climatisation', 'path' => ['CVC'], 'smart' => true, 'smart_title' => true, 'smart_conditional' => true],
+        ['branch' => 'batiment', 'name' => "Demande d'intervention électricité", 'path' => ['Électricité & Éclairage'], 'smart' => true, 'smart_title' => true, 'smart_conditional' => true],
         ['branch' => 'batiment', 'name' => "Demande de mobilier ou d'aménagement de poste", 'path' => ['Mobilier & Aménagement'], 'smart' => true, 'smart_title' => true],
-        ['branch' => 'batiment', 'name' => "Signaler une fuite d'eau ou un problème sanitaire", 'path' => ['Plomberie & Sanitaires'], 'smart' => true, 'smart_title' => true],
-        ['branch' => 'batiment', 'name' => 'Problème de porte, serrure ou badge de local', 'path' => ['Serrurerie, Portes & Fenêtres'], 'smart' => true, 'smart_title' => true],
+        ['branch' => 'batiment', 'name' => "Signaler une fuite d'eau ou un problème sanitaire", 'path' => ['Plomberie & Sanitaires'], 'smart' => true, 'smart_title' => true, 'smart_conditional' => true],
+        ['branch' => 'batiment', 'name' => 'Problème de porte, serrure ou badge de local', 'path' => ['Serrurerie, Portes & Fenêtres'], 'smart' => true, 'smart_title' => true, 'smart_conditional' => true],
         ['branch' => 'batiment', 'name' => "Réservation ou problème d'équipement de salle de réunion", 'path' => ['Salles de réunion & Équipements'], 'smart' => true, 'smart_conditional' => true],
         ['branch' => 'batiment', 'name' => 'Signaler un problème de propreté ou demander un nettoyage', 'path' => ['Prestations & Hygiène', 'Propreté & Nettoyage'], 'smart' => true, 'smart_title' => true],
         // Flotte Automobile & Mobilité
@@ -126,7 +126,7 @@ class ServiceCatalogBuilder
         ['branch' => 'flotte', 'name' => 'Déclarer un sinistre ou un dommage véhicule', 'path' => ['Sinistres & Carrosserie'], 'smart' => true, 'smart_title' => true, 'smart_conditional' => true],
         ['branch' => 'flotte', 'name' => 'Demande de carte carburant ou badge de recharge', 'path' => ['Carburant & Recharge'], 'smart' => true, 'smart_title' => true],
         // Ressources Humaines
-        ['branch' => 'rh', 'name' => 'Demande de formation', 'path' => ['Formation & Montée en compétences'], 'smart' => true, 'smart_title' => true],
+        ['branch' => 'rh', 'name' => 'Demande de formation', 'path' => ['Formation & Montée en compétences'], 'smart' => true, 'smart_title' => true, 'smart_conditional' => true],
         ['branch' => 'rh', 'name' => 'Demande de congé ou absence', 'path' => ['Absences & Congés'], 'smart' => true, 'smart_title' => true, 'smart_conditional' => true],
         ['branch' => 'rh', 'name' => "Déclarer une arrivée, un départ ou une mutation", 'path' => ['Mouvements de personnel'], 'smart' => true, 'smart_title' => true, 'smart_conditional' => true],
         ['branch' => 'rh', 'name' => "Demande de télétravail ou d'aménagement du temps de travail", 'path' => ['Organisation du travail'], 'smart' => true, 'smart_title' => true, 'smart_conditional' => true],
@@ -135,23 +135,23 @@ class ServiceCatalogBuilder
         // cases.
         ['branch' => 'rh', 'name' => 'Demande administrative RH', 'path' => ['Administration RH']],
         // Achats & Logistique
-        ['branch' => 'achats', 'name' => "Demande d'achat ou commande de fournitures", 'path' => ['Sourcing & Commande'], 'smart' => true, 'smart_title' => true],
-        ['branch' => 'achats', 'name' => "Retour ou SAV d'un article", 'path' => ['Retours, SAV & Garanties'], 'smart' => true, 'smart_title' => true],
+        ['branch' => 'achats', 'name' => "Demande d'achat ou commande de fournitures", 'path' => ['Sourcing & Commande'], 'smart' => true, 'smart_title' => true, 'smart_conditional' => true],
+        ['branch' => 'achats', 'name' => "Retour ou SAV d'un article", 'path' => ['Retours, SAV & Garanties'], 'smart' => true, 'smart_title' => true, 'smart_conditional' => true],
         ['branch' => 'achats', 'name' => 'Suivi de réception ou de livraison', 'path' => ['Réception, Livraison & Expédition'], 'smart' => true, 'smart_title' => true],
-        ['branch' => 'achats', 'name' => "Demande de déménagement ou d'archivage", 'path' => ['Déménagement & Archivage'], 'smart' => true, 'smart_title' => true],
+        ['branch' => 'achats', 'name' => "Demande de déménagement ou d'archivage", 'path' => ['Déménagement & Archivage'], 'smart' => true, 'smart_title' => true, 'smart_conditional' => true],
         // Sécurité & Protection des Personnes
-        ['branch' => 'securite', 'name' => "Demande de badge d'accès", 'path' => ["Contrôle d'Accès & Badges"], 'smart' => true, 'smart_title' => true],
+        ['branch' => 'securite', 'name' => "Demande de badge d'accès", 'path' => ["Contrôle d'Accès & Badges"], 'smart' => true, 'smart_title' => true, 'smart_conditional' => true],
         ['branch' => 'securite', 'name' => 'Signaler un dysfonctionnement vidéosurveillance ou alarme', 'path' => ['Vidéosurveillance & Alarmes'], 'smart' => true, 'smart_title' => true],
         // Deliberately left plain (see class docblock): time-critical emergency report where
         // minimizing friction to submit fast matters more than structured intake.
         ['branch' => 'securite', 'name' => 'Signaler un incident ou une urgence sécurité', 'path' => ['Gestion des Incidents & Urgences']],
-        ['branch' => 'securite', 'name' => 'Demande liée à la santé et sécurité au travail', 'path' => ['Santé & Sécurité au Travail'], 'smart' => true, 'smart_title' => true],
+        ['branch' => 'securite', 'name' => 'Demande liée à la santé et sécurité au travail', 'path' => ['Santé & Sécurité au Travail'], 'smart' => true, 'smart_title' => true, 'smart_conditional' => true],
         // Services Généraux & Vie au Travail
         ['branch' => 'services_generaux', 'name' => 'Demande de fournitures de bureau', 'path' => ['Consommables & Fournitures'], 'smart' => true, 'smart_title' => true],
         ['branch' => 'services_generaux', 'name' => 'Signaler un problème lié à la pause ou à la restauration', 'path' => ['Pause & Restauration'], 'smart' => true, 'smart_title' => true],
         ['branch' => 'services_generaux', 'name' => 'Demande liée au tri ou au recyclage', 'path' => ['RSE & Recyclage'], 'smart' => true, 'smart_title' => true],
         // Administratif, Juridique & Finance
-        ['branch' => 'administratif', 'name' => 'Demande liée à une facture ou un paiement', 'path' => ['Finance & Comptabilité'], 'smart' => true, 'smart_title' => true],
+        ['branch' => 'administratif', 'name' => 'Demande liée à une facture ou un paiement', 'path' => ['Finance & Comptabilité'], 'smart' => true, 'smart_title' => true, 'smart_conditional' => true],
         ['branch' => 'administratif', 'name' => 'Demande de relecture ou signature de contrat', 'path' => ['Juridique & Contrats'], 'smart' => true, 'smart_title' => true],
         ['branch' => 'administratif', 'name' => 'Envoi de courrier ou demande de reprographie', 'path' => ['Courrier & Reprographie'], 'smart' => true, 'smart_title' => true, 'smart_conditional' => true],
         // Communication & Marketing
@@ -163,7 +163,7 @@ class ServiceCatalogBuilder
         ['branch' => 'qualite', 'name' => 'Demande liée à un audit ou un contrôle', 'path' => ['Audits & Contrôles'], 'smart' => true, 'smart_title' => true],
         // Maintenance Industrielle & Technique
         ['branch' => 'maintenance', 'name' => 'Demande de maintenance préventive', 'path' => ['Maintenance Préventive & Contrôles'], 'smart' => true, 'smart_title' => true],
-        ['branch' => 'maintenance', 'name' => 'Signaler une panne ou un besoin de maintenance curative', 'path' => ['Maintenance Curative'], 'smart' => true, 'smart_title' => true],
+        ['branch' => 'maintenance', 'name' => 'Signaler une panne ou un besoin de maintenance curative', 'path' => ['Maintenance Curative'], 'smart' => true, 'smart_title' => true, 'smart_conditional' => true],
         ['branch' => 'maintenance', 'name' => "Demande d'étalonnage d'un instrument", 'path' => ['Étalonnage & Métrologie'], 'smart' => true, 'smart_title' => true],
     ];
 
@@ -171,7 +171,7 @@ class ServiceCatalogBuilder
     // resolved via `Glpi\UI\IllustrationManager` - no custom SVG import needed, these ship with
     // core already): one recognizable icon per branch instead of the generic default
     // ("request-service") every rubric/form falls back to when `illustration` is left unset.
-    private const BRANCH_ILLUSTRATIONS = [
+    public const BRANCH_ILLUSTRATIONS = [
         'it' => 'asset-desktop-1',
         'batiment' => 'building',
         'flotte' => 'car',
