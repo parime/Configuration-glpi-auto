@@ -68,13 +68,7 @@ if ((isset($_POST['preview']) || isset($_POST['import']) || isset($_POST['export
         $rows = ReferentialImporter::preview($type, $parsed['rows'], $entitiesId);
         if (isset($_POST['export_errors'])) {
             // Lignes en erreur, à corriger dans le tableur puis à réimporter (colonne « erreur » en plus).
-            $lines = [array_merge($parsed['header'], [__('Erreur', 'configurationglpiauto')])];
-            foreach (ReferentialImporter::withMessages($rows) as $row) {
-                if ($row['errors'] !== []) {
-                    $lines[] = array_merge($row['values'], [implode(' ', $row['messages'])]);
-                }
-            }
-            CsvForm::send('erreurs-' . $type . '.csv', $lines);
+            CsvForm::send('erreurs-' . $type . '.csv', CsvForm::refusedRows($parsed['header'], ReferentialImporter::withMessages($rows)));
             exit;
         }
         if (isset($_POST['import'])) {

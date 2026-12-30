@@ -16,6 +16,7 @@
  */
 
 use Glpi\Exception\Http\AccessDeniedHttpException;
+use GlpiPlugin\Configurationglpiauto\AssetImport\AssetImportJournal;
 use GlpiPlugin\Configurationglpiauto\Blueprint\BlueprintSerializer;
 use GlpiPlugin\Configurationglpiauto\Blueprint\FieldGroupLabel;
 use GlpiPlugin\Configurationglpiauto\Config;
@@ -85,6 +86,33 @@ if ($journal !== null) {
         'type_label'  => RuleImportLabels::shortType($journal['type']),
         'rules'       => RuleImportJournal::status($journal),
         'can_undo'    => Session::haveRight(Config::$rightname, UPDATE) && RuleImporter::canImport($journal['type']),
+    ]);
+    Html::footer();
+
+    return;
+}
+
+// Issue #608 : même principe pour un import de matériels. Le droit de supprimer est contrôlé sur chacun.
+$assets = $itemtype === ConfigHistory::class ? AssetImportJournal::decode($decoded) : null;
+if ($assets !== null) {
+    $page = \GlpiPlugin\Configurationglpiauto\FrontUrl::get('history_restore.php');
+    if (isset($_POST['undo_asset_import'])) {
+        Session::checkRight(Config::$rightname, UPDATE);
+        $undone = AssetImportJournal::undo($assets);
+        $message = __('%1$d matériel(s) supprimé(s), %2$d modifié(s) ou utilisé(s) depuis l\'import et gardé(s), %3$d déjà absent(s), %4$d refusé(s) par GLPI.', 'configurationglpiauto');
+        Session::addMessageAfterRedirect(htmlescape(vsprintf($message, array_values($undone))), false, $undone['denied'] > 0 ? WARNING : INFO);
+        Html::redirect($page . '?id=' . $id);
+    }
+
+    Html::header(__('Import de matériels', 'configurationglpiauto'), $page, 'config', ConfigurationProfile::class, 'history');
+    \GlpiPlugin\Configurationglpiauto\UsageTabs::display('history');
+    \Glpi\Application\View\TemplateRenderer::getInstance()->display('@configurationglpiauto/asset_import_undo.html.twig', [
+        'action'      => $page,
+        'history_url' => \GlpiPlugin\Configurationglpiauto\FrontUrl::get('history.php'),
+        'item_id'     => $id,
+        'date'        => $item->fields['date_creation'],
+        'assets'      => AssetImportJournal::status($assets),
+        'can_undo'    => Session::haveRight(Config::$rightname, UPDATE),
     ]);
     Html::footer();
 

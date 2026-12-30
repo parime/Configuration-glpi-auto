@@ -1,0 +1,78 @@
+{#
+ # -------------------------------------------------------------------------
+ # Configuration GLPI Auto plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/Configuration-glpi-auto
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #608 : import de matériels vu depuis l'historique : matériels créés, état actuel, annulation. #}
+{% set removable = assets|filter(asset => asset.can_undo)|length %}
+<div class="container-fluid">
+   <h2 class="mb-3"><i class="ti ti-devices me-1" aria-hidden="true"></i>{{ __('Import de matériels', 'configurationglpiauto') }}</h2>
+
+   {% include '@configurationglpiauto/_page_help.html.twig' with {
+      page: 'asset_import_undo',
+      purpose: __('Revoir les matériels créés par un import et, si besoin, annuler cet import.', 'configurationglpiauto'),
+      expected: __('Annuler supprime définitivement les matériels créés par cet import et inchangés depuis. Un matériel modifié, inventorié ou lié à un ticket, un contrat ou un document est gardé. Les intitulés créés avec l\'import (modèles, lieux, fabricants...) restent en place.', 'configurationglpiauto'),
+   } %}
+
+   <div class="card">
+      <div class="card-header d-flex flex-wrap align-items-center gap-2">
+         <h3 class="card-title mb-0">{{ date|formatted_datetime }}</h3>
+         <span class="badge bg-blue-subtle text-blue-emphasis">{{ _n('%d matériel', '%d matériels', assets|length, 'configurationglpiauto')|format(assets|length) }}</span>
+         {% if can_undo and removable > 0 %}
+            <form method="post" action="{{ action }}" class="ms-auto">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="id" value="{{ item_id }}">
+               <button type="submit" name="undo_asset_import" value="1" class="btn btn-danger" data-confirm="{{ __('Supprimer définitivement les matériels créés par cet import ?', 'configurationglpiauto') }}" onclick="return confirm(this.dataset.confirm)"><i class="ti ti-arrow-back-up me-1" aria-hidden="true"></i>{{ _n('Annuler l\'import (%d matériel à supprimer)', 'Annuler l\'import (%d matériels à supprimer)', removable, 'configurationglpiauto')|format(removable) }}</button>
+            </form>
+         {% endif %}
+      </div>
+      <div class="table-responsive">
+         <table class="table table-vcenter card-table">
+            <thead>
+               <tr>
+                  <th scope="col">{{ _n('Type', 'Types', 1) }}</th>
+                  <th scope="col">{{ __('Matériel', 'configurationglpiauto') }}</th>
+                  <th scope="col">{{ __('État', 'configurationglpiauto') }}</th>
+               </tr>
+            </thead>
+            <tbody>
+            {% for asset in assets %}
+               <tr>
+                  <td>{{ asset.type }}</td>
+                  <td>
+                     {% if asset.url %}<a href="{{ asset.url }}" class="text-decoration-underline">{{ asset.name }}</a>
+                     {% else %}<span class="text-muted">{{ __('Matériel n° %d', 'configurationglpiauto')|format(asset.id) }}</span>{% endif %}
+                  </td>
+                  <td>
+                     {% if asset.state == 'gone' %}
+                        <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-trash me-1" aria-hidden="true"></i>{{ __('supprimé', 'configurationglpiauto') }}</span>
+                     {% elseif asset.state == 'modified' %}
+                        <span class="badge bg-orange-subtle text-orange-emphasis"><i class="ti ti-pencil me-1" aria-hidden="true"></i>{{ __('modifié ou utilisé depuis l\'import, sera gardé', 'configurationglpiauto') }}</span>
+                     {% elseif not asset.can_undo %}
+                        <span class="badge bg-orange-subtle text-orange-emphasis"><i class="ti ti-lock me-1" aria-hidden="true"></i>{{ __('inchangé, mais vous n\'avez pas le droit de le supprimer', 'configurationglpiauto') }}</span>
+                     {% else %}
+                        <span class="badge bg-green-subtle text-green-emphasis"><i class="ti ti-check me-1" aria-hidden="true"></i>{{ __('inchangé', 'configurationglpiauto') }}</span>
+                     {% endif %}
+                  </td>
+               </tr>
+            {% else %}
+               <tr><td colspan="3" class="text-muted">{{ __('Aucun matériel dans cet import.', 'configurationglpiauto') }}</td></tr>
+            {% endfor %}
+            </tbody>
+         </table>
+      </div>
+      <div class="card-footer">
+         <a href="{{ history_url }}" class="text-decoration-underline"><i class="ti ti-arrow-left me-1" aria-hidden="true"></i>{{ __('Retour à l\'historique', 'configurationglpiauto') }}</a>
+      </div>
+   </div>
+</div>

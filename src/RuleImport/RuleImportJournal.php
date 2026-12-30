@@ -20,7 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Configurationglpiauto\RuleImport;
 
 use GlpiPlugin\Configurationglpiauto\ConfigHistory;
-use Throwable;
+use GlpiPlugin\Configurationglpiauto\Import\ImportTransaction;
 
 /**
  * Issue #609 : trace d'un import de règles dans l'historique du plugin, et son annulation.
@@ -114,19 +114,7 @@ final class RuleImportJournal
      */
     public static function undo(array $journal): array
     {
-        global $DB;
-
-        // Une seule écriture sur disque au lieu d'une par règle, et rien de fait à moitié.
-        $DB->beginTransaction();
-        try {
-            $result = self::deleteUnchanged($journal);
-            $DB->commit();
-        } catch (Throwable $e) {
-            $DB->rollBack();
-            throw $e;
-        }
-
-        return $result;
+        return ImportTransaction::run(static fn (): array => self::deleteUnchanged($journal));
     }
 
     /**

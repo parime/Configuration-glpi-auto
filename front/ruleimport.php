@@ -69,13 +69,7 @@ if ($wanted && !$scopeError && trim($content) !== '') {
     $fingerprint = RuleImporter::fingerprint($type, $rows, $options);
     if (isset($_POST['export_errors'])) {
         // Lignes refusées, à corriger dans le tableur puis à réimporter (colonne « erreur » en plus).
-        $lines = [array_merge($parsed['header'], [__('Erreur', 'configurationglpiauto')])];
-        foreach (RuleImportLabels::withMessages($rows) as $row) {
-            if ($row['errors'] !== []) {
-                $lines[] = array_merge($row['values'], [implode(' ', $row['messages'])]);
-            }
-        }
-        CsvForm::send('regles-refusees-' . $type . '.csv', $lines);
+        CsvForm::send('regles-refusees-' . $type . '.csv', CsvForm::refusedRows($parsed['header'], RuleImportLabels::withMessages($rows)));
         exit;
     }
     if (isset($_POST['import'])) {

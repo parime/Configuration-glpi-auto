@@ -19,6 +19,8 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Configurationglpiauto\Compat;
 
+use CommonDBTM;
+
 /**
  * Issue #609 : confirmation du mot de passe avant une action sensible, propre à GLPI 12.
  *
@@ -45,5 +47,19 @@ final class ReAuth
         $check();
 
         return true;
+    }
+
+    /**
+     * Droit de lire un objet cité sans rien changer à cet objet ni donner de droit (groupe d'un
+     * matériel importé) : seul le mot de passe non confirmé est toléré, comme dans les listes des
+     * fiches de GLPI. GLPI 12 signale ce cas par le quatrième argument de can(), absent de GLPI 11.
+     */
+    public static function canRead(CommonDBTM $item, int $id): bool
+    {
+        $input = null;
+        $confirmationNeeded = false;
+        $arguments = [$id, READ, &$input, &$confirmationNeeded];
+
+        return (bool) call_user_func_array([$item, 'can'], $arguments) || $confirmationNeeded === true;
     }
 }

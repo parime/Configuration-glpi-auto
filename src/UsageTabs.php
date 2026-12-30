@@ -19,6 +19,7 @@ namespace GlpiPlugin\Configurationglpiauto;
 
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Configurationglpiauto\AddressPlan\AddressPlanImporter;
+use GlpiPlugin\Configurationglpiauto\AssetImport\AssetImporter;
 use GlpiPlugin\Configurationglpiauto\Referential\ReferentialImporter;
 use GlpiPlugin\Configurationglpiauto\RuleImport\RuleImporter;
 use Session;
@@ -50,7 +51,7 @@ final class UsageTabs
             'addressplan' => [__('Plan d\'adressage', 'configurationglpiauto'), 'addressplan.php', 'ti ti-network'],
             'import'      => [__('Importer des tickets', 'configurationglpiauto'), 'jiraimport.php', 'ti ti-file-import'],
             // Issue #583 : import des référentiels depuis un tableau CSV.
-            // Issue #609 : le même onglet couvre l'import de règles.
+            // Issues #608 et #609 : le même onglet couvre l'import du parc et des règles.
             'referentials' => [__('Référentiels', 'configurationglpiauto'), 'referentials.php', 'ti ti-table-import'],
         ];
     }
@@ -69,17 +70,31 @@ final class UsageTabs
             'audit'             => $read && (bool) Session::haveRight('config', READ),
             'addressplan'       => $update && AddressPlanImporter::canImport(),
             'import'            => $update && (bool) Session::haveRight(Ticket::$rightname, CREATE),
-            'referentials'      => $update && (self::canOpenPage('referentials.php') || self::canOpenPage('ruleimport.php')),
+            'referentials'      => $update && self::firstReferentialPage() !== null,
             default             => false,
         };
     }
 
-    /** Droit natif exigé par chacune des deux pages de l'onglet « Référentiels ». */
+    /** Droit natif exigé par chacune des pages de l'onglet « Référentiels ». */
     private static function canOpenPage(string $page): bool
     {
-        return $page === 'ruleimport.php'
-            ? RuleImporter::importableTypes() !== []
-            : ReferentialImporter::importableTypes() !== [];
+        return match ($page) {
+            'assetimport.php' => AssetImporter::canImport(),
+            'ruleimport.php'  => RuleImporter::importableTypes() !== [],
+            default           => ReferentialImporter::importableTypes() !== [],
+        };
+    }
+
+    /** Première page de l'onglet « Référentiels » que la personne peut ouvrir. */
+    private static function firstReferentialPage(): ?string
+    {
+        foreach (['referentials.php', 'assetimport.php', 'ruleimport.php'] as $page) {
+            if (self::canOpenPage($page)) {
+                return $page;
+            }
+        }
+
+        return null;
     }
 
     /**
@@ -96,6 +111,7 @@ final class UsageTabs
             ]],
             'referentials' => [__('Contenu à importer', 'configurationglpiauto'), array_filter([
                 'referentials.php' => [__('Référentiels', 'configurationglpiauto'), 'ti ti-table-import'],
+                'assetimport.php'  => [__('Parc', 'configurationglpiauto'), 'ti ti-devices'],
                 'ruleimport.php'   => [__('Règles', 'configurationglpiauto'), 'ti ti-list-check'],
             ], self::canOpenPage(...), ARRAY_FILTER_USE_KEY)],
             default        => ['', []],
@@ -123,8 +139,8 @@ final class UsageTabs
             $visible[] = [
                 'key'    => $key,
                 'label'  => $label,
-                // Règles seulement, sans droit sur les référentiels : l'onglet ouvre la page permise.
-                'url'    => FrontUrl::get($key === 'referentials' && !self::canOpenPage($page) ? 'ruleimport.php' : $page),
+                // Sans droit sur les référentiels, l'onglet ouvre la première page permise (parc, règles).
+                'url'    => FrontUrl::get($key === 'referentials' ? self::firstReferentialPage() ?? $page : $page),
                 'icon'   => $icon,
                 'active' => $key === $current,
             ];

@@ -52,6 +52,25 @@ final class CsvForm
     }
 
     /**
+     * Lignes refusées d'un aperçu, avec une colonne « erreur » en plus, à corriger puis à réimporter.
+     *
+     * @param list<string> $header
+     * @param list<array<string, mixed>> $rows lignes avec leurs `values`, `errors` et `messages`
+     * @return list<list<string>>
+     */
+    public static function refusedRows(array $header, array $rows): array
+    {
+        $lines = [array_merge($header, [__('Erreur', 'configurationglpiauto')])];
+        foreach ($rows as $row) {
+            if ($row['errors'] !== []) {
+                $lines[] = array_merge($row['values'], [implode(' ', $row['messages'])]);
+            }
+        }
+
+        return $lines;
+    }
+
+    /**
      * Lignes au format CSV des tableurs français : séparateur « ; », marque UTF-8, cellules neutralisées.
      *
      * @param list<array<array-key, mixed>> $lines
