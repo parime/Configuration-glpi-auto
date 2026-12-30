@@ -209,7 +209,7 @@ final class TicketImportPage
                     'value'   => $category['default'],
                     'entity'  => $entitiesId,
                     'display' => false,
-                    'rand'    => mt_rand(),
+                    'rand'    => random_int(1, 999_999_999),
                 ]),
             ];
         }
