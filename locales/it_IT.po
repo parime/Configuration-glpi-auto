@@ -1214,20 +1214,6 @@ msgstr ""
 "Packard, HP Inc. → HP)"
 
 #: templates/wizard.html.twig
-msgid ""
-"Sans filtrage possible par type de produit (limite native de GLPI, "
-"vérifiée) : mais un fabricant remonté par l'inventaire sous un nom "
-"légèrement différent (« Hewlett-Packard » au lieu de « HP ») sera "
-"automatiquement rattaché à la même fiche fabricant plutôt que d'en créer une "
-"nouvelle en double."
-msgstr ""
-"Non è possibile alcun filtraggio per tipo di prodotto (limite nativo di "
-"GLPI, verificato) : ma un produttore segnalato dall'inventario con un nome "
-"leggermente diverso (\"Hewlett-Packard\" invece di \"HP\") verrà "
-"automaticamente associato alla stessa scheda produttore invece di crearne "
-"una nuova duplicata."
-
-#: templates/wizard.html.twig
 msgid "Créer les opérateurs téléphoniques français courants"
 msgstr "Crea i comuni operatori telefonici francesi"
 
@@ -1350,14 +1336,6 @@ msgstr ""
 #: templates/wizard.html.twig
 msgid "Ajouter des articles de FAQ pour les utilisateurs finaux"
 msgstr "Aggiungere articoli FAQ per gli utenti finali"
-
-#: templates/wizard.html.twig
-msgid ""
-"Visibles dans la FAQ du portail libre-service : comment utiliser le "
-"catalogue de services, et comment signaler un incident ou faire une demande."
-msgstr ""
-"Visibili nella FAQ del portale self-service: come usare il catalogo dei "
-"servizi e come segnalare un incidente o fare una richiesta."
 
 #: templates/wizard.html.twig
 msgid "Créer les rubriques de documents et les niveaux de criticité"
@@ -2333,22 +2311,6 @@ msgstr "Asset personalizzato \"Sicurezza fisica\" creato (ramo Sicurezza)."
 msgid "%d services créés dans le catalogue."
 msgstr "%d servizi creati nel catalogo."
 
-#: front/wizard.php:841
-msgid ""
-"Service \"Demande de droit d'accès / mission à l'étranger\" créé (titre de "
-"ticket calculé automatiquement)."
-msgstr ""
-"Servizio \"Richiesta di diritto di accesso / missione all'estero\" creato "
-"(titolo del ticket calcolato automaticamente)."
-
-#: front/wizard.php:850
-msgid ""
-"Service \"Demande de badge d'accès\" enrichi (titre de ticket calculé "
-"automatiquement)."
-msgstr ""
-"Servizio \"Richiesta di badge di accesso\" migliorato (titolo del ticket "
-"calcolato automaticamente)."
-
 #: front/wizard.php:853
 msgid ""
 "Service \"Demande de congé ou absence\" enrichi (question conditionnelle, "
@@ -2356,15 +2318,6 @@ msgid ""
 msgstr ""
 "Servizio \"Richiesta di congedo o assenza\" migliorato (domanda "
 "condizionale, titolo del ticket calcolato automaticamente)."
-
-#: front/wizard.php:856
-msgid ""
-"Service \"Déclarer une arrivée, un départ ou une mutation\" enrichi "
-"(question conditionnelle, titre de ticket calculé automatiquement)."
-msgstr ""
-"Servizio \"Dichiarare un arrivo, una partenza o un trasferimento\" "
-"migliorato (domanda condizionale, titolo del ticket calcolato "
-"automaticamente)."
 
 #: front/wizard.php:859
 msgid ""
@@ -2845,10 +2798,6 @@ msgstr "Dettagli aggiuntivi"
 msgid "Horaires - %s"
 msgstr "Orari - %s"
 
-#: src/StaffMovementFormBuilder.php:202
-msgid "Nom du salarié concerné"
-msgstr "Nome del dipendente interessato"
-
 #: src/StaffMovementFormBuilder.php:211
 msgid "Type de mouvement"
 msgstr "Tipo di movimento"
@@ -2860,10 +2809,6 @@ msgstr "Posizione interessata"
 #: src/StaffMovementFormBuilder.php:258
 msgid "Date d'effet"
 msgstr "Data di decorrenza"
-
-#: src/StaffMovementFormBuilder.php:293
-msgid "le"
-msgstr "il"
 
 #: src/PasswordResetFormBuilder.php:204
 msgid "Compte utilisateur concerné"
@@ -3283,10 +3228,6 @@ msgstr "Titolo"
 msgid "Description"
 msgstr "Descrizione"
 
-#: src/SupplyOrderFormBuilder.php:174
-msgid "Article ou référence souhaité"
-msgstr "Articolo o riferimento desiderato"
-
 #: src/AbroadMissionFormBuilder.php:261
 msgid "Pays de destination"
 msgstr "Paese di destinazione"
@@ -3596,10 +3537,6 @@ msgstr "Tipo di contratto interessato"
 #: src/ContractReviewFormBuilder.php:187
 msgid "Document à faire relire ou signer"
 msgstr "Documento da rivedere o firmare"
-
-#: src/RelocationArchivingFormBuilder.php:193
-msgid "Localisation concernée (départ et/ou arrivée)"
-msgstr "Ubicazione interessata (partenza e/o arrivo)"
 
 #: src/AuditRequestFormBuilder.php:183
 msgid "Type d'audit"
@@ -7421,14 +7358,6 @@ msgid "Écarts avec le dernier Blueprint appliqué"
 msgstr "Differenze rispetto all'ultimo Blueprint applicato"
 
 msgid ""
-"Compare les SLA, le calendrier, les catégories de tickets et les statuts "
-"créés par le plugin à ce qu'ils sont aujourd'hui dans GLPI. Cette "
-"vérification ne modifie rien."
-msgstr ""
-"Confronta gli SLA, il calendario, le categorie dei ticket e gli stati creati "
-"dal plugin con ciò che sono oggi in GLPI. Questa verifica non modifica nulla."
-
-msgid ""
 "Aucun Blueprint n'a encore été appliqué avec l'assistant : il n'y a rien à "
 "comparer."
 msgstr ""
@@ -7463,15 +7392,6 @@ msgstr "In GLPI"
 msgid "Dans le Blueprint"
 msgstr "Nel Blueprint"
 
-msgid ""
-"Modification voulue : reportez la nouvelle valeur dans l'assistant, elle "
-"deviendra la référence au prochain déploiement. Modification accidentelle : "
-"réappliquez le Blueprint. Un élément ajouté à la main n'est jamais supprimé."
-msgstr ""
-"Modifica voluta: riporta il nuovo valore nella procedura guidata, diventerà "
-"il riferimento alla prossima distribuzione. Modifica accidentale: riapplica "
-"il Blueprint. Un elemento aggiunto a mano non viene mai eliminato."
-
 msgid "Réappliquer le Blueprint (avec aperçu)"
 msgstr "Riapplica il Blueprint (con anteprima)"
 
@@ -7490,19 +7410,6 @@ msgstr "Riallinea anche gli SLA e gli OLA già creati a questa configurazione"
 
 msgid "Conformité au dernier Blueprint appliqué"
 msgstr "Conformità all'ultimo Blueprint applicato"
-
-#, php-format
-msgid ""
-"%d écart détecté (SLA, calendrier, catégories ou statuts modifiés à la main)."
-msgid_plural ""
-"%d écarts détectés (SLA, calendrier, catégories ou statuts modifiés à la "
-"main)."
-msgstr[0] ""
-"%d differenza rilevata (SLA, calendario, categorie o stati modificati a "
-"mano)."
-msgstr[1] ""
-"%d differenze rilevate (SLA, calendario, categorie o stati modificati a "
-"mano)."
 
 msgid ""
 "Non applicables (désactivés dans les réglages ou sans objet sur cette "
@@ -7784,18 +7691,6 @@ msgstr "Importa ticket"
 msgid "Dernière version inconnue"
 msgstr "Ultima versione sconosciuta"
 
-msgid ""
-"La dernière version n'est lue sur GitHub que si l'action automatique "
-"« checkupdate » de GLPI est activée (Configuration > Actions automatiques) "
-"et que le serveur GLPI peut joindre github.com."
-msgstr ""
-"L'ultima versione viene letta su GitHub solo se l'azione automatica "
-"«checkupdate» di GLPI è attiva (Configurazione > Azioni automatiche) e il "
-"server GLPI può raggiungere github.com."
-
-msgid "Mise à jour disponible"
-msgstr "Aggiornamento disponibile"
-
 msgid "Notes de version"
 msgstr "Note di rilascio"
 
@@ -7844,13 +7739,6 @@ msgid ""
 msgstr ""
 "Amministrazione > Profili, scheda «Configuration GLPI Auto» di ogni profilo."
 
-msgid ""
-"Analyse continue de l'audit, rapport périodique et vérification des "
-"nouvelles versions (checkupdate)."
-msgstr ""
-"Analisi continua dell'audit, rapporto periodico e verifica delle nuove "
-"versioni (checkupdate)."
-
 msgid "Droits du plugin"
 msgstr "Diritti del plugin"
 
@@ -7875,13 +7763,6 @@ msgid ""
 msgstr ""
 "Sola lettura: per modificare queste impostazioni serve il diritto di "
 "modifica della configurazione di GLPI e di questo plugin."
-
-msgid ""
-"Les réglages du plugin, et seulement eux : délais des contrôles de l'audit, "
-"rapport périodique, fin de support des systèmes et du matériel."
-msgstr ""
-"Le impostazioni del plugin, e solo quelle: soglie dei controlli dell'audit, "
-"rapporto periodico, fine del supporto di sistemi e hardware."
 
 msgid "Modèle et destinataires du rapport d'audit périodique."
 msgstr "Modello e destinatari del rapporto di audit periodico."
@@ -9093,15 +8974,6 @@ msgid ""
 msgstr ""
 "Riattivate i plugin utili e disinstallate gli altri dalla pagina dei plugin, "
 "dopo un backup del database."
-
-msgid ""
-"Les réglages du plugin, et seulement eux : délais des contrôles de l'audit, "
-"rapport périodique, fin de support des systèmes et du matériel, protection "
-"des connexions."
-msgstr ""
-"Le impostazioni del plugin, e solo quelle: scadenze dei controlli "
-"dell'audit, report periodico, fine del supporto di sistemi e hardware, "
-"protezione degli accessi."
 
 msgid "Protection contre les essais répétés de mot de passe"
 msgstr "Protezione contro i tentativi ripetuti di password"
@@ -14100,80 +13972,3 @@ msgstr "Edificio, piano, ufficio o sala."
 #: src/Data/BranchFormCatalog.php
 msgid "Photo (facultatif)"
 msgstr "Foto (facoltativa)"
-
-#~ msgid "Blueprint appliqué. Vérifiez chaque étape avant de valider."
-#~ msgstr "Blueprint applicato. Verificare ogni passaggio prima di confermare."
-
-#~ msgid "Cet historique ne contient aucun Blueprint exploitable."
-#~ msgstr "Questa cronologia non contiene alcun Blueprint utilizzabile."
-
-#~ msgid ""
-#~ "Selon le nombre d'options cochées (arborescence multi-site, actifs "
-#~ "personnalisés, bibliothèques de gabarits...), la création peut prendre "
-#~ "plusieurs minutes : ne fermez pas cette page et ne cliquez qu'une seule "
-#~ "fois sur \"Terminer\"."
-#~ msgstr ""
-#~ "A seconda del numero di opzioni selezionate (struttura multi-sito, asset "
-#~ "personalizzati, librerie di modelli...), la creazione può richiedere "
-#~ "diversi minuti : non chiudete questa pagina e fate clic una sola volta su "
-#~ "\"Termina\"."
-
-#~ msgid "Ajouter le flux RSS des avis de sécurité CERT-FR (ANSSI)"
-#~ msgstr "Aggiungi il feed RSS degli avvisi di sicurezza CERT-FR (ANSSI)"
-
-#~ msgid ""
-#~ "Visible dans Outils > Flux RSS pour toute l'instance : utile pour suivre "
-#~ "les vulnérabilités affectant le parc sans quitter GLPI."
-#~ msgstr ""
-#~ "Visibile in Strumenti > Feed RSS per tutta l'istanza : utile per "
-#~ "monitorare le vulnerabilità che interessano il parco senza uscire da GLPI."
-
-#~ msgid "%d types de projet/tâche de projet créés."
-#~ msgstr "%d tipi di progetto/attività di progetto creati."
-
-#~ msgid "Ajouter les jours fériés français (8 jours fixes)"
-#~ msgstr "Aggiungi le festività francesi (8 giorni fissi)"
-
-#~ msgid "Calendrier créé et assigné, avec les jours fériés français."
-#~ msgstr "Calendario creato e assegnato, con le festività francesi."
-
-#~ msgid ""
-#~ "Jour de l'An, Fête du Travail, Victoire 1945, Fête nationale, Assomption, "
-#~ "Toussaint, Armistice, Noël. Sans ça, les échéances SLA/OLA continuent de "
-#~ "courir un jour férié. Les jours mobiles (Pâques, Ascension, Pentecôte) ne "
-#~ "sont pas inclus : ils changent de date chaque année, à ajouter à la main."
-#~ msgstr ""
-#~ "Capodanno, Festa del Lavoro, Vittoria 1945, Festa nazionale, Assunzione, "
-#~ "Ognissanti, Armistizio, Natale. Senza questo, le scadenze SLA/OLA "
-#~ "continuano a scorrere in un giorno festivo. Le festività mobili (Pasqua, "
-#~ "Ascensione, Pentecoste) non sono incluse : cambiano data ogni anno e "
-#~ "vanno aggiunte a mano."
-
-#~ msgid "%d jour(s) férié(s) étranger(s) créés."
-#~ msgstr "%d giorno/i festivo/i estero/i creato/i."
-
-#~ msgid ""
-#~ "Ajouter les jours fériés des pays saisis ci-dessous (hors France, déjà "
-#~ "couverte à l'étape Calendrier)"
-#~ msgstr ""
-#~ "Aggiungi i giorni festivi dei paesi inseriti qui sotto (esclusa la "
-#~ "Francia, già coperta nella fase Calendario)"
-
-#~ msgid ""
-#~ "Uniquement les jours fériés à date fixe (comme pour la France) : un pays "
-#~ "non reconnu ou non couvert par le service utilisé est simplement ignoré, "
-#~ "sans rien inventer. Les jours fériés créés ne sont pas rattachés "
-#~ "automatiquement à un calendrier : à faire vous-même dans Configuration > "
-#~ "Calendriers une fois créés."
-#~ msgstr ""
-#~ "Solo i giorni festivi a data fissa (come per la Francia) : un paese non "
-#~ "riconosciuto o non coperto dal servizio utilizzato viene semplicemente "
-#~ "ignorato, senza inventare nulla. I giorni festivi creati non sono "
-#~ "collegati automaticamente a un calendario: da fare da soli in "
-#~ "Configurazione > Calendari una volta creati."
-
-#~ msgid "Identifiant ou compte concerné"
-#~ msgstr "Identificativo o account interessato"
-
-#~ msgid "Numéro d'inventaire ou nom du poste actuel"
-#~ msgstr "Numero di inventario o nome della postazione attuale"

@@ -1175,19 +1175,6 @@ msgstr ""
 "Inc. → HP)"
 
 #: templates/wizard.html.twig
-msgid ""
-"Sans filtrage possible par type de produit (limite native de GLPI, "
-"vérifiée) : mais un fabricant remonté par l'inventaire sous un nom "
-"légèrement différent (« Hewlett-Packard » au lieu de « HP ») sera "
-"automatiquement rattaché à la même fiche fabricant plutôt que d'en créer une "
-"nouvelle en double."
-msgstr ""
-"No filtering by product type is possible (native GLPI limitation, verified): "
-"but a manufacturer reported by inventory under a slightly different name "
-"(\"Hewlett-Packard\" instead of \"HP\") will automatically be attached to "
-"the same manufacturer record instead of creating a new duplicate one."
-
-#: templates/wizard.html.twig
 msgid "Créer les opérateurs téléphoniques français courants"
 msgstr "Create common French phone operators"
 
@@ -1305,14 +1292,6 @@ msgstr ""
 #: templates/wizard.html.twig
 msgid "Ajouter des articles de FAQ pour les utilisateurs finaux"
 msgstr "Add FAQ articles for end users"
-
-#: templates/wizard.html.twig
-msgid ""
-"Visibles dans la FAQ du portail libre-service : comment utiliser le "
-"catalogue de services, et comment signaler un incident ou faire une demande."
-msgstr ""
-"Visible in the self-service portal's FAQ: how to use the service catalog, "
-"and how to report an issue or make a request."
 
 #: templates/wizard.html.twig
 msgid "Créer les rubriques de documents et les niveaux de criticité"
@@ -2270,22 +2249,6 @@ msgstr "Custom \"Physical security\" asset created (Security branch)."
 msgid "%d services créés dans le catalogue."
 msgstr "%d services created in the catalog."
 
-#: front/wizard.php:841
-msgid ""
-"Service \"Demande de droit d'accès / mission à l'étranger\" créé (titre de "
-"ticket calculé automatiquement)."
-msgstr ""
-"Service \"Foreign access request / business trip\" created (ticket title "
-"computed automatically)."
-
-#: front/wizard.php:850
-msgid ""
-"Service \"Demande de badge d'accès\" enrichi (titre de ticket calculé "
-"automatiquement)."
-msgstr ""
-"Service \"Access badge request\" enhanced (ticket title computed "
-"automatically)."
-
 #: front/wizard.php:853
 msgid ""
 "Service \"Demande de congé ou absence\" enrichi (question conditionnelle, "
@@ -2293,14 +2256,6 @@ msgid ""
 msgstr ""
 "Service \"Leave or absence request\" enhanced (conditional question, ticket "
 "title computed automatically)."
-
-#: front/wizard.php:856
-msgid ""
-"Service \"Déclarer une arrivée, un départ ou une mutation\" enrichi "
-"(question conditionnelle, titre de ticket calculé automatiquement)."
-msgstr ""
-"Service \"Report an arrival, departure or transfer\" enhanced (conditional "
-"question, ticket title computed automatically)."
 
 #: front/wizard.php:859
 msgid ""
@@ -2776,10 +2731,6 @@ msgstr "Additional details"
 msgid "Horaires - %s"
 msgstr "Hours - %s"
 
-#: src/StaffMovementFormBuilder.php:202
-msgid "Nom du salarié concerné"
-msgstr "Name of the employee concerned"
-
 #: src/StaffMovementFormBuilder.php:211
 msgid "Type de mouvement"
 msgstr "Movement type"
@@ -2791,10 +2742,6 @@ msgstr "Position concerned"
 #: src/StaffMovementFormBuilder.php:258
 msgid "Date d'effet"
 msgstr "Effective date"
-
-#: src/StaffMovementFormBuilder.php:293
-msgid "le"
-msgstr "on"
 
 #: src/PasswordResetFormBuilder.php:204
 msgid "Compte utilisateur concerné"
@@ -3214,10 +3161,6 @@ msgstr "Title"
 msgid "Description"
 msgstr "Description"
 
-#: src/SupplyOrderFormBuilder.php:174
-msgid "Article ou référence souhaité"
-msgstr "Item or reference wanted"
-
 #: src/AbroadMissionFormBuilder.php:261
 msgid "Pays de destination"
 msgstr "Destination country"
@@ -3512,10 +3455,6 @@ msgstr "Type of contract concerned"
 #: src/ContractReviewFormBuilder.php:187
 msgid "Document à faire relire ou signer"
 msgstr "Document to be reviewed or signed"
-
-#: src/RelocationArchivingFormBuilder.php:193
-msgid "Localisation concernée (départ et/ou arrivée)"
-msgstr "Location concerned (departure and/or arrival)"
 
 #: src/AuditRequestFormBuilder.php:183
 msgid "Type d'audit"
@@ -7250,14 +7189,6 @@ msgid "Écarts avec le dernier Blueprint appliqué"
 msgstr "Differences from the last applied Blueprint"
 
 msgid ""
-"Compare les SLA, le calendrier, les catégories de tickets et les statuts "
-"créés par le plugin à ce qu'ils sont aujourd'hui dans GLPI. Cette "
-"vérification ne modifie rien."
-msgstr ""
-"Compares the SLAs, calendar, ticket categories and statuses created by the "
-"plugin with what they are in GLPI today. This check changes nothing."
-
-msgid ""
 "Aucun Blueprint n'a encore été appliqué avec l'assistant : il n'y a rien à "
 "comparer."
 msgstr ""
@@ -7291,15 +7222,6 @@ msgstr "In GLPI"
 msgid "Dans le Blueprint"
 msgstr "In the Blueprint"
 
-msgid ""
-"Modification voulue : reportez la nouvelle valeur dans l'assistant, elle "
-"deviendra la référence au prochain déploiement. Modification accidentelle : "
-"réappliquez le Blueprint. Un élément ajouté à la main n'est jamais supprimé."
-msgstr ""
-"Intended change: copy the new value into the wizard, it becomes the "
-"reference at the next deployment. Accidental change: reapply the Blueprint. "
-"An item added by hand is never deleted."
-
 msgid "Réappliquer le Blueprint (avec aperçu)"
 msgstr "Reapply the Blueprint (with preview)"
 
@@ -7318,18 +7240,6 @@ msgstr "Also realign the SLAs and OLAs already created with this configuration"
 
 msgid "Conformité au dernier Blueprint appliqué"
 msgstr "Compliance with the last applied Blueprint"
-
-#, php-format
-msgid ""
-"%d écart détecté (SLA, calendrier, catégories ou statuts modifiés à la main)."
-msgid_plural ""
-"%d écarts détectés (SLA, calendrier, catégories ou statuts modifiés à la "
-"main)."
-msgstr[0] ""
-"%d difference found (SLAs, calendar, categories or statuses changed by hand)."
-msgstr[1] ""
-"%d differences found (SLAs, calendar, categories or statuses changed by "
-"hand)."
 
 msgid ""
 "Non applicables (désactivés dans les réglages ou sans objet sur cette "
@@ -7604,18 +7514,6 @@ msgstr "Import tickets"
 msgid "Dernière version inconnue"
 msgstr "Latest version unknown"
 
-msgid ""
-"La dernière version n'est lue sur GitHub que si l'action automatique "
-"« checkupdate » de GLPI est activée (Configuration > Actions automatiques) "
-"et que le serveur GLPI peut joindre github.com."
-msgstr ""
-"The latest version is only read from GitHub when GLPI's \"checkupdate\" "
-"automatic action is enabled (Setup > Automatic actions) and the GLPI server "
-"can reach github.com."
-
-msgid "Mise à jour disponible"
-msgstr "Update available"
-
 msgid "Notes de version"
 msgstr "Release notes"
 
@@ -7663,13 +7561,6 @@ msgid ""
 msgstr ""
 "Administration > Profiles, \"Configuration GLPI Auto\" tab of each profile."
 
-msgid ""
-"Analyse continue de l'audit, rapport périodique et vérification des "
-"nouvelles versions (checkupdate)."
-msgstr ""
-"Continuous audit analysis, periodic report and new version check "
-"(checkupdate)."
-
 msgid "Droits du plugin"
 msgstr "Plugin rights"
 
@@ -7694,13 +7585,6 @@ msgid ""
 msgstr ""
 "Read only: changing these settings requires the right to update the "
 "configuration of GLPI and of this plugin."
-
-msgid ""
-"Les réglages du plugin, et seulement eux : délais des contrôles de l'audit, "
-"rapport périodique, fin de support des systèmes et du matériel."
-msgstr ""
-"The plugin settings, and only them: audit check thresholds, periodic report, "
-"end of support for systems and hardware."
 
 msgid "Modèle et destinataires du rapport d'audit périodique."
 msgstr "Template and recipients of the periodic audit report."
@@ -8884,14 +8768,6 @@ msgid ""
 msgstr ""
 "Re-enable the plugins you need and uninstall the others from the plugins "
 "page, after backing up the database."
-
-msgid ""
-"Les réglages du plugin, et seulement eux : délais des contrôles de l'audit, "
-"rapport périodique, fin de support des systèmes et du matériel, protection "
-"des connexions."
-msgstr ""
-"The plugin settings, and only them: audit check delays, periodic report, end "
-"of support of systems and hardware, login protection."
 
 msgid "Protection contre les essais répétés de mot de passe"
 msgstr "Protection against repeated password attempts"
@@ -13773,77 +13649,3 @@ msgstr "Building, floor, office or room."
 #: src/Data/BranchFormCatalog.php
 msgid "Photo (facultatif)"
 msgstr "Photo (optional)"
-
-#~ msgid "Blueprint appliqué. Vérifiez chaque étape avant de valider."
-#~ msgstr "Blueprint applied. Review each step before confirming."
-
-#~ msgid "Cet historique ne contient aucun Blueprint exploitable."
-#~ msgstr "This history entry does not contain a usable Blueprint."
-
-#~ msgid ""
-#~ "Selon le nombre d'options cochées (arborescence multi-site, actifs "
-#~ "personnalisés, bibliothèques de gabarits...), la création peut prendre "
-#~ "plusieurs minutes : ne fermez pas cette page et ne cliquez qu'une seule "
-#~ "fois sur \"Terminer\"."
-#~ msgstr ""
-#~ "Depending on how many options are checked (multi-site tree, custom "
-#~ "assets, template libraries...), creation can take several minutes: do not "
-#~ "close this page and only click \"Finish\" once."
-
-#~ msgid "Ajouter le flux RSS des avis de sécurité CERT-FR (ANSSI)"
-#~ msgstr "Add the CERT-FR (ANSSI) security advisory RSS feed"
-
-#~ msgid ""
-#~ "Visible dans Outils > Flux RSS pour toute l'instance : utile pour suivre "
-#~ "les vulnérabilités affectant le parc sans quitter GLPI."
-#~ msgstr ""
-#~ "Visible under Tools > RSS Feeds instance-wide: useful for tracking "
-#~ "vulnerabilities affecting the fleet without leaving GLPI."
-
-#~ msgid "%d types de projet/tâche de projet créés."
-#~ msgstr "%d project/project task types created."
-
-#~ msgid "Ajouter les jours fériés français (8 jours fixes)"
-#~ msgstr "Add French public holidays (8 fixed dates)"
-
-#~ msgid "Calendrier créé et assigné, avec les jours fériés français."
-#~ msgstr "Calendar created and assigned, with French public holidays."
-
-#~ msgid ""
-#~ "Jour de l'An, Fête du Travail, Victoire 1945, Fête nationale, Assomption, "
-#~ "Toussaint, Armistice, Noël. Sans ça, les échéances SLA/OLA continuent de "
-#~ "courir un jour férié. Les jours mobiles (Pâques, Ascension, Pentecôte) ne "
-#~ "sont pas inclus : ils changent de date chaque année, à ajouter à la main."
-#~ msgstr ""
-#~ "New Year's Day, Labour Day, VE Day, Bastille Day, Assumption, All Saints' "
-#~ "Day, Armistice Day, Christmas. Without this, SLA/OLA deadlines keep "
-#~ "running on a public holiday. Movable dates (Easter, Ascension, Whit "
-#~ "Monday) aren't included: they change every year and must be added by hand."
-
-#~ msgid "%d jour(s) férié(s) étranger(s) créés."
-#~ msgstr "%d foreign public holiday(s) created."
-
-#~ msgid ""
-#~ "Ajouter les jours fériés des pays saisis ci-dessous (hors France, déjà "
-#~ "couverte à l'étape Calendrier)"
-#~ msgstr ""
-#~ "Add public holidays for the countries entered below (excluding France, "
-#~ "already covered in the Calendar step)"
-
-#~ msgid ""
-#~ "Uniquement les jours fériés à date fixe (comme pour la France) : un pays "
-#~ "non reconnu ou non couvert par le service utilisé est simplement ignoré, "
-#~ "sans rien inventer. Les jours fériés créés ne sont pas rattachés "
-#~ "automatiquement à un calendrier : à faire vous-même dans Configuration > "
-#~ "Calendriers une fois créés."
-#~ msgstr ""
-#~ "Only fixed-date public holidays (same as for France): a country not "
-#~ "recognized or not covered by the service used is simply skipped, nothing "
-#~ "is invented. Created holidays are not automatically attached to a "
-#~ "calendar: do this yourself in Configuration > Calendars once created."
-
-#~ msgid "Identifiant ou compte concerné"
-#~ msgstr "Username or account concerned"
-
-#~ msgid "Numéro d'inventaire ou nom du poste actuel"
-#~ msgstr "Inventory number or name of the current workstation"

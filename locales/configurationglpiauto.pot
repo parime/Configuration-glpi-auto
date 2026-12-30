@@ -6580,28 +6580,10 @@ msgstr ""
 msgid "%d services créés dans le catalogue."
 msgstr ""
 
-#: front/wizard.php:932
-msgid ""
-"Service \"Demande de droit d'accès / mission à l'étranger\" créé (titre de "
-"ticket calculé automatiquement)."
-msgstr ""
-
-#: front/wizard.php:935
-msgid ""
-"Service \"Demande de badge d'accès\" enrichi (titre de ticket calculé "
-"automatiquement)."
-msgstr ""
-
 #: front/wizard.php:938
 msgid ""
 "Service \"Demande de congé ou absence\" enrichi (question conditionnelle, "
 "titre de ticket calculé automatiquement)."
-msgstr ""
-
-#: front/wizard.php:941
-msgid ""
-"Service \"Déclarer une arrivée, un départ ou une mutation\" enrichi "
-"(question conditionnelle, titre de ticket calculé automatiquement)."
 msgstr ""
 
 #: front/wizard.php:944
@@ -13059,10 +13041,6 @@ msgstr ""
 msgid "Le parent dépend de la ligne %s, qui est en erreur."
 msgstr ""
 
-#: src/RelocationArchivingFormBuilder.php:69
-msgid "Localisation concernée (départ et/ou arrivée)"
-msgstr ""
-
 #: src/RemoteWorkFormBuilder.php:111
 msgid "Date concernée"
 msgstr ""
@@ -13123,20 +13101,8 @@ msgstr ""
 msgid "Date de publication souhaitée"
 msgstr ""
 
-#: src/StaffMovementFormBuilder.php:86
-msgid "Nom du salarié concerné"
-msgstr ""
-
 #: src/StaffMovementFormBuilder.php:121
 msgid "Date d'effet"
-msgstr ""
-
-#: src/StaffMovementFormBuilder.php:138
-msgid "le"
-msgstr ""
-
-#: src/SupplyOrderFormBuilder.php:59
-msgid "Article ou référence souhaité"
 msgstr ""
 
 #: src/TrainingRequestFormBuilder.php:64

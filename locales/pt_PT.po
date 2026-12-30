@@ -1208,20 +1208,6 @@ msgstr ""
 "Packard, HP Inc. → HP)"
 
 #: templates/wizard.html.twig
-msgid ""
-"Sans filtrage possible par type de produit (limite native de GLPI, "
-"vérifiée) : mais un fabricant remonté par l'inventaire sous un nom "
-"légèrement différent (« Hewlett-Packard » au lieu de « HP ») sera "
-"automatiquement rattaché à la même fiche fabricant plutôt que d'en créer une "
-"nouvelle en double."
-msgstr ""
-"Sem filtragem possível por tipo de produto (limitação nativa do GLPI, "
-"verificada) : mas um fabricante reportado pelo inventário com um nome "
-"ligeiramente diferente (\"Hewlett-Packard\" em vez de \"HP\") será "
-"automaticamente vinculado à mesma ficha de fabricante, em vez de criar uma "
-"nova duplicada."
-
-#: templates/wizard.html.twig
 msgid "Créer les opérateurs téléphoniques français courants"
 msgstr "Criar as operadoras telefônicas francesas mais comuns"
 
@@ -1342,14 +1328,6 @@ msgstr ""
 #: templates/wizard.html.twig
 msgid "Ajouter des articles de FAQ pour les utilisateurs finaux"
 msgstr "Adicionar artigos de FAQ para os usuários finais"
-
-#: templates/wizard.html.twig
-msgid ""
-"Visibles dans la FAQ du portail libre-service : comment utiliser le "
-"catalogue de services, et comment signaler un incident ou faire une demande."
-msgstr ""
-"Visíveis na FAQ do portal de autoatendimento: como usar o catálogo de "
-"serviços, e como reportar um incidente ou fazer uma solicitação."
 
 #: templates/wizard.html.twig
 msgid "Créer les rubriques de documents et les niveaux de criticité"
@@ -2327,22 +2305,6 @@ msgstr ""
 msgid "%d services créés dans le catalogue."
 msgstr "%d serviços criados no catálogo."
 
-#: front/wizard.php:841
-msgid ""
-"Service \"Demande de droit d'accès / mission à l'étranger\" créé (titre de "
-"ticket calculé automatiquement)."
-msgstr ""
-"Serviço \"Solicitação de direito de acesso / missão no exterior\" criado "
-"(título do chamado calculado automaticamente)."
-
-#: front/wizard.php:850
-msgid ""
-"Service \"Demande de badge d'accès\" enrichi (titre de ticket calculé "
-"automatiquement)."
-msgstr ""
-"Serviço \"Solicitação de crachá de acesso\" aprimorado (título do chamado "
-"calculado automaticamente)."
-
 #: front/wizard.php:853
 msgid ""
 "Service \"Demande de congé ou absence\" enrichi (question conditionnelle, "
@@ -2350,15 +2312,6 @@ msgid ""
 msgstr ""
 "Serviço \"Solicitação de licença ou ausência\" aprimorado (pergunta "
 "condicional, título do chamado calculado automaticamente)."
-
-#: front/wizard.php:856
-msgid ""
-"Service \"Déclarer une arrivée, un départ ou une mutation\" enrichi "
-"(question conditionnelle, titre de ticket calculé automatiquement)."
-msgstr ""
-"Serviço \"Declarar uma admissão, um desligamento ou uma transferência\" "
-"aprimorado (pergunta condicional, título do chamado calculado "
-"automaticamente)."
 
 #: front/wizard.php:859
 msgid ""
@@ -2840,10 +2793,6 @@ msgstr "Detalhes adicionais"
 msgid "Horaires - %s"
 msgstr "Horários - %s"
 
-#: src/StaffMovementFormBuilder.php:202
-msgid "Nom du salarié concerné"
-msgstr "Nome do funcionário envolvido"
-
 #: src/StaffMovementFormBuilder.php:211
 msgid "Type de mouvement"
 msgstr "Tipo de movimentação"
@@ -2855,10 +2804,6 @@ msgstr "Cargo envolvido"
 #: src/StaffMovementFormBuilder.php:258
 msgid "Date d'effet"
 msgstr "Data de vigência"
-
-#: src/StaffMovementFormBuilder.php:293
-msgid "le"
-msgstr "em"
 
 #: src/PasswordResetFormBuilder.php:204
 msgid "Compte utilisateur concerné"
@@ -3279,10 +3224,6 @@ msgstr "Título"
 msgid "Description"
 msgstr "Descrição"
 
-#: src/SupplyOrderFormBuilder.php:174
-msgid "Article ou référence souhaité"
-msgstr "Item ou referência desejado"
-
 #: src/AbroadMissionFormBuilder.php:261
 msgid "Pays de destination"
 msgstr "País de destino"
@@ -3594,10 +3535,6 @@ msgstr "Tipo de contrato em questão"
 #: src/ContractReviewFormBuilder.php:187
 msgid "Document à faire relire ou signer"
 msgstr "Documento para revisão ou assinatura"
-
-#: src/RelocationArchivingFormBuilder.php:193
-msgid "Localisation concernée (départ et/ou arrivée)"
-msgstr "Localização em questão (saída e/ou chegada)"
 
 #: src/AuditRequestFormBuilder.php:183
 msgid "Type d'audit"
@@ -7409,14 +7346,6 @@ msgid "Écarts avec le dernier Blueprint appliqué"
 msgstr "Diferenças em relação ao último Blueprint aplicado"
 
 msgid ""
-"Compare les SLA, le calendrier, les catégories de tickets et les statuts "
-"créés par le plugin à ce qu'ils sont aujourd'hui dans GLPI. Cette "
-"vérification ne modifie rien."
-msgstr ""
-"Compara os SLAs, o calendário, as categorias de chamados e os status criados "
-"pelo plugin com o que são hoje no GLPI. Esta verificação não altera nada."
-
-msgid ""
 "Aucun Blueprint n'a encore été appliqué avec l'assistant : il n'y a rien à "
 "comparer."
 msgstr ""
@@ -7450,15 +7379,6 @@ msgstr "No GLPI"
 msgid "Dans le Blueprint"
 msgstr "No Blueprint"
 
-msgid ""
-"Modification voulue : reportez la nouvelle valeur dans l'assistant, elle "
-"deviendra la référence au prochain déploiement. Modification accidentelle : "
-"réappliquez le Blueprint. Un élément ajouté à la main n'est jamais supprimé."
-msgstr ""
-"Alteração intencional: transfira o novo valor para o assistente; ele se "
-"tornará a referência na próxima implantação. Alteração acidental: reaplique "
-"o Blueprint. Um item adicionado manualmente nunca é excluído."
-
 msgid "Réappliquer le Blueprint (avec aperçu)"
 msgstr "Reaplicar o Blueprint (com pré-visualização)"
 
@@ -7477,19 +7397,6 @@ msgstr "Realinhar também os SLAs e OLAs já criados com esta configuração"
 
 msgid "Conformité au dernier Blueprint appliqué"
 msgstr "Conformidade com o último Blueprint aplicado"
-
-#, php-format
-msgid ""
-"%d écart détecté (SLA, calendrier, catégories ou statuts modifiés à la main)."
-msgid_plural ""
-"%d écarts détectés (SLA, calendrier, catégories ou statuts modifiés à la "
-"main)."
-msgstr[0] ""
-"%d diferença detectada (SLAs, calendário, categorias ou status alterados "
-"manualmente)."
-msgstr[1] ""
-"%d diferenças detectadas (SLAs, calendário, categorias ou status alterados "
-"manualmente)."
 
 msgid ""
 "Non applicables (désactivés dans les réglages ou sans objet sur cette "
@@ -7770,18 +7677,6 @@ msgstr "Importar chamados"
 msgid "Dernière version inconnue"
 msgstr "Versão mais recente desconhecida"
 
-msgid ""
-"La dernière version n'est lue sur GitHub que si l'action automatique "
-"« checkupdate » de GLPI est activée (Configuration > Actions automatiques) "
-"et que le serveur GLPI peut joindre github.com."
-msgstr ""
-"A versão mais recente só é lida no GitHub se a ação automática "
-"\"checkupdate\" do GLPI estiver ativada (Configurar > Ações automáticas) e o "
-"servidor GLPI puder acessar github.com."
-
-msgid "Mise à jour disponible"
-msgstr "Atualização disponível"
-
 msgid "Notes de version"
 msgstr "Notas de versão"
 
@@ -7829,13 +7724,6 @@ msgid ""
 msgstr ""
 "Administração > Perfis, aba \"Configuration GLPI Auto\" de cada perfil."
 
-msgid ""
-"Analyse continue de l'audit, rapport périodique et vérification des "
-"nouvelles versions (checkupdate)."
-msgstr ""
-"Análise contínua da auditoria, relatório periódico e verificação de novas "
-"versões (checkupdate)."
-
 msgid "Droits du plugin"
 msgstr "Direitos do plugin"
 
@@ -7860,13 +7748,6 @@ msgid ""
 msgstr ""
 "Somente leitura: alterar essas configurações exige o direito de modificar a "
 "configuração do GLPI e deste plugin."
-
-msgid ""
-"Les réglages du plugin, et seulement eux : délais des contrôles de l'audit, "
-"rapport périodique, fin de support des systèmes et du matériel."
-msgstr ""
-"As configurações do plugin, e somente elas: prazos das verificações da "
-"auditoria, relatório periódico, fim do suporte de sistemas e hardware."
 
 msgid "Modèle et destinataires du rapport d'audit périodique."
 msgstr "Modelo e destinatários do relatório de auditoria periódico."
@@ -9069,15 +8950,6 @@ msgid ""
 msgstr ""
 "Reative os plugins úteis e desinstale os outros pela página de plugins, após "
 "um backup do banco de dados."
-
-msgid ""
-"Les réglages du plugin, et seulement eux : délais des contrôles de l'audit, "
-"rapport périodique, fin de support des systèmes et du matériel, protection "
-"des connexions."
-msgstr ""
-"As configurações do plugin, e somente elas: prazos dos controles da "
-"auditoria, relatório periódico, fim de suporte de sistemas e equipamentos, "
-"proteção dos logins."
 
 msgid "Protection contre les essais répétés de mot de passe"
 msgstr "Proteção contra tentativas repetidas de senha"
@@ -14032,25 +13904,3 @@ msgstr "Prédio, andar, escritório ou sala."
 #: src/Data/BranchFormCatalog.php
 msgid "Photo (facultatif)"
 msgstr "Foto (opcional)"
-
-#~ msgid "Blueprint appliqué. Vérifiez chaque étape avant de valider."
-#~ msgstr "Blueprint aplicado. Revise cada etapa antes de confirmar."
-
-#~ msgid "Cet historique ne contient aucun Blueprint exploitable."
-#~ msgstr "Este histórico não contém nenhum Blueprint utilizável."
-
-#~ msgid ""
-#~ "Selon le nombre d'options cochées (arborescence multi-site, actifs "
-#~ "personnalisés, bibliothèques de gabarits...), la création peut prendre "
-#~ "plusieurs minutes : ne fermez pas cette page et ne cliquez qu'une seule "
-#~ "fois sur \"Terminer\"."
-#~ msgstr ""
-#~ "Dependendo do número de opções marcadas (estrutura multissite, ativos "
-#~ "personalizados, bibliotecas de modelos...), a criação pode levar vários "
-#~ "minutos : não feche esta página e clique apenas uma vez em \"Finalizar\"."
-
-#~ msgid "Identifiant ou compte concerné"
-#~ msgstr "Nome de usuário ou conta em questão"
-
-#~ msgid "Numéro d'inventaire ou nom du poste actuel"
-#~ msgstr "Número de inventário ou nome do posto atual"
