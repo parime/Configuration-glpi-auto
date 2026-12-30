@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 22:05+0000\n"
+"POT-Creation-Date: 2026-12-30 22:57+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -6367,7 +6367,7 @@ msgstr ""
 #: src/Data/RequestFormLibraryCatalog.php:720
 #: src/Data/RequestFormLibraryCatalog.php:906
 #: src/Data/RequestFormLibraryCatalog.php:936
-#: src/Import/TicketImportPage.php:250
+#: src/Import/TicketImportPage.php:253
 msgid "Demande"
 msgstr ""
 
@@ -7879,41 +7879,41 @@ msgstr ""
 msgid "Organisation importée de %s"
 msgstr ""
 
-#: src/Import/TicketImportPage.php:130
+#: src/Import/TicketImportPage.php:133
 #, php-format
 msgid "Entités créées : %s"
 msgstr ""
 
-#: src/Import/TicketImportPage.php:133
+#: src/Import/TicketImportPage.php:136
 #, php-format
 msgid "Entités refusées par GLPI : %s"
 msgstr ""
 
-#: src/Import/TicketImportPage.php:241
+#: src/Import/TicketImportPage.php:244
 msgid "Nouveau"
 msgstr ""
 
-#: src/Import/TicketImportPage.php:242
+#: src/Import/TicketImportPage.php:245
 msgid "En cours (attribué)"
 msgstr ""
 
-#: src/Import/TicketImportPage.php:243
+#: src/Import/TicketImportPage.php:246
 msgid "En attente"
 msgstr ""
 
-#: src/Import/TicketImportPage.php:244
+#: src/Import/TicketImportPage.php:247
 msgid "Résolu"
 msgstr ""
 
-#: src/Import/TicketImportPage.php:245
+#: src/Import/TicketImportPage.php:248
 msgid "Clos"
 msgstr ""
 
-#: src/Import/TicketImportPage.php:246
+#: src/Import/TicketImportPage.php:249
 msgid "Clos: « Demande non retenue »"
 msgstr ""
 
-#: src/Import/TicketImportPage.php:249
+#: src/Import/TicketImportPage.php:252
 msgid "Incident"
 msgstr ""
 
@@ -7971,7 +7971,7 @@ msgid ""
 "charge » du profil)"
 msgstr ""
 
-#: src/Import/TicketImporter.php:1157
+#: src/Import/TicketImporter.php:1158
 #, php-format
 msgid "%1$s : étiquette « %2$s » non créée"
 msgstr ""
