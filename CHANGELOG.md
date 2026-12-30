@@ -9,8 +9,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [1.54.0] - 2026-12-30
-
 ### Added
 
 - **Configuration inutilisée : filtrer, exporter, masquer** (#616). Dans la section « Configuration
@@ -18,6 +16,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   catégories et les groupes « Inutilisés » peuvent être masqués après confirmation : ils ne sont plus
   proposés dans les listes de choix, rien n'est supprimé. L'audit revérifie chaque élément juste avant.
   Chaque masquage est noté dans l'historique du plugin, d'où les anciens réglages sont rétablis.
+
+### Fixed
+
+- **Configuration inutilisée** (#616). Une catégorie ou un groupe inutilisé n'était plus signalé dès
+  qu'un de ses sous-éléments, lui aussi inutilisé, était retiré des formulaires.
+- **Éléments livrés par GLPI** (#616). Les profils, le calendrier et les modèles créés par
+  l'installation de GLPI ne sont plus signalés « à vérifier » quand ils n'ont jamais servi.
+
+## [1.54.0] - 2026-12-30
+
+### Added
+
 - **Formulaires conditionnels hors informatique** (#320). Quatorze formulaires du catalogue de services
   sont revus question par question et n'affichent que ce qui sert au cas choisi : chauffage,
   électricité, fuite d'eau, porte ou badge de local, panne d'équipement, mouvement de personnel,
@@ -29,8 +39,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- **Configuration inutilisée** (#616). Une catégorie ou un groupe inutilisé n'était plus signalé dès
-  qu'un de ses sous-éléments, lui aussi inutilisé, était retiré des formulaires.
 - **Formulaires adaptés par l'organisation** (#320). Un formulaire créé par une ancienne version, dont
   seule la destination (attribution, second ticket) avait été réglée dans GLPI, pouvait être
   reconstruit à la relance de l'assistant ; un formulaire traduit perdait ses traductions. Tous deux
