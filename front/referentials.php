@@ -56,7 +56,8 @@ if (isset($_POST['delete_mapping'])) {
     Html::redirect($url);
 }
 if (isset($_POST['prepare_model'])) {
-    $prepared = DataInjectionModels::prepare((string) $_POST['prepare_model'], !empty($_POST['create_dropdowns']));
+    // Type refusé par prepare() s'il n'est pas dans la liste fixe des modèles proposés.
+    $prepared = DataInjectionModels::prepare((string) $_POST['prepare_model'], !empty($_POST['create_dropdowns'])); // nosemgrep: php.lang.security.injection.tainted-callable.tainted-callable
     Session::addMessageAfterRedirect(htmlescape(
         $prepared > 0
             ? __('Modèle Data Injection prêt. Téléchargez son fichier à remplir ci-dessous.', 'configurationglpiauto')
