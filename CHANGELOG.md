@@ -43,6 +43,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.52.0] - 2026-12-30
 
+- Publiée dans le catalogue de la marketplace GLPI (`configurationglpiauto.xml`).
+
 ### Added
 
 - **Audit : configuration inutilisée** (#616). Nouveau contrôle en lecture seule (poids données) et
