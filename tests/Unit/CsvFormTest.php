@@ -53,4 +53,16 @@ final class CsvFormTest extends TestCase
         @CsvForm::send('modele.csv', [['nom']]);
         $this->assertStringContainsString('nom', (string) ob_get_clean());
     }
+
+    public function testSpreadsheetsAreRefusedAndUnicodeTextIsRead(): void
+    {
+        foreach (["PK\x03\x04xl/workbook.xml", "\xD0\xCF\x11\xE0ancien", "%PDF-1.7", "nom\0"] as $content) {
+            $this->assertSame(['content' => '', 'error' => true], CsvForm::read(null, $content, 100));
+        }
+        $text = "nom\tville\r\nÉté\tParis\r\n";
+        foreach (['UTF-16LE' => "\xFF\xFE", 'UTF-16BE' => "\xFE\xFF"] as $encoding => $mark) {
+            $read = CsvForm::read(null, $mark . mb_convert_encoding($text, $encoding, 'UTF-8'), 200);
+            $this->assertSame(['content' => "nom\tville\nÉté\tParis\n", 'error' => false], $read);
+        }
+    }
 }
