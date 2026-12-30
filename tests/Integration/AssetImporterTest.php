@@ -60,8 +60,8 @@ final class AssetImporterTest extends TestCase
     /** @var array<string, mixed> */
     private array $session;
 
-    /** @var array<string, mixed> */
-    private array $config;
+    /** @var array<string, mixed> Listes de types de $CFG_GLPI (tableau en GLPI 11, objet en GLPI 12). */
+    private array $typeLists = [];
 
     private int $lastHistory;
 
@@ -71,7 +71,11 @@ final class AssetImporterTest extends TestCase
 
         $this->prefix = 'PHPUNIT608-' . random_int(10000, 99999) . ' ';
         $this->session = $_SESSION;
-        $this->config = $CFG_GLPI;
+        foreach ($CFG_GLPI as $key => $value) {
+            if (is_array($value) && str_ends_with((string) $key, '_types')) {
+                $this->typeLists[$key] = $value;
+            }
+        }
         $this->lastHistory = (int) ($DB->request(['SELECT' => ['MAX' => 'id AS last'], 'FROM' => ConfigHistory::getTable()])->current()['last'] ?? 0);
     }
 
@@ -86,7 +90,9 @@ final class AssetImporterTest extends TestCase
             }
         }
         // GLPI ajoute l'actif personnalisé à ses listes de types en mémoire et ne l'en retire pas.
-        $CFG_GLPI = $this->config;
+        foreach ($this->typeLists as $key => $types) {
+            $CFG_GLPI[$key] = $types;
+        }
         $itemtypes = [Computer::class, Monitor::class, Phone::class, Printer::class, NetworkEquipment::class, 'ComputerModel', 'ComputerType',
             'MonitorType', 'MonitorModel', Location::class, State::class, Manufacturer::class, Supplier::class, Group::class, User::class, Entity::class];
         foreach ($itemtypes as $itemtype) {
