@@ -24,6 +24,7 @@ use Group;
 use ITILCategory;
 use Profile;
 use RuleRight;
+use User;
 
 /**
  * Issue #609 : libellés et messages de l'import de règles, dans la langue de la personne connectée.
@@ -133,7 +134,7 @@ final class RuleImportLabels
             'entity'    => Entity::getTypeName(1),
             'group'     => Group::getTypeName(1),
             'category'  => ITILCategory::getTypeName(1),
-            'user'      => __('Utilisateur', 'configurationglpiauto'),
+            'user'      => User::getTypeName(1),
             'name'      => __('Nom', 'configurationglpiauto'),
             'criterion' => __('Critère', 'configurationglpiauto'),
             'operator'  => __('Opérateur', 'configurationglpiauto'),

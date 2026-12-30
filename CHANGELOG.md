@@ -9,6 +9,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Import de règles depuis un tableau** (#609). Dans « Référentiels », sous-page « Règles » : un
+  fichier CSV crée en une fois les règles d'habilitation (profil, entité ou groupe donnés à la
+  connexion), les règles d'affectation des tickets à un groupe et les règles d'entité de
+  l'inventaire. Modèle à télécharger par type de règle, aperçu obligatoire ligne par ligne (créée,
+  déjà présente, refusée avec la raison), profils attribués mis en évidence, export des lignes
+  refusées. Les règles sont créées désactivées, sauf choix contraire. Aucune règle existante n'est
+  modifiée et relancer le même fichier ne crée pas de doublon. Il faut le droit GLPI sur ce type de
+  règle, et personne ne peut attribuer un profil ou une entité au-delà de ses propres droits.
+  L'import figure dans l'historique et s'annule tant que les règles n'ont pas été modifiées.
+
+### Fixed
+
+- **Import de groupes sous GLPI 12** : GLPI demande maintenant la confirmation du mot de passe à
+  l'ouverture de la page ; sans elle, la création des groupes était refusée.
+- **Barre d'onglets** : les sept onglets tiennent sur une ligne à partir de 1200 px de large.
+
 ## [1.51.0] - 2026-12-30
 
 ### Added

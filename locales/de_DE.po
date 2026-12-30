@@ -11871,3 +11871,286 @@ msgstr "Maßnahmen"
 
 msgid "Mesures concernées (ISO 27001, CIS, ANSSI)"
 msgstr "Betroffene Maßnahmen (ISO 27001, CIS, ANSSI)"
+
+#, php-format
+msgid "%1$d règle(s) supprimée(s), %2$d modifiée(s) depuis l'import et gardée(s), %3$d déjà absente(s), %4$d refusée(s) par GLPI."
+msgstr "%1$d Regel(n) gelöscht, %2$d seit dem Import geändert und behalten, %3$d bereits entfernt, %4$d von GLPI abgelehnt."
+
+msgid "Import de règles"
+msgstr "Regelimport"
+
+msgid "Import :"
+msgstr "Import:"
+
+msgid "Importer des règles"
+msgstr "Regeln importieren"
+
+#, php-format
+msgid "Import de règles : %1$s (%2$d)"
+msgstr "Regelimport: %1$s (%2$d)"
+
+msgid "Habilitations : profil, entité ou groupe donnés à la connexion (LDAP, SSO)"
+msgstr "Berechtigungen: Profil, Entität oder Gruppe bei der Anmeldung (LDAP, SSO)"
+
+msgid "Tickets : groupe de techniciens selon la catégorie ou le demandeur"
+msgstr "Tickets: Technikergruppe nach Kategorie oder Anforderer"
+
+msgid "Inventaire : entité du matériel selon son adresse IP ou son tag"
+msgstr "Inventar: Entität der Geräte nach IP-Adresse oder Tag"
+
+msgid "Règles d'habilitation"
+msgstr "Berechtigungsregeln"
+
+msgid "Règles de tickets"
+msgstr "Ticketregeln"
+
+msgid "Règles d'entité à l'inventaire"
+msgstr "Entitätsregeln für das Inventar"
+
+msgid "Critère"
+msgstr "Kriterium"
+
+msgid "Opérateur"
+msgstr "Operator"
+
+msgid "Valeur"
+msgstr "Wert"
+
+#, php-format
+msgid "%1$s « %2$s » introuvable parmi ceux que vous pouvez consulter."
+msgstr "%1$s „%2$s“ wurde unter den für Sie sichtbaren Einträgen nicht gefunden."
+
+#, php-format
+msgid "%1$s « %2$s » : plusieurs portent ce nom, écrivez le nom complet (par exemple Support > Niveau 1)."
+msgstr "%1$s „%2$s“: Mehrere Einträge tragen diesen Namen, geben Sie den vollständigen Namen an (zum Beispiel Support > Stufe 1)."
+
+#, php-format
+msgid "Vous ne pouvez pas attribuer le profil « %s » : il donne plus de droits que le vôtre."
+msgstr "Sie können das Profil „%s“ nicht zuweisen: Es gewährt mehr Rechte als Ihr eigenes."
+
+msgid "Indiquez une entité : sans elle, le profil s'appliquerait à toutes les entités, ce qui demande un accès à l'entité racine et à ses sous-entités."
+msgstr "Geben Sie eine Entität an: Ohne sie würde das Profil für alle Entitäten gelten, wofür Zugriff auf die Stammentität und ihre Unterentitäten nötig ist."
+
+#, php-format
+msgid "Vous n'avez pas accès aux sous-entités de « %s » : écrivez « non » dans la colonne « sous-entités »."
+msgstr "Sie haben keinen Zugriff auf die Unterentitäten von „%s“: Schreiben Sie „no“ in die Spalte „recursive“."
+
+#, php-format
+msgid "Le groupe « %s » n'accepte pas d'utilisateurs (réglage de sa fiche)."
+msgstr "Die Gruppe „%s“ kann keine Benutzer enthalten (Einstellung in ihrem Formular)."
+
+#, php-format
+msgid "Le groupe « %s » ne peut pas être chargé d'un ticket (réglage de sa fiche)."
+msgstr "Der Gruppe „%s“ können keine Tickets zugewiesen werden (Einstellung in ihrem Formular)."
+
+#, php-format
+msgid "Groupe « %s » introuvable : un sous-groupe se crée avec l'import des référentiels."
+msgstr "Gruppe „%s“ nicht gefunden: Eine Untergruppe wird mit dem Import der Stammdaten angelegt."
+
+msgid "Critère manquant."
+msgstr "Kriterium fehlt."
+
+#, php-format
+msgid "Critère « %s » non accepté : voir la liste des critères de cette page."
+msgstr "Kriterium „%s“ nicht zulässig: siehe Liste der Kriterien auf dieser Seite."
+
+#, php-format
+msgid "Opérateur « %s » inconnu : voir la liste des opérateurs de cette page."
+msgstr "Unbekannter Operator „%s“: siehe Liste der Operatoren auf dieser Seite."
+
+#, php-format
+msgid "Opérateur « %s » non accepté pour ce critère."
+msgstr "Operator „%s“ ist für dieses Kriterium nicht zulässig."
+
+msgid "Valeur manquante."
+msgstr "Wert fehlt."
+
+msgid "La valeur « * » appliquerait la règle à tout le monde."
+msgstr "Der Wert „*“ würde die Regel auf alle anwenden."
+
+msgid "Expression régulière invalide : écrivez-la entre deux barres, par exemple /^GRP-/."
+msgstr "Ungültiger regulärer Ausdruck: Schreiben Sie ihn zwischen zwei Schrägstriche, zum Beispiel /^GRP-/."
+
+msgid "Cette expression régulière accepte une valeur vide : la règle s'appliquerait à tout le monde."
+msgstr "Dieser reguläre Ausdruck akzeptiert einen leeren Wert: Die Regel würde für alle gelten."
+
+msgid "Plage d'adresses invalide : écrivez-la sous la forme 192.0.2.0/24."
+msgstr "Ungültiger Adressbereich: Schreiben Sie ihn in der Form 192.0.2.0/24."
+
+msgid "Aucune action : indiquez ce que la règle doit attribuer."
+msgstr "Keine Aktion: Geben Sie an, was die Regel zuweisen soll."
+
+msgid "Colonne « sous-entités » : écrivez « oui » ou « non »."
+msgstr "Spalte „recursive“: Schreiben Sie „yes“ oder „no“."
+
+msgid "« Sous-entités » demande une entité sur la même ligne."
+msgstr "„recursive“ erfordert eine Entität in derselben Zeile."
+
+#, php-format
+msgid "Même nom que la ligne %s du tableau, avec un contenu différent."
+msgstr "Gleicher Name wie Zeile %s der Tabelle, aber anderer Inhalt."
+
+#, php-format
+msgid "Une règle « %s » existe déjà avec un autre contenu : elle n'est pas modifiée. Changez le nom ou le préfixe."
+msgstr "Eine Regel „%s“ existiert bereits mit anderem Inhalt: Sie wird nicht geändert. Ändern Sie den Namen oder das Präfix."
+
+msgid "Contenu à importer"
+msgstr "Zu importierender Inhalt"
+
+msgid "Règles"
+msgstr "Regeln"
+
+#, php-format
+msgid "%1$d règle(s) créée(s), %2$d déjà présente(s), %3$d groupe(s) créé(s)."
+msgstr "%1$d Regel(n) angelegt, %2$d bereits vorhanden, %3$d Gruppe(n) angelegt."
+
+#, php-format
+msgid "%d refusée(s)"
+msgstr "%d abgelehnt"
+
+msgid "Activer les règles dès leur création (sinon elles restent sans effet jusqu'à ce que vous les activiez)"
+msgstr "Regeln sofort nach dem Anlegen aktivieren (sonst bleiben sie wirkungslos, bis Sie sie aktivieren)"
+
+msgid "Alors attribuer"
+msgstr "Dann zuweisen"
+
+msgid "Aussi dans les sous-entités de cette entité"
+msgstr "Auch in den Unterentitäten dieser Entität"
+
+msgid "Ces règles donnent des droits. Profils attribués :"
+msgstr "Diese Regeln gewähren Rechte. Zugewiesene Profile:"
+
+msgid "Choisissez une entité à laquelle vous avez accès, ou décochez les sous-entités si vous n'y avez pas accès."
+msgstr "Wählen Sie eine Entität, auf die Sie Zugriff haben, oder deaktivieren Sie die Unterentitäten, wenn Sie darauf keinen Zugriff haben."
+
+#, php-format
+msgid "Colonnes obligatoires introuvables dans la première ligne : %s. Partez du modèle téléchargeable : sa première ligne porte les titres attendus."
+msgstr "Pflichtspalten in der ersten Zeile nicht gefunden: %s. Gehen Sie von der herunterladbaren Vorlage aus: Ihre erste Zeile enthält die erwarteten Titel."
+
+msgid "Critères acceptés"
+msgstr "Zulässige Kriterien"
+
+msgid "Créer les groupes qui n'existent pas encore"
+msgstr "Noch nicht vorhandene Gruppen anlegen"
+
+msgid "Créez en une fois les règles déjà listées dans un tableur : droits et groupes donnés à la connexion, groupe chargé des tickets, entité du matériel inventorié. Une ligne du tableau donne une règle de GLPI. Les règles existantes ne sont jamais modifiées, et relancer l'import avec le même fichier ne crée aucun doublon."
+msgstr "Legen Sie die bereits in einer Tabelle aufgeführten Regeln in einem Schritt an: Rechte und Gruppen bei der Anmeldung, für Tickets zuständige Gruppe, Entität der inventarisierten Geräte. Eine Tabellenzeile ergibt eine GLPI-Regel. Vorhandene Regeln werden nie geändert, und ein erneuter Import derselben Datei erzeugt keine Duplikate."
+
+msgid "Début du nom des règles"
+msgstr "Anfang der Regelnamen"
+
+msgid "Exporter les lignes refusées"
+msgstr "Abgelehnte Zeilen exportieren"
+
+msgid "GLPI s'arrête à la première règle d'entité qui correspond, et les nouvelles règles sont placées après les autres. Si une règle plus générale existe déjà, remontez les nouvelles avant elle :"
+msgstr "GLPI hält bei der ersten passenden Entitätsregel an, und neue Regeln werden hinter den anderen eingefügt. Wenn es bereits eine allgemeinere Regel gibt, verschieben Sie die neuen davor:"
+
+#, php-format
+msgid "Groupes à créer : %s"
+msgstr "Anzulegende Gruppen: %s"
+
+msgid "Nom de la règle"
+msgstr "Name der Regel"
+
+msgid "Opérateurs acceptés"
+msgstr "Zulässige Operatoren"
+
+msgid "Où s'appliquent les règles de tickets et où sont créés les groupes manquants. Sans effet sur les autres règles."
+msgstr "Wo Ticketregeln gelten und fehlende Gruppen angelegt werden. Ohne Wirkung auf die anderen Regeln."
+
+msgid "Pour les retrouver facilement dans la liste des règles de GLPI."
+msgstr "Um sie in der Regelliste von GLPI leicht wiederzufinden."
+
+msgid "Quelles règles voulez-vous créer ?"
+msgstr "Welche Regeln möchten Sie anlegen?"
+
+msgid "Revoir ou annuler cet import"
+msgstr "Diesen Import ansehen oder rückgängig machen"
+
+msgid "Rien n'a été créé : des données de GLPI ont changé depuis l'aperçu. Vérifiez le nouvel aperçu ci-dessous, puis confirmez."
+msgstr "Es wurde nichts angelegt: GLPI-Daten haben sich seit der Vorschau geändert. Prüfen Sie die neue Vorschau unten und bestätigen Sie dann."
+
+msgid "Rien n'est créé à cette étape."
+msgstr "In diesem Schritt wird nichts angelegt."
+
+msgid "Si"
+msgstr "Wenn"
+
+msgid "Téléchargez le modèle, remplissez-le dans votre tableur, enregistrez-le en CSV, puis vérifiez l'aperçu avant de créer les règles. Elles sont créées désactivées : relisez-les dans GLPI, puis activez-les."
+msgstr "Laden Sie die Vorlage herunter, füllen Sie sie in Ihrer Tabellenkalkulation aus, speichern Sie sie als CSV und prüfen Sie die Vorschau, bevor Sie die Regeln anlegen. Sie werden deaktiviert angelegt: Prüfen Sie sie in GLPI und aktivieren Sie sie dann."
+
+msgid "Un autre attribut de l'annuaire (« department » par exemple) se déclare d'abord dans GLPI :"
+msgstr "Ein weiteres Verzeichnisattribut (zum Beispiel „department“) muss zuerst in GLPI angelegt werden:"
+
+msgid "Un modèle par type de règle, avec des lignes d'exemple fictives à remplacer. Groupes, entités et profils s'écrivent avec leur nom dans GLPI (nom complet si plusieurs se ressemblent : Support > Niveau 1)."
+msgstr "Eine Vorlage pro Regeltyp mit fiktiven Beispielzeilen zum Ersetzen. Gruppen, Entitäten und Profile werden mit ihrem Namen in GLPI angegeben (vollständiger Name, wenn sich mehrere ähneln: Support > Stufe 1)."
+
+msgid "Voir les règles dans GLPI"
+msgstr "Regeln in GLPI ansehen"
+
+msgid "adresses IP"
+msgstr "IP-Adressen"
+
+msgid "catégories de tickets"
+msgstr "Ticketkategorien"
+
+msgid "déjà présente"
+msgstr "bereits vorhanden"
+
+msgid "et ses sous-entités"
+msgstr "und ihre Unterentitäten"
+
+msgid "groupe à créer"
+msgstr "anzulegende Gruppe"
+
+msgid "refusée"
+msgstr "abgelehnt"
+
+msgid "Annuler supprime seulement les règles créées par cet import et inchangées depuis. Une règle dont vous avez modifié les critères ou les actions est gardée. Les groupes créés avec l'import restent en place ; vérifiez aussi les habilitations des personnes connectées entre-temps si les règles étaient actives."
+msgstr "Beim Rückgängigmachen werden nur die von diesem Import angelegten und seitdem unveränderten Regeln gelöscht. Eine Regel, deren Kriterien oder Aktionen Sie geändert haben, bleibt erhalten. Mit dem Import angelegte Gruppen bleiben bestehen; prüfen Sie auch die Berechtigungen von Personen, die sich inzwischen angemeldet haben, falls die Regeln aktiv waren."
+
+msgid "Aucune règle dans cet import."
+msgstr "Keine Regel in diesem Import."
+
+msgid "Retour à l'historique"
+msgstr "Zurück zum Verlauf"
+
+msgid "Revoir les règles créées par un import et, si besoin, annuler cet import."
+msgstr "Die von einem Import angelegten Regeln ansehen und den Import bei Bedarf rückgängig machen."
+
+msgid "Règle"
+msgstr "Regel"
+
+#, php-format
+msgid "Règle n° %d"
+msgstr "Regel Nr. %d"
+
+msgid "Supprimer les règles créées par cet import ?"
+msgstr "Die von diesem Import angelegten Regeln löschen?"
+
+msgid "active"
+msgstr "aktiv"
+
+msgid "modifiée depuis l'import, sera gardée"
+msgstr "seit dem Import geändert, bleibt erhalten"
+
+msgid "supprimée"
+msgstr "gelöscht"
+
+#, php-format
+msgid "%d règle"
+msgid_plural "%d règles"
+msgstr[0] "%d Regel"
+msgstr[1] "%d Regeln"
+
+#, php-format
+msgid "Créer %d règle"
+msgid_plural "Créer %d règles"
+msgstr[0] "%d Regel anlegen"
+msgstr[1] "%d Regeln anlegen"
+
+#, php-format
+msgid "Annuler l'import (%d règle à supprimer)"
+msgid_plural "Annuler l'import (%d règles à supprimer)"
+msgstr[0] "Import rückgängig machen (%d Regel zu löschen)"
+msgstr[1] "Import rückgängig machen (%d Regeln zu löschen)"
