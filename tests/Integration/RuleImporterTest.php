@@ -24,6 +24,7 @@ use GlpiPlugin\Configurationglpiauto\ConfigHistory;
 use GlpiPlugin\Configurationglpiauto\RuleImport\RuleImporter;
 use GlpiPlugin\Configurationglpiauto\RuleImport\RuleImportJournal;
 use GlpiPlugin\Configurationglpiauto\RuleImport\RuleImportLabels;
+use GlpiPlugin\Configurationglpiauto\RuleImport\RuleStore;
 use GlpiPlugin\Configurationglpiauto\RuleImport\RuleTableParser;
 use Group;
 use ITILCategory;
@@ -135,7 +136,7 @@ final class RuleImporterTest extends TestCase
             'cidr'     => Rule::PATTERN_CIDR,
         ], RuleTableParser::OPERATORS);
         foreach (RuleTableParser::TYPES as $type => [$itemtype, ]) {
-            $this->assertTrue(is_subclass_of($itemtype, Rule::class));
+            $this->assertInstanceOf($itemtype, RuleStore::newRule($type));
             $this->assertArrayHasKey($type, RuleImporter::importableTypes());
             $native = (new $itemtype())->getCriterias();
             foreach (RuleImportLabels::criteria($type) as $key => $criterion) {
