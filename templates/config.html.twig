@@ -146,6 +146,7 @@
    {% include '@configurationglpiauto/audit/_api_access_settings.html.twig' %}
    {% if health is not null %}{% include '@configurationglpiauto/audit/_health_settings.html.twig' %}{% endif %}
    {% include '@configurationglpiauto/audit/_database_settings.html.twig' %}
+   {% include '@configurationglpiauto/audit/_unused_settings.html.twig' %}
    {% if custom_checks is not null %}{% include '@configurationglpiauto/audit/_custom_checks_settings.html.twig' %}{% endif %}
 
    {# Issue #468 : éléments comparés au dernier Blueprint appliqué. #}

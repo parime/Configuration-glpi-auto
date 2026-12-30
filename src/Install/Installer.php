@@ -260,6 +260,8 @@ final class Installer
                 `audit_retention_min_other` int NOT NULL DEFAULT 1,
                 `audit_retention_max` int NOT NULL DEFAULT 60,
                 `audit_database_exceptions` text,
+                `audit_unused_months` int NOT NULL DEFAULT 12,
+                `audit_unused_exceptions` text,
                 `audit_custom_checks` mediumtext,
                 `instance_environment` varchar(255) NOT NULL DEFAULT 'production',
                 `instance_environment_label` varchar(255) NOT NULL DEFAULT '',
@@ -496,6 +498,10 @@ final class Installer
             $migration->addField(self::CONFIGS_TABLE, 'audit_retention_min_other', 'integer', ['value' => 1]);
             $migration->addField(self::CONFIGS_TABLE, 'audit_retention_max', 'integer', ['value' => 60]);
             $migration->addField(self::CONFIGS_TABLE, 'audit_database_exceptions', 'text');
+            // #616 : période regardée par « Configuration inutilisée » (mois, 0 = contrôle désactivé) et
+            // exceptions justifiées en JSON.
+            $migration->addField(self::CONFIGS_TABLE, 'audit_unused_months', 'integer', ['value' => 12]);
+            $migration->addField(self::CONFIGS_TABLE, 'audit_unused_exceptions', 'text');
             // #614 : contrôles personnalisés de l'audit (JSON).
             $migration->addField(self::CONFIGS_TABLE, 'audit_custom_checks', 'mediumtext');
             // #581 : environnement de l'instance ; production par défaut, donc aucun bandeau sur

@@ -1,0 +1,485 @@
+<?php
+
+/**
+ * -------------------------------------------------------------------------
+ * Configuration GLPI Auto plugin for GLPI
+ * Copyright (C) 2026 Vincent GUILLOTTE
+ * https://github.com/parime/Configuration-glpi-auto
+ * -------------------------------------------------------------------------
+ * LICENSE
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version. See LICENSE for the full text.
+ * -------------------------------------------------------------------------
+ */
+
+namespace GlpiPlugin\Configurationglpiauto\Tests\Integration\Audit;
+
+use Calendar;
+use CommonDBTM;
+use Computer;
+use Entity;
+use Glpi\Application\View\TemplateRenderer;
+use Glpi\Form\Form;
+use GlpiPlugin\Configurationglpiauto\Audit\AuditControlCatalog;
+use GlpiPlugin\Configurationglpiauto\Audit\AuditFinding;
+use GlpiPlugin\Configurationglpiauto\Audit\Checks\UnusedConfigurationCheck;
+use GlpiPlugin\Configurationglpiauto\Audit\Unused\ReferenceReader;
+use GlpiPlugin\Configurationglpiauto\Audit\Unused\UnusedConfiguration;
+use GlpiPlugin\Configurationglpiauto\Audit\Unused\UnusedRules;
+use GlpiPlugin\Configurationglpiauto\Audit\Unused\UnusedTypes;
+use GlpiPlugin\Configurationglpiauto\Config;
+use GlpiPlugin\Configurationglpiauto\ConfigSettings;
+use Group;
+use Group_User;
+use ITILCategory;
+use PHPUnit\Framework\TestCase;
+use Profile;
+use Rule;
+use RuleAction;
+use RuleTicket;
+use Session;
+use SLA;
+use SLM;
+use SolutionTemplate;
+use TaskTemplate;
+use Ticket;
+use TicketTemplate;
+
+/**
+ * Issue #616 : configuration inutilisée, dans un vrai GLPI. Tout est fait dans une transaction annulée
+ * à la fin : la base de test ne garde rien.
+ */
+final class UnusedConfigurationTest extends TestCase
+{
+    private const OLD = '2015-03-01 10:00:00';
+
+    /** @var array<string, mixed> */
+    private array $session = [];
+
+    protected function setUp(): void
+    {
+        global $DB;
+
+        $this->session = $_SESSION;
+        $DB->beginTransaction();
+        Session::changeActiveEntities('all');
+        // Rien de déjà présent ne doit empêcher de conclure ; un vieux ticket prouve l'historique.
+        $DB->update('glpi_entities', ['autopurge_delay' => Entity::CONFIG_NEVER], [1]);
+        $DB->update('glpi_rules', ['is_active' => 0, 'date_mod' => date('Y-m-d H:i:s')], [1]);
+        $this->ticket([], self::OLD);
+        $this->settings(12);
+    }
+
+    protected function tearDown(): void
+    {
+        global $DB;
+
+        $DB->rollBack();
+        $_SESSION = $this->session;
+        Session::changeActiveEntities('all');
+        UnusedConfiguration::reset();
+        $config = Config::getConfig();
+        $config->getFromDB($config->getID());
+    }
+
+    /** @param array<string, string> $exceptions */
+    private function settings(int $months, array $exceptions = []): void
+    {
+        ConfigSettings::save(['save_unused' => 1, 'audit_unused_months' => $months, 'audit_unused_exceptions' => $exceptions], []);
+    }
+
+    /**
+     * @param class-string<CommonDBTM> $class
+     * @param array<string, mixed>     $input
+     */
+    private function add(string $class, array $input, ?string $created = self::OLD): int
+    {
+        global $DB;
+
+        $id = (int) (new $class())->add($input + ['name' => 'cga616-' . bin2hex(random_bytes(4)), 'entities_id' => 0, 'is_recursive' => 1]);
+        $this->assertGreaterThan(0, $id);
+        if ($created !== null && $DB->fieldExists($class::getTable(), 'date_creation')) {
+            $DB->update($class::getTable(), ['date_creation' => $created], ['id' => $id]);
+        }
+
+        return $id;
+    }
+
+    /** @param array<string, mixed> $values */
+    private function ticket(array $values, ?string $date = null): int
+    {
+        global $DB;
+
+        $id = (int) (new Ticket())->add(['name' => 'cga616', 'content' => 'cga616', 'entities_id' => 0]);
+        $this->assertGreaterThan(0, $id);
+        $DB->update('glpi_tickets', $values + ['date_creation' => $date ?? date('Y-m-d H:i:s')], ['id' => $id]);
+
+        return $id;
+    }
+
+    /** « unused », « doubtful » ou « kept ». */
+    private function state(string $key, int $id): string
+    {
+        foreach (UnusedConfiguration::view()['lists'] as $list) {
+            if ($list['key'] !== $key) {
+                continue;
+            }
+            $this->assertSame(0, $list['more'], 'trop d\'éléments dans la base de test pour ce contrôle');
+            foreach ($list['items'] as $item) {
+                if (str_ends_with($item['url'], '?id=' . $id)) {
+                    $this->assertNotSame('', $item['why']);
+
+                    return $item['sure'] ? 'unused' : 'doubtful';
+                }
+            }
+        }
+
+        return 'kept';
+    }
+
+    /** @return array<string, mixed> */
+    private function row(string $key): array
+    {
+        return array_column(UnusedConfiguration::rows(), null, 'key')[$key];
+    }
+
+    public function testCategoriesAreJudgedOnTicketsAndOnWhatCitesThem(): void
+    {
+        global $DB;
+
+        $dead     = $this->add(ITILCategory::class, ['is_incident' => 1, 'is_request' => 1]);
+        $recent   = $this->add(ITILCategory::class, ['is_incident' => 1], null);
+        $hidden   = $this->add(ITILCategory::class, ['is_incident' => 0, 'is_request' => 0]);
+        $active   = $this->add(ITILCategory::class, ['is_incident' => 1]);
+        $former   = $this->add(ITILCategory::class, ['is_incident' => 1]);
+        $imported = $this->add(ITILCategory::class, ['is_incident' => 1]);
+        $undated  = $this->add(ITILCategory::class, ['is_incident' => 1]);
+        $ruled    = $this->add(ITILCategory::class, ['is_incident' => 1]);
+        $preset   = $this->add(ITILCategory::class, ['is_incident' => 1]);
+        $asked    = $this->add(ITILCategory::class, ['is_incident' => 1]);
+        $parent   = $this->add(ITILCategory::class, ['is_incident' => 1]);
+        $child    = $this->add(ITILCategory::class, ['is_incident' => 1, 'itilcategories_id' => $parent]);
+        $branch   = $this->add(ITILCategory::class, ['is_incident' => 1]);
+        $leaf     = $this->add(ITILCategory::class, ['is_incident' => 1, 'itilcategories_id' => $branch]);
+
+        $this->ticket(['itilcategories_id' => $active]);
+        $this->ticket(['itilcategories_id' => $child]);
+        $this->ticket(['itilcategories_id' => $former], self::OLD);
+        // Dernière ligne ajoutée ancienne (import), mais un ticket récent existe.
+        $this->ticket(['itilcategories_id' => $imported]);
+        $this->ticket(['itilcategories_id' => $imported], self::OLD);
+        $DB->update('glpi_tickets', ['date_creation' => null], ['id' => $this->ticket(['itilcategories_id' => $undated])]);
+
+        $rule = $this->add(RuleTicket::class, ['sub_type' => 'RuleTicket', 'match' => 'AND', 'is_active' => 1, 'condition' => 1]);
+        (new RuleAction())->add(['rules_id' => $rule, 'action_type' => 'assign', 'field' => 'itilcategories_id', 'value' => $ruled]);
+        $template = $this->add(TicketTemplate::class, []);
+        $field = (int) array_search('itilcategories_id', TicketTemplate::getAllowedFields(true, true), true);
+        $this->assertGreaterThan(0, $field);
+        $DB->insert('glpi_tickettemplatepredefinedfields', ['tickettemplates_id' => $template, 'num' => $field, 'value' => $preset]);
+        $form = $this->add(Form::class, []);
+        $DB->insert('glpi_forms_destinations_formdestinations', [
+            'forms_forms_id' => $form, 'itemtype' => 'Glpi\\Form\\Destination\\FormDestinationTicket', 'name' => 'cga616',
+            'config' => json_encode(['category' => ['specific_itilcategory_id' => $asked]]), 'conditions' => '[]', 'creation_strategy' => 'always_created',
+        ]);
+        UnusedConfiguration::reset();
+
+        foreach (['dead' => $dead, 'former' => $former, 'branch' => $branch, 'leaf' => $leaf] as $name => $id) {
+            $this->assertSame('unused', $this->state('unused_categories', $id), $name);
+        }
+        foreach (['recent' => $recent, 'hidden' => $hidden, 'active' => $active, 'imported' => $imported, 'undated' => $undated, 'ruled' => $ruled, 'preset' => $preset, 'asked' => $asked, 'parent' => $parent, 'child' => $child] as $name => $id) {
+            $this->assertSame('kept', $this->state('unused_categories', $id), $name);
+        }
+        $this->assertSame('warning', $this->row('unused_categories')['status']);
+    }
+
+    public function testMissingProofGivesToCheck(): void
+    {
+        global $DB;
+
+        $category = $this->add(ITILCategory::class, ['is_incident' => 1]);
+        $this->assertSame('unused', $this->state('unused_categories', $category));
+
+        // Une règle active choisit la catégorie d'après un texte.
+        $rule = $this->add(RuleTicket::class, ['sub_type' => 'RuleTicket', 'match' => 'AND', 'is_active' => 1, 'condition' => 1]);
+        $action = (int) (new RuleAction())->add(['rules_id' => $rule, 'action_type' => 'regex_result', 'field' => '_affect_itilcategory_by_code', 'value' => '#0']);
+        UnusedConfiguration::reset();
+        $this->assertSame('doubtful', $this->state('unused_categories', $category));
+        $DB->delete('glpi_ruleactions', ['id' => $action]);
+
+        // Tickets fermés supprimés automatiquement avant la fin de la période.
+        $DB->update('glpi_entities', ['autopurge_delay' => 30], ['id' => 0]);
+        UnusedConfiguration::reset();
+        $this->assertSame('doubtful', $this->state('unused_categories', $category));
+        $DB->update('glpi_entities', ['autopurge_delay' => Entity::CONFIG_NEVER], ['id' => 0]);
+
+        // Historique plus court que la période.
+        $DB->update('glpi_tickets', ['date_creation' => date('Y-m-d H:i:s')], [1]);
+        UnusedConfiguration::reset();
+        $this->assertSame('doubtful', $this->state('unused_categories', $category));
+        $this->assertSame('info', $this->row('unused_categories')['status']);
+    }
+
+    public function testGroups(): void
+    {
+        global $DB;
+
+        $empty   = $this->add(Group::class, ['is_assign' => 1]);
+        $former  = $this->add(Group::class, ['is_assign' => 1]);
+        $busy    = $this->add(Group::class, ['is_assign' => 1]);
+        $idle    = $this->add(Group::class, ['is_assign' => 1]);
+        $manager = $this->add(Group::class, ['is_assign' => 0]);
+        $synced  = $this->add(Group::class, ['is_assign' => 1, 'ldap_group_dn' => 'cn=demo,dc=example,dc=org']);
+        $notified = $this->add(Group::class, ['is_assign' => 1]);
+        foreach ([$idle, $manager] as $id) {
+            $this->assertNotFalse((new Group_User())->add(['groups_id' => $id, 'users_id' => Session::getLoginUserID()]));
+        }
+        $DB->insert('glpi_groups_tickets', ['tickets_id' => $this->ticket([], self::OLD), 'groups_id' => $former, 'type' => 2]);
+        $DB->insert('glpi_groups_tickets', ['tickets_id' => $this->ticket([]), 'groups_id' => $busy, 'type' => 2]);
+        $DB->insert('glpi_notificationtargets', ['items_id' => $notified, 'type' => \Notification::GROUP_TYPE, 'notifications_id' => 1]);
+        UnusedConfiguration::reset();
+
+        $expected = [$empty => 'unused', $former => 'unused', $busy => 'kept', $idle => 'doubtful', $manager => 'kept', $synced => 'doubtful', $notified => 'kept'];
+        foreach ($expected as $id => $state) {
+            $this->assertSame($state, $this->state('unused_groups', $id), "groupe $id");
+        }
+        $items = array_column(UnusedConfiguration::view()['lists'], null, 'key')['unused_groups']['items'];
+        $lasts = array_column($items, 'last', 'url');
+        $this->assertSame(\Html::convDate(self::OLD), $lasts[Group::getFormURLWithID($former)]);
+        $this->assertSame('', $lasts[Group::getFormURLWithID($empty)]);
+    }
+
+    public function testTemplatesAgreementsCalendarsAndProfiles(): void
+    {
+        global $DB;
+
+        $slm      = $this->add(SLM::class, []);
+        $calendar = $this->add(Calendar::class, []);
+        $used     = $this->add(Calendar::class, []);
+        $sla      = $this->add(SLA::class, ['slms_id' => $slm, 'type' => SLM::TTR, 'number_time' => 4, 'definition_time' => 'hour', 'calendars_id' => $used]);
+        $applied  = $this->add(SLA::class, ['slms_id' => $slm, 'type' => SLM::TTR, 'number_time' => 4, 'definition_time' => 'hour']);
+        $this->ticket(['slas_id_ttr' => $applied]);
+        $solution = $this->add(SolutionTemplate::class, ['content' => 'cga616']);
+        $task     = $this->add(TaskTemplate::class, ['content' => 'cga616']);
+        $profile  = $this->add(Profile::class, ['interface' => 'central']);
+        $default  = $this->add(Profile::class, ['interface' => 'central']);
+        $DB->update('glpi_profiles', ['is_default' => 1], ['id' => $default]);
+        UnusedConfiguration::reset();
+
+        $this->assertSame('unused', $this->state('unused_calendars', $calendar));
+        $this->assertSame('kept', $this->state('unused_calendars', $used));
+        $this->assertSame('unused', $this->state('unused_slas', $sla));
+        $this->assertSame('kept', $this->state('unused_slas', $applied));
+        $this->assertSame('doubtful', $this->state('unused_solution_templates', $solution));
+        $this->assertSame('unused', $this->state('unused_task_templates', $task));
+        $this->assertSame('unused', $this->state('unused_profiles', $profile));
+        $this->assertSame('kept', $this->state('unused_profiles', $default));
+        $this->assertSame('kept', $this->state('unused_profiles', (int) $_SESSION['glpiactiveprofile']['id']));
+    }
+
+    /** Les modèles de tickets de GLPI 11 n'ont pas de date de création : l'historique la donne. */
+    public function testAgeWithoutCreationDateComesFromTheHistory(): void
+    {
+        global $DB;
+
+        $new = $this->add(TicketTemplate::class, [], null);
+        $old = $this->add(TicketTemplate::class, []);
+        $unknown = $this->add(TicketTemplate::class, []);
+        if ($DB->fieldExists('glpi_tickettemplates', 'date_creation')) {
+            $DB->update('glpi_tickettemplates', ['date_creation' => null], ['id' => [$new, $old, $unknown]]);
+        }
+        $DB->update('glpi_logs', ['date_mod' => self::OLD], ['itemtype' => 'TicketTemplate', 'items_id' => $old]);
+        $DB->delete('glpi_logs', ['itemtype' => 'TicketTemplate', 'items_id' => $unknown]);
+        UnusedConfiguration::reset();
+
+        $this->assertSame('kept', $this->state('unused_ticket_templates', $new));
+        $this->assertSame('unused', $this->state('unused_ticket_templates', $old));
+        $this->assertSame('doubtful', $this->state('unused_ticket_templates', $unknown));
+    }
+
+    public function testEntities(): void
+    {
+        global $DB;
+
+        $empty  = $this->add(Entity::class, []);
+        $parent = $this->add(Entity::class, []);
+        $child  = $this->add(Entity::class, ['entities_id' => $parent]);
+        $tagged = $this->add(Entity::class, []);
+        $DB->update('glpi_entities', ['tag' => 'demo'], ['id' => $tagged]);
+        Session::changeActiveEntities('all');
+        $this->add(Computer::class, ['entities_id' => $child]);
+        UnusedConfiguration::reset();
+
+        $this->assertSame('unused', $this->state('unused_entities', $empty));
+        $this->assertSame('kept', $this->state('unused_entities', $parent));
+        $this->assertSame('kept', $this->state('unused_entities', $child));
+        $this->assertSame('doubtful', $this->state('unused_entities', $tagged));
+        $this->assertSame('kept', $this->state('unused_entities', 0));
+    }
+
+    public function testDisabledRules(): void
+    {
+        global $DB;
+
+        $rules = [];
+        foreach (['old' => self::OLD, 'fresh' => date('Y-m-d H:i:s'), 'undated' => null] as $name => $date) {
+            $rules[$name] = $this->add(RuleTicket::class, ['sub_type' => 'RuleTicket', 'match' => 'AND', 'is_active' => 0, 'condition' => 1]);
+            $DB->update('glpi_rules', ['date_mod' => $date], ['id' => $rules[$name]]);
+        }
+        $active = $this->add(RuleTicket::class, ['sub_type' => 'RuleTicket', 'match' => 'AND', 'is_active' => 1, 'condition' => 1]);
+        $DB->update('glpi_rules', ['date_mod' => self::OLD], ['id' => $active]);
+        // Règle livrée désactivée par GLPI : état normal.
+        $xml = (string) file_get_contents(GLPI_ROOT . '/resources/Rules/RuleTicket.xml');
+        $this->assertSame(1, preg_match('#<uuid>(?:<!\[CDATA\[)?([^<\]]+)#', $xml, $uuid));
+        $shipped = $this->add(RuleTicket::class, ['sub_type' => 'RuleTicket', 'match' => 'AND', 'is_active' => 0, 'condition' => 1]);
+        $DB->update('glpi_rules', ['date_mod' => self::OLD, 'uuid' => $uuid[1]], ['id' => $shipped]);
+        UnusedConfiguration::reset();
+
+        $this->assertSame('unused', $this->state(UnusedTypes::RULES, $rules['old']));
+        $this->assertSame('kept', $this->state(UnusedTypes::RULES, $rules['fresh']));
+        $this->assertSame('doubtful', $this->state(UnusedTypes::RULES, $rules['undated']));
+        $this->assertSame('kept', $this->state(UnusedTypes::RULES, $active));
+        $this->assertSame('kept', $this->state(UnusedTypes::RULES, $shipped));
+    }
+
+    public function testAPartialViewCannotConclude(): void
+    {
+        $this->add(Entity::class, []);
+        $this->add(ITILCategory::class, ['is_incident' => 1]);
+        Session::changeActiveEntities('all');
+        UnusedConfiguration::reset();
+        $this->assertFalse(UnusedConfiguration::limitedByRights());
+
+        Session::changeActiveEntities(0, false);
+        $this->assertTrue(UnusedConfiguration::limitedByRights());
+        $this->assertSame(['unverifiable'], array_values(array_unique(array_column(UnusedConfiguration::rows(), 'status'))));
+        $this->assertSame([], UnusedConfiguration::view()['lists']);
+        $findings = (new UnusedConfigurationCheck())->analyze();
+        $this->assertCount(1, $findings);
+        $this->assertTrue($findings[0]->unverifiable);
+    }
+
+    public function testATypeThatCannotBeReadIsNotListed(): void
+    {
+        $this->add(ITILCategory::class, ['is_incident' => 1]);
+        $this->add(Calendar::class, []);
+        $_SESSION['glpiactiveprofile'][ITILCategory::$rightname] = 0;
+        UnusedConfiguration::reset();
+
+        $this->assertSame('unverifiable', $this->row('unused_categories')['status']);
+        $this->assertSame('warning', $this->row('unused_calendars')['status']);
+        $this->assertNotContains('unused_categories', array_column(UnusedConfiguration::view()['lists'], 'key'));
+        $this->assertTrue(UnusedConfiguration::limitedByRights());
+    }
+
+    public function testSettingsExceptionsAndPage(): void
+    {
+        $name = 'cga616 <script>alert(1)</script>';
+        $this->add(Calendar::class, ['name' => $name]);
+        $this->settings(12);
+
+        $findings = (new UnusedConfigurationCheck())->analyze();
+        $this->assertContains(AuditFinding::SEVERITY_WARNING, array_column($findings, 'severity'));
+        foreach ($findings as $finding) {
+            $this->assertStringNotContainsString('cga616', $finding->title . $finding->description);
+        }
+        $html = TemplateRenderer::getInstance()->render('@configurationglpiauto/audit/_unused.html.twig', ['unused' => UnusedConfiguration::view()]);
+        $this->assertStringContainsString('data-control="unused_calendars" data-status="warning"', $html);
+        $this->assertStringContainsString('cga616 &lt;script&gt;', $html);
+        $this->assertStringNotContainsString('<script>', $html);
+
+        $this->settings(12, ['unused_calendars' => 'Calendriers <b>saisonniers</b>', 'unknown' => 'x']);
+        $this->assertSame(['unused_calendars' => 'Calendriers saisonniers'], UnusedConfiguration::exceptions());
+        $this->assertSame('info', $this->row('unused_calendars')['status']);
+
+        $this->settings(0);
+        $this->assertSame([], UnusedConfiguration::rows());
+        $this->assertSame([], (new UnusedConfigurationCheck())->analyze());
+        $this->assertFalse(UnusedConfiguration::limitedByRights());
+        $this->assertContains('unused_configuration', AuditControlCatalog::notApplicable(Config::getConfig()->fields));
+        $html = TemplateRenderer::getInstance()->render('@configurationglpiauto/audit/_unused.html.twig', ['unused' => UnusedConfiguration::view()]);
+        $this->assertStringNotContainsString('data-control', $html);
+
+        $this->settings(9999);
+        $this->assertSame(UnusedRules::MAX_MONTHS, UnusedConfiguration::months());
+        $this->assertSame(UnusedRules::MAX_MONTHS, UnusedConfiguration::settingsView()['months']);
+        $this->expectException(\LogicException::class);
+        (new UnusedConfigurationCheck())->fix();
+    }
+
+    /** Au-delà du nombre affiché, le total reste donné et la requête ne dépend pas du nombre d'éléments. */
+    public function testLongListsAreCut(): void
+    {
+        global $DB;
+
+        for ($i = 0; $i < UnusedRules::MAX_SHOWN + 5; $i++) {
+            $DB->insert('glpi_calendars', ['name' => 'cga616-' . $i, 'entities_id' => 0, 'date_creation' => self::OLD]);
+        }
+        UnusedConfiguration::reset();
+        $list = array_column(UnusedConfiguration::view()['lists'], null, 'key')['unused_calendars'];
+        $this->assertCount(UnusedRules::MAX_SHOWN, $list['items']);
+        $this->assertGreaterThanOrEqual(5, $list['more']);
+        $this->assertSame(0, $list['closed']);
+
+        // Au-delà de mille identifiants, la colonne est lue sans les citer.
+        $wanted = array_fill_keys(range(900001, 901500), true);
+        $reader = new ReferenceReader($DB, UnusedTypes::classes());
+        $this->assertSame([], array_intersect_key($wanted, $reader->used('glpi_slas', 'calendars_id', $wanted)));
+        $this->assertSame([], $reader->usedSince('glpi_tickets', 'itilcategories_id', $wanted, self::OLD));
+    }
+
+    /**
+     * Les noms de champs reconnus sont ceux du cœur installé : chaque critère ou action de règle qui
+     * désigne une table regardée doit mener à cette table.
+     */
+    public function testRuleFieldsOfThisGlpiAreAllRecognized(): void
+    {
+        global $CFG_GLPI;
+
+        $tables = array_values(UnusedTypes::classes());
+        $this->assertSame(array_values(UnusedRules::TABLES), array_values(array_intersect(UnusedRules::TABLES, $tables)));
+        $seen = 0;
+        foreach (array_merge($CFG_GLPI['rulecollections_types'], ['SlaLevelCollection']) as $collection) {
+            if (!is_a($collection, \RuleCollection::class, true)) {
+                continue;
+            }
+            $rule = (new $collection())->getRuleClass();
+            if (!$rule instanceof Rule) {
+                continue;
+            }
+            foreach ([$rule->getAllCriteria(), $rule->getAllActions()] as $definitions) {
+                foreach ($definitions as $field => $definition) {
+                    if (is_array($definition) && in_array($definition['table'] ?? '', $tables, true)) {
+                        $this->assertSame($definition['table'], UnusedRules::tableForField((string) $field), $rule::class . ' ' . $field);
+                        $seen++;
+                    }
+                }
+            }
+        }
+        $this->assertGreaterThan(20, $seen);
+    }
+
+    /** Chaque clé étrangère déclarée par GLPI vers un type regardé est lue ou volontairement écartée. */
+    public function testRelationsOfThisGlpiAreAllRead(): void
+    {
+        global $DB;
+
+        $reader    = new ReferenceReader($DB, UnusedTypes::classes());
+        $relations = getDbRelations();
+        foreach (UnusedTypes::all() as $type) {
+            $table = $type['class']::getTable();
+            $read  = array_map(static fn (array $pair): string => implode('.', $pair), $reader->columnsTo($table, $type['ignored']));
+            foreach ($relations[$table] ?? [] as $from => $columns) {
+                $from = ltrim((string) $from, '_');
+                foreach ((array) $columns as $column) {
+                    if (!is_string($column) || $from === $table || in_array($from, $type['ignored'], true) || !$DB->fieldExists($from, $column)) {
+                        continue;
+                    }
+                    $this->assertContains("$from.$column", $read, $table);
+                }
+            }
+        }
+    }
+}
