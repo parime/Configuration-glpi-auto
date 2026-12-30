@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.53.0] - 2026-12-30
+
 ### Added
 
 - **Import du parc depuis un tableau, préréglage Snipe-IT** (#608). Dans « Référentiels », sous-page
