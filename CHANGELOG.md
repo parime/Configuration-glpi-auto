@@ -9,19 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [1.52.0] - 2026-12-30
-
 ### Added
 
-- **Audit : configuration inutilisée** (#616). Nouveau contrôle en lecture seule (poids données) et
-  section dans la page d'audit : catégories de tickets, groupes, modèles de tickets, de changements et de
-  problèmes, gabarits de tâches, de solutions et de suivis, profils, SLA et OLA, calendriers, entités et
-  règles désactivées qui ne servent plus depuis 12 mois (durée réglable, 0 pour désactiver). Chaque
-  élément mène à sa fiche avec la raison et le dernier usage daté. Un élément récent, cité ailleurs
-  (règle, modèle, formulaire, notification, entité, plugin) ou dont un sous-élément sert encore n'est pas
-  signalé ; ce que GLPI ne permet pas de prouver est « À vérifier ». Rien n'est masqué, désactivé ni
-  supprimé. Exceptions justifiées dans l'onglet « Audit » des réglages. Avec GLPI 12, un lien permet de
-  confirmer son mot de passe quand GLPI le demande avant d'ouvrir les groupes et les profils.
 - **Import du parc depuis un tableau, préréglage Snipe-IT** (#608). Dans « Référentiels », sous-page
   « Parc » : un fichier CSV crée en une fois ordinateurs, écrans, imprimantes, téléphones, réseau,
   périphériques et actifs personnalisés. Les colonnes de l'export de Snipe-IT sont reconnues (titres
@@ -47,6 +36,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Import de groupes sous GLPI 12** : GLPI demande maintenant la confirmation du mot de passe à
   l'ouverture de la page ; sans elle, la création des groupes était refusée.
 - **Barre d'onglets** : les sept onglets tiennent sur une ligne à partir de 1200 px de large.
+
+## [1.52.0] - 2026-12-30
+
+### Added
+
+- **Audit : configuration inutilisée** (#616). Nouveau contrôle en lecture seule (poids données) et
+  section dans la page d'audit : catégories de tickets, groupes, modèles de tickets, de changements et de
+  problèmes, gabarits de tâches, de solutions et de suivis, profils, SLA et OLA, calendriers, entités et
+  règles désactivées qui ne servent plus depuis 12 mois (durée réglable, 0 pour désactiver). Chaque
+  élément mène à sa fiche avec la raison et le dernier usage daté. Un élément récent, cité ailleurs
+  (règle, modèle, formulaire, notification, entité, plugin) ou dont un sous-élément sert encore n'est pas
+  signalé ; ce que GLPI ne permet pas de prouver est « À vérifier ». Rien n'est masqué, désactivé ni
+  supprimé. Exceptions justifiées dans l'onglet « Audit » des réglages. Avec GLPI 12, un lien permet de
+  confirmer son mot de passe quand GLPI le demande avant d'ouvrir les groupes et les profils.
 
 ## [1.51.0] - 2026-12-30
 
