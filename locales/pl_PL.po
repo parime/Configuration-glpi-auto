@@ -11670,3 +11670,138 @@ msgstr "Środki"
 
 msgid "Mesures concernées (ISO 27001, CIS, ANSSI)"
 msgstr "Powiązane środki (ISO 27001, CIS, ANSSI)"
+
+msgid "Configuration inutilisée"
+msgstr "Nieużywana konfiguracja"
+
+msgid "Période regardée (mois)"
+msgstr "Sprawdzany okres (miesiące)"
+
+msgid "Un élément est signalé s'il existait avant cette période et n'a pas servi depuis. Mettre 0 pour ne pas faire ce contrôle."
+msgstr "Element jest zgłaszany, jeśli istniał przed tym okresem i od tego czasu nie był używany. Wpisz 0, aby pominąć tę kontrolę."
+
+msgid "Contrôle désactivé : indiquez une période dans les réglages pour l'activer."
+msgstr "Kontrola wyłączona: podaj okres w ustawieniach, aby ją włączyć."
+
+#, php-format
+msgid "Ce qui alourdit les listes sans plus servir. L'audit regarde les tickets, changements et problèmes créés depuis le %s, ainsi que les règles, modèles, formulaires, entités et plugins. Les éléments créés après cette date ne sont pas signalés. Rien n'est masqué, désactivé ni supprimé."
+msgstr "To, co zaśmieca listy, a nie jest już używane. Audyt sprawdza zgłoszenia, zmiany i problemy utworzone od %s, a także reguły, szablony, formularze, jednostki i wtyczki. Elementy utworzone po tej dacie nie są zgłaszane. Nic nie jest ukrywane, wyłączane ani usuwane."
+
+msgid "Pourquoi"
+msgstr "Dlaczego"
+
+msgid "Créé le"
+msgstr "Utworzono"
+
+msgid "Dernier usage daté"
+msgstr "Ostatnie użycie z datą"
+
+msgid "Inutilisé"
+msgstr "Nieużywane"
+
+msgid "À vérifier"
+msgstr "Do sprawdzenia"
+
+#, php-format
+msgid "Et %d autre(s) : la liste montre les premiers."
+msgstr "I jeszcze %d: lista pokazuje pierwsze."
+
+#, php-format
+msgid "%d élément(s) non affiché(s) : votre profil ne permet pas de les ouvrir."
+msgstr "Nie pokazano elementów: %d. Twój profil nie pozwala ich otworzyć."
+
+msgid "Date de création inconnue."
+msgstr "Nieznana data utworzenia."
+
+msgid "Rempli automatiquement d'après un annuaire, un domaine ou une étiquette : il peut encore servir."
+msgstr "Wypełniane automatycznie na podstawie katalogu, domeny lub etykiety: może się jeszcze przydać."
+
+#, php-format
+msgid "Ce groupe a des membres, mais n'a reçu aucun ticket depuis le %s."
+msgstr "Ta grupa ma członków, ale od %s nie otrzymała żadnego zgłoszenia."
+
+msgid "GLPI n'enregistre pas l'utilisation de ce gabarit : un technicien le choisit peut-être."
+msgstr "GLPI nie zapisuje użycia tego szablonu: być może wybiera go technik."
+
+msgid "L'historique de GLPI ne couvre pas toute la période regardée."
+msgstr "Historia GLPI nie obejmuje całego sprawdzanego okresu."
+
+msgid "Des tickets fermés sont supprimés automatiquement : un usage a pu disparaître."
+msgstr "Zamknięte zgłoszenia są usuwane automatycznie: ślad użycia mógł zniknąć."
+
+msgid "Une règle active choisit ce type d'élément d'après un texte : cet usage ne peut pas être vérifié."
+msgstr "Aktywna reguła wybiera ten typ elementu na podstawie tekstu: tego użycia nie można sprawdzić."
+
+#, php-format
+msgid "Aucun membre, aucun ticket depuis le %s, et rien d'autre dans GLPI ne cite ce groupe."
+msgstr "Brak członków, brak zgłoszeń od %s i nic innego w GLPI nie odwołuje się do tej grupy."
+
+msgid "Aucun utilisateur n'a ce profil, et rien d'autre dans GLPI ne le cite."
+msgstr "Żaden użytkownik nie ma tego profilu i nic innego w GLPI się do niego nie odwołuje."
+
+msgid "Aucun utilisateur, aucun élément et aucun ticket dans cette entité ni dans ses sous-entités."
+msgstr "Brak użytkowników, elementów i zgłoszeń w tej jednostce i jej jednostkach podrzędnych."
+
+msgid "Rien dans GLPI ne cite cet élément : ni entité, ni règle, ni modèle, ni formulaire."
+msgstr "Nic w GLPI nie odwołuje się do tego elementu: ani jednostka, ani reguła, ani szablon, ani formularz."
+
+#, php-format
+msgid "Aucun ticket, changement ni problème depuis le %s, et aucune règle, aucun modèle ni formulaire ne cite cet élément."
+msgstr "Brak zgłoszeń, zmian i problemów od %s; żadna reguła, szablon ani formularz nie odwołuje się do tego elementu."
+
+msgid "Règle désactivée, mais GLPI ne dit pas depuis quand."
+msgstr "Reguła wyłączona, ale GLPI nie podaje, od kiedy."
+
+#, php-format
+msgid "Règle désactivée, sans aucune modification depuis le %s."
+msgstr "Reguła wyłączona, bez żadnych zmian od %s."
+
+msgid "Vous ne voyez pas toutes les entités : un élément peut servir dans une autre."
+msgstr "Nie widzisz wszystkich jednostek: element może być używany w innej."
+
+msgid "Demandez l'audit à une personne qui voit toutes les entités, ou affichez toute l'arborescence."
+msgstr "Poproś o audyt osobę, która widzi wszystkie jednostki, albo wyświetl całe drzewo."
+
+msgid "Votre profil ne permet pas de lire ces éléments."
+msgstr "Twój profil nie pozwala czytać tych elementów."
+
+msgid "Demandez l'audit à une personne qui a ce droit."
+msgstr "Poproś o audyt osobę, która ma to uprawnienie."
+
+msgid "La base de données n'a pas permis cette recherche."
+msgstr "Baza danych nie pozwoliła na to wyszukiwanie."
+
+msgid "Regardez le journal des erreurs de GLPI, puis relancez l'audit."
+msgstr "Sprawdź dziennik błędów GLPI, a potem uruchom audyt ponownie."
+
+#, php-format
+msgid "%1$d inutilisé(s), %2$d à vérifier, sur %3$d"
+msgstr "nieużywane: %1$d, do sprawdzenia: %2$d, z %3$d"
+
+msgid "Ouvrez chaque fiche avant de décider."
+msgstr "Otwórz każdą kartę, zanim zdecydujesz."
+
+msgid "Des éléments de configuration ne servent plus"
+msgstr "Niektóre elementy konfiguracji nie są już używane"
+
+msgid "Des éléments de configuration servent peut-être encore"
+msgstr "Niektóre elementy konfiguracji mogą być jeszcze używane"
+
+msgid "Ouvrez la liste, puis chaque fiche, avant de décider. L'audit ne masque, ne désactive et ne supprime rien."
+msgstr "Otwórz listę, a potem każdą kartę, zanim zdecydujesz. Audyt niczego nie ukrywa, nie wyłącza ani nie usuwa."
+
+msgid "Voir la liste et les raisons"
+msgstr "Zobacz listę i powody"
+
+msgid "Règles désactivées"
+msgstr "Wyłączone reguły"
+
+msgid "Contrôle de la configuration inutilisée enregistré."
+msgstr "Kontrola nieużywanej konfiguracji zapisana."
+
+#, php-format
+msgid "%d élément(s) non affiché(s) : GLPI demande d'abord de confirmer votre mot de passe."
+msgstr "Nie pokazano elementów: %d. GLPI prosi najpierw o potwierdzenie hasła."
+
+msgid "Ouvrir la liste pour le confirmer"
+msgstr "Otwórz listę, aby je potwierdzić"

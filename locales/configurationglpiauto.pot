@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 06:31+0000\n"
+"POT-Creation-Date: 2026-12-30 08:30+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -575,6 +575,7 @@ msgid "Différences entre les SLA existants et la configuration enregistrée :"
 msgstr ""
 
 #: templates/wizard.html.twig templates/audit/_blueprint_drift.html.twig
+#: templates/audit/_unused.html.twig
 msgid "Élément"
 msgstr ""
 
@@ -2426,7 +2427,7 @@ msgstr ""
 msgid "Escalade automatique N2 → N3"
 msgstr ""
 
-#: templates/wizard.html.twig
+#: templates/wizard.html.twig templates/audit/_unused.html.twig
 msgid "Aucun"
 msgstr ""
 
@@ -2434,7 +2435,7 @@ msgstr ""
 msgid "site(s)/client(s) avec un calendrier propre"
 msgstr ""
 
-#: templates/wizard.html.twig src/CalendarBuilder.php:76 src/Config.php:151
+#: templates/wizard.html.twig src/CalendarBuilder.php:76 src/Config.php:153
 msgid "Horaires standard"
 msgstr ""
 
@@ -3491,11 +3492,12 @@ msgstr ""
 #: templates/audit.html.twig templates/audit/_database.html.twig
 #: templates/audit/_health.html.twig templates/audit/_custom_checks.html.twig
 #: templates/audit/_api_access.html.twig templates/audit/_exposure.html.twig
+#: templates/audit/_unused.html.twig
 msgid "Ouvrir les réglages"
 msgstr ""
 
 #: templates/audit.html.twig templates/config.html.twig
-#: src/Audit/AuditControlCatalog.php:104
+#: src/Audit/AuditControlCatalog.php:105
 msgid "Fin de support des systèmes et du matériel"
 msgstr ""
 
@@ -3557,7 +3559,7 @@ msgstr ""
 msgid "Mensuel"
 msgstr ""
 
-#: templates/audit.html.twig templates/config.html.twig front/audit.php:169
+#: templates/audit.html.twig templates/config.html.twig front/audit.php:170
 msgid ""
 "Les notifications par e-mail de GLPI sont désactivées : activez-les dans "
 "Configuration > Notifications."
@@ -4372,6 +4374,7 @@ msgstr ""
 #: templates/config.html.twig templates/_antivirus_settings.html.twig
 #: templates/audit/_database_settings.html.twig
 #: templates/audit/_health_settings.html.twig
+#: templates/audit/_unused_settings.html.twig
 #: templates/audit/_custom_checks_settings.html.twig
 #: templates/audit/_api_access_settings.html.twig
 msgid "Enregistrer"
@@ -4402,7 +4405,7 @@ msgstr ""
 msgid "Modèle et destinataires du rapport d'audit périodique."
 msgstr ""
 
-#: templates/config.html.twig src/Audit/AuditControlCatalog.php:126
+#: templates/config.html.twig src/Audit/AuditControlCatalog.php:127
 #: src/Audit/Checks/CronHealthCheck.php:38
 msgid "Actions automatiques"
 msgstr ""
@@ -4468,6 +4471,7 @@ msgstr ""
 
 #: templates/config.html.twig templates/audit/_database_settings.html.twig
 #: templates/audit/_health_settings.html.twig
+#: templates/audit/_unused_settings.html.twig
 msgid "Exceptions justifiées"
 msgstr ""
 
@@ -5390,6 +5394,7 @@ msgstr ""
 #: templates/audit/_api_access.html.twig templates/audit/_references.html.twig
 #: templates/audit/_control_rows.html.twig templates/audit/_exposure.html.twig
 #: templates/audit/_custom_checks_settings.html.twig
+#: templates/audit/_unused.html.twig
 #: src/Audit/Framework/ReferenceReport.php:197
 msgid "État"
 msgstr ""
@@ -5462,6 +5467,7 @@ msgstr ""
 
 #: templates/audit/_database_settings.html.twig
 #: templates/audit/_health_settings.html.twig
+#: templates/audit/_unused_settings.html.twig
 msgid ""
 "Si un écart est voulu, écrivez pourquoi : il reste affiché avec cette "
 "justification, comme simple information, et ne baisse plus la note. Laissez "
@@ -5476,7 +5482,7 @@ msgstr ""
 
 #: templates/audit/_api_access.html.twig
 #: templates/audit/_api_access_settings.html.twig
-#: src/Audit/AuditControlCatalog.php:125 src/Audit/Checks/ApiAccessCheck.php:37
+#: src/Audit/AuditControlCatalog.php:126 src/Audit/Checks/ApiAccessCheck.php:37
 msgid "Accès par API"
 msgstr ""
 
@@ -5589,6 +5595,7 @@ msgstr ""
 #: templates/audit/_control_rows.html.twig templates/audit/_exposure.html.twig
 #: src/Audit/Exposure/InstanceExposure.php:210
 #: src/Audit/Health/HealthReport.php:129
+#: src/Audit/Unused/UnusedConfiguration.php:409
 #, php-format
 msgid "Exception acceptée : %s"
 msgstr ""
@@ -5647,6 +5654,21 @@ msgstr ""
 #: templates/audit/_exposure.html.twig
 #: src/Audit/Exposure/InstanceExposure.php:213
 msgid "Documentation officielle de GLPI"
+msgstr ""
+
+#: templates/audit/_unused_settings.html.twig templates/audit/_unused.html.twig
+#: src/Audit/AuditControlCatalog.php:131
+msgid "Configuration inutilisée"
+msgstr ""
+
+#: templates/audit/_unused_settings.html.twig
+msgid "Période regardée (mois)"
+msgstr ""
+
+#: templates/audit/_unused_settings.html.twig
+msgid ""
+"Un élément est signalé s'il existait avant cette période et n'a pas servi "
+"depuis. Mettre 0 pour ne pas faire ce contrôle."
 msgstr ""
 
 #: templates/audit/_blueprint_drift.html.twig
@@ -5860,6 +5882,66 @@ msgid ""
 "indicatif). Un numéro qui n'existe pas dans le référentiel est ignoré."
 msgstr ""
 
+#: templates/audit/_unused.html.twig
+msgid ""
+"Contrôle désactivé : indiquez une période dans les réglages pour l'activer."
+msgstr ""
+
+#: templates/audit/_unused.html.twig
+#, php-format
+msgid ""
+"Ce qui alourdit les listes sans plus servir. L'audit regarde les tickets, "
+"changements et problèmes créés depuis le %s, ainsi que les règles, modèles, "
+"formulaires, entités et plugins. Les éléments créés après cette date ne sont "
+"pas signalés. Rien n'est masqué, désactivé ni supprimé."
+msgstr ""
+
+#: templates/audit/_unused.html.twig
+msgid "Pourquoi"
+msgstr ""
+
+#: templates/audit/_unused.html.twig
+msgid "Créé le"
+msgstr ""
+
+#: templates/audit/_unused.html.twig
+msgid "Dernier usage daté"
+msgstr ""
+
+#: templates/audit/_unused.html.twig
+msgid "Inutilisé"
+msgstr ""
+
+#: templates/audit/_unused.html.twig
+msgid "À vérifier"
+msgstr ""
+
+#: templates/audit/_unused.html.twig src/Install/BackupPage.php:98
+msgid "Inconnu"
+msgstr ""
+
+#: templates/audit/_unused.html.twig
+#, php-format
+msgid "Et %d autre(s) : la liste montre les premiers."
+msgstr ""
+
+#: templates/audit/_unused.html.twig
+#, php-format
+msgid ""
+"%d élément(s) non affiché(s) : GLPI demande d'abord de confirmer votre mot "
+"de passe."
+msgstr ""
+
+#: templates/audit/_unused.html.twig
+msgid "Ouvrir la liste pour le confirmer"
+msgstr ""
+
+#: templates/audit/_unused.html.twig
+#, php-format
+msgid ""
+"%d élément(s) non affiché(s) : votre profil ne permet pas de les ouvrir."
+msgstr ""
+
 #: templates/audit/_api_access_settings.html.twig
 msgid "Signaler un accès par API inutilisé depuis (jours)"
 msgstr ""
@@ -5992,86 +6074,86 @@ msgstr ""
 msgid "Journal antivirus"
 msgstr ""
 
-#: front/audit.php:55
+#: front/audit.php:56
 msgid "Correction appliquée."
 msgstr ""
 
-#: front/audit.php:67
+#: front/audit.php:68
 msgid "Nouvelle valeur adoptée : elle devient la référence du Blueprint."
 msgstr ""
 
-#: front/audit.php:69
+#: front/audit.php:70
 msgid ""
 "Cet écart ne peut pas être adopté ici : reportez la valeur dans l'assistant."
 msgstr ""
 
-#: front/audit.php:81
+#: front/audit.php:82
 msgid "Client d'API désactivé. Vous pouvez le réactiver depuis sa fiche."
 msgstr ""
 
-#: front/audit.php:83
+#: front/audit.php:84
 msgid ""
 "Ce client d'API n'a pas été désactivé : il a servi ou changé entre-temps."
 msgstr ""
 
-#: front/audit.php:94
+#: front/audit.php:95
 msgid "Action automatique réactivée."
 msgstr ""
 
-#: front/audit.php:96
+#: front/audit.php:97
 msgid ""
 "Cette action automatique n'a pas été réactivée : elle n'est plus désactivée "
 "ou n'est pas indispensable."
 msgstr ""
 
-#: front/audit.php:107
+#: front/audit.php:108
 msgid ""
 "Ces réglages sont maintenant dans Configuration > Plugins > Configuration "
 "GLPI Auto."
 msgstr ""
 
-#: front/audit.php:122 src/ConfigSettings.php:320
+#: front/audit.php:123 src/ConfigSettings.php:334
 msgid "Activez d'abord le contrôle de fin de support."
 msgstr ""
 
-#: front/audit.php:124
+#: front/audit.php:125
 msgid ""
 "Mode hors ligne : aucun téléchargement. Importez un fichier endoflife.date à "
 "la place."
 msgstr ""
 
-#: front/audit.php:126
+#: front/audit.php:127
 msgid "Aucune correspondance : rien à télécharger."
 msgstr ""
 
-#: front/audit.php:130
+#: front/audit.php:131
 #, php-format
 msgid "Dates téléchargées pour %d produit(s)."
 msgstr ""
 
-#: front/audit.php:133
+#: front/audit.php:134
 #, php-format
 msgid ""
 "Téléchargement impossible pour : %s (produit inconnu d'endoflife.date ou "
 "site injoignable). Les dates déjà en cache sont gardées."
 msgstr ""
 
-#: front/audit.php:174
+#: front/audit.php:175
 msgid "Rapport d'audit mis en file d'envoi."
 msgstr ""
 
-#: front/audit.php:177
+#: front/audit.php:178
 msgid ""
 "Aucune notification active n'a pu envoyer le rapport : vérifiez la "
 "notification et ses destinataires."
 msgstr ""
 
-#: front/audit.php:186 src/Blueprint/FieldGroupLabel.php:60
+#: front/audit.php:187 src/Blueprint/FieldGroupLabel.php:60
 #: src/ConfigurationProfile.php:105 src/UsageTabs.php:47
 msgid "Audit de configuration"
 msgstr ""
 
-#: front/audit.php:229
+#: front/audit.php:230
 #, php-format
 msgid ""
 "%d nouveau constat critique détecté depuis la dernière vérification "
@@ -7382,137 +7464,137 @@ msgstr ""
 msgid "Réglages de ce contrôle"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:95 src/Audit/Custom/ConfigSource.php:69
+#: src/Audit/AuditControlCatalog.php:96 src/Audit/Custom/ConfigSource.php:69
 msgid "Notifications activées"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:96
+#: src/Audit/AuditControlCatalog.php:97
 msgid "Adresse des entités"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:97
+#: src/Audit/AuditControlCatalog.php:98
 msgid "Adresse e-mail de l'administrateur"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:98
+#: src/Audit/AuditControlCatalog.php:99
 msgid "Statuts des éléments définis"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:99
+#: src/Audit/AuditControlCatalog.php:100
 msgid "Statuts recommandés présents"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:100
+#: src/Audit/AuditControlCatalog.php:101
 msgid "Intitulés en double"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:101
+#: src/Audit/AuditControlCatalog.php:102
 msgid "Logiciels en double"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:102
+#: src/Audit/AuditControlCatalog.php:103
 msgid "Matériel qui ne remonte plus"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:103
+#: src/Audit/AuditControlCatalog.php:104
 msgid "Garanties expirées ou proches"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:105
+#: src/Audit/AuditControlCatalog.php:106
 msgid "Fiches de matériel incomplètes"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:106
+#: src/Audit/AuditControlCatalog.php:107
 msgid "Cohérence du réseau"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:107
+#: src/Audit/AuditControlCatalog.php:108
 msgid "Logiciels sans catégorie"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:108
+#: src/Audit/AuditControlCatalog.php:109
 msgid "Calendrier actif"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:109
+#: src/Audit/AuditControlCatalog.php:110
 msgid "SLA définis"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:110
+#: src/Audit/AuditControlCatalog.php:111
 msgid "Catégories de tickets définies"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:111
+#: src/Audit/AuditControlCatalog.php:112
 msgid "Comptes par défaut neutralisés"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:112
+#: src/Audit/AuditControlCatalog.php:113
 msgid "Politique de mots de passe"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:113
+#: src/Audit/AuditControlCatalog.php:114
 msgid "Double authentification des comptes à privilèges"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:114
+#: src/Audit/AuditControlCatalog.php:115
 msgid "Revue des comptes à privilèges"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:115
+#: src/Audit/AuditControlCatalog.php:116
 msgid "Sessions et ré-authentification (GLPI 12)"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:116
+#: src/Audit/AuditControlCatalog.php:117
 msgid "Dictionnaires d'inventaire"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:117
+#: src/Audit/AuditControlCatalog.php:118
 msgid "Collecteurs de messagerie"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:118
+#: src/Audit/AuditControlCatalog.php:119
 msgid "Conformité au dernier Blueprint appliqué"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:119
+#: src/Audit/AuditControlCatalog.php:120
 msgid "Versions de GLPI et des plugins"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:120
+#: src/Audit/AuditControlCatalog.php:121
 msgid "Essais de connexion échoués"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:121
+#: src/Audit/AuditControlCatalog.php:122
 msgid "Instance hors production isolée"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:122
+#: src/Audit/AuditControlCatalog.php:123
 msgid "Analyse antivirus des documents"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:123
+#: src/Audit/AuditControlCatalog.php:124
 msgid "Exposition de l'instance : réglages"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:124
+#: src/Audit/AuditControlCatalog.php:125
 msgid "Exposition de l'instance : dossiers servis par le web"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:127
+#: src/Audit/AuditControlCatalog.php:128
 #: src/Audit/Checks/NotificationQueueCheck.php:38
 #: src/Audit/Health/QueueHealth.php:98
 msgid "File des notifications"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:128
+#: src/Audit/AuditControlCatalog.php:129
 msgid "État de la base de données"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:129
+#: src/Audit/AuditControlCatalog.php:130
 msgid "Conservation des journaux et taille de la base"
 msgstr ""
 
-#: src/Audit/AuditReportCron.php:51
+#: src/Audit/AuditReportCron.php:52
 msgid "Envoie par e-mail le rapport périodique de l'audit de configuration"
 msgstr ""
 
@@ -7878,7 +7960,7 @@ msgid ""
 "générés et la conformité."
 msgstr ""
 
-#: src/Audit/Checks/FailedLoginsCheck.php:45 src/ConfigSettings.php:72
+#: src/Audit/Checks/FailedLoginsCheck.php:45 src/ConfigSettings.php:73
 msgid "Connexions"
 msgstr ""
 
@@ -8850,6 +8932,10 @@ msgstr ""
 
 #: src/Audit/Checks/UncategorizedSoftwareCheck.php:91
 msgid "Classer"
+msgstr ""
+
+#: src/Audit/Checks/UnusedConfigurationCheck.php:36 src/Config.php:118
+msgid "Configuration"
 msgstr ""
 
 #: src/Audit/Checks/WarrantyCheck.php:105
@@ -10291,6 +10377,140 @@ msgid ""
 "Aucun nouveau ticket : les matériels concernés ont déjà un ticket ouvert."
 msgstr ""
 
+#: src/Audit/Unused/UnusedConfiguration.php:190
+msgid "Date de création inconnue."
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:193
+msgid ""
+"Rempli automatiquement d'après un annuaire, un domaine ou une étiquette : il "
+"peut encore servir."
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:196
+#, php-format
+msgid "Ce groupe a des membres, mais n'a reçu aucun ticket depuis le %s."
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:241
+msgid ""
+"GLPI n'enregistre pas l'utilisation de ce gabarit : un technicien le choisit "
+"peut-être."
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:246
+msgid "L'historique de GLPI ne couvre pas toute la période regardée."
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:249
+msgid ""
+"Des tickets fermés sont supprimés automatiquement : un usage a pu "
+"disparaître."
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:253
+msgid ""
+"Une règle active choisit ce type d'élément d'après un texte : cet usage ne "
+"peut pas être vérifié."
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:285
+#, php-format
+msgid ""
+"Aucun membre, aucun ticket depuis le %s, et rien d'autre dans GLPI ne cite "
+"ce groupe."
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:286
+msgid "Aucun utilisateur n'a ce profil, et rien d'autre dans GLPI ne le cite."
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:287
+msgid ""
+"Aucun utilisateur, aucun élément et aucun ticket dans cette entité ni dans "
+"ses sous-entités."
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:288
+msgid ""
+"Rien dans GLPI ne cite cet élément : ni entité, ni règle, ni modèle, ni "
+"formulaire."
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:289
+#, php-format
+msgid ""
+"Aucun ticket, changement ni problème depuis le %s, et aucune règle, aucun "
+"modèle ni formulaire ne cite cet élément."
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:321
+msgid "Règle désactivée, mais GLPI ne dit pas depuis quand."
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:323
+#, php-format
+msgid "Règle désactivée, sans aucune modification depuis le %s."
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:366
+msgid ""
+"Vous ne voyez pas toutes les entités : un élément peut servir dans une autre."
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:367
+msgid ""
+"Demandez l'audit à une personne qui voit toutes les entités, ou affichez "
+"toute l'arborescence."
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:371
+msgid "Votre profil ne permet pas de lire ces éléments."
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:372
+msgid "Demandez l'audit à une personne qui a ce droit."
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:376
+msgid "La base de données n'a pas permis cette recherche."
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:377
+msgid "Regardez le journal des erreurs de GLPI, puis relancez l'audit."
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:384
+#, php-format
+msgid "%1$d inutilisé(s), %2$d à vérifier, sur %3$d"
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:385
+msgid "Ouvrez chaque fiche avant de décider."
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:419
+msgid "Des éléments de configuration ne servent plus"
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:420
+msgid "Des éléments de configuration servent peut-être encore"
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:422
+msgid ""
+"Ouvrez la liste, puis chaque fiche, avant de décider. L'audit ne masque, ne "
+"désactive et ne supprime rien."
+msgstr ""
+
+#: src/Audit/Unused/UnusedConfiguration.php:423
+msgid "Voir la liste et les raisons"
+msgstr ""
+
+#: src/Audit/Unused/UnusedTypes.php:82
+msgid "Règles désactivées"
+msgstr ""
+
 #: src/AuditRequestFormBuilder.php:66
 msgid "Type d'audit"
 msgstr ""
@@ -10461,19 +10681,15 @@ msgstr ""
 msgid "Type de demande"
 msgstr ""
 
-#: src/Config.php:116
-msgid "Configuration"
-msgstr ""
-
-#: src/Config.php:122
+#: src/Config.php:124
 msgid "Mono-entité : une seule structure, pas de sous-entités"
 msgstr ""
 
-#: src/Config.php:123
+#: src/Config.php:125
 msgid "Multi-entité : plusieurs sites ou services d'une même entreprise"
 msgstr ""
 
-#: src/Config.php:124
+#: src/Config.php:126
 msgid "Multi-entité : infogérance de plusieurs entreprises clientes (MSP)"
 msgstr ""
 
@@ -10491,146 +10707,150 @@ msgstr ""
 msgid "Sauvegarde automatique avant application"
 msgstr ""
 
-#: src/ConfigSettings.php:69
+#: src/ConfigSettings.php:70
 msgid "Général"
 msgstr ""
 
-#: src/ConfigSettings.php:70
+#: src/ConfigSettings.php:71
 msgid "Audit"
 msgstr ""
 
-#: src/ConfigSettings.php:71
+#: src/ConfigSettings.php:72
 msgid "Fin de support"
 msgstr ""
 
-#: src/ConfigSettings.php:73
+#: src/ConfigSettings.php:74
 msgid "Environnement"
 msgstr ""
 
-#: src/ConfigSettings.php:74
+#: src/ConfigSettings.php:75
 msgid "Antivirus"
 msgstr ""
 
-#: src/ConfigSettings.php:76
+#: src/ConfigSettings.php:77
 msgid "Sauvegardes"
 msgstr ""
 
-#: src/ConfigSettings.php:150
+#: src/ConfigSettings.php:151
 msgid "Vérification des nouvelles versions enregistrée."
 msgstr ""
 
-#: src/ConfigSettings.php:185
+#: src/ConfigSettings.php:186
 msgid "Contrôles du parc enregistrés."
 msgstr ""
 
-#: src/ConfigSettings.php:198
+#: src/ConfigSettings.php:199
 msgid "Contrôle de l'exposition enregistré."
 msgstr ""
 
-#: src/ConfigSettings.php:209
+#: src/ConfigSettings.php:210
 msgid "Contrôle des accès par API enregistré."
 msgstr ""
 
-#: src/ConfigSettings.php:225
+#: src/ConfigSettings.php:226
 msgid "Contrôle de la santé de GLPI enregistré."
 msgstr ""
 
-#: src/ConfigSettings.php:237
+#: src/ConfigSettings.php:238
 msgid "Contrôle de la base de données enregistré."
 msgstr ""
 
-#: src/ConfigSettings.php:247
+#: src/ConfigSettings.php:251
+msgid "Contrôle de la configuration inutilisée enregistré."
+msgstr ""
+
+#: src/ConfigSettings.php:261
 msgid "Contrôle personnalisé enregistré."
 msgstr ""
 
-#: src/ConfigSettings.php:248
+#: src/ConfigSettings.php:262
 msgid ""
 "Contrôle personnalisé refusé : indiquez un nom, un seuil et une source que "
 "vous pouvez lire."
 msgstr ""
 
-#: src/ConfigSettings.php:258
+#: src/ConfigSettings.php:272
 msgid "Contrôle personnalisé supprimé."
 msgstr ""
 
-#: src/ConfigSettings.php:258
+#: src/ConfigSettings.php:272
 msgid "Ce contrôle personnalisé n'existe plus."
 msgstr ""
 
-#: src/ConfigSettings.php:273
+#: src/ConfigSettings.php:287
 msgid "Éléments surveillés enregistrés."
 msgstr ""
 
-#: src/ConfigSettings.php:296
+#: src/ConfigSettings.php:310
 msgid "Réglages du rapport d'audit enregistrés."
 msgstr ""
 
-#: src/ConfigSettings.php:311
+#: src/ConfigSettings.php:325
 msgid "Réglages de fin de support enregistrés."
 msgstr ""
 
-#: src/ConfigSettings.php:317
+#: src/ConfigSettings.php:331
 msgid ""
 "Correspondances proposées ajoutées : vérifiez-les avant de télécharger les "
 "dates."
 msgstr ""
 
-#: src/ConfigSettings.php:331
+#: src/ConfigSettings.php:345
 #, php-format
 msgid "%1$d cycle(s) importé(s) pour %2$s."
 msgstr ""
 
-#: src/ConfigSettings.php:333
+#: src/ConfigSettings.php:347
 msgid ""
 "Fichier refusé : choisissez le fichier JSON d'un produit endoflife.date (2 "
 "Mo au plus) et indiquez son identifiant, par exemple « windows »."
 msgstr ""
 
-#: src/ConfigSettings.php:352
+#: src/ConfigSettings.php:366
 msgid "Blocage levé."
 msgstr ""
 
-#: src/ConfigSettings.php:352
+#: src/ConfigSettings.php:366
 msgid "Ce blocage n'existe plus."
 msgstr ""
 
-#: src/ConfigSettings.php:361 src/Console/LoginGuardCommand.php:59
+#: src/ConfigSettings.php:375 src/Console/LoginGuardCommand.php:59
 #, php-format
 msgid "%d blocage(s) levé(s), essais notés effacés."
 msgstr ""
 
-#: src/ConfigSettings.php:367
+#: src/ConfigSettings.php:381
 #, php-format
 msgid "%d ancien(s) essai(s) ou blocage(s) terminé(s) supprimé(s)."
 msgstr ""
 
-#: src/ConfigSettings.php:392
+#: src/ConfigSettings.php:406
 msgid ""
 "Réglages enregistrés, mais la protection reste désactivée : ajoutez d'abord "
 "aux comptes exclus du blocage au moins un compte d'administration actif "
 "(compte de secours)."
 msgstr ""
 
-#: src/ConfigSettings.php:401
+#: src/ConfigSettings.php:415
 msgid "Protection des connexions activée."
 msgstr ""
 
-#: src/ConfigSettings.php:402
+#: src/ConfigSettings.php:416
 msgid ""
 "Réglages de la protection des connexions enregistrés (protection désactivée)."
 msgstr ""
 
-#: src/ConfigSettings.php:424
+#: src/ConfigSettings.php:438
 msgid ""
 "Adresse de production ignorée : saisissez une adresse complète commençant "
 "par http:// ou https://."
 msgstr ""
 
-#: src/ConfigSettings.php:430
+#: src/ConfigSettings.php:444
 msgid "Environnement enregistré : production, aucun bandeau n'est affiché."
 msgstr ""
 
-#: src/ConfigSettings.php:432
+#: src/ConfigSettings.php:446
 #, php-format
 msgid ""
 "Environnement enregistré : %s. Le bandeau s'affiche à la prochaine page "
@@ -12450,10 +12670,6 @@ msgstr ""
 
 #: src/Install/BackupPage.php:97
 msgid "À la demande"
-msgstr ""
-
-#: src/Install/BackupPage.php:98
-msgid "Inconnu"
 msgstr ""
 
 #: src/Install/BackupPage.php:141

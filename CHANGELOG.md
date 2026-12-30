@@ -9,6 +9,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Audit : configuration inutilisée** (#616). Nouveau contrôle en lecture seule (poids données) et
+  section dans la page d'audit : catégories de tickets, groupes, modèles de tickets, de changements et de
+  problèmes, gabarits de tâches, de solutions et de suivis, profils, SLA et OLA, calendriers, entités et
+  règles désactivées qui ne servent plus depuis 12 mois (durée réglable, 0 pour désactiver). Chaque
+  élément mène à sa fiche avec la raison et le dernier usage daté. Un élément récent, cité ailleurs
+  (règle, modèle, formulaire, notification, entité, plugin) ou dont un sous-élément sert encore n'est pas
+  signalé ; ce que GLPI ne permet pas de prouver est « À vérifier ». Rien n'est masqué, désactivé ni
+  supprimé. Exceptions justifiées dans l'onglet « Audit » des réglages. Avec GLPI 12, un lien permet de
+  confirmer son mot de passe quand GLPI le demande avant d'ouvrir les groupes et les profils.
+
 ## [1.51.0] - 2026-12-30
 
 - Publiée dans le catalogue de la marketplace GLPI (`configurationglpiauto.xml`).

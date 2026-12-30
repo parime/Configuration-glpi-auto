@@ -11569,3 +11569,138 @@ msgstr "Measures"
 
 msgid "Mesures concernées (ISO 27001, CIS, ANSSI)"
 msgstr "Measures concerned (ISO 27001, CIS, ANSSI)"
+
+msgid "Configuration inutilisée"
+msgstr "Unused configuration"
+
+msgid "Période regardée (mois)"
+msgstr "Period checked (months)"
+
+msgid "Un élément est signalé s'il existait avant cette période et n'a pas servi depuis. Mettre 0 pour ne pas faire ce contrôle."
+msgstr "An item is reported if it existed before this period and has not been used since. Set 0 to skip this check."
+
+msgid "Contrôle désactivé : indiquez une période dans les réglages pour l'activer."
+msgstr "Check disabled: enter a period in the settings to enable it."
+
+#, php-format
+msgid "Ce qui alourdit les listes sans plus servir. L'audit regarde les tickets, changements et problèmes créés depuis le %s, ainsi que les règles, modèles, formulaires, entités et plugins. Les éléments créés après cette date ne sont pas signalés. Rien n'est masqué, désactivé ni supprimé."
+msgstr "What clutters the lists without being used any more. The audit looks at tickets, changes and problems created since %s, as well as rules, templates, forms, entities and plugins. Items created after that date are not reported. Nothing is hidden, disabled or deleted."
+
+msgid "Pourquoi"
+msgstr "Why"
+
+msgid "Créé le"
+msgstr "Created on"
+
+msgid "Dernier usage daté"
+msgstr "Last dated use"
+
+msgid "Inutilisé"
+msgstr "Unused"
+
+msgid "À vérifier"
+msgstr "To check"
+
+#, php-format
+msgid "Et %d autre(s) : la liste montre les premiers."
+msgstr "And %d more: the list shows the first ones."
+
+#, php-format
+msgid "%d élément(s) non affiché(s) : votre profil ne permet pas de les ouvrir."
+msgstr "%d item(s) not shown: your profile does not allow you to open them."
+
+msgid "Date de création inconnue."
+msgstr "Creation date unknown."
+
+msgid "Rempli automatiquement d'après un annuaire, un domaine ou une étiquette : il peut encore servir."
+msgstr "Filled automatically from a directory, a domain or a tag: it may still be used."
+
+#, php-format
+msgid "Ce groupe a des membres, mais n'a reçu aucun ticket depuis le %s."
+msgstr "This group has members, but has not received any ticket since %s."
+
+msgid "GLPI n'enregistre pas l'utilisation de ce gabarit : un technicien le choisit peut-être."
+msgstr "GLPI does not record the use of this template: a technician may be choosing it."
+
+msgid "L'historique de GLPI ne couvre pas toute la période regardée."
+msgstr "The GLPI history does not cover the whole period checked."
+
+msgid "Des tickets fermés sont supprimés automatiquement : un usage a pu disparaître."
+msgstr "Closed tickets are deleted automatically: a past use may have disappeared."
+
+msgid "Une règle active choisit ce type d'élément d'après un texte : cet usage ne peut pas être vérifié."
+msgstr "An active rule picks this type of item from a text: that use cannot be checked."
+
+#, php-format
+msgid "Aucun membre, aucun ticket depuis le %s, et rien d'autre dans GLPI ne cite ce groupe."
+msgstr "No member, no ticket since %s, and nothing else in GLPI refers to this group."
+
+msgid "Aucun utilisateur n'a ce profil, et rien d'autre dans GLPI ne le cite."
+msgstr "No user has this profile, and nothing else in GLPI refers to it."
+
+msgid "Aucun utilisateur, aucun élément et aucun ticket dans cette entité ni dans ses sous-entités."
+msgstr "No user, no item and no ticket in this entity or its sub-entities."
+
+msgid "Rien dans GLPI ne cite cet élément : ni entité, ni règle, ni modèle, ni formulaire."
+msgstr "Nothing in GLPI refers to this item: no entity, rule, template or form."
+
+#, php-format
+msgid "Aucun ticket, changement ni problème depuis le %s, et aucune règle, aucun modèle ni formulaire ne cite cet élément."
+msgstr "No ticket, change or problem since %s, and no rule, template or form refers to this item."
+
+msgid "Règle désactivée, mais GLPI ne dit pas depuis quand."
+msgstr "Rule disabled, but GLPI does not say since when."
+
+#, php-format
+msgid "Règle désactivée, sans aucune modification depuis le %s."
+msgstr "Rule disabled, not modified since %s."
+
+msgid "Vous ne voyez pas toutes les entités : un élément peut servir dans une autre."
+msgstr "You do not see all entities: an item may be used in another one."
+
+msgid "Demandez l'audit à une personne qui voit toutes les entités, ou affichez toute l'arborescence."
+msgstr "Ask someone who sees all entities to run the audit, or display the whole tree."
+
+msgid "Votre profil ne permet pas de lire ces éléments."
+msgstr "Your profile does not allow you to read these items."
+
+msgid "Demandez l'audit à une personne qui a ce droit."
+msgstr "Ask someone who has this right to run the audit."
+
+msgid "La base de données n'a pas permis cette recherche."
+msgstr "The database did not allow this search."
+
+msgid "Regardez le journal des erreurs de GLPI, puis relancez l'audit."
+msgstr "Look at the GLPI error log, then run the audit again."
+
+#, php-format
+msgid "%1$d inutilisé(s), %2$d à vérifier, sur %3$d"
+msgstr "%1$d unused, %2$d to check, out of %3$d"
+
+msgid "Ouvrez chaque fiche avant de décider."
+msgstr "Open each item before deciding."
+
+msgid "Des éléments de configuration ne servent plus"
+msgstr "Some configuration items are no longer used"
+
+msgid "Des éléments de configuration servent peut-être encore"
+msgstr "Some configuration items may still be in use"
+
+msgid "Ouvrez la liste, puis chaque fiche, avant de décider. L'audit ne masque, ne désactive et ne supprime rien."
+msgstr "Open the list, then each item, before deciding. The audit does not hide, disable or delete anything."
+
+msgid "Voir la liste et les raisons"
+msgstr "See the list and the reasons"
+
+msgid "Règles désactivées"
+msgstr "Disabled rules"
+
+msgid "Contrôle de la configuration inutilisée enregistré."
+msgstr "Unused configuration check saved."
+
+#, php-format
+msgid "%d élément(s) non affiché(s) : GLPI demande d'abord de confirmer votre mot de passe."
+msgstr "%d item(s) not shown: GLPI first asks you to confirm your password."
+
+msgid "Ouvrir la liste pour le confirmer"
+msgstr "Open the list to confirm it"

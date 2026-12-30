@@ -32,6 +32,7 @@ use GlpiPlugin\Configurationglpiauto\Audit\EndOfLife\EndOfLifeMapping;
 use GlpiPlugin\Configurationglpiauto\Audit\Framework\ReferenceReport;
 use GlpiPlugin\Configurationglpiauto\Audit\Health\CronHealth;
 use GlpiPlugin\Configurationglpiauto\Audit\Health\HealthReport;
+use GlpiPlugin\Configurationglpiauto\Audit\Unused\UnusedConfiguration;
 use GlpiPlugin\Configurationglpiauto\Config;
 use GlpiPlugin\Configurationglpiauto\ConfigSettings;
 use GlpiPlugin\Configurationglpiauto\ConfigurationProfile;
@@ -190,7 +191,7 @@ Html::header(__('Audit de configuration', 'configurationglpiauto'), \GlpiPlugin\
 $evaluation = AuditControlCatalog::evaluate();
 // Issue #615 : filtre facultatif sur un référentiel ; la note porte toujours sur tous les contrôles.
 $findings = ReferenceReport::filter($evaluation['findings'], $framework);
-AuditHistory::record($evaluation['score'], $evaluation['statuses'], 'page', DatabaseRetention::currentSize(), CustomChecks::limitedByRights());
+AuditHistory::record($evaluation['score'], $evaluation['statuses'], 'page', DatabaseRetention::currentSize(), CustomChecks::limitedByRights() || UnusedConfiguration::limitedByRights());
 $auditRuns = AuditHistory::list(30);
 $compareFrom = (int) ($_GET['compare_from'] ?? ($auditRuns[1]['id'] ?? 0));
 $compareTo = (int) ($_GET['compare_to'] ?? ($auditRuns[0]['id'] ?? 0));
@@ -297,6 +298,8 @@ if ($reportTaskFound && (int) $reportTask->fields['state'] !== CronTask::STATE_D
     'health'                => HealthReport::view(),
     // Issues #607 et #613 : état de la base, conservation des journaux et taille (lecture seule).
     'database'              => DatabaseReport::view(),
+    // Issue #616 : configuration qui ne sert plus (lecture seule).
+    'unused'                => UnusedConfiguration::view(),
     'eol'                   => [
         'enabled' => !empty($config->fields['audit_eol_enabled']),
         'offline' => !empty($config->fields['audit_eol_offline']),

@@ -20,6 +20,7 @@ namespace GlpiPlugin\Configurationglpiauto\Audit;
 use GlpiPlugin\Configurationglpiauto\Audit\Custom\CustomCheckRules;
 use GlpiPlugin\Configurationglpiauto\Audit\Custom\CustomChecks;
 use GlpiPlugin\Configurationglpiauto\Audit\Health\QueueHealth;
+use GlpiPlugin\Configurationglpiauto\Audit\Unused\UnusedRules;
 use GlpiPlugin\Configurationglpiauto\Config;
 use GlpiPlugin\Configurationglpiauto\InstanceEnvironment;
 
@@ -127,6 +128,7 @@ final class AuditControlCatalog
             'notification_queue'               => __('File des notifications', 'configurationglpiauto'),
             'database_state'                   => __('État de la base de données', 'configurationglpiauto'),
             'database_retention'               => __('Conservation des journaux et taille de la base', 'configurationglpiauto'),
+            'unused_configuration'             => __('Configuration inutilisée', 'configurationglpiauto'),
         ];
 
         return $labels[$key] ?? $key;
@@ -154,6 +156,10 @@ final class AuditControlCatalog
         }
         if ((int) ($configFields['audit_versions_gap'] ?? SoftwareVersions::DEFAULT_GAP) === 0) {
             $keys[] = 'software_versions';
+        }
+        // Issue #616 : période regardée à 0.
+        if ((int) ($configFields['audit_unused_months'] ?? UnusedRules::DEFAULT_MONTHS) === 0) {
+            $keys[] = 'unused_configuration';
         }
         if (!$sessionTracking) {
             $keys[] = 'session_security';

@@ -11790,3 +11790,138 @@ msgstr "Mesures"
 
 msgid "Mesures concernées (ISO 27001, CIS, ANSSI)"
 msgstr "Mesures concernées (ISO 27001, CIS, ANSSI)"
+
+msgid "Configuration inutilisée"
+msgstr "Configuration inutilisée"
+
+msgid "Période regardée (mois)"
+msgstr "Période regardée (mois)"
+
+msgid "Un élément est signalé s'il existait avant cette période et n'a pas servi depuis. Mettre 0 pour ne pas faire ce contrôle."
+msgstr "Un élément est signalé s'il existait avant cette période et n'a pas servi depuis. Mettre 0 pour ne pas faire ce contrôle."
+
+msgid "Contrôle désactivé : indiquez une période dans les réglages pour l'activer."
+msgstr "Contrôle désactivé : indiquez une période dans les réglages pour l'activer."
+
+#, php-format
+msgid "Ce qui alourdit les listes sans plus servir. L'audit regarde les tickets, changements et problèmes créés depuis le %s, ainsi que les règles, modèles, formulaires, entités et plugins. Les éléments créés après cette date ne sont pas signalés. Rien n'est masqué, désactivé ni supprimé."
+msgstr "Ce qui alourdit les listes sans plus servir. L'audit regarde les tickets, changements et problèmes créés depuis le %s, ainsi que les règles, modèles, formulaires, entités et plugins. Les éléments créés après cette date ne sont pas signalés. Rien n'est masqué, désactivé ni supprimé."
+
+msgid "Pourquoi"
+msgstr "Pourquoi"
+
+msgid "Créé le"
+msgstr "Créé le"
+
+msgid "Dernier usage daté"
+msgstr "Dernier usage daté"
+
+msgid "Inutilisé"
+msgstr "Inutilisé"
+
+msgid "À vérifier"
+msgstr "À vérifier"
+
+#, php-format
+msgid "Et %d autre(s) : la liste montre les premiers."
+msgstr "Et %d autre(s) : la liste montre les premiers."
+
+#, php-format
+msgid "%d élément(s) non affiché(s) : votre profil ne permet pas de les ouvrir."
+msgstr "%d élément(s) non affiché(s) : votre profil ne permet pas de les ouvrir."
+
+msgid "Date de création inconnue."
+msgstr "Date de création inconnue."
+
+msgid "Rempli automatiquement d'après un annuaire, un domaine ou une étiquette : il peut encore servir."
+msgstr "Rempli automatiquement d'après un annuaire, un domaine ou une étiquette : il peut encore servir."
+
+#, php-format
+msgid "Ce groupe a des membres, mais n'a reçu aucun ticket depuis le %s."
+msgstr "Ce groupe a des membres, mais n'a reçu aucun ticket depuis le %s."
+
+msgid "GLPI n'enregistre pas l'utilisation de ce gabarit : un technicien le choisit peut-être."
+msgstr "GLPI n'enregistre pas l'utilisation de ce gabarit : un technicien le choisit peut-être."
+
+msgid "L'historique de GLPI ne couvre pas toute la période regardée."
+msgstr "L'historique de GLPI ne couvre pas toute la période regardée."
+
+msgid "Des tickets fermés sont supprimés automatiquement : un usage a pu disparaître."
+msgstr "Des tickets fermés sont supprimés automatiquement : un usage a pu disparaître."
+
+msgid "Une règle active choisit ce type d'élément d'après un texte : cet usage ne peut pas être vérifié."
+msgstr "Une règle active choisit ce type d'élément d'après un texte : cet usage ne peut pas être vérifié."
+
+#, php-format
+msgid "Aucun membre, aucun ticket depuis le %s, et rien d'autre dans GLPI ne cite ce groupe."
+msgstr "Aucun membre, aucun ticket depuis le %s, et rien d'autre dans GLPI ne cite ce groupe."
+
+msgid "Aucun utilisateur n'a ce profil, et rien d'autre dans GLPI ne le cite."
+msgstr "Aucun utilisateur n'a ce profil, et rien d'autre dans GLPI ne le cite."
+
+msgid "Aucun utilisateur, aucun élément et aucun ticket dans cette entité ni dans ses sous-entités."
+msgstr "Aucun utilisateur, aucun élément et aucun ticket dans cette entité ni dans ses sous-entités."
+
+msgid "Rien dans GLPI ne cite cet élément : ni entité, ni règle, ni modèle, ni formulaire."
+msgstr "Rien dans GLPI ne cite cet élément : ni entité, ni règle, ni modèle, ni formulaire."
+
+#, php-format
+msgid "Aucun ticket, changement ni problème depuis le %s, et aucune règle, aucun modèle ni formulaire ne cite cet élément."
+msgstr "Aucun ticket, changement ni problème depuis le %s, et aucune règle, aucun modèle ni formulaire ne cite cet élément."
+
+msgid "Règle désactivée, mais GLPI ne dit pas depuis quand."
+msgstr "Règle désactivée, mais GLPI ne dit pas depuis quand."
+
+#, php-format
+msgid "Règle désactivée, sans aucune modification depuis le %s."
+msgstr "Règle désactivée, sans aucune modification depuis le %s."
+
+msgid "Vous ne voyez pas toutes les entités : un élément peut servir dans une autre."
+msgstr "Vous ne voyez pas toutes les entités : un élément peut servir dans une autre."
+
+msgid "Demandez l'audit à une personne qui voit toutes les entités, ou affichez toute l'arborescence."
+msgstr "Demandez l'audit à une personne qui voit toutes les entités, ou affichez toute l'arborescence."
+
+msgid "Votre profil ne permet pas de lire ces éléments."
+msgstr "Votre profil ne permet pas de lire ces éléments."
+
+msgid "Demandez l'audit à une personne qui a ce droit."
+msgstr "Demandez l'audit à une personne qui a ce droit."
+
+msgid "La base de données n'a pas permis cette recherche."
+msgstr "La base de données n'a pas permis cette recherche."
+
+msgid "Regardez le journal des erreurs de GLPI, puis relancez l'audit."
+msgstr "Regardez le journal des erreurs de GLPI, puis relancez l'audit."
+
+#, php-format
+msgid "%1$d inutilisé(s), %2$d à vérifier, sur %3$d"
+msgstr "%1$d inutilisé(s), %2$d à vérifier, sur %3$d"
+
+msgid "Ouvrez chaque fiche avant de décider."
+msgstr "Ouvrez chaque fiche avant de décider."
+
+msgid "Des éléments de configuration ne servent plus"
+msgstr "Des éléments de configuration ne servent plus"
+
+msgid "Des éléments de configuration servent peut-être encore"
+msgstr "Des éléments de configuration servent peut-être encore"
+
+msgid "Ouvrez la liste, puis chaque fiche, avant de décider. L'audit ne masque, ne désactive et ne supprime rien."
+msgstr "Ouvrez la liste, puis chaque fiche, avant de décider. L'audit ne masque, ne désactive et ne supprime rien."
+
+msgid "Voir la liste et les raisons"
+msgstr "Voir la liste et les raisons"
+
+msgid "Règles désactivées"
+msgstr "Règles désactivées"
+
+msgid "Contrôle de la configuration inutilisée enregistré."
+msgstr "Contrôle de la configuration inutilisée enregistré."
+
+#, php-format
+msgid "%d élément(s) non affiché(s) : GLPI demande d'abord de confirmer votre mot de passe."
+msgstr "%d élément(s) non affiché(s) : GLPI demande d'abord de confirmer votre mot de passe."
+
+msgid "Ouvrir la liste pour le confirmer"
+msgstr "Ouvrir la liste pour le confirmer"
