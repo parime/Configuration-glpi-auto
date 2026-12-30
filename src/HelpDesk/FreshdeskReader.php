@@ -89,7 +89,9 @@ final class FreshdeskReader extends HelpDeskReader
             'tickets'  => $this->tickets($state, $api),
             'comments' => self::readNextConversation(
                 $state,
-                static fn (int $id): array => self::conversations($state, $id, $api),
+                static function (int $id) use (&$state, $api): array {
+                    return self::conversations($state, $id, $api);
+                },
                 static function (): void {
                 }
             ),

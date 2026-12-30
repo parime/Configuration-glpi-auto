@@ -14392,10 +14392,6 @@ msgstr "Importar do iTop"
 msgid "Logiciel importé d'iTop"
 msgstr "Software importado do iTop"
 
-#: src/Itop/ItopImporter.php
-msgid "Organisation importée d'iTop"
-msgstr "Organização importada do iTop"
-
 #: src/UsageTabs.php
 msgid "Depuis iTop"
 msgstr "Do iTop"
@@ -14578,3 +14574,159 @@ msgstr "entidade com o mesmo nome encontrada"
 #: templates/itop_import.html.twig
 msgid "Éléments de configuration"
 msgstr "Elementos de configuração"
+
+#, php-format
+msgid "%s ne répond pas (réseau, proxy, certificat ou service en panne)."
+msgstr "%s não responde (rede, proxy, certificado ou serviço fora do ar)."
+
+#, php-format
+msgid "%s refuse cette lecture : le compte n'a pas les droits nécessaires."
+msgstr "%s recusa esta leitura: a conta não tem os direitos necessários."
+
+#, php-format
+msgid "%s refuse l'accès : vérifiez les identifiants saisis."
+msgstr "%s recusa o acesso: verifique as credenciais informadas."
+
+#, php-format
+msgid "%s refuse la demande."
+msgstr "%s recusa a solicitação."
+
+msgid "(deux opérations de lecture, aucune écriture)."
+msgstr "(duas operações de leitura, nenhuma escrita)."
+
+#, php-format
+msgid "API introuvable à cette adresse : vérifiez l'adresse de %s, sans redirection."
+msgstr "API não encontrada neste endereço: verifique o endereço de %s, sem redirecionamento."
+
+msgid "Abandonner cette lecture"
+msgstr "Abandonar esta leitura"
+
+#, php-format
+msgid "Adresse de %s"
+msgstr "Endereço de %s"
+
+msgid "Adresse e-mail (seulement avec un jeton d'API)"
+msgstr "Endereço de e-mail (somente com um token de API)"
+
+#, php-format
+msgid "Aucun ticket trouvé dans %s pour ces dates, avec les droits de ce compte."
+msgstr "Nenhum chamado encontrado em %s para estas datas, com os direitos desta conta."
+
+msgid "Avancement de la lecture"
+msgstr "Andamento da leitura"
+
+msgid "Choisissez l'outil, donnez son adresse et un accès en lecture, vérifiez dans l'aperçu à blanc les entités et les correspondances, puis lancez l'import. Rien n'est écrit avant cette dernière étape, et jamais rien dans l'outil d'origine."
+msgstr "Escolha a ferramenta, informe o endereço e um acesso de leitura, verifique as entidades e as correspondências na prévia e depois inicie a importação. Nada é gravado antes desta última etapa, e nunca nada na ferramenta de origem."
+
+msgid "Clé d'API Freshdesk"
+msgstr "Chave de API do Freshdesk"
+
+msgid "Dans Znuny ou OTRS 6 : Admin > Web Services > Add Web Service > Import web service, choisissez ce fichier sans le renommer."
+msgstr "No Znuny ou OTRS 6: Admin > Web Services > Add Web Service > Import web service, escolha este arquivo sem renomeá-lo."
+
+msgid "Depuis Zendesk, Freshdesk ou Znuny"
+msgstr "Do Zendesk, Freshdesk ou Znuny"
+
+msgid "Documentation de Freshdesk"
+msgstr "Documentação do Freshdesk"
+
+msgid "Documentation de Zendesk"
+msgstr "Documentação do Zendesk"
+
+msgid "Entité des tickets de chaque organisation : celle du même nom est proposée. Un ticket déjà importé garde son entité."
+msgstr "Entidade dos chamados de cada organização: a de mesmo nome é proposta. Um chamado já importado mantém sua entidade."
+
+#, php-format
+msgid "GLPI refuse par défaut les appels vers un réseau privé. Pour un serveur interne, un administrateur ajoute %s à la constante GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (fichier config/local_define.php)."
+msgstr "Por padrão, o GLPI recusa chamadas para uma rede privada. Para um servidor interno, um administrador adiciona %s à constante GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (arquivo config/local_define.php)."
+
+msgid "Identifiant de l'agent"
+msgstr "Login do agente"
+
+msgid "Il faut l'accès d'un administrateur Zendesk : un jeton d'accès OAuth (portée « read »), sans adresse e-mail, ou un jeton d'API avec l'adresse e-mail du compte."
+msgstr "É necessário o acesso de um administrador do Zendesk: um token de acesso OAuth (escopo \"read\"), sem endereço de e-mail, ou um token de API com o endereço de e-mail da conta."
+
+#, php-format
+msgid "Importer depuis %s"
+msgstr "Importar do %s"
+
+msgid "Importer depuis Zendesk, Freshdesk ou Znuny"
+msgstr "Importar do Zendesk, Freshdesk ou Znuny"
+
+msgid "Jeton Zendesk"
+msgstr "Token do Zendesk"
+
+msgid "La clé d'API se trouve dans Freshdesk, page « Profile settings » du compte. Le compte doit voir tous les tickets, les agents et les sociétés."
+msgstr "A chave de API está no Freshdesk, na página \"Profile settings\" da conta. A conta deve ver todos os chamados, os agentes e as empresas."
+
+msgid "La lecture s'est interrompue. Vérifiez votre connexion à GLPI, puis reprenez."
+msgstr "A leitura foi interrompida. Verifique sua conexão com o GLPI e depois retome."
+
+#, php-format
+msgid "Lecture des conversations : %1$d ticket(s) sur %2$d."
+msgstr "Leitura das conversas: %1$d chamado(s) de %2$d."
+
+#, php-format
+msgid "Lecture des tickets : %d lu(s)."
+msgstr "Leitura dos chamados: %d lido(s)."
+
+msgid "Lecture en cours : gardez cette page ouverte. Un long historique peut demander plusieurs dizaines de minutes, à cause des limites de débit de l'outil."
+msgstr "Leitura em andamento: mantenha esta página aberta. Um histórico longo pode levar várias dezenas de minutos, por causa dos limites de taxa da ferramenta."
+
+msgid "Lecture introuvable (annulée ou session expirée) : rechargez la page et recommencez."
+msgstr "Leitura não encontrada (cancelada ou sessão expirada): recarregue a página e recomece."
+
+msgid "Lecture seule. Les identifiants servent uniquement à cette lecture : ils ne sont jamais enregistrés. Aucune notification n'est envoyée. Les notes internes deviennent des suivis privés. Les pièces jointes ne sont pas reprises."
+msgstr "Somente leitura. As credenciais servem apenas para esta leitura: nunca são salvas. Nenhuma notificação é enviada. As notas internas tornam-se acompanhamentos privados. Os anexos não são importados."
+
+msgid "Les tickets archivés par Freshdesk (clos et sans activité depuis 120 jours) ne figurent pas dans la liste donnée par son API : ils ne sont pas repris. Pour eux, exportez un fichier CSV et"
+msgstr "Os chamados arquivados pelo Freshdesk (fechados e sem atividade há 120 dias) não constam da lista fornecida pela API: não são importados. Para eles, exporte um arquivo CSV e"
+
+msgid "Limite atteinte : seuls les premiers tickets sont repris, choisissez des dates plus proches pour le reste."
+msgstr "Limite atingido: somente os primeiros chamados são importados, escolha datas mais próximas para o restante."
+
+msgid "Liste illisible avec ce compte : les noms correspondants manquent."
+msgstr "Lista ilegível com esta conta: faltam os nomes correspondentes."
+
+#, php-format
+msgid "Organisation importée de %s"
+msgstr "Organização importada do %s"
+
+#, php-format
+msgid "Pause de %1$d s pour respecter la limite de %2$s."
+msgstr "Pausa de %1$d s para respeitar o limite do %2$s."
+
+msgid "Pièces jointes non reprises : elles restent dans l'outil d'origine."
+msgstr "Anexos não importados: permanecem na ferramenta de origem."
+
+msgid "Renseignez l'adresse (HTTPS), les identifiants demandés et une entité à laquelle vous avez accès."
+msgstr "Informe o endereço (HTTPS), as credenciais solicitadas e uma entidade à qual você tem acesso."
+
+msgid "Reprendre dans GLPI les tickets d'un autre outil d'assistance, avec leurs échanges, lus directement par son API."
+msgstr "Trazer para o GLPI os chamados de outra ferramenta de atendimento, com suas trocas, lidos diretamente pela API."
+
+msgid "Reprendre la lecture"
+msgstr "Retomar a leitura"
+
+#, php-format
+msgid "Réponse inattendue : ce n'est pas l'API de %s."
+msgstr "Resposta inesperada: não é a API do %s."
+
+msgid "Saisissez de nouveau les identifiants pour la reprendre là où elle s'est arrêtée."
+msgstr "Informe novamente as credenciais para retomá-la de onde parou."
+
+msgid "Ticket supprimé pendant la lecture : ignoré."
+msgstr "Chamado excluído durante a leitura: ignorado."
+
+msgid "Téléchargez le service web GLPI-Import.yml"
+msgstr "Baixe o serviço web GLPI-Import.yml"
+
+#, php-format
+msgid "Une lecture de %s n'est pas terminée."
+msgstr "Uma leitura do %s não foi concluída."
+
+msgid "Utilisez un compte d'agent qui a le droit « ro » sur les files à reprendre."
+msgstr "Use uma conta de agente que tenha a permissão \"ro\" nas filas a importar."
+
+msgid "utilisez l'import CSV"
+msgstr "use a importação CSV"

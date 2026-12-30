@@ -106,7 +106,9 @@ final class ZendeskReader extends HelpDeskReader
             'tickets'  => $this->tickets($state, $api),
             'comments' => self::readNextConversation(
                 $state,
-                static fn (int $id): array => self::comments($state, $id, $api),
+                static function (int $id) use (&$state, $api): array {
+                    return self::comments($state, $id, $api);
+                },
                 static function (array &$issue): void {
                     self::useFirstMessage($issue);
                 }

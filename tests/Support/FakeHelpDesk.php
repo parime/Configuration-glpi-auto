@@ -22,7 +22,7 @@ namespace GlpiPlugin\Configurationglpiauto\Tests\Support;
 /**
  * Issue #575 : faux Zendesk, faux Freshdesk et faux Znuny, bâtis seulement sur leur documentation
  * officielle (liens dans ZendeskReader, FreshdeskReader, ZnunyReader et HelpDeskApi). Données fictives.
- * Utilisé comme transport de HelpDeskApi par les tests, et derrière `php -S` par fake-helpdesk.php.
+ * Sert de transport à HelpDeskApi : aucun appel réseau dans les tests.
  */
 final class FakeHelpDesk
 {

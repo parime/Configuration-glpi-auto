@@ -14137,10 +14137,6 @@ msgstr "Import from iTop"
 msgid "Logiciel importé d'iTop"
 msgstr "Software imported from iTop"
 
-#: src/Itop/ItopImporter.php
-msgid "Organisation importée d'iTop"
-msgstr "Organization imported from iTop"
-
 #: src/UsageTabs.php
 msgid "Depuis iTop"
 msgstr "From iTop"
@@ -14323,3 +14319,159 @@ msgstr "entity with the same name found"
 #: templates/itop_import.html.twig
 msgid "Éléments de configuration"
 msgstr "Configuration items"
+
+#, php-format
+msgid "%s ne répond pas (réseau, proxy, certificat ou service en panne)."
+msgstr "%s does not answer (network, proxy, certificate or service down)."
+
+#, php-format
+msgid "%s refuse cette lecture : le compte n'a pas les droits nécessaires."
+msgstr "%s refuses this reading: the account does not have the required rights."
+
+#, php-format
+msgid "%s refuse l'accès : vérifiez les identifiants saisis."
+msgstr "%s refuses access: check the credentials you entered."
+
+#, php-format
+msgid "%s refuse la demande."
+msgstr "%s refuses the request."
+
+msgid "(deux opérations de lecture, aucune écriture)."
+msgstr "(two read operations, no write)."
+
+#, php-format
+msgid "API introuvable à cette adresse : vérifiez l'adresse de %s, sans redirection."
+msgstr "API not found at this address: check the address of %s, without redirection."
+
+msgid "Abandonner cette lecture"
+msgstr "Drop this reading"
+
+#, php-format
+msgid "Adresse de %s"
+msgstr "Address of %s"
+
+msgid "Adresse e-mail (seulement avec un jeton d'API)"
+msgstr "Email address (only with an API token)"
+
+#, php-format
+msgid "Aucun ticket trouvé dans %s pour ces dates, avec les droits de ce compte."
+msgstr "No ticket found in %s for these dates, with the rights of this account."
+
+msgid "Avancement de la lecture"
+msgstr "Reading progress"
+
+msgid "Choisissez l'outil, donnez son adresse et un accès en lecture, vérifiez dans l'aperçu à blanc les entités et les correspondances, puis lancez l'import. Rien n'est écrit avant cette dernière étape, et jamais rien dans l'outil d'origine."
+msgstr "Choose the tool, give its address and a read access, check the entities and mappings in the dry-run preview, then start the import. Nothing is written before this last step, and never anything in the original tool."
+
+msgid "Clé d'API Freshdesk"
+msgstr "Freshdesk API key"
+
+msgid "Dans Znuny ou OTRS 6 : Admin > Web Services > Add Web Service > Import web service, choisissez ce fichier sans le renommer."
+msgstr "In Znuny or OTRS 6: Admin > Web Services > Add Web Service > Import web service, choose this file without renaming it."
+
+msgid "Depuis Zendesk, Freshdesk ou Znuny"
+msgstr "From Zendesk, Freshdesk or Znuny"
+
+msgid "Documentation de Freshdesk"
+msgstr "Freshdesk documentation"
+
+msgid "Documentation de Zendesk"
+msgstr "Zendesk documentation"
+
+msgid "Entité des tickets de chaque organisation : celle du même nom est proposée. Un ticket déjà importé garde son entité."
+msgstr "Entity of the tickets of each organization: the one with the same name is suggested. A ticket already imported keeps its entity."
+
+#, php-format
+msgid "GLPI refuse par défaut les appels vers un réseau privé. Pour un serveur interne, un administrateur ajoute %s à la constante GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (fichier config/local_define.php)."
+msgstr "By default GLPI refuses calls to a private network. For an internal server, an administrator adds %s to the GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS constant (config/local_define.php file)."
+
+msgid "Identifiant de l'agent"
+msgstr "Agent login"
+
+msgid "Il faut l'accès d'un administrateur Zendesk : un jeton d'accès OAuth (portée « read »), sans adresse e-mail, ou un jeton d'API avec l'adresse e-mail du compte."
+msgstr "A Zendesk administrator access is required: an OAuth access token (\"read\" scope), without email address, or an API token with the account email address."
+
+#, php-format
+msgid "Importer depuis %s"
+msgstr "Import from %s"
+
+msgid "Importer depuis Zendesk, Freshdesk ou Znuny"
+msgstr "Import from Zendesk, Freshdesk or Znuny"
+
+msgid "Jeton Zendesk"
+msgstr "Zendesk token"
+
+msgid "La clé d'API se trouve dans Freshdesk, page « Profile settings » du compte. Le compte doit voir tous les tickets, les agents et les sociétés."
+msgstr "The API key is in Freshdesk, on the \"Profile settings\" page of the account. The account must see all tickets, agents and companies."
+
+msgid "La lecture s'est interrompue. Vérifiez votre connexion à GLPI, puis reprenez."
+msgstr "The reading was interrupted. Check your connection to GLPI, then resume."
+
+#, php-format
+msgid "Lecture des conversations : %1$d ticket(s) sur %2$d."
+msgstr "Reading conversations: %1$d ticket(s) out of %2$d."
+
+#, php-format
+msgid "Lecture des tickets : %d lu(s)."
+msgstr "Reading tickets: %d read."
+
+msgid "Lecture en cours : gardez cette page ouverte. Un long historique peut demander plusieurs dizaines de minutes, à cause des limites de débit de l'outil."
+msgstr "Reading in progress: keep this page open. A long history can take several tens of minutes, because of the rate limits of the tool."
+
+msgid "Lecture introuvable (annulée ou session expirée) : rechargez la page et recommencez."
+msgstr "Reading not found (cancelled or session expired): reload the page and start again."
+
+msgid "Lecture seule. Les identifiants servent uniquement à cette lecture : ils ne sont jamais enregistrés. Aucune notification n'est envoyée. Les notes internes deviennent des suivis privés. Les pièces jointes ne sont pas reprises."
+msgstr "Read only. The credentials are used only for this reading: they are never stored. No notification is sent. Internal notes become private followups. Attachments are not imported."
+
+msgid "Les tickets archivés par Freshdesk (clos et sans activité depuis 120 jours) ne figurent pas dans la liste donnée par son API : ils ne sont pas repris. Pour eux, exportez un fichier CSV et"
+msgstr "Tickets archived by Freshdesk (closed and inactive for 120 days) are not in the list given by its API: they are not imported. For them, export a CSV file and"
+
+msgid "Limite atteinte : seuls les premiers tickets sont repris, choisissez des dates plus proches pour le reste."
+msgstr "Limit reached: only the first tickets are imported, choose a shorter date range for the rest."
+
+msgid "Liste illisible avec ce compte : les noms correspondants manquent."
+msgstr "List not readable with this account: the matching names are missing."
+
+#, php-format
+msgid "Organisation importée de %s"
+msgstr "Organization imported from %s"
+
+#, php-format
+msgid "Pause de %1$d s pour respecter la limite de %2$s."
+msgstr "Pausing %1$d s to respect the limit of %2$s."
+
+msgid "Pièces jointes non reprises : elles restent dans l'outil d'origine."
+msgstr "Attachments not imported: they stay in the original tool."
+
+msgid "Renseignez l'adresse (HTTPS), les identifiants demandés et une entité à laquelle vous avez accès."
+msgstr "Fill in the address (HTTPS), the requested credentials and an entity you have access to."
+
+msgid "Reprendre dans GLPI les tickets d'un autre outil d'assistance, avec leurs échanges, lus directement par son API."
+msgstr "Bring the tickets of another help desk tool into GLPI, with their exchanges, read directly through its API."
+
+msgid "Reprendre la lecture"
+msgstr "Resume reading"
+
+#, php-format
+msgid "Réponse inattendue : ce n'est pas l'API de %s."
+msgstr "Unexpected answer: this is not the API of %s."
+
+msgid "Saisissez de nouveau les identifiants pour la reprendre là où elle s'est arrêtée."
+msgstr "Enter the credentials again to resume where it stopped."
+
+msgid "Ticket supprimé pendant la lecture : ignoré."
+msgstr "Ticket deleted during the reading: ignored."
+
+msgid "Téléchargez le service web GLPI-Import.yml"
+msgstr "Download the GLPI-Import.yml web service"
+
+#, php-format
+msgid "Une lecture de %s n'est pas terminée."
+msgstr "A reading of %s is not finished."
+
+msgid "Utilisez un compte d'agent qui a le droit « ro » sur les files à reprendre."
+msgstr "Use an agent account that has the \"ro\" permission on the queues to import."
+
+msgid "utilisez l'import CSV"
+msgstr "use the CSV import"
