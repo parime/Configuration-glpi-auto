@@ -297,6 +297,23 @@ affichées. Si le compte SQL de GLPI n'a pas le droit de lire une information, l
 vérifiable ». Les durées conseillées (12 mois au moins pour les traces de sécurité), les seuils et les
 exceptions justifiées se règlent dans l'onglet « Audit » des réglages du plugin.
 
+**Vos propres contrôles** : dans l'onglet « Audit » des réglages du plugin, « Ajouter un contrôle »
+surveille une règle de votre organisation. Exemple : dans GLPI, cherchez les ordinateurs sans lieu,
+enregistrez cette recherche et rendez-la publique ; choisissez-la ensuite dans le contrôle et indiquez
+« au plus 0 ». Vous pouvez aussi surveiller une valeur de configuration, comme la longueur minimale des
+mots de passe. Les nombres affichés dépendent de vos droits. Le rapport par e-mail dit seulement si la
+règle est respectée, sans nombre ni liste. Si la recherche est supprimée, redevient privée ou n'est pas
+lisible, l'audit indique « Non vérifiable ». Une recherche qui contient « moi-même » ou « mes groupes »
+n'a pas de sens dans une tâche automatique.
+
+**Référentiels de sécurité** : l'audit affiche, à côté des constats, les numéros des mesures liées dans
+ISO/IEC 27001:2022 (annexe A), CIS Controls v8.1 et le guide d'hygiène informatique de l'ANSSI. Filtrez
+par référentiel, puis exportez le tableau en CSV ou en JSON pour préparer une revue. Ces correspondances
+sont indicatives : elles ne prouvent pas une conformité, et « Aucun constat » veut seulement dire que
+l'audit n'a rien trouvé à signaler dans GLPI. Le texte officiel de chaque mesure se lit dans le document
+d'origine. Si le modèle d'e-mail de l'audit existait déjà avant la mise à jour, ajoutez-y la balise
+`##problem.references##` pour y voir les mesures.
+
 ![Étape 14 : Réglages généraux GLPI](screenshots/14-reglages-generaux.png)
 
 ### Étape 15 : Général & Outils
@@ -708,6 +725,21 @@ database grow. The largest tables and the change in size between two audits are 
 account is not allowed to read something, the audit says "Cannot be verified". The recommended durations
 (at least 12 months for security records), the thresholds and the justified exceptions are set in the
 "Audit" tab of the plugin settings.
+
+**Your own checks**: in the "Audit" tab of the plugin settings, "Add a check" monitors a rule of your
+organisation. Example: in GLPI, search for computers without a location, save this search and make it
+public; then choose it in the check and enter "at most 0". You can also monitor a configuration value,
+such as the minimum password length. The numbers shown depend on your rights. The e-mail report only says
+whether the rule is met, without any number or list. If the search is deleted, becomes private or cannot
+be read, the audit says "Cannot be verified". A search containing "myself" or "my groups" makes no sense
+in an automatic action.
+
+**Security frameworks**: next to the findings, the audit shows the numbers of the related measures in
+ISO/IEC 27001:2022 (Annex A), CIS Controls v8.1 and the ANSSI IT hygiene guide. Filter by framework, then
+export the table as CSV or JSON to prepare a review. These mappings are indicative: they do not prove
+compliance, and "No finding" only means that the audit found nothing to report in GLPI. Read the official
+text of each measure in the original document. If the audit e-mail template already existed before the
+update, add the `##problem.references##` tag to it to see the measures there.
 
 ![Étape 14 : Réglages généraux GLPI](screenshots/14-reglages-generaux.png)
 

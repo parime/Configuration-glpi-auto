@@ -21,6 +21,8 @@ use GlpiPlugin\Configurationglpiauto\Antivirus\DocumentScanner;
 use GlpiPlugin\Configurationglpiauto\Audit\AuditReport;
 use GlpiPlugin\Configurationglpiauto\Audit\AuditReportCron;
 use GlpiPlugin\Configurationglpiauto\Audit\AuditService;
+use GlpiPlugin\Configurationglpiauto\Audit\Framework\AuditReferences;
+use GlpiPlugin\Configurationglpiauto\Audit\Framework\ReferenceReport;
 use GlpiPlugin\Configurationglpiauto\LoginGuard\LoginGuard;
 use Html;
 use NotificationTarget;
@@ -132,6 +134,8 @@ class NotificationTargetConfig extends NotificationTarget
                 '##problem.domain##'         => $problem['domain'],
                 '##problem.title##'          => $problem['title'],
                 '##problem.recommendation##' => $problem['recommendation'],
+                // Issue #615 : numéros des mesures concernées, vides sans correspondance claire.
+                '##problem.references##'     => implode(', ', AuditReferences::shorts(ReferenceReport::references($problem['check']))),
             ];
         }
         // Bloc ##FOREACHproblems## : une liste de lignes, forme attendue par le moteur de modèles de
@@ -163,6 +167,7 @@ class NotificationTargetConfig extends NotificationTarget
             'problem.domain'         => __('Domaine', 'configurationglpiauto'),
             'problem.title'          => __('Constat', 'configurationglpiauto'),
             'problem.recommendation' => __('Recommandation', 'configurationglpiauto'),
+            'problem.references'     => __('Mesures concernées (ISO 27001, CIS, ANSSI)', 'configurationglpiauto'),
             'loginblock.account'     => __('Compte bloqué', 'configurationglpiauto'),
             'loginblock.failures'    => __('Essais échoués', 'configurationglpiauto'),
             'loginblock.until'       => __('Bloqué jusqu\'au', 'configurationglpiauto'),

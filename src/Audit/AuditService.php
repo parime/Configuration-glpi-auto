@@ -52,6 +52,7 @@ use GlpiPlugin\Configurationglpiauto\Audit\Checks\UncategorizedSoftwareCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\WarrantyCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\WeakPasswordPolicyCheck;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\WebExposureCheck;
+use GlpiPlugin\Configurationglpiauto\Audit\Custom\CustomChecks;
 use LogicException;
 
 /**
@@ -120,14 +121,26 @@ final class AuditService
     }
 
     /**
+     * Contrôles livrés, puis contrôles personnalisés actifs (issue #614).
+     *
+     * @return list<AuditCheckInterface>
+     */
+    public static function checks(): array
+    {
+        return array_merge(
+            array_map(static fn (string $checkClass): AuditCheckInterface => new $checkClass(), self::getRegisteredChecks()),
+            CustomChecks::checks()
+        );
+    }
+
+    /**
      * @return list<AuditFinding>
      */
     public static function runAll(): array
     {
         $findings = [];
 
-        foreach (self::getRegisteredChecks() as $checkClass) {
-            $check = new $checkClass();
+        foreach (self::checks() as $check) {
             foreach ($check->analyze() as $finding) {
                 $findings[] = $finding;
             }
@@ -143,8 +156,7 @@ final class AuditService
      */
     public static function fix(string $checkKey): void
     {
-        foreach (self::getRegisteredChecks() as $checkClass) {
-            $check = new $checkClass();
+        foreach (self::checks() as $check) {
             if ($check->getKey() !== $checkKey) {
                 continue;
             }

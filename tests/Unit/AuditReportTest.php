@@ -49,7 +49,7 @@ final class AuditReportTest extends TestCase
         ]);
 
         $this->assertSame('Constat bloquant PHPUnit', $report['problems'][0]['title']);
-        $this->assertSame(['severity', 'domain', 'title', 'recommendation'], array_keys($report['problems'][0]));
+        $this->assertSame(['severity', 'domain', 'title', 'recommendation', 'check'], array_keys($report['problems'][0]));
         $this->assertStringNotContainsString('Description détaillée', json_encode($report, JSON_UNESCAPED_UNICODE));
     }
 

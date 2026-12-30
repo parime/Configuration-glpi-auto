@@ -17,6 +17,7 @@
 
 namespace GlpiPlugin\Configurationglpiauto\Audit;
 
+use GlpiPlugin\Configurationglpiauto\Audit\Custom\CustomChecks;
 use GlpiPlugin\Configurationglpiauto\Audit\Database\DatabaseRetention;
 use Html;
 use Session;
@@ -38,8 +39,10 @@ final class AuditHistory
      * Enregistre la photo du jour (remplace celle déjà prise aujourd'hui).
      *
      * @param array<string, string> $statuses
+     * @param bool $incomplete Issue #614 : audit fait avec des droits limités ; il ne remplace pas la
+     *                         photo du jour, il n'est gardé que s'il n'y en a pas encore.
      */
-    public static function record(?int $score, array $statuses, string $source, ?int $databaseSize = null): int
+    public static function record(?int $score, array $statuses, string $source, ?int $databaseSize = null, bool $incomplete = false): int
     {
         global $DB;
 
@@ -68,6 +71,9 @@ final class AuditHistory
             $todayId = (int) $row['id'];
         }
 
+        if ($todayId > 0 && $incomplete) {
+            return $todayId;
+        }
         if ($todayId > 0) {
             $DB->update(self::TABLE, $fields, ['id' => $todayId]);
         } else {
@@ -105,6 +111,8 @@ final class AuditHistory
             return [];
         }
 
+        // Issue #614 : l'état d'une recherche que la personne ne peut pas lire reste caché.
+        $hidden = array_fill_keys(CustomChecks::hiddenKeys(), true);
         $runs = [];
         foreach ($DB->request(['FROM' => self::TABLE, 'ORDER' => ['date_creation DESC', 'id DESC'], 'LIMIT' => max(1, $limit)]) as $row) {
             $statuses = json_decode((string) $row['statuses'], true);
@@ -116,7 +124,7 @@ final class AuditHistory
                 'score'      => $score,
                 'level'      => HardeningScore::level($score),
                 'source'     => (string) $row['source'],
-                'statuses'   => is_array($statuses) ? array_map('strval', $statuses) : [],
+                'statuses'   => is_array($statuses) ? array_diff_key(array_map('strval', $statuses), $hidden) : [],
                 'database_size' => $row['database_size'] === null ? null : (int) $row['database_size'],
             ];
         }

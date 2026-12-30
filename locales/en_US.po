@@ -11137,3 +11137,435 @@ msgstr "Security records: keep at least (months)"
 #, php-format
 msgid "Taille de la base : %s"
 msgstr "Database size: %s"
+
+msgid "Afficher les constats liés à"
+msgstr "Show findings linked to"
+
+msgid "Tous les constats"
+msgstr "All findings"
+
+msgid "Filtrer"
+msgstr "Filter"
+
+msgid "Aucun constat n'est lié à ce référentiel. Cela ne prouve pas une conformité."
+msgstr "No finding is linked to this framework. This does not prove compliance."
+
+msgid "Contrôles personnalisés"
+msgstr "Custom checks"
+
+msgid "Aucun contrôle personnalisé actif. Vous pouvez surveiller vos propres règles à partir d'une recherche enregistrée de GLPI ou d'une valeur de configuration : ajoutez-les dans les réglages."
+msgstr "No active custom check. You can monitor your own rules from a GLPI saved search or a configuration value: add them in the settings."
+
+msgid "Vos propres règles. Les nombres sont comptés avec vos droits : une autre personne peut voir un résultat différent."
+msgstr "Your own rules. Numbers are counted with your rights: another person may see a different result."
+
+msgid "Aucun constat"
+msgstr "No finding"
+
+msgid "Correspondance avec les référentiels"
+msgstr "Mapping to security frameworks"
+
+msgid "Exporter en CSV"
+msgstr "Export as CSV"
+
+msgid "Exporter en JSON"
+msgstr "Export as JSON"
+
+msgid "Ces correspondances sont indicatives : elles ne prouvent pas une conformité."
+msgstr "These mappings are indicative: they do not prove compliance."
+
+msgid "Elles sont établies par le projet pour vous aider à préparer une revue. « Aucun constat » veut seulement dire que l'audit n'a rien trouvé à signaler dans GLPI. Un contrôle sans correspondance claire n'en affiche pas."
+msgstr "They are made by the project to help you prepare a review. \"No finding\" only means that the audit found nothing to report in GLPI. A check without a clear mapping shows none."
+
+msgid "Seuls les numéros sont ceux des documents officiels ; les intitulés sont rédigés par le projet. Documents officiels :"
+msgstr "Only the numbers are those of the official documents; the titles are written by the project. Official documents:"
+
+msgid "Aucune mesure de ce référentiel n'est liée à un contrôle."
+msgstr "No measure of this framework is linked to a check."
+
+msgid "Mesure"
+msgstr "Measure"
+
+msgid "Intitulé rédigé par le projet"
+msgstr "Title written by the project"
+
+msgid "Constats ouverts"
+msgstr "Open findings"
+
+msgid "Contrôles de l'audit"
+msgstr "Audit checks"
+
+msgid "Ajoutez vos propres règles à l'audit. Exemple : la recherche « ordinateurs sans lieu » doit donner 0 résultat. Chaque règle compte dans la note, l'historique et le rapport par e-mail. Elle ne corrige rien."
+msgstr "Add your own rules to the audit. Example: the search \"computers without a location\" must give 0 results. Each rule counts in the score, the history and the e-mail report. It fixes nothing."
+
+msgid "Seules les recherches publiques que vous pouvez lire sont proposées. Aucun mot de passe, clé ou jeton ne peut être choisi. Dans une tâche automatique, la recherche porte sur toutes les entités : l'e-mail donne seulement le résultat (respecté ou non), jamais le nombre ni la liste des éléments."
+msgstr "Only public searches that you can read are offered. No password, key or token can be chosen. In an automatic action, the search covers all entities: the e-mail only gives the result (met or not), never the number or the list of items."
+
+msgid "Aucun contrôle personnalisé pour l'instant."
+msgstr "No custom check yet."
+
+msgid "Ce qui est contrôlé"
+msgstr "What is checked"
+
+msgid "Attendu"
+msgstr "Expected"
+
+#, php-format
+msgid "Modifier le contrôle %s"
+msgstr "Edit the check %s"
+
+msgid "Modifier"
+msgstr "Edit"
+
+#, php-format
+msgid "Supprimer le contrôle %s"
+msgstr "Delete the check %s"
+
+msgid "Supprimer ce contrôle personnalisé ?"
+msgstr "Delete this custom check?"
+
+msgid "Nombre maximal de contrôles personnalisés atteint : supprimez-en un pour en ajouter un autre."
+msgstr "Maximum number of custom checks reached: delete one to add another."
+
+msgid "Ajouter un contrôle"
+msgstr "Add a check"
+
+msgid "Contrôle actif"
+msgstr "Active check"
+
+msgid "Compter les résultats d'une recherche enregistrée"
+msgstr "Count the results of a saved search"
+
+msgid "Recherche enregistrée"
+msgstr "Saved search"
+
+msgid "Choisir une recherche publique"
+msgstr "Choose a public search"
+
+msgid "Il manque une recherche ? Faites-la dans GLPI, enregistrez-la, puis rendez-la publique."
+msgstr "Is a search missing? Run it in GLPI, save it, then make it public."
+
+msgid "Ouvrir les recherches enregistrées"
+msgstr "Open saved searches"
+
+msgid "Lire une valeur de configuration"
+msgstr "Read a configuration value"
+
+msgid "Valeur de configuration"
+msgstr "Configuration value"
+
+msgid "Le nombre doit être"
+msgstr "The number must be"
+
+msgid "Seuil"
+msgstr "Threshold"
+
+msgid "Gravité si la règle n'est pas respectée"
+msgstr "Severity if the rule is not met"
+
+msgid "Poids dans la note"
+msgstr "Weight in the score"
+
+msgid "Pourquoi ce contrôle ? (facultatif)"
+msgstr "Why this check? (optional)"
+
+msgid "Que faire si la règle n'est pas respectée ? (facultatif)"
+msgstr "What to do if the rule is not met? (optional)"
+
+msgid "Numéros des mesures concernées, séparés par des virgules (facultatif, indicatif). Un numéro qui n'existe pas dans le référentiel est ignoré."
+msgstr "Numbers of the measures concerned, separated by commas (optional, indicative). A number that does not exist in the framework is ignored."
+
+msgid "Mots de passe : longueur minimale"
+msgstr "Passwords: minimum length"
+
+msgid "Mots de passe : chiffre obligatoire"
+msgstr "Passwords: digit required"
+
+msgid "Mots de passe : lettre minuscule obligatoire"
+msgstr "Passwords: lowercase letter required"
+
+msgid "Mots de passe : lettre majuscule obligatoire"
+msgstr "Passwords: uppercase letter required"
+
+msgid "Mots de passe : symbole obligatoire"
+msgstr "Passwords: symbol required"
+
+msgid "Mots de passe : expiration (jours, -1 = jamais)"
+msgstr "Passwords: expiry (days, -1 = never)"
+
+msgid "Mots de passe : nombre d'anciens mots de passe refusés"
+msgstr "Passwords: number of previous passwords refused"
+
+msgid "Double authentification imposée à tous"
+msgstr "Two-factor authentication required for everyone"
+
+msgid "Durée de « Se souvenir de moi » (secondes)"
+msgstr "\"Remember me\" duration (seconds)"
+
+msgid "API REST historique activée"
+msgstr "Legacy REST API enabled"
+
+msgid "Connexion à l'API par mot de passe acceptée"
+msgstr "API login with a password accepted"
+
+msgid "API v2 activée"
+msgstr "API v2 enabled"
+
+msgid "Notifications par e-mail activées"
+msgstr "E-mail notifications enabled"
+
+msgid "Certificat du serveur d'envoi des e-mails vérifié"
+msgstr "Certificate of the outgoing mail server verified"
+
+msgid "FAQ ouverte sans connexion"
+msgstr "FAQ open without login"
+
+msgid "Création de tickets sans connexion"
+msgstr "Ticket creation without login"
+
+msgid "Suivis de tickets sans connexion"
+msgstr "Ticket followups without login"
+
+msgid "Dépôt de fichiers sans connexion"
+msgstr "File upload without login"
+
+msgid "Comptes créés automatiquement à la première connexion"
+msgstr "Accounts created automatically at first login"
+
+msgid "Niveau du journal des événements (1 à 5)"
+msgstr "Event log level (1 to 5)"
+
+msgid "Journaux écrits dans des fichiers"
+msgstr "Logs written to files"
+
+msgid "Taille maximale d'un document (Mio)"
+msgstr "Maximum document size (MiB)"
+
+msgid "Mode maintenance activé"
+msgstr "Maintenance mode enabled"
+
+msgid "Corrigez les éléments concernés, ou ajustez ce contrôle dans les réglages du plugin."
+msgstr "Fix the items concerned, or adjust this check in the plugin settings."
+
+msgid "Contrôle personnalisé supprimé"
+msgstr "Deleted custom check"
+
+#, php-format
+msgid "Attendu : %s."
+msgstr "Expected: %s."
+
+#, php-format
+msgid "Valeur actuelle : %1$d, attendu : %2$s."
+msgstr "Current value: %1$d, expected: %2$s."
+
+#, php-format
+msgid "Éléments trouvés avec vos droits : %1$d, attendu : %2$s."
+msgstr "Items found with your rights: %1$d, expected: %2$s."
+
+#, php-format
+msgid "au moins %d"
+msgstr "at least %d"
+
+#, php-format
+msgid "exactement %d"
+msgstr "exactly %d"
+
+#, php-format
+msgid "au plus %d"
+msgstr "at most %d"
+
+msgid "Votre profil ne permet pas de lire cette recherche ou ces éléments."
+msgstr "Your profile does not allow you to read this search or these items."
+
+msgid "Vous ne voyez pas toutes les entités : le résultat serait incomplet."
+msgstr "You do not see all entities: the result would be incomplete."
+
+msgid "Cette recherche dépend de la personne connectée (« moi-même » ou « mes groupes ») : elle n'a pas de sens dans une tâche automatique."
+msgstr "This search depends on the logged-in person (\"myself\" or \"my groups\"): it makes no sense in an automatic action."
+
+msgid "GLPI n'a pas pu exécuter cette recherche : un de ses critères n'existe plus ou n'est pas accessible."
+msgstr "GLPI could not run this search: one of its criteria no longer exists or is not accessible."
+
+msgid "La recherche enregistrée ou la valeur de configuration n'existe plus, ou la recherche n'est plus publique."
+msgstr "The saved search or the configuration value no longer exists, or the search is no longer public."
+
+msgid "Demandez à un administrateur qui voit toutes les entités d'ouvrir l'audit."
+msgstr "Ask an administrator who sees all entities to open the audit."
+
+msgid "Remplacez ce critère de la recherche par une personne ou un groupe précis."
+msgstr "Replace this search criterion with a specific person or group."
+
+msgid "Choisissez une autre recherche ou une autre valeur dans les réglages du plugin."
+msgstr "Choose another search or another value in the plugin settings."
+
+msgid "Ouvrir la recherche"
+msgstr "Open the search"
+
+msgid "Recherche introuvable ou non accessible"
+msgstr "Search not found or not accessible"
+
+#, php-format
+msgid "%s (1 = oui, 0 = non)"
+msgstr "%s (1 = yes, 0 = no)"
+
+msgid "au plus"
+msgstr "at most"
+
+msgid "au moins"
+msgstr "at least"
+
+msgid "exactement"
+msgstr "exactly"
+
+msgid "Exploitation"
+msgstr "Operations"
+
+msgid "Qualité des données"
+msgstr "Data quality"
+
+msgid "ISO/IEC 27001:2022, annexe A"
+msgstr "ISO/IEC 27001:2022, Annex A"
+
+msgid "Guide d'hygiène informatique de l'ANSSI"
+msgstr "ANSSI IT hygiene guide"
+
+msgid "Tenir l'inventaire du matériel et des données"
+msgstr "Keep an inventory of hardware and data"
+
+msgid "Protéger les mots de passe et les jetons"
+msgstr "Protect passwords and tokens"
+
+msgid "Donner, revoir et retirer les droits"
+msgstr "Grant, review and remove rights"
+
+msgid "Limiter les comptes à privilèges"
+msgstr "Limit privileged accounts"
+
+msgid "Vérifier solidement l'identité à la connexion"
+msgstr "Check identity firmly at login"
+
+msgid "Bloquer les programmes malveillants"
+msgstr "Block malicious programs"
+
+msgid "Corriger les failles connues"
+msgstr "Fix known flaws"
+
+msgid "Maîtriser les réglages des systèmes"
+msgstr "Control system settings"
+
+msgid "Garder les traces d'activité"
+msgstr "Keep activity records"
+
+msgid "Repérer les comportements anormaux"
+msgstr "Spot abnormal behaviour"
+
+msgid "Isoler les essais de la production"
+msgstr "Isolate tests from production"
+
+msgid "Tenir l'inventaire détaillé du matériel"
+msgstr "Keep a detailed hardware inventory"
+
+msgid "Tenir l'inventaire des logiciels"
+msgstr "Keep a software inventory"
+
+msgid "N'utiliser que des logiciels encore maintenus"
+msgstr "Only use software that is still supported"
+
+msgid "Chiffrer les échanges sensibles"
+msgstr "Encrypt sensitive exchanges"
+
+msgid "Suivre une configuration de référence sûre"
+msgstr "Follow a secure reference configuration"
+
+msgid "Neutraliser les comptes livrés par défaut"
+msgstr "Neutralise accounts supplied by default"
+
+msgid "Tenir et revoir la liste des comptes"
+msgstr "Keep and review the list of accounts"
+
+msgid "Exiger des mots de passe solides et différents"
+msgstr "Require strong and different passwords"
+
+msgid "Fermer les comptes qui ne servent plus"
+msgstr "Close accounts that are no longer used"
+
+msgid "Tenir et revoir la liste des comptes de service"
+msgstr "Keep and review the list of service accounts"
+
+msgid "Double authentification des administrateurs"
+msgstr "Two-factor authentication for administrators"
+
+msgid "Mettre à jour les applications"
+msgstr "Update applications"
+
+msgid "Garder les journaux assez longtemps"
+msgstr "Keep logs long enough"
+
+msgid "Relire les journaux"
+msgstr "Review the logs"
+
+msgid "Installer un antivirus"
+msgstr "Install an antivirus"
+
+msgid "Mettre à jour l'antivirus automatiquement"
+msgstr "Update the antivirus automatically"
+
+msgid "Tenir à jour la description du réseau"
+msgstr "Keep the network description up to date"
+
+msgid "Durcir les serveurs des applications"
+msgstr "Harden application servers"
+
+msgid "Séparer production et essais"
+msgstr "Separate production and tests"
+
+msgid "Connaître les serveurs sensibles et le schéma du réseau"
+msgstr "Know the sensitive servers and the network layout"
+
+msgid "Tenir la liste des comptes privilégiés"
+msgstr "Keep a list of privileged accounts"
+
+msgid "Fixer des règles de mots de passe et les vérifier"
+msgstr "Set password rules and check them"
+
+msgid "Changer les mots de passe livrés par défaut"
+msgstr "Change passwords supplied by default"
+
+msgid "Préférer une authentification forte"
+msgstr "Prefer strong authentication"
+
+msgid "Choisir des protocoles réseau sûrs"
+msgstr "Choose secure network protocols"
+
+msgid "Organiser les mises à jour"
+msgstr "Organise updates"
+
+msgid "Prévoir la fin de support des logiciels"
+msgstr "Plan for the end of software support"
+
+msgid "Activer et régler les journaux importants"
+msgstr "Enable and configure important logs"
+
+msgid "Référentiel"
+msgstr "Framework"
+
+msgid "Correspondances indicatives, établies par le projet : elles aident à préparer une revue et ne prouvent pas une conformité."
+msgstr "Indicative mappings, made by the project: they help prepare a review and do not prove compliance."
+
+msgid "Contrôle personnalisé enregistré."
+msgstr "Custom check saved."
+
+msgid "Contrôle personnalisé refusé : indiquez un nom, un seuil et une source que vous pouvez lire."
+msgstr "Custom check refused: enter a name, a threshold and a source that you can read."
+
+msgid "Contrôle personnalisé supprimé."
+msgstr "Custom check deleted."
+
+msgid "Ce contrôle personnalisé n'existe plus."
+msgstr "This custom check no longer exists."
+
+msgid "Mesures"
+msgstr "Measures"
+
+msgid "Mesures concernées (ISO 27001, CIS, ANSSI)"
+msgstr "Measures concerned (ISO 27001, CIS, ANSSI)"

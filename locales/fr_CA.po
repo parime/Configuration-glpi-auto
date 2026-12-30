@@ -11358,3 +11358,435 @@ msgstr "Traces de sécurité : garder au moins (mois)"
 #, php-format
 msgid "Taille de la base : %s"
 msgstr "Taille de la base : %s"
+
+msgid "Afficher les constats liés à"
+msgstr "Afficher les constats liés à"
+
+msgid "Tous les constats"
+msgstr "Tous les constats"
+
+msgid "Filtrer"
+msgstr "Filtrer"
+
+msgid "Aucun constat n'est lié à ce référentiel. Cela ne prouve pas une conformité."
+msgstr "Aucun constat n'est lié à ce référentiel. Cela ne prouve pas une conformité."
+
+msgid "Contrôles personnalisés"
+msgstr "Contrôles personnalisés"
+
+msgid "Aucun contrôle personnalisé actif. Vous pouvez surveiller vos propres règles à partir d'une recherche enregistrée de GLPI ou d'une valeur de configuration : ajoutez-les dans les réglages."
+msgstr "Aucun contrôle personnalisé actif. Vous pouvez surveiller vos propres règles à partir d'une recherche enregistrée de GLPI ou d'une valeur de configuration : ajoutez-les dans les réglages."
+
+msgid "Vos propres règles. Les nombres sont comptés avec vos droits : une autre personne peut voir un résultat différent."
+msgstr "Vos propres règles. Les nombres sont comptés avec vos droits : une autre personne peut voir un résultat différent."
+
+msgid "Aucun constat"
+msgstr "Aucun constat"
+
+msgid "Correspondance avec les référentiels"
+msgstr "Correspondance avec les référentiels"
+
+msgid "Exporter en CSV"
+msgstr "Exporter en CSV"
+
+msgid "Exporter en JSON"
+msgstr "Exporter en JSON"
+
+msgid "Ces correspondances sont indicatives : elles ne prouvent pas une conformité."
+msgstr "Ces correspondances sont indicatives : elles ne prouvent pas une conformité."
+
+msgid "Elles sont établies par le projet pour vous aider à préparer une revue. « Aucun constat » veut seulement dire que l'audit n'a rien trouvé à signaler dans GLPI. Un contrôle sans correspondance claire n'en affiche pas."
+msgstr "Elles sont établies par le projet pour vous aider à préparer une revue. « Aucun constat » veut seulement dire que l'audit n'a rien trouvé à signaler dans GLPI. Un contrôle sans correspondance claire n'en affiche pas."
+
+msgid "Seuls les numéros sont ceux des documents officiels ; les intitulés sont rédigés par le projet. Documents officiels :"
+msgstr "Seuls les numéros sont ceux des documents officiels ; les intitulés sont rédigés par le projet. Documents officiels :"
+
+msgid "Aucune mesure de ce référentiel n'est liée à un contrôle."
+msgstr "Aucune mesure de ce référentiel n'est liée à un contrôle."
+
+msgid "Mesure"
+msgstr "Mesure"
+
+msgid "Intitulé rédigé par le projet"
+msgstr "Intitulé rédigé par le projet"
+
+msgid "Constats ouverts"
+msgstr "Constats ouverts"
+
+msgid "Contrôles de l'audit"
+msgstr "Contrôles de l'audit"
+
+msgid "Ajoutez vos propres règles à l'audit. Exemple : la recherche « ordinateurs sans lieu » doit donner 0 résultat. Chaque règle compte dans la note, l'historique et le rapport par e-mail. Elle ne corrige rien."
+msgstr "Ajoutez vos propres règles à l'audit. Exemple : la recherche « ordinateurs sans lieu » doit donner 0 résultat. Chaque règle compte dans la note, l'historique et le rapport par e-mail. Elle ne corrige rien."
+
+msgid "Seules les recherches publiques que vous pouvez lire sont proposées. Aucun mot de passe, clé ou jeton ne peut être choisi. Dans une tâche automatique, la recherche porte sur toutes les entités : l'e-mail donne seulement le résultat (respecté ou non), jamais le nombre ni la liste des éléments."
+msgstr "Seules les recherches publiques que vous pouvez lire sont proposées. Aucun mot de passe, clé ou jeton ne peut être choisi. Dans une tâche automatique, la recherche porte sur toutes les entités : l'e-mail donne seulement le résultat (respecté ou non), jamais le nombre ni la liste des éléments."
+
+msgid "Aucun contrôle personnalisé pour l'instant."
+msgstr "Aucun contrôle personnalisé pour l'instant."
+
+msgid "Ce qui est contrôlé"
+msgstr "Ce qui est contrôlé"
+
+msgid "Attendu"
+msgstr "Attendu"
+
+#, php-format
+msgid "Modifier le contrôle %s"
+msgstr "Modifier le contrôle %s"
+
+msgid "Modifier"
+msgstr "Modifier"
+
+#, php-format
+msgid "Supprimer le contrôle %s"
+msgstr "Supprimer le contrôle %s"
+
+msgid "Supprimer ce contrôle personnalisé ?"
+msgstr "Supprimer ce contrôle personnalisé ?"
+
+msgid "Nombre maximal de contrôles personnalisés atteint : supprimez-en un pour en ajouter un autre."
+msgstr "Nombre maximal de contrôles personnalisés atteint : supprimez-en un pour en ajouter un autre."
+
+msgid "Ajouter un contrôle"
+msgstr "Ajouter un contrôle"
+
+msgid "Contrôle actif"
+msgstr "Contrôle actif"
+
+msgid "Compter les résultats d'une recherche enregistrée"
+msgstr "Compter les résultats d'une recherche enregistrée"
+
+msgid "Recherche enregistrée"
+msgstr "Recherche enregistrée"
+
+msgid "Choisir une recherche publique"
+msgstr "Choisir une recherche publique"
+
+msgid "Il manque une recherche ? Faites-la dans GLPI, enregistrez-la, puis rendez-la publique."
+msgstr "Il manque une recherche ? Faites-la dans GLPI, enregistrez-la, puis rendez-la publique."
+
+msgid "Ouvrir les recherches enregistrées"
+msgstr "Ouvrir les recherches enregistrées"
+
+msgid "Lire une valeur de configuration"
+msgstr "Lire une valeur de configuration"
+
+msgid "Valeur de configuration"
+msgstr "Valeur de configuration"
+
+msgid "Le nombre doit être"
+msgstr "Le nombre doit être"
+
+msgid "Seuil"
+msgstr "Seuil"
+
+msgid "Gravité si la règle n'est pas respectée"
+msgstr "Gravité si la règle n'est pas respectée"
+
+msgid "Poids dans la note"
+msgstr "Poids dans la note"
+
+msgid "Pourquoi ce contrôle ? (facultatif)"
+msgstr "Pourquoi ce contrôle ? (facultatif)"
+
+msgid "Que faire si la règle n'est pas respectée ? (facultatif)"
+msgstr "Que faire si la règle n'est pas respectée ? (facultatif)"
+
+msgid "Numéros des mesures concernées, séparés par des virgules (facultatif, indicatif). Un numéro qui n'existe pas dans le référentiel est ignoré."
+msgstr "Numéros des mesures concernées, séparés par des virgules (facultatif, indicatif). Un numéro qui n'existe pas dans le référentiel est ignoré."
+
+msgid "Mots de passe : longueur minimale"
+msgstr "Mots de passe : longueur minimale"
+
+msgid "Mots de passe : chiffre obligatoire"
+msgstr "Mots de passe : chiffre obligatoire"
+
+msgid "Mots de passe : lettre minuscule obligatoire"
+msgstr "Mots de passe : lettre minuscule obligatoire"
+
+msgid "Mots de passe : lettre majuscule obligatoire"
+msgstr "Mots de passe : lettre majuscule obligatoire"
+
+msgid "Mots de passe : symbole obligatoire"
+msgstr "Mots de passe : symbole obligatoire"
+
+msgid "Mots de passe : expiration (jours, -1 = jamais)"
+msgstr "Mots de passe : expiration (jours, -1 = jamais)"
+
+msgid "Mots de passe : nombre d'anciens mots de passe refusés"
+msgstr "Mots de passe : nombre d'anciens mots de passe refusés"
+
+msgid "Double authentification imposée à tous"
+msgstr "Double authentification imposée à tous"
+
+msgid "Durée de « Se souvenir de moi » (secondes)"
+msgstr "Durée de « Se souvenir de moi » (secondes)"
+
+msgid "API REST historique activée"
+msgstr "API REST historique activée"
+
+msgid "Connexion à l'API par mot de passe acceptée"
+msgstr "Connexion à l'API par mot de passe acceptée"
+
+msgid "API v2 activée"
+msgstr "API v2 activée"
+
+msgid "Notifications par e-mail activées"
+msgstr "Notifications par e-mail activées"
+
+msgid "Certificat du serveur d'envoi des e-mails vérifié"
+msgstr "Certificat du serveur d'envoi des e-mails vérifié"
+
+msgid "FAQ ouverte sans connexion"
+msgstr "FAQ ouverte sans connexion"
+
+msgid "Création de tickets sans connexion"
+msgstr "Création de tickets sans connexion"
+
+msgid "Suivis de tickets sans connexion"
+msgstr "Suivis de tickets sans connexion"
+
+msgid "Dépôt de fichiers sans connexion"
+msgstr "Dépôt de fichiers sans connexion"
+
+msgid "Comptes créés automatiquement à la première connexion"
+msgstr "Comptes créés automatiquement à la première connexion"
+
+msgid "Niveau du journal des événements (1 à 5)"
+msgstr "Niveau du journal des événements (1 à 5)"
+
+msgid "Journaux écrits dans des fichiers"
+msgstr "Journaux écrits dans des fichiers"
+
+msgid "Taille maximale d'un document (Mio)"
+msgstr "Taille maximale d'un document (Mio)"
+
+msgid "Mode maintenance activé"
+msgstr "Mode maintenance activé"
+
+msgid "Corrigez les éléments concernés, ou ajustez ce contrôle dans les réglages du plugin."
+msgstr "Corrigez les éléments concernés, ou ajustez ce contrôle dans les réglages du plugin."
+
+msgid "Contrôle personnalisé supprimé"
+msgstr "Contrôle personnalisé supprimé"
+
+#, php-format
+msgid "Attendu : %s."
+msgstr "Attendu : %s."
+
+#, php-format
+msgid "Valeur actuelle : %1$d, attendu : %2$s."
+msgstr "Valeur actuelle : %1$d, attendu : %2$s."
+
+#, php-format
+msgid "Éléments trouvés avec vos droits : %1$d, attendu : %2$s."
+msgstr "Éléments trouvés avec vos droits : %1$d, attendu : %2$s."
+
+#, php-format
+msgid "au moins %d"
+msgstr "au moins %d"
+
+#, php-format
+msgid "exactement %d"
+msgstr "exactement %d"
+
+#, php-format
+msgid "au plus %d"
+msgstr "au plus %d"
+
+msgid "Votre profil ne permet pas de lire cette recherche ou ces éléments."
+msgstr "Votre profil ne permet pas de lire cette recherche ou ces éléments."
+
+msgid "Vous ne voyez pas toutes les entités : le résultat serait incomplet."
+msgstr "Vous ne voyez pas toutes les entités : le résultat serait incomplet."
+
+msgid "Cette recherche dépend de la personne connectée (« moi-même » ou « mes groupes ») : elle n'a pas de sens dans une tâche automatique."
+msgstr "Cette recherche dépend de la personne connectée (« moi-même » ou « mes groupes ») : elle n'a pas de sens dans une tâche automatique."
+
+msgid "GLPI n'a pas pu exécuter cette recherche : un de ses critères n'existe plus ou n'est pas accessible."
+msgstr "GLPI n'a pas pu exécuter cette recherche : un de ses critères n'existe plus ou n'est pas accessible."
+
+msgid "La recherche enregistrée ou la valeur de configuration n'existe plus, ou la recherche n'est plus publique."
+msgstr "La recherche enregistrée ou la valeur de configuration n'existe plus, ou la recherche n'est plus publique."
+
+msgid "Demandez à un administrateur qui voit toutes les entités d'ouvrir l'audit."
+msgstr "Demandez à un administrateur qui voit toutes les entités d'ouvrir l'audit."
+
+msgid "Remplacez ce critère de la recherche par une personne ou un groupe précis."
+msgstr "Remplacez ce critère de la recherche par une personne ou un groupe précis."
+
+msgid "Choisissez une autre recherche ou une autre valeur dans les réglages du plugin."
+msgstr "Choisissez une autre recherche ou une autre valeur dans les réglages du plugin."
+
+msgid "Ouvrir la recherche"
+msgstr "Ouvrir la recherche"
+
+msgid "Recherche introuvable ou non accessible"
+msgstr "Recherche introuvable ou non accessible"
+
+#, php-format
+msgid "%s (1 = oui, 0 = non)"
+msgstr "%s (1 = oui, 0 = non)"
+
+msgid "au plus"
+msgstr "au plus"
+
+msgid "au moins"
+msgstr "au moins"
+
+msgid "exactement"
+msgstr "exactement"
+
+msgid "Exploitation"
+msgstr "Exploitation"
+
+msgid "Qualité des données"
+msgstr "Qualité des données"
+
+msgid "ISO/IEC 27001:2022, annexe A"
+msgstr "ISO/IEC 27001:2022, annexe A"
+
+msgid "Guide d'hygiène informatique de l'ANSSI"
+msgstr "Guide d'hygiène informatique de l'ANSSI"
+
+msgid "Tenir l'inventaire du matériel et des données"
+msgstr "Tenir l'inventaire du matériel et des données"
+
+msgid "Protéger les mots de passe et les jetons"
+msgstr "Protéger les mots de passe et les jetons"
+
+msgid "Donner, revoir et retirer les droits"
+msgstr "Donner, revoir et retirer les droits"
+
+msgid "Limiter les comptes à privilèges"
+msgstr "Limiter les comptes à privilèges"
+
+msgid "Vérifier solidement l'identité à la connexion"
+msgstr "Vérifier solidement l'identité à la connexion"
+
+msgid "Bloquer les programmes malveillants"
+msgstr "Bloquer les programmes malveillants"
+
+msgid "Corriger les failles connues"
+msgstr "Corriger les failles connues"
+
+msgid "Maîtriser les réglages des systèmes"
+msgstr "Maîtriser les réglages des systèmes"
+
+msgid "Garder les traces d'activité"
+msgstr "Garder les traces d'activité"
+
+msgid "Repérer les comportements anormaux"
+msgstr "Repérer les comportements anormaux"
+
+msgid "Isoler les essais de la production"
+msgstr "Isoler les essais de la production"
+
+msgid "Tenir l'inventaire détaillé du matériel"
+msgstr "Tenir l'inventaire détaillé du matériel"
+
+msgid "Tenir l'inventaire des logiciels"
+msgstr "Tenir l'inventaire des logiciels"
+
+msgid "N'utiliser que des logiciels encore maintenus"
+msgstr "N'utiliser que des logiciels encore maintenus"
+
+msgid "Chiffrer les échanges sensibles"
+msgstr "Chiffrer les échanges sensibles"
+
+msgid "Suivre une configuration de référence sûre"
+msgstr "Suivre une configuration de référence sûre"
+
+msgid "Neutraliser les comptes livrés par défaut"
+msgstr "Neutraliser les comptes livrés par défaut"
+
+msgid "Tenir et revoir la liste des comptes"
+msgstr "Tenir et revoir la liste des comptes"
+
+msgid "Exiger des mots de passe solides et différents"
+msgstr "Exiger des mots de passe solides et différents"
+
+msgid "Fermer les comptes qui ne servent plus"
+msgstr "Fermer les comptes qui ne servent plus"
+
+msgid "Tenir et revoir la liste des comptes de service"
+msgstr "Tenir et revoir la liste des comptes de service"
+
+msgid "Double authentification des administrateurs"
+msgstr "Double authentification des administrateurs"
+
+msgid "Mettre à jour les applications"
+msgstr "Mettre à jour les applications"
+
+msgid "Garder les journaux assez longtemps"
+msgstr "Garder les journaux assez longtemps"
+
+msgid "Relire les journaux"
+msgstr "Relire les journaux"
+
+msgid "Installer un antivirus"
+msgstr "Installer un antivirus"
+
+msgid "Mettre à jour l'antivirus automatiquement"
+msgstr "Mettre à jour l'antivirus automatiquement"
+
+msgid "Tenir à jour la description du réseau"
+msgstr "Tenir à jour la description du réseau"
+
+msgid "Durcir les serveurs des applications"
+msgstr "Durcir les serveurs des applications"
+
+msgid "Séparer production et essais"
+msgstr "Séparer production et essais"
+
+msgid "Connaître les serveurs sensibles et le schéma du réseau"
+msgstr "Connaître les serveurs sensibles et le schéma du réseau"
+
+msgid "Tenir la liste des comptes privilégiés"
+msgstr "Tenir la liste des comptes privilégiés"
+
+msgid "Fixer des règles de mots de passe et les vérifier"
+msgstr "Fixer des règles de mots de passe et les vérifier"
+
+msgid "Changer les mots de passe livrés par défaut"
+msgstr "Changer les mots de passe livrés par défaut"
+
+msgid "Préférer une authentification forte"
+msgstr "Préférer une authentification forte"
+
+msgid "Choisir des protocoles réseau sûrs"
+msgstr "Choisir des protocoles réseau sûrs"
+
+msgid "Organiser les mises à jour"
+msgstr "Organiser les mises à jour"
+
+msgid "Prévoir la fin de support des logiciels"
+msgstr "Prévoir la fin de support des logiciels"
+
+msgid "Activer et régler les journaux importants"
+msgstr "Activer et régler les journaux importants"
+
+msgid "Référentiel"
+msgstr "Référentiel"
+
+msgid "Correspondances indicatives, établies par le projet : elles aident à préparer une revue et ne prouvent pas une conformité."
+msgstr "Correspondances indicatives, établies par le projet : elles aident à préparer une revue et ne prouvent pas une conformité."
+
+msgid "Contrôle personnalisé enregistré."
+msgstr "Contrôle personnalisé enregistré."
+
+msgid "Contrôle personnalisé refusé : indiquez un nom, un seuil et une source que vous pouvez lire."
+msgstr "Contrôle personnalisé refusé : indiquez un nom, un seuil et une source que vous pouvez lire."
+
+msgid "Contrôle personnalisé supprimé."
+msgstr "Contrôle personnalisé supprimé."
+
+msgid "Ce contrôle personnalisé n'existe plus."
+msgstr "Ce contrôle personnalisé n'existe plus."
+
+msgid "Mesures"
+msgstr "Mesures"
+
+msgid "Mesures concernées (ISO 27001, CIS, ANSSI)"
+msgstr "Mesures concernées (ISO 27001, CIS, ANSSI)"

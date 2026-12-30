@@ -9,6 +9,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Audit : contrôles personnalisés** (#614). L'administrateur ajoute ses propres règles dans l'onglet
+  « Audit » des réglages : nombre de résultats d'une recherche enregistrée publique, ou valeur de
+  configuration prise dans une liste fermée, comparé à un seuil, avec gravité, poids et conseil. Ni SQL,
+  ni code, ni mot de passe, clé ou jeton. Le nombre affiché suit les droits de la personne connectée ;
+  l'e-mail et la ligne de commande donnent seulement le résultat, jamais le nombre. Une recherche
+  supprimée, devenue privée ou illisible donne « Non vérifiable ». Ces règles comptent dans la note,
+  l'historique et le rapport, et sont exportées dans le Blueprint sans le lien vers la recherche, à
+  choisir de nouveau sur l'autre instance.
+- **Audit : correspondance avec ISO/IEC 27001:2022, CIS Controls v8.1 et le guide d'hygiène de
+  l'ANSSI** (#615). Numéros des mesures affichés à côté des constats, filtre par référentiel, tableau
+  par mesure, export CSV et JSON, mention dans l'e-mail et la ligne de commande. Les correspondances sont
+  indicatives et ne prouvent pas une conformité ; un contrôle sans correspondance claire n'en affiche
+  pas. Le modèle d'e-mail déjà installé n'est pas modifié : ajoutez-y la balise
+  `##problem.references##` si vous voulez les mesures dans l'e-mail.
+
 ## [1.50.0] - 2026-12-30
 
 - Publiée dans le catalogue de la marketplace GLPI (`configurationglpiauto.xml`).

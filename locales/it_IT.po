@@ -11353,3 +11353,435 @@ msgstr "Tracce di sicurezza: conservare almeno (mesi)"
 #, php-format
 msgid "Taille de la base : %s"
 msgstr "Dimensione del database: %s"
+
+msgid "Afficher les constats liés à"
+msgstr "Mostra i rilievi legati a"
+
+msgid "Tous les constats"
+msgstr "Tutti i rilievi"
+
+msgid "Filtrer"
+msgstr "Filtra"
+
+msgid "Aucun constat n'est lié à ce référentiel. Cela ne prouve pas une conformité."
+msgstr "Nessun rilievo è legato a questo riferimento. Ciò non dimostra una conformità."
+
+msgid "Contrôles personnalisés"
+msgstr "Controlli personalizzati"
+
+msgid "Aucun contrôle personnalisé actif. Vous pouvez surveiller vos propres règles à partir d'une recherche enregistrée de GLPI ou d'une valeur de configuration : ajoutez-les dans les réglages."
+msgstr "Nessun controllo personalizzato attivo. È possibile sorvegliare le proprie regole a partire da una ricerca salvata di GLPI o da un valore di configurazione: aggiungerle nelle impostazioni."
+
+msgid "Vos propres règles. Les nombres sont comptés avec vos droits : une autre personne peut voir un résultat différent."
+msgstr "Le proprie regole. I numeri sono contati con i propri diritti: un'altra persona può vedere un risultato diverso."
+
+msgid "Aucun constat"
+msgstr "Nessun rilievo"
+
+msgid "Correspondance avec les référentiels"
+msgstr "Corrispondenza con i riferimenti"
+
+msgid "Exporter en CSV"
+msgstr "Esporta in CSV"
+
+msgid "Exporter en JSON"
+msgstr "Esporta in JSON"
+
+msgid "Ces correspondances sont indicatives : elles ne prouvent pas une conformité."
+msgstr "Queste corrispondenze sono indicative: non dimostrano una conformità."
+
+msgid "Elles sont établies par le projet pour vous aider à préparer une revue. « Aucun constat » veut seulement dire que l'audit n'a rien trouvé à signaler dans GLPI. Un contrôle sans correspondance claire n'en affiche pas."
+msgstr "Sono stabilite dal progetto per aiutare a preparare una revisione. «Nessun rilievo» significa solo che l'audit non ha trovato nulla da segnalare in GLPI. Un controllo senza corrispondenza chiara non ne mostra."
+
+msgid "Seuls les numéros sont ceux des documents officiels ; les intitulés sont rédigés par le projet. Documents officiels :"
+msgstr "Solo i numeri sono quelli dei documenti ufficiali; i titoli sono redatti dal progetto. Documenti ufficiali:"
+
+msgid "Aucune mesure de ce référentiel n'est liée à un contrôle."
+msgstr "Nessuna misura di questo riferimento è legata a un controllo."
+
+msgid "Mesure"
+msgstr "Misura"
+
+msgid "Intitulé rédigé par le projet"
+msgstr "Titolo redatto dal progetto"
+
+msgid "Constats ouverts"
+msgstr "Rilievi aperti"
+
+msgid "Contrôles de l'audit"
+msgstr "Controlli dell'audit"
+
+msgid "Ajoutez vos propres règles à l'audit. Exemple : la recherche « ordinateurs sans lieu » doit donner 0 résultat. Chaque règle compte dans la note, l'historique et le rapport par e-mail. Elle ne corrige rien."
+msgstr "Aggiungere le proprie regole all'audit. Esempio: la ricerca «computer senza luogo» deve dare 0 risultati. Ogni regola conta nel voto, nello storico e nel rapporto via e-mail. Non corregge nulla."
+
+msgid "Seules les recherches publiques que vous pouvez lire sont proposées. Aucun mot de passe, clé ou jeton ne peut être choisi. Dans une tâche automatique, la recherche porte sur toutes les entités : l'e-mail donne seulement le résultat (respecté ou non), jamais le nombre ni la liste des éléments."
+msgstr "Sono proposte solo le ricerche pubbliche che è possibile leggere. Nessuna password, chiave o token può essere scelta. In un'azione automatica la ricerca riguarda tutte le entità: l'e-mail indica solo il risultato (rispettato o no), mai il numero né l'elenco degli elementi."
+
+msgid "Aucun contrôle personnalisé pour l'instant."
+msgstr "Nessun controllo personalizzato per ora."
+
+msgid "Ce qui est contrôlé"
+msgstr "Che cosa viene controllato"
+
+msgid "Attendu"
+msgstr "Atteso"
+
+#, php-format
+msgid "Modifier le contrôle %s"
+msgstr "Modifica il controllo %s"
+
+msgid "Modifier"
+msgstr "Modifica"
+
+#, php-format
+msgid "Supprimer le contrôle %s"
+msgstr "Elimina il controllo %s"
+
+msgid "Supprimer ce contrôle personnalisé ?"
+msgstr "Eliminare questo controllo personalizzato?"
+
+msgid "Nombre maximal de contrôles personnalisés atteint : supprimez-en un pour en ajouter un autre."
+msgstr "Numero massimo di controlli personalizzati raggiunto: eliminarne uno per aggiungerne un altro."
+
+msgid "Ajouter un contrôle"
+msgstr "Aggiungi un controllo"
+
+msgid "Contrôle actif"
+msgstr "Controllo attivo"
+
+msgid "Compter les résultats d'une recherche enregistrée"
+msgstr "Contare i risultati di una ricerca salvata"
+
+msgid "Recherche enregistrée"
+msgstr "Ricerca salvata"
+
+msgid "Choisir une recherche publique"
+msgstr "Scegliere una ricerca pubblica"
+
+msgid "Il manque une recherche ? Faites-la dans GLPI, enregistrez-la, puis rendez-la publique."
+msgstr "Manca una ricerca? Eseguirla in GLPI, salvarla e renderla pubblica."
+
+msgid "Ouvrir les recherches enregistrées"
+msgstr "Apri le ricerche salvate"
+
+msgid "Lire une valeur de configuration"
+msgstr "Leggere un valore di configurazione"
+
+msgid "Valeur de configuration"
+msgstr "Valore di configurazione"
+
+msgid "Le nombre doit être"
+msgstr "Il numero deve essere"
+
+msgid "Seuil"
+msgstr "Soglia"
+
+msgid "Gravité si la règle n'est pas respectée"
+msgstr "Gravità se la regola non è rispettata"
+
+msgid "Poids dans la note"
+msgstr "Peso nel voto"
+
+msgid "Pourquoi ce contrôle ? (facultatif)"
+msgstr "Perché questo controllo? (facoltativo)"
+
+msgid "Que faire si la règle n'est pas respectée ? (facultatif)"
+msgstr "Che cosa fare se la regola non è rispettata? (facoltativo)"
+
+msgid "Numéros des mesures concernées, séparés par des virgules (facultatif, indicatif). Un numéro qui n'existe pas dans le référentiel est ignoré."
+msgstr "Numeri delle misure interessate, separati da virgole (facoltativo, indicativo). Un numero che non esiste nel riferimento viene ignorato."
+
+msgid "Mots de passe : longueur minimale"
+msgstr "Password: lunghezza minima"
+
+msgid "Mots de passe : chiffre obligatoire"
+msgstr "Password: cifra obbligatoria"
+
+msgid "Mots de passe : lettre minuscule obligatoire"
+msgstr "Password: lettera minuscola obbligatoria"
+
+msgid "Mots de passe : lettre majuscule obligatoire"
+msgstr "Password: lettera maiuscola obbligatoria"
+
+msgid "Mots de passe : symbole obligatoire"
+msgstr "Password: simbolo obbligatorio"
+
+msgid "Mots de passe : expiration (jours, -1 = jamais)"
+msgstr "Password: scadenza (giorni, -1 = mai)"
+
+msgid "Mots de passe : nombre d'anciens mots de passe refusés"
+msgstr "Password: numero di vecchie password rifiutate"
+
+msgid "Double authentification imposée à tous"
+msgstr "Autenticazione a due fattori imposta a tutti"
+
+msgid "Durée de « Se souvenir de moi » (secondes)"
+msgstr "Durata di «Ricordami» (secondi)"
+
+msgid "API REST historique activée"
+msgstr "API REST storica attivata"
+
+msgid "Connexion à l'API par mot de passe acceptée"
+msgstr "Accesso all'API con password accettato"
+
+msgid "API v2 activée"
+msgstr "API v2 attivata"
+
+msgid "Notifications par e-mail activées"
+msgstr "Notifiche e-mail attivate"
+
+msgid "Certificat du serveur d'envoi des e-mails vérifié"
+msgstr "Certificato del server di invio e-mail verificato"
+
+msgid "FAQ ouverte sans connexion"
+msgstr "FAQ aperta senza accesso"
+
+msgid "Création de tickets sans connexion"
+msgstr "Creazione di ticket senza accesso"
+
+msgid "Suivis de tickets sans connexion"
+msgstr "Follow-up dei ticket senza accesso"
+
+msgid "Dépôt de fichiers sans connexion"
+msgstr "Caricamento di file senza accesso"
+
+msgid "Comptes créés automatiquement à la première connexion"
+msgstr "Account creati automaticamente al primo accesso"
+
+msgid "Niveau du journal des événements (1 à 5)"
+msgstr "Livello del registro degli eventi (da 1 a 5)"
+
+msgid "Journaux écrits dans des fichiers"
+msgstr "Log scritti su file"
+
+msgid "Taille maximale d'un document (Mio)"
+msgstr "Dimensione massima di un documento (MiB)"
+
+msgid "Mode maintenance activé"
+msgstr "Modalità manutenzione attivata"
+
+msgid "Corrigez les éléments concernés, ou ajustez ce contrôle dans les réglages du plugin."
+msgstr "Correggere gli elementi interessati o adattare questo controllo nelle impostazioni del plugin."
+
+msgid "Contrôle personnalisé supprimé"
+msgstr "Controllo personalizzato eliminato"
+
+#, php-format
+msgid "Attendu : %s."
+msgstr "Atteso: %s."
+
+#, php-format
+msgid "Valeur actuelle : %1$d, attendu : %2$s."
+msgstr "Valore attuale: %1$d, atteso: %2$s."
+
+#, php-format
+msgid "Éléments trouvés avec vos droits : %1$d, attendu : %2$s."
+msgstr "Elementi trovati con i propri diritti: %1$d, atteso: %2$s."
+
+#, php-format
+msgid "au moins %d"
+msgstr "almeno %d"
+
+#, php-format
+msgid "exactement %d"
+msgstr "esattamente %d"
+
+#, php-format
+msgid "au plus %d"
+msgstr "al massimo %d"
+
+msgid "Votre profil ne permet pas de lire cette recherche ou ces éléments."
+msgstr "Il proprio profilo non consente di leggere questa ricerca o questi elementi."
+
+msgid "Vous ne voyez pas toutes les entités : le résultat serait incomplet."
+msgstr "Non si vedono tutte le entità: il risultato sarebbe incompleto."
+
+msgid "Cette recherche dépend de la personne connectée (« moi-même » ou « mes groupes ») : elle n'a pas de sens dans une tâche automatique."
+msgstr "Questa ricerca dipende dalla persona connessa («me stesso» o «i miei gruppi»): non ha senso in un'azione automatica."
+
+msgid "GLPI n'a pas pu exécuter cette recherche : un de ses critères n'existe plus ou n'est pas accessible."
+msgstr "GLPI non ha potuto eseguire questa ricerca: uno dei criteri non esiste più o non è accessibile."
+
+msgid "La recherche enregistrée ou la valeur de configuration n'existe plus, ou la recherche n'est plus publique."
+msgstr "La ricerca salvata o il valore di configurazione non esiste più, oppure la ricerca non è più pubblica."
+
+msgid "Demandez à un administrateur qui voit toutes les entités d'ouvrir l'audit."
+msgstr "Chiedere a un amministratore che vede tutte le entità di aprire l'audit."
+
+msgid "Remplacez ce critère de la recherche par une personne ou un groupe précis."
+msgstr "Sostituire questo criterio della ricerca con una persona o un gruppo preciso."
+
+msgid "Choisissez une autre recherche ou une autre valeur dans les réglages du plugin."
+msgstr "Scegliere un'altra ricerca o un altro valore nelle impostazioni del plugin."
+
+msgid "Ouvrir la recherche"
+msgstr "Apri la ricerca"
+
+msgid "Recherche introuvable ou non accessible"
+msgstr "Ricerca non trovata o non accessibile"
+
+#, php-format
+msgid "%s (1 = oui, 0 = non)"
+msgstr "%s (1 = sì, 0 = no)"
+
+msgid "au plus"
+msgstr "al massimo"
+
+msgid "au moins"
+msgstr "almeno"
+
+msgid "exactement"
+msgstr "esattamente"
+
+msgid "Exploitation"
+msgstr "Esercizio"
+
+msgid "Qualité des données"
+msgstr "Qualità dei dati"
+
+msgid "ISO/IEC 27001:2022, annexe A"
+msgstr "ISO/IEC 27001:2022, allegato A"
+
+msgid "Guide d'hygiène informatique de l'ANSSI"
+msgstr "Guida di igiene informatica dell'ANSSI"
+
+msgid "Tenir l'inventaire du matériel et des données"
+msgstr "Tenere l'inventario dell'hardware e dei dati"
+
+msgid "Protéger les mots de passe et les jetons"
+msgstr "Proteggere le password e i token"
+
+msgid "Donner, revoir et retirer les droits"
+msgstr "Concedere, rivedere e revocare i diritti"
+
+msgid "Limiter les comptes à privilèges"
+msgstr "Limitare gli account privilegiati"
+
+msgid "Vérifier solidement l'identité à la connexion"
+msgstr "Verificare solidamente l'identità all'accesso"
+
+msgid "Bloquer les programmes malveillants"
+msgstr "Bloccare i programmi dannosi"
+
+msgid "Corriger les failles connues"
+msgstr "Correggere le falle note"
+
+msgid "Maîtriser les réglages des systèmes"
+msgstr "Tenere sotto controllo le impostazioni dei sistemi"
+
+msgid "Garder les traces d'activité"
+msgstr "Conservare le tracce di attività"
+
+msgid "Repérer les comportements anormaux"
+msgstr "Individuare i comportamenti anomali"
+
+msgid "Isoler les essais de la production"
+msgstr "Isolare le prove dalla produzione"
+
+msgid "Tenir l'inventaire détaillé du matériel"
+msgstr "Tenere l'inventario dettagliato dell'hardware"
+
+msgid "Tenir l'inventaire des logiciels"
+msgstr "Tenere l'inventario dei software"
+
+msgid "N'utiliser que des logiciels encore maintenus"
+msgstr "Usare solo software ancora supportati"
+
+msgid "Chiffrer les échanges sensibles"
+msgstr "Cifrare gli scambi sensibili"
+
+msgid "Suivre une configuration de référence sûre"
+msgstr "Seguire una configurazione di riferimento sicura"
+
+msgid "Neutraliser les comptes livrés par défaut"
+msgstr "Neutralizzare gli account forniti di default"
+
+msgid "Tenir et revoir la liste des comptes"
+msgstr "Tenere e rivedere l'elenco degli account"
+
+msgid "Exiger des mots de passe solides et différents"
+msgstr "Esigere password robuste e diverse"
+
+msgid "Fermer les comptes qui ne servent plus"
+msgstr "Chiudere gli account non più usati"
+
+msgid "Tenir et revoir la liste des comptes de service"
+msgstr "Tenere e rivedere l'elenco degli account di servizio"
+
+msgid "Double authentification des administrateurs"
+msgstr "Autenticazione a due fattori degli amministratori"
+
+msgid "Mettre à jour les applications"
+msgstr "Aggiornare le applicazioni"
+
+msgid "Garder les journaux assez longtemps"
+msgstr "Conservare i log abbastanza a lungo"
+
+msgid "Relire les journaux"
+msgstr "Rileggere i log"
+
+msgid "Installer un antivirus"
+msgstr "Installare un antivirus"
+
+msgid "Mettre à jour l'antivirus automatiquement"
+msgstr "Aggiornare automaticamente l'antivirus"
+
+msgid "Tenir à jour la description du réseau"
+msgstr "Tenere aggiornata la descrizione della rete"
+
+msgid "Durcir les serveurs des applications"
+msgstr "Rafforzare i server delle applicazioni"
+
+msgid "Séparer production et essais"
+msgstr "Separare produzione e prove"
+
+msgid "Connaître les serveurs sensibles et le schéma du réseau"
+msgstr "Conoscere i server sensibili e lo schema della rete"
+
+msgid "Tenir la liste des comptes privilégiés"
+msgstr "Tenere l'elenco degli account privilegiati"
+
+msgid "Fixer des règles de mots de passe et les vérifier"
+msgstr "Fissare regole per le password e verificarle"
+
+msgid "Changer les mots de passe livrés par défaut"
+msgstr "Cambiare le password fornite di default"
+
+msgid "Préférer une authentification forte"
+msgstr "Preferire un'autenticazione forte"
+
+msgid "Choisir des protocoles réseau sûrs"
+msgstr "Scegliere protocolli di rete sicuri"
+
+msgid "Organiser les mises à jour"
+msgstr "Organizzare gli aggiornamenti"
+
+msgid "Prévoir la fin de support des logiciels"
+msgstr "Prevedere la fine del supporto dei software"
+
+msgid "Activer et régler les journaux importants"
+msgstr "Attivare e regolare i log importanti"
+
+msgid "Référentiel"
+msgstr "Riferimento"
+
+msgid "Correspondances indicatives, établies par le projet : elles aident à préparer une revue et ne prouvent pas une conformité."
+msgstr "Corrispondenze indicative, stabilite dal progetto: aiutano a preparare una revisione e non dimostrano una conformità."
+
+msgid "Contrôle personnalisé enregistré."
+msgstr "Controllo personalizzato salvato."
+
+msgid "Contrôle personnalisé refusé : indiquez un nom, un seuil et une source que vous pouvez lire."
+msgstr "Controllo personalizzato rifiutato: indicare un nome, una soglia e una fonte che è possibile leggere."
+
+msgid "Contrôle personnalisé supprimé."
+msgstr "Controllo personalizzato eliminato."
+
+msgid "Ce contrôle personnalisé n'existe plus."
+msgstr "Questo controllo personalizzato non esiste più."
+
+msgid "Mesures"
+msgstr "Misure"
+
+msgid "Mesures concernées (ISO 27001, CIS, ANSSI)"
+msgstr "Misure interessate (ISO 27001, CIS, ANSSI)"

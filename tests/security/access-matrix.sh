@@ -96,6 +96,10 @@ expect "front/fueltype.php"                     $OPEN "$(code "$P/fueltype.php")
 expect "front/fueltype.form.php"                $OPEN "$(code "$P/fueltype.form.php?id=$(id fueltype)")"
 expect "front/audit.php (consultation)"         $AUDIT "$(code "$P/audit.php")"
 expect "front/audit.php (correction)"           $AUDIT_FIX "$(code -d "fix=notifications_disabled&_glpi_csrf_token=$(csrf)" "$P/audit.php")"
+# Issues #614 et #615 : exports de la correspondance et controles personnalises, memes droits.
+expect "front/audit.php (export CSV)"           $AUDIT "$(code "$P/audit.php?export=csv&framework=cis")"
+expect "front/audit.php (export JSON)"          $AUDIT "$(code "$P/audit.php?export=json")"
+expect "front/config.php (controle perso)"     $AUDIT_FIX "$(code -d "delete_custom_check=absent&_glpi_csrf_token=$(csrf)" "$P/config.php")"
 # Issue #580 : journal de l analyse antivirus, memes droits que l audit.
 expect "front/antivirus.php"                    $AUDIT "$(code "$P/antivirus.php")"
 # Issue #495 : page de configuration du plugin (reglages de l audit deplaces), memes droits que

@@ -260,6 +260,7 @@ final class Installer
                 `audit_retention_min_other` int NOT NULL DEFAULT 1,
                 `audit_retention_max` int NOT NULL DEFAULT 60,
                 `audit_database_exceptions` text,
+                `audit_custom_checks` mediumtext,
                 `instance_environment` varchar(255) NOT NULL DEFAULT 'production',
                 `instance_environment_label` varchar(255) NOT NULL DEFAULT '',
                 `instance_banner_text` text,
@@ -495,6 +496,8 @@ final class Installer
             $migration->addField(self::CONFIGS_TABLE, 'audit_retention_min_other', 'integer', ['value' => 1]);
             $migration->addField(self::CONFIGS_TABLE, 'audit_retention_max', 'integer', ['value' => 60]);
             $migration->addField(self::CONFIGS_TABLE, 'audit_database_exceptions', 'text');
+            // #614 : contrôles personnalisés de l'audit (JSON).
+            $migration->addField(self::CONFIGS_TABLE, 'audit_custom_checks', 'mediumtext');
             // #581 : environnement de l'instance ; production par défaut, donc aucun bandeau sur
             // une instance mise à jour tant que l'administrateur ne choisit pas un autre environnement.
             $migration->addField(self::CONFIGS_TABLE, 'instance_environment', 'string', ['value' => 'production']);
@@ -1125,6 +1128,7 @@ final class Installer
                 'summary' => 'Contrôles exécutés : ##audit.total## - OK : ##audit.ok## - en alerte : ##audit.warning## - en échec : ##audit.critical##',
                 'todo'    => 'Points à traiter',
                 'reco'    => 'Recommandation',
+                'refs'    => 'Mesures concernées (indicatif)',
                 'link'    => 'Ouvrir l\'audit dans GLPI',
                 'sep'     => ' : ',
             ],
@@ -1134,6 +1138,7 @@ final class Installer
                 'summary' => 'Checks run: ##audit.total## - OK: ##audit.ok## - warning: ##audit.warning## - failing: ##audit.critical##',
                 'todo'    => 'Items to address',
                 'reco'    => 'Recommendation',
+                'refs'    => 'Related controls (indicative)',
                 'link'    => 'Open the audit in GLPI',
                 'sep'     => ': ',
             ],
@@ -1145,7 +1150,7 @@ final class Installer
                 'subject'                  => $t['subject'],
                 'content_text'             => $t['intro'] . "\n\n" . $t['summary'] . "\n##audit.evolution##\n\n"
                     . $t['todo'] . rtrim($t['sep']) . "\n##FOREACHproblems##- [##problem.severity##] ##problem.title## (##problem.domain##)\n"
-                    . "  " . $t['reco'] . $t['sep'] . "##problem.recommendation##\n##ENDFOREACHproblems##\n"
+                    . "  " . $t['reco'] . $t['sep'] . "##problem.recommendation##\n##IFproblem.references##  " . $t['refs'] . $t['sep'] . "##problem.references##\n##ENDIFproblem.references####ENDFOREACHproblems##\n"
                     . $t['link'] . $t['sep'] . "##audit.url##",
                 'content_html'             => PluginTemplate::render('notifications/audit_report.html.twig', ['t' => $t]),
             ]);

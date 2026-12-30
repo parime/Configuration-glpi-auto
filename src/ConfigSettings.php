@@ -23,6 +23,7 @@ use GlpiPlugin\Configurationglpiauto\Audit\Api\ApiAccess;
 use GlpiPlugin\Configurationglpiauto\Audit\Api\ApiAccessRules;
 use GlpiPlugin\Configurationglpiauto\Audit\AuditReportCron;
 use GlpiPlugin\Configurationglpiauto\Audit\Checks\EndOfLifeCheck;
+use GlpiPlugin\Configurationglpiauto\Audit\Custom\CustomChecks;
 use GlpiPlugin\Configurationglpiauto\Audit\Database\DatabaseReport;
 use GlpiPlugin\Configurationglpiauto\Audit\EndOfLife\EndOfLifeCache;
 use GlpiPlugin\Configurationglpiauto\Audit\EndOfLife\EndOfLifeMapping;
@@ -106,7 +107,7 @@ final class ConfigSettings
     {
         return isset($post['save_park']) || isset($post['save_report'])
             || isset($post['save_eol']) || isset($post['suggest_eol']) || isset($post['import_eol'])
-            || isset($post['save_drift']) || isset($post['save_exposure']) || isset($post['save_api_access']) || isset($post['save_health']) || isset($post['save_database']) || isset($post['save_version_check'])
+            || isset($post['save_drift']) || isset($post['save_exposure']) || isset($post['save_api_access']) || isset($post['save_health']) || isset($post['save_database']) || isset($post['save_custom_check']) || isset($post['delete_custom_check']) || isset($post['save_version_check'])
             || isset($post['save_loginguard']) || isset($post['loginguard_unblock'])
             || isset($post['loginguard_unblock_all']) || isset($post['loginguard_purge'])
             || isset($post['save_environment'])
@@ -234,6 +235,30 @@ final class ConfigSettings
             }
             $config->update($input);
             Session::addMessageAfterRedirect(__('Contrôle de la base de données enregistré.', 'configurationglpiauto'));
+
+            return self::TAB_AUDIT;
+        }
+
+        // Issue #614 : contrôles personnalisés de l'audit.
+        if (isset($post['save_custom_check'])) {
+            $done = CustomChecks::save($post);
+            Session::addMessageAfterRedirect(
+                $done
+                    ? __('Contrôle personnalisé enregistré.', 'configurationglpiauto')
+                    : __('Contrôle personnalisé refusé : indiquez un nom, un seuil et une source que vous pouvez lire.', 'configurationglpiauto'),
+                false,
+                $done ? INFO : ERROR
+            );
+
+            return self::TAB_AUDIT;
+        }
+        if (isset($post['delete_custom_check'])) {
+            $done = CustomChecks::delete((string) $post['delete_custom_check']);
+            Session::addMessageAfterRedirect(
+                $done ? __('Contrôle personnalisé supprimé.', 'configurationglpiauto') : __('Ce contrôle personnalisé n\'existe plus.', 'configurationglpiauto'),
+                false,
+                $done ? INFO : WARNING
+            );
 
             return self::TAB_AUDIT;
         }
@@ -552,6 +577,10 @@ final class ConfigSettings
             'api_access' => ['days' => ApiAccess::days(), 'max' => ApiAccessRules::MAX_DAYS],
             // Issues #607 et #613 : base de données et conservation des journaux.
             'database' => DatabaseReport::settingsView(),
+            // Issue #614 : contrôles personnalisés (onglet Audit seulement).
+            'custom_checks' => $tab === self::TAB_AUDIT
+                ? CustomChecks::settingsView(is_string($_GET['custom_check'] ?? null) ? $_GET['custom_check'] : '')
+                : null,
             // Issue #605 : santé des actions automatiques et des notifications (onglet Audit seulement).
             'health'   => $tab === self::TAB_AUDIT ? [
                 'late_factor' => CronHealth::lateFactor(),

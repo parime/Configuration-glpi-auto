@@ -17,6 +17,8 @@
 
 namespace GlpiPlugin\Configurationglpiauto\Audit;
 
+use GlpiPlugin\Configurationglpiauto\Audit\Custom\CustomCheckRules;
+use GlpiPlugin\Configurationglpiauto\Audit\Custom\CustomChecks;
 use GlpiPlugin\Configurationglpiauto\Audit\Health\QueueHealth;
 use GlpiPlugin\Configurationglpiauto\Config;
 use GlpiPlugin\Configurationglpiauto\InstanceEnvironment;
@@ -62,6 +64,11 @@ final class AuditControlCatalog
 
     public static function weight(string $key): int
     {
+        // Issue #614 : poids choisi par l'administrateur pour un contrôle personnalisé.
+        if (CustomCheckRules::isKey($key)) {
+            return CustomChecks::weight($key);
+        }
+
         return self::WEIGHTS[$key] ?? self::WEIGHT_DATA;
     }
 
@@ -81,6 +88,9 @@ final class AuditControlCatalog
 
     public static function label(string $key): string
     {
+        if (CustomCheckRules::isKey($key)) {
+            return CustomChecks::label($key);
+        }
         $labels = [
             'notifications_disabled'           => __('Notifications activées', 'configurationglpiauto'),
             'entities_without_address'         => __('Adresse des entités', 'configurationglpiauto'),
@@ -181,8 +191,7 @@ final class AuditControlCatalog
     {
         $keys    = [];
         $domains = [];
-        foreach (AuditService::getRegisteredChecks() as $checkClass) {
-            $check = new $checkClass();
+        foreach (AuditService::checks() as $check) {
             $keys[] = $check->getKey();
             $domains[$check->getKey()] = $check->getDomain();
         }

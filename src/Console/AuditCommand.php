@@ -18,6 +18,7 @@
 namespace GlpiPlugin\Configurationglpiauto\Console;
 
 use GlpiPlugin\Configurationglpiauto\Audit\AuditService;
+use GlpiPlugin\Configurationglpiauto\Audit\Framework\AuditReferences;
 use InvalidArgumentException;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Helper\Table;
@@ -76,9 +77,9 @@ final class AuditCommand extends AbstractCgaCommand
             return $exitCode;
         }
         $table = new Table($output);
-        $table->setHeaders([__('Gravité', 'configurationglpiauto'), __('Domaine', 'configurationglpiauto'), __('Constat', 'configurationglpiauto'), __('Vérification', 'configurationglpiauto')]);
+        $table->setHeaders([__('Gravité', 'configurationglpiauto'), __('Domaine', 'configurationglpiauto'), __('Constat', 'configurationglpiauto'), __('Vérification', 'configurationglpiauto'), __('Mesures', 'configurationglpiauto')]);
         foreach (CliReport::findings($findings) as $row) {
-            $table->addRow([$row['severity'], $row['domain'], $row['title'], $row['check']]);
+            $table->addRow([$row['severity'], $row['domain'], $row['title'], $row['check'], implode(', ', AuditReferences::shorts($row['references']))]);
         }
         $table->render();
         $counts = CliReport::countBySeverity($findings);
