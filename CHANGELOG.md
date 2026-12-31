@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.60.0] - 2026-12-31
+
 ### Added
 
 - **Base de connaissances : carte des articles et parcours guidés** (#349). La carte montre les articles en
