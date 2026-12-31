@@ -1,0 +1,41 @@
+{#
+ # -------------------------------------------------------------------------
+ # Configuration GLPI Auto plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/Configuration-glpi-auto
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #473 : confirmation avant de publier un espace de service #}
+<div class="container-fluid">
+   {% include '@configurationglpiauto/spaces/_heading.html.twig' %}
+   {% if outdated %}
+      <div class="alert alert-warning" role="alert"><i class="ti ti-refresh-alert me-1" aria-hidden="true"></i>{{ __('Rien n\'a été créé : le brouillon ou des données de GLPI ont changé depuis l\'aperçu. Vérifiez cette liste, puis confirmez.', 'configurationglpiauto') }}</div>
+   {% endif %}
+   <form method="post" action="{{ action }}" class="card">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="id" value="{{ space.id }}">
+      <input type="hidden" name="fingerprint" value="{{ fingerprint }}">
+      <div class="card-header"><h3 class="card-title"><i class="ti ti-list-check me-1" aria-hidden="true"></i>{{ __('Ce que la publication va faire', 'configurationglpiauto') }}</h3></div>
+      <div class="card-body">
+         <p>{{ __('%1$d à créer, %2$d laissé(s) tel(s) quel(s), %3$d impossible(s) à créer.', 'configurationglpiauto')|format(counts.create, counts.left, counts.refused) }}</p>
+         {% if counts.create %}
+            <p class="mb-0">{{ __('Les formulaires et les articles seront visibles tout de suite par les utilisateurs de l\'entité. Aucun objet existant n\'est modifié.', 'configurationglpiauto') }}</p>
+         {% endif %}
+      </div>
+      {% include '@configurationglpiauto/spaces/_steps.html.twig' with {done: false} %}
+      <div class="card-footer d-flex flex-wrap gap-2">
+         {% if counts.create %}
+            <button type="submit" name="publish" value="1" class="btn btn-success"><i class="ti ti-check me-1" aria-hidden="true"></i>{{ __('Confirmer et publier', 'configurationglpiauto') }}</button>
+         {% endif %}
+         <a class="btn btn-outline-secondary" href="{{ action }}?id={{ space.id }}">{{ __('Revenir au brouillon', 'configurationglpiauto') }}</a>
+      </div>
+   </form>
+</div>

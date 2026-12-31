@@ -17,6 +17,7 @@
 
 namespace GlpiPlugin\Configurationglpiauto;
 
+use CommonDBTM;
 use Entity_KnowbaseItem;
 use Glpi\DBAL\QuerySubQuery;
 use KnowbaseItem;
@@ -148,5 +149,46 @@ class KnowbaseCategoryBuilder
         }
 
         return $itemId;
+    }
+
+    /**
+     * Issue #473 : rubrique de premier niveau dans cette version de GLPI, catégorie (GLPI 11) ou
+     * article conteneur (GLPI 12).
+     */
+    public static function emptyRubric(): CommonDBTM
+    {
+        return Compat\GlpiVersion::isAtLeast12() ? new KnowbaseItem() : new KnowbaseItemCategory();
+    }
+
+    /** Rubrique de premier niveau de ce nom, visible depuis l'entité. */
+    public static function findRubric(string $name, int $entitiesId): ?CommonDBTM
+    {
+        $item = self::emptyRubric();
+        $criteria = ['name' => $name, getEntitiesRestrictCriteria($item::getTable(), '', $entitiesId, true)];
+        if ($item instanceof KnowbaseItem) {
+            // Un vrai article du même nom n'est pas une rubrique.
+            $criteria['answer'] = '';
+            $criteria['id'] = new QuerySubQuery([
+                'SELECT' => 'knowbaseitems_id',
+                'FROM'   => KnowbaseItem_KnowbaseItem::getTable(),
+                'WHERE'  => ['knowbaseitems_id_parent' => KnowbaseItem::getRootId()],
+            ]);
+        } else {
+            $criteria['knowbaseitemcategories_id'] = 0;
+        }
+
+        return Lookup::loadFirst($item, $criteria) ? $item : null;
+    }
+
+    /** @return array<string, mixed> champs propres à la rubrique, hors nom et entité */
+    public static function rubricFields(): array
+    {
+        return Compat\GlpiVersion::isAtLeast12() ? ['answer' => '', 'is_faq' => 0] : ['knowbaseitemcategories_id' => 0];
+    }
+
+    /** @return array<string, list<int>> champ qui range un article dans la rubrique, à sa création */
+    public static function articleLink(int $rubricId): array
+    {
+        return [Compat\GlpiVersion::isAtLeast12() ? '_parents' : '_categories' => [$rubricId]];
     }
 }

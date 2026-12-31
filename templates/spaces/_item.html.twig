@@ -1,0 +1,76 @@
+{#
+ # -------------------------------------------------------------------------
+ # Configuration GLPI Auto plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/Configuration-glpi-auto
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Un élément du brouillon : case « retenu », textes modifiables et ce que ferait la publication. #}
+{% set id = 'cga-space-' ~ item.key|replace({':': '-'}) %}
+<div class="list-group-item">
+   <div class="d-flex flex-wrap align-items-center gap-2">
+      <div class="form-check mb-0">
+         <input type="checkbox" class="form-check-input" id="{{ id }}" name="{{ item.input }}[include]" value="1"{{ item.include ? ' checked' }}{{ item.locked ? ' disabled' }}>
+         <label class="form-check-label fw-bold" for="{{ id }}"><i class="{{ kind[1] }} me-1" aria-hidden="true"></i>{{ kind[0] }}</label>
+      </div>
+      <div class="ms-auto text-end">
+         {% if item.step %}
+            {% include '@configurationglpiauto/spaces/_status.html.twig' with {step: item.step} only %}
+         {% else %}
+            <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ __('non retenu', 'configurationglpiauto') }}</span>
+         {% endif %}
+      </div>
+   </div>
+   {% if item.name is defined %}
+      <label class="form-label mt-2 mb-1" for="{{ id }}-name">{{ __('Nom', 'configurationglpiauto') }}</label>
+      <input type="text" class="form-control" id="{{ id }}-name" name="{{ item.input }}[name]" value="{{ item.name }}" maxlength="255"{{ item.locked ? ' disabled' }}>
+      {% if item.step.parent_name|default %}<div class="form-text">{{ __('Dans : %s', 'configurationglpiauto')|format(item.step.parent_name) }}</div>{% endif %}
+   {% endif %}
+   {% if item.description is defined %}
+      <label class="form-label mt-2 mb-1" for="{{ id }}-description">{{ __('Présentation dans le catalogue', 'configurationglpiauto') }}</label>
+      <input type="text" class="form-control" id="{{ id }}-description" name="{{ item.input }}[description]" value="{{ item.description }}" maxlength="255"{{ item.locked ? ' disabled' }}>
+      <details class="mt-2">
+         <summary>{{ __('Voir les %d questions du formulaire', 'configurationglpiauto')|format(item.questions|length) }}</summary>
+         <ul class="mb-0 mt-1">
+            {% for question in item.questions %}
+               <li>
+                  {{ question.label }}{% if question.mandatory %} <span class="text-danger" title="{{ __('Obligatoire', 'configurationglpiauto') }}">*</span>{% endif %}
+                  {% if question.options is defined %}<span class="text-muted">({{ question.options|join(', ') }})</span>{% endif %}
+                  {% if question.visible_if is defined %}<span class="badge bg-blue-subtle text-blue-emphasis">{{ __('selon la réponse précédente', 'configurationglpiauto') }}</span>{% endif %}
+                  {% if question.help is defined %}<div class="small text-muted">{{ question.help }}</div>{% endif %}
+               </li>
+            {% endfor %}
+         </ul>
+      </details>
+   {% endif %}
+   {% if item.text is defined %}
+      <label class="form-label mt-2 mb-1" for="{{ id }}-text">{{ __('Texte', 'configurationglpiauto') }}</label>
+      <textarea class="form-control" id="{{ id }}-text" name="{{ item.input }}[text]" rows="8"{{ item.locked ? ' disabled' }}>{{ item.text }}</textarea>
+      <div class="form-text">{{ __('Une ligne vide sépare deux paragraphes. Une ligne qui commence par « - » devient un point de liste.', 'configurationglpiauto') }}</div>
+   {% endif %}
+   {% if item.address is defined %}
+      <p class="mb-2 mt-2">{{ __('Facultatif : les courriels envoyés à cette adresse deviendront des tickets de l\'espace. Le collecteur est créé désactivé, sans compte ni mot de passe.', 'configurationglpiauto') }}</p>
+      <div class="row g-2">
+         <div class="col-md-6">
+            <label class="form-label mb-1" for="{{ id }}-address">{{ __('Adresse de la boîte', 'configurationglpiauto') }}</label>
+            <input type="email" class="form-control" id="{{ id }}-address" name="{{ item.input }}[address]" value="{{ item.address }}" maxlength="255" placeholder="rh@exemple.fr"{{ item.locked ? ' disabled' }}>
+         </div>
+         <div class="col-md-6">
+            <label class="form-label mb-1" for="{{ id }}-server">{{ __('Serveur de messagerie', 'configurationglpiauto') }}</label>
+            <input type="text" class="form-control" id="{{ id }}-server" name="{{ item.input }}[server]" value="{{ item.server }}" maxlength="255" placeholder="imap.exemple.fr"{{ item.locked ? ' disabled' }}>
+         </div>
+      </div>
+      {% for rule in item.rules %}
+         <div class="mt-2"><i class="ti ti-route me-1" aria-hidden="true"></i>{{ rule.name }} {% include '@configurationglpiauto/spaces/_status.html.twig' with {step: rule} only %}</div>
+      {% endfor %}
+      <p class="small text-muted mb-0 mt-2">{{ __('Après la publication, ouvrez le collecteur dans GLPI : vérifiez la connexion (IMAP, SSL, port 993 par défaut), indiquez le compte et le mot de passe, testez, puis activez-le.', 'configurationglpiauto') }}</p>
+   {% endif %}
+</div>

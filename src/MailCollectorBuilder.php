@@ -345,16 +345,22 @@ final class MailCollectorBuilder
             return 0;
         }
 
-        $rulesId = $this->ensureRule(
-            $uuid,
+        return $this->createEntityRule($collectorId, $mailbox['address'], $entityId) > 0 ? 1 : 0;
+    }
+
+    /**
+     * @return int identifiant de la règle qui range les tickets de la boîte dans l'entité, 0 en cas d'échec
+     */
+    public function createEntityRule(int $collectorId, string $address, int $entityId): int
+    {
+        return $this->ensureRule(
+            self::UUID_PREFIX . 'entity-' . $collectorId,
             RuleMailCollector::class,
-            sprintf('Collecteur %s : entité', $mailbox['address']),
+            sprintf('Collecteur %s : entité', $address),
             Rule::AND_MATCHING,
             [['mailcollector', Rule::PATTERN_IS, (string) $collectorId]],
             [['assign', 'entities_id', (string) $entityId]]
         );
-
-        return $rulesId > 0 ? 1 : 0;
     }
 
     /**
@@ -364,31 +370,42 @@ final class MailCollectorBuilder
      */
     public function ensureTicketRule(int $collectorId, array $mailbox): int
     {
-        $uuid = self::UUID_PREFIX . 'ticket-' . $collectorId;
-        $actions = [];
-        if ($mailbox['category'] !== '' && ($categoryId = $this->resolveCategory($mailbox['category'])) !== null) {
-            $actions[] = ['assign', 'itilcategories_id', (string) $categoryId];
-        }
-        if ($mailbox['group'] !== '' && ($groupId = $this->resolveGroup($mailbox['group'])) !== null) {
-            $actions[] = ['assign', '_groups_id_assign', (string) $groupId];
-        }
-        if ($actions === []) {
-            $this->deleteRule($uuid);
+        $categoryId = $mailbox['category'] !== '' ? (int) $this->resolveCategory($mailbox['category']) : 0;
+        $groupId = $mailbox['group'] !== '' ? (int) $this->resolveGroup($mailbox['group']) : 0;
+        if ($categoryId === 0 && $groupId === 0) {
+            $this->deleteRule(self::UUID_PREFIX . 'ticket-' . $collectorId);
 
             return 0;
         }
 
-        $rulesId = $this->ensureRule(
-            $uuid,
+        return $this->createTicketRule($collectorId, $mailbox['address'], $categoryId, $groupId) > 0 ? 1 : 0;
+    }
+
+    /**
+     * @param int $categoryId 0 : aucune catégorie
+     * @param int $groupId 0 : aucun groupe
+     * @param array<string, mixed> $extra entité de la règle si ce n'est pas la racine
+     * @return int identifiant de la règle, 0 en cas d'échec
+     */
+    public function createTicketRule(int $collectorId, string $address, int $categoryId, int $groupId, array $extra = []): int
+    {
+        $actions = [];
+        if ($categoryId > 0) {
+            $actions[] = ['assign', 'itilcategories_id', (string) $categoryId];
+        }
+        if ($groupId > 0) {
+            $actions[] = ['assign', '_groups_id_assign', (string) $groupId];
+        }
+
+        return $this->ensureRule(
+            self::UUID_PREFIX . 'ticket-' . $collectorId,
             RuleTicket::class,
-            sprintf('Collecteur %s : catégorie et groupe', $mailbox['address']),
+            sprintf('Collecteur %s : catégorie et groupe', $address),
             Rule::AND_MATCHING,
             [['_mailgate', Rule::PATTERN_IS, (string) $collectorId]],
             $actions,
-            ['condition' => RuleTicket::ONADD]
+            $extra + ['condition' => RuleTicket::ONADD]
         );
-
-        return $rulesId > 0 ? 1 : 0;
     }
 
     /**
@@ -498,7 +515,7 @@ final class MailCollectorBuilder
             $rule->update(['id' => $rulesId, 'match' => $match]);
             $isNew = false;
         } else {
-            $rulesId = (int) $rule->add([
+            $rulesId = (int) $rule->add($extra + [
                 'name' => $name,
                 'uuid' => $uuid,
                 'sub_type' => $subType,
@@ -507,7 +524,7 @@ final class MailCollectorBuilder
                 'entities_id' => 0,
                 'is_recursive' => 1,
                 'description' => __('Règle créée par l\'assistant Configuration GLPI Auto (réception des tickets par e-mail).', 'configurationglpiauto'),
-            ] + $extra);
+            ]);
             if ($rulesId <= 0) {
                 return 0;
             }

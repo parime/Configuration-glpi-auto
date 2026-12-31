@@ -132,6 +132,9 @@ All other screenshots (all 20 steps in detail) are in the [tutorial](docs/TUTORI
 - Configuration exported as a JSON Blueprint and applied again on another instance, from the
   "Profiles and Blueprints" page or from the command line (`bin/console`), Blueprint drift
   reported, history of applied configurations with restore
+- Department spaces (HR, facilities, legal) prepared as a draft then published in the chosen entity: group,
+  categories, forms, FAQ articles and a disabled mail receiver, preview and confirmation, no duplicates,
+  texts in English or French
 - Address plan pasted from a spreadsheet or imported as CSV: VLANs and IP networks created,
   consistency checks
 - Reference data imported from a CSV table (entities, locations, groups, ticket and knowledge base
@@ -238,7 +241,7 @@ Plugins > Configuration GLPI Auto** ("General" tab) sums it up: content, locatio
 integrity check, commands.
 
 **What is saved**: every table of the plugin (structure and rows: wizard settings, Blueprints,
-history and checkpoints, CSV import profiles, mapping of imported tickets (Jira, iTop, Zendesk, Freshdesk, Znuny, CSV), audit history,
+department spaces, history and checkpoints, CSV import profiles, mapping of imported tickets (Jira, iTop, Zendesk, Freshdesk, Znuny, CSV), audit history,
 login attempts and blocks, antivirus log...), its settings stored in the GLPI configuration
 (antivirus, "My day", arrivals and departures, security categories, notification colour) and its rights in
 each profile. The objects the wizard creates in GLPI (entities, locations, categories, SLAs,

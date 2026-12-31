@@ -11,6 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Espaces par service : RH, services généraux, juridique** (#473). Dans l'onglet « Profils et
+  Blueprints », choisissez un service, une entité et une langue : la page montre le groupe, les
+  catégories, les formulaires, les articles de FAQ et le collecteur proposés. Le brouillon s'enregistre et
+  se modifie sans rien créer dans GLPI ; la publication demande une confirmation, puis dit ce qui a été
+  créé, laissé tel quel ou refusé. Publier de nouveau ne crée pas de doublon et ne modifie aucun objet
+  existant. Le collecteur est créé désactivé, sans compte ni mot de passe.
 - **Import direct depuis Zendesk, Freshdesk et Znuny** (#575). Tickets, conversations, notes internes et
   dates sont lus par l'API de l'outil, en lecture seule, avec un accès jamais enregistré. La lecture avance
   par étapes, respecte les limites de débit et reprend après une coupure. L'aperçu à blanc propose les
