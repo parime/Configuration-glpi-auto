@@ -75,20 +75,6 @@ msgstr "Configuration express"
 
 #: templates/wizard.html.twig
 msgid ""
-"applique tout de suite les réglages recommandés ci-dessus pour le profil "
-"sélectionné, sans repasser par chacune des 18 étapes. Idéal pour une "
-"installation simple/mono-site ; pour une structure multi-site ou MSP, "
-"l'arborescence réelle (étape 2) reste à construire ensuite, sans quoi tout "
-"s'applique à l'entité racine seule."
-msgstr ""
-"applique tout de suite les réglages recommandés ci-dessus pour le profil "
-"sélectionné, sans repasser par chacune des 18 étapes. Idéal pour une "
-"installation simple/mono-site ; pour une structure multi-site ou MSP, "
-"l'arborescence réelle (étape 2) reste à construire ensuite, sans quoi tout "
-"s'applique à l'entité racine seule."
-
-#: templates/wizard.html.twig
-msgid ""
 "Ceci va créer/modifier de vraies entités dans GLPI selon les réglages "
 "recommandés du profil sélectionné, sans passer en revue chaque étape. "
 "Continuer ?"
@@ -1054,9 +1040,7 @@ msgid ""
 msgstr ""
 "Ré-exécuter l'audit de configuration une fois par semaine (Configuration > "
 "Audit) et signaler les nouveaux constats critiques à la prochaine visite "
-"d'un administrateurRé-exécuter l'audit de configuration une fois par semaine "
-"(Configuration > Audit) et signaler les nouveaux constats critiques à la "
-"prochaine visite d'un administrateur"
+"d'un administrateur"
 
 #: templates/wizard.html.twig
 msgid "Activer l'inventaire natif de GLPI (agents FusionInventory/GLPI Agent)"
@@ -1377,16 +1361,6 @@ msgstr "Gabarits d'évènements externes"
 #: templates/wizard.html.twig src/Blueprint/FieldGroupLabel.php:48
 msgid "Projets"
 msgstr "Projets"
-
-#: templates/wizard.html.twig
-msgid ""
-"Optionnel : des intitulés pour le module Projets, aucun n'existe par défaut "
-"dans GLPI (hors les 3 statuts natifs, déjà suffisants : non modifiés dans "
-"l'export de production audité)."
-msgstr ""
-"Optionnel : des intitulés pour le module Projets, aucun n'existe par défaut "
-"dans GLPI (hors les 3 statuts natifs, déjà suffisants : non modifiés dans "
-"l'export de production audité)."
 
 #: templates/wizard.html.twig
 msgid "Créer les types de projet et de tâche de projet"
@@ -2029,14 +2003,6 @@ msgid "plusieurs minutes"
 msgstr "plusieurs minutes"
 
 #: templates/audit.html.twig
-msgid ""
-"Analyse de l'état actuel de votre instance GLPI : indépendante de ce que cet "
-"assistant a lui-même configuré."
-msgstr ""
-"Analyse de l'état actuel de votre instance GLPI : indépendante de ce que cet "
-"assistant a lui-même configuré."
-
-#: templates/audit.html.twig
 msgid "Aucun problème détecté par cet audit."
 msgstr "Aucun problème détecté par cet audit."
 
@@ -2583,10 +2549,6 @@ msgstr "Point de sauvegarde créé."
 #: front/history.php:41
 msgid "Seuls les points de sauvegarde manuels peuvent être supprimés."
 msgstr "Seuls les points de sauvegarde manuels peuvent être supprimés."
-
-#: front/history.php:55 src/ConfigHistory.php:84
-msgid "Label du point de sauvegarde"
-msgstr "Label du point de sauvegarde"
 
 #: front/history.php:59
 msgid "Créer un point de sauvegarde"
@@ -3259,8 +3221,7 @@ msgid ""
 "critiques"
 msgstr ""
 "Ré-exécute l'audit de configuration et détecte les nouveaux constats "
-"critiquesRé-exécute l'audit de configuration et détecte les nouveaux "
-"constats critiques"
+"critiques"
 
 #: src/Audit/Checks/EntitiesWithoutAddressCheck.php:71
 #, php-format
@@ -3303,21 +3264,18 @@ msgstr "Aucune catégorie de ticket n'est configurée"
 
 #: src/Audit/Checks/NoTicketCategoriesCheck.php:59
 msgid ""
-"Les tickets ne peuvent pas être classifiés ni routés automatiquement vers la "
-"bonne équipe sans au moins une catégorie."
+"Les tickets ne peuvent pas être classifiés ni routés automatiquement vers la"
+" bonne équipe sans au moins une catégorie."
 msgstr ""
-"Les tickets ne peuvent pas être classifiés ni routés automatiquement vers la "
-"bonne équipe sans au moins une catégorie.Les tickets ne peuvent pas être "
-"classifiés ni routés automatiquement vers la bonne équipe sans au moins une "
-"catégorie."
+"Les tickets ne peuvent pas être classifiés ni routés automatiquement vers la"
+" bonne équipe sans au moins une catégorie."
 
 #: src/Audit/Checks/NoTicketCategoriesCheck.php:63
 msgid ""
-"Utilisez l'assistant de configuration (étape Catégories de tickets) ou créez-"
-"en manuellement."
+"Utilisez l'assistant de configuration (étape Catégories de tickets) ou "
+"créez-en manuellement."
 msgstr ""
-"Utilisez l'assistant de configuration (étape Catégories de tickets) ou créez-"
-"en manuellement.Utilisez l'assistant de configuration (étape Statuts) ou "
+"Utilisez l'assistant de configuration (étape Catégories de tickets) ou "
 "créez-en manuellement."
 
 #: src/Audit/Checks/DefaultAdminEmailCheck.php:43
@@ -3367,9 +3325,7 @@ msgid ""
 "GLPI : au moins 8 caractères et une exigence de complexité."
 msgstr ""
 "Renforcez la politique de mot de passe dans la configuration générale de "
-"GLPI : au moins 8 caractères et une exigence de complexité.Renforcez la "
-"politique de mot de passe dans la configuration générale de GLPI : au moins "
-"8 caractères et une exigence de complexité."
+"GLPI : au moins 8 caractères et une exigence de complexité."
 
 #: src/Audit/Checks/DefaultCredentialsCheck.php:56
 msgid "Comptes par défaut"
@@ -16902,3 +16858,206 @@ msgstr "Heure de début"
 
 msgid "Heure de fin"
 msgstr "Heure de fin"
+
+#: templates/history_restore.html.twig
+msgid ""
+"Consultation seule : votre profil ne permet pas de modifier la "
+"configuration."
+msgstr ""
+"Consultation seule : votre profil ne permet pas de modifier la "
+"configuration."
+
+#: templates/profile_form_actions.html.twig
+msgid ""
+"Ce profil contient déjà un Blueprint : il sera remplacé par la configuration"
+" actuelle. Continuer ?"
+msgstr ""
+"Ce profil contient déjà un Blueprint : il sera remplacé par la configuration"
+" actuelle. Continuer ?"
+
+#: templates/profile_form_actions.html.twig
+msgid "Comparer avec la configuration actuelle"
+msgstr "Comparer avec la configuration actuelle"
+
+#: templates/_fold_summary.html.twig
+#, php-format
+msgid "Critique : %d"
+msgstr "Critique : %d"
+
+#: templates/_fold_summary.html.twig
+#, php-format
+msgid "À surveiller : %d"
+msgstr "À surveiller : %d"
+
+#: templates/_fold_summary.html.twig
+#, php-format
+msgid "Non vérifiable : %d"
+msgstr "Non vérifiable : %d"
+
+#: templates/_fold_summary.html.twig
+msgid "Rien à traiter"
+msgstr "Rien à traiter"
+
+#: templates/audit/_blueprint_drift.html.twig
+msgid "Aucun écart"
+msgstr "Aucun écart"
+
+#: templates/audit/_blueprint_drift.html.twig
+#, php-format
+msgid "Écarts : %d"
+msgstr "Écarts : %d"
+
+#: templates/audit/_hardening_score.html.twig
+msgid "Domaines à améliorer :"
+msgstr "Domaines à améliorer :"
+
+#: templates/audit/_hardening_score.html.twig
+msgid "Domaines sans point perdu :"
+msgstr "Domaines sans point perdu :"
+
+#: templates/audit/_history.html.twig
+#, php-format
+msgid "Écart : %s"
+msgstr "Écart : %s"
+
+#: templates/audit/_finding.html.twig
+msgid "Continuer ?"
+msgstr "Continuer ?"
+
+#: templates/config.html.twig
+msgid ""
+"Ouvrez le bloc à régler. Chaque bloc a son propre bouton « Enregistrer » : "
+"enregistrez-en un avant de passer au suivant."
+msgstr ""
+"Ouvrez le bloc à régler. Chaque bloc a son propre bouton « Enregistrer » : "
+"enregistrez-en un avant de passer au suivant."
+
+#: templates/config.html.twig
+msgid ""
+"Débloquer tous les comptes et toutes les adresses, et effacer les essais "
+"notés ?"
+msgstr ""
+"Débloquer tous les comptes et toutes les adresses, et effacer les essais "
+"notés ?"
+
+#: templates/config.html.twig
+msgid "Effacer les essais de connexion notés il y a plus de 24 heures ?"
+msgstr "Effacer les essais de connexion notés il y a plus de 24 heures ?"
+
+#: templates/address_plan.html.twig
+msgid ""
+"Rien à afficher : collez le tableau ou choisissez un fichier CSV de 2 Mo au "
+"plus, puis demandez l'aperçu."
+msgstr ""
+"Rien à afficher : collez le tableau ou choisissez un fichier CSV de 2 Mo au "
+"plus, puis demandez l'aperçu."
+
+#: templates/audit.html.twig
+msgid ""
+"Vérifier les réglages, la sécurité et les données de ce GLPI, même ceux que "
+"le plugin n'a pas mis en place. Ouvrir cette page ne modifie rien."
+msgstr ""
+"Vérifier les réglages, la sécurité et les données de ce GLPI, même ceux que "
+"le plugin n'a pas mis en place. Ouvrir cette page ne modifie rien."
+
+#: templates/audit.html.twig
+msgid "Constats à traiter"
+msgstr "Constats à traiter"
+
+#: templates/audit.html.twig
+msgid "Aucun constat critique ni à surveiller."
+msgstr "Aucun constat critique ni à surveiller."
+
+#: templates/audit.html.twig
+#, php-format
+msgid "Pour information, sans effet sur la note (%d)"
+msgstr "Pour information, sans effet sur la note (%d)"
+
+#: templates/audit.html.twig
+msgid "Détail par thème"
+msgstr "Détail par thème"
+
+#: templates/audit.html.twig
+msgid ""
+"Chaque bloc montre tous les contrôles d'un thème, conformes ou non. Ouvrez-"
+"le pour voir le détail."
+msgstr ""
+"Chaque bloc montre tous les contrôles d'un thème, conformes ou non. Ouvrez-"
+"le pour voir le détail."
+
+#: templates/wizard.html.twig
+msgid "Configuration appliquée"
+msgstr "Configuration appliquée"
+
+#: templates/wizard.html.twig
+msgid "Étape suivante : vérifier le résultat et ce qui reste à régler."
+msgstr "Étape suivante : vérifier le résultat et ce qui reste à régler."
+
+#: templates/wizard.html.twig
+msgid "Ouvrir l'audit"
+msgstr "Ouvrir l'audit"
+
+#: templates/wizard.html.twig
+msgid ""
+"Consultation seule : vous pouvez parcourir les étapes, mais votre profil ne "
+"permet pas d'appliquer la configuration."
+msgstr ""
+"Consultation seule : vous pouvez parcourir les étapes, mais votre profil ne "
+"permet pas d'appliquer la configuration."
+
+#: templates/wizard.html.twig
+msgid ""
+"applique tout de suite les réglages recommandés du profil choisi ci-dessus, "
+"sans passer par les étapes suivantes. Convient à une organisation sur un "
+"seul site. Si vous avez plusieurs sites ou clients, passez plutôt par les "
+"étapes : sinon, tout s'applique à l'entité racine."
+msgstr ""
+"applique tout de suite les réglages recommandés du profil choisi ci-dessus, "
+"sans passer par les étapes suivantes. Convient à une organisation sur un "
+"seul site. Si vous avez plusieurs sites ou clients, passez plutôt par les "
+"étapes : sinon, tout s'applique à l'entité racine."
+
+#: templates/wizard.html.twig
+#, php-format
+msgid "Voir la liste (%d)"
+msgstr "Voir la liste (%d)"
+
+#: templates/wizard.html.twig
+msgid ""
+"Optionnel : des intitulés pour le module Projets, aucun n'existe par défaut "
+"dans GLPI, hors les trois statuts Nouveau, En cours et Fermé, qui sont "
+"conservés."
+msgstr ""
+"Optionnel : des intitulés pour le module Projets, aucun n'existe par défaut "
+"dans GLPI, hors les trois statuts Nouveau, En cours et Fermé, qui sont "
+"conservés."
+
+#: templates/wizard.html.twig
+#, php-format
+msgid "Modifier : %s"
+msgstr "Modifier : %s"
+
+#: templates/wizard.html.twig
+msgid "Aller au récapitulatif"
+msgstr "Aller au récapitulatif"
+
+#: templates/wizard.html.twig
+msgid "Modifiée"
+msgstr "Modifiée"
+
+#: templates/wizard.html.twig
+msgid "Inchangée"
+msgstr "Inchangée"
+
+#: templates/wizard.html.twig
+msgid "Choisissez d'abord un profil."
+msgstr "Choisissez d'abord un profil."
+
+#: templates/history_checkpoint.html.twig
+msgid "Nom du point de sauvegarde"
+msgstr "Nom du point de sauvegarde"
+
+#: front/wizard.php
+msgid "Configuration appliquée : le détail est affiché en haut de cette page."
+msgstr ""
+"Configuration appliquée : le détail est affiché en haut de cette page."

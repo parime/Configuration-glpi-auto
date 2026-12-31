@@ -125,6 +125,7 @@ if (isset($_POST['add'])) {
         TemplateRenderer::getInstance()->display('@configurationglpiauto/profile_form_actions.html.twig', [
             'action'       => $formUrl,
             'profile_id'   => $id,
+            'can_update'   => (bool) Session::haveRight(ConfigurationProfile::$rightname, UPDATE),
             'has_snapshot' => !empty($item->fields['snapshot']),
             'referentials' => ReferentialBlueprint::describeSnapshot($item->fields['snapshot'] ?? null),
             'export_url'   => $formUrl . '?id=' . $id . '&export_snapshot=1',

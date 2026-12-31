@@ -120,6 +120,60 @@
     position: relative;
 }
 
+/* Un message garde son titre au-dessus de son texte (GLPI 12 les met côte à côte, en colonnes étroites). */
+.page-body .alert:not(.d-flex) {
+    display: block;
+}
+
+/* Blocs repliables : le titre et l'état restent lisibles, le détail s'ouvre d'un clic ou au clavier. */
+.page-body .cga-fold > summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    list-style: none;
+}
+
+.page-body .cga-fold > summary > .card-title {
+    flex: 1 1 10rem;
+}
+
+.page-body .cga-fold > summary::-webkit-details-marker {
+    display: none;
+}
+
+.page-body .cga-fold:not([open]) > summary {
+    border-bottom: 0;
+}
+
+.page-body .cga-fold .cga-fold-state {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin-left: auto;
+}
+
+.page-body .cga-fold[open] > summary > .cga-fold-arrow {
+    transform: rotate(180deg);
+}
+
+.page-body .cga-fold-inner > summary {
+    min-height: 24px;
+    cursor: pointer;
+}
+
+/* Valeur d'un réglage, parfois sur une seule longue ligne : elle passe à la ligne au lieu de défiler. */
+.page-body .cga-value {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* Longue liste de phrases courtes : deux colonnes quand la largeur le permet. */
+.page-body .cga-columns {
+    columns: 2 24rem;
+}
+
 /* Petits écrans, jusqu'à 320 px ou 400 % de zoom (WCAG 1.4.10) : rien ne dépasse de la page. */
 @media (max-width: 575.98px) {
     .page-body :is(.btn-group, .card-actions, .card-header, .card-body .d-flex) {

@@ -16,69 +16,7 @@
 {# Issue #572 : page « Sauvegardes » (onglet « Général ») (Install\BackupPage::view()), en lecture seule. Aucun bouton :
    les fichiers ne sont jamais servis par une page et la restauration se fait en console. #}
 {% set b = backup %}
-<div class="card" id="cga-backup">
-   <div class="card-header">
-      <h3 class="card-title"><i class="ti ti-database-export me-2"></i>{{ __('Sauvegarde des données du plugin', 'configurationglpiauto') }}</h3>
-      <div class="card-actions">
-         {% include '@configurationglpiauto/_badge.html.twig' with {kind: 'ok', label: __('Automatique', 'configurationglpiauto')} %}
-      </div>
-   </div>
-   <div class="card-body">
-      <div class="alert alert-info">
-         <strong><i class="ti ti-help-circle me-1"></i>{{ __('Quand une sauvegarde est-elle faite ?', 'configurationglpiauto') }}</strong>
-         <ul class="mb-0 mt-1">
-            <li>{{ __('Avant la désinstallation du plugin : si la sauvegarde échoue, la désinstallation est refusée et rien n\'est supprimé.', 'configurationglpiauto') }}</li>
-            <li>{{ __('Avant chaque mise à jour du plugin : une seule copie par version, jamais remplacée par un nouvel essai après un échec. Si elle échoue, la mise à jour n\'est pas lancée.', 'configurationglpiauto') }}</li>
-            <li>{{ __('À la demande, et avant chaque restauration (l\'état remplacé est gardé), par les commandes ci-dessous.', 'configurationglpiauto') }}</li>
-         </ul>
-      </div>
-
-      <h4><i class="ti ti-package me-1"></i>{{ __('Ce que contient une sauvegarde', 'configurationglpiauto') }}</h4>
-      <div class="table-responsive">
-         <table class="table table-sm table-striped align-middle">
-            <thead>
-               <tr>
-                  <th scope="col">{{ __('Contenu', 'configurationglpiauto') }}</th>
-                  <th scope="col">{{ __('Table', 'configurationglpiauto') }}</th>
-                  <th scope="col" class="text-end">{{ __('Lignes actuelles', 'configurationglpiauto') }}</th>
-               </tr>
-            </thead>
-            <tbody>
-               {% for t in b.tables %}
-                  <tr>
-                     <td>{{ t.label }}</td>
-                     <td><span class="font-monospace small">{{ t.table }}</span></td>
-                     <td class="text-end">{{ t.rows is null ? '-' : t.rows }}</td>
-                  </tr>
-               {% endfor %}
-               <tr>
-                  <td>{{ __('Réglages du plugin rangés dans la configuration de GLPI (antivirus, arrivées et départs, catégories de sécurité, couleur des notifications)', 'configurationglpiauto') }}</td>
-                  <td><span class="font-monospace small">glpi_configs</span></td>
-                  <td class="text-end">{{ b.config }}</td>
-               </tr>
-               <tr>
-                  <td>{{ __('Droits des profils sur le plugin', 'configurationglpiauto') }}</td>
-                  <td><span class="font-monospace small">glpi_profilerights</span></td>
-                  <td class="text-end">{{ b.rights }}</td>
-               </tr>
-            </tbody>
-         </table>
-      </div>
-      <ul class="list-unstyled mb-3">
-         <li><i class="ti ti-lock text-green me-1"></i>{{ __('Les mots de passe et clés chiffrés par la clé de GLPI restent chiffrés dans le fichier ; un secret qui ne l\'est pas n\'est jamais copié.', 'configurationglpiauto') }}</li>
-         <li><i class="ti ti-info-circle text-blue me-1"></i>{{ __('Ne sont pas sauvegardés : les objets que l\'assistant a créés dans GLPI (entités, catégories, gabarits, formulaires...), qui restent dans GLPI après la désinstallation, ni les notifications du plugin, recréées à la réinstallation.', 'configurationglpiauto') }}</li>
-         <li><i class="ti ti-user-shield text-orange me-1"></i>{{ __('Ces fichiers peuvent contenir des données personnelles (historique, essais de connexion, journal antivirus) : conservez-les et supprimez-les selon votre politique de conservation, comme les autres sauvegardes du serveur.', 'configurationglpiauto') }}</li>
-      </ul>
-
-      <h4><i class="ti ti-folder me-1"></i>{{ __('Emplacement', 'configurationglpiauto') }}</h4>
-      <p>
-         <span class="font-monospace">{{ b.directory }}</span><br>
-         <span class="text-muted small">{{ __('Dossier du serveur hors de la racine web, lisible par le seul compte du serveur web. Aucune page ne permet de télécharger ces fichiers. Chacun est signé avec la clé de cette instance : un fichier modifié, tronqué ou venu d\'une autre instance est refusé avant toute écriture.', 'configurationglpiauto') }}</span>
-      </p>
-   </div>
-</div>
-
-<div class="card mt-3" id="cga-backup-files">
+<div class="card" id="cga-backup-files">
    <div class="card-header">
       <h3 class="card-title"><i class="ti ti-files me-2"></i>{{ __('Sauvegardes présentes', 'configurationglpiauto') }}</h3>
    </div>
@@ -123,6 +61,70 @@
             </table>
          </div>
       {% endif %}
+   </div>
+</div>
+
+<div class="card mt-3" id="cga-backup">
+   <div class="card-header">
+      <h3 class="card-title"><i class="ti ti-database-export me-2"></i>{{ __('Sauvegarde des données du plugin', 'configurationglpiauto') }}</h3>
+      <div class="card-actions">
+         {% include '@configurationglpiauto/_badge.html.twig' with {kind: 'ok', label: __('Automatique', 'configurationglpiauto')} %}
+      </div>
+   </div>
+   <div class="card-body">
+      <div class="alert alert-info">
+         <strong><i class="ti ti-help-circle me-1"></i>{{ __('Quand une sauvegarde est-elle faite ?', 'configurationglpiauto') }}</strong>
+         <ul class="mb-0 mt-1">
+            <li>{{ __('Avant la désinstallation du plugin : si la sauvegarde échoue, la désinstallation est refusée et rien n\'est supprimé.', 'configurationglpiauto') }}</li>
+            <li>{{ __('Avant chaque mise à jour du plugin : une seule copie par version, jamais remplacée par un nouvel essai après un échec. Si elle échoue, la mise à jour n\'est pas lancée.', 'configurationglpiauto') }}</li>
+            <li>{{ __('À la demande, et avant chaque restauration (l\'état remplacé est gardé), par les commandes ci-dessous.', 'configurationglpiauto') }}</li>
+         </ul>
+      </div>
+
+      <details class="cga-fold-inner mb-3">
+         <summary class="fw-bold"><i class="ti ti-package me-1" aria-hidden="true"></i>{{ __('Ce que contient une sauvegarde', 'configurationglpiauto') }}</summary>
+         <div class="table-responsive">
+            <table class="table table-sm table-striped align-middle">
+               <thead>
+                  <tr>
+                     <th scope="col">{{ __('Contenu', 'configurationglpiauto') }}</th>
+                     <th scope="col">{{ __('Table', 'configurationglpiauto') }}</th>
+                     <th scope="col" class="text-end">{{ __('Lignes actuelles', 'configurationglpiauto') }}</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for t in b.tables %}
+                     <tr>
+                        <td>{{ t.label }}</td>
+                        <td><span class="font-monospace small">{{ t.table }}</span></td>
+                        <td class="text-end">{{ t.rows is null ? '-' : t.rows }}</td>
+                     </tr>
+                  {% endfor %}
+                  <tr>
+                     <td>{{ __('Réglages du plugin rangés dans la configuration de GLPI (antivirus, arrivées et départs, catégories de sécurité, couleur des notifications)', 'configurationglpiauto') }}</td>
+                     <td><span class="font-monospace small">glpi_configs</span></td>
+                     <td class="text-end">{{ b.config }}</td>
+                  </tr>
+                  <tr>
+                     <td>{{ __('Droits des profils sur le plugin', 'configurationglpiauto') }}</td>
+                     <td><span class="font-monospace small">glpi_profilerights</span></td>
+                     <td class="text-end">{{ b.rights }}</td>
+                  </tr>
+               </tbody>
+            </table>
+         </div>
+      </details>
+      <ul class="list-unstyled mb-3">
+         <li><i class="ti ti-lock text-green me-1"></i>{{ __('Les mots de passe et clés chiffrés par la clé de GLPI restent chiffrés dans le fichier ; un secret qui ne l\'est pas n\'est jamais copié.', 'configurationglpiauto') }}</li>
+         <li><i class="ti ti-info-circle text-blue me-1"></i>{{ __('Ne sont pas sauvegardés : les objets que l\'assistant a créés dans GLPI (entités, catégories, gabarits, formulaires...), qui restent dans GLPI après la désinstallation, ni les notifications du plugin, recréées à la réinstallation.', 'configurationglpiauto') }}</li>
+         <li><i class="ti ti-user-shield text-orange me-1"></i>{{ __('Ces fichiers peuvent contenir des données personnelles (historique, essais de connexion, journal antivirus) : conservez-les et supprimez-les selon votre politique de conservation, comme les autres sauvegardes du serveur.', 'configurationglpiauto') }}</li>
+      </ul>
+
+      <h4><i class="ti ti-folder me-1"></i>{{ __('Emplacement', 'configurationglpiauto') }}</h4>
+      <p>
+         <span class="font-monospace">{{ b.directory }}</span><br>
+         <span class="text-muted small">{{ __('Dossier du serveur hors de la racine web, lisible par le seul compte du serveur web. Aucune page ne permet de télécharger ces fichiers. Chacun est signé avec la clé de cette instance : un fichier modifié, tronqué ou venu d\'une autre instance est refusé avant toute écriture.', 'configurationglpiauto') }}</span>
+      </p>
    </div>
 </div>
 

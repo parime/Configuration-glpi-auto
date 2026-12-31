@@ -22,15 +22,13 @@
   'unverifiable': ['neutral', __('Non vérifiable', 'configurationglpiauto')],
   'na': ['neutral', __('Sans objet', 'configurationglpiauto')]
 } %}
-<div class="card mt-3" id="cga-references">
-  <div class="card-header">
-    <h3 class="card-title"><i class="ti ti-books me-2" aria-hidden="true"></i>{{ __('Correspondance avec les référentiels', 'configurationglpiauto') }}</h3>
-    <div class="card-actions d-flex gap-2">
-      <a href="{{ references.export_url }}csv" class="btn btn-sm btn-outline-secondary"><i class="ti ti-file-spreadsheet me-1" aria-hidden="true"></i>{{ __('Exporter en CSV', 'configurationglpiauto') }}</a>
-      <a href="{{ references.export_url }}json" class="btn btn-sm btn-outline-secondary"><i class="ti ti-file-code me-1" aria-hidden="true"></i>{{ __('Exporter en JSON', 'configurationglpiauto') }}</a>
-    </div>
-  </div>
+<details class="card mt-3 cga-fold" id="cga-references" {{ references.framework ? 'open' }}>
+  {% include '@configurationglpiauto/_fold_summary.html.twig' with {icon: 'ti-books', title: __('Correspondance avec les référentiels', 'configurationglpiauto')} only %}
   <div class="card-body">
+     <div class="d-flex flex-wrap gap-2 mb-3">
+        <a href="{{ references.export_url }}csv" class="btn btn-sm btn-outline-secondary"><i class="ti ti-file-spreadsheet me-1" aria-hidden="true"></i>{{ __('Exporter en CSV', 'configurationglpiauto') }}</a>
+        <a href="{{ references.export_url }}json" class="btn btn-sm btn-outline-secondary"><i class="ti ti-file-code me-1" aria-hidden="true"></i>{{ __('Exporter en JSON', 'configurationglpiauto') }}</a>
+     </div>
     <div class="alert alert-warning">
       <i class="ti ti-alert-circle me-1" aria-hidden="true"></i>
       <strong>{{ __('Ces correspondances sont indicatives : elles ne prouvent pas une conformité.', 'configurationglpiauto') }}</strong>
@@ -70,4 +68,4 @@
       </div>
     {% endif %}
   </div>
-</div>
+</details>

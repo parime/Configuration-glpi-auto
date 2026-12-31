@@ -21,11 +21,14 @@
 
 {% include '@configurationglpiauto/_page_help.html.twig' with {
    page: 'audit',
-   purpose: __('Analyse de l\'état actuel de votre instance GLPI : indépendante de ce que cet assistant a lui-même configuré.', 'configurationglpiauto'),
+   purpose: __('Vérifier les réglages, la sécurité et les données de ce GLPI, même ceux que le plugin n\'a pas mis en place. Ouvrir cette page ne modifie rien.', 'configurationglpiauto'),
    expected: __('Traitez les constats en commençant par les plus graves. Un bouton de correction n\'apparaît que lorsque le bon réglage ne fait aucun doute et que vous avez le droit de modifier la configuration ; sinon, suivez la recommandation.', 'configurationglpiauto'),
 } %}
 {% include '@configurationglpiauto/audit/_hardening_score.html.twig' %}
-<div class="card">
+<div class="card" id="cga-findings">
+  <div class="card-header">
+    <h3 class="card-title"><i class="ti ti-list-check me-2" aria-hidden="true"></i>{{ __('Constats à traiter', 'configurationglpiauto') }}</h3>
+  </div>
   <div class="card-body">
 
     {# Issue #131 ("Analyse continue") : compteur accumulé par la tâche planifiée AuditWatchCron
@@ -66,58 +69,33 @@
         {{ __('Aucun problème détecté par cet audit.', 'configurationglpiauto') }}
       </div>
     {% else %}
-      {% for finding in findings %}
-        {% set severityClass = {
-          'critical': 'alert-danger',
-          'warning': 'alert-warning',
-          'info': 'alert-info'
-        }[finding.severity]|default('alert-info') %}
-        {# Badge commun (charte, section 8) : même couleur et même icône dans tous les plugins. #}
-        {% set severityBadge = {
-          'critical': ['danger', __('Critique', 'configurationglpiauto')],
-          'warning': ['warning', __('À surveiller', 'configurationglpiauto')],
-          'info': ['info', __('Information', 'configurationglpiauto')]
-        }[finding.severity]|default(['info', __('Information', 'configurationglpiauto')]) %}
-        {# Issue #606 : ni conforme ni en échec, le contrôle n'a pas pu conclure. #}
-        {% if finding.unverifiable %}
-          {% set severityClass = 'alert-secondary' %}
-          {% set severityBadge = ['neutral', __('Non vérifiable', 'configurationglpiauto')] %}
-        {% endif %}
-        <div class="alert {{ severityClass }} d-flex justify-content-between align-items-start gap-3">
-          <div>
-            <div class="text-muted small">
-              {% include '@configurationglpiauto/_badge.html.twig' with {kind: severityBadge[0], label: severityBadge[1]} %}
-              {{ finding.domain }}
-            </div>
-            <strong>{{ finding.title }}</strong>
-            <p class="mb-1">{{ finding.description }}</p>
-            <p class="mb-0 small">{{ finding.recommendation }}</p>
-            {% if (references.badges|default({}))[finding.checkKey]|default([]) is not empty %}
-              <div class="mt-1" data-testid="finding-references">
-                {% for short in references.badges[finding.checkKey] %}<span class="badge bg-secondary-subtle text-secondary-emphasis me-1">{{ short }}</span>{% endfor %}
-              </div>
-            {% endif %}
-            {% if finding.links is not empty %}
-              <ul class="mb-0 mt-1 small">
-                {% for label, url in finding.links %}<li><a href="{{ url }}">{{ label }}</a></li>{% endfor %}
-              </ul>
-            {% endif %}
-          </div>
-          {% if finding.fixable and can_fix %}
-            <form method="post" action="{{ config('root_doc') }}/plugins/configurationglpiauto/front/audit.php" class="flex-shrink-0">
-              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
-              <input type="hidden" name="fix" value="{{ finding.checkKey }}">
-              <button type="submit" class="btn btn-sm btn-primary">
-                {% if finding.fixLabel %}<i class="ti ti-ticket me-1"></i>{{ finding.fixLabel }}{% else %}<i class="ti ti-tool me-1"></i>{{ __('Corriger', 'configurationglpiauto') }}{% endif %}
-              </button>
-            </form>
-          {% endif %}
+      {% set to_handle = findings|filter(finding => not finding.unverifiable and finding.severity in ['critical', 'warning']) %}
+      {% set for_information = findings|filter(finding => finding.unverifiable or finding.severity not in ['critical', 'warning']) %}
+      {% if to_handle is empty %}
+        <div class="alert alert-success">
+          <i class="ti ti-circle-check me-1" aria-hidden="true"></i>
+          {{ __('Aucun constat critique ni à surveiller.', 'configurationglpiauto') }}
         </div>
+      {% endif %}
+      {% for finding in to_handle %}
+        {% include '@configurationglpiauto/audit/_finding.html.twig' %}
       {% endfor %}
+      {% if for_information is not empty %}
+        <details class="cga-fold-inner" id="cga-findings-info" {{ to_handle is empty or references.framework|default('') is not empty ? 'open' }}>
+          <summary class="fw-bold mb-2">{{ __('Pour information, sans effet sur la note (%d)', 'configurationglpiauto')|format(for_information|length) }}</summary>
+          {% for finding in for_information %}
+            {% include '@configurationglpiauto/audit/_finding.html.twig' %}
+          {% endfor %}
+        </details>
+      {% endif %}
     {% endif %}
   </div>
 </div>
 
+{% include '@configurationglpiauto/audit/_history.html.twig' %}
+
+<h2 class="fs-3 mt-4 mb-1">{{ __('Détail par thème', 'configurationglpiauto') }}</h2>
+<p class="text-muted mb-0">{{ __('Chaque bloc montre tous les contrôles d\'un thème, conformes ou non. Ouvrez-le pour voir le détail.', 'configurationglpiauto') }}</p>
 {% if custom_checks is defined %}{% include '@configurationglpiauto/audit/_custom_checks.html.twig' %}{% endif %}
 {% if references is defined %}{% include '@configurationglpiauto/audit/_references.html.twig' %}{% endif %}
 {% if drift is defined %}{% include '@configurationglpiauto/audit/_blueprint_drift.html.twig' %}{% endif %}
@@ -138,18 +116,8 @@
 
 {# Issue #467 : fin de support des systèmes et du matériel (endoflife.date), facultative #}
 {% set eol = eol|default({'enabled': false, 'offline': false, 'cache': []}) %}
-<div class="card mt-3" id="cga-eol">
-  <div class="card-header">
-    <h3 class="card-title"><i class="ti ti-calendar-off me-2"></i>{{ __('Fin de support des systèmes et du matériel', 'configurationglpiauto') }}</h3>
-    <div class="card-actions">
-      {% if eol.enabled %}
-        <span class="badge bg-green-subtle text-green-emphasis"><i class="ti ti-check me-1"></i>{{ __('Activé', 'configurationglpiauto') }}</span>
-        {% if eol.offline %}<span class="badge bg-secondary-subtle text-secondary-emphasis ms-1"><i class="ti ti-wifi-off me-1"></i>{{ __('Hors ligne', 'configurationglpiauto') }}</span>{% endif %}
-      {% else %}
-        <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-player-pause me-1"></i>{{ __('Désactivé', 'configurationglpiauto') }}</span>
-      {% endif %}
-    </div>
-  </div>
+<details class="card mt-3 cga-fold" id="cga-eol">
+  {% include '@configurationglpiauto/_fold_summary.html.twig' with {icon: 'ti-calendar-off', title: __('Fin de support des systèmes et du matériel', 'configurationglpiauto'), badge: eol.enabled ? (eol.offline ? ['neutral', __('Hors ligne', 'configurationglpiauto')] : ['ok', __('Activé', 'configurationglpiauto')]) : ['neutral', __('Désactivé', 'configurationglpiauto')]} only %}
   <div class="card-body">
     {% if not eol.enabled %}
       <p class="text-muted mb-0">{{ __('Contrôle désactivé : activez-le et indiquez les correspondances dans l\'onglet « Fin de support » des réglages.', 'configurationglpiauto') }}
@@ -182,23 +150,18 @@
       {% endif %}
     {% endif %}
   </div>
-</div>
+</details>
 
 {# Issue #285 : rapport d'audit périodique par e-mail. Fréquence, destinataires et modèle se règlent
    dans la page de configuration ; l'envoi immédiat reste ici. #}
-<div class="card mt-3">
-  <div class="card-header">
-    <h3 class="card-title"><i class="ti ti-mail-forward me-2"></i>{{ __('Rapport périodique par e-mail', 'configurationglpiauto') }}</h3>
-    <div class="card-actions">
-      {% set frequencies = {
-        'off': ['neutral', __('Désactivé', 'configurationglpiauto')],
-        'week': ['ok', __('Hebdomadaire', 'configurationglpiauto')],
-        'month': ['ok', __('Mensuel', 'configurationglpiauto')]
-      } %}
-      {% set frequency = frequencies[report.frequency]|default(frequencies['off']) %}
-      {% include '@configurationglpiauto/_badge.html.twig' with {kind: frequency[0], label: frequency[1]} %}
-    </div>
-  </div>
+{% set frequencies = {
+  'off': ['neutral', __('Désactivé', 'configurationglpiauto')],
+  'week': ['ok', __('Hebdomadaire', 'configurationglpiauto')],
+  'month': ['ok', __('Mensuel', 'configurationglpiauto')]
+} %}
+{% set frequency = frequencies[report.frequency]|default(frequencies['off']) %}
+<details class="card mt-3 cga-fold" id="cga-report">
+  {% include '@configurationglpiauto/_fold_summary.html.twig' with {icon: 'ti-mail-forward', title: __('Rapport périodique par e-mail', 'configurationglpiauto'), badge: frequency} only %}
   <div class="card-body">
     {% if not report.notifications_on %}
       <div class="alert alert-warning"><i class="ti ti-alert-triangle me-1"></i>{{ __('Les notifications par e-mail de GLPI sont désactivées : activez-les dans Configuration > Notifications.', 'configurationglpiauto') }}</div>
@@ -219,4 +182,5 @@
       </span>
     </div>
   </div>
-</div>
+</details>
+{% include '@configurationglpiauto/_fold_script.html.twig' %}

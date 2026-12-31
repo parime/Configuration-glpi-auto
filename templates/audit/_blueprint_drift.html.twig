@@ -14,10 +14,8 @@
  #}
 
 {# Issue #468 : écarts avec le dernier Blueprint appliqué, en lecture seule. #}
-<div class="card mt-3" id="blueprint-drift">
-  <div class="card-header">
-    <h3 class="card-title"><i class="ti ti-git-compare me-2"></i>{{ __('Écarts avec le dernier Blueprint appliqué', 'configurationglpiauto') }}</h3>
-  </div>
+<details class="card mt-3 cga-fold" id="blueprint-drift">
+  {% include '@configurationglpiauto/_fold_summary.html.twig' with {icon: 'ti-git-compare', title: __('Écarts avec le dernier Blueprint appliqué', 'configurationglpiauto'), badge: not drift.applied ? ['neutral', __('Sans objet', 'configurationglpiauto')] : (drift.items is empty ? ['ok', __('Aucun écart', 'configurationglpiauto')] : ['warning', __('Écarts : %d', 'configurationglpiauto')|format(drift.items|length)])} only %}
   <div class="card-body">
     <p class="text-muted">
       {{ __('Compare les SLA, le calendrier, les catégories de tickets, les statuts et les règles d\'affectation des SLA créés par le plugin à ce qu\'ils sont aujourd\'hui dans GLPI. Cette vérification ne modifie rien.', 'configurationglpiauto') }}
@@ -115,4 +113,4 @@
       </div>
     {% endif %}
   </div>
-</div>
+</details>

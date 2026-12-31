@@ -59,7 +59,7 @@ if (isset($_POST['fix'])) {
         Session::addMessageAfterRedirect($e->getMessage(), false, ERROR);
     }
 
-    Html::redirect(\GlpiPlugin\Configurationglpiauto\FrontUrl::get('audit.php'));
+    Html::redirect(\GlpiPlugin\Configurationglpiauto\FrontUrl::get('audit.php') . '#cga-findings');
 }
 
 // Issue #468 : « Adopter » un délai de SLA ou d'OLA modifié à la main (jeton produit par la détection).
@@ -132,7 +132,7 @@ if (ConfigSettings::isSettingsPost($_POST)) {
     $tab = ConfigSettings::handle($_POST, $_FILES);
     Session::addMessageAfterRedirect(__('Ces réglages sont maintenant dans Configuration > Plugins > Configuration GLPI Auto.', 'configurationglpiauto'), false, INFO);
 
-    Html::redirect(ConfigSettings::url($tab));
+    Html::redirect(ConfigSettings::url($tab) . ConfigSettings::anchor($_POST));
 }
 
 // Issue #467 : fin de support (endoflife.date). Téléchargement des dates à la demande (action
@@ -295,6 +295,8 @@ if ($reportTaskFound && (int) $reportTask->fields['state'] !== CronTask::STATE_D
     'references'            => ReferenceReport::view($evaluation['statuses'], $evaluation['findings'], $framework, \GlpiPlugin\Configurationglpiauto\FrontUrl::get('audit.php')),
     // Issue #614 : contrôles définis par l'administrateur.
     'custom_checks'         => CustomChecks::view(),
+    'counts'                => array_count_values(array_map(static fn ($finding): string => $finding->unverifiable ? 'unverifiable' : $finding->severity, $evaluation['findings']))
+        + ['critical' => 0, 'warning' => 0],
     'hardening'             => [
         'score'          => $evaluation['score'],
         'level'          => $evaluation['level'],
@@ -309,6 +311,8 @@ if ($reportTaskFound && (int) $reportTask->fields['state'] !== CronTask::STATE_D
         ],
     ],
     'audit_runs'            => $auditRuns,
+    // Bloc de l'historique ouvert quand la personne vient de choisir deux audits.
+    'comparing'             => isset($_GET['compare_from']) || isset($_GET['compare_to']),
     'compare_from'          => $compareFrom,
     'compare_to'            => $compareTo,
     'comparison'            => $comparison,

@@ -28,9 +28,9 @@ Le point de départ : quatre profils prédéfinis (PME/ETI mono-site, plusieurs 
 plusieurs entreprises clientes/MSP, ou personnalisé). Le choix pré-remplit la structure d'entités,
 le calendrier et les SLA des étapes suivantes avec des valeurs adaptées ; tout reste ajustable
 ensuite, aucun choix n'est définitif. Un bouton **mode express** permet aussi de valider directement
-avec les valeurs par défaut du profil choisi, sans parcourir les 19 étapes une à une : pour une
-installation simple, une instance opérationnelle en quelques secondes plutôt qu'en 18 étapes
-supplémentaires.
+avec les valeurs par défaut du profil choisi, sans parcourir les étapes suivantes : il convient à une
+organisation sur un seul site. Vous n'avez qu'un réglage à revoir ? « Aller au récapitulatif », puis
+« Modifier » sur la ligne concernée, vous y mène sans passer par toutes les étapes.
 
 ![Étape 1 : Choix du profil](screenshots/01-profil.png)
 
@@ -440,7 +440,8 @@ exige pour créer une connexion. Sans lui, elle l'indique et ne propose aucun fo
 
 Dernière étape avant la création réelle : relit tous les choix des 19 étapes précédentes. Rien
 n'est créé dans GLPI avant de valider ici : c'est le tout premier moment de tout le parcours où
-quelque chose est réellement écrit en base.
+quelque chose est réellement écrit en base. Le bouton « Modifier » de chaque ligne ramène à l'étape
+concernée ; « Aller au récapitulatif », en bas de chaque étape, y revient.
 
 ![Étape 18 : Récapitulatif](screenshots/18-recapitulatif.png)
 
@@ -449,7 +450,8 @@ quelque chose est réellement écrit en base.
 Une fois le récapitulatif validé, l'instance GLPI est immédiatement opérationnelle : entités,
 calendrier, SLA, catégories, catalogue de services, statuts, modèles et droits sont en place et
 utilisables dès la prochaine connexion ; pas besoin de redémarrer GLPI ni d'attendre une tâche
-planifiée. Vous pouvez relancer l'assistant à tout moment (par exemple pour ajouter un nouveau
+planifiée. La carte « Configuration appliquée » donne la liste de ce qui a été fait, et le bouton « Ouvrir
+l'audit » montre ce qui reste à régler. Vous pouvez relancer l'assistant à tout moment (par exemple pour ajouter un nouveau
 site ou ajuster un SLA) : les réglages déjà en place ne sont pas dupliqués, seuls les éléments
 manquants sont créés.
 
@@ -557,10 +559,16 @@ rouge en dessous). Les contrôles de sécurité pèsent 3, ceux d'exploitation 2
 données 1 ; un contrôle à surveiller rapporte la moitié de son poids, un contrôle critique rien.
 Une photo par jour est gardée dans l'historique : choisissez deux audits pour voir les contrôles
 améliorés, dégradés, nouveaux ou retirés, par exemple avant et après un chantier de durcissement.
-La note ne corrige rien.
+La note ne corrige rien. Le calcul est expliqué sous « Comment la note est-elle calculée ? ».
+
+**Lire la page d'audit** : la note, puis les constats à traiter, du plus grave au moins grave. Les
+informations sans effet sur la note sont repliées dessous. « Corriger », « Fusionner » ou « Créer les
+tickets » demandent toujours de confirmer. Plus bas, « Détail par thème » range tous les contrôles dans des
+blocs repliés : l'étiquette de chaque titre dit s'il y a quelque chose à traiter, un clic ouvre le détail.
+L'onglet « Audit » des réglages du plugin est rangé de la même façon, et chaque bloc s'enregistre séparément.
 
 **Écarts avec le Blueprint appliqué** : quelqu'un a changé un délai de SLA, une plage du calendrier
-ou supprimé une catégorie à la main ? La section « Écarts avec le dernier Blueprint appliqué » de
+ou supprimé une catégorie à la main ? Le bloc « Écarts avec le dernier Blueprint appliqué » de
 l'audit compare ce que l'assistant a créé (SLA et OLA du « SLA standard », calendrier partagé,
 branches de catégories, statuts) à ce qui existe aujourd'hui, avec un badge Ajouté, Modifié ou
 Supprimé, la valeur dans GLPI et celle du Blueprint. Rien n'est modifié : si le changement était
@@ -697,8 +705,9 @@ The starting point: four predefined profiles (single-site SMB, multiple sites or
 multiple client companies/MSP, or custom). The choice pre-fills the entity structure, calendar and
 SLAs of the following steps with values suited to it; everything remains adjustable afterwards,
 no choice is final. An **express mode** button also lets you confirm directly with the chosen
-profile's default values, without going through all 19 steps one by one: for a simple install, an
-operational instance in a few seconds rather than 17 more steps.
+profile's default values, without going through the next steps: it suits an organization on a single
+site. Only one setting to change? "Go to the summary", then "Edit" on the line concerned, takes you there
+without going through every step.
 
 ![Étape 1 : Choix du profil](screenshots/01-profil.png)
 
@@ -1022,9 +1031,10 @@ imported automatically: **Run a first import** opens the plugin page. Requires t
 
 ### Step 19 : Summary
 
-The last step before actual creation: reviews every choice made in the previous 18 steps. Nothing
+The last step before actual creation: reviews every choice made in the previous steps. Nothing
 is created in GLPI before confirming here: this is the very first moment in the whole flow where
-anything is actually written to the database.
+anything is actually written to the database. The "Edit" button of each line goes back to the step; "Go to
+the summary", at the bottom of each step, returns to it.
 
 ![Étape 18 : Récapitulatif](screenshots/18-recapitulatif.png)
 
@@ -1032,7 +1042,8 @@ anything is actually written to the database.
 
 Once the summary is confirmed, the GLPI instance is immediately operational: entities, calendar,
 SLAs, categories, service catalog, statuses, templates and rights are in place and usable from the
-next login; no need to restart GLPI or wait for a scheduled task. You can re-run the wizard at
+next login; no need to restart GLPI or wait for a scheduled task. The "Configuration applied" card lists what
+was done, and "Open the audit" shows what is left to set up. You can re-run the wizard at
 any time (for example to add a new site or adjust an SLA): settings already in place aren't
 duplicated, only missing elements are created.
 
@@ -1132,7 +1143,13 @@ controls, overall and per domain (green from 80, orange from 50 to 79, red below
 weigh 3, operations controls 2, data quality controls 1; a control to watch earns half its weight, a
 critical control nothing. One snapshot per day is kept in the history: pick two audits to see the
 controls that improved, got worse, are new or were removed, for example before and after a hardening
-project. The score never fixes anything.
+project. The score never fixes anything. The calculation is explained under "How is the score calculated?".
+
+**Reading the audit page**: the score, then the findings to handle, from the most to the least serious.
+Information with no effect on the score is folded below. "Fix", "Merge" and "Create the tickets" always ask
+you to confirm. Further down, "Details by topic" puts all the checks in folded blocks: the label of each
+title says whether there is something to handle, one click opens the details. The "Audit" tab of the plugin
+settings works the same way, and each block is saved separately.
 
 **Drift from the applied Blueprint**: someone changed an SLA delay or a calendar range, or deleted a
 category by hand? The "Differences from the last applied Blueprint" section of the audit compares

@@ -21,15 +21,10 @@
   'warning': ['warning', __('À surveiller', 'configurationglpiauto')],
   'danger': ['danger', __('Critique', 'configurationglpiauto')]
 } %}
-<div class="card mt-3" id="cga-sessions">
-  <div class="card-header">
-    <h3 class="card-title"><i class="ti ti-user-shield me-2"></i>{{ __('Sessions et ré-authentification', 'configurationglpiauto') }}</h3>
-    {% if not sessions.available %}
-      <div class="card-actions">
-        {% include '@configurationglpiauto/_badge.html.twig' with {kind: 'neutral', label: __('Sans objet sous GLPI 11', 'configurationglpiauto')} %}
-      </div>
-    {% endif %}
-  </div>
+{% set session_rows = sessions.statuses|default({})|map(status => {status: status}) %}
+{% if sessions.admin_accounts|default(0) > 0 %}{% set session_rows = session_rows|merge({admin: {status: 'warning'}}) %}{% endif %}
+<details class="card mt-3 cga-fold" id="cga-sessions">
+  {% include '@configurationglpiauto/_fold_summary.html.twig' with {icon: 'ti-user-shield', title: __('Sessions et ré-authentification', 'configurationglpiauto'), rows: session_rows, badge: sessions.available ? null : ['neutral', __('Sans objet sous GLPI 11', 'configurationglpiauto')]} only %}
   <div class="card-body">
     <p class="text-muted">
       {{ __('Une session, c\'est une connexion à GLPI restée ouverte sur un navigateur. Cette section vérifie qu\'aucune ne reste ouverte trop longtemps, surtout pour les administrateurs, et que GLPI redemande le mot de passe avant les actions sensibles. Elle ne ferme aucune session et ne modifie aucun réglage.', 'configurationglpiauto') }}
@@ -135,4 +130,4 @@
       </a>
     {% endif %}
   </div>
-</div>
+</details>

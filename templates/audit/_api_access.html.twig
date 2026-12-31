@@ -23,14 +23,12 @@
   'unverifiable': ['neutral', __('Non vérifiable', 'configurationglpiauto')],
   'na': ['neutral', __('Sans objet', 'configurationglpiauto')]
 } %}
-<div class="card mt-3" id="cga-api-access">
-  <div class="card-header">
-    <h3 class="card-title"><i class="ti ti-api me-2" aria-hidden="true"></i>{{ __('Accès par API', 'configurationglpiauto') }}</h3>
-    <div class="card-actions">
-      <a href="{{ api_access.settings_url }}" class="btn btn-sm btn-outline-secondary"><i class="ti ti-settings me-1" aria-hidden="true"></i>{{ __('Ouvrir les réglages', 'configurationglpiauto') }}</a>
-    </div>
-  </div>
+<details class="card mt-3 cga-fold" id="cga-api-access">
+  {% include '@configurationglpiauto/_fold_summary.html.twig' with {icon: 'ti-api', title: __('Accès par API', 'configurationglpiauto'), rows: api_access.rows} only %}
   <div class="card-body">
+     <div class="d-flex flex-wrap gap-2 mb-3">
+        <a href="{{ api_access.settings_url }}" class="btn btn-sm btn-outline-secondary"><i class="ti ti-settings me-1" aria-hidden="true"></i>{{ __('Ouvrir les réglages', 'configurationglpiauto') }}</a>
+     </div>
     <p class="text-muted">{{ __('Les programmes qui peuvent lire ou modifier GLPI sans passer par ses pages. L\'audit ne lit et n\'affiche jamais un jeton : seulement le compte ou le client qui en a un.', 'configurationglpiauto') }}</p>
     <div class="table-responsive">
       <table class="table table-sm table-striped mb-0" data-testid="api-access-controls">
@@ -77,4 +75,4 @@
       </ul>
     {% endif %}
   </div>
-</div>
+</details>

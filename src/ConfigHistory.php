@@ -81,7 +81,7 @@ final class ConfigHistory extends Compat\Base\ConfigHistoryBase implements Defau
     {
         return [
             ['id' => 'common', 'name' => self::getTypeName(1)],
-            ['id' => 1, 'table' => self::getTable(), 'field' => 'label', 'name' => __('Label du point de sauvegarde', 'configurationglpiauto'), 'datatype' => 'itemlink', 'itemtype' => self::class],
+            ['id' => 1, 'table' => self::getTable(), 'field' => 'label', 'name' => __('Nom du point de sauvegarde', 'configurationglpiauto'), 'datatype' => 'itemlink', 'itemtype' => self::class],
             ['id' => 2, 'table' => self::getTable(), 'field' => 'is_manual', 'name' => __('Point de sauvegarde manuel', 'configurationglpiauto'), 'datatype' => 'bool'],
             ['id' => 19, 'table' => self::getTable(), 'field' => 'date_creation', 'name' => __('Date de création'), 'datatype' => 'datetime'],
         ];

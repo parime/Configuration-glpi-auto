@@ -22,14 +22,12 @@
   'critical': ['danger', __('Critique', 'configurationglpiauto')],
   'unverifiable': ['neutral', __('Non vérifiable', 'configurationglpiauto')]
 } %}
-<div class="card mt-3" id="cga-exposure">
-  <div class="card-header">
-    <h3 class="card-title"><i class="ti ti-world-www me-2"></i>{{ __('Exposition de l\'instance', 'configurationglpiauto') }}</h3>
-    <div class="card-actions">
-      <a href="{{ exposure.settings_url }}" class="btn btn-sm btn-outline-secondary"><i class="ti ti-settings me-1"></i>{{ __('Ouvrir les réglages', 'configurationglpiauto') }}</a>
-    </div>
-  </div>
+<details class="card mt-3 cga-fold" id="cga-exposure">
+  {% include '@configurationglpiauto/_fold_summary.html.twig' with {icon: 'ti-world-www', title: __('Exposition de l\'instance', 'configurationglpiauto'), rows: exposure.rows} only %}
   <div class="card-body">
+     <div class="d-flex flex-wrap gap-2 mb-3">
+        <a href="{{ exposure.settings_url }}" class="btn btn-sm btn-outline-secondary"><i class="ti ti-settings me-1"></i>{{ __('Ouvrir les réglages', 'configurationglpiauto') }}</a>
+     </div>
     <p class="text-muted">{{ __('Ce qu\'un visiteur sans compte pourrait voir ou intercepter. L\'audit ne corrige rien : les réglages se font sur le serveur, par la personne qui le gère.', 'configurationglpiauto') }}</p>
     {% if not exposure.web_enabled %}
       <div class="alert alert-secondary"><i class="ti ti-player-pause me-1"></i>{{ __('Les requêtes vers l\'adresse de GLPI sont désactivées : l\'accès aux dossiers files/ et config/ depuis un navigateur n\'est pas vérifié.', 'configurationglpiauto') }}</div>
@@ -64,4 +62,4 @@
       </table>
     </div>
   </div>
-</div>
+</details>

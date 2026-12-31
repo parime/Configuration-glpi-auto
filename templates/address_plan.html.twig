@@ -17,7 +17,6 @@
 <div class="container-fluid">
    <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
       <h2 class="mb-0"><i class="ti ti-network me-1"></i>{{ __('Plan d\'adressage', 'configurationglpiauto') }}</h2>
-      <a class="btn btn-outline-secondary ms-auto" href="{{ back_url }}"><i class="ti ti-arrow-left me-1"></i>{{ __('Retour', 'configurationglpiauto') }}</a>
    </div>
 
    {% include '@configurationglpiauto/_page_help.html.twig' with {
@@ -33,15 +32,19 @@
       </div>
    {% endif %}
 
+   {% if empty_plan|default(false) %}
+      <div class="alert alert-warning" id="cga-address-plan-error" role="alert"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('Rien à afficher : collez le tableau ou choisissez un fichier CSV de 2 Mo au plus, puis demandez l\'aperçu.', 'configurationglpiauto') }}</div>
+   {% endif %}
+
    <div class="row g-3">
       <div class="col-lg-8">
          <div class="card h-100">
             <div class="card-header"><h3 class="card-title"><i class="ti ti-table-import me-1"></i>{{ __('Tableau du plan', 'configurationglpiauto') }}</h3></div>
             <div class="card-body">
-               <form method="post" action="{{ action }}" enctype="multipart/form-data">
+               <form method="post" action="{{ action }}#cga-preview" enctype="multipart/form-data">
                   <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
                   <p class="text-muted small mb-2">{{ __('Colonnes : site, VLAN, nom, réseau, passerelle, rôle. Copiez-collez depuis un tableur (la première ligne peut porter les titres), ou choisissez un fichier CSV.', 'configurationglpiauto') }}</p>
-                  <textarea class="form-control font-monospace" name="plan" rows="12" aria-label="{{ __('Tableau du plan', 'configurationglpiauto') }}" placeholder="site&#9;vlan&#9;nom&#9;reseau&#9;passerelle&#9;role&#10;Siège&#9;10&#9;Postes&#9;192.0.2.0/24&#9;192.0.2.1&#9;workstations">{{ text }}</textarea>
+                  <textarea class="form-control font-monospace" name="plan" rows="12"{% if empty_plan|default(false) %} aria-invalid="true" aria-describedby="cga-address-plan-error"{% endif %} aria-label="{{ __('Tableau du plan', 'configurationglpiauto') }}" placeholder="site&#9;vlan&#9;nom&#9;reseau&#9;passerelle&#9;role&#10;Siège&#9;10&#9;Postes&#9;192.0.2.0/24&#9;192.0.2.1&#9;workstations">{{ text }}</textarea>
                   <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
                      <input type="file" class="form-control w-auto mw-100" name="plan_file" accept=".csv,.txt,text/csv,text/plain" aria-label="{{ __('Fichier CSV', 'configurationglpiauto') }}">
                      <button type="submit" name="preview" value="1" class="btn btn-primary"><i class="ti ti-eye me-1"></i>{{ __('Aperçu', 'configurationglpiauto') }}</button>
@@ -71,7 +74,7 @@
    </div>
 
    {% if rows is not null %}
-      <div class="card mt-3">
+      <div class="card mt-3" id="cga-preview">
          <div class="card-header d-flex flex-wrap align-items-center gap-2">
             <h3 class="card-title mb-0"><i class="ti ti-list-check me-1"></i>{{ __('Aperçu', 'configurationglpiauto') }}</h3>
             <span class="badge bg-green-subtle text-green-emphasis">{{ __('%d ligne(s) valide(s)', 'configurationglpiauto')|format(valid_count) }}</span>

@@ -27,7 +27,7 @@ Session::checkRight('config', READ);
 
 if (ConfigSettings::isSettingsPost($_POST)) {
     // Droits UPDATE vérifiés par handle() ; jeton CSRF vérifié par GLPI (csrf_compliant).
-    Html::redirect(ConfigSettings::url(ConfigSettings::handle($_POST, $_FILES)));
+    Html::redirect(ConfigSettings::url(ConfigSettings::handle($_POST, $_FILES)) . ConfigSettings::anchor($_POST));
 }
 
 $tab = ConfigSettings::tab((string) ($_GET['tab'] ?? ConfigSettings::TAB_GENERAL));

@@ -14,10 +14,8 @@
  #}
 
 {# Issue #612 : réglage du contrôle « Accès par API », inclus dans l'onglet « Audit » des réglages. #}
-<div class="card mt-3" id="cga-api-settings">
-   <div class="card-header">
-      <h3 class="card-title"><i class="ti ti-api me-2" aria-hidden="true"></i>{{ __('Accès par API', 'configurationglpiauto') }}</h3>
-   </div>
+<details class="card mt-3 cga-fold" id="cga-api-settings">
+   {% include '@configurationglpiauto/_fold_summary.html.twig' with {icon: 'ti-api', title: __('Accès par API', 'configurationglpiauto')} only %}
    <div class="card-body">
       <form method="post" action="{{ action }}" class="row g-3 align-items-end">
          <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
@@ -33,4 +31,4 @@
          <div class="col-12 form-text" id="cga-api-days-help">{{ __('Mettre 0 pour ne pas contrôler l\'utilisation ; les autres contrôles (adresses IP, jetons, mots de passe) restent faits. Pour un client d\'API, l\'audit s\'appuie sur l\'historique de sa fiche : réglez « Enregistrer les connexions » sur « Historique ».', 'configurationglpiauto') }}</div>
       </form>
    </div>
-</div>
+</details>

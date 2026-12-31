@@ -34,6 +34,31 @@
    expected: __('Choisissez un profil, parcourez les étapes (la plupart sont optionnelles), vérifiez le récapitulatif, puis cliquez une seule fois sur « Terminer ». Ce qui existe déjà est réutilisé, rien n\'est supprimé.', 'configurationglpiauto'),
 } %}
 
+{# Ce que « Terminer » vient de faire : en liste, et gardé à l'écran (une notification disparaît). #}
+{% if wizard_result|default([]) is not empty %}
+  <div class="card mb-3" id="cga-wizard-result">
+    <div class="card-header">
+      <h3 class="card-title"><i class="ti ti-circle-check text-success me-2" aria-hidden="true"></i>{{ __('Configuration appliquée', 'configurationglpiauto') }}</h3>
+    </div>
+    <div class="card-body">
+      <ul class="mb-3 cga-columns">
+        {% for line in wizard_result %}<li>{{ line }}</li>{% endfor %}
+      </ul>
+      {% if audit_url|default(null) %}
+        <p class="mb-0">{{ __('Étape suivante : vérifier le résultat et ce qui reste à régler.', 'configurationglpiauto') }}
+          <a href="{{ audit_url }}" class="btn btn-sm btn-primary ms-1"><i class="ti ti-shield-check me-1" aria-hidden="true"></i>{{ __('Ouvrir l\'audit', 'configurationglpiauto') }}</a></p>
+      {% endif %}
+    </div>
+  </div>
+{% endif %}
+{% set can_update = can_update ?? true %}
+{% if not can_update %}
+  <div class="alert alert-info">
+    <i class="ti ti-eye me-1" aria-hidden="true"></i>
+    {{ __('Consultation seule : vous pouvez parcourir les étapes, mais votre profil ne permet pas d\'appliquer la configuration.', 'configurationglpiauto') }}
+  </div>
+{% endif %}
+
 <div class="card">
   <div class="card-body">
 
@@ -57,7 +82,7 @@
        plugin est délégué (voir Profile.php) mais qui ne détient pas le droit natif GLPI
        correspondant sache, avant de remplir tout l'assistant, qu'une fonctionnalité entière sera
        silencieusement ignorée à la fin plutôt que de le découvrir après coup. #}
-    {% if rights_preview is defined and rights_preview|filter(c => not c.ok)|length > 0 %}
+    {% if can_update and rights_preview is defined and rights_preview|filter(c => not c.ok)|length > 0 %}
       <div class="alert alert-warning mb-3">
         <strong>{{ __('Droits de l\'opérateur actuel', 'configurationglpiauto') }}</strong> -
         {{ __('certains droits GLPI natifs vous manquent : les fonctionnalités correspondantes seront silencieusement ignorées à l\'étape finale. Cela n\'empêche pas de continuer, mais corrigez-les si la fonctionnalité concernée vous intéresse.', 'configurationglpiauto') }}
@@ -99,16 +124,17 @@
           </div>
         {% endfor %}
 
-        <div class="alert alert-light border mt-3 mb-0 d-flex flex-wrap align-items-center gap-3" id="cga-express-panel">
+        <div class="alert alert-light border mt-3 mb-0 {{ can_update ? 'd-flex' : 'd-none' }} flex-wrap align-items-center gap-3" id="cga-express-panel">
           <p class="mb-0 flex-fill" style="min-width: 260px;">
             <strong>⚡ {{ __('Configuration express', 'configurationglpiauto') }}</strong> -
-            {{ __('applique tout de suite les réglages recommandés ci-dessus pour le profil sélectionné, sans repasser par chacune des 18 étapes. Idéal pour une installation simple/mono-site ; pour une structure multi-site ou MSP, l\'arborescence réelle (étape 2) reste à construire ensuite, sans quoi tout s\'applique à l\'entité racine seule.', 'configurationglpiauto') }}
+            {{ __('applique tout de suite les réglages recommandés du profil choisi ci-dessus, sans passer par les étapes suivantes. Convient à une organisation sur un seul site. Si vous avez plusieurs sites ou clients, passez plutôt par les étapes : sinon, tout s\'applique à l\'entité racine.', 'configurationglpiauto') }}
           </p>
           <button
             type="submit"
             name="finish"
             class="btn btn-outline-dark flex-shrink-0"
             id="cga-wizard-express-finish"
+            {{ can_update ? '' : 'disabled' }}
             onclick="return confirm('{{ __('Ceci va créer/modifier de vraies entités dans GLPI selon les réglages recommandés du profil sélectionné, sans passer en revue chaque étape. Continuer ?', 'configurationglpiauto')|e('js') }}');"
           >
             <span id="cga-wizard-express-finish-label">{{ __('Terminer avec les réglages recommandés', 'configurationglpiauto') }}</span>
@@ -523,8 +549,10 @@
           <div id="cga-category-preview">
             {% for branch in categories_preview %}
               <div class="cga-category-branch-preview mb-2" data-branch="{{ branch.key }}">
-                <strong>{{ branch.icon }} {{ branch.name }}</strong>
-                {{ _self.category_tree(branch.children) }}
+                <details class="cga-fold-inner">
+                  <summary><strong>{{ branch.icon }} {{ branch.name }}</strong> ({{ branch.children|length }})</summary>
+                  {{ _self.category_tree(branch.children) }}
+                </details>
 
                 {% if branch.key == 'batiment' %}
                   <div class="card mt-2" style="max-width: 640px;">
@@ -615,20 +643,22 @@
               {% set branch_services = services_preview|filter(s => s.branch == branch.key) %}
               {% if branch_services|length %}
                 <div class="cga-service-branch-preview mb-2" data-branch="{{ branch.key }}">
-                  <strong>{{ branch.icon }} {{ branch.name }}</strong>
-                  <ul class="mb-0">
-                    {% for service in branch_services %}
-                      <li>
-                        {{ service.name }}
-                        {% if service.smart_title %}
-                          <span class="badge bg-azure-subtle text-azure-emphasis">{{ __('titre calculé', 'configurationglpiauto') }}</span>
-                        {% endif %}
-                        {% if service.smart_conditional %}
-                          <span class="badge bg-purple-subtle text-purple-emphasis">{{ __('question conditionnelle', 'configurationglpiauto') }}</span>
-                        {% endif %}
-                      </li>
-                    {% endfor %}
-                  </ul>
+                  <details class="cga-fold-inner">
+                    <summary><strong>{{ branch.icon }} {{ branch.name }}</strong> ({{ branch_services|length }})</summary>
+                    <ul class="mb-0">
+                      {% for service in branch_services %}
+                        <li>
+                          {{ service.name }}
+                          {% if service.smart_title %}
+                            <span class="badge bg-azure-subtle text-azure-emphasis">{{ __('titre calculé', 'configurationglpiauto') }}</span>
+                          {% endif %}
+                          {% if service.smart_conditional %}
+                            <span class="badge bg-purple-subtle text-purple-emphasis">{{ __('question conditionnelle', 'configurationglpiauto') }}</span>
+                          {% endif %}
+                        </li>
+                      {% endfor %}
+                    </ul>
+                  </details>
                 </div>
               {% endif %}
             {% endfor %}
@@ -710,7 +740,7 @@
                   {% if state.comment %}<div class="text-muted small">{{ state.comment }}</div>{% endif %}
                 </div>
                 {% if state.name in state_recommended_names %}
-                  <span class="badge bg-azure-subtle text-azure-emphasis">{{ __('recommandé', 'configurationglpiauto') }}</span>
+                  <span class="badge bg-azure-subtle text-azure-emphasis flex-shrink-0">{{ __('recommandé', 'configurationglpiauto') }}</span>
                 {% endif %}
               </li>
             {% endfor %}
@@ -1333,7 +1363,10 @@
           <label class="form-check-label" for="cga-software-dictionary-enabled">{{ __('Créer un dictionnaire des logiciels courants (une seule fiche par logiciel)', 'configurationglpiauto') }}</label>
         </div>
         <p class="text-muted small mb-1">{{ __('L\'agent remonte « Mozilla Firefox (x64 fr) », « Mozilla Firefox 131.0 (x64 en-US) »… : sans dictionnaire, GLPI crée un logiciel par variante et le nombre d\'installations ou de licences devient faux. Le nom est ramené à « Mozilla Firefox », la version reste dans la version du logiciel. Java, Python et Visual C++ gardent leur version majeure, car plusieurs s\'installent côte à côte.', 'configurationglpiauto') }}</p>
-        <p class="text-muted small mb-3">{{ software_dictionary_preview|default([])|join(', ') }}</p>
+        <details class="cga-fold-inner small mb-3">
+          <summary>{{ __('Voir la liste (%d)', 'configurationglpiauto')|format(software_dictionary_preview|default([])|length) }}</summary>
+          <p class="text-muted mb-0">{{ software_dictionary_preview|default([])|join(', ') }}</p>
+        </details>
 
         {# Issue #304 #}
         <div class="form-check form-switch mb-2">
@@ -1379,11 +1412,14 @@
             <input type="checkbox" name="asset_type_icons_enabled" value="1" class="form-check-input" id="cga-asset-type-icons-enabled" {{ config.asset_type_icons_enabled|default(0) ? 'checked' : '' }}>
             <label class="form-check-label" for="cga-asset-type-icons-enabled">{{ __('Ajouter des icônes', 'configurationglpiauto') }}</label>
           </div>
-          {% for itemtype, types in asset_types_preview %}
-            <p class="text-muted small mb-1">
-              {% for type in types %}<span class="cga-asset-type-icon" style="display: none;">{{ type.icon }}</span> {{ type.name }}{% if not loop.last %}, {% endif %}{% endfor %}
-            </p>
-          {% endfor %}
+          <details class="cga-fold-inner small">
+            <summary>{{ __('Voir la liste (%d)', 'configurationglpiauto')|format(asset_types_preview|reduce((total, types) => total + types|length, 0)) }}</summary>
+            {% for itemtype, types in asset_types_preview %}
+              <p class="text-muted small mb-1">
+                {% for type in types %}<span class="cga-asset-type-icon" style="display: none;">{{ type.icon }}</span> {{ type.name }}{% if not loop.last %}, {% endif %}{% endfor %}
+              </p>
+            {% endfor %}
+          </details>
         </div>
 
         <div class="form-check form-switch mb-2">
@@ -1425,11 +1461,14 @@
         </div>
         <div id="cga-recurring-ticket-library-fields" style="display: none;" class="mb-3">
           <p class="text-muted small mb-1">{{ __('Contenu prêt à l\'emploi uniquement : aucune planification automatique créée : à sélectionner vous-même dans Configuration > Intitulés > Assistance > Tickets récurrents une fois le groupe et la fréquence décidés.', 'configurationglpiauto') }}</p>
-          <ul class="mb-0">
-            {% for tpl in recurring_ticket_library_preview %}
-              <li>{{ tpl.name }}</li>
-            {% endfor %}
-          </ul>
+          <details class="cga-fold-inner">
+            <summary>{{ __('Voir la liste (%d)', 'configurationglpiauto')|format(recurring_ticket_library_preview|length) }}</summary>
+            <ul class="mb-0">
+              {% for tpl in recurring_ticket_library_preview %}
+                <li>{{ tpl.name }}</li>
+              {% endfor %}
+            </ul>
+          </details>
         </div>
 
         <div class="form-check form-switch mb-2">
@@ -1463,11 +1502,14 @@
             <input type="checkbox" name="user_category_icons_enabled" value="1" class="form-check-input" id="cga-user-category-icons-enabled" {{ config.user_category_icons_enabled|default(0) ? 'checked' : '' }}>
             <label class="form-check-label" for="cga-user-category-icons-enabled">{{ __('Ajouter des icônes', 'configurationglpiauto') }}</label>
           </div>
-          <ul class="mb-0">
-            {% for category in user_categories_preview %}
-              <li><span class="cga-user-category-icon" style="display: none;">{{ category.icon }}</span> {{ category.name }}</li>
-            {% endfor %}
-          </ul>
+          <details class="cga-fold-inner">
+            <summary>{{ __('Voir la liste (%d)', 'configurationglpiauto')|format(user_categories_preview|length) }}</summary>
+            <ul class="mb-0">
+              {% for category in user_categories_preview %}
+                <li><span class="cga-user-category-icon" style="display: none;">{{ category.icon }}</span> {{ category.name }}</li>
+              {% endfor %}
+            </ul>
+          </details>
         </div>
 
         <div class="form-check form-switch mb-2">
@@ -1547,11 +1589,14 @@
         </div>
         <div id="cga-kb-faq-fields" style="display: none;" class="mb-3">
           <p class="text-muted small mb-1">{{ __('Visibles dans la FAQ du portail libre-service : comment utiliser le catalogue de services, comment signaler un incident ou faire une demande, et 12 fiches de bonnes pratiques de sécurité (mot de passe, hameçonnage, mises à jour, que faire en cas d\'incident...).', 'configurationglpiauto') }}</p>
-          <ul class="mb-0">
-            {% for article in faq_articles_preview %}
-              <li>{{ article.name }}</li>
-            {% endfor %}
-          </ul>
+          <details class="cga-fold-inner">
+            <summary>{{ __('Voir la liste (%d)', 'configurationglpiauto')|format(faq_articles_preview|length) }}</summary>
+            <ul class="mb-0">
+              {% for article in faq_articles_preview %}
+                <li>{{ article.name }}</li>
+              {% endfor %}
+            </ul>
+          </details>
         </div>
 
         <div class="form-check form-switch mb-2">
@@ -1627,7 +1672,7 @@
       {# ---------------------------------------------------------------- Étape 16 : Projets #}
       <div class="cga-wizard-step" data-step="16" style="display: none;">
         <h3 class="mb-1">{{ __('Étape', 'configurationglpiauto') }} 16 : {{ __('Projets', 'configurationglpiauto') }}</h3>
-        <p class="text-muted">{{ __('Optionnel : des intitulés pour le module Projets, aucun n\'existe par défaut dans GLPI (hors les 3 statuts natifs, déjà suffisants : non modifiés dans l\'export de production audité).', 'configurationglpiauto') }}</p>
+        <p class="text-muted">{{ __('Optionnel : des intitulés pour le module Projets, aucun n\'existe par défaut dans GLPI, hors les trois statuts Nouveau, En cours et Fermé, qui sont conservés.', 'configurationglpiauto') }}</p>
 
         <div class="form-check form-switch mb-2">
           <input type="hidden" name="project_taxonomy_enabled" value="0">
@@ -1931,7 +1976,7 @@
           <div class="form-check form-switch mb-1">
             <input type="hidden" name="mail_reject_auto_replies" value="0">
             <input type="checkbox" name="mail_reject_auto_replies" value="1" class="form-check-input" id="cga-mail-reject-auto-replies" {{ config.mail_reject_auto_replies|default(1) ? 'checked' : '' }}>
-            <label class="form-check-label" for="cga-mail-reject-auto-replies">{{ __('Refuser les réponses automatiques, les messages d\'absence et les erreurs de distribution', 'configurationglpiauto') }} <span class="badge bg-azure-subtle text-azure-emphasis">{{ __('recommandé', 'configurationglpiauto') }}</span></label>
+            <label class="form-check-label" for="cga-mail-reject-auto-replies">{{ __('Refuser les réponses automatiques, les messages d\'absence et les erreurs de distribution', 'configurationglpiauto') }} <span class="badge bg-azure-subtle text-azure-emphasis flex-shrink-0">{{ __('recommandé', 'configurationglpiauto') }}</span></label>
           </div>
           <p class="text-muted small mb-2">{{ __('Évite les boucles : un message d\'absence répondant à une notification GLPI recréerait sinon un ticket, puis une notification, puis un message d\'absence... Active les règles natives de GLPI (notifications de GLPI, en-tête Auto-Submitted) et ajoute deux règles : sujets de messages d\'absence, messages de mailer-daemon ou postmaster. Ces messages sont refusés sans réponse.', 'configurationglpiauto') }}</p>
           <div class="form-check form-switch mb-1">
@@ -2009,60 +2054,32 @@
         </div>
 
         <ul class="list-group mb-3">
-          <li class="list-group-item">
-            <strong>{{ __('Profil', 'configurationglpiauto') }} :</strong> <span id="cga-summary-profile"></span>
-          </li>
-          <li class="list-group-item">
-            <strong>{{ __('Structure', 'configurationglpiauto') }} :</strong> <span id="cga-summary-mode"></span>
-          </li>
-          <li class="list-group-item">
-            <strong>{{ __('Arborescence', 'configurationglpiauto') }} :</strong> <span id="cga-summary-tree"></span>
-          </li>
-          <li class="list-group-item">
-            <strong>{{ __('Calendrier', 'configurationglpiauto') }} :</strong> <span id="cga-summary-calendar"></span>
-          </li>
-          <li class="list-group-item">
-            <strong>{{ __('SLA', 'configurationglpiauto') }} :</strong> <span id="cga-summary-sla"></span>
-          </li>
-          <li class="list-group-item">
-            <strong>{{ __('Catégories', 'configurationglpiauto') }} :</strong> <span id="cga-summary-categories"></span>
-          </li>
-          <li class="list-group-item">
-            <strong>{{ __('Catalogue de services', 'configurationglpiauto') }} :</strong> <span id="cga-summary-service-catalog"></span>
-          </li>
-          <li class="list-group-item">
-            <strong>{{ __('Statuts des éléments', 'configurationglpiauto') }} :</strong> <span id="cga-summary-states"></span>
-          </li>
-          <li class="list-group-item">
-            <strong>{{ __('Raisons d\'attente', 'configurationglpiauto') }} :</strong> <span id="cga-summary-wait-reasons"></span>
-          </li>
-          <li class="list-group-item">
-            <strong>{{ __('Personnalisation', 'configurationglpiauto') }} :</strong> <span id="cga-summary-branding"></span>
-          </li>
-          <li class="list-group-item">
-            <strong>{{ __('Réglages généraux', 'configurationglpiauto') }} :</strong> <span id="cga-summary-general-settings"></span>
-          </li>
-          <li class="list-group-item">
-            <strong>{{ __('Modèles de tickets', 'configurationglpiauto') }} :</strong> <span id="cga-summary-ticket-templates"></span>
-          </li>
-          <li class="list-group-item">
-            <strong>{{ __('Droits LDAP', 'configurationglpiauto') }} :</strong> <span id="cga-summary-ldap-rights"></span>
-          </li>
-          <li class="list-group-item">
-            <strong>{{ __('Tâches & solutions', 'configurationglpiauto') }} :</strong> <span id="cga-summary-tasks-solutions"></span>
-          </li>
-          <li class="list-group-item">
-            <strong>{{ __('Suivis, validations & modèles CP', 'configurationglpiauto') }} :</strong> <span id="cga-summary-followups-validations"></span>
-          </li>
-          <li class="list-group-item">
-            <strong>{{ __('Général & Outils', 'configurationglpiauto') }} :</strong> <span id="cga-summary-general-tools"></span>
-          </li>
-          <li class="list-group-item">
-            <strong>{{ __('Projets', 'configurationglpiauto') }} :</strong> <span id="cga-summary-projects"></span>
-          </li>
-          <li class="list-group-item">
-            <strong>{{ __('Réception par e-mail', 'configurationglpiauto') }} :</strong> <span id="cga-summary-mail-collectors"></span>
-          </li>
+          {% for row in [
+            ['profile', 1, __('Profil', 'configurationglpiauto')],
+            ['mode', 2, __('Structure', 'configurationglpiauto')],
+            ['tree', 2, __('Arborescence', 'configurationglpiauto')],
+            ['calendar', 4, __('Calendrier', 'configurationglpiauto')],
+            ['sla', 5, __('SLA', 'configurationglpiauto')],
+            ['categories', 6, __('Catégories', 'configurationglpiauto')],
+            ['service-catalog', 7, __('Catalogue de services', 'configurationglpiauto')],
+            ['states', 8, __('Statuts des éléments', 'configurationglpiauto')],
+            ['wait-reasons', 9, __('Raisons d\'attente', 'configurationglpiauto')],
+            ['ticket-templates', 10, __('Modèles de tickets', 'configurationglpiauto')],
+            ['tasks-solutions', 11, __('Tâches & solutions', 'configurationglpiauto')],
+            ['followups-validations', 12, __('Suivis, validations & modèles CP', 'configurationglpiauto')],
+            ['ldap-rights', 13, __('Droits LDAP', 'configurationglpiauto')],
+            ['general-settings', 14, __('Réglages généraux', 'configurationglpiauto')],
+            ['general-tools', 15, __('Général & Outils', 'configurationglpiauto')],
+            ['projects', 16, __('Projets', 'configurationglpiauto')],
+            ['branding', 17, __('Personnalisation', 'configurationglpiauto')],
+            ['smtp', 18, __('Configuration SMTP', 'configurationglpiauto')],
+            ['mail-collectors', 19, __('Réception par e-mail', 'configurationglpiauto')]
+          ] %}
+            <li class="list-group-item d-flex align-items-start gap-2">
+              <div class="flex-fill"><strong>{{ row[2] }} :</strong> <span id="cga-summary-{{ row[0] }}"></span></div>
+              <button type="button" class="btn btn-sm btn-outline-secondary flex-shrink-0 cga-goto-step" data-goto="{{ row[1] }}" aria-label="{{ __('Modifier : %s', 'configurationglpiauto')|format(row[2]) }}">{{ __('Modifier', 'configurationglpiauto') }}</button>
+            </li>
+          {% endfor %}
           {% if docker_inventory %}
             <li class="list-group-item">
               <strong>{{ __('Inventaire Docker', 'configurationglpiauto') }} :</strong>
@@ -2096,14 +2113,16 @@
         </div>
       </div>
 
-      <div class="mt-4 d-flex gap-2">
+      <div class="mt-4 d-flex flex-wrap gap-2">
         <button type="button" class="btn btn-outline-secondary" id="cga-wizard-prev">{{ __('Précédent', 'configurationglpiauto') }}</button>
         <button type="button" class="btn btn-primary" id="cga-wizard-next">{{ __('Suivant', 'configurationglpiauto') }}</button>
+        <button type="button" class="btn btn-outline-secondary" id="cga-wizard-to-summary">{{ __('Aller au récapitulatif', 'configurationglpiauto') }}</button>
         <button
           type="submit"
           name="finish"
           class="btn btn-primary"
           id="cga-wizard-finish"
+          {{ can_update ? '' : 'hidden disabled' }}
           style="display: none;"
           onclick="return confirm('{{ __('Ceci va créer/modifier de vraies entités dans GLPI (et, si activés, un calendrier et une personnalisation graphique) selon les choix faits. Continuer ?', 'configurationglpiauto')|e('js') }}');"
         >
@@ -2124,6 +2143,7 @@
   var stepIndicator = document.getElementById('cga-wizard-stepindicator');
   var prevBtn = document.getElementById('cga-wizard-prev');
   var nextBtn = document.getElementById('cga-wizard-next');
+  var toSummaryBtn = document.getElementById('cga-wizard-to-summary');
   var finishBtn = document.getElementById('cga-wizard-finish');
   var finishLabel = document.getElementById('cga-wizard-finish-label');
   var wizardForm = document.getElementById('cga-wizard-form');
@@ -4061,6 +4081,10 @@
       ? projectsParts.join(', ')
       : "{{ __('Aucun', 'configurationglpiauto')|e('js') }}";
 
+    document.getElementById('cga-summary-smtp').textContent = smtpEnabledInput.checked
+      ? "{{ __('Modifiée', 'configurationglpiauto')|e('js') }}"
+      : "{{ __('Inchangée', 'configurationglpiauto')|e('js') }}";
+
     // Issue #429
     var mailboxCount = mailCollectorsEnabledInput.checked
       ? Array.prototype.filter.call(document.querySelectorAll('.cga-mail-mailbox input[name$="[address]"]'), function (i) { return i.value.trim() !== ''; }).length
@@ -4339,6 +4363,7 @@
     stepIndicator.textContent = "{{ __('Étape', 'configurationglpiauto')|e('js') }} " + currentStep + "/" + STEP_COUNT + " - " + stepLabels[currentStep - 1];
     prevBtn.style.display = currentStep === 1 ? 'none' : '';
     nextBtn.style.display = currentStep === STEP_COUNT ? 'none' : '';
+    toSummaryBtn.style.display = nextBtn.style.display;
     finishBtn.style.display = currentStep === STEP_COUNT ? '' : 'none';
 
     if (currentStep === STEP_COUNT) {
@@ -4365,7 +4390,7 @@
   // perdre (WCAG 2.4.3).
   function goToStep(n, button) {
     showStep(n);
-    if (button.style.display === 'none') {
+    if (!button || button.style.display === 'none') {
       var heading = document.querySelector('.cga-wizard-step[data-step="' + currentStep + '"] h3');
       if (heading) {
         heading.setAttribute('tabindex', '-1');
@@ -4375,6 +4400,31 @@
   }
   prevBtn.addEventListener('click', function () { goToStep(currentStep - 1, prevBtn); });
   nextBtn.addEventListener('click', function () { goToStep(currentStep + 1, nextBtn); });
+  toSummaryBtn.addEventListener('click', function () { goToStep(STEP_COUNT, toSummaryBtn); });
+  document.querySelectorAll('.cga-goto-step').forEach(function (button) {
+    button.addEventListener('click', function () { goToStep(parseInt(button.dataset.goto, 10), null); });
+  });
+
+  // Entrée dans un champ activait le premier bouton d'envoi du formulaire, « Configuration express » :
+  // rien ne s'applique sans un clic sur un bouton.
+  wizardForm.addEventListener('keydown', function (event) {
+    if (event.key === 'Enter' && event.target.matches('input:not([type="file"]), select')) {
+      event.preventDefault();
+    }
+  });
+
+  // Sans profil choisi, la configuration express n'aurait aucun réglage recommandé à appliquer.
+  wizardForm.addEventListener('click', function (event) {
+    var firstProfile = wizardForm.querySelector('input[name="configurationprofiles_id"]');
+    if (!expressFinishBtn.contains(event.target) || !firstProfile || wizardForm.querySelector('input[name="configurationprofiles_id"]:checked')) {
+      return;
+    }
+    event.preventDefault();
+    event.stopPropagation();
+    firstProfile.setCustomValidity("{{ __('Choisissez d\'abord un profil.', 'configurationglpiauto')|e('js') }}");
+    firstProfile.reportValidity();
+    firstProfile.setCustomValidity('');
+  }, true);
 
   // Un champ refusé par le navigateur dans une étape masquée bloquait « Terminer » sans rien dire :
   // son étape est affichée et le champ est marqué en erreur (WCAG 3.3.1). Seul le premier compte.

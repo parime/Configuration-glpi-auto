@@ -176,6 +176,32 @@ final class ConfigSettings
         return self::save($post, $files);
     }
 
+    /** Blocs de l'onglet Audit : bouton d'enregistrement => bloc où revenir (ancre). */
+    private const AUDIT_BLOCKS = [
+        'save_custom_check'   => 'cga-custom-checks',
+        'delete_custom_check' => 'cga-custom-checks',
+        'save_park'           => 'cga-park-settings',
+        'save_exposure'       => 'cga-exposure-settings',
+        'save_api_access'     => 'cga-api-settings',
+        'save_health'         => 'cga-health-settings',
+        'save_database'       => 'cga-database-settings',
+        'save_unused'         => 'cga-unused-settings',
+        'save_drift'          => 'cga-drift-settings',
+        'save_report'         => 'cga-report-settings',
+    ];
+
+    /**
+     * Fin d'adresse du bloc qui vient d'être enregistré (« #bloc »), pour y revenir ; vide ailleurs.
+     *
+     * @param array<string, mixed> $post
+     */
+    public static function anchor(array $post): string
+    {
+        $blocks = array_intersect_key(self::AUDIT_BLOCKS, $post);
+
+        return $blocks === [] ? '' : '#' . reset($blocks);
+    }
+
     /**
      * Enregistrement d'un bloc de réglages, droits déjà vérifiés par handle() (appelée directement
      * par les tests, sans session web).

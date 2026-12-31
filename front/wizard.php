@@ -115,6 +115,7 @@ use GlpiPlugin\Configurationglpiauto\VipBuilder;
 use GlpiPlugin\Configurationglpiauto\WaitReasonBuilder;
 use GlpiPlugin\Configurationglpiauto\WebhookTemplateBuilder;
 use GlpiPlugin\Configurationglpiauto\WebsiteUpdateFormBuilder;
+use GlpiPlugin\Configurationglpiauto\WizardResult;
 
 // Les pages front sont incluses depuis une méthode du routeur GLPI : $CFG_GLPI n'y est
 // visible qu'après une déclaration globale explicite.
@@ -1156,7 +1157,9 @@ if (isset($_POST['finish'])) {
     if ($marketplaceRegistrationSaved > 0) {
         $messages[] = __('Clé d\'enregistrement GLPI Network enregistrée.', 'configurationglpiauto');
     }
-    Session::addMessageAfterRedirect(implode(' ', $messages));
+    // Des dizaines de lignes : la page de retour les garde à l'écran, la notification l'annonce.
+    WizardResult::store($messages);
+    Session::addMessageAfterRedirect(__('Configuration appliquée : le détail est affiché en haut de cette page.', 'configurationglpiauto'));
 
     Html::redirect(ConfigurationProfile::getSearchURL());
 }
@@ -1180,6 +1183,9 @@ foreach (Config::PRIORITY_LEVELS as $priority) {
 }
 
 \Glpi\Application\View\TemplateRenderer::getInstance()->display('@configurationglpiauto/wizard.html.twig', [
+    'can_update'       => (bool) Session::haveRight(Config::$rightname, UPDATE),
+    'wizard_result'    => WizardResult::take(),
+    'audit_url'        => Session::haveRight('config', READ) ? \GlpiPlugin\Configurationglpiauto\FrontUrl::get('audit.php') : null,
     'prereq_checks'    => checkEnvironmentPrerequisites(),
     'rights_preview'   => checkDeploymentRights(),
     'config'           => $config->fields,

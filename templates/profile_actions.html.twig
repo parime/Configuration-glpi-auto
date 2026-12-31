@@ -24,10 +24,10 @@
 {% if blueprint_url or add_url %}
 <div class="mb-3 d-flex flex-wrap gap-2">
    {% if blueprint_url %}
-      <a class="btn btn-outline-primary" href="{{ blueprint_url }}"><i class="ti ti-upload"></i> {{ __('Importer un Blueprint (JSON)', 'configurationglpiauto') }}</a>
+      <a class="btn btn-outline-primary" href="{{ blueprint_url }}"><i class="ti ti-upload me-1" aria-hidden="true"></i>{{ __('Importer un Blueprint (JSON)', 'configurationglpiauto') }}</a>
    {% endif %}
    {% if add_url %}
-      <a class="btn btn-primary" href="{{ add_url }}"><i class="ti ti-plus"></i> {{ __('Ajouter') }}</a>
+      <a class="btn btn-primary" href="{{ add_url }}"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Ajouter') }}</a>
    {% endif %}
 </div>
 {% endif %}
