@@ -17,6 +17,7 @@
 {# Issue #349 : préparer un parcours guidé (GuideView::editor()) : l'arbre, puis l'étape à remplir. #}
 {% import '@configurationglpiauto/knowledge/_editor_step.html.twig' as steps %}
 {% set token = csrf_token() %}
+<div class="cga-knowledge">
 <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
    <a class="text-decoration-underline" href="{{ guides_url }}"><i class="ti ti-arrow-left me-1" aria-hidden="true"></i>{{ __('Tous les parcours', 'configurationglpiauto') }}</a>
    <h2 class="mb-0 ms-md-2">{{ guide.name }}</h2>
@@ -71,3 +72,4 @@
    </div>
 </div>
 <script src="{{ js_path('/plugins/configurationglpiauto/js/knowledge.js') }}"></script>
+</div>

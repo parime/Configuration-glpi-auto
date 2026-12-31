@@ -293,6 +293,11 @@
 
 /* Issue #349 : carte de la base de connaissances. Une seule liste imbriquée : la carte la dessine de gauche
    à droite avec des traits, la liste (et tout écran étroit) de haut en bas. */
+/* Palettes sombres de GLPI : la couleur des textes secondaires y reste celle du thème clair, illisible. */
+[data-glpi-theme-dark="1"] .cga-knowledge {
+    --tblr-secondary-color: var(--tblr-muted);
+}
+
 .cga-knowledge-search {
     flex: 1 1 14rem;
     max-width: 24rem;

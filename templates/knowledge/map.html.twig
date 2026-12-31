@@ -17,7 +17,7 @@
 {# Issue #349 : carte de la base de connaissances (KnowledgeMap::load()). Repliage, recherche et choix
    carte / liste : public/js/knowledge.js, sans rien demander au serveur. #}
 {% import '@configurationglpiauto/knowledge/_node.html.twig' as tree %}
-<div class="cga-knowledge-map" id="cga-knowledge-map" data-view="map">
+<div class="cga-knowledge cga-knowledge-map" id="cga-knowledge-map" data-view="map">
    <div class="d-flex flex-wrap align-items-start gap-2 mb-3">
       <div>
          <h2 class="mb-1"><i class="ti ti-sitemap me-2" aria-hidden="true"></i>{{ __('Carte de la base de connaissances', 'configurationglpiauto') }}</h2>

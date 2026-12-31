@@ -16,7 +16,7 @@
 
 {# Issue #349 : onglet « Connaissances » de la page du plugin (KnowledgeSettings::view()), inclus par config.html.twig. #}
 {% set k = knowledge.settings %}
-<form method="post" action="{{ action }}" class="card" id="cga-knowledge-settings">
+<form method="post" action="{{ action }}" class="card cga-knowledge" id="cga-knowledge-settings">
    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
    <div class="card-header"><h3 class="card-title"><i class="ti ti-sitemap me-2" aria-hidden="true"></i>{{ __('Base de connaissances : carte et parcours guidés', 'configurationglpiauto') }}</h3></div>
    <div class="card-body">
