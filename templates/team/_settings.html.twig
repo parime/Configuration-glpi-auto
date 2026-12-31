@@ -17,16 +17,18 @@
 {% set options = team.settings %}
 {% set form = team.form %}
 <div class="alert alert-info" role="note">
-   <h3 class="alert-title"><i class="ti ti-user-shield me-1" aria-hidden="true"></i>{{ __('Avant d\'activer', 'configurationglpiauto') }}</h3>
-   <ul class="mb-0">
-      <li>{{ __('Informez les personnes concernées, et leurs représentants si votre pays le demande : ces fonctions utilisent des données sur leur travail.', 'configurationglpiauto') }}</li>
-      <li>{{ __('N\'en faites pas un outil d\'évaluation : ni notation, ni prime, ni sanction. Il n\'existe volontairement aucun classement de personnes et aucun point retiré.', 'configurationglpiauto') }}</li>
-      <li>{{ __('Préférez la qualité à la vitesse, et changez d\'indicateur de temps en temps : un seul chiffre suivi longtemps finit par être travaillé pour lui-même.', 'configurationglpiauto') }}</li>
-   </ul>
+   <div>
+      <h3 class="alert-title"><i class="ti ti-user-shield me-1" aria-hidden="true"></i>{{ __('Avant d\'activer', 'configurationglpiauto') }}</h3>
+      <ul class="mb-0">
+         <li>{{ __('Informez les personnes concernées, et leurs représentants si votre pays le demande : ces fonctions utilisent des données sur leur travail.', 'configurationglpiauto') }}</li>
+         <li>{{ __('N\'en faites pas un outil d\'évaluation : ni notation, ni prime, ni sanction. Il n\'existe volontairement aucun classement de personnes et aucun point retiré.', 'configurationglpiauto') }}</li>
+         <li>{{ __('Préférez la qualité à la vitesse, et changez d\'indicateur de temps en temps : un seul chiffre suivi longtemps finit par être travaillé pour lui-même.', 'configurationglpiauto') }}</li>
+      </ul>
+   </div>
 </div>
 {% if not team.workday_enabled %}
-   <div class="alert alert-warning"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('Défis et badges s\'affichent dans l\'onglet « Ma journée », qui n\'est pas activé.', 'configurationglpiauto') }}
-      <a href="{{ team.workday_url }}" class="text-decoration-underline">{{ __('Activer l\'onglet', 'configurationglpiauto') }}</a></div>
+   <div class="alert alert-warning"><div><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('Défis et badges s\'affichent dans l\'onglet « Ma journée », qui n\'est pas activé.', 'configurationglpiauto') }}
+      <a href="{{ team.workday_url }}" class="text-decoration-underline">{{ __('Activer l\'onglet', 'configurationglpiauto') }}</a></div></div>
 {% endif %}
 
 <form method="post" action="{{ action }}" class="card mb-3" id="cga-team-settings">
@@ -86,8 +88,8 @@
                   <tr>
                      <td><i class="{{ challenge.icon }} me-1" aria-hidden="true"></i>{{ challenge.name }}{% if challenge.name != challenge.label %}<div class="small text-body-secondary">{{ challenge.label }}</div>{% endif %}</td>
                      <td>{{ challenge.group }}<div class="small text-body-secondary">{{ challenge.entity }}{% if challenge.recursive %} ({{ __('et ses sous-entités', 'configurationglpiauto') }}){% endif %}</div></td>
-                     <td>{{ __('Du %1$s au %2$s', 'configurationglpiauto')|format(challenge.begin, challenge.end) }}</td>
-                     <td>{{ challenge.target }}</td>
+                     <td class="text-nowrap">{{ __('Du %1$s au %2$s', 'configurationglpiauto')|format(challenge.begin, challenge.end) }}</td>
+                     <td class="text-nowrap">{{ challenge.target }}</td>
                      <td class="text-end">
                         {% if can_edit %}
                            <form method="post" action="{{ action }}" class="d-inline-flex gap-2">

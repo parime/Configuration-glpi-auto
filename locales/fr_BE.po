@@ -15758,3 +15758,523 @@ msgid "Espace de service"
 msgid_plural "Espaces de service"
 msgstr[0] "Espace de service"
 msgstr[1] "Espaces de service"
+
+#: templates/team/_badges.html.twig
+msgid "Mes badges"
+msgstr "Mes badges"
+
+#: templates/team/_badges.html.twig
+msgid ""
+"Calculés sur vos douze derniers mois, dans les entités affichées, et jamais "
+"enregistrés. Vous seul voyez ces nombres ; ils ne servent pas à vous "
+"évaluer."
+msgstr ""
+"Calculés sur vos douze derniers mois, dans les entités affichées, et jamais "
+"enregistrés. Vous seul voyez ces nombres ; ils ne servent pas à vous "
+"évaluer."
+
+#: templates/team/_badges.html.twig
+msgid "Obtenu"
+msgstr "Obtenu"
+
+#: templates/team/_badges.html.twig
+#, php-format
+msgid "%1$d sur %2$d"
+msgstr "%1$d sur %2$d"
+
+#: templates/team/_badges.html.twig
+msgid ""
+"Les membres de vos groupes voient les badges que vous avez obtenus, sans "
+"aucun nombre."
+msgstr ""
+"Les membres de vos groupes voient les badges que vous avez obtenus, sans "
+"aucun nombre."
+
+#: templates/team/_badges.html.twig
+msgid "Ne plus les montrer"
+msgstr "Ne plus les montrer"
+
+#: templates/team/_badges.html.twig
+msgid "Vous seul voyez vos badges."
+msgstr "Vous seul voyez vos badges."
+
+#: templates/team/_badges.html.twig
+msgid "Montrer mes badges obtenus à mon équipe"
+msgstr "Montrer mes badges obtenus à mon équipe"
+
+#: templates/team/_badges.html.twig
+msgid "Badges de l'équipe"
+msgstr "Badges de l'équipe"
+
+#: templates/team/_badges.html.twig
+msgid ""
+"Par ordre alphabétique : seules les personnes qui l'ont accepté "
+"apparaissent."
+msgstr ""
+"Par ordre alphabétique : seules les personnes qui l'ont accepté "
+"apparaissent."
+
+#: templates/team/_challenges.html.twig
+msgid "Résultat provisoire"
+msgstr "Résultat provisoire"
+
+#: templates/team/_challenges.html.twig templates/team/_settings.html.twig
+msgid "Défis d'équipe"
+msgstr "Défis d'équipe"
+
+#: templates/team/_challenges.html.twig
+msgid ""
+"Un objectif commun, jamais individuel : aucun chiffre par personne n'est "
+"calculé, et ces résultats ne servent pas à évaluer quelqu'un."
+msgstr ""
+"Un objectif commun, jamais individuel : aucun chiffre par personne n'est "
+"calculé, et ces résultats ne servent pas à évaluer quelqu'un."
+
+#: templates/team/_challenges.html.twig
+msgid "Objectif atteint"
+msgstr "Objectif atteint"
+
+#: templates/team/_challenges.html.twig
+#, php-format
+msgid "Objectif : %s"
+msgstr "Objectif : %s"
+
+#: templates/team/_challenges.html.twig
+msgid "L'équipe a trop peu de membres actifs : aucun chiffre n'est affiché."
+msgstr "L'équipe a trop peu de membres actifs : aucun chiffre n'est affiché."
+
+#: templates/team/_challenges.html.twig
+#, php-format
+msgid ""
+"Pas encore assez de données pour un chiffre fiable : %1$d sur %2$d (%3$s)."
+msgstr ""
+"Pas encore assez de données pour un chiffre fiable : %1$d sur %2$d (%3$s)."
+
+#: templates/team/_challenges.html.twig
+#, php-format
+msgid "Calculé sur : %1$d (%2$s)"
+msgstr "Calculé sur : %1$d (%2$s)"
+
+#: templates/team/_challenges.html.twig
+#, php-format
+msgid "%1$d sur %2$d (%3$s)"
+msgstr "%1$d sur %2$d (%3$s)"
+
+#: templates/team/_challenges.html.twig
+#, php-format
+msgid "Résultat enregistré à partir du %s."
+msgstr "Résultat enregistré à partir du %s."
+
+#: templates/team/_challenges.html.twig
+msgid "Comment est-ce calculé ?"
+msgstr "Comment est-ce calculé ?"
+
+#: templates/team/_challenges.html.twig
+#, php-format
+msgid "Ancienneté retenue : %d jours au moins."
+msgstr "Ancienneté retenue : %d jours au moins."
+
+#: templates/team/_challenges.html.twig templates/team/_settings.html.twig
+msgid "Limite :"
+msgstr "Limite :"
+
+#: templates/team/_challenges.html.twig
+msgid "Aucun défi en cours pour vos groupes."
+msgstr "Aucun défi en cours pour vos groupes."
+
+#: templates/team/_challenges.html.twig
+#, php-format
+msgid ""
+"Tickets attribués au groupe ou à ses membres actuels, comptés une seule fois"
+" ; tickets supprimés, fusionnés ou en doublon exclus. Jours entiers, fuseau "
+"%s. Valeurs arrondies au dixième inférieur."
+msgstr ""
+"Tickets attribués au groupe ou à ses membres actuels, comptés une seule fois"
+" ; tickets supprimés, fusionnés ou en doublon exclus. Jours entiers, fuseau "
+"%s. Valeurs arrondies au dixième inférieur."
+
+#: templates/team/_challenges.html.twig
+msgid "Défis terminés"
+msgstr "Défis terminés"
+
+#: templates/team/_challenges.html.twig templates/team/_settings.html.twig
+msgid "Défi"
+msgstr "Défi"
+
+#: templates/team/_challenges.html.twig templates/team/_settings.html.twig
+msgid "Équipe"
+msgstr "Équipe"
+
+#: templates/team/_challenges.html.twig templates/team/_settings.html.twig
+msgid "Période"
+msgstr "Période"
+
+#: templates/team/_challenges.html.twig templates/team/_settings.html.twig
+msgid "Objectif"
+msgstr "Objectif"
+
+#: templates/team/_challenges.html.twig
+msgid "Pas assez de données"
+msgstr "Pas assez de données"
+
+#: templates/team/_settings.html.twig
+msgid "Avant d'activer"
+msgstr "Avant d'activer"
+
+#: templates/team/_settings.html.twig
+msgid ""
+"Informez les personnes concernées, et leurs représentants si votre pays le "
+"demande : ces fonctions utilisent des données sur leur travail."
+msgstr ""
+"Informez les personnes concernées, et leurs représentants si votre pays le "
+"demande : ces fonctions utilisent des données sur leur travail."
+
+#: templates/team/_settings.html.twig
+msgid ""
+"N'en faites pas un outil d'évaluation : ni notation, ni prime, ni sanction. "
+"Il n'existe volontairement aucun classement de personnes et aucun point "
+"retiré."
+msgstr ""
+"N'en faites pas un outil d'évaluation : ni notation, ni prime, ni sanction. "
+"Il n'existe volontairement aucun classement de personnes et aucun point "
+"retiré."
+
+#: templates/team/_settings.html.twig
+msgid ""
+"Préférez la qualité à la vitesse, et changez d'indicateur de temps en temps "
+": un seul chiffre suivi longtemps finit par être travaillé pour lui-même."
+msgstr ""
+"Préférez la qualité à la vitesse, et changez d'indicateur de temps en temps "
+": un seul chiffre suivi longtemps finit par être travaillé pour lui-même."
+
+#: templates/team/_settings.html.twig
+msgid ""
+"Défis et badges s'affichent dans l'onglet « Ma journée », qui n'est pas "
+"activé."
+msgstr ""
+"Défis et badges s'affichent dans l'onglet « Ma journée », qui n'est pas "
+"activé."
+
+#: templates/team/_settings.html.twig
+msgid "Activer l'onglet"
+msgstr "Activer l'onglet"
+
+#: templates/team/_settings.html.twig
+msgid "Activation"
+msgstr "Activation"
+
+#: templates/team/_settings.html.twig
+msgid ""
+"Chaque technicien voit les défis de ses groupes, s'il a accès à toutes les "
+"entités comptées."
+msgstr ""
+"Chaque technicien voit les défis de ses groupes, s'il a accès à toutes les "
+"entités comptées."
+
+#: templates/team/_settings.html.twig
+msgid "Badges personnels"
+msgstr "Badges personnels"
+
+#: templates/team/_settings.html.twig
+msgid ""
+"Chacun ne voit que les siens. Lui seul peut choisir de les montrer à son "
+"équipe, et changer d'avis à tout moment."
+msgstr ""
+"Chacun ne voit que les siens. Lui seul peut choisir de les montrer à son "
+"équipe, et changer d'avis à tout moment."
+
+#: templates/team/_settings.html.twig
+msgid "Seuils des badges, sur douze mois (0 : badge retiré)"
+msgstr "Seuils des badges, sur douze mois (0 : badge retiré)"
+
+#: templates/team/_settings.html.twig
+msgid "Groupes à qui proposer les badges (aucun : tous les techniciens)"
+msgstr "Groupes à qui proposer les badges (aucun : tous les techniciens)"
+
+#: templates/team/_settings.html.twig
+msgid "Défis préparés"
+msgstr "Défis préparés"
+
+#: templates/team/_settings.html.twig
+msgid "Supprimer ce défi et son résultat ?"
+msgstr "Supprimer ce défi et son résultat ?"
+
+#: templates/team/_settings.html.twig
+msgid "Aucun défi pour le moment."
+msgstr "Aucun défi pour le moment."
+
+#: templates/team/_settings.html.twig
+msgid "Modifier le défi"
+msgstr "Modifier le défi"
+
+#: templates/team/_settings.html.twig
+msgid "Nouveau défi"
+msgstr "Nouveau défi"
+
+#: templates/team/_settings.html.twig
+msgid "Équipe (groupe)"
+msgstr "Équipe (groupe)"
+
+#: templates/team/_settings.html.twig
+#, php-format
+msgid "%d membres actifs au moins, pour ne jamais désigner une personne."
+msgstr "%d membres actifs au moins, pour ne jamais désigner une personne."
+
+#: templates/team/_settings.html.twig
+msgid "Compter aussi les sous-entités"
+msgstr "Compter aussi les sous-entités"
+
+#: templates/team/_settings.html.twig
+msgid "Indicateur"
+msgstr "Indicateur"
+
+#: templates/team/_settings.html.twig
+msgid "Objectif (en %, ou note sur 5 pour la satisfaction)"
+msgstr "Objectif (en %, ou note sur 5 pour la satisfaction)"
+
+#: templates/team/_settings.html.twig
+msgid "Premier jour"
+msgstr "Premier jour"
+
+#: templates/team/_settings.html.twig
+msgid "Dernier jour, compris"
+msgstr "Dernier jour, compris"
+
+#: templates/team/_settings.html.twig
+msgid "Nombre minimal de tickets ou de réponses"
+msgstr "Nombre minimal de tickets ou de réponses"
+
+#: templates/team/_settings.html.twig
+msgid "En dessous, aucun chiffre n'est affiché : il ne voudrait rien dire."
+msgstr "En dessous, aucun chiffre n'est affiché : il ne voudrait rien dire."
+
+#: templates/team/_settings.html.twig
+msgid "Ancienneté d'un ticket ancien (jours)"
+msgstr "Ancienneté d'un ticket ancien (jours)"
+
+#: templates/team/_settings.html.twig
+msgid "Sert seulement à l'indicateur « Tickets anciens traités »."
+msgstr "Sert seulement à l'indicateur « Tickets anciens traités »."
+
+#: templates/team/_settings.html.twig
+msgid "Nom affiché (facultatif)"
+msgstr "Nom affiché (facultatif)"
+
+#: templates/team/_settings.html.twig
+#, php-format
+msgid ""
+"Jours entiers dans le fuseau du serveur (%1$s). Le résultat est enregistré "
+"%2$d jours après la fin, par l'action automatique « teamchallenges »."
+msgstr ""
+"Jours entiers dans le fuseau du serveur (%1$s). Le résultat est enregistré "
+"%2$d jours après la fin, par l'action automatique « teamchallenges »."
+
+#: templates/team/_settings.html.twig
+msgid "Créer le défi"
+msgstr "Créer le défi"
+
+#: templates/team/_settings.html.twig
+msgid "Ce que mesure chaque indicateur, et ses limites"
+msgstr "Ce que mesure chaque indicateur, et ses limites"
+
+#: front/badge.form.php
+msgid "Vos badges sont visibles des membres de vos groupes."
+msgstr "Vos badges sont visibles des membres de vos groupes."
+
+#: front/badge.form.php
+msgid "Vos badges ne sont plus visibles que de vous."
+msgstr "Vos badges ne sont plus visibles que de vous."
+
+#: src/ConfigSettings.php
+msgid "Onglet de l'accueil"
+msgstr "Onglet de l'accueil"
+
+#: src/ConfigSettings.php
+msgid "Défis et badges"
+msgstr "Défis et badges"
+
+#: src/Install/BackupPage.php
+msgid "Défis d'équipe et leurs résultats"
+msgstr "Défis d'équipe et leurs résultats"
+
+#: src/Install/BackupPage.php
+msgid "Personnes qui montrent leurs badges à leur équipe"
+msgstr "Personnes qui montrent leurs badges à leur équipe"
+
+#: src/Team/Badges.php
+msgid "Résolu pour de bon"
+msgstr "Résolu pour de bon"
+
+#: src/Team/Badges.php
+msgid "Tickets résolus et jamais rouverts"
+msgstr "Tickets résolus et jamais rouverts"
+
+#: src/Team/Badges.php
+msgid "À l'heure"
+msgstr "À l'heure"
+
+#: src/Team/Badges.php
+msgid "Tickets résolus avant leur échéance"
+msgstr "Tickets résolus avant leur échéance"
+
+#: src/Team/Badges.php
+msgid "Savoir partagé"
+msgstr "Savoir partagé"
+
+#: src/Team/Badges.php
+msgid "Articles de la base de connaissances écrits à partir d'un ticket"
+msgstr "Articles de la base de connaissances écrits à partir d'un ticket"
+
+#: src/Team/Challenge.php
+msgid "Défi d'équipe"
+msgid_plural "Défis d'équipe"
+msgstr[0] "Défi d'équipe"
+msgstr[1] "Défis d'équipe"
+
+#: src/Team/ChallengeCron.php
+msgid "Enregistre le résultat des défis d'équipe terminés"
+msgstr "Enregistre le résultat des défis d'équipe terminés"
+
+#: src/Team/ChallengeForm.php
+msgid "Défi supprimé."
+msgstr "Défi supprimé."
+
+#: src/Team/ChallengeForm.php src/Team/ChallengeForm.php
+msgid "Ce défi n'existe plus ou ne vous est pas accessible."
+msgstr "Ce défi n'existe plus ou ne vous est pas accessible."
+
+#: src/Team/ChallengeForm.php
+msgid ""
+"Choisissez un groupe à qui l'on peut attribuer des tickets dans cette "
+"entité."
+msgstr ""
+"Choisissez un groupe à qui l'on peut attribuer des tickets dans cette "
+"entité."
+
+#: src/Team/ChallengeForm.php
+#, php-format
+msgid ""
+"Ce groupe a moins de %d membres actifs : le chiffre désignerait une "
+"personne."
+msgstr ""
+"Ce groupe a moins de %d membres actifs : le chiffre désignerait une "
+"personne."
+
+#: src/Team/ChallengeForm.php
+msgid "Défi non enregistré."
+msgstr "Défi non enregistré."
+
+#: src/Team/ChallengeForm.php
+msgid "Défi enregistré."
+msgstr "Défi enregistré."
+
+#: src/Team/ChallengeForm.php
+msgid "Choisissez un indicateur."
+msgstr "Choisissez un indicateur."
+
+#: src/Team/ChallengeForm.php
+#, php-format
+msgid "L'objectif doit être compris entre 1 et %d."
+msgstr "L'objectif doit être compris entre 1 et %d."
+
+#: src/Team/ChallengeForm.php
+msgid ""
+"Indiquez un premier et un dernier jour, un an au plus, qui ne soient pas "
+"déjà passés."
+msgstr ""
+"Indiquez un premier et un dernier jour, un an au plus, qui ne soient pas "
+"déjà passés."
+
+#: src/Team/Indicator.php
+msgid "tickets"
+msgstr "tickets"
+
+#: src/Team/Indicator.php
+msgid "Tickets résolus dans les délais"
+msgstr "Tickets résolus dans les délais"
+
+#: src/Team/Indicator.php
+msgid ""
+"Parmi les tickets résolus pendant la période et qui ont une échéance de "
+"résolution (SLA), part de ceux résolus avant cette échéance."
+msgstr ""
+"Parmi les tickets résolus pendant la période et qui ont une échéance de "
+"résolution (SLA), part de ceux résolus avant cette échéance."
+
+#: src/Team/Indicator.php
+msgid ""
+"Un ticket en retard et toujours ouvert ne compte pas encore : surveillez "
+"aussi les tickets anciens."
+msgstr ""
+"Un ticket en retard et toujours ouvert ne compte pas encore : surveillez "
+"aussi les tickets anciens."
+
+#: src/Team/Indicator.php
+msgid "Tickets sans réouverture"
+msgstr "Tickets sans réouverture"
+
+#: src/Team/Indicator.php
+msgid ""
+"Parmi les tickets résolus pendant la période, y compris ceux rouverts "
+"depuis, part de ceux qui n'ont jamais été rouverts."
+msgstr ""
+"Parmi les tickets résolus pendant la période, y compris ceux rouverts "
+"depuis, part de ceux qui n'ont jamais été rouverts."
+
+#: src/Team/Indicator.php
+msgid ""
+"Une réouverture peut venir d'un nouveau besoin du demandeur. Un ticket "
+"résolu sans solution écrite ne garde aucune trace de réouverture."
+msgstr ""
+"Une réouverture peut venir d'un nouveau besoin du demandeur. Un ticket "
+"résolu sans solution écrite ne garde aucune trace de réouverture."
+
+#: src/Team/Indicator.php
+msgid "Satisfaction moyenne"
+msgstr "Satisfaction moyenne"
+
+#: src/Team/Indicator.php
+msgid ""
+"Moyenne sur 5 des enquêtes de satisfaction auxquelles les demandeurs ont "
+"répondu pendant la période."
+msgstr ""
+"Moyenne sur 5 des enquêtes de satisfaction auxquelles les demandeurs ont "
+"répondu pendant la période."
+
+#: src/Team/Indicator.php
+msgid ""
+"Seuls certains demandeurs répondent, et la note juge aussi des choses que "
+"l'équipe ne maîtrise pas. GLPI efface l'enquête d'un ticket rouvert."
+msgstr ""
+"Seuls certains demandeurs répondent, et la note juge aussi des choses que "
+"l'équipe ne maîtrise pas. GLPI efface l'enquête d'un ticket rouvert."
+
+#: src/Team/Indicator.php
+msgid "réponses"
+msgstr "réponses"
+
+#: src/Team/Indicator.php
+msgid "Tickets anciens traités"
+msgstr "Tickets anciens traités"
+
+#: src/Team/Indicator.php
+msgid ""
+"Parmi les tickets déjà ouverts depuis longtemps au premier jour du défi, "
+"part de ceux résolus pendant la période. La liste de départ est fixe : "
+"laisser vieillir un ticket ne rapporte rien."
+msgstr ""
+"Parmi les tickets déjà ouverts depuis longtemps au premier jour du défi, "
+"part de ceux résolus pendant la période. La liste de départ est fixe : "
+"laisser vieillir un ticket ne rapporte rien."
+
+#: src/Team/Indicator.php
+msgid ""
+"Certains tickets anciens attendent un tiers ou une livraison. Un ticket "
+"attribué à l'équipe en cours de route rejoint la liste."
+msgstr ""
+"Certains tickets anciens attendent un tiers ou une livraison. Un ticket "
+"attribué à l'équipe en cours de route rejoint la liste."
+
+#: src/Team/TeamSettings.php
+msgid "Réglages des défis et des badges enregistrés."
+msgstr "Réglages des défis et des badges enregistrés."

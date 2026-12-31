@@ -15903,3 +15903,535 @@ msgid "Espace de service"
 msgid_plural "Espaces de service"
 msgstr[0] "Fachbereich"
 msgstr[1] "Fachbereiche"
+
+#: templates/team/_badges.html.twig
+msgid "Mes badges"
+msgstr "Meine Abzeichen"
+
+#: templates/team/_badges.html.twig
+msgid ""
+"Calculés sur vos douze derniers mois, dans les entités affichées, et jamais "
+"enregistrés. Vous seul voyez ces nombres ; ils ne servent pas à vous "
+"évaluer."
+msgstr ""
+"Berechnet über Ihre letzten zwölf Monate, in den angezeigten Einheiten, und "
+"nie gespeichert. Nur Sie sehen diese Zahlen; sie dienen nicht Ihrer "
+"Bewertung."
+
+#: templates/team/_badges.html.twig
+msgid "Obtenu"
+msgstr "Erhalten"
+
+#: templates/team/_badges.html.twig
+#, php-format
+msgid "%1$d sur %2$d"
+msgstr "%1$d von %2$d"
+
+#: templates/team/_badges.html.twig
+msgid ""
+"Les membres de vos groupes voient les badges que vous avez obtenus, sans "
+"aucun nombre."
+msgstr ""
+"Die Mitglieder Ihrer Gruppen sehen die Abzeichen, die Sie erhalten haben, "
+"ohne jede Zahl."
+
+#: templates/team/_badges.html.twig
+msgid "Ne plus les montrer"
+msgstr "Nicht mehr zeigen"
+
+#: templates/team/_badges.html.twig
+msgid "Vous seul voyez vos badges."
+msgstr "Nur Sie sehen Ihre Abzeichen."
+
+#: templates/team/_badges.html.twig
+msgid "Montrer mes badges obtenus à mon équipe"
+msgstr "Meine erhaltenen Abzeichen dem Team zeigen"
+
+#: templates/team/_badges.html.twig
+msgid "Badges de l'équipe"
+msgstr "Abzeichen des Teams"
+
+#: templates/team/_badges.html.twig
+msgid ""
+"Par ordre alphabétique : seules les personnes qui l'ont accepté "
+"apparaissent."
+msgstr ""
+"In alphabetischer Reihenfolge: Nur Personen, die zugestimmt haben, "
+"erscheinen hier."
+
+#: templates/team/_challenges.html.twig
+msgid "Résultat provisoire"
+msgstr "Vorläufiges Ergebnis"
+
+#: templates/team/_challenges.html.twig templates/team/_settings.html.twig
+msgid "Défis d'équipe"
+msgstr "Team-Herausforderungen"
+
+#: templates/team/_challenges.html.twig
+msgid ""
+"Un objectif commun, jamais individuel : aucun chiffre par personne n'est "
+"calculé, et ces résultats ne servent pas à évaluer quelqu'un."
+msgstr ""
+"Ein gemeinsames Ziel, nie ein persönliches: Es wird keine Zahl pro Person "
+"berechnet, und diese Ergebnisse dienen nicht der Bewertung einzelner "
+"Personen."
+
+#: templates/team/_challenges.html.twig
+msgid "Objectif atteint"
+msgstr "Ziel erreicht"
+
+#: templates/team/_challenges.html.twig
+#, php-format
+msgid "Objectif : %s"
+msgstr "Ziel: %s"
+
+#: templates/team/_challenges.html.twig
+msgid "L'équipe a trop peu de membres actifs : aucun chiffre n'est affiché."
+msgstr ""
+"Das Team hat zu wenige aktive Mitglieder: Es wird keine Zahl angezeigt."
+
+#: templates/team/_challenges.html.twig
+#, php-format
+msgid ""
+"Pas encore assez de données pour un chiffre fiable : %1$d sur %2$d (%3$s)."
+msgstr ""
+"Noch nicht genug Daten für eine verlässliche Zahl: %1$d von %2$d (%3$s)."
+
+#: templates/team/_challenges.html.twig
+#, php-format
+msgid "Calculé sur : %1$d (%2$s)"
+msgstr "Berechnet aus: %1$d (%2$s)"
+
+#: templates/team/_challenges.html.twig
+#, php-format
+msgid "%1$d sur %2$d (%3$s)"
+msgstr "%1$d von %2$d (%3$s)"
+
+#: templates/team/_challenges.html.twig
+#, php-format
+msgid "Résultat enregistré à partir du %s."
+msgstr "Das Ergebnis wird ab dem %s gespeichert."
+
+#: templates/team/_challenges.html.twig
+msgid "Comment est-ce calculé ?"
+msgstr "Wie wird das berechnet?"
+
+#: templates/team/_challenges.html.twig
+#, php-format
+msgid "Ancienneté retenue : %d jours au moins."
+msgstr "Berücksichtigtes Alter: mindestens %d Tage."
+
+#: templates/team/_challenges.html.twig templates/team/_settings.html.twig
+msgid "Limite :"
+msgstr "Grenze:"
+
+#: templates/team/_challenges.html.twig
+msgid "Aucun défi en cours pour vos groupes."
+msgstr "Keine laufende Herausforderung für Ihre Gruppen."
+
+#: templates/team/_challenges.html.twig
+#, php-format
+msgid ""
+"Tickets attribués au groupe ou à ses membres actuels, comptés une seule fois"
+" ; tickets supprimés, fusionnés ou en doublon exclus. Jours entiers, fuseau "
+"%s. Valeurs arrondies au dixième inférieur."
+msgstr ""
+"Tickets, die der Gruppe oder ihren aktuellen Mitgliedern zugewiesen sind, "
+"nur einmal gezählt; gelöschte, zusammengeführte und doppelte Tickets "
+"ausgenommen. Ganze Tage, Zeitzone %s. Werte auf eine Nachkommastelle "
+"abgerundet."
+
+#: templates/team/_challenges.html.twig
+msgid "Défis terminés"
+msgstr "Beendete Herausforderungen"
+
+#: templates/team/_challenges.html.twig templates/team/_settings.html.twig
+msgid "Défi"
+msgstr "Herausforderung"
+
+#: templates/team/_challenges.html.twig templates/team/_settings.html.twig
+msgid "Équipe"
+msgstr "Team"
+
+#: templates/team/_challenges.html.twig templates/team/_settings.html.twig
+msgid "Période"
+msgstr "Zeitraum"
+
+#: templates/team/_challenges.html.twig templates/team/_settings.html.twig
+msgid "Objectif"
+msgstr "Ziel"
+
+#: templates/team/_challenges.html.twig
+msgid "Pas assez de données"
+msgstr "Nicht genug Daten"
+
+#: templates/team/_settings.html.twig
+msgid "Avant d'activer"
+msgstr "Vor dem Aktivieren"
+
+#: templates/team/_settings.html.twig
+msgid ""
+"Informez les personnes concernées, et leurs représentants si votre pays le "
+"demande : ces fonctions utilisent des données sur leur travail."
+msgstr ""
+"Informieren Sie die betroffenen Personen und, falls in Ihrem Land "
+"vorgeschrieben, ihre Vertretung: Diese Funktionen nutzen Daten über ihre "
+"Arbeit."
+
+#: templates/team/_settings.html.twig
+msgid ""
+"N'en faites pas un outil d'évaluation : ni notation, ni prime, ni sanction. "
+"Il n'existe volontairement aucun classement de personnes et aucun point "
+"retiré."
+msgstr ""
+"Machen Sie daraus kein Bewertungsinstrument: keine Benotung, keine Prämie, "
+"keine Sanktion. Es gibt bewusst keine Rangliste von Personen und keinen "
+"Punktabzug."
+
+#: templates/team/_settings.html.twig
+msgid ""
+"Préférez la qualité à la vitesse, et changez d'indicateur de temps en temps "
+": un seul chiffre suivi longtemps finit par être travaillé pour lui-même."
+msgstr ""
+"Ziehen Sie Qualität der Geschwindigkeit vor und wechseln Sie gelegentlich "
+"den Indikator: Eine einzige, lange verfolgte Zahl wird irgendwann zum "
+"Selbstzweck."
+
+#: templates/team/_settings.html.twig
+msgid ""
+"Défis et badges s'affichent dans l'onglet « Ma journée », qui n'est pas "
+"activé."
+msgstr ""
+"Herausforderungen und Abzeichen erscheinen auf der Registerkarte „Mein Tag“,"
+" die nicht aktiviert ist."
+
+#: templates/team/_settings.html.twig
+msgid "Activer l'onglet"
+msgstr "Registerkarte aktivieren"
+
+#: templates/team/_settings.html.twig
+msgid "Activation"
+msgstr "Aktivierung"
+
+#: templates/team/_settings.html.twig
+msgid ""
+"Chaque technicien voit les défis de ses groupes, s'il a accès à toutes les "
+"entités comptées."
+msgstr ""
+"Techniker sehen die Herausforderungen ihrer Gruppen, wenn sie Zugriff auf "
+"alle gezählten Einheiten haben."
+
+#: templates/team/_settings.html.twig
+msgid "Badges personnels"
+msgstr "Persönliche Abzeichen"
+
+#: templates/team/_settings.html.twig
+msgid ""
+"Chacun ne voit que les siens. Lui seul peut choisir de les montrer à son "
+"équipe, et changer d'avis à tout moment."
+msgstr ""
+"Jeder sieht nur die eigenen. Nur die Person selbst kann sie dem Team zeigen "
+"und dies jederzeit ändern."
+
+#: templates/team/_settings.html.twig
+msgid "Seuils des badges, sur douze mois (0 : badge retiré)"
+msgstr ""
+"Schwellenwerte der Abzeichen, über zwölf Monate (0: Abzeichen entfernt)"
+
+#: templates/team/_settings.html.twig
+msgid "Groupes à qui proposer les badges (aucun : tous les techniciens)"
+msgstr "Gruppen, denen Abzeichen angeboten werden (keine: alle Techniker)"
+
+#: templates/team/_settings.html.twig
+msgid "Défis préparés"
+msgstr "Eingerichtete Herausforderungen"
+
+#: templates/team/_settings.html.twig
+msgid "Supprimer ce défi et son résultat ?"
+msgstr "Diese Herausforderung und ihr Ergebnis löschen?"
+
+#: templates/team/_settings.html.twig
+msgid "Aucun défi pour le moment."
+msgstr "Noch keine Herausforderung."
+
+#: templates/team/_settings.html.twig
+msgid "Modifier le défi"
+msgstr "Herausforderung bearbeiten"
+
+#: templates/team/_settings.html.twig
+msgid "Nouveau défi"
+msgstr "Neue Herausforderung"
+
+#: templates/team/_settings.html.twig
+msgid "Équipe (groupe)"
+msgstr "Team (Gruppe)"
+
+#: templates/team/_settings.html.twig
+#, php-format
+msgid "%d membres actifs au moins, pour ne jamais désigner une personne."
+msgstr ""
+"Mindestens %d aktive Mitglieder, damit die Zahl nie auf eine einzelne Person"
+" hinweist."
+
+#: templates/team/_settings.html.twig
+msgid "Compter aussi les sous-entités"
+msgstr "Auch Unterentitäten zählen"
+
+#: templates/team/_settings.html.twig
+msgid "Indicateur"
+msgstr "Indikator"
+
+#: templates/team/_settings.html.twig
+msgid "Objectif (en %, ou note sur 5 pour la satisfaction)"
+msgstr "Ziel (in %, oder Note von 5 für die Zufriedenheit)"
+
+#: templates/team/_settings.html.twig
+msgid "Premier jour"
+msgstr "Erster Tag"
+
+#: templates/team/_settings.html.twig
+msgid "Dernier jour, compris"
+msgstr "Letzter Tag, einschließlich"
+
+#: templates/team/_settings.html.twig
+msgid "Nombre minimal de tickets ou de réponses"
+msgstr "Mindestanzahl von Tickets oder Antworten"
+
+#: templates/team/_settings.html.twig
+msgid "En dessous, aucun chiffre n'est affiché : il ne voudrait rien dire."
+msgstr "Darunter wird keine Zahl angezeigt: Sie hätte keine Aussagekraft."
+
+#: templates/team/_settings.html.twig
+msgid "Ancienneté d'un ticket ancien (jours)"
+msgstr "Alter eines alten Tickets (Tage)"
+
+#: templates/team/_settings.html.twig
+msgid "Sert seulement à l'indicateur « Tickets anciens traités »."
+msgstr "Nur für den Indikator „Erledigte alte Tickets“."
+
+#: templates/team/_settings.html.twig
+msgid "Nom affiché (facultatif)"
+msgstr "Angezeigter Name (optional)"
+
+#: templates/team/_settings.html.twig
+#, php-format
+msgid ""
+"Jours entiers dans le fuseau du serveur (%1$s). Le résultat est enregistré "
+"%2$d jours après la fin, par l'action automatique « teamchallenges »."
+msgstr ""
+"Ganze Tage in der Zeitzone des Servers (%1$s). Das Ergebnis wird %2$d Tage "
+"nach dem Ende durch die automatische Aktion „teamchallenges“ gespeichert."
+
+#: templates/team/_settings.html.twig
+msgid "Créer le défi"
+msgstr "Herausforderung erstellen"
+
+#: templates/team/_settings.html.twig
+msgid "Ce que mesure chaque indicateur, et ses limites"
+msgstr "Was jeder Indikator misst, und seine Grenzen"
+
+#: front/badge.form.php
+msgid "Vos badges sont visibles des membres de vos groupes."
+msgstr "Ihre Abzeichen sind für die Mitglieder Ihrer Gruppen sichtbar."
+
+#: front/badge.form.php
+msgid "Vos badges ne sont plus visibles que de vous."
+msgstr "Ihre Abzeichen sind jetzt nur noch für Sie sichtbar."
+
+#: src/ConfigSettings.php
+msgid "Onglet de l'accueil"
+msgstr "Registerkarte der Startseite"
+
+#: src/ConfigSettings.php
+msgid "Défis et badges"
+msgstr "Herausforderungen und Abzeichen"
+
+#: src/Install/BackupPage.php
+msgid "Défis d'équipe et leurs résultats"
+msgstr "Team-Herausforderungen und ihre Ergebnisse"
+
+#: src/Install/BackupPage.php
+msgid "Personnes qui montrent leurs badges à leur équipe"
+msgstr "Personen, die ihre Abzeichen dem Team zeigen"
+
+#: src/Team/Badges.php
+msgid "Résolu pour de bon"
+msgstr "Dauerhaft gelöst"
+
+#: src/Team/Badges.php
+msgid "Tickets résolus et jamais rouverts"
+msgstr "Gelöste und nie wieder geöffnete Tickets"
+
+#: src/Team/Badges.php
+msgid "À l'heure"
+msgstr "Pünktlich"
+
+#: src/Team/Badges.php
+msgid "Tickets résolus avant leur échéance"
+msgstr "Vor ihrer Frist gelöste Tickets"
+
+#: src/Team/Badges.php
+msgid "Savoir partagé"
+msgstr "Geteiltes Wissen"
+
+#: src/Team/Badges.php
+msgid "Articles de la base de connaissances écrits à partir d'un ticket"
+msgstr "Aus einem Ticket geschriebene Artikel der Wissensdatenbank"
+
+#: src/Team/Challenge.php
+msgid "Défi d'équipe"
+msgid_plural "Défis d'équipe"
+msgstr[0] "Team-Herausforderung"
+msgstr[1] "Team-Herausforderungen"
+
+#: src/Team/ChallengeCron.php
+msgid "Enregistre le résultat des défis d'équipe terminés"
+msgstr "Speichert das Ergebnis beendeter Team-Herausforderungen"
+
+#: src/Team/ChallengeForm.php
+msgid "Défi supprimé."
+msgstr "Herausforderung gelöscht."
+
+#: src/Team/ChallengeForm.php src/Team/ChallengeForm.php
+msgid "Ce défi n'existe plus ou ne vous est pas accessible."
+msgstr ""
+"Diese Herausforderung existiert nicht mehr oder ist für Sie nicht "
+"zugänglich."
+
+#: src/Team/ChallengeForm.php
+msgid ""
+"Choisissez un groupe à qui l'on peut attribuer des tickets dans cette "
+"entité."
+msgstr ""
+"Wählen Sie eine Gruppe, der in dieser Einheit Tickets zugewiesen werden "
+"können."
+
+#: src/Team/ChallengeForm.php
+#, php-format
+msgid ""
+"Ce groupe a moins de %d membres actifs : le chiffre désignerait une "
+"personne."
+msgstr ""
+"Diese Gruppe hat weniger als %d aktive Mitglieder: Die Zahl würde auf eine "
+"einzelne Person hinweisen."
+
+#: src/Team/ChallengeForm.php
+msgid "Défi non enregistré."
+msgstr "Herausforderung nicht gespeichert."
+
+#: src/Team/ChallengeForm.php
+msgid "Défi enregistré."
+msgstr "Herausforderung gespeichert."
+
+#: src/Team/ChallengeForm.php
+msgid "Choisissez un indicateur."
+msgstr "Wählen Sie einen Indikator."
+
+#: src/Team/ChallengeForm.php
+#, php-format
+msgid "L'objectif doit être compris entre 1 et %d."
+msgstr "Das Ziel muss zwischen 1 und %d liegen."
+
+#: src/Team/ChallengeForm.php
+msgid ""
+"Indiquez un premier et un dernier jour, un an au plus, qui ne soient pas "
+"déjà passés."
+msgstr ""
+"Geben Sie einen ersten und einen letzten Tag an, höchstens ein Jahr, die "
+"nicht schon vorbei sind."
+
+#: src/Team/Indicator.php
+msgid "tickets"
+msgstr "Tickets"
+
+#: src/Team/Indicator.php
+msgid "Tickets résolus dans les délais"
+msgstr "Fristgerecht gelöste Tickets"
+
+#: src/Team/Indicator.php
+msgid ""
+"Parmi les tickets résolus pendant la période et qui ont une échéance de "
+"résolution (SLA), part de ceux résolus avant cette échéance."
+msgstr ""
+"Anteil der Tickets, die vor ihrer Lösungsfrist (SLA) gelöst wurden, unter "
+"den im Zeitraum gelösten Tickets mit einer solchen Frist."
+
+#: src/Team/Indicator.php
+msgid ""
+"Un ticket en retard et toujours ouvert ne compte pas encore : surveillez "
+"aussi les tickets anciens."
+msgstr ""
+"Ein überfälliges, noch offenes Ticket zählt noch nicht: Behalten Sie auch "
+"die alten Tickets im Blick."
+
+#: src/Team/Indicator.php
+msgid "Tickets sans réouverture"
+msgstr "Tickets ohne Wiedereröffnung"
+
+#: src/Team/Indicator.php
+msgid ""
+"Parmi les tickets résolus pendant la période, y compris ceux rouverts "
+"depuis, part de ceux qui n'ont jamais été rouverts."
+msgstr ""
+"Anteil der nie wieder geöffneten Tickets unter den im Zeitraum gelösten, "
+"einschließlich der seitdem wieder geöffneten."
+
+#: src/Team/Indicator.php
+msgid ""
+"Une réouverture peut venir d'un nouveau besoin du demandeur. Un ticket "
+"résolu sans solution écrite ne garde aucune trace de réouverture."
+msgstr ""
+"Eine Wiedereröffnung kann auf einem neuen Bedarf des Antragstellers beruhen."
+" Ein ohne schriftliche Lösung gelöstes Ticket behält keine Spur einer "
+"Wiedereröffnung."
+
+#: src/Team/Indicator.php
+msgid "Satisfaction moyenne"
+msgstr "Durchschnittliche Zufriedenheit"
+
+#: src/Team/Indicator.php
+msgid ""
+"Moyenne sur 5 des enquêtes de satisfaction auxquelles les demandeurs ont "
+"répondu pendant la période."
+msgstr ""
+"Durchschnitt, auf einer Skala bis 5, der im Zeitraum von den Antragstellern "
+"beantworteten Zufriedenheitsumfragen."
+
+#: src/Team/Indicator.php
+msgid ""
+"Seuls certains demandeurs répondent, et la note juge aussi des choses que "
+"l'équipe ne maîtrise pas. GLPI efface l'enquête d'un ticket rouvert."
+msgstr ""
+"Nur manche Antragsteller antworten, und die Note bewertet auch Dinge, die "
+"das Team nicht beeinflussen kann. GLPI löscht die Umfrage eines wieder "
+"geöffneten Tickets."
+
+#: src/Team/Indicator.php
+msgid "réponses"
+msgstr "Antworten"
+
+#: src/Team/Indicator.php
+msgid "Tickets anciens traités"
+msgstr "Erledigte alte Tickets"
+
+#: src/Team/Indicator.php
+msgid ""
+"Parmi les tickets déjà ouverts depuis longtemps au premier jour du défi, "
+"part de ceux résolus pendant la période. La liste de départ est fixe : "
+"laisser vieillir un ticket ne rapporte rien."
+msgstr ""
+"Anteil der im Zeitraum gelösten Tickets unter denen, die am ersten Tag der "
+"Herausforderung schon lange offen waren. Die Ausgangsliste steht fest: Ein "
+"Ticket liegen zu lassen bringt nichts."
+
+#: src/Team/Indicator.php
+msgid ""
+"Certains tickets anciens attendent un tiers ou une livraison. Un ticket "
+"attribué à l'équipe en cours de route rejoint la liste."
+msgstr ""
+"Manche alten Tickets warten auf Dritte oder eine Lieferung. Ein unterwegs "
+"dem Team zugewiesenes Ticket kommt zur Liste hinzu."
+
+#: src/Team/TeamSettings.php
+msgid "Réglages des défis et des badges enregistrés."
+msgstr "Einstellungen für Herausforderungen und Abzeichen gespeichert."

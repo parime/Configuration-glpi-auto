@@ -23,6 +23,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   la page ; l'agenda du jour, d'après le planning de GLPI. Désactivé par défaut, sans entrée de menu,
   réglé dans l'onglet « Ma journée » de la page du plugin (blocs, délai d'alerte, profils).
 
+- **Défis d'équipe et badges personnels** (#337). Dans « Ma journée », une équipe suit un objectif commun
+  sur une période : tickets résolus dans les délais, tickets sans réouverture, satisfaction moyenne ou
+  tickets anciens traités. La règle de calcul et ses limites sont écrites à côté du chiffre ; en dessous
+  d'un nombre minimal de tickets ou de trois membres, aucun chiffre n'est affiché. Le résultat est
+  enregistré trois jours après la fin. Chaque technicien voit aussi trois badges sur ses douze derniers mois ; lui
+  seul peut choisir de les montrer à son équipe, sans aucun nombre, et changer d'avis à tout moment. Pas
+  de points, pas de classement de personnes. Désactivé par défaut, réglé dans l'onglet « Ma journée » de
+  la page du plugin.
+
 ### Changed
 
 - **Page du plugin, sauvegardes** (#348). La page « Sauvegardes » est désormais sous l'onglet « Général »,

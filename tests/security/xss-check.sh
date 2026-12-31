@@ -86,7 +86,7 @@ for url in wizard.php profile.php "profile.form.php?id=$(id profile)" "profile.f
   history.php "history_restore.php?id=$(id history)" \
   "history_restore.php?itemtype=GlpiPlugin%5CConfigurationglpiauto%5CConfigurationProfile&id=$(id profile)" \
   fueltype.php "fueltype.form.php?id=$(id fueltype)" space.php "space.form.php?id=$(id space)" "space.form.php?id=$(id space)&review=1" audit.php antivirus.php blueprint_import.php deploy.php referentials.php assetimport.php ruleimport.php "history_restore.php?id=$(id rule_import)" "history_restore.php?id=$(id asset_import)" "history_restore.php?id=$(id hidden_items)" \
-  "config.php?tab=general" "config.php?tab=controls" "config.php?tab=eol" "config.php?tab=workday"; do
+  "config.php?tab=general" "config.php?tab=controls" "config.php?tab=eol" "config.php?tab=workday" "config.php?tab=team" "config.php?tab=team&challenge=$(id challenge)"; do
   check "front/$url" "$P/$url"
 done
 

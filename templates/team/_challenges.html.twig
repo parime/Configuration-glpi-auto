@@ -108,8 +108,8 @@
                      <tr>
                         <td>{{ challenge.name }}{% if challenge.name != challenge.label %}<div class="small text-body-secondary">{{ challenge.label }}</div>{% endif %}</td>
                         <td>{{ challenge.group }}</td>
-                        <td>{{ __('Du %1$s au %2$s', 'configurationglpiauto')|format(challenge.begin, challenge.end) }}</td>
-                        <td>{{ challenge.target }}</td>
+                        <td class="text-nowrap">{{ __('Du %1$s au %2$s', 'configurationglpiauto')|format(challenge.begin, challenge.end) }}</td>
+                        <td class="text-nowrap">{{ challenge.target }}</td>
                         <td>
                            {% if challenge.value is null %}
                               {{ __('Pas assez de données', 'configurationglpiauto') }}

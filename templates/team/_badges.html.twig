@@ -24,7 +24,7 @@
          <div class="col-md-4">
             <div class="card h-100" data-cga-badge="{{ badge.earned ? 'earned' : 'pending' }}">
                <div class="card-body p-3 d-flex align-items-center gap-3">
-                  <span class="avatar {{ badge.earned ? 'bg-' ~ badge.color ~ '-subtle text-' ~ badge.color ~ '-emphasis' : 'bg-secondary-subtle text-secondary-emphasis' }}" aria-hidden="true"><i class="{{ badge.icon }}"></i></span>
+                  <span class="avatar flex-shrink-0 {{ badge.earned ? 'bg-' ~ badge.color ~ '-subtle text-' ~ badge.color ~ '-emphasis' : 'bg-secondary-subtle text-secondary-emphasis' }}" aria-hidden="true"><i class="{{ badge.icon }}"></i></span>
                   <div>
                      <strong>{{ badge.label }}</strong>
                      {% if badge.earned %}<span class="badge bg-green-subtle text-green-emphasis ms-1"><i class="ti ti-check me-1" aria-hidden="true"></i>{{ __('Obtenu', 'configurationglpiauto') }}</span>{% endif %}

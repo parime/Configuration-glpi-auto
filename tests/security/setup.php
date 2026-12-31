@@ -101,6 +101,11 @@ if (($argv[1] ?? '') === 'xss') {
     $ids['space'] = (int) (new \GlpiPlugin\Configurationglpiauto\Space\ServiceSpace())->add(
         \GlpiPlugin\Configurationglpiauto\Space\ServiceSpace::draftInput('hr', 'fr_FR', 0, true, $content)
     );
+    // #337 : défi d'équipe au nom piégé, relu dans les réglages.
+    $ids['challenge'] = (int) (new \GlpiPlugin\Configurationglpiauto\Team\Challenge())->add([
+        'name' => $canary, 'entities_id' => 0, 'indicator' => 'lasting', 'target' => 90,
+        'begin_date' => date('Y-m-d'), 'end_date' => date('Y-m-d', time() + 30 * DAY_TIMESTAMP),
+    ]);
     // #609 : règle créée par un import (préfixe et valeur piégés), relue depuis l'historique.
     $rows = \GlpiPlugin\Configurationglpiauto\RuleImport\RuleTableParser::parse(
         "critere;valeur;profil\nmemberof;" . $canary . ";Self-Service\n",
@@ -267,5 +272,10 @@ $content['collector'] = ['include' => true, 'address' => 'rh@exemple.test', 'ser
 $ids['space'] = (int) (new \GlpiPlugin\Configurationglpiauto\Space\ServiceSpace())->add(
     \GlpiPlugin\Configurationglpiauto\Space\ServiceSpace::draftInput('hr', 'fr_FR', 0, true, $content)
 );
+// #337 : défi d'équipe, sans groupe : visible des seules personnes qui règlent le plugin.
+$ids['challenge'] = (int) (new \GlpiPlugin\Configurationglpiauto\Team\Challenge())->add([
+    'name' => 'Defi securite', 'entities_id' => 0, 'indicator' => 'lasting', 'target' => 90,
+    'begin_date' => date('Y-m-d'), 'end_date' => date('Y-m-d', time() + 30 * DAY_TIMESTAMP),
+]);
 
 echo json_encode($ids), "\n";
