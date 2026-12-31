@@ -38,7 +38,7 @@
    {% elseif step == 'upload' %}
       <p>{{ __('Apportez l\'historique d\'un autre outil d\'assistance ou d\'un suivi tenu dans un tableur : une ligne par ticket. Vous choisissez ensuite quelle colonne correspond à quel champ du ticket, puis un aperçu à blanc, sans rien écrire, montre le résultat avant l\'import. Les personnes sont reconnues par adresse e-mail ou par nom ; une personne inconnue est signalée, jamais créée. Réimporter le même fichier met à jour les tickets au lieu de les recréer. Aucune notification n\'est envoyée.', 'configurationglpiauto') }}</p>
       <p class="text-muted small"><i class="ti ti-brand-jira me-1"></i>{{ __('Vos tickets viennent de Jira ?', 'configurationglpiauto') }} <a href="{{ jira_url }}" class="text-decoration-underline">{{ __('Utilisez l\'import Jira', 'configurationglpiauto') }}</a></p>
-      <form method="post" enctype="multipart/form-data" action="{{ url }}" class="row g-3 align-items-end">
+      <form method="post" enctype="multipart/form-data" action="{{ url }}" class="row g-3 align-items-end" data-cga-keep="csv-tickets">
          <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
          <div class="col-md-6"><label class="form-label" for="tickets_csv">{{ __('Fichier CSV des tickets', 'configurationglpiauto') }}</label><input type="file" id="tickets_csv" name="tickets_csv" aria-describedby="cga-csv-file-help" accept=".csv,.txt,text/csv" class="form-control" required>
             <div class="form-text" id="cga-csv-file-help">{{ __('UTF-8 ou Windows-1252 (« CSV » d\'Excel), séparateur virgule, point-virgule ou tabulation : détectés seuls.', 'configurationglpiauto') }}</div></div>

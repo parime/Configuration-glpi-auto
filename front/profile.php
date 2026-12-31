@@ -32,6 +32,8 @@ TemplateRenderer::getInstance()->display('@configurationglpiauto/profile_actions
     // Issue #113 : import d'un Blueprint.
     'blueprint_url' => ConfigurationProfile::canCreate() ? FrontUrl::get('blueprint_import.php') : null,
     'add_url'       => ConfigurationProfile::canCreate() ? ConfigurationProfile::getFormURL() : null,
+    'is_empty'      => countElementsInTable(ConfigurationProfile::getTable()) === 0,
+    'wizard_url'    => UsageTabs::canOpen('wizard') ? FrontUrl::get('wizard.php') : null,
 ]);
 
 Search::show(ConfigurationProfile::class);

@@ -26,11 +26,12 @@
       </p>
     {% endif %}
     {% if not drift.applied %}
-      <div class="alert alert-info mb-0">
-        <i class="ti ti-info-circle me-1"></i>
-        {{ __('Aucun Blueprint n\'a encore été appliqué avec l\'assistant : il n\'y a rien à comparer.', 'configurationglpiauto') }}
-        <a href="{{ drift.wizard_url }}">{{ __('Ouvrir l\'assistant', 'configurationglpiauto') }}</a>
-      </div>
+      {% include '@configurationglpiauto/_empty_list.html.twig' with {
+         text: __('Aucun Blueprint n\'a encore été appliqué avec l\'assistant : il n\'y a rien à comparer.', 'configurationglpiauto'),
+         url: drift.wizard_url,
+         label: __('Ouvrir l\'assistant', 'configurationglpiauto'),
+         icon: 'ti-wand',
+      } only %}
     {% elseif drift.items is empty %}
       <div class="alert alert-success mb-0">
         <i class="ti ti-circle-check me-1"></i>

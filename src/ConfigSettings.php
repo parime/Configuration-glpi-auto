@@ -203,6 +203,28 @@ final class ConfigSettings
     }
 
     /**
+     * Suite d'adresse qui rouvre l'élément en cours de modification quand son enregistrement vient d'être
+     * refusé, pour que la saisie y revienne ; vide ailleurs.
+     *
+     * @param array<string, mixed> $post
+     */
+    public static function editedQuery(array $post): string
+    {
+        if (empty($_SESSION['MESSAGE_AFTER_REDIRECT'][ERROR])) {
+            return '';
+        }
+        $challenge = (int) ($post['challenge_id'] ?? 0);
+        if (isset($post['save_challenge']) && $challenge > 0) {
+            return '&challenge=' . $challenge;
+        }
+        $check = $post['custom_check']['id'] ?? '';
+
+        return isset($post['save_custom_check']) && is_string($check) && $check !== ''
+            ? '&custom_check=' . rawurlencode($check)
+            : '';
+    }
+
+    /**
      * Enregistrement d'un bloc de réglages, droits déjà vérifiés par handle() (appelée directement
      * par les tests, sans session web).
      *

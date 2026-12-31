@@ -19,6 +19,7 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Configurationglpiauto\Team;
 
+use GlpiPlugin\Configurationglpiauto\ConfigSettings;
 use Html;
 
 /**
@@ -32,7 +33,7 @@ final class ChallengeBoard
     public const HISTORY = 12;
 
     /**
-     * @return array{current: list<array<string, mixed>>, history: list<array<string, mixed>>, zone: string}
+     * @return array{current: list<array<string, mixed>>, history: list<array<string, mixed>>, zone: string, new_url: string|null}
      */
     public static function view(int $now): array
     {
@@ -50,7 +51,15 @@ final class ChallengeBoard
             ]);
         }
 
-        return ['current' => $current, 'history' => $history, 'zone' => ChallengePeriod::serverZone()->getName()];
+        return [
+            'current' => $current,
+            'history' => $history,
+            'zone'    => ChallengePeriod::serverZone()->getName(),
+            // Liste vide : le bouton pour préparer un défi, à qui peut régler le plugin.
+            'new_url' => ConfigSettings::canEdit()
+                ? ConfigSettings::url(ConfigSettings::TAB_TEAM) . '#cga-challenge-form'
+                : null,
+        ];
     }
 
     /**

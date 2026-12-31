@@ -17350,3 +17350,27 @@ msgstr ""
 #: templates/wizard.html.twig
 msgid "À corriger"
 msgstr "Zu beheben"
+
+msgid "Écrire un article"
+msgstr "Einen Artikel schreiben"
+
+msgid "Aucun espace pour le moment. Choisissez un service et une entité : vous relirez tout avant la création."
+msgstr "Noch kein Bereich. Wählen Sie eine Abteilung und eine Entität: Sie prüfen alles vor der Erstellung."
+
+msgid "Aucun espace pour le moment. Votre profil permet seulement de les consulter."
+msgstr "Noch kein Bereich. Ihr Profil erlaubt nur das Ansehen."
+
+msgid "Préparer un défi"
+msgstr "Eine Herausforderung vorbereiten"
+
+msgid "Importer un fichier de dates"
+msgstr "Eine Datei mit Daten importieren"
+
+msgid "Aucun profil pour le moment. L'assistant configure GLPI pas à pas, même sans profil."
+msgstr "Noch kein Profil. Der Assistent konfiguriert GLPI Schritt für Schritt, auch ohne Profil."
+
+msgid "Votre saisie est conservée : corrigez-la, puis envoyez de nouveau."
+msgstr "Ihre Eingaben bleiben erhalten: Korrigieren Sie sie und senden Sie erneut."
+
+msgid "Choisissez de nouveau les fichiers : le navigateur ne les garde pas."
+msgstr "Wählen Sie die Dateien erneut aus: Der Browser behält sie nicht."

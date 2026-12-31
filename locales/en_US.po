@@ -16796,3 +16796,27 @@ msgstr ""
 #: templates/wizard.html.twig
 msgid "À corriger"
 msgstr "To fix"
+
+msgid "Écrire un article"
+msgstr "Write an article"
+
+msgid "Aucun espace pour le moment. Choisissez un service et une entité : vous relirez tout avant la création."
+msgstr "No space yet. Choose a department and an entity: you will review everything before it is created."
+
+msgid "Aucun espace pour le moment. Votre profil permet seulement de les consulter."
+msgstr "No space yet. Your profile only allows you to view them."
+
+msgid "Préparer un défi"
+msgstr "Prepare a challenge"
+
+msgid "Importer un fichier de dates"
+msgstr "Import a file of dates"
+
+msgid "Aucun profil pour le moment. L'assistant configure GLPI pas à pas, même sans profil."
+msgstr "No profile yet. The wizard configures GLPI step by step, even without a profile."
+
+msgid "Votre saisie est conservée : corrigez-la, puis envoyez de nouveau."
+msgstr "Your input is kept: correct it, then send again."
+
+msgid "Choisissez de nouveau les fichiers : le navigateur ne les garde pas."
+msgstr "Choose the files again: the browser does not keep them."

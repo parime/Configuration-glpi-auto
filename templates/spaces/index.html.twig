@@ -22,7 +22,7 @@
    } %}
 
    {% if can_create %}
-      <form method="get" action="{{ form_url }}" class="card mb-3">
+      <form method="get" action="{{ form_url }}" class="card mb-3" id="cga-space-new">
          <div class="card-header"><h2 class="card-title"><i class="ti ti-layout-grid-add me-1" aria-hidden="true"></i>{{ __('Préparer un espace', 'configurationglpiauto') }}</h2></div>
          <div class="card-body">
             <fieldset class="mb-3">
@@ -58,7 +58,16 @@
    <div class="card">
       <div class="card-header"><h2 class="card-title"><i class="ti ti-list me-1" aria-hidden="true"></i>{{ __('Espaces préparés', 'configurationglpiauto') }}</h2></div>
       {% if spaces is empty %}
-         <div class="card-body text-muted">{{ __('Aucun espace pour le moment.', 'configurationglpiauto') }}</div>
+         <div class="card-body">
+            {% include '@configurationglpiauto/_empty_list.html.twig' with {
+               text: can_create
+                  ? __('Aucun espace pour le moment. Choisissez un service et une entité : vous relirez tout avant la création.', 'configurationglpiauto')
+                  : __('Aucun espace pour le moment. Votre profil permet seulement de les consulter.', 'configurationglpiauto'),
+               url: can_create ? '#cga-space-new' : null,
+               label: __('Préparer un espace', 'configurationglpiauto'),
+               icon: 'ti-layout-grid-add',
+            } only %}
+         </div>
       {% else %}
          <div class="table-responsive">
             <table class="table table-vcenter card-table">

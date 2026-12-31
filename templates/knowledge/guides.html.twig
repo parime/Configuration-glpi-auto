@@ -22,14 +22,19 @@
       <h2 class="mb-1"><i class="ti ti-route me-2" aria-hidden="true"></i>{{ __('Être guidé', 'configurationglpiauto') }}</h2>
       <p class="text-body-secondary mb-0">{{ __('Répondez à quelques questions : vous arrivez à l\'article ou au formulaire qui convient.', 'configurationglpiauto') }}</p>
    </div>
-   {% if can_create %}
+   {% if can_create and guides is not empty %}
       <a href="{{ create_url }}" class="btn btn-primary ms-auto"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Nouveau parcours', 'configurationglpiauto') }}</a>
    {% endif %}
 </div>
 {% if guides is empty %}
-   <div class="alert alert-info mb-0"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ can_create
-      ? __('Aucun parcours pour le moment. Tant qu\'aucun n\'est publié, les utilisateurs ne voient rien de cette page.', 'configurationglpiauto')
-      : __('Aucun parcours ne vous est ouvert pour le moment.', 'configurationglpiauto') }}</div>
+   {% include '@configurationglpiauto/_empty_list.html.twig' with {
+      text: can_create
+         ? __('Aucun parcours pour le moment. Tant qu\'aucun n\'est publié, les utilisateurs ne voient rien de cette page.', 'configurationglpiauto')
+         : __('Aucun parcours ne vous est ouvert pour le moment.', 'configurationglpiauto'),
+      url: can_create ? create_url : null,
+      label: __('Nouveau parcours', 'configurationglpiauto'),
+      icon: 'ti-plus',
+   } only %}
 {% else %}
    <div class="row g-3">
       {% for guide in guides %}

@@ -28,7 +28,12 @@
       {% endif %}
    </div>
    {% if map.nodes is empty %}
-      <div class="alert alert-info mb-0"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('Aucun article ne vous est ouvert pour le moment.', 'configurationglpiauto') }}</div>
+      {% include '@configurationglpiauto/_empty_list.html.twig' with {
+         text: __('Aucun article ne vous est ouvert pour le moment.', 'configurationglpiauto'),
+         url: create_url,
+         label: __('Écrire un article', 'configurationglpiauto'),
+         icon: 'ti-plus',
+      } only %}
    {% else %}
       <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
          <div class="input-icon cga-knowledge-search">

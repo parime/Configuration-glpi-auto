@@ -111,12 +111,19 @@
          </table>
       </div>
    {% else %}
-      <div class="card-body text-body-secondary">{{ __('Aucun défi pour le moment.', 'configurationglpiauto') }}</div>
+      <div class="card-body">
+         {% include '@configurationglpiauto/_empty_list.html.twig' with {
+            text: __('Aucun défi pour le moment.', 'configurationglpiauto'),
+            url: can_edit ? '#cga-challenge-form' : null,
+            label: __('Nouveau défi', 'configurationglpiauto'),
+            icon: 'ti-plus',
+         } only %}
+      </div>
    {% endif %}
 </div>
 
 {% if can_edit %}
-   <form method="post" action="{{ action }}" class="card mb-3" id="cga-challenge-form">
+   <form method="post" action="{{ action }}" class="card mb-3" id="cga-challenge-form" data-cga-keep="challenge">
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
       <input type="hidden" name="challenge_id" value="{{ form.id }}">
       <div class="card-header">

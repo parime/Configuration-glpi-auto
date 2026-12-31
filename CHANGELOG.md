@@ -23,6 +23,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Restauration d'une sauvegarde ou d'un Blueprint.** Chaque réglage porte le nom que lui donne l'assistant,
   et ses valeurs se lisent : Oui ou Non, nom du choix, liste, court tableau. Le nom technique et la valeur
   enregistrée restent disponibles, repliés. Mêmes noms à l'export d'un Blueprint et avant un déploiement.
+- **Saisie conservée après un refus.** Quand un défi, un contrôle personnalisé, un parcours guidé, un Blueprint, un
+  fichier de tickets ou de dates de fin de support est refusé, les champs déjà remplis reviennent, avec la raison
+  au-dessus du formulaire. La modification d'un défi ou d'un contrôle reste ouverte. Les fichiers sont à choisir de
+  nouveau, la page le rappelle.
+- **Listes vides avec un bouton.** Parcours guidés, articles, espaces de service, défis, contrôles personnalisés,
+  écarts avec un Blueprint, dates de fin de support et profils : l'écran vide dit quoi faire et propose le bouton
+  utile, selon les droits de la personne.
 - **Nom du calendrier par défaut** proposé dans la langue de la personne, au lieu de « Standard hours » après une
   installation en ligne de commande. Un calendrier déjà créé garde son nom et l'assistant le retrouve.
 - Alertes de prérequis et de droits de l'assistant : « Conforme » ou « À corriger » au lieu d'émojis.

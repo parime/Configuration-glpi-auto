@@ -100,6 +100,74 @@ final class ScreenErgonomicsTest extends TestCase
         self::assertSame([], $doubled);
     }
 
+    /** Une suppression demande toujours confirmation : sur le bouton ou sur son formulaire. */
+    public function testDeletionsAskForConfirmation(): void
+    {
+        $attributes = '(?:\{%.*?%\}|\{\{.*?\}\}|"[^"]*"|\'[^\']*\'|[^>"\'])*?';
+        $silent = [];
+        $found = 0;
+        foreach (self::templates() as $name => $source) {
+            preg_match_all('#<button\b' . $attributes . '>#s', $source, $buttons, PREG_OFFSET_CAPTURE);
+            foreach ($buttons[0] as [$button, $offset]) {
+                if (preg_match('/\bname="[^"]*(?:purge|delete|remove|unlink|clear|reset|erase)/', $button) !== 1) {
+                    continue;
+                }
+                $found++;
+                $start = strrpos(substr($source, 0, $offset), '<form');
+                $form = '';
+                if ($start !== false && !str_contains(substr($source, $start, $offset - $start), '</form>')) {
+                    preg_match('#<form\b' . $attributes . '>#s', $source, $match, 0, $start);
+                    $form = $match[0] ?? '';
+                }
+                if (preg_match('/confirm\(|data-cga-confirm=/', $button . $form) !== 1) {
+                    $silent[] = $name . ' : ' . $button;
+                }
+            }
+        }
+        self::assertGreaterThan(5, $found);
+        self::assertSame([], $silent);
+    }
+
+    /** La saisie n'est gardée que pour des formulaires nommés, sans champ confidentiel. */
+    public function testKeptFormsHaveANameAndNoConfidentialField(): void
+    {
+        $kept = [];
+        foreach (self::templates() as $name => $source) {
+            preg_match_all('#<form\b[^\n]*data-cga-keep="([a-z-]+)".*?</form>#s', $source, $forms, PREG_SET_ORDER);
+            self::assertCount(substr_count($source, 'data-cga-keep='), $forms, $name);
+            foreach ($forms as [$form, $key]) {
+                self::assertStringContainsString('method="post"', $form, $name);
+                self::assertDoesNotMatchRegularExpression(
+                    '/type="password"|name="[^"]*(?:passw|secret|(?<!csrf_)token|api_?key|credential)/i',
+                    $form,
+                    $name
+                );
+                $kept[] = $key;
+            }
+        }
+        self::assertSame(array_unique($kept), $kept);
+        self::assertGreaterThan(6, count($kept));
+        self::assertStringContainsString("'js/form-draft.js'", (string) file_get_contents(self::ROOT . '/setup.php'));
+    }
+
+    /** Une liste vide passe par l'encadré commun, dont chaque bouton a une adresse, un libellé et une icône. */
+    public function testEmptyListsOfferAnAction(): void
+    {
+        $lists = 0;
+        foreach (self::templates() as $name => $source) {
+            preg_match_all('/_empty_list\.html\.twig\' with \{(.*?)\} only %\}/s', $source, $blocks);
+            self::assertCount(substr_count($source, '/_empty_list.html.twig'), $blocks[1], $name);
+            foreach ($blocks[1] as $block) {
+                $lists++;
+                self::assertMatchesRegularExpression('/\btext:.*\burl:.*\blabel:.*\bicon: \'ti-/s', $block, $name);
+                if (preg_match("/'#([\w-]+)'/", $block, $anchor) === 1) {
+                    self::assertStringContainsString('id="' . $anchor[1] . '"', $source, $name);
+                }
+            }
+        }
+        self::assertGreaterThan(8, $lists);
+    }
+
     /** @return array<string, string> gabarit => source */
     private static function templates(): array
     {

@@ -279,7 +279,7 @@
             <p class="small text-muted mt-4 mb-0"><i class="ti ti-wifi-off me-1" aria-hidden="true"></i>{{ __('Serveur sans accès à Internet ? Cochez le mode hors ligne et enregistrez : l\'import de fichiers s\'affichera ici.', 'configurationglpiauto') }}</p>
          {% endif %}
          {% if can_edit and eol.enabled and eol.offline %}
-            <form method="post" enctype="multipart/form-data" action="{{ action }}" class="row g-2 align-items-end mt-4">
+            <form method="post" enctype="multipart/form-data" action="{{ action }}" class="row g-2 align-items-end mt-4" data-cga-keep="eol-import">
                <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
                <div class="col-12 small text-muted"><i class="ti ti-wifi-off me-1"></i>{{ __('Sans accès à Internet : sur un autre poste, enregistrez https://endoflife.date/api/v1/products/windows/ dans un fichier (windows étant le produit voulu), puis importez-le ici.', 'configurationglpiauto') }}</div>
                <div class="col-md-3">

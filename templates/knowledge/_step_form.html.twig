@@ -18,7 +18,7 @@
 {% import 'components/form/fields_macros.html.twig' as fields %}
 {% set kind = edited ? edited.kind : 'article' %}
 {% set is_root = edited and not edited.parent %}
-<form method="post" action="{{ action }}" class="card border-primary" data-cga-step-form>
+<form method="post" action="{{ action }}" class="card border-primary" data-cga-step-form data-cga-keep="guide-step">
    <input type="hidden" name="_glpi_csrf_token" value="{{ token }}">
    <input type="hidden" name="id" value="{{ guide.id }}">
    {% if edited %}<input type="hidden" name="step" value="{{ edited.id }}">{% else %}<input type="hidden" name="parent" value="{{ parent.id }}">{% endif %}
