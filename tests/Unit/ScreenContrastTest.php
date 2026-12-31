@@ -79,7 +79,8 @@ final class ScreenContrastTest extends TestCase
         $css = (string) preg_replace('#/\*.*?\*/#s', '', (string) file_get_contents(self::SHEET));
 
         self::assertDoesNotMatchRegularExpression('/#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(/', $css);
-        preg_match_all('/([^{}]+)\{/', $css, $rules);
+        // Une requête @media n'est pas un sélecteur : les règles qu'elle contient restent contrôlées.
+        preg_match_all('/([^{}]+)\{/', (string) preg_replace('/@media[^{]*\{/', '', $css), $rules);
         self::assertNotEmpty($rules[1]);
         foreach ($rules[1] as $selector) {
             self::assertStringContainsString('.page-body', $selector);
