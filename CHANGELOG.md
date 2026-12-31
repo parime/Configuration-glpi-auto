@@ -29,6 +29,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Contrôles de sécurité de bout en bout vérifiés aussi sur GLPI 12** par l'intégration continue (accès,
+  affichage des saisies libres, import de Blueprint), avec les mêmes exigences que sur GLPI 11. Aucun
+  changement à l'écran.
 - **Page du plugin, environnement** (#349). La page « Environnement » rejoint « Sauvegardes » sous l'onglet
   « Général », pour la même raison ; son adresse ne change pas.
 

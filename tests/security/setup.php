@@ -42,6 +42,10 @@ if (!(new Auth())->login('glpi', 'glpi', false)) {
 
 global $DB;
 
+// Version majeure de GLPI, lue par les scripts : GLPI 12 protège les formulaires autrement (origine de
+// la requête) et redemande le mot de passe avant de toucher aux groupes.
+$glpiMajor = (int) GLPI_VERSION;
+
 if (($argv[1] ?? '') === 'fleet') {
     // Type d'actif Vehicule : son champ « type_carburant » pointe vers une classe de ce plugin, et le
     // controle commun des restes doit le voir retire a la desinstallation.
@@ -153,7 +157,7 @@ if (($argv[1] ?? '') === 'xss') {
     $DB->update('glpi_entities', ['autopurge_delay' => Entity::CONFIG_NEVER], ['id' => 0]);
     Session::changeActiveEntities('all');
     $ids['hidden_items'] = \GlpiPlugin\Configurationglpiauto\Audit\Unused\HiddenConfiguration::hide('unused_categories', [$category])['journal'];
-    echo json_encode($ids), "\n";
+    echo json_encode($ids + ['glpi_major' => $glpiMajor]), "\n";
     exit(0);
 }
 
@@ -163,6 +167,7 @@ if (($argv[1] ?? '') === 'uploads') {
     $table = \GlpiPlugin\Configurationglpiauto\ConfigurationProfile::getTable();
     $latest = $DB->request(['SELECT' => ['snapshot'], 'FROM' => $table, 'ORDER' => 'id DESC', 'LIMIT' => 1])->current();
     echo json_encode([
+        'glpi_major' => $glpiMajor,
         'profiles' => countElementsInTable($table),
         'latest'   => strlen((string) ($latest['snapshot'] ?? '')),
         'endpoint' => (string) \GlpiPlugin\Configurationglpiauto\Config::getConfig()->fields['location_geocoding_endpoint'],
@@ -304,4 +309,4 @@ $ids['challenge'] = (int) (new \GlpiPlugin\Configurationglpiauto\Team\Challenge(
     'begin_date' => date('Y-m-d'), 'end_date' => date('Y-m-d', time() + 30 * DAY_TIMESTAMP),
 ]);
 
-echo json_encode($ids), "\n";
+echo json_encode($ids + ['glpi_major' => $glpiMajor]), "\n";
