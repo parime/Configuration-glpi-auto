@@ -64,6 +64,7 @@ final class FieldGroupLabel
             // Issue #595
             'referentials' => __('Référentiels importés', 'configurationglpiauto'),
             // Issue #429
+            'notification' => __('Notifications', 'configurationglpiauto'),
             'mail' => __('Réception des tickets par e-mail', 'configurationglpiauto'),
             'twofa' => __('Double authentification', 'configurationglpiauto'),
             'configurationprofiles' => __('Profil', 'configurationglpiauto'),
