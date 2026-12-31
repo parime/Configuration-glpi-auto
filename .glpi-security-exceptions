@@ -27,3 +27,11 @@ translated-assertion tests/Integration/FuelTypeTest.php::testGetTypeNameUsesTheR
 translated-assertion tests/Integration/Install/InstallerTest.php::testInstallKeepsTheVendorNeutralAndPlainLanguageProfileNamesStable : nom de profil stocké en base tel quel par l'installeur, traduit seulement à l'affichage
 translated-assertion tests/Integration/Install/EmDashRenameTest.php::testPluginNamesAreRenamedAndCustomNamesKept : nom de catégorie en base renommé par la migration, pas un libellé traduit
 translated-assertion tests/Unit/EmDashRenameTest.php::testVariablePartsAreKept : transformation de chaîne pure (sans GLPI), donnée d'entrée et non libellé traduit
+
+# Issue #349 : carte et parcours guidés de la base de connaissances de GLPI. Leur place est Outils > Base de
+# connaissances (onglets de la base, KnowledgeTab) et le menu de l'interface simplifiée, pas Configuration.
+crawl ariane front/knowledge.php : vues de la base de connaissances native, rangées à sa place (Outils > Base de connaissances)
+crawl ariane front/guide.php : parcours guidé ouvert depuis la base de connaissances native (Outils > Base de connaissances)
+crawl ariane front/guide.form.php : préparation d'un parcours, ouverte depuis la base de connaissances native (Outils > Base de connaissances)
+crawl orphan front/knowledge.php : atteinte par les onglets de la base de connaissances et par le menu de l'interface simplifiée, que le parcours ne suit pas
+crawl orphan front/guide.php : atteinte depuis la liste des parcours, dans un onglet de la base de connaissances

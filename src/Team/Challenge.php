@@ -58,6 +58,36 @@ class Challenge extends CommonDBTM
         return 'ti ti-target-arrow';
     }
 
+    /** Liste et réglage des défis : onglet « Défis et badges » de la page du plugin. */
+    public static function getSearchURL($full = true): string
+    {
+        return ConfigSettings::url(ConfigSettings::TAB_TEAM);
+    }
+
+    public static function getFormURL($full = true): string
+    {
+        return self::getSearchURL($full);
+    }
+
+    public static function getFormURLWithID($id = 0, $full = true): string
+    {
+        return self::getSearchURL($full) . '&challenge=' . (int) $id;
+    }
+
+    /**
+     * Le nom de la table ne suit pas celui de la classe : GLPI ne sait construire le lien du nom que si le type
+     * est donné.
+     */
+    public function rawSearchOptions(): array
+    {
+        return array_map(
+            static fn (array $option): array => ($option['datatype'] ?? '') === 'itemlink' && $option['table'] === self::TABLE
+                ? $option + ['itemtype' => self::class]
+                : $option,
+            parent::rawSearchOptions()
+        );
+    }
+
     public function isEntityAssign()
     {
         return true;

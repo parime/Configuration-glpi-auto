@@ -605,6 +605,19 @@ final class TeamTest extends TestCase
         $this->assertLessThanOrEqual(7, $few);
     }
 
+    /** Liens vers un défi : onglet du plugin ; la recherche de GLPI sait aussi construire le lien du nom. */
+    public function testLinksOfAChallengeOpenTheSettingsTab(): void
+    {
+        $url = ConfigSettings::url(ConfigSettings::TAB_TEAM);
+        $this->assertSame($url, Challenge::getSearchURL());
+        $this->assertSame($url . '&challenge=7', Challenge::getFormURLWithID(7));
+
+        $challenge = $this->challenge();
+        $data = \Search::getDatas(Challenge::class, ['criteria' => [], 'reset' => 'reset'], [1]);
+        $this->assertSame(1, $data['data']['totalcount']);
+        $this->assertStringContainsString('challenge=' . $challenge->getID(), (string) json_encode($data['data']['rows']));
+    }
+
     private function queries(): int
     {
         global $DB;
