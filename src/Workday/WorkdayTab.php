@@ -21,6 +21,11 @@ use Central;
 use CommonGLPI;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Configurationglpiauto\ConfigSettings;
+use GlpiPlugin\Configurationglpiauto\FrontUrl;
+use GlpiPlugin\Configurationglpiauto\Team\Badges;
+use GlpiPlugin\Configurationglpiauto\Team\Challenge;
+use GlpiPlugin\Configurationglpiauto\Team\ChallengeBoard;
+use GlpiPlugin\Configurationglpiauto\Team\TeamSettings;
 use Session;
 
 /**
@@ -70,6 +75,10 @@ class WorkdayTab extends CommonGLPI
      */
     public static function visibleBlocks(array $settings): array
     {
+        // Issue #337 : défis et badges, réglés à part, s'ajoutent aux blocs de l'onglet.
+        if ($settings['enabled']) {
+            $settings['blocks'] = array_merge($settings['blocks'], TeamSettings::blocks());
+        }
         if (
             Session::getCurrentInterface() !== 'central'
             || !WorkdaySettings::isOffered($settings, (int) ($_SESSION['glpiactiveprofile']['id'] ?? 0))
@@ -79,9 +88,12 @@ class WorkdayTab extends CommonGLPI
 
         return array_values(array_filter(
             $settings['blocks'],
-            static fn (string $block): bool => $block === WorkdaySettings::BLOCK_AGENDA
-                ? DayAgenda::canView()
-                : AssignedTickets::canView()
+            static fn (string $block): bool => match ($block) {
+                WorkdaySettings::BLOCK_AGENDA  => DayAgenda::canView(),
+                TeamSettings::BLOCK_CHALLENGES => Challenge::canView(),
+                TeamSettings::BLOCK_BADGES     => Badges::isOffered(TeamSettings::get()),
+                default                        => AssignedTickets::canView(),
+            }
         ));
     }
 
@@ -114,6 +126,9 @@ class WorkdayTab extends CommonGLPI
                 'waiting_url' => AssignedTickets::waitingUrl(),
             ] : null,
             'agenda'       => $shown(WorkdaySettings::BLOCK_AGENDA) ? DayAgenda::today($now) : null,
+            'challenges'   => $shown(TeamSettings::BLOCK_CHALLENGES) ? ChallengeBoard::view($now) : null,
+            'badges'       => $shown(TeamSettings::BLOCK_BADGES) ? Badges::view(TeamSettings::get(), $now) : null,
+            'badges_url'   => FrontUrl::get('badge.form.php'),
         ];
     }
 }

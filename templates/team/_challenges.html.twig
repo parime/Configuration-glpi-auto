@@ -1,0 +1,130 @@
+{#
+ # -------------------------------------------------------------------------
+ # Configuration GLPI Auto plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/Configuration-glpi-auto
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #337 : défis des équipes de la personne (ChallengeBoard::view()), dans l'onglet « Ma journée ». #}
+{% set states = {
+   upcoming: {label: __('À venir', 'configurationglpiauto'), icon: 'ti ti-calendar', color: 'secondary'},
+   running: {label: __('En cours', 'configurationglpiauto'), icon: 'ti ti-player-play', color: 'blue'},
+   provisional: {label: __('Résultat provisoire', 'configurationglpiauto'), icon: 'ti ti-hourglass', color: 'orange'},
+} %}
+<section class="mt-4" aria-labelledby="cga-team-challenges">
+   <h3 class="mb-1" id="cga-team-challenges"><i class="ti ti-target-arrow me-2" aria-hidden="true"></i>{{ __('Défis d\'équipe', 'configurationglpiauto') }}</h3>
+   <p class="text-body-secondary mb-2">
+      {{ __('Un objectif commun, jamais individuel : aucun chiffre par personne n\'est calculé, et ces résultats ne servent pas à évaluer quelqu\'un.', 'configurationglpiauto') }}
+   </p>
+   {% if challenges.current %}
+      <div class="row g-3">
+         {% for challenge in challenges.current %}
+            {% set state = states[challenge.state] %}
+            <div class="col-md-6 col-xxl-4">
+               <div class="card h-100" data-cga-challenge="{{ challenge.id }}">
+                  <div class="card-body p-3">
+                     <div class="d-flex flex-wrap align-items-center gap-2">
+                        <span class="badge bg-{{ state.color }}-subtle text-{{ state.color }}-emphasis"><i class="{{ state.icon }} me-1" aria-hidden="true"></i>{{ state.label }}</span>
+                        {% if challenge.reached|default(false) %}
+                           <span class="badge bg-green-subtle text-green-emphasis"><i class="ti ti-check me-1" aria-hidden="true"></i>{{ __('Objectif atteint', 'configurationglpiauto') }}</span>
+                        {% endif %}
+                        <span class="small text-body-secondary ms-auto">{{ __('Du %1$s au %2$s', 'configurationglpiauto')|format(challenge.begin, challenge.end) }}</span>
+                     </div>
+                     <h4 class="mt-2 mb-0">{{ challenge.name }}</h4>
+                     <div class="small text-body-secondary"><i class="ti ti-users me-1" aria-hidden="true"></i>{{ challenge.group }}, {{ challenge.entity }}{% if challenge.recursive %} ({{ __('et ses sous-entités', 'configurationglpiauto') }}){% endif %}</div>
+                     {% if challenge.state == 'upcoming' %}
+                        <p class="mb-0 mt-3">{{ __('Objectif : %s', 'configurationglpiauto')|format(challenge.target) }}</p>
+                     {% elseif challenge.value is null %}
+                        <p class="mb-0 mt-3"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>
+                           {% if challenge.enough %}
+                              {{ __('L\'équipe a trop peu de membres actifs : aucun chiffre n\'est affiché.', 'configurationglpiauto') }}
+                           {% else %}
+                              {{ __('Pas encore assez de données pour un chiffre fiable : %1$d sur %2$d (%3$s).', 'configurationglpiauto')|format(challenge.total, challenge.min_tickets, challenge.unit) }}
+                           {% endif %}
+                        </p>
+                     {% else %}
+                        <div class="d-flex align-items-baseline gap-2 mt-3">
+                           <strong class="h2 mb-0 cga-team-value">{{ challenge.value }}</strong>
+                           <span class="text-body-secondary">{{ __('Objectif : %s', 'configurationglpiauto')|format(challenge.target) }}</span>
+                        </div>
+                        <div class="cga-team-bar my-2" aria-hidden="true">
+                           <div class="progress"><div class="progress-bar bg-{{ challenge.reached ? 'green' : 'blue' }}" style="width: {{ challenge.bar }}%"></div></div>
+                           <span class="cga-team-goal" style="left: {{ challenge.target_bar }}%"></span>
+                        </div>
+                        <div class="small text-body-secondary">
+                           {% if challenge.good is null %}
+                              {{ __('Calculé sur : %1$d (%2$s)', 'configurationglpiauto')|format(challenge.total, challenge.unit) }}
+                           {% else %}
+                              {{ __('%1$d sur %2$d (%3$s)', 'configurationglpiauto')|format(challenge.good, challenge.total, challenge.unit) }}
+                           {% endif %}
+                        </div>
+                     {% endif %}
+                     {% if challenge.state == 'provisional' %}
+                        <p class="small mb-0 mt-2">{{ __('Résultat enregistré à partir du %s.', 'configurationglpiauto')|format(challenge.final_on) }}</p>
+                     {% endif %}
+                     <details class="mt-2 small">
+                        <summary>{{ __('Comment est-ce calculé ?', 'configurationglpiauto') }}</summary>
+                        <p class="mb-1 mt-1">{{ challenge.rule }}</p>
+                        {% if challenge.indicator == 'old' %}
+                           <p class="mb-1">{{ __('Ancienneté retenue : %d jours au moins.', 'configurationglpiauto')|format(challenge.old_days) }}</p>
+                        {% endif %}
+                        <p class="mb-0 text-body-secondary">{{ __('Limite :', 'configurationglpiauto') }} {{ challenge.limit }}</p>
+                     </details>
+                  </div>
+               </div>
+            </div>
+         {% endfor %}
+      </div>
+   {% else %}
+      <p class="mb-2"><i class="ti ti-target-off me-1" aria-hidden="true"></i>{{ __('Aucun défi en cours pour vos groupes.', 'configurationglpiauto') }}</p>
+   {% endif %}
+   <p class="small text-body-secondary mt-2 mb-2">
+      {{ __('Tickets attribués au groupe ou à ses membres actuels, comptés une seule fois ; tickets supprimés, fusionnés ou en doublon exclus. Jours entiers, fuseau %s. Valeurs arrondies au dixième inférieur.', 'configurationglpiauto')|format(challenges.zone) }}
+   </p>
+   {% if challenges.history %}
+      <details>
+         <summary>{{ __('Défis terminés', 'configurationglpiauto') }} ({{ challenges.history|length }})</summary>
+         <div class="table-responsive mt-2">
+            <table class="table table-sm" data-cga-history>
+               <thead>
+                  <tr>
+                     <th scope="col">{{ __('Défi', 'configurationglpiauto') }}</th>
+                     <th scope="col">{{ __('Équipe', 'configurationglpiauto') }}</th>
+                     <th scope="col">{{ __('Période', 'configurationglpiauto') }}</th>
+                     <th scope="col">{{ __('Objectif', 'configurationglpiauto') }}</th>
+                     <th scope="col">{{ __('Résultat', 'configurationglpiauto') }}</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for challenge in challenges.history %}
+                     <tr>
+                        <td>{{ challenge.name }}{% if challenge.name != challenge.label %}<div class="small text-body-secondary">{{ challenge.label }}</div>{% endif %}</td>
+                        <td>{{ challenge.group }}</td>
+                        <td>{{ __('Du %1$s au %2$s', 'configurationglpiauto')|format(challenge.begin, challenge.end) }}</td>
+                        <td>{{ challenge.target }}</td>
+                        <td>
+                           {% if challenge.value is null %}
+                              {{ __('Pas assez de données', 'configurationglpiauto') }}
+                           {% else %}
+                              {{ challenge.value }}
+                              {% if challenge.reached %}
+                                 <span class="badge bg-green-subtle text-green-emphasis"><i class="ti ti-check me-1" aria-hidden="true"></i>{{ __('Objectif atteint', 'configurationglpiauto') }}</span>
+                              {% endif %}
+                           {% endif %}
+                        </td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      </details>
+   {% endif %}
+</section>

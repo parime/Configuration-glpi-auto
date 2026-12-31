@@ -290,3 +290,21 @@
 .cga-workday-current {
     box-shadow: inset 3px 0 0 var(--tblr-primary);
 }
+
+/* Issue #337 : progression d'un défi, avec un repère à la place de l'objectif. */
+.cga-team-value {
+    font-variant-numeric: tabular-nums;
+}
+
+.cga-team-bar {
+    position: relative;
+}
+
+.cga-team-goal {
+    position: absolute;
+    top: -3px;
+    bottom: -3px;
+    width: 3px;
+    margin-left: -3px;
+    background: var(--tblr-body-color);
+}

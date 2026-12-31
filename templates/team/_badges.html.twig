@@ -1,0 +1,62 @@
+{#
+ # -------------------------------------------------------------------------
+ # Configuration GLPI Auto plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/Configuration-glpi-auto
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #337 : badges de la personne, et ceux que ses collègues acceptent de montrer (Badges::view()). #}
+<section class="mt-4" aria-labelledby="cga-team-badges">
+   <h3 class="mb-1" id="cga-team-badges"><i class="ti ti-award me-2" aria-hidden="true"></i>{{ __('Mes badges', 'configurationglpiauto') }}</h3>
+   <p class="text-body-secondary mb-2">
+      {{ __('Calculés sur vos douze derniers mois, dans les entités affichées, et jamais enregistrés. Vous seul voyez ces nombres ; ils ne servent pas à vous évaluer.', 'configurationglpiauto') }}
+   </p>
+   <div class="row g-3">
+      {% for badge in badges.mine %}
+         <div class="col-md-4">
+            <div class="card h-100" data-cga-badge="{{ badge.earned ? 'earned' : 'pending' }}">
+               <div class="card-body p-3 d-flex align-items-center gap-3">
+                  <span class="avatar {{ badge.earned ? 'bg-' ~ badge.color ~ '-subtle text-' ~ badge.color ~ '-emphasis' : 'bg-secondary-subtle text-secondary-emphasis' }}" aria-hidden="true"><i class="{{ badge.icon }}"></i></span>
+                  <div>
+                     <strong>{{ badge.label }}</strong>
+                     {% if badge.earned %}<span class="badge bg-green-subtle text-green-emphasis ms-1"><i class="ti ti-check me-1" aria-hidden="true"></i>{{ __('Obtenu', 'configurationglpiauto') }}</span>{% endif %}
+                     <div class="small text-body-secondary">{{ badge.rule }} ({{ __('%1$d sur %2$d', 'configurationglpiauto')|format(badge.count, badge.threshold) }})</div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      {% endfor %}
+   </div>
+   <form method="post" action="{{ badges_url }}" class="d-flex flex-wrap align-items-center gap-2 mt-3">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+      {% if badges.shared %}
+         <span><i class="ti ti-eye me-1" aria-hidden="true"></i>{{ __('Les membres de vos groupes voient les badges que vous avez obtenus, sans aucun nombre.', 'configurationglpiauto') }}</span>
+         <button type="submit" name="share_badges" value="0" class="btn btn-sm btn-outline-secondary"><i class="ti ti-eye-off me-1" aria-hidden="true"></i>{{ __('Ne plus les montrer', 'configurationglpiauto') }}</button>
+      {% else %}
+         <span><i class="ti ti-lock me-1" aria-hidden="true"></i>{{ __('Vous seul voyez vos badges.', 'configurationglpiauto') }}</span>
+         <button type="submit" name="share_badges" value="1" class="btn btn-sm btn-outline-secondary"><i class="ti ti-eye me-1" aria-hidden="true"></i>{{ __('Montrer mes badges obtenus à mon équipe', 'configurationglpiauto') }}</button>
+      {% endif %}
+   </form>
+   {% if badges.team %}
+      <h4 class="mt-3 mb-2">{{ __('Badges de l\'équipe', 'configurationglpiauto') }}</h4>
+      <ul class="list-unstyled mb-0">
+         {% for colleague in badges.team %}
+            <li class="d-flex flex-wrap align-items-center gap-2 py-1" data-cga-colleague>
+               <span>{{ colleague.name }}</span>
+               {% for badge in colleague.badges %}
+                  <span class="badge bg-{{ badge.color }}-subtle text-{{ badge.color }}-emphasis"><i class="{{ badge.icon }} me-1" aria-hidden="true"></i>{{ badge.label }}</span>
+               {% endfor %}
+            </li>
+         {% endfor %}
+      </ul>
+      <p class="small text-body-secondary mb-0">{{ __('Par ordre alphabétique : seules les personnes qui l\'ont accepté apparaissent.', 'configurationglpiauto') }}</p>
+   {% endif %}
+</section>

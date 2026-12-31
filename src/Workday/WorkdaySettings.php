@@ -18,6 +18,7 @@
 namespace GlpiPlugin\Configurationglpiauto\Workday;
 
 use Config as CoreConfig;
+use GlpiPlugin\Configurationglpiauto\Team\TeamSettings;
 use Profile as CoreProfile;
 use Session;
 
@@ -128,7 +129,7 @@ final class WorkdaySettings
             'workday_alert_hours' => $settings['alert_hours'],
             'workday_profiles'    => json_encode($settings['profiles']),
         ]);
-        if ($settings['enabled'] && $settings['blocks'] === []) {
+        if ($settings['enabled'] && $settings['blocks'] === [] && TeamSettings::blocks() === []) {
             Session::addMessageAfterRedirect(
                 __('Réglages enregistrés, mais aucun bloc n\'est coché : l\'onglet « Ma journée » n\'est pas affiché.', 'configurationglpiauto'),
                 false,
@@ -156,6 +157,7 @@ final class WorkdaySettings
 
         return [
             'settings' => self::get(),
+            'shown'    => self::get()['enabled'] && (self::get()['blocks'] !== [] || TeamSettings::blocks() !== []),
             'profiles' => $profiles,
             'max'      => self::MAX_ALERT_HOURS,
             'blocks'   => [
