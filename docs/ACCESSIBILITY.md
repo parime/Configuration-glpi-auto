@@ -42,6 +42,7 @@ Mêmes outils, GLPI 11.0.13 en français.
 | Listes d'entité, de groupe, de catégorie, d'article | 4.1.2 | Bouton d'information sans nom | Retiré |
 | Défis et badges | 4.1.2 | Liste multiple sans nom | Corrigé |
 | Imports, audit, plan d'adressage | 4.1.3 | Résultats et alertes sans rôle | Corrigé |
+| Tableaux qui défilent à 320 px (audit, sauvegardes...) | 2.1.1 | Défilement impossible au clavier | Corrigé : le cadre prend le focus quand il défile |
 
 Reste à 320 px : les deux dates du pied de fiche de GLPI dépassent de 4 px sur la fiche d'un modèle.
 

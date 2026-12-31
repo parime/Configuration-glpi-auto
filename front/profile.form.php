@@ -18,6 +18,7 @@
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Configurationglpiauto\Blueprint\BlueprintSerializer;
 use GlpiPlugin\Configurationglpiauto\Blueprint\FieldGroupLabel;
+use GlpiPlugin\Configurationglpiauto\Blueprint\SettingLabel;
 use GlpiPlugin\Configurationglpiauto\Config;
 use GlpiPlugin\Configurationglpiauto\ConfigurationProfile;
 use GlpiPlugin\Configurationglpiauto\Referential\ReferentialBlueprint;
@@ -90,7 +91,7 @@ if (isset($_POST['add'])) {
         \GlpiPlugin\Configurationglpiauto\UsageTabs::display('profiles');
         $groups = [];
         foreach (array_keys($decoded['config'] ?? []) as $field) {
-            $groups[FieldGroupLabel::for($field)][] = $field;
+            $groups[FieldGroupLabel::for($field)][$field] = SettingLabel::full($field);
         }
         ksort($groups);
         $formUrl = \GlpiPlugin\Configurationglpiauto\FrontUrl::get('profile.form.php');

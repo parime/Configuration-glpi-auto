@@ -57,6 +57,12 @@ use Entity;
  */
 class CalendarBuilder
 {
+    /** Nom par défaut dans chaque langue du plugin (locales/*.po, vérifié par CalendarNameTest). */
+    public const DEFAULT_NAMES = [
+        'Horaires standard', 'Standard hours', 'Standardzeiten', 'Horario estándar', 'Orari standard',
+        'Standardowe godziny', 'Horários padrão',
+    ];
+
     /**
      * Issue #322 : calendrier partagé que build() utiliserait, sans rien créer ni modifier (aperçu
      * des écarts de SLA dans l'assistant).
@@ -74,6 +80,28 @@ class CalendarBuilder
     private static function sharedName(Config $config): string
     {
         return trim((string) ($config->fields['calendar_name'] ?? '')) ?: __('Horaires standard', 'configurationglpiauto');
+    }
+
+    /**
+     * Nom proposé par l'assistant. Une installation en ligne de commande enregistre le nom par défaut en
+     * anglais, quelle que soit la langue des personnes : tant que le calendrier n'existe pas, le nom par
+     * défaut est proposé dans la langue de l'utilisateur. Un nom choisi à la main et un calendrier déjà
+     * créé, dans n'importe quelle langue, sont gardés : l'assistant le retrouve et ne le double pas.
+     */
+    public static function displayedName(Config $config): string
+    {
+        $stored = trim((string) ($config->fields['calendar_name'] ?? ''));
+        if ($stored !== '' && !in_array($stored, self::DEFAULT_NAMES, true)) {
+            return $stored;
+        }
+        $calendar = new Calendar();
+        foreach (array_unique(array_filter([$stored, ...self::DEFAULT_NAMES])) as $name) {
+            if (Lookup::loadFirst($calendar, ['name' => $name])) {
+                return $name;
+            }
+        }
+
+        return __('Horaires standard', 'configurationglpiauto');
     }
 
     /**

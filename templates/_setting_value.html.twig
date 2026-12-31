@@ -1,0 +1,43 @@
+{#
+ # -------------------------------------------------------------------------
+ # Configuration GLPI Auto plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/Configuration-glpi-auto
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Valeur d'un réglage préparée par SettingValue::view(). Usage : value, label (nom du réglage). #}
+{% if value.kind == 'empty' %}
+  <span class="text-muted">{{ __('Vide', 'configurationglpiauto') }}</span>
+{% elseif value.kind == 'list' %}
+  <ul class="mb-0 ps-3 text-break">
+    {% for item in value.items|slice(0, 15) %}<li>{{ item }}</li>{% endfor %}
+  </ul>
+  {% if value.items|length > 15 %}
+    <details class="cga-fold-inner">
+      <summary>{{ __('Voir la suite (%d)', 'configurationglpiauto')|format(value.items|length - 15) }}<span class="visually-hidden"> : {{ label }}</span></summary>
+      <ul class="mb-0 ps-3 text-break">
+        {% for item in value.items|slice(15) %}<li>{{ item }}</li>{% endfor %}
+      </ul>
+    </details>
+  {% endif %}
+{% elseif value.kind == 'table' %}
+  <div class="table-responsive">
+    <table class="table table-sm mb-0">
+      <thead><tr>{% for cell in value.head %}<th scope="col">{{ cell }}</th>{% endfor %}</tr></thead>
+      <tbody>
+        {% for row in value.rows %}<tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  {% if value.kind == 'color' %}<span class="d-inline-block align-middle border rounded me-1" style="width: 1rem; height: 1rem; background-color: {{ value.text }};" aria-hidden="true"></span>{% endif %}
+  <span class="text-break">{{ value.text }}</span>
+{% endif %}

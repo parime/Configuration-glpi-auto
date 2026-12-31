@@ -9,6 +9,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Restauration d'une sauvegarde ou d'un Blueprint.** Chaque réglage porte le nom que lui donne l'assistant,
+  et ses valeurs se lisent : Oui ou Non, nom du choix, liste, court tableau. Le nom technique et la valeur
+  enregistrée restent disponibles, repliés. Mêmes noms à l'export d'un Blueprint et avant un déploiement.
+- **Nom du calendrier par défaut** proposé dans la langue de la personne, au lieu de « Standard hours » après une
+  installation en ligne de commande. Un calendrier déjà créé garde son nom et l'assistant le retrouve.
+- Alertes de prérequis et de droits de l'assistant : « Conforme » ou « À corriger » au lieu d'émojis.
+- Page « Types de carburant » : encadré « À quoi sert cette page ? ».
+- Fin de support : l'import de fichiers ne s'affiche qu'en mode hors ligne.
+- AssetSign et GLPI GRC Manager indiqués comme installables depuis la marketplace de GLPI.
+
+### Fixed
+
+- **Tableaux plus larges que l'écran** (320 px ou 400 % de zoom) : ils se font défiler au clavier.
+- Jours de la semaine de l'assistant traduits : ils restaient en français dans toutes les langues.
+
 ## [1.63.0] - 2026-12-31
 
 - Publiée dans le catalogue de la marketplace GLPI (`configurationglpiauto.xml`).

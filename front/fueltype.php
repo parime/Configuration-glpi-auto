@@ -15,6 +15,7 @@
  * -------------------------------------------------------------------------
  */
 
+use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Configurationglpiauto\FuelType;
 
 Session::checkRight(FuelType::$rightname, READ);
@@ -22,6 +23,10 @@ Session::checkRight(FuelType::$rightname, READ);
 // Issue #495 : intitulé déclaré par plugin_configurationglpiauto_getDropdown(), fil d'Ariane
 // Configuration > Intitulés > Types de carburant.
 Html::header(FuelType::getTypeName(2), \GlpiPlugin\Configurationglpiauto\FrontUrl::get('fueltype.php'), 'config', CommonDropdown::class, FuelType::class);
+
+TemplateRenderer::getInstance()->display('@configurationglpiauto/fuel_type_help.html.twig', [
+    'can_create' => FuelType::canCreate(),
+]);
 
 Search::show(FuelType::class);
 

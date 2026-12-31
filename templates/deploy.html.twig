@@ -37,7 +37,7 @@
           {# Détail ouvrable au clavier et au toucher, là où une infobulle ne se montre qu'à la souris. #}
           <details class="mw-100">
             <summary><span class="badge bg-blue-subtle text-blue-emphasis"><i class="ti ti-check me-1" aria-hidden="true"></i>{{ label }} ({{ names|length }})</span></summary>
-            <div class="small text-muted text-break">{{ names|join(', ') }}</div>
+            <ul class="small text-muted text-break mb-0">{% for name in names %}<li>{{ name }}</li>{% endfor %}</ul>
           </details>
         {% endfor %}
       </div>

@@ -219,7 +219,8 @@ Puis installez/activez comme ci-dessus (UI ou `bin/console`).
 
 ### Mettre a jour
 
-Une mise a jour ne se signale jamais automatiquement (plugin hors Marketplace officiel) :
+Le plugin est dans le [catalogue des plugins GLPI](https://plugins.glpi-project.org/#/plugin/configurationglpiauto) :
+avec une cle GLPI Network, GLPI signale et installe les mises a jour (Configuration > Plugins > Marketplace). Sinon,
 recuperez le nouveau code par la meme methode qu'a l'installation (nouvelle release ZIP, ou
 `git pull` + `composer install --no-dev` si installe depuis les sources), puis relancez
 `plugin:install --force` (migration de base si necessaire) et `plugin:activate`. Les donnees du

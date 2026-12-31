@@ -1,0 +1,22 @@
+{#
+ # -------------------------------------------------------------------------
+ # Configuration GLPI Auto plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/Configuration-glpi-auto
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{% include '@configurationglpiauto/_page_help.html.twig' with {
+   page: 'fueltype',
+   purpose: __('Tenir la liste des énergies proposées dans le champ « Type de carburant / motorisation » de la fiche d\'un véhicule.', 'configurationglpiauto'),
+   expected: can_create
+      ? __('La liste est remplie par l\'assistant quand il crée le type de matériel « Véhicule ». Ajoutez ce qui manque à votre flotte avec le bouton « Ajouter ». Renommer une ligne la renomme sur tous les véhicules qui l\'utilisent.', 'configurationglpiauto')
+      : __('La liste est remplie par l\'assistant quand il crée le type de matériel « Véhicule ». Votre profil permet de la consulter.', 'configurationglpiauto'),
+} %}

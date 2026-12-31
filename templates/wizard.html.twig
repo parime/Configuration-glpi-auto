@@ -67,10 +67,12 @@
     {% if prereq_checks is defined and prereq_checks|filter(c => not c.ok)|length > 0 %}
       <div class="alert alert-warning mb-3">
         <strong>{{ __('Vérification de l\'environnement', 'configurationglpiauto') }}</strong> -
-        {{ __('certains points ci-dessous peuvent limiter des fonctionnalités du wizard. Cela n\'empêche pas de continuer, mais corrigez-les si la fonctionnalité concernée vous intéresse.', 'configurationglpiauto') }}
-        <ul class="mb-0 mt-1">
+        {{ __('certains points ci-dessous peuvent limiter des fonctionnalités de l\'assistant. Cela n\'empêche pas de continuer, mais corrigez-les si la fonctionnalité concernée vous intéresse.', 'configurationglpiauto') }}
+        <ul class="list-unstyled mb-0 mt-1">
           {% for check in prereq_checks %}
-            <li>{{ check.ok ? '✅' : '⚠️' }} {{ check.label }}{% if not check.ok and check.hint %} - <span class="text-muted">{{ check.hint }}</span>{% endif %}</li>
+            <li>
+              <i class="ti {{ check.ok ? 'ti-circle-check text-success' : 'ti-alert-triangle text-warning' }} me-1" aria-hidden="true"></i><strong>{{ check.ok ? __('Conforme', 'configurationglpiauto') : __('À corriger', 'configurationglpiauto') }}</strong> : {{ check.label }}{% if not check.ok and check.hint %} ({{ check.hint }}){% endif %}
+            </li>
           {% endfor %}
         </ul>
       </div>
@@ -86,9 +88,11 @@
       <div class="alert alert-warning mb-3">
         <strong>{{ __('Droits de l\'opérateur actuel', 'configurationglpiauto') }}</strong> -
         {{ __('certains droits GLPI natifs vous manquent : les fonctionnalités correspondantes seront silencieusement ignorées à l\'étape finale. Cela n\'empêche pas de continuer, mais corrigez-les si la fonctionnalité concernée vous intéresse.', 'configurationglpiauto') }}
-        <ul class="mb-0 mt-1">
+        <ul class="list-unstyled mb-0 mt-1">
           {% for check in rights_preview %}
-            <li>{{ check.ok ? '✅' : '⚠️' }} {{ check.label }}{% if not check.ok and check.hint %} - <span class="text-muted">{{ check.hint }}</span>{% endif %}</li>
+            <li>
+              <i class="ti {{ check.ok ? 'ti-circle-check text-success' : 'ti-alert-triangle text-warning' }} me-1" aria-hidden="true"></i><strong>{{ check.ok ? __('Conforme', 'configurationglpiauto') : __('À corriger', 'configurationglpiauto') }}</strong> : {{ check.label }}{% if not check.ok and check.hint %} ({{ check.hint }}){% endif %}
+            </li>
           {% endfor %}
         </ul>
       </div>
@@ -246,7 +250,7 @@
           <div id="cga-calendar-fields" style="display: none;">
             <div class="mb-3" style="max-width: 320px;">
               <label class="form-label" for="cga-calendar-name">{{ __('Nom du calendrier', 'configurationglpiauto') }}</label>
-              <input type="text" name="calendar_name" id="cga-calendar-name" class="form-control" value="{{ config.calendar_name|default('Horaires standard') }}">
+              <input type="text" name="calendar_name" id="cga-calendar-name" class="form-control" value="{{ calendar_name|default(config.calendar_name|default(__('Horaires standard', 'configurationglpiauto'))) }}">
             </div>
 
             <div class="mb-3">
@@ -749,14 +753,6 @@
         {# Issue #283 : visible uniquement si le plugin jumeau assetsign-glpi est installé ET activé.
            Aperçu calculé avant application ; un déclencheur déjà réglé dans assetsign est conservé. #}
         {% if assetsign_plugin_active %}
-          {% set assetsign_trigger_labels = {
-            'handover_states': __('Remise (attribution)', 'configurationglpiauto'),
-            'return_states': __('Restitution', 'configurationglpiauto'),
-            'donation_states': __('Don', 'configurationglpiauto'),
-            'vente_states': __('Vente', 'configurationglpiauto'),
-            'destruction_states': __('Destruction', 'configurationglpiauto'),
-            'reforme_states': __('Réforme (date de mise au rebut)', 'configurationglpiauto')
-          } %}
           <hr class="my-3">
           <div class="form-check form-switch mb-1">
             <input type="hidden" name="assetsign_triggers_enabled" value="0">
@@ -2207,13 +2203,13 @@
   ];
 
   var DAYS = [
-    { value: 1, label: "{{ __('Lundi')|e('js') }}" },
-    { value: 2, label: "{{ __('Mardi')|e('js') }}" },
-    { value: 3, label: "{{ __('Mercredi')|e('js') }}" },
-    { value: 4, label: "{{ __('Jeudi')|e('js') }}" },
-    { value: 5, label: "{{ __('Vendredi')|e('js') }}" },
-    { value: 6, label: "{{ __('Samedi')|e('js') }}" },
-    { value: 0, label: "{{ __('Dimanche')|e('js') }}" }
+    { value: 1, label: "{{ __('Monday')|e('js') }}" },
+    { value: 2, label: "{{ __('Tuesday')|e('js') }}" },
+    { value: 3, label: "{{ __('Wednesday')|e('js') }}" },
+    { value: 4, label: "{{ __('Thursday')|e('js') }}" },
+    { value: 5, label: "{{ __('Friday')|e('js') }}" },
+    { value: 6, label: "{{ __('Saturday')|e('js') }}" },
+    { value: 0, label: "{{ __('Sunday')|e('js') }}" }
   ];
   var initialCalendarDays = {{ calendar_days|json_encode|raw }};
   var initialCalendarDayHours = {{ calendar_day_hours|json_encode|raw }};

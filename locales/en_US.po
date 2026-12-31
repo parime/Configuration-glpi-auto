@@ -26,15 +26,6 @@ msgid "Vérification de l'environnement"
 msgstr "Environment check"
 
 #: templates/wizard.html.twig
-msgid ""
-"certains points ci-dessous peuvent limiter des fonctionnalités du wizard. "
-"Cela n'empêche pas de continuer, mais corrigez-les si la fonctionnalité "
-"concernée vous intéresse."
-msgstr ""
-"some points below may limit wizard features. This doesn't prevent you from "
-"continuing, but fix them if the relevant feature interests you."
-
-#: templates/wizard.html.twig
 msgid "Droits de l'opérateur actuel"
 msgstr "Current operator's rights"
 
@@ -16670,3 +16661,138 @@ msgstr "Checkpoint name"
 #: front/wizard.php
 msgid "Configuration appliquée : le détail est affiché en haut de cette page."
 msgstr "Configuration applied: the details are shown at the top of this page."
+
+#: src/Blueprint/FieldGroupLabel.php
+msgid "Webhooks d'alerte"
+msgstr "Alert webhooks"
+
+#: src/Blueprint/FieldGroupLabel.php
+msgid "GRC Manager"
+msgstr "GRC Manager"
+
+#: src/Blueprint/SettingLabel.php
+msgid "Jours ouvrés"
+msgstr "Working days"
+
+#: src/Blueprint/SettingLabel.php
+msgid "Début de journée"
+msgstr "Start of the day"
+
+#: src/Blueprint/SettingLabel.php
+msgid "Fin de journée"
+msgstr "End of the day"
+
+#: src/Blueprint/SettingLabel.php
+msgid "Horaires propres à certains jours"
+msgstr "Hours specific to some days"
+
+#: src/Blueprint/SettingLabel.php
+msgid "Palette GLPI par défaut"
+msgstr "Default GLPI palette"
+
+#: src/Blueprint/SettingLabel.php
+msgid "Délais des SLA par priorité"
+msgstr "SLA times by priority"
+
+#: src/Blueprint/SettingLabel.php
+msgid "Délais des OLA par priorité"
+msgstr "OLA times by priority"
+
+#: src/Blueprint/SettingLabel.php
+msgid "Branches de catégories à créer"
+msgstr "Category branches to create"
+
+#: src/Blueprint/SettingLabel.php
+msgid "Statuts à créer"
+msgstr "Statuses to create"
+
+#: src/Blueprint/SettingLabel.php
+msgid "Boîtes e-mail à relever"
+msgstr "Mailboxes to collect"
+
+#: src/Blueprint/SettingLabel.php
+msgid "Déclencheurs assetsign à relier"
+msgstr "assetsign triggers to link"
+
+#: src/Blueprint/SettingValue.php
+msgid "24h/24, 7j/7"
+msgstr "24/7"
+
+#: src/MarketplaceBuilder.php
+msgid ""
+"Gratuit, installable en un clic depuis Configuration > Plugins > "
+"Marketplace."
+msgstr ""
+"Free, can be installed in one click from Setup > Plugins > Marketplace."
+
+#: templates/_setting_compare.html.twig
+msgid ""
+"Les deux valeurs se lisent de la même façon : la différence porte sur un "
+"détail technique ou sur une valeur masquée."
+msgstr ""
+"Both values read the same: the difference is in a technical detail or in a "
+"hidden value."
+
+#: templates/_setting_compare.html.twig
+msgid "Nom technique"
+msgstr "Technical name"
+
+#: templates/_setting_value.html.twig
+msgid "Vide"
+msgstr "Empty"
+
+#: templates/_setting_value.html.twig
+#, php-format
+msgid "Voir la suite (%d)"
+msgstr "Show the rest (%d)"
+
+#: templates/config.html.twig
+msgid ""
+"Serveur sans accès à Internet ? Cochez le mode hors ligne et enregistrez : "
+"l'import de fichiers s'affichera ici."
+msgstr ""
+"Server without Internet access? Tick offline mode and save: the file import "
+"will appear here."
+
+#: templates/fuel_type_help.html.twig
+msgid ""
+"La liste est remplie par l'assistant quand il crée le type de matériel « "
+"Véhicule ». Ajoutez ce qui manque à votre flotte avec le bouton « Ajouter »."
+" Renommer une ligne la renomme sur tous les véhicules qui l'utilisent."
+msgstr ""
+"The wizard fills this list when it creates the \"Véhicule\" (vehicle) asset "
+"type. Add what your fleet is missing with the \"Add\" button. Renaming a "
+"line renames it on every vehicle that uses it."
+
+#: templates/fuel_type_help.html.twig
+msgid ""
+"La liste est remplie par l'assistant quand il crée le type de matériel « "
+"Véhicule ». Votre profil permet de la consulter."
+msgstr ""
+"The wizard fills this list when it creates the \"Véhicule\" (vehicle) asset "
+"type. Your profile lets you view it."
+
+#: templates/fuel_type_help.html.twig
+msgid ""
+"Tenir la liste des énergies proposées dans le champ « Type de carburant / "
+"motorisation » de la fiche d'un véhicule."
+msgstr ""
+"Maintain the list of energy types offered in the \"Type de carburant / "
+"motorisation\" (fuel type) field of a vehicle."
+
+#: templates/history_restore.html.twig
+msgid "Valeur qui sera appliquée"
+msgstr "Value that will be applied"
+
+#: templates/wizard.html.twig
+msgid ""
+"certains points ci-dessous peuvent limiter des fonctionnalités de "
+"l'assistant. Cela n'empêche pas de continuer, mais corrigez-les si la "
+"fonctionnalité concernée vous intéresse."
+msgstr ""
+"some points below may limit wizard features. This doesn't prevent you from "
+"continuing, but fix them if the relevant feature interests you."
+
+#: templates/wizard.html.twig
+msgid "À corriger"
+msgstr "To fix"

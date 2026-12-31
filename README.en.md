@@ -215,7 +215,8 @@ Then install/activate as above (UI or `bin/console`).
 
 ### Updating
 
-An update is never signaled automatically (this plugin is outside the official Marketplace):
+The plugin is in the [GLPI plugin catalogue](https://plugins.glpi-project.org/#/plugin/configurationglpiauto):
+with a GLPI Network key, GLPI reports and installs updates (Setup > Plugins > Marketplace). Otherwise,
 fetch the new code the same way you installed it (a new release ZIP, or `git pull` +
 `composer install --no-dev` if installed from source), then re-run `plugin:install --force`
 (database migration if needed) and `plugin:activate`. The plugin data is copied before each

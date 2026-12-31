@@ -1198,6 +1198,7 @@ foreach (Config::PRIORITY_LEVELS as $priority) {
     // (as bare JS array/object literals) further down, so they must never carry an unvalidated
     // value (see Config::getCalendarDays()/getCalendarDayHours(), which re-decode and re-validate
     // on every read regardless of what's actually stored).
+    'calendar_name'    => CalendarBuilder::displayedName($config),
     'calendar_days'    => $config->getCalendarDays(),
     'calendar_day_hours' => $config->getCalendarDayHours(),
     'ldap_function_rights' => $config->getLdapFunctionRights(),
@@ -1296,6 +1297,7 @@ foreach (Config::PRIORITY_LEVELS as $priority) {
     'assetsign_plugin_active' => AssetsignTriggerBuilder::isThirdPartyPluginActive(),
     'assetsign_trigger_preview' => AssetsignTriggerBuilder::preview(),
     'assetsign_trigger_fields' => $config->getAssetsignTriggerFields(),
+    'assetsign_trigger_labels' => AssetsignTriggerBuilder::labels(),
     'support_tiers_preview' => SupportTierBuilder::getTiersPreview(),
     // Issue #452 : étape « Inventaire Docker », seulement si le plugin est actif. Les connexions
     // sont testées et créées par ajax/dockerinventory_connection.php, jamais par « Terminer ».

@@ -1,0 +1,39 @@
+{#
+ # -------------------------------------------------------------------------
+ # Configuration GLPI Auto plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/Configuration-glpi-auto
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Les deux valeurs d'un réglage, écrites pour être lues (SettingValue::compare()), puis repliés son nom
+   technique et sa forme enregistrée. Usage : setting, current_label, snapshot_label, title (facultatif). #}
+{% if title|default(false) %}
+  <p class="mb-0 mt-2"><strong>{{ setting.label }}</strong>{% if setting.context is not empty %} ({{ setting.context }}){% endif %}</p>
+{% endif %}
+<div class="row small">
+  {% for side, side_label in {current: current_label, snapshot: snapshot_label} %}
+    <div class="col-12 col-sm-6 mb-1">
+      <div class="text-muted">{{ side_label }}</div>
+      {{ include('@configurationglpiauto/_setting_value.html.twig', {value: setting[side], label: setting.label}, with_context = false) }}
+    </div>
+  {% endfor %}
+</div>
+{% if setting.same %}
+  <p class="small mb-1"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('Les deux valeurs se lisent de la même façon : la différence porte sur un détail technique ou sur une valeur masquée.', 'configurationglpiauto') }}</p>
+{% endif %}
+<details class="cga-fold-inner small">
+  <summary>{{ __('Nom technique', 'configurationglpiauto') }}<span class="visually-hidden"> : {{ setting.label }}</span></summary>
+  <code>{{ setting.field }}</code>
+  <div class="row">
+    <div class="col-12 col-sm-6"><pre class="mb-1 cga-value">{{ setting.raw.current }}</pre></div>
+    <div class="col-12 col-sm-6"><pre class="mb-1 cga-value">{{ setting.raw.snapshot }}</pre></div>
+  </div>
+</details>

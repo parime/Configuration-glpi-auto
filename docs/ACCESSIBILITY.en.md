@@ -42,6 +42,7 @@ Same tools, GLPI 11.0.13 in French.
 | Entity, group, category and article lists | 4.1.2 | Unnamed information button | Removed |
 | Challenges and badges | 4.1.2 | Unnamed multiple list | Fixed |
 | Imports, audit, address plan | 4.1.3 | Results and alerts without a role | Fixed |
+| Tables that scroll at 320 px (audit, backups...) | 2.1.1 | Could not be scrolled with the keyboard | Fixed: the frame takes focus when it scrolls |
 
 Left at 320 px: the two dates in GLPI's form footer overflow by 4 px on a profile template.
 

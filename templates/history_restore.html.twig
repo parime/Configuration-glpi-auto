@@ -39,14 +39,14 @@
       <div class="alert alert-info">
         <strong>{{ __('Corrections automatiques', 'configurationglpiauto') }}</strong> -
         {{ __('ces valeurs ne sont plus valides sur cette instance et seront automatiquement ajustées à l\'application.', 'configurationglpiauto') }}
-        <ul class="mb-0 mt-1">
-          {% for field, values in auto_corrections %}
-            <li><code>{{ field }}</code> :
-              {{ values.current is iterable ? values.current|json_encode : values.current }}
-              → {{ values.snapshot is iterable ? values.snapshot|json_encode : values.snapshot }}
-            </li>
-          {% endfor %}
-        </ul>
+        {% for setting in auto_corrections %}
+          {{ include('@configurationglpiauto/_setting_compare.html.twig', {
+             setting: setting,
+             current_label: __('Valeur dans la sauvegarde', 'configurationglpiauto'),
+             snapshot_label: __('Valeur qui sera appliquée', 'configurationglpiauto'),
+             title: true
+          }, with_context = false) }}
+        {% endfor %}
       </div>
     {% endif %}
 
@@ -64,22 +64,20 @@
         <input type="hidden" name="id" value="{{ item.getID() }}">
         <input type="hidden" name="itemtype" value="{{ itemtype }}">
 
-        {% for groupLabel, fields in groups %}
-          <h3 class="mt-3">{{ groupLabel }}</h3>
-          {% for field, values in fields %}
-            <div class="form-check mb-2">
-              <input class="form-check-input" type="checkbox" name="fields[]" value="{{ field }}" id="field_{{ field }}" checked{{ can_deploy ? '' : ' disabled' }}>
-              <label class="form-check-label" for="field_{{ field }}"><code>{{ field }}</code></label>
-              <div class="row small">
-                <div class="col-6">
-                  <div class="text-muted">{{ __('Valeur actuelle', 'configurationglpiauto') }}</div>
-                  <pre class="mb-0 cga-value">{{ values.current is iterable ? values.current|json_encode(constant('JSON_PRETTY_PRINT')) : values.current }}</pre>
-                </div>
-                <div class="col-6">
-                  <div class="text-muted">{{ __('Valeur dans la sauvegarde', 'configurationglpiauto') }}</div>
-                  <pre class="mb-0 cga-value">{{ values.snapshot is iterable ? values.snapshot|json_encode(constant('JSON_PRETTY_PRINT')) : values.snapshot }}</pre>
-                </div>
-              </div>
+        {% for group_label, settings in groups %}
+          <h3 class="mt-4">{{ group_label }}</h3>
+          {% for setting in settings %}
+            <div class="form-check mb-3">
+              <input class="form-check-input" type="checkbox" name="fields[]" value="{{ setting.field }}" id="field_{{ setting.field }}" checked{{ can_deploy ? '' : ' disabled' }}>
+              <label class="form-check-label" for="field_{{ setting.field }}">
+                <strong>{{ setting.label }}</strong>
+                {% if setting.context is not empty %}<span class="text-muted">({{ setting.context }})</span>{% endif %}
+              </label>
+              {{ include('@configurationglpiauto/_setting_compare.html.twig', {
+                 setting: setting,
+                 current_label: __('Valeur actuelle', 'configurationglpiauto'),
+                 snapshot_label: __('Valeur dans la sauvegarde', 'configurationglpiauto')
+              }, with_context = false) }}
             </div>
           {% endfor %}
         {% endfor %}
