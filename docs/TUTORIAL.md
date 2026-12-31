@@ -453,6 +453,25 @@ planifiée. Vous pouvez relancer l'assistant à tout moment (par exemple pour aj
 site ou ajuster un SLA) : les réglages déjà en place ne sont pas dupliqués, seuls les éléments
 manquants sont créés.
 
+**Ouvrir un espace à un service (RH, services généraux, juridique)** : ouvrez Configuration >
+Configuration GLPI Auto, onglet « Profils et Blueprints », puis « Espaces de service ». Choisissez le
+service, l'entité et la langue des textes, puis cliquez sur « Voir ce qui sera créé ». La page montre le
+groupe, les catégories, les formulaires et leurs questions, la rubrique et les articles de la FAQ, et une
+boîte aux lettres facultative. Décochez ce qui ne vous convient pas, adaptez les textes et enregistrez le
+brouillon : rien n'est encore créé dans GLPI. « Enregistrer et vérifier avant de publier » dresse la liste
+finale et demande de confirmer ; GLPI 12 peut aussi demander votre mot de passe.
+
+- Un objet du même nom déjà visible dans l'entité est réutilisé tel quel, jamais modifié. Publier de nouveau
+  ne crée que ce qui manque ; un objet mis à la corbeille y reste.
+- Si un droit GLPI vous manque pour un type d'objet, la ligne le dit et le reste est créé. Une personne qui a
+  ce droit peut terminer la publication plus tard.
+- Les formulaires et les articles sont visibles dès la publication par les utilisateurs de l'entité.
+- Le collecteur est créé désactivé, sans compte ni mot de passe. Ouvrez-le dans GLPI, vérifiez la connexion,
+  indiquez le compte et le mot de passe, testez, puis activez-le.
+- Ajoutez ensuite les membres du service au groupe, et vérifiez qui peut lire ces tickets : un profil qui
+  voit tous les tickets de l'entité voit aussi ceux du service.
+- Supprimer un brouillon ne supprime aucun objet déjà créé dans GLPI.
+
 **Reprendre les tickets d'iTop** : ouvrez Configuration > Configuration GLPI Auto, onglet « Importer des
 tickets », puis « Depuis iTop ». Il faut l'adresse d'iTop (2.7 ou plus récent) et un compte qui a le profil
 « REST Services User » et le droit de lire les tickets et les contacts, ou un jeton. Rien n'est écrit
@@ -927,6 +946,24 @@ SLAs, categories, service catalog, statuses, templates and rights are in place a
 next login; no need to restart GLPI or wait for a scheduled task. You can re-run the wizard at
 any time (for example to add a new site or adjust an SLA): settings already in place aren't
 duplicated, only missing elements are created.
+
+**Opening a space for a department (HR, facilities, legal)**: open Setup > Configuration GLPI Auto,
+"Profiles and Blueprints" tab, then "Department spaces". Choose the department, the entity and the language
+of the texts, then click "See what will be created". The page shows the group, the categories, the forms and
+their questions, the FAQ category and articles, and an optional mailbox. Untick what you do not need, adapt
+the texts and save the draft: nothing is created in GLPI yet. "Save and review before publishing" gives the
+final list and asks you to confirm; GLPI 12 may also ask for your password.
+
+- An object with the same name already visible in the entity is reused as is, never changed. Publishing again
+  only creates what is missing; an object in the trash bin stays there.
+- If you lack a GLPI right for a type of object, its line says so and the rest is created. Someone who has
+  that right can finish the publication later.
+- Forms and articles are visible to the entity's users as soon as you publish.
+- The receiver is created disabled, without an account or password. Open it in GLPI, check the connection,
+  enter the account and password, test it, then enable it.
+- Then add the department's members to the group, and check who can read these tickets: a profile that sees
+  all the entity's tickets also sees the department's.
+- Deleting a draft does not delete any object already created in GLPI.
 
 **Bringing over iTop tickets**: open Setup > Configuration GLPI Auto, "Import tickets" tab, then "From
 iTop". You need the iTop address (2.7 or later) and an account with the "REST Services User" profile and

@@ -26,11 +26,11 @@ use Glpi\Form\Condition\Type as ConditionType;
 use Glpi\Form\Condition\ValidationStrategy;
 use Glpi\Form\Condition\ValueOperator;
 use Glpi\Form\Condition\VisibilityStrategy;
+use Glpi\Form\Destination\CommonITILField\AssigneeField;
+use Glpi\Form\Destination\CommonITILField\AssigneeFieldConfig;
 use Glpi\Form\Destination\CommonITILField\AssociatedItemsField;
 use Glpi\Form\Destination\CommonITILField\AssociatedItemsFieldConfig;
 use Glpi\Form\Destination\CommonITILField\AssociatedItemsFieldStrategy;
-use Glpi\Form\Destination\CommonITILField\AssigneeField;
-use Glpi\Form\Destination\CommonITILField\AssigneeFieldConfig;
 use Glpi\Form\Destination\CommonITILField\ContentField;
 use Glpi\Form\Destination\CommonITILField\EntityField;
 use Glpi\Form\Destination\CommonITILField\EntityFieldConfig;
@@ -838,10 +838,12 @@ class RequestFormLibraryBuilder
         }
 
         if (!empty($definition['assign_group'])) {
-            $config[AssigneeField::getKey()] = (new AssigneeFieldConfig(
-                strategies: [ITILActorFieldStrategy::SPECIFIC_VALUES],
-                specific_itilactors_ids: [Group::class => [(int) $definition['assign_group']]],
-            ))->jsonSerialize();
+            $config[AssigneeField::getKey()] = [
+                // Tableau écrit tel quel : GLPI range les acteurs par type, ce que son constructeur ne déclare pas.
+                AssigneeFieldConfig::STRATEGIES              => [ITILActorFieldStrategy::SPECIFIC_VALUES->value],
+                AssigneeFieldConfig::SPECIFIC_ITILACTORS_IDS => [Group::class => [(int) $definition['assign_group']]],
+                AssigneeFieldConfig::SPECIFIC_QUESTION_IDS   => [],
+            ];
         }
         if (!empty($definition['entity_from_form'])) {
             $config[EntityField::getKey()] = (new EntityFieldConfig(EntityFieldStrategy::FROM_FORM))->jsonSerialize();
