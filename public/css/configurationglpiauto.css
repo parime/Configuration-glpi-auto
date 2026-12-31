@@ -275,3 +275,18 @@
         font-size: .8rem;
     }
 }
+
+/* Issue #348 : onglet « Ma journée » de l'accueil (chiffres alignés, élément en cours repéré par un trait
+   en plus de son étiquette). */
+.cga-workday-remaining,
+.cga-workday-hours {
+    font-variant-numeric: tabular-nums;
+}
+
+.cga-workday-hours {
+    min-width: 6.5rem;
+}
+
+.cga-workday-current {
+    box-shadow: inset 3px 0 0 var(--tblr-primary);
+}

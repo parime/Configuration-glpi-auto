@@ -9,6 +9,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Espaces par service : RH, services généraux, juridique** (#473). Dans l'onglet « Profils et
+  Blueprints », choisissez un service, une entité et une langue : la page montre le groupe, les
+  catégories, les formulaires, les articles de FAQ et le collecteur proposés. Le brouillon s'enregistre et
+  se modifie sans rien créer dans GLPI ; la publication demande une confirmation, puis dit ce qui a été
+  créé, laissé tel quel ou refusé. Publier de nouveau ne crée pas de doublon et ne modifie aucun objet
+  existant. Le collecteur est créé désactivé, sans compte ni mot de passe.
+- **Onglet « Ma journée » sur l'accueil de GLPI** (#348). Trois blocs pour commencer la journée : les
+  tickets de la personne et de ses groupes rangés selon l'urgence et l'impact, chaque case menant à la
+  liste filtrée ; les prochaines échéances de résolution avec le temps restant, qui avance sans recharger
+  la page ; l'agenda du jour, d'après le planning de GLPI. Désactivé par défaut, sans entrée de menu,
+  réglé dans l'onglet « Ma journée » de la page du plugin (blocs, délai d'alerte, profils).
+
+### Changed
+
+- **Page du plugin, sauvegardes** (#348). La page « Sauvegardes » est désormais sous l'onglet « Général »,
+  pour garder sept onglets ; son adresse ne change pas.
+
 ## [1.58.0] - 2026-12-31
 
 - Publiée dans le catalogue de la marketplace GLPI (`configurationglpiauto.xml`).

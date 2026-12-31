@@ -1,0 +1,66 @@
+{#
+ # -------------------------------------------------------------------------
+ # Configuration GLPI Auto plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/Configuration-glpi-auto
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #348 : quatre cases selon l'urgence et l'impact. Le titre, l'icône et la règle disent la même chose
+   que la couleur. #}
+{% set cells = {
+   now: {title: __('À faire maintenant', 'configurationglpiauto'), rule: __('Urgent et important', 'configurationglpiauto'), icon: 'ti ti-flame', color: 'red'},
+   plan: {title: __('À planifier', 'configurationglpiauto'), rule: __('Important, pas urgent', 'configurationglpiauto'), icon: 'ti ti-calendar-plus', color: 'blue'},
+   delegate: {title: __('À déléguer ou à traiter vite', 'configurationglpiauto'), rule: __('Urgent, moins important', 'configurationglpiauto'), icon: 'ti ti-arrow-forward-up', color: 'orange'},
+   later: {title: __('Plus tard', 'configurationglpiauto'), rule: __('Ni urgent, ni important', 'configurationglpiauto'), icon: 'ti ti-coffee', color: 'teal'},
+} %}
+<section class="mb-3" aria-labelledby="cga-workday-priorities">
+   <h3 class="mb-1" id="cga-workday-priorities"><i class="ti ti-layout-grid me-2" aria-hidden="true"></i>{{ __('Mes priorités', 'configurationglpiauto') }}</h3>
+   <p class="text-body-secondary mb-2">
+      {{ __('Vos tickets non résolus et ceux de vos groupes. Urgent : urgence « %1$s » ou « %2$s ». Important : impact « %3$s » ou « %4$s ».', 'configurationglpiauto')|format(levels.urgency, levels.urgency_top, levels.impact, levels.impact_top) }}
+   </p>
+   <div class="row g-3">
+      {% for key, cell in cells %}
+         {% set data = priorities[key] %}
+         <div class="col-md-6 col-xxl-3">
+            <div class="card h-100 border-{{ cell.color }}-subtle" data-cga-cell="{{ key }}">
+               <div class="card-body p-3">
+                  <a href="{{ data.url }}" class="d-flex align-items-center gap-3 text-reset text-decoration-none cga-workday-cell">
+                     <span class="avatar bg-{{ cell.color }}-subtle text-{{ cell.color }}-emphasis" aria-hidden="true"><i class="{{ cell.icon }}"></i></span>
+                     <span class="flex-fill">
+                        <strong class="d-block text-decoration-underline">{{ cell.title }}</strong>
+                        <span class="text-body-secondary small">{{ cell.rule }}</span>
+                     </span>
+                     <span class="h1 mb-0">{{ data.count }}<span class="visually-hidden"> {{ _n('ticket', 'tickets', data.count, 'configurationglpiauto') }}</span></span>
+                  </a>
+                  {% if data.tickets %}
+                     <ul class="list-unstyled mt-3 mb-0">
+                        {% for ticket in data.tickets %}
+                           <li class="d-flex align-items-baseline gap-2 py-1 border-top">
+                              <a href="{{ ticket.url }}" class="text-truncate flex-fill" title="{{ ticket.name }}">#{{ ticket.id }} {{ ticket.name }}</a>
+                              {% if ticket.waiting %}
+                                 <span class="small text-body-secondary text-nowrap"><i class="ti ti-player-pause me-1" aria-hidden="true"></i>{{ ticket.status }}</span>
+                              {% endif %}
+                              <span class="small text-body-secondary text-nowrap"><span class="visually-hidden">{{ __('Priority') }} </span>{{ ticket.priority }}</span>
+                           </li>
+                        {% endfor %}
+                     </ul>
+                     {% if data.waiting > 0 %}
+                        <p class="small text-body-secondary mb-0 mt-2"><i class="ti ti-player-pause me-1" aria-hidden="true"></i>{{ __('Dont en attente : %d', 'configurationglpiauto')|format(data.waiting) }}</p>
+                     {% endif %}
+                  {% else %}
+                     <p class="text-body-secondary mt-3 mb-0"><i class="ti ti-check me-1" aria-hidden="true"></i>{{ __('Aucun ticket ici.', 'configurationglpiauto') }}</p>
+                  {% endif %}
+               </div>
+            </div>
+         </div>
+      {% endfor %}
+   </div>
+</section>

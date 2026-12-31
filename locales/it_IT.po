@@ -6672,11 +6672,11 @@ msgid "Hôte dans les images"
 msgstr "Host nelle immagini"
 
 msgid ""
-"Seulement s'il diffère de l'adresse (début des images, par exemple "
-"registry.exemple.test:5000)."
+"Seulement s'il diffère de l'adresse (début des images, par exemple registry."
+"exemple.test:5000)."
 msgstr ""
-"Solo se diverso dall'indirizzo (inizio delle immagini, ad esempio "
-"registry.exemple.test:5000)."
+"Solo se diverso dall'indirizzo (inizio delle immagini, ad esempio registry."
+"exemple.test:5000)."
 
 msgid "Compte robot"
 msgstr "Account robot"
@@ -6981,14 +6981,14 @@ msgstr ""
 
 msgid ""
 "Forme : « Nom dans GLPI = produit », ou « Nom dans GLPI = produit cycle » "
-"pour imposer le cycle. Le produit est l'identifiant de la page "
-"endoflife.date (par exemple windows pour endoflife.date/windows). Les noms "
-"sans correspondance ne sont pas contrôlés."
+"pour imposer le cycle. Le produit est l'identifiant de la page endoflife."
+"date (par exemple windows pour endoflife.date/windows). Les noms sans "
+"correspondance ne sont pas contrôlés."
 msgstr ""
 "Formato: «Nome in GLPI = prodotto», oppure «Nome in GLPI = prodotto ciclo» "
-"per imporre il ciclo. Il prodotto è l'identificativo della pagina "
-"endoflife.date (per esempio windows per endoflife.date/windows). I nomi "
-"senza corrispondenza non sono controllati."
+"per imporre il ciclo. Il prodotto è l'identificativo della pagina endoflife."
+"date (per esempio windows per endoflife.date/windows). I nomi senza "
+"corrispondenza non sono controllati."
 
 msgid "Proposer les correspondances"
 msgstr "Proponi le corrispondenze"
@@ -7012,13 +7012,13 @@ msgid "Mis à jour le"
 msgstr "Aggiornato il"
 
 msgid ""
-"Sans accès à Internet : sur un autre poste, enregistrez https://"
-"endoflife.date/api/v1/products/windows/ dans un fichier (windows étant le "
-"produit voulu), puis importez-le ici."
+"Sans accès à Internet : sur un autre poste, enregistrez https://endoflife."
+"date/api/v1/products/windows/ dans un fichier (windows étant le produit "
+"voulu), puis importez-le ici."
 msgstr ""
-"Senza accesso a Internet: su un altro computer, salvare https://"
-"endoflife.date/api/v1/products/windows/ in un file (windows è il prodotto "
-"desiderato), poi importarlo qui."
+"Senza accesso a Internet: su un altro computer, salvare https://endoflife."
+"date/api/v1/products/windows/ in un file (windows è il prodotto desiderato), "
+"poi importarlo qui."
 
 msgid "Fichier JSON endoflife.date"
 msgstr "File JSON di endoflife.date"
@@ -7042,8 +7042,8 @@ msgid ""
 "Mode hors ligne : aucun téléchargement. Importez un fichier endoflife.date à "
 "la place."
 msgstr ""
-"Modalità offline: nessun download. Importate invece un file di "
-"endoflife.date."
+"Modalità offline: nessun download. Importate invece un file di endoflife."
+"date."
 
 msgid "Aucune correspondance : rien à télécharger."
 msgstr "Nessuna corrispondenza: niente da scaricare."
@@ -10025,8 +10025,9 @@ msgid ""
 "Adresse du démon clamd invalide : écrivez par exemple tcp://127.0.0.1:3310 "
 "ou unix:///run/clamav/clamd.ctl. Réglages non enregistrés."
 msgstr ""
-"Indirizzo del demone clamd non valido: scrivete ad esempio tcp://"
-"127.0.0.1:3310 o unix:///run/clamav/clamd.ctl. Impostazioni non salvate."
+"Indirizzo del demone clamd non valido: scrivete ad esempio "
+"tcp://127.0.0.1:3310 o unix:///run/clamav/clamd.ctl. Impostazioni non "
+"salvate."
 
 msgid "Analyse antivirus des documents activée."
 msgstr "Scansione antivirus dei documenti attivata."
@@ -10957,8 +10958,8 @@ msgstr ""
 
 #, php-format
 msgid ""
-"Pour l'autoriser, complétez la constante %s (fichier config/"
-"local_define.php)."
+"Pour l'autoriser, complétez la constante %s (fichier config/local_define."
+"php)."
 msgstr ""
 "Per autorizzarlo, completate la costante %s (file config/local_define.php)."
 
@@ -13938,8 +13939,12 @@ msgstr "Nessun elemento selezionato: non è stato nascosto nulla."
 
 #: front/audit.php
 #, php-format
-msgid "%d élément(s) non masqué(s) : utilisé(s) ou modifié(s) entre-temps, ou refusé(s) par GLPI."
-msgstr "%d elemento/i non nascosto/i: usato/i o modificato/i nel frattempo, o rifiutato/i da GLPI."
+msgid ""
+"%d élément(s) non masqué(s) : utilisé(s) ou modifié(s) entre-temps, ou "
+"refusé(s) par GLPI."
+msgstr ""
+"%d elemento/i non nascosto/i: usato/i o modificato/i nel frattempo, o "
+"rifiutato/i da GLPI."
 
 #: front/audit.php
 #, php-format
@@ -13948,8 +13953,12 @@ msgstr "%d elemento/i nascosto/i. Questa pagina permette di ripristinarli."
 
 #: front/history_restore.php
 #, php-format
-msgid "%1$d élément(s) rétabli(s), %2$d déjà proposé(s) de nouveau, %3$d supprimé(s) depuis, %4$d refusé(s) par GLPI."
-msgstr "%1$d elemento/i ripristinato/i, %2$d già proposto/i di nuovo, %3$d eliminato/i nel frattempo, %4$d rifiutato/i da GLPI."
+msgid ""
+"%1$d élément(s) rétabli(s), %2$d déjà proposé(s) de nouveau, %3$d "
+"supprimé(s) depuis, %4$d refusé(s) par GLPI."
+msgstr ""
+"%1$d elemento/i ripristinato/i, %2$d già proposto/i di nuovo, %3$d eliminato/"
+"i nel frattempo, %4$d rifiutato/i da GLPI."
 
 #: front/history_restore.php templates/hidden_items.html.twig
 msgid "Éléments masqués"
@@ -13961,18 +13970,26 @@ msgid "Éléments masqués : %1$s (%2$d)"
 msgstr "Elementi nascosti: %1$s (%2$d)"
 
 #: src/Audit/Unused/UnusedConfiguration.php
-msgid "Ouvrez la liste, puis chaque fiche, avant de décider. L'audit ne change rien de lui-même et ne supprime jamais un élément."
-msgstr "Aprite l'elenco, poi ogni scheda, prima di decidere. L'audit non cambia nulla da solo e non elimina mai un elemento."
+msgid ""
+"Ouvrez la liste, puis chaque fiche, avant de décider. L'audit ne change rien "
+"de lui-même et ne supprime jamais un élément."
+msgstr ""
+"Aprite l'elenco, poi ogni scheda, prima di decidere. L'audit non cambia "
+"nulla da solo e non elimina mai un elemento."
 
 #: src/Audit/Unused/UnusedConfiguration.php
 msgid "Ces règles sont déjà désactivées : il n'y a rien d'autre à masquer."
 msgstr "Queste regole sono già disattivate: non c'è altro da nascondere."
 
 #: src/Audit/Unused/UnusedConfiguration.php
-msgid "GLPI ne permet pas de masquer ce type d'élément : décidez depuis sa fiche."
-msgstr "GLPI non permette di nascondere questo tipo di elemento: decidete dalla sua scheda."
+msgid ""
+"GLPI ne permet pas de masquer ce type d'élément : décidez depuis sa fiche."
+msgstr ""
+"GLPI non permette di nascondere questo tipo di elemento: decidete dalla sua "
+"scheda."
 
-#: src/Audit/Unused/UnusedConfiguration.php templates/audit/_unused.html.twig templates/hidden_items.html.twig
+#: src/Audit/Unused/UnusedConfiguration.php templates/audit/_unused.html.twig
+#: templates/hidden_items.html.twig
 msgid "Type d'élément"
 msgstr "Tipo di elemento"
 
@@ -13986,8 +14003,17 @@ msgstr "Nessun elemento corrisponde a questo filtro."
 
 #: templates/audit/_unused.html.twig
 #, php-format
-msgid "Ce qui alourdit les listes sans plus servir. L'audit regarde les tickets, changements et problèmes créés depuis le %s, ainsi que les règles, modèles, formulaires, entités et plugins. Les éléments créés après cette date ne sont pas signalés. L'audit ne change rien de lui-même et ne supprime jamais un élément."
-msgstr "Ciò che allunga gli elenchi senza più servire. L'audit esamina ticket, cambiamenti e problemi creati dal %s, oltre a regole, modelli, moduli, entità e plugin. Gli elementi creati dopo questa data non sono segnalati. L'audit non cambia nulla da solo e non elimina mai un elemento."
+msgid ""
+"Ce qui alourdit les listes sans plus servir. L'audit regarde les tickets, "
+"changements et problèmes créés depuis le %s, ainsi que les règles, modèles, "
+"formulaires, entités et plugins. Les éléments créés après cette date ne sont "
+"pas signalés. L'audit ne change rien de lui-même et ne supprime jamais un "
+"élément."
+msgstr ""
+"Ciò che allunga gli elenchi senza più servire. L'audit esamina ticket, "
+"cambiamenti e problemi creati dal %s, oltre a regole, modelli, moduli, "
+"entità e plugin. Gli elementi creati dopo questa data non sono segnalati. "
+"L'audit non cambia nulla da solo e non elimina mai un elemento."
 
 #: templates/audit/_unused.html.twig
 #, php-format
@@ -14000,8 +14026,11 @@ msgstr "Cancella il filtro"
 
 #: templates/audit/_unused.html.twig
 #, php-format
-msgid "Et %d autre(s) : la liste montre les premiers, l'export CSV les contient tous."
-msgstr "E altri %d: l'elenco mostra i primi, l'esportazione CSV li contiene tutti."
+msgid ""
+"Et %d autre(s) : la liste montre les premiers, l'export CSV les contient "
+"tous."
+msgstr ""
+"E altri %d: l'elenco mostra i primi, l'esportazione CSV li contiene tutti."
 
 #: templates/audit/_unused.html.twig
 msgid "Le nom contient"
@@ -14012,12 +14041,24 @@ msgid "Masquer les éléments cochés"
 msgstr "Nascondi gli elementi selezionati"
 
 #: templates/audit/_unused.html.twig
-msgid "Masquer les éléments cochés ? Ils ne seront plus proposés dans les listes de choix. Rien n'est supprimé : vous pourrez les rétablir depuis l'historique du plugin."
-msgstr "Nascondere gli elementi selezionati? Non saranno più proposti negli elenchi di scelta. Nulla viene eliminato: potrete ripristinarli dalla cronologia del plugin."
+msgid ""
+"Masquer les éléments cochés ? Ils ne seront plus proposés dans les listes de "
+"choix. Rien n'est supprimé : vous pourrez les rétablir depuis l'historique "
+"du plugin."
+msgstr ""
+"Nascondere gli elementi selezionati? Non saranno più proposti negli elenchi "
+"di scelta. Nulla viene eliminato: potrete ripristinarli dalla cronologia del "
+"plugin."
 
 #: templates/audit/_unused.html.twig
-msgid "Masquer un élément le retire des listes de choix de GLPI ; sa fiche et les anciens tickets ne changent pas. Seul un élément « Inutilisé » peut être coché."
-msgstr "Nascondere un elemento lo toglie dagli elenchi di scelta di GLPI; la sua scheda e i vecchi ticket non cambiano. Si può selezionare solo un elemento «Inutilizzato»."
+msgid ""
+"Masquer un élément le retire des listes de choix de GLPI ; sa fiche et les "
+"anciens tickets ne changent pas. Seul un élément « Inutilisé » peut être "
+"coché."
+msgstr ""
+"Nascondere un elemento lo toglie dagli elenchi di scelta di GLPI; la sua "
+"scheda e i vecchi ticket non cambiano. Si può selezionare solo un elemento "
+"«Inutilizzato»."
 
 #: templates/audit/_unused.html.twig
 msgid "Rétablir des éléments masqués"
@@ -14040,8 +14081,11 @@ msgid "Aucun élément."
 msgstr "Nessun elemento."
 
 #: templates/hidden_items.html.twig
-msgid "GLPI demande de confirmer votre mot de passe avant de montrer certains éléments."
-msgstr "GLPI chiede di confermare la password prima di mostrare alcuni elementi."
+msgid ""
+"GLPI demande de confirmer votre mot de passe avant de montrer certains "
+"éléments."
+msgstr ""
+"GLPI chiede di confermare la password prima di mostrare alcuni elementi."
 
 #: templates/hidden_items.html.twig
 msgid "Masqué"
@@ -14060,8 +14104,12 @@ msgid "Proposé de nouveau"
 msgstr "Proposto di nuovo"
 
 #: templates/hidden_items.html.twig
-msgid "Revoir les catégories ou les groupes masqués depuis l'audit et, si besoin, les rétablir."
-msgstr "Rivedere le categorie o i gruppi nascosti dall'audit e, se serve, ripristinarli."
+msgid ""
+"Revoir les catégories ou les groupes masqués depuis l'audit et, si besoin, "
+"les rétablir."
+msgstr ""
+"Rivedere le categorie o i gruppi nascosti dall'audit e, se serve, "
+"ripristinarli."
 
 #: templates/hidden_items.html.twig
 #, php-format
@@ -14069,8 +14117,13 @@ msgid "Rétablir les éléments masqués (%d)"
 msgstr "Ripristina gli elementi nascosti (%d)"
 
 #: templates/hidden_items.html.twig
-msgid "Rétablir rend à chaque élément encore masqué les réglages qu'il avait avant. Un élément déjà proposé de nouveau, même en partie, n'est pas touché."
-msgstr "Il ripristino restituisce a ogni elemento ancora nascosto le impostazioni che aveva prima. Un elemento già proposto di nuovo, anche in parte, non viene toccato."
+msgid ""
+"Rétablir rend à chaque élément encore masqué les réglages qu'il avait avant. "
+"Un élément déjà proposé de nouveau, même en partie, n'est pas touché."
+msgstr ""
+"Il ripristino restituisce a ogni elemento ancora nascosto le impostazioni "
+"che aveva prima. Un elemento già proposto di nuovo, anche in parte, non "
+"viene toccato."
 
 #: templates/hidden_items.html.twig
 msgid "Supprimé depuis"
@@ -14086,20 +14139,30 @@ msgid "Correspondance supprimée."
 msgstr "Corrispondenza eliminata."
 
 #: front/referentials.php
-msgid "Modèle Data Injection prêt. Téléchargez son fichier à remplir ci-dessous."
-msgstr "Modello Data Injection pronto. Scarica qui sotto il suo file da compilare."
+msgid ""
+"Modèle Data Injection prêt. Téléchargez son fichier à remplir ci-dessous."
+msgstr ""
+"Modello Data Injection pronto. Scarica qui sotto il suo file da compilare."
 
 #: front/referentials.php
 msgid "Data Injection a refusé ce modèle : vérifiez vos droits dans ce plugin."
-msgstr "Data Injection ha rifiutato questo modello: verifica i tuoi diritti in quel plugin."
+msgstr ""
+"Data Injection ha rifiutato questo modello: verifica i tuoi diritti in quel "
+"plugin."
 
 #: front/referentials.php
 #, php-format
-msgid "Correspondance non enregistrée : la colonne %s a un titre vide ou en double. Donnez-lui un titre unique dans le fichier."
-msgstr "Corrispondenza non salvata: la colonna %s ha un titolo vuoto o ripetuto. Dalle un titolo unico nel file."
+msgid ""
+"Correspondance non enregistrée : la colonne %s a un titre vide ou en double. "
+"Donnez-lui un titre unique dans le fichier."
+msgstr ""
+"Corrispondenza non salvata: la colonna %s ha un titolo vuoto o ripetuto. "
+"Dalle un titolo unico nel file."
 
 #: front/referentials.php
-msgid "Correspondance non enregistrée : donnez-lui un nom et choisissez au moins une colonne."
+msgid ""
+"Correspondance non enregistrée : donnez-lui un nom et choisissez au moins "
+"une colonne."
 msgstr "Corrispondenza non salvata: dalle un nome e scegli almeno una colonna."
 
 #: front/referentials.php
@@ -14107,7 +14170,8 @@ msgstr "Corrispondenza non salvata: dalle un nome e scegli almeno una colonna."
 msgid "Correspondance « %s » enregistrée : choisissez-la au prochain import."
 msgstr "Corrispondenza «%s» salvata: sceglila alla prossima importazione."
 
-#: front/referentials.php src/Blueprint/FieldGroupLabel.php templates/deploy.html.twig templates/referentials/_blueprint.html.twig
+#: front/referentials.php src/Blueprint/FieldGroupLabel.php
+#: templates/deploy.html.twig templates/referentials/_blueprint.html.twig
 msgid "Référentiels importés"
 msgstr "Dati di riferimento importati"
 
@@ -14122,8 +14186,10 @@ msgstr "Niente da conservare: importa prima le righe in GLPI."
 
 #: front/referentials.php
 #, php-format
-msgid "Trop de lignes : un Blueprint en garde %d au plus par type et par entité."
-msgstr "Troppe righe: un Blueprint ne conserva al massimo %d per tipo e per entità."
+msgid ""
+"Trop de lignes : un Blueprint en garde %d au plus par type et par entité."
+msgstr ""
+"Troppe righe: un Blueprint ne conserva al massimo %d per tipo e per entità."
 
 #: front/referentials.php
 msgid "Vous n'avez pas le droit de créer ou de modifier ce Blueprint."
@@ -14132,15 +14198,20 @@ msgstr "Non hai il diritto di creare o modificare questo Blueprint."
 #: front/wizard.php
 #, php-format
 msgid "Référentiels : %1$d créé(s), %2$d complété(s), %3$d déjà à jour."
-msgstr "Dati di riferimento: %1$d creati, %2$d completati, %3$d già aggiornati."
+msgstr ""
+"Dati di riferimento: %1$d creati, %2$d completati, %3$d già aggiornati."
 
 #: src/Install/BackupPage.php
 msgid "Correspondances d'import CSV"
 msgstr "Corrispondenze di importazione CSV"
 
 #: src/Referential/DataInjectionModels.php
-msgid "Préparé par Configuration GLPI Auto. Téléchargez le fichier d'exemple du modèle, remplissez-le, puis lancez l'import dans Outils > Data Injection."
-msgstr "Preparato da Configuration GLPI Auto. Scarica il file di esempio del modello, compilalo, poi avvia l'importazione in Strumenti > Data Injection."
+msgid ""
+"Préparé par Configuration GLPI Auto. Téléchargez le fichier d'exemple du "
+"modèle, remplissez-le, puis lancez l'import dans Outils > Data Injection."
+msgstr ""
+"Preparato da Configuration GLPI Auto. Scarica il file di esempio del "
+"modello, compilalo, poi avvia l'importazione in Strumenti > Data Injection."
 
 #: src/Referential/DataInjectionModels.php
 msgid "Prénom"
@@ -14176,7 +14247,8 @@ msgstr "Utente"
 
 #: src/Referential/ReferentialBlueprint.php
 #, php-format
-msgid "l'entité « %s » n'existe pas sur cette instance. Créez-la, puis relancez."
+msgid ""
+"l'entité « %s » n'existe pas sur cette instance. Créez-la, puis relancez."
 msgstr "l'entità «%s» non esiste su questa istanza. Creala, poi riprova."
 
 #: src/Referential/ReferentialBlueprint.php
@@ -14192,25 +14264,44 @@ msgid "vous n'avez pas le droit de créer ces éléments."
 msgstr "non hai il diritto di creare questi elementi."
 
 #: src/Referential/ReferentialImporter.php
-msgid "Plus de valeurs que de titres : une valeur contient sans doute le séparateur. Mettez-la entre guillemets."
-msgstr "Più valori che titoli: un valore contiene probabilmente il separatore. Mettilo tra virgolette."
+msgid ""
+"Plus de valeurs que de titres : une valeur contient sans doute le "
+"séparateur. Mettez-la entre guillemets."
+msgstr ""
+"Più valori che titoli: un valore contiene probabilmente il separatore. "
+"Mettilo tra virgolette."
 
 #: src/Referential/ReferentialImporter.php
-msgid "Un guillemet ouvert n'est pas refermé : cette ligne et les suivantes sont lues comme une seule. Corrigez le fichier."
-msgstr "Una virgoletta aperta non viene chiusa: questa riga e le successive sono lette come una sola. Correggi il file."
+msgid ""
+"Un guillemet ouvert n'est pas refermé : cette ligne et les suivantes sont "
+"lues comme une seule. Corrigez le fichier."
+msgstr ""
+"Una virgoletta aperta non viene chiusa: questa riga e le successive sono "
+"lette come una sola. Correggi il file."
 
 #: templates/deploy.html.twig
-msgid "Créer ou compléter aussi les référentiels ci-dessus (depuis cette page seulement : l'assistant ne les crée pas)"
-msgstr "Crea o completa anche i dati di riferimento qui sopra (solo da questa pagina: la procedura guidata non li crea)"
+msgid ""
+"Créer ou compléter aussi les référentiels ci-dessus (depuis cette page "
+"seulement : l'assistant ne les crée pas)"
+msgstr ""
+"Crea o completa anche i dati di riferimento qui sopra (solo da questa "
+"pagina: la procedura guidata non li crea)"
 
 #: templates/profile_form_actions.html.twig
 #, php-format
 msgid "Référentiels gardés dans ce Blueprint, recréés à son déploiement : %s"
-msgstr "Dati di riferimento conservati in questo Blueprint, ricreati alla sua distribuzione: %s"
+msgstr ""
+"Dati di riferimento conservati in questo Blueprint, ricreati alla sua "
+"distribuzione: %s"
 
 #: templates/referentials.html.twig
-msgid "Aucune colonne « nom » reconnue : choisissez-la dans la correspondance ci-dessus, puis mettez l'aperçu à jour. Vous pouvez aussi partir du modèle téléchargeable."
-msgstr "Nessuna colonna «nome» riconosciuta: sceglila nella corrispondenza qui sopra, poi aggiorna l'anteprima. Puoi anche partire dal modello scaricabile."
+msgid ""
+"Aucune colonne « nom » reconnue : choisissez-la dans la correspondance ci-"
+"dessus, puis mettez l'aperçu à jour. Vous pouvez aussi partir du modèle "
+"téléchargeable."
+msgstr ""
+"Nessuna colonna «nome» riconosciuta: sceglila nella corrispondenza qui "
+"sopra, poi aggiorna l'anteprima. Puoi anche partire dal modello scaricabile."
 
 #: templates/referentials.html.twig
 #, php-format
@@ -14222,12 +14313,17 @@ msgid "Correspondances enregistrées"
 msgstr "Corrispondenze salvate"
 
 #: templates/referentials.html.twig
-msgid "Fichier refusé : il faut un fichier CSV de 2 Mo au plus. Un classeur Excel ou LibreOffice doit d'abord être enregistré au format CSV."
-msgstr "File rifiutato: serve un file CSV di 2 MB al massimo. Una cartella di lavoro Excel o LibreOffice va prima salvata in formato CSV."
+msgid ""
+"Fichier refusé : il faut un fichier CSV de 2 Mo au plus. Un classeur Excel "
+"ou LibreOffice doit d'abord être enregistré au format CSV."
+msgstr ""
+"File rifiutato: serve un file CSV di 2 MB al massimo. Una cartella di lavoro "
+"Excel o LibreOffice va prima salvata in formato CSV."
 
 #: templates/referentials.html.twig
 #, php-format
-msgid "La correspondance « %1$s » concerne « %2$s » : elle n'a pas été appliquée."
+msgid ""
+"La correspondance « %1$s » concerne « %2$s » : elle n'a pas été appliquée."
 msgstr "La corrispondenza «%1$s» riguarda «%2$s»: non è stata applicata."
 
 #: templates/referentials.html.twig
@@ -14240,12 +14336,20 @@ msgstr "Eliminare questa corrispondenza?"
 
 #: templates/referentials.html.twig
 #, php-format
-msgid "Titres portés par plusieurs colonnes : %s. Seule la première est proposée : vérifiez la correspondance."
-msgstr "Titoli usati da più colonne: %s. Viene proposta solo la prima: verifica la corrispondenza."
+msgid ""
+"Titres portés par plusieurs colonnes : %s. Seule la première est proposée : "
+"vérifiez la correspondance."
+msgstr ""
+"Titoli usati da più colonne: %s. Viene proposta solo la prima: verifica la "
+"corrispondenza."
 
 #: templates/referentials.html.twig
-msgid "Un guillemet ouvert dans la ligne de titres n'est pas refermé : le tableau est illisible. Corrigez le fichier."
-msgstr "Una virgoletta aperta nella riga dei titoli non viene chiusa: la tabella è illeggibile. Correggi il file."
+msgid ""
+"Un guillemet ouvert dans la ligne de titres n'est pas refermé : le tableau "
+"est illisible. Corrigez le fichier."
+msgstr ""
+"Una virgoletta aperta nella riga dei titoli non viene chiusa: la tabella è "
+"illeggibile. Correggi il file."
 
 #: templates/referentials/_blueprint.html.twig
 #, php-format
@@ -14253,8 +14357,16 @@ msgid "Compléter « %s »"
 msgstr "Completa «%s»"
 
 #: templates/referentials/_blueprint.html.twig
-msgid "Garde les lignes présentes dans GLPI, avec les valeurs du tableau, pour les recréer sur une autre instance au déploiement du Blueprint. Un nouveau Blueprint reprend aussi la configuration actuelle. Le fichier exporté contiendra ces données : vérifiez-les avant de le partager."
-msgstr "Conserva le righe presenti in GLPI, con i valori della tabella, per ricrearle su un'altra istanza alla distribuzione del Blueprint. Un nuovo Blueprint riprende anche la configurazione attuale. Il file esportato conterrà questi dati: verificali prima di condividerlo."
+msgid ""
+"Garde les lignes présentes dans GLPI, avec les valeurs du tableau, pour les "
+"recréer sur une autre instance au déploiement du Blueprint. Un nouveau "
+"Blueprint reprend aussi la configuration actuelle. Le fichier exporté "
+"contiendra ces données : vérifiez-les avant de le partager."
+msgstr ""
+"Conserva le righe presenti in GLPI, con i valori della tabella, per "
+"ricrearle su un'altra istanza alla distribuzione del Blueprint. Un nuovo "
+"Blueprint riprende anche la configurazione attuale. Il file esportato "
+"conterrà questi dati: verificali prima di condividerlo."
 
 #: templates/referentials/_blueprint.html.twig
 msgid "Garder dans le Blueprint"
@@ -14274,8 +14386,14 @@ msgstr "Riprendi in un Blueprint"
 
 #: templates/referentials/_datainjection.html.twig
 #, php-format
-msgid "Ces objets s'importent avec le plugin gratuit Data Injection, absent de cette instance. Installez-le depuis Configuration > Plugins (version %s ou plus récente pour votre GLPI) : ses modèles se prépareront ici."
-msgstr "Questi oggetti si importano con il plugin gratuito Data Injection, assente da questa istanza. Installalo da Configurazione > Plugin (versione %s o successiva per il tuo GLPI): i suoi modelli si prepareranno qui."
+msgid ""
+"Ces objets s'importent avec le plugin gratuit Data Injection, absent de "
+"cette instance. Installez-le depuis Configuration > Plugins (version %s ou "
+"plus récente pour votre GLPI) : ses modèles se prépareront ici."
+msgstr ""
+"Questi oggetti si importano con il plugin gratuito Data Injection, assente "
+"da questa istanza. Installalo da Configurazione > Plugin (versione %s o "
+"successiva per il tuo GLPI): i suoi modelli si prepareranno qui."
 
 #: templates/referentials/_datainjection.html.twig
 msgid "Colonnes du fichier"
@@ -14283,17 +14401,31 @@ msgstr "Colonne del file"
 
 #: templates/referentials/_datainjection.html.twig
 #, php-format
-msgid "Data Injection %1$s est installé mais pas actif. Activez-le dans Configuration > Plugins ; si GLPI refuse, installez la version %2$s ou plus récente, compatible avec votre GLPI."
-msgstr "Data Injection %1$s è installato ma non attivo. Attivalo in Configurazione > Plugin; se GLPI rifiuta, installa la versione %2$s o successiva, compatibile con il tuo GLPI."
+msgid ""
+"Data Injection %1$s est installé mais pas actif. Activez-le dans "
+"Configuration > Plugins ; si GLPI refuse, installez la version %2$s ou plus "
+"récente, compatible avec votre GLPI."
+msgstr ""
+"Data Injection %1$s è installato ma non attivo. Attivalo in Configurazione > "
+"Plugin; se GLPI rifiuta, installa la versione %2$s o successiva, compatibile "
+"con il tuo GLPI."
 
 #: templates/referentials/_datainjection.html.twig
 #, php-format
-msgid "Data Injection %1$s n'est pas reconnu : aucun modèle n'est préparé. Installez la version %2$s ou plus récente, compatible avec votre GLPI."
-msgstr "Data Injection %1$s non è riconosciuto: nessun modello viene preparato. Installa la versione %2$s o successiva, compatibile con il tuo GLPI."
+msgid ""
+"Data Injection %1$s n'est pas reconnu : aucun modèle n'est préparé. "
+"Installez la version %2$s ou plus récente, compatible avec votre GLPI."
+msgstr ""
+"Data Injection %1$s non è riconosciuto: nessun modello viene preparato. "
+"Installa la versione %2$s o successiva, compatibile con il tuo GLPI."
 
 #: templates/referentials/_datainjection.html.twig
-msgid "Data Injection est actif, mais votre profil ne permet pas d'y créer un modèle, ou de créer ces objets."
-msgstr "Data Injection è attivo, ma il tuo profilo non permette di crearvi un modello, o di creare questi oggetti."
+msgid ""
+"Data Injection est actif, mais votre profil ne permet pas d'y créer un "
+"modèle, ou de créer ces objets."
+msgstr ""
+"Data Injection è attivo, ma il tuo profilo non permette di crearvi un "
+"modello, o di creare questi oggetti."
 
 #: templates/referentials/_datainjection.html.twig
 msgid "Fichier à remplir"
@@ -14304,8 +14436,11 @@ msgid "Fournisseurs, contacts et matériel : plugin Data Injection"
 msgstr "Fornitori, contatti e apparecchiature: plugin Data Injection"
 
 #: templates/referentials/_datainjection.html.twig
-msgid "Les nouveaux modèles créent aussi les intitulés manquants (type, fabricant, lieu...)"
-msgstr "I nuovi modelli creano anche le voci mancanti (tipo, produttore, luogo...)"
+msgid ""
+"Les nouveaux modèles créent aussi les intitulés manquants (type, fabricant, "
+"lieu...)"
+msgstr ""
+"I nuovi modelli creano anche le voci mancanti (tipo, produttore, luogo...)"
 
 #: templates/referentials/_datainjection.html.twig
 msgid "Liaison (évite les doublons)"
@@ -14320,8 +14455,18 @@ msgid "Préparer le modèle"
 msgstr "Prepara il modello"
 
 #: templates/referentials/_datainjection.html.twig
-msgid "Préparez ici un modèle d'import prêt à l'emploi, puis utilisez-le dans Outils > Data Injection. Le modèle est privé et n'autorise que la création : rien d'existant n'est modifié. Une ligne dont une colonne de liaison est vide est refusée. Data Injection ne relie pas les contacts à leur fournisseur : ce lien se fait ensuite, dans la fiche du fournisseur."
-msgstr "Prepara qui un modello d'importazione pronto all'uso, poi usalo in Strumenti > Data Injection. Il modello è privato e permette solo la creazione: nulla di esistente viene modificato. Una riga con una colonna di collegamento vuota viene rifiutata. Data Injection non collega i contatti al loro fornitore: questo collegamento si aggiunge dopo, nella scheda del fornitore."
+msgid ""
+"Préparez ici un modèle d'import prêt à l'emploi, puis utilisez-le dans "
+"Outils > Data Injection. Le modèle est privé et n'autorise que la création : "
+"rien d'existant n'est modifié. Une ligne dont une colonne de liaison est "
+"vide est refusée. Data Injection ne relie pas les contacts à leur "
+"fournisseur : ce lien se fait ensuite, dans la fiche du fournisseur."
+msgstr ""
+"Prepara qui un modello d'importazione pronto all'uso, poi usalo in Strumenti "
+"> Data Injection. Il modello è privato e permette solo la creazione: nulla "
+"di esistente viene modificato. Una riga con una colonna di collegamento "
+"vuota viene rifiutata. Data Injection non collega i contatti al loro "
+"fornitore: questo collegamento si aggiunge dopo, nella scheda del fornitore."
 
 #: templates/referentials/_mapping.html.twig
 #, php-format
@@ -14341,24 +14486,40 @@ msgid "Nom, par exemple : export du siège"
 msgstr "Nome, per esempio: esportazione della sede"
 
 #: templates/referentials/_mapping.html.twig
-msgid "Pour chaque champ de GLPI, choisissez la colonne du fichier, puis mettez l'aperçu à jour."
-msgstr "Per ogni campo di GLPI, scegli la colonna del file, poi aggiorna l'anteprima."
+msgid ""
+"Pour chaque champ de GLPI, choisissez la colonne du fichier, puis mettez "
+"l'aperçu à jour."
+msgstr ""
+"Per ogni campo di GLPI, scegli la colonna del file, poi aggiorna l'anteprima."
 
 #: templates/referentials/_mapping.html.twig
-msgid "Un nom déjà utilisé pour ce type est remplacé. Les colonnes sont retrouvées par leur titre, dans n'importe quel ordre."
-msgstr "Un nome già usato per questo tipo viene sostituito. Le colonne si ritrovano dal titolo, in qualsiasi ordine."
+msgid ""
+"Un nom déjà utilisé pour ce type est remplacé. Les colonnes sont retrouvées "
+"par leur titre, dans n'importe quel ordre."
+msgstr ""
+"Un nome già usato per questo tipo viene sostituito. Le colonne si ritrovano "
+"dal titolo, in qualsiasi ordine."
 
 #: src/Referential/DataInjectionModels.php
 msgid "Modèle de matériel"
 msgstr "Modello dell'apparecchiatura"
 
 #: front/itopimport.php
-msgid "iTop refuse l'accès : vérifiez l'identifiant et le mot de passe (ou le jeton), le profil « REST Services User » du compte et ses droits de lecture."
-msgstr "iTop rifiuta l'accesso: verificare il nome utente e la password (o il token), il profilo «REST Services User» dell'account e i suoi diritti di lettura."
+msgid ""
+"iTop refuse l'accès : vérifiez l'identifiant et le mot de passe (ou le "
+"jeton), le profil « REST Services User » du compte et ses droits de lecture."
+msgstr ""
+"iTop rifiuta l'accesso: verificare il nome utente e la password (o il "
+"token), il profilo «REST Services User» dell'account e i suoi diritti di "
+"lettura."
 
 #: front/itopimport.php
-msgid "Cette version d'iTop ne propose pas la version 1.4 de l'API : iTop 2.7 ou plus récent est nécessaire."
-msgstr "Questa versione di iTop non offre la versione 1.4 dell'API: è necessario iTop 2.7 o successivo."
+msgid ""
+"Cette version d'iTop ne propose pas la version 1.4 de l'API : iTop 2.7 ou "
+"plus récent est nécessaire."
+msgstr ""
+"Questa versione di iTop non offre la versione 1.4 dell'API: è necessario "
+"iTop 2.7 o successivo."
 
 #: front/itopimport.php
 msgid "iTop refuse la lecture."
@@ -14373,8 +14534,12 @@ msgid "Champ absent de cet iTop, ignoré."
 msgstr "Campo assente in questo iTop, ignorato."
 
 #: front/itopimport.php
-msgid "Adresse introuvable : indiquez l'adresse de la page d'accueil d'iTop, sans redirection."
-msgstr "Indirizzo non trovato: indicare l'indirizzo della pagina iniziale di iTop, senza reindirizzamento."
+msgid ""
+"Adresse introuvable : indiquez l'adresse de la page d'accueil d'iTop, sans "
+"redirection."
+msgstr ""
+"Indirizzo non trovato: indicare l'indirizzo della pagina iniziale di iTop, "
+"senza reindirizzamento."
 
 #: front/itopimport.php
 msgid "Réponse inattendue : ce n'est pas l'API d'iTop."
@@ -14390,12 +14555,24 @@ msgstr "Indirizzo rifiutato dalle impostazioni di sicurezza di GLPI."
 
 #: front/itopimport.php
 #, php-format
-msgid "GLPI refuse par défaut les appels vers un réseau privé. Pour un iTop interne, un administrateur ajoute %s à la constante GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (fichier config/local_define.php)."
-msgstr "GLPI rifiuta per impostazione predefinita le chiamate verso una rete privata. Per un iTop interno, un amministratore aggiunge %s alla costante GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (file config/local_define.php)."
+msgid ""
+"GLPI refuse par défaut les appels vers un réseau privé. Pour un iTop "
+"interne, un administrateur ajoute %s à la constante "
+"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (fichier config/"
+"local_define.php)."
+msgstr ""
+"GLPI rifiuta per impostazione predefinita le chiamate verso una rete "
+"privata. Per un iTop interno, un amministratore aggiunge %s alla costante "
+"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (file config/"
+"local_define.php)."
 
 #: front/itopimport.php
-msgid "Des éléments ont changé pendant la lecture : relancez l'aperçu pour les reprendre tous."
-msgstr "Alcuni elementi sono cambiati durante la lettura: rilanciare l'anteprima per riprenderli tutti."
+msgid ""
+"Des éléments ont changé pendant la lecture : relancez l'aperçu pour les "
+"reprendre tous."
+msgstr ""
+"Alcuni elementi sono cambiati durante la lettura: rilanciare l'anteprima per "
+"riprenderli tutti."
 
 #: front/itopimport.php
 #, php-format
@@ -14403,29 +14580,44 @@ msgid "Plus de %d éléments : seuls les premiers sont repris."
 msgstr "Più di %d elementi: vengono importati solo i primi."
 
 #: front/itopimport.php
-msgid "Contacts illisibles avec ce compte : les personnes sont reconnues par leur nom seulement."
-msgstr "Contatti non leggibili con questo account: le persone sono riconosciute solo dal nome."
+msgid ""
+"Contacts illisibles avec ce compte : les personnes sont reconnues par leur "
+"nom seulement."
+msgstr ""
+"Contatti non leggibili con questo account: le persone sono riconosciute solo "
+"dal nome."
 
 #: front/itopimport.php
 msgid "Ticket sans référence ou sans titre : ignoré."
 msgstr "Ticket senza riferimento o senza titolo: ignorato."
 
 #: front/itopimport.php
-msgid "Renseignez l'adresse d'iTop (HTTPS), un identifiant et son mot de passe ou un jeton, et une entité à laquelle vous avez accès."
-msgstr "Indicare l'indirizzo di iTop (HTTPS), un nome utente e la relativa password o un token, e un'entità a cui si ha accesso."
+msgid ""
+"Renseignez l'adresse d'iTop (HTTPS), un identifiant et son mot de passe ou "
+"un jeton, et une entité à laquelle vous avez accès."
+msgstr ""
+"Indicare l'indirizzo di iTop (HTTPS), un nome utente e la relativa password "
+"o un token, e un'entità a cui si ha accesso."
 
 #: front/itopimport.php
 msgid "Date invalide : utilisez le format AAAA-MM-JJ."
 msgstr "Data non valida: utilizzare il formato AAAA-MM-GG."
 
 #: front/itopimport.php
-msgid "Aucun ticket trouvé dans iTop pour ces dates, avec les droits de ce compte."
-msgstr "Nessun ticket trovato in iTop per queste date, con i diritti di questo account."
+msgid ""
+"Aucun ticket trouvé dans iTop pour ces dates, avec les droits de ce compte."
+msgstr ""
+"Nessun ticket trovato in iTop per queste date, con i diritti di questo "
+"account."
 
 #: front/itopimport.php
 #, php-format
-msgid "Plus de %d tickets : seuls les premiers sont importés, choisissez des dates plus proches pour le reste."
-msgstr "Più di %d ticket: vengono importati solo i primi, scegliere date più ravvicinate per il resto."
+msgid ""
+"Plus de %d tickets : seuls les premiers sont importés, choisissez des dates "
+"plus proches pour le reste."
+msgstr ""
+"Più di %d ticket: vengono importati solo i primi, scegliere date più "
+"ravvicinate per il resto."
 
 #: front/itopimport.php
 #, php-format
@@ -14452,7 +14644,8 @@ msgstr "Software: %1$d creato/i, %2$d già presente/i."
 msgid "Logiciels refusés par GLPI : %s"
 msgstr "Software rifiutato da GLPI: %s"
 
-#: front/itopimport.php src/ConfigurationProfile.php templates/itop_import.html.twig
+#: front/itopimport.php src/ConfigurationProfile.php
+#: templates/itop_import.html.twig
 msgid "Importer depuis iTop"
 msgstr "Importa da iTop"
 
@@ -14466,13 +14659,21 @@ msgstr "Da iTop"
 
 #: templates/csv_import.html.twig
 #, php-format
-msgid "%1$d ligne(s) du fichier des commentaires sans ticket correspondant, non importée(s) (par exemple : %2$s). Vérifiez la colonne du numéro de ticket."
-msgstr "%1$d riga/righe del file dei commenti senza ticket corrispondente, non importata/e (ad esempio: %2$s). Verificare la colonna del numero di ticket."
+msgid ""
+"%1$d ligne(s) du fichier des commentaires sans ticket correspondant, non "
+"importée(s) (par exemple : %2$s). Vérifiez la colonne du numéro de ticket."
+msgstr ""
+"%1$d riga/righe del file dei commenti senza ticket corrispondente, non "
+"importata/e (ad esempio: %2$s). Verificare la colonna del numero di ticket."
 
 #: templates/csv_import.html.twig
 #, php-format
-msgid "Fichier des commentaires : %d commentaire(s) lus, rattachés aux tickets par la colonne choisie ci-dessous."
-msgstr "File dei commenti: %d commento/i letto/i, collegati ai ticket tramite la colonna scelta qui sotto."
+msgid ""
+"Fichier des commentaires : %d commentaire(s) lus, rattachés aux tickets par "
+"la colonne choisie ci-dessous."
+msgstr ""
+"File dei commenti: %d commento/i letto/i, collegati ai ticket tramite la "
+"colonna scelta qui sotto."
 
 #: templates/csv_import.html.twig
 #, php-format
@@ -14484,37 +14685,63 @@ msgid "Fichier des commentaires : colonne du numéro de ticket"
 msgstr "File dei commenti: colonna del numero di ticket"
 
 #: templates/csv_import.html.twig
-msgid "Fichier des commentaires : colonne du ticket ou du commentaire non reconnue. Choisissez celle du ticket ci-dessous ; celle du texte doit s'appeler « Commentaire »."
-msgstr "File dei commenti: colonna del ticket o del commento non riconosciuta. Scegliere qui sotto quella del ticket; quella del testo deve chiamarsi «Commento»."
+msgid ""
+"Fichier des commentaires : colonne du ticket ou du commentaire non reconnue. "
+"Choisissez celle du ticket ci-dessous ; celle du texte doit s'appeler "
+"« Commentaire »."
+msgstr ""
+"File dei commenti: colonna del ticket o del commento non riconosciuta. "
+"Scegliere qui sotto quella del ticket; quella del testo deve chiamarsi "
+"«Commento»."
 
 #: templates/csv_import.html.twig
 msgid "Historique non fourni : les tickets seront importés sans suivi."
 msgstr "Cronologia non fornita: i ticket saranno importati senza follow-up."
 
 #: templates/csv_import.html.twig
-msgid "L'export d'une file osTicket ne contient pas les réponses ; un second fichier CSV permet de les reprendre."
-msgstr "L'esportazione di una coda di osTicket non contiene le risposte; un secondo file CSV permette di riprenderle."
+msgid ""
+"L'export d'une file osTicket ne contient pas les réponses ; un second "
+"fichier CSV permet de les reprendre."
+msgstr ""
+"L'esportazione di una coda di osTicket non contiene le risposte; un secondo "
+"file CSV permette di riprenderle."
 
 #: templates/csv_import.html.twig
-msgid "Les mêmes valeurs que l'identifiant d'origine des tickets, et non le numéro du message."
-msgstr "Gli stessi valori dell'identificativo di origine dei ticket, non il numero del messaggio."
+msgid ""
+"Les mêmes valeurs que l'identifiant d'origine des tickets, et non le numéro "
+"du message."
+msgstr ""
+"Gli stessi valori dell'identificativo di origine dei ticket, non il numero "
+"del messaggio."
 
 #: templates/csv_import.html.twig
-msgid "Une ligne par commentaire, avec les colonnes « Identifiant du ticket », « Date », « Auteur » et « Commentaire »."
-msgstr "Una riga per commento, con le colonne «Identificativo del ticket», «Data», «Autore» e «Commento»."
+msgid ""
+"Une ligne par commentaire, avec les colonnes « Identifiant du ticket », "
+"« Date », « Auteur » et « Commentaire »."
+msgstr ""
+"Una riga per commento, con le colonne «Identificativo del ticket», «Data», "
+"«Autore» e «Commento»."
 
 #: templates/csv_import.html.twig
 msgid "osTicket (export CSV d'une file de tickets)"
 msgstr "osTicket (esportazione CSV di una coda di ticket)"
 
 #: templates/csv_import.html.twig
-msgid "osTicket : ouvrez une file de tickets, puis « Export ». Ce fichier ne contient pas les réponses ; pour les reprendre, ajoutez un second fichier dans les options."
-msgstr "osTicket: aprire una coda di ticket, poi «Export». Questo file non contiene le risposte; per riprenderle, aggiungere un secondo file nelle opzioni."
+msgid ""
+"osTicket : ouvrez une file de tickets, puis « Export ». Ce fichier ne "
+"contient pas les réponses ; pour les reprendre, ajoutez un second fichier "
+"dans les options."
+msgstr ""
+"osTicket: aprire una coda di ticket, poi «Export». Questo file non contiene "
+"le risposte; per riprenderle, aggiungere un secondo file nelle opzioni."
 
 #: templates/itop_import.html.twig
 #, php-format
-msgid "%d logiciel(s) lus : il faut le droit de créer des logiciels pour les importer."
-msgstr "%d software letto/i: serve il diritto di creare software per importarli."
+msgid ""
+"%d logiciel(s) lus : il faut le droit de créer des logiciels pour les "
+"importer."
+msgstr ""
+"%d software letto/i: serve il diritto di creare software per importarli."
 
 #: templates/itop_import.html.twig
 #, php-format
@@ -14523,20 +14750,28 @@ msgstr "%d computer"
 
 #: templates/itop_import.html.twig
 #, php-format
-msgid "%d serveur(s) et PC lus : il faut le droit de créer des ordinateurs pour les importer."
-msgstr "%d server e PC letti: serve il diritto di creare computer per importarli."
+msgid ""
+"%d serveur(s) et PC lus : il faut le droit de créer des ordinateurs pour les "
+"importer."
+msgstr ""
+"%d server e PC letti: serve il diritto di creare computer per importarli."
 
 #: templates/itop_import.html.twig
 #, php-format
-msgid "%d tickets au plus par lecture : pour un historique plus long, importez-le période par période."
-msgstr "%d ticket al massimo per lettura: per una cronologia più lunga, importarla periodo per periodo."
+msgid ""
+"%d tickets au plus par lecture : pour un historique plus long, importez-le "
+"période par période."
+msgstr ""
+"%d ticket al massimo per lettura: per una cronologia più lunga, importarla "
+"periodo per periodo."
 
 #: templates/itop_import.html.twig
 msgid "Adresse d'iTop"
 msgstr "Indirizzo di iTop"
 
 #: templates/itop_import.html.twig
-msgid "Autoriser HTTP (mot de passe transmis en clair : réseau interne seulement)"
+msgid ""
+"Autoriser HTTP (mot de passe transmis en clair : réseau interne seulement)"
 msgstr "Consenti HTTP (password trasmessa in chiaro: solo rete interna)"
 
 #: templates/itop_import.html.twig
@@ -14545,8 +14780,12 @@ msgid "Créer « %1$s » sous %2$s"
 msgstr "Crea «%1$s» sotto %2$s"
 
 #: templates/itop_import.html.twig
-msgid "Entité des tickets et du matériel de chaque organisation : celle du même nom est proposée. Un ticket déjà importé garde son entité."
-msgstr "Entità dei ticket e dei dispositivi di ogni organizzazione: viene proposta quella con lo stesso nome. Un ticket già importato mantiene la sua entità."
+msgid ""
+"Entité des tickets et du matériel de chaque organisation : celle du même nom "
+"est proposée. Un ticket déjà importé garde son entité."
+msgstr ""
+"Entità dei ticket e dei dispositivi di ogni organizzazione: viene proposta "
+"quella con lo stesso nome. Un ticket già importato mantiene la sua entità."
 
 #: templates/itop_import.html.twig
 msgid "Entité par défaut"
@@ -14563,25 +14802,46 @@ msgstr "Nome utente iTop"
 
 #: templates/itop_import.html.twig
 #, php-format
-msgid "Importer les %d logiciel(s) et leur version ; un logiciel déjà présent n'est pas recréé"
-msgstr "Importa i %d software e la loro versione; un software già presente non viene ricreato"
+msgid ""
+"Importer les %d logiciel(s) et leur version ; un logiciel déjà présent n'est "
+"pas recréé"
+msgstr ""
+"Importa i %d software e la loro versione; un software già presente non viene "
+"ricreato"
 
 #: templates/itop_import.html.twig
 #, php-format
-msgid "Importer les serveurs et PC comme ordinateurs : %1$d à créer, %2$d déjà présent(s)"
-msgstr "Importa i server e i PC come computer: %1$d da creare, %2$d già presente/i"
+msgid ""
+"Importer les serveurs et PC comme ordinateurs : %1$d à créer, %2$d déjà "
+"présent(s)"
+msgstr ""
+"Importa i server e i PC come computer: %1$d da creare, %2$d già presente/i"
 
 #: templates/itop_import.html.twig
-msgid "Indiquez l'adresse d'iTop et un compte en lecture, vérifiez dans l'aperçu à blanc les entités et les correspondances, puis lancez l'import. Rien n'est écrit avant cette dernière étape, et jamais rien dans iTop."
-msgstr "Indicare l'indirizzo di iTop e un account in lettura, verificare nell'anteprima le entità e le corrispondenze, poi avviare l'importazione. Nulla viene scritto prima di quest'ultimo passaggio, e mai nulla in iTop."
+msgid ""
+"Indiquez l'adresse d'iTop et un compte en lecture, vérifiez dans l'aperçu à "
+"blanc les entités et les correspondances, puis lancez l'import. Rien n'est "
+"écrit avant cette dernière étape, et jamais rien dans iTop."
+msgstr ""
+"Indicare l'indirizzo di iTop e un account in lettura, verificare "
+"nell'anteprima le entità e le corrispondenze, poi avviare l'importazione. "
+"Nulla viene scritto prima di quest'ultimo passaggio, e mai nulla in iTop."
 
 #: templates/itop_import.html.twig
 msgid "L'API d'iTop n'est pas accessible depuis GLPI ?"
 msgstr "L'API di iTop non è raggiungibile da GLPI?"
 
 #: templates/itop_import.html.twig
-msgid "Lecture seule. Le compte iTop doit avoir le profil « REST Services User » et le droit de lire les tickets et les contacts. Le mot de passe ou le jeton sert uniquement à cette lecture : il n'est jamais enregistré. Aucune notification n'est envoyée."
-msgstr "Sola lettura. L'account iTop deve avere il profilo «REST Services User» e il diritto di leggere i ticket e i contatti. La password o il token servono solo per questa lettura: non vengono mai registrati. Nessuna notifica viene inviata."
+msgid ""
+"Lecture seule. Le compte iTop doit avoir le profil « REST Services User » et "
+"le droit de lire les tickets et les contacts. Le mot de passe ou le jeton "
+"sert uniquement à cette lecture : il n'est jamais enregistré. Aucune "
+"notification n'est envoyée."
+msgstr ""
+"Sola lettura. L'account iTop deve avere il profilo «REST Services User» e il "
+"diritto di leggere i ticket e i contatti. La password o il token servono "
+"solo per questa lettura: non vengono mai registrati. Nessuna notifica viene "
+"inviata."
 
 #: templates/itop_import.html.twig
 msgid "Lire aussi les serveurs, les PC et les logiciels"
@@ -14596,8 +14856,12 @@ msgid "Nouvelle entité"
 msgstr "Nuova entità"
 
 #: templates/itop_import.html.twig
-msgid "Ordinateurs non importables (valeur ambiguë, en double ou intitulé que vous ne pouvez pas créer) :"
-msgstr "Computer non importabili (valore ambiguo, duplicato o voce che non è possibile creare):"
+msgid ""
+"Ordinateurs non importables (valeur ambiguë, en double ou intitulé que vous "
+"ne pouvez pas créer) :"
+msgstr ""
+"Computer non importabili (valore ambiguo, duplicato o voce che non è "
+"possibile creare):"
 
 #: templates/itop_import.html.twig
 msgid "Organisation"
@@ -14620,16 +14884,30 @@ msgid "Ouverts à partir du (facultatif)"
 msgstr "Aperti dal (facoltativo)"
 
 #: templates/itop_import.html.twig
-msgid "Reprendre dans GLPI les demandes et incidents d'iTop, avec leur historique, lus directement par son API."
-msgstr "Riprendere in GLPI le richieste e gli incidenti di iTop, con la loro cronologia, letti direttamente tramite la sua API."
+msgid ""
+"Reprendre dans GLPI les demandes et incidents d'iTop, avec leur historique, "
+"lus directement par son API."
+msgstr ""
+"Riprendere in GLPI le richieste e gli incidenti di iTop, con la loro "
+"cronologia, letti direttamente tramite la sua API."
 
 #: templates/itop_import.html.twig
-msgid "Un jeton d'application ou personnel d'iTop remplace l'identifiant et le mot de passe."
-msgstr "Un token applicativo o personale di iTop sostituisce il nome utente e la password."
+msgid ""
+"Un jeton d'application ou personnel d'iTop remplace l'identifiant et le mot "
+"de passe."
+msgstr ""
+"Un token applicativo o personale di iTop sostituisce il nome utente e la "
+"password."
 
 #: templates/itop_import.html.twig
-msgid "Un ordinateur au même numéro de série ou d'inventaire n'est ni recréé ni modifié. Fabricants, modèles, types et lieux absents sont créés. L'import peut être annulé depuis l'historique."
-msgstr "Un computer con lo stesso numero di serie o di inventario non viene né ricreato né modificato. I produttori, i modelli, i tipi e le ubicazioni assenti vengono creati. L'importazione può essere annullata dalla cronologia."
+msgid ""
+"Un ordinateur au même numéro de série ou d'inventaire n'est ni recréé ni "
+"modifié. Fabricants, modèles, types et lieux absents sont créés. L'import "
+"peut être annulé depuis l'historique."
+msgstr ""
+"Un computer con lo stesso numero di serie o di inventario non viene né "
+"ricreato né modificato. I produttori, i modelli, i tipi e le ubicazioni "
+"assenti vengono creati. L'importazione può essere annullata dalla cronologia."
 
 #: templates/itop_import.html.twig
 msgid "aucune entité du même nom"
@@ -14663,8 +14941,11 @@ msgid "(deux opérations de lecture, aucune écriture)."
 msgstr "(due operazioni di lettura, nessuna scrittura)."
 
 #, php-format
-msgid "API introuvable à cette adresse : vérifiez l'adresse de %s, sans redirection."
-msgstr "API non trovata a questo indirizzo: verificate l'indirizzo di %s, senza reindirizzamento."
+msgid ""
+"API introuvable à cette adresse : vérifiez l'adresse de %s, sans redirection."
+msgstr ""
+"API non trovata a questo indirizzo: verificate l'indirizzo di %s, senza "
+"reindirizzamento."
 
 msgid "Abandonner cette lecture"
 msgstr "Abbandonare questa lettura"
@@ -14677,20 +14958,34 @@ msgid "Adresse e-mail (seulement avec un jeton d'API)"
 msgstr "Indirizzo e-mail (solo con un token API)"
 
 #, php-format
-msgid "Aucun ticket trouvé dans %s pour ces dates, avec les droits de ce compte."
-msgstr "Nessun ticket trovato in %s per queste date, con i diritti di questo account."
+msgid ""
+"Aucun ticket trouvé dans %s pour ces dates, avec les droits de ce compte."
+msgstr ""
+"Nessun ticket trovato in %s per queste date, con i diritti di questo account."
 
 msgid "Avancement de la lecture"
 msgstr "Avanzamento della lettura"
 
-msgid "Choisissez l'outil, donnez son adresse et un accès en lecture, vérifiez dans l'aperçu à blanc les entités et les correspondances, puis lancez l'import. Rien n'est écrit avant cette dernière étape, et jamais rien dans l'outil d'origine."
-msgstr "Scegliete lo strumento, indicate il suo indirizzo e un accesso in lettura, verificate entità e corrispondenze nell'anteprima, poi avviate l'importazione. Nulla viene scritto prima di quest'ultimo passo, e mai nulla nello strumento d'origine."
+msgid ""
+"Choisissez l'outil, donnez son adresse et un accès en lecture, vérifiez dans "
+"l'aperçu à blanc les entités et les correspondances, puis lancez l'import. "
+"Rien n'est écrit avant cette dernière étape, et jamais rien dans l'outil "
+"d'origine."
+msgstr ""
+"Scegliete lo strumento, indicate il suo indirizzo e un accesso in lettura, "
+"verificate entità e corrispondenze nell'anteprima, poi avviate "
+"l'importazione. Nulla viene scritto prima di quest'ultimo passo, e mai nulla "
+"nello strumento d'origine."
 
 msgid "Clé d'API Freshdesk"
 msgstr "Chiave API di Freshdesk"
 
-msgid "Dans Znuny ou OTRS 6 : Admin > Web Services > Add Web Service > Import web service, choisissez ce fichier sans le renommer."
-msgstr "In Znuny o OTRS 6: Admin > Web Services > Add Web Service > Import web service, scegliete questo file senza rinominarlo."
+msgid ""
+"Dans Znuny ou OTRS 6 : Admin > Web Services > Add Web Service > Import web "
+"service, choisissez ce fichier sans le renommer."
+msgstr ""
+"In Znuny o OTRS 6: Admin > Web Services > Add Web Service > Import web "
+"service, scegliete questo file senza rinominarlo."
 
 msgid "Depuis Zendesk, Freshdesk ou Znuny"
 msgstr "Da Zendesk, Freshdesk o Znuny"
@@ -14701,18 +14996,36 @@ msgstr "Documentazione di Freshdesk"
 msgid "Documentation de Zendesk"
 msgstr "Documentazione di Zendesk"
 
-msgid "Entité des tickets de chaque organisation : celle du même nom est proposée. Un ticket déjà importé garde son entité."
-msgstr "Entità dei ticket di ogni organizzazione: viene proposta quella con lo stesso nome. Un ticket già importato mantiene la sua entità."
+msgid ""
+"Entité des tickets de chaque organisation : celle du même nom est proposée. "
+"Un ticket déjà importé garde son entité."
+msgstr ""
+"Entità dei ticket di ogni organizzazione: viene proposta quella con lo "
+"stesso nome. Un ticket già importato mantiene la sua entità."
 
 #, php-format
-msgid "GLPI refuse par défaut les appels vers un réseau privé. Pour un serveur interne, un administrateur ajoute %s à la constante GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (fichier config/local_define.php)."
-msgstr "GLPI rifiuta per impostazione predefinita le chiamate verso una rete privata. Per un server interno, un amministratore aggiunge %s alla costante GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (file config/local_define.php)."
+msgid ""
+"GLPI refuse par défaut les appels vers un réseau privé. Pour un serveur "
+"interne, un administrateur ajoute %s à la constante "
+"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (fichier config/"
+"local_define.php)."
+msgstr ""
+"GLPI rifiuta per impostazione predefinita le chiamate verso una rete "
+"privata. Per un server interno, un amministratore aggiunge %s alla costante "
+"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (file config/"
+"local_define.php)."
 
 msgid "Identifiant de l'agent"
 msgstr "Nome utente dell'agente"
 
-msgid "Il faut l'accès d'un administrateur Zendesk : un jeton d'accès OAuth (portée « read »), sans adresse e-mail, ou un jeton d'API avec l'adresse e-mail du compte."
-msgstr "Serve l'accesso di un amministratore Zendesk: un token di accesso OAuth (ambito «read»), senza indirizzo e-mail, o un token API con l'indirizzo e-mail dell'account."
+msgid ""
+"Il faut l'accès d'un administrateur Zendesk : un jeton d'accès OAuth (portée "
+"« read »), sans adresse e-mail, ou un jeton d'API avec l'adresse e-mail du "
+"compte."
+msgstr ""
+"Serve l'accesso di un amministratore Zendesk: un token di accesso OAuth "
+"(ambito «read»), senza indirizzo e-mail, o un token API con l'indirizzo e-"
+"mail dell'account."
 
 #, php-format
 msgid "Importer depuis %s"
@@ -14724,11 +15037,17 @@ msgstr "Importare da Zendesk, Freshdesk o Znuny"
 msgid "Jeton Zendesk"
 msgstr "Token Zendesk"
 
-msgid "La clé d'API se trouve dans Freshdesk, page « Profile settings » du compte. Le compte doit voir tous les tickets, les agents et les sociétés."
-msgstr "La chiave API si trova in Freshdesk, pagina «Profile settings» dell'account. L'account deve vedere tutti i ticket, gli agenti e le aziende."
+msgid ""
+"La clé d'API se trouve dans Freshdesk, page « Profile settings » du compte. "
+"Le compte doit voir tous les tickets, les agents et les sociétés."
+msgstr ""
+"La chiave API si trova in Freshdesk, pagina «Profile settings» dell'account. "
+"L'account deve vedere tutti i ticket, gli agenti e le aziende."
 
-msgid "La lecture s'est interrompue. Vérifiez votre connexion à GLPI, puis reprenez."
-msgstr "La lettura si è interrotta. Verificate la connessione a GLPI, poi riprendete."
+msgid ""
+"La lecture s'est interrompue. Vérifiez votre connexion à GLPI, puis reprenez."
+msgstr ""
+"La lettura si è interrotta. Verificate la connessione a GLPI, poi riprendete."
 
 #, php-format
 msgid "Lecture des conversations : %1$d ticket(s) sur %2$d."
@@ -14738,23 +15057,51 @@ msgstr "Lettura delle conversazioni: %1$d ticket su %2$d."
 msgid "Lecture des tickets : %d lu(s)."
 msgstr "Lettura dei ticket: %d letti."
 
-msgid "Lecture en cours : gardez cette page ouverte. Un long historique peut demander plusieurs dizaines de minutes, à cause des limites de débit de l'outil."
-msgstr "Lettura in corso: tenete aperta questa pagina. Uno storico lungo può richiedere diverse decine di minuti, a causa dei limiti di frequenza dello strumento."
+msgid ""
+"Lecture en cours : gardez cette page ouverte. Un long historique peut "
+"demander plusieurs dizaines de minutes, à cause des limites de débit de "
+"l'outil."
+msgstr ""
+"Lettura in corso: tenete aperta questa pagina. Uno storico lungo può "
+"richiedere diverse decine di minuti, a causa dei limiti di frequenza dello "
+"strumento."
 
-msgid "Lecture introuvable (annulée ou session expirée) : rechargez la page et recommencez."
-msgstr "Lettura non trovata (annullata o sessione scaduta): ricaricate la pagina e ricominciate."
+msgid ""
+"Lecture introuvable (annulée ou session expirée) : rechargez la page et "
+"recommencez."
+msgstr ""
+"Lettura non trovata (annullata o sessione scaduta): ricaricate la pagina e "
+"ricominciate."
 
-msgid "Lecture seule. Les identifiants servent uniquement à cette lecture : ils ne sont jamais enregistrés. Aucune notification n'est envoyée. Les notes internes deviennent des suivis privés. Les pièces jointes ne sont pas reprises."
-msgstr "Sola lettura. Le credenziali servono solo per questa lettura: non vengono mai salvate. Non viene inviata alcuna notifica. Le note interne diventano follow-up privati. Gli allegati non vengono importati."
+msgid ""
+"Lecture seule. Les identifiants servent uniquement à cette lecture : ils ne "
+"sont jamais enregistrés. Aucune notification n'est envoyée. Les notes "
+"internes deviennent des suivis privés. Les pièces jointes ne sont pas "
+"reprises."
+msgstr ""
+"Sola lettura. Le credenziali servono solo per questa lettura: non vengono "
+"mai salvate. Non viene inviata alcuna notifica. Le note interne diventano "
+"follow-up privati. Gli allegati non vengono importati."
 
-msgid "Les tickets archivés par Freshdesk (clos et sans activité depuis 120 jours) ne figurent pas dans la liste donnée par son API : ils ne sont pas repris. Pour eux, exportez un fichier CSV et"
-msgstr "I ticket archiviati da Freshdesk (chiusi e senza attività da 120 giorni) non figurano nell'elenco fornito dalla sua API: non vengono importati. Per questi, esportate un file CSV e"
+msgid ""
+"Les tickets archivés par Freshdesk (clos et sans activité depuis 120 jours) "
+"ne figurent pas dans la liste donnée par son API : ils ne sont pas repris. "
+"Pour eux, exportez un fichier CSV et"
+msgstr ""
+"I ticket archiviati da Freshdesk (chiusi e senza attività da 120 giorni) non "
+"figurano nell'elenco fornito dalla sua API: non vengono importati. Per "
+"questi, esportate un file CSV e"
 
-msgid "Limite atteinte : seuls les premiers tickets sont repris, choisissez des dates plus proches pour le reste."
-msgstr "Limite raggiunto: vengono importati solo i primi ticket, scegliete date più ravvicinate per il resto."
+msgid ""
+"Limite atteinte : seuls les premiers tickets sont repris, choisissez des "
+"dates plus proches pour le reste."
+msgstr ""
+"Limite raggiunto: vengono importati solo i primi ticket, scegliete date più "
+"ravvicinate per il resto."
 
 msgid "Liste illisible avec ce compte : les noms correspondants manquent."
-msgstr "Elenco non leggibile con questo account: mancano i nomi corrispondenti."
+msgstr ""
+"Elenco non leggibile con questo account: mancano i nomi corrispondenti."
 
 #, php-format
 msgid "Organisation importée de %s"
@@ -14767,11 +15114,19 @@ msgstr "Pausa di %1$d s per rispettare il limite di %2$s."
 msgid "Pièces jointes non reprises : elles restent dans l'outil d'origine."
 msgstr "Allegati non importati: restano nello strumento d'origine."
 
-msgid "Renseignez l'adresse (HTTPS), les identifiants demandés et une entité à laquelle vous avez accès."
-msgstr "Compilate l'indirizzo (HTTPS), le credenziali richieste e un'entità a cui avete accesso."
+msgid ""
+"Renseignez l'adresse (HTTPS), les identifiants demandés et une entité à "
+"laquelle vous avez accès."
+msgstr ""
+"Compilate l'indirizzo (HTTPS), le credenziali richieste e un'entità a cui "
+"avete accesso."
 
-msgid "Reprendre dans GLPI les tickets d'un autre outil d'assistance, avec leurs échanges, lus directement par son API."
-msgstr "Riprendere in GLPI i ticket di un altro strumento di assistenza, con i loro scambi, letti direttamente dalla sua API."
+msgid ""
+"Reprendre dans GLPI les tickets d'un autre outil d'assistance, avec leurs "
+"échanges, lus directement par son API."
+msgstr ""
+"Riprendere in GLPI i ticket di un altro strumento di assistenza, con i loro "
+"scambi, letti direttamente dalla sua API."
 
 msgid "Reprendre la lecture"
 msgstr "Riprendere la lettura"
@@ -14780,7 +15135,9 @@ msgstr "Riprendere la lettura"
 msgid "Réponse inattendue : ce n'est pas l'API de %s."
 msgstr "Risposta inattesa: non è l'API di %s."
 
-msgid "Saisissez de nouveau les identifiants pour la reprendre là où elle s'est arrêtée."
+msgid ""
+"Saisissez de nouveau les identifiants pour la reprendre là où elle s'est "
+"arrêtée."
 msgstr "Inserite di nuovo le credenziali per riprenderla da dove si è fermata."
 
 msgid "Ticket supprimé pendant la lecture : ignoré."
@@ -14793,8 +15150,587 @@ msgstr "Scaricate il servizio web GLPI-Import.yml"
 msgid "Une lecture de %s n'est pas terminée."
 msgstr "Una lettura di %s non è terminata."
 
-msgid "Utilisez un compte d'agent qui a le droit « ro » sur les files à reprendre."
-msgstr "Utilizzate un account agente con il permesso «ro» sulle code da importare."
+msgid ""
+"Utilisez un compte d'agent qui a le droit « ro » sur les files à reprendre."
+msgstr ""
+"Utilizzate un account agente con il permesso «ro» sulle code da importare."
 
 msgid "utilisez l'import CSV"
 msgstr "utilizzate l'importazione CSV"
+
+#: src/ConfigSettings.php src/Workday/WorkdayTab.php
+#: templates/workday/tab.html.twig
+msgid "Ma journée"
+msgstr "La mia giornata"
+
+#: src/ConfigSettings.php
+msgid "Version et liens"
+msgstr "Versione e link"
+
+#: src/Workday/AssignedTickets.php src/Workday/DayAgenda.php
+msgid "Sans titre"
+msgstr "Senza titolo"
+
+#: src/Workday/RemainingTime.php
+#, php-format
+msgid "Reste %s"
+msgstr "Restano %s"
+
+#: src/Workday/RemainingTime.php
+#, php-format
+msgid "Dépassée de %s"
+msgstr "Scaduta da %s"
+
+#: src/Workday/RemainingTime.php
+#, php-format
+msgid "%1$d min"
+msgstr "%1$d min"
+
+#: src/Workday/RemainingTime.php
+#, php-format
+msgid "%1$d h %2$d min"
+msgstr "%1$d h %2$d min"
+
+#: src/Workday/RemainingTime.php
+#, php-format
+msgid "%1$d j %2$d h"
+msgstr "%1$d g %2$d h"
+
+#: src/Workday/WorkdaySettings.php
+msgid ""
+"Réglages enregistrés, mais aucun bloc n'est coché : l'onglet « Ma journée » "
+"n'est pas affiché."
+msgstr ""
+"Impostazioni salvate, ma nessun blocco è selezionato: la scheda «La mia "
+"giornata» non è mostrata."
+
+#: src/Workday/WorkdaySettings.php
+msgid "Onglet « Ma journée » activé sur l'accueil de GLPI."
+msgstr "Scheda «La mia giornata» attivata nella pagina iniziale di GLPI."
+
+#: src/Workday/WorkdaySettings.php
+msgid "Réglages enregistrés : l'onglet « Ma journée » n'est pas affiché."
+msgstr "Impostazioni salvate: la scheda «La mia giornata» non è mostrata."
+
+#: src/Workday/WorkdaySettings.php templates/workday/_priorities.html.twig
+msgid "Mes priorités"
+msgstr "Le mie priorità"
+
+#: src/Workday/WorkdaySettings.php
+msgid ""
+"Tickets non résolus attribués à la personne ou à ses groupes, rangés en "
+"quatre cases selon l'urgence et l'impact."
+msgstr ""
+"Ticket non risolti assegnati alla persona o ai suoi gruppi, suddivisi in "
+"quattro caselle secondo urgenza e impatto."
+
+#: src/Workday/WorkdaySettings.php templates/workday/_deadlines.html.twig
+msgid "Échéances proches"
+msgstr "Scadenze vicine"
+
+#: src/Workday/WorkdaySettings.php
+msgid ""
+"Temps restant avant l'échéance de résolution calculée par GLPI ; les tickets "
+"en attente sont comptés à part."
+msgstr ""
+"Tempo rimanente prima della scadenza di risoluzione calcolata da GLPI; i "
+"ticket in attesa sono contati a parte."
+
+#: src/Workday/WorkdaySettings.php templates/workday/_agenda.html.twig
+msgid "Mon agenda du jour"
+msgstr "La mia agenda del giorno"
+
+#: src/Workday/WorkdaySettings.php
+msgid ""
+"Tâches planifiées des tickets, changements, problèmes et projets, rappels et "
+"événements du planning de GLPI."
+msgstr ""
+"Attività pianificate di ticket, modifiche, problemi e progetti, promemoria "
+"ed eventi della pianificazione di GLPI."
+
+#: templates/workday/_agenda.html.twig
+#, php-format
+msgid "Et %d autre élément dans le planning."
+msgid_plural "Et %d autres éléments dans le planning."
+msgstr[0] "E %d altro elemento nella pianificazione."
+msgstr[1] "E altri %d elementi nella pianificazione."
+
+#: templates/workday/_agenda.html.twig
+msgid "Fait"
+msgstr "Fatto"
+
+#: templates/workday/_agenda.html.twig
+msgid "Journée"
+msgstr "Tutto il giorno"
+
+#: templates/workday/_agenda.html.twig
+msgid "Ouvrir le planning"
+msgstr "Apri la pianificazione"
+
+#: templates/workday/_agenda.html.twig
+msgid "Rien de planifié aujourd'hui."
+msgstr "Niente di pianificato oggi."
+
+#: templates/workday/_agenda.html.twig
+msgid "Terminé"
+msgstr "Terminato"
+
+#: templates/workday/_deadlines.html.twig
+msgid "Aucune échéance de résolution sur vos tickets."
+msgstr "Nessuna scadenza di risoluzione sui suoi ticket."
+
+#: templates/workday/_deadlines.html.twig
+msgid "En retard"
+msgstr "In ritardo"
+
+#: templates/workday/_deadlines.html.twig
+msgid "GLPI suspend leur échéance et la recalcule à la reprise."
+msgstr "GLPI sospende la loro scadenza e la ricalcola alla ripresa."
+
+#: templates/workday/_deadlines.html.twig
+msgid "Proche"
+msgstr "Vicina"
+
+#: templates/workday/_deadlines.html.twig
+msgid ""
+"Temps réel, nuits et week-ends compris : l'échéance de GLPI tient déjà "
+"compte des heures ouvrées du SLA."
+msgstr ""
+"Tempo reale, notti e fine settimana compresi: la scadenza di GLPI tiene già "
+"conto dell'orario lavorativo dello SLA."
+
+#: templates/workday/_deadlines.html.twig
+#, php-format
+msgid "Tickets en attente : %d"
+msgstr "Ticket in attesa: %d"
+
+#: templates/workday/_deadlines.html.twig
+msgid "À venir"
+msgstr "In arrivo"
+
+#: templates/workday/_deadlines.html.twig
+#, php-format
+msgid "Échéance : %s"
+msgstr "Scadenza: %s"
+
+#: templates/workday/_deadlines.html.twig
+#, php-format
+msgid "Échéances dans %d heure ou dépassées"
+msgid_plural "Échéances dans %d heures ou dépassées"
+msgstr[0] "Entro %d ora o scadute"
+msgstr[1] "Entro %d ore o scadute"
+
+#: templates/workday/_priorities.html.twig
+msgid "Aucun ticket ici."
+msgstr "Nessun ticket qui."
+
+#: templates/workday/_priorities.html.twig
+#, php-format
+msgid "Dont en attente : %d"
+msgstr "Di cui in attesa: %d"
+
+#: templates/workday/_priorities.html.twig
+msgid "Important, pas urgent"
+msgstr "Importante, non urgente"
+
+#: templates/workday/_priorities.html.twig
+msgid "Ni urgent, ni important"
+msgstr "Né urgente né importante"
+
+#: templates/workday/_priorities.html.twig
+msgid "Plus tard"
+msgstr "Più tardi"
+
+#: templates/workday/_priorities.html.twig
+msgid "Urgent et important"
+msgstr "Urgente e importante"
+
+#: templates/workday/_priorities.html.twig
+msgid "Urgent, moins important"
+msgstr "Urgente, meno importante"
+
+#: templates/workday/_priorities.html.twig
+#, php-format
+msgid ""
+"Vos tickets non résolus et ceux de vos groupes. Urgent : urgence « %1$s » ou "
+"« %2$s ». Important : impact « %3$s » ou « %4$s »."
+msgstr ""
+"I suoi ticket non risolti e quelli dei suoi gruppi. Urgente: urgenza «%1$s» "
+"o «%2$s». Importante: impatto «%3$s» o «%4$s»."
+
+#: templates/workday/_priorities.html.twig
+msgid "ticket"
+msgid_plural "tickets"
+msgstr[0] "ticket"
+msgstr[1] "ticket"
+
+#: templates/workday/_priorities.html.twig
+msgid "À déléguer ou à traiter vite"
+msgstr "Da delegare o trattare in fretta"
+
+#: templates/workday/_priorities.html.twig
+msgid "À faire maintenant"
+msgstr "Da fare subito"
+
+#: templates/workday/_priorities.html.twig
+msgid "À planifier"
+msgstr "Da pianificare"
+
+#: templates/workday/_settings.html.twig
+msgid "Afficher l'onglet « Ma journée » sur l'accueil"
+msgstr "Mostrare la scheda «La mia giornata» nella pagina iniziale"
+
+#: templates/workday/_settings.html.twig
+msgid "Affiché"
+msgstr "Visibile"
+
+#: templates/workday/_settings.html.twig
+msgid ""
+"Ajoute à l'accueil de GLPI un onglet qui montre à chaque technicien ses "
+"priorités, ses échéances proches et son agenda du jour. Chacun n'y voit que "
+"ce que ses droits et ses entités actives lui permettent de lire. L'onglet ne "
+"modifie rien."
+msgstr ""
+"Aggiunge alla pagina iniziale di GLPI una scheda che mostra a ogni tecnico "
+"le priorità, le scadenze vicine e l'agenda del giorno. Ognuno vede solo ciò "
+"che i suoi diritti e le sue entità attive gli permettono di leggere. La "
+"scheda non modifica nulla."
+
+#: templates/workday/_settings.html.twig
+msgid "Aucun profil coché : tous les profils de l'interface standard."
+msgstr "Nessun profilo selezionato: tutti i profili dell'interfaccia standard."
+
+#: templates/workday/_settings.html.twig
+msgid "Blocs affichés"
+msgstr "Blocchi mostrati"
+
+#: templates/workday/_settings.html.twig
+msgid "Non affiché"
+msgstr "Non visibile"
+
+#: templates/workday/_settings.html.twig
+msgid "Onglet « Ma journée » de l'accueil"
+msgstr "Scheda «La mia giornata» della pagina iniziale"
+
+#: templates/workday/_settings.html.twig
+msgid "Profils concernés"
+msgstr "Profili interessati"
+
+#: templates/workday/_settings.html.twig
+msgid "Échéance signalée comme proche (heures avant)"
+msgstr "Scadenza segnalata come vicina (ore prima)"
+
+#: templates/workday/tab.html.twig
+msgid "Actualiser"
+msgstr "Aggiorna"
+
+#: templates/workday/tab.html.twig
+msgid "Ma journée est à jour."
+msgstr "La mia giornata è aggiornata."
+
+#: templates/workday/tab.html.twig
+#, php-format
+msgid "Mis à jour à %s"
+msgstr "Aggiornato alle %s"
+
+#: templates/workday/tab.html.twig
+msgid "Réglages"
+msgstr "Impostazioni"
+
+msgid "Brouillon supprimé. Les objets déjà créés dans GLPI sont conservés."
+msgstr "Bozza eliminata. Gli oggetti già creati in GLPI sono conservati."
+
+msgid "Brouillon enregistré. Rien n'a été créé dans GLPI."
+msgstr "Bozza salvata. In GLPI non è stato creato nulla."
+
+msgid "Espaces de service"
+msgstr "Spazi dei servizi"
+
+msgid "Espaces de service (brouillons et publications)"
+msgstr "Spazi dei servizi (bozze e pubblicazioni)"
+
+msgid "Brouillon"
+msgstr "Bozza"
+
+msgid "Publié en partie"
+msgstr "Pubblicato in parte"
+
+msgid "Publié"
+msgstr "Pubblicato"
+
+#, php-format
+msgid "Dépend de « %s », qui ne peut pas être créé."
+msgstr "Dipende da «%s», che non può essere creato."
+
+msgid "Indiquez une adresse et un serveur de messagerie valides."
+msgstr "Indicare un indirizzo e un server di posta validi."
+
+msgid "Il vous manque le droit GLPI de publier dans la FAQ."
+msgstr "Manca il diritto GLPI di pubblicare nelle FAQ."
+
+msgid "Il vous manque le droit GLPI de créer cet objet dans cette entité."
+msgstr "Manca il diritto GLPI di creare questo oggetto in questa entità."
+
+msgid "Il est dans la corbeille de GLPI : restaurez-le là-bas pour l'utiliser."
+msgstr "È nel cestino di GLPI: ripristinarlo da lì per usarlo."
+
+msgid ""
+"Ce groupe ne peut pas recevoir de tickets : cochez « Attribué à » sur sa "
+"fiche."
+msgstr ""
+"Questo gruppo non può ricevere ticket: selezionare «Assegnatario» nella sua "
+"scheda."
+
+msgid "Ce collecteur existait déjà : ses règles ne sont pas modifiées."
+msgstr "Questo ricevitore esisteva già: le sue regole non vengono modificate."
+
+msgid "GLPI a refusé la création."
+msgstr "GLPI ha rifiutato la creazione."
+
+msgid "Groupe"
+msgstr "Gruppo"
+
+msgid "Catégorie de tickets"
+msgstr "Categoria di ticket"
+
+msgid "Rubrique de la base de connaissances"
+msgstr "Categoria della base di conoscenza"
+
+msgid "Article de la FAQ"
+msgstr "Articolo delle FAQ"
+
+msgid "Formulaire"
+msgstr "Modulo"
+
+msgid "Collecteur de courriels"
+msgstr "Ricevitore di posta"
+
+msgid "Règle du collecteur"
+msgstr "Regola del ricevitore"
+
+msgid "Ressources humaines"
+msgstr "Risorse umane"
+
+msgid "Services généraux"
+msgstr "Servizi generali"
+
+msgid "Juridique"
+msgstr "Ufficio legale"
+
+msgid "Ranger les courriels reçus dans l'entité de l'espace"
+msgstr "Assegnare le email ricevute all'entità dello spazio"
+
+msgid "Attribuer les courriels reçus au groupe et à la catégorie de l'espace"
+msgstr "Assegnare le email ricevute al gruppo e alla categoria dello spazio"
+
+msgid "Profils, Blueprints et espaces"
+msgstr "Profili, Blueprint e spazi"
+
+#, php-format
+msgid "Entité : %s"
+msgstr "Entità: %s"
+
+#, php-format
+msgid "Espace « %s »"
+msgstr "Spazio «%s»"
+
+msgid "Retour aux espaces"
+msgstr "Torna agli spazi"
+
+msgid "Adresse de la boîte"
+msgstr "Indirizzo della casella"
+
+msgid ""
+"Après la publication, ouvrez le collecteur dans GLPI : vérifiez la connexion "
+"(IMAP, SSL, port 993 par défaut), indiquez le compte et le mot de passe, "
+"testez, puis activez-le."
+msgstr ""
+"Dopo la pubblicazione, aprire il ricevitore in GLPI: verificare la "
+"connessione (IMAP, SSL, porta 993 per impostazione predefinita), indicare "
+"l'account e la password, provarlo, poi attivarlo."
+
+#, php-format
+msgid "Dans : %s"
+msgstr "In: %s"
+
+msgid ""
+"Facultatif : les courriels envoyés à cette adresse deviendront des tickets "
+"de l'espace. Le collecteur est créé désactivé, sans compte ni mot de passe."
+msgstr ""
+"Facoltativo: le email inviate a questo indirizzo diventeranno ticket dello "
+"spazio. Il ricevitore viene creato disattivato, senza account né password."
+
+msgid "Obligatoire"
+msgstr "Obbligatorio"
+
+msgid "Présentation dans le catalogue"
+msgstr "Descrizione nel catalogo"
+
+msgid "Texte"
+msgstr "Testo"
+
+msgid ""
+"Une ligne vide sépare deux paragraphes. Une ligne qui commence par « - » "
+"devient un point de liste."
+msgstr ""
+"Una riga vuota separa due paragrafi. Una riga che inizia con «-» diventa un "
+"punto elenco."
+
+#, php-format
+msgid "Voir les %d questions du formulaire"
+msgstr "Mostra le %d domande del modulo"
+
+msgid "non retenu"
+msgstr "non incluso"
+
+msgid "selon la réponse précédente"
+msgstr "in base alla risposta precedente"
+
+msgid "créé"
+msgstr "creato"
+
+msgid "déjà créé, laissé tel quel"
+msgstr "già creato, lasciato invariato"
+
+msgid "existe déjà, laissé tel quel"
+msgstr "esiste già, lasciato invariato"
+
+msgid "ne sera pas créé"
+msgstr "non verrà creato"
+
+msgid "refusé"
+msgstr "rifiutato"
+
+#, php-format
+msgid ""
+"%1$d à créer, %2$d laissé(s) tel(s) quel(s), %3$d impossible(s) à créer."
+msgstr "%1$d da creare, %2$d lasciati invariati, %3$d impossibili da creare."
+
+msgid "Ce que la publication va faire"
+msgstr "Cosa farà la pubblicazione"
+
+msgid "Confirmer et publier"
+msgstr "Conferma e pubblica"
+
+msgid ""
+"Les formulaires et les articles seront visibles tout de suite par les "
+"utilisateurs de l'entité. Aucun objet existant n'est modifié."
+msgstr ""
+"I moduli e gli articoli saranno subito visibili agli utenti dell'entità. "
+"Nessun oggetto esistente viene modificato."
+
+msgid "Revenir au brouillon"
+msgstr "Torna alla bozza"
+
+msgid ""
+"Rien n'a été créé : le brouillon ou des données de GLPI ont changé depuis "
+"l'aperçu. Vérifiez cette liste, puis confirmez."
+msgstr ""
+"Non è stato creato nulla: la bozza o dei dati di GLPI sono cambiati dopo "
+"l'anteprima. Controllare questo elenco, poi confermare."
+
+msgid "Ajoutez les membres du service au groupe"
+msgstr "Aggiungere i membri del servizio al gruppo"
+
+msgid "Boîte aux lettres"
+msgstr "Casella di posta"
+
+msgid ""
+"Ceci est un brouillon : rien n'est créé dans GLPI avant la publication. "
+"Décochez ce qui ne vous convient pas et adaptez les textes."
+msgstr ""
+"Questa è una bozza: nulla viene creato in GLPI prima della pubblicazione. "
+"Deselezionare ciò che non serve e adattare i testi."
+
+msgid ""
+"Complétez le compte et le mot de passe du collecteur, testez-le, puis "
+"activez-le"
+msgstr ""
+"Completare l'account e la password del ricevitore, provarlo, poi attivarlo"
+
+msgid "Enregistrer et vérifier avant de publier"
+msgstr "Salva e verifica prima di pubblicare"
+
+msgid "Enregistrer le brouillon"
+msgstr "Salva la bozza"
+
+msgid "Formulaires du catalogue de services"
+msgstr "Moduli del catalogo dei servizi"
+
+msgid "Groupe qui reçoit les demandes"
+msgstr "Gruppo che riceve le richieste"
+
+#, php-format
+msgid ""
+"Publication terminée : %1$d créé(s), %2$d laissé(s) tel(s) quel(s), %3$d "
+"refusé(s)."
+msgstr ""
+"Pubblicazione completata: %1$d creati, %2$d lasciati invariati, %3$d "
+"rifiutati."
+
+msgid "Reste à faire dans GLPI"
+msgstr "Da completare in GLPI"
+
+msgid "Supprimer ce brouillon"
+msgstr "Elimina questa bozza"
+
+msgid ""
+"Supprimer ce brouillon ? Les objets déjà créés dans GLPI sont conservés."
+msgstr ""
+"Eliminare questa bozza? Gli oggetti già creati in GLPI sono conservati."
+
+msgid "Visible aussi dans les sous-entités"
+msgstr "Visibile anche nelle sotto-entità"
+
+msgid ""
+"Vérifiez qui peut lire ces tickets : un profil qui voit tous les tickets de "
+"l'entité voit aussi ceux du service."
+msgstr ""
+"Verificare chi può leggere questi ticket: un profilo che vede tutti i ticket "
+"dell'entità vede anche quelli del servizio."
+
+msgid "Aucun espace pour le moment."
+msgstr "Nessuno spazio per ora."
+
+msgid ""
+"Choisissez un service et une entité, adaptez les textes proposés, "
+"enregistrez le brouillon, puis publiez-le. Rien n'est créé dans GLPI avant "
+"la publication."
+msgstr ""
+"Scegliere un servizio e un'entità, adattare i testi proposti, salvare la "
+"bozza, poi pubblicarla. Nulla viene creato in GLPI prima della pubblicazione."
+
+msgid "Dernière modification"
+msgstr "Ultima modifica"
+
+msgid "Entité où tout sera créé"
+msgstr "Entità in cui verrà creato tutto"
+
+msgid "Espaces préparés"
+msgstr "Spazi preparati"
+
+msgid "Langue des textes"
+msgstr "Lingua dei testi"
+
+msgid ""
+"Préparer l'espace d'un service (ressources humaines, services généraux, "
+"juridique) : son groupe, ses catégories, ses formulaires, ses articles et, "
+"si vous le voulez, sa boîte aux lettres."
+msgstr ""
+"Preparare lo spazio di un servizio (risorse umane, servizi generali, ufficio "
+"legale): il gruppo, le categorie, i moduli, gli articoli e, se lo si "
+"desidera, la casella di posta."
+
+msgid "Préparer un espace"
+msgstr "Preparare uno spazio"
+
+msgid "Service"
+msgstr "Servizio"
+
+msgid "Voir ce qui sera créé"
+msgstr "Vedi cosa verrà creato"
+
+msgid "Espace de service"
+msgid_plural "Espaces de service"
+msgstr[0] "Spazio del servizio"
+msgstr[1] "Spazi dei servizi"

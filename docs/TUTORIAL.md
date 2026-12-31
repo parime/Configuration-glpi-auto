@@ -453,6 +453,25 @@ planifiée. Vous pouvez relancer l'assistant à tout moment (par exemple pour aj
 site ou ajuster un SLA) : les réglages déjà en place ne sont pas dupliqués, seuls les éléments
 manquants sont créés.
 
+**Ouvrir un espace à un service (RH, services généraux, juridique)** : ouvrez Configuration >
+Configuration GLPI Auto, onglet « Profils et Blueprints », puis « Espaces de service ». Choisissez le
+service, l'entité et la langue des textes, puis cliquez sur « Voir ce qui sera créé ». La page montre le
+groupe, les catégories, les formulaires et leurs questions, la rubrique et les articles de la FAQ, et une
+boîte aux lettres facultative. Décochez ce qui ne vous convient pas, adaptez les textes et enregistrez le
+brouillon : rien n'est encore créé dans GLPI. « Enregistrer et vérifier avant de publier » dresse la liste
+finale et demande de confirmer ; GLPI 12 peut aussi demander votre mot de passe.
+
+- Un objet du même nom déjà visible dans l'entité est réutilisé tel quel, jamais modifié. Publier de nouveau
+  ne crée que ce qui manque ; un objet mis à la corbeille y reste.
+- Si un droit GLPI vous manque pour un type d'objet, la ligne le dit et le reste est créé. Une personne qui a
+  ce droit peut terminer la publication plus tard.
+- Les formulaires et les articles sont visibles dès la publication par les utilisateurs de l'entité.
+- Le collecteur est créé désactivé, sans compte ni mot de passe. Ouvrez-le dans GLPI, vérifiez la connexion,
+  indiquez le compte et le mot de passe, testez, puis activez-le.
+- Ajoutez ensuite les membres du service au groupe, et vérifiez qui peut lire ces tickets : un profil qui
+  voit tous les tickets de l'entité voit aussi ceux du service.
+- Supprimer un brouillon ne supprime aucun objet déjà créé dans GLPI.
+
 **Reprendre les tickets d'iTop** : ouvrez Configuration > Configuration GLPI Auto, onglet « Importer des
 tickets », puis « Depuis iTop ». Il faut l'adresse d'iTop (2.7 ou plus récent) et un compte qui a le profil
 « REST Services User » et le droit de lire les tickets et les contacts, ou un jeton. Rien n'est écrit
@@ -553,9 +572,33 @@ d'affectation des SLA désactivées ou qui visent un SLA supprimé sont aussi si
 corrigent depuis leur fiche. Les éléments surveillés se choisissent dans Configuration > Plugins >
 Configuration GLPI Auto, onglet Audit ; la comparaison suit la fréquence du rapport périodique.
 
+**Ma journée, sur l'accueil de GLPI** : un onglet qui aide le technicien à commencer sa journée. Il est
+désactivé par défaut : Configuration > Plugins > Configuration GLPI Auto, onglet « Ma journée », où
+l'on choisit aussi les blocs affichés, le délai à partir duquel une échéance est signalée comme
+proche (4 heures par défaut) et les profils concernés. L'onglet ne modifie rien et chacun n'y voit que
+ce que ses droits et ses entités actives lui permettent de lire.
+
+- **Mes priorités** : les tickets non résolus attribués à la personne ou à ses groupes, en quatre cases.
+  La règle est volontairement simple : *urgent* veut dire urgence Haute ou Très haute, *important* veut
+  dire impact Haut ou Très haut. Urgent et important : « À faire maintenant » ; important seulement :
+  « À planifier » ; urgent seulement : « À déléguer ou à traiter vite » ; ni l'un ni l'autre : « Plus
+  tard ». Chaque case cite les trois premiers tickets (priorité la plus haute, puis les plus anciens) et
+  son titre ouvre la liste de GLPI filtrée de la même façon.
+- **Échéances proches** : les huit prochaines échéances de résolution et le temps restant, qui avance
+  sans recharger la page. L'échéance est celle que GLPI calcule (calendrier du SLA et attentes passées
+  compris) ; le temps restant est le temps réel, nuits et week-ends compris. Tant qu'un ticket est en
+  attente, GLPI suspend son échéance et ne la recalcule qu'à la reprise : ces tickets sont comptés à
+  part. Un lecteur d'écran n'annonce que le passage à « Proche » puis à « En retard ».
+- **Mon agenda du jour** : les tâches planifiées des tickets, changements, problèmes et projets, les
+  rappels et les événements du planning de GLPI, répétitions comprises. Les calendriers externes (iCal)
+  restent dans le planning.
+
+Le bouton « Actualiser » relit les tickets et l'agenda ; rien n'est relu tout seul, pour ne pas
+prolonger la session d'un poste laissé ouvert.
+
 **Sauvegarde des données du plugin** : avant une désinstallation et avant chaque mise à jour, le
 plugin sauvegarde ses propres données (réglages de l'assistant, Blueprints, historique, droits...).
-L'onglet « Sauvegardes » de Configuration > Plugins > Configuration GLPI Auto dit ce que contient
+La page « Sauvegardes » de Configuration > Plugins > Configuration GLPI Auto (onglet « Général ») dit ce que contient
 une sauvegarde, où elle est rangée, et liste les fichiers présents avec leur contrôle d'intégrité.
 Si une désinstallation a été faite par erreur, réinstallez le plugin puis restaurez la sauvegarde
 en console (simulation d'abord) : voir
@@ -928,6 +971,24 @@ next login; no need to restart GLPI or wait for a scheduled task. You can re-run
 any time (for example to add a new site or adjust an SLA): settings already in place aren't
 duplicated, only missing elements are created.
 
+**Opening a space for a department (HR, facilities, legal)**: open Setup > Configuration GLPI Auto,
+"Profiles and Blueprints" tab, then "Department spaces". Choose the department, the entity and the language
+of the texts, then click "See what will be created". The page shows the group, the categories, the forms and
+their questions, the FAQ category and articles, and an optional mailbox. Untick what you do not need, adapt
+the texts and save the draft: nothing is created in GLPI yet. "Save and review before publishing" gives the
+final list and asks you to confirm; GLPI 12 may also ask for your password.
+
+- An object with the same name already visible in the entity is reused as is, never changed. Publishing again
+  only creates what is missing; an object in the trash bin stays there.
+- If you lack a GLPI right for a type of object, its line says so and the rest is created. Someone who has
+  that right can finish the publication later.
+- Forms and articles are visible to the entity's users as soon as you publish.
+- The receiver is created disabled, without an account or password. Open it in GLPI, check the connection,
+  enter the account and password, test it, then enable it.
+- Then add the department's members to the group, and check who can read these tickets: a profile that sees
+  all the entity's tickets also sees the department's.
+- Deleting a draft does not delete any object already created in GLPI.
+
 **Bringing over iTop tickets**: open Setup > Configuration GLPI Auto, "Import tickets" tab, then "From
 iTop". You need the iTop address (2.7 or later) and an account with the "REST Services User" profile and
 the right to read tickets and contacts, or a token. Nothing is written in iTop, and the password is not kept.
@@ -1020,9 +1081,30 @@ and offers to realign the existing SLAs before you confirm. Each row has its own
 they are fixed from their form. The monitored items are chosen in Setup > Plugins > Configuration
 GLPI Auto, Audit tab; the comparison follows the frequency of the periodic report.
 
+**My day, on the GLPI home page**: a tab that helps technicians start their day. It is off by default:
+Setup > Plugins > Configuration GLPI Auto, "My day" tab, where you also choose the blocks shown, how
+long before a deadline it is flagged as soon (4 hours by default) and the profiles concerned. The tab
+changes nothing, and everyone only sees what their rights and active entities let them read.
+
+- **My priorities**: unsolved tickets assigned to the person or their groups, in four boxes. The rule is
+  simple on purpose: *urgent* means urgency High or Very high, *important* means impact High or Very
+  high. Urgent and important: "Do now"; important only: "To schedule"; urgent only: "Delegate or handle
+  quickly"; neither: "Later". Each box names its first three tickets (highest priority, then oldest) and
+  its title opens the GLPI list filtered the same way.
+- **Upcoming deadlines**: the next eight resolution deadlines and the time left, which moves forward
+  without reloading the page. The deadline is the one GLPI calculates (SLA calendar and past waits
+  included); the time left is real time, nights and weekends included. While a ticket is pending, GLPI
+  suspends its deadline and only recalculates it when work resumes: those tickets are counted
+  separately. A screen reader only announces the change to "Soon", then to "Overdue".
+- **My schedule today**: planned tasks of tickets, changes, problems and projects, reminders and events
+  from the GLPI planning, repeated ones included. External calendars (iCal) stay in the planning.
+
+The "Refresh" button reads the tickets and the schedule again; nothing is read automatically, so that a
+workstation left open does not keep its session alive.
+
 **Plugin data backup**: before an uninstallation and before each update, the plugin backs up its
-own data (wizard settings, Blueprints, history, rights...). The "Backups" tab of Setup > Plugins >
-Configuration GLPI Auto tells what a backup holds, where it is stored, and lists the existing files
+own data (wizard settings, Blueprints, history, rights...). The "Backups" page of Setup > Plugins >
+Configuration GLPI Auto ("General" tab) tells what a backup holds, where it is stored, and lists the existing files
 with their integrity check. If the plugin was uninstalled by mistake, reinstall it then restore the
 backup from the console (simulation first): see
 [Plugin data backup](../README.en.md#plugin-data-backup).

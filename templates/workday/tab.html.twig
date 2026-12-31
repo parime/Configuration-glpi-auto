@@ -1,0 +1,44 @@
+{#
+ # -------------------------------------------------------------------------
+ # Configuration GLPI Auto plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/Configuration-glpi-auto
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #348 : onglet « Ma journée » de l'accueil (Workday\WorkdayTab::view()). Lecture seule.
+   Le temps restant avance par public/js/workday.js, sans recharger ; la zone « role=status » n'annonce que
+   les changements d'état (échéance qui devient proche, puis dépassée), jamais chaque minute. #}
+<div class="cga-workday" id="cga-workday" data-now="{{ now }}" data-alert="{{ alert_hours * 3600 }}" data-labels="{{ time_labels|json_encode }}">
+   <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+      <h2 class="mb-0"><i class="ti ti-sun-high me-2" aria-hidden="true"></i>{{ __('Ma journée', 'configurationglpiauto') }}</h2>
+      <span class="text-body-secondary">{{ __('Mis à jour à %s', 'configurationglpiauto')|format(now|date('H:i')) }}</span>
+      <div class="ms-auto d-flex gap-2">
+         <button type="button" class="btn btn-sm btn-outline-secondary" data-cga-workday-refresh>
+            <i class="ti ti-refresh me-1" aria-hidden="true"></i>{{ __('Actualiser', 'configurationglpiauto') }}
+         </button>
+         {% if settings_url %}
+            <a href="{{ settings_url }}" class="btn btn-sm btn-outline-secondary"><i class="ti ti-settings me-1" aria-hidden="true"></i>{{ __('Réglages', 'configurationglpiauto') }}</a>
+         {% endif %}
+      </div>
+   </div>
+   <div class="visually-hidden" role="status" data-cga-workday-status data-refreshed="{{ __('Ma journée est à jour.', 'configurationglpiauto') }}"></div>
+
+   {% if priorities is not null %}{% include '@configurationglpiauto/workday/_priorities.html.twig' %}{% endif %}
+   <div class="row g-3">
+      {% if deadlines is not null %}
+         <div class="{{ agenda is not null ? 'col-xl-6' : 'col-12' }}">{% include '@configurationglpiauto/workday/_deadlines.html.twig' %}</div>
+      {% endif %}
+      {% if agenda is not null %}
+         <div class="{{ deadlines is not null ? 'col-xl-6' : 'col-12' }}">{% include '@configurationglpiauto/workday/_agenda.html.twig' %}</div>
+      {% endif %}
+   </div>
+</div>
+<script src="{{ js_path('/plugins/configurationglpiauto/js/workday.js') }}"></script>

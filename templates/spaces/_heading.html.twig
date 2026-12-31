@@ -1,0 +1,23 @@
+{#
+ # -------------------------------------------------------------------------
+ # Configuration GLPI Auto plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/Configuration-glpi-auto
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Titre commun du brouillon et de la confirmation. #}
+<div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+   <h2 class="mb-0"><i class="{{ service_icon }} me-1" aria-hidden="true"></i>{{ __('Espace « %s »', 'configurationglpiauto')|format(service_name) }}</h2>
+   <span class="badge {{ statuses[space.status][1] }}">{{ statuses[space.status][0] }}</span>
+   <span class="text-muted"><i class="ti ti-stack me-1" aria-hidden="true"></i>{{ __('Entité : %s', 'configurationglpiauto')|format(entity_name) }}</span>
+   <span class="text-muted"><i class="ti ti-language me-1" aria-hidden="true"></i>{{ language }}</span>
+   <a class="ms-auto text-decoration-underline" href="{{ list_url }}">{{ __('Retour aux espaces', 'configurationglpiauto') }}</a>
+</div>

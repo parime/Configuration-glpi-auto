@@ -1,0 +1,232 @@
+{
+    "hr": {
+        "name": "Ressources humaines",
+        "group": {"name": "Ressources humaines", "comment": "Équipe qui traite les demandes adressées aux ressources humaines."},
+        "categories": [
+            {"key": "root", "parent": "", "name": "Ressources Humaines"},
+            {"key": "leave", "parent": "root", "name": "Absences & Congés"},
+            {"key": "training", "parent": "root", "name": "Formation & Montée en compétences"},
+            {"key": "admin", "parent": "root", "name": "Administration RH"}
+        ],
+        "knowbase": {"name": "Ressources Humaines"},
+        "articles": [
+            {
+                "key": "leave",
+                "name": "Comment demander un congé ou une absence",
+                "text": "Utilisez le formulaire « Demande de congé ou absence » du catalogue de services.\n\n- Indiquez le premier et le dernier jour de l'absence.\n- Prévenez votre responsable avant d'envoyer la demande.\n- Attendez la réponse avant de réserver un voyage.\n\nN'écrivez pas de motif médical ou familial : il n'est pas nécessaire pour traiter la demande."
+            },
+            {
+                "key": "contact",
+                "name": "Écrire aux ressources humaines : que mettre dans sa demande",
+                "text": "Une demande claire reçoit une réponse plus rapide.\n\n- Un seul sujet par demande.\n- La date à laquelle vous avez besoin de la réponse.\n- La période ou le document concerné.\n\nN'envoyez ni numéro de sécurité sociale, ni coordonnées bancaires, ni information de santé. Si un document sensible est nécessaire, les ressources humaines vous diront comment le remettre."
+            }
+        ],
+        "forms": [
+            {
+                "key": "leave",
+                "category": "leave",
+                "name": "Demande de congé ou absence",
+                "description": "Prévenir d'une absence et demander son accord.",
+                "illustration": "group",
+                "title": ["type", "from"],
+                "observer_supervisor": true,
+                "section": "Votre demande",
+                "questions": [
+                    {"key": "type", "type": "radio", "mandatory": true, "label": "Type d'absence", "options": {"1": "Congé payé", "2": "Repos ou RTT", "3": "Congé sans solde", "4": "Autre absence"}, "help": "Choisissez « Autre absence » sans préciser de motif personnel ou médical."},
+                    {"key": "from", "type": "date", "mandatory": true, "label": "Premier jour d'absence"},
+                    {"key": "to", "type": "date", "mandatory": true, "label": "Dernier jour d'absence"},
+                    {"key": "handover", "type": "long", "mandatory": false, "label": "Organisation pendant l'absence", "help": "Par exemple la personne à contacter pour les dossiers en cours."}
+                ]
+            },
+            {
+                "key": "certificate",
+                "category": "admin",
+                "name": "Demander une attestation",
+                "description": "Obtenir une attestation d'emploi ou un autre document des ressources humaines.",
+                "illustration": "group",
+                "title": ["document"],
+                "section": "Votre demande",
+                "questions": [
+                    {"key": "document", "type": "radio", "mandatory": true, "label": "Document demandé", "options": {"1": "Attestation d'emploi", "2": "Copie d'un bulletin de paie", "3": "Autre document"}},
+                    {"key": "period", "type": "short", "mandatory": true, "label": "Mois concerné", "visible_if": ["document", "2"]},
+                    {"key": "other", "type": "short", "mandatory": true, "label": "Quel document ?", "visible_if": ["document", "3"]},
+                    {"key": "date", "type": "date", "mandatory": false, "label": "Date souhaitée"}
+                ]
+            },
+            {
+                "key": "training",
+                "category": "training",
+                "name": "Demande de formation",
+                "description": "Proposer une formation utile à votre poste.",
+                "illustration": "presentation",
+                "title": ["subject"],
+                "observer_supervisor": true,
+                "section": "Votre demande",
+                "questions": [
+                    {"key": "subject", "type": "short", "mandatory": true, "label": "Formation souhaitée"},
+                    {"key": "goal", "type": "long", "mandatory": true, "label": "Ce qu'elle apportera à votre travail"},
+                    {"key": "date", "type": "date", "mandatory": false, "label": "Date souhaitée"},
+                    {"key": "link", "type": "short", "mandatory": false, "label": "Organisme ou adresse de la page, si vous les connaissez"}
+                ]
+            },
+            {
+                "key": "question",
+                "category": "root",
+                "name": "Poser une question aux ressources humaines",
+                "description": "Contrat, paie, temps de travail ou autre sujet.",
+                "illustration": "group",
+                "title": ["topic"],
+                "section": "Votre question",
+                "questions": [
+                    {"key": "topic", "type": "radio", "mandatory": true, "label": "Sujet", "options": {"1": "Contrat", "2": "Paie", "3": "Temps de travail", "4": "Autre sujet"}},
+                    {"key": "question", "type": "long", "mandatory": true, "label": "Votre question", "help": "N'indiquez ni information de santé, ni numéro de sécurité sociale, ni coordonnées bancaires."}
+                ]
+            }
+        ]
+    },
+    "facilities": {
+        "name": "Services généraux",
+        "group": {"name": "Services généraux", "comment": "Équipe qui traite les demandes sur les locaux, le mobilier et les fournitures."},
+        "categories": [
+            {"key": "root", "parent": "", "name": "Services Généraux & Vie au Travail"},
+            {"key": "supplies", "parent": "root", "name": "Consommables & Fournitures"},
+            {"key": "premises", "parent": "root", "name": "Locaux & Dépannage"},
+            {"key": "furniture", "parent": "root", "name": "Mobilier & Aménagement"}
+        ],
+        "knowbase": {"name": "Services Généraux & Vie au Travail"},
+        "articles": [
+            {
+                "key": "premises",
+                "name": "Signaler un problème dans les locaux",
+                "text": "Utilisez le formulaire « Signaler un problème dans les locaux » du catalogue de services.\n\n- Donnez l'endroit exact : bâtiment, étage, salle.\n- Décrivez ce que vous voyez ou entendez.\n- Ajoutez une photo sans personne dessus, si elle aide.\n\nEn cas de danger, éloignez-vous et prévenez d'abord quelqu'un sur place ou les secours. N'attendez pas la réponse à une demande."
+            },
+            {
+                "key": "supplies",
+                "name": "Commander des fournitures de bureau",
+                "text": "Utilisez le formulaire « Demande de fournitures de bureau » du catalogue de services.\n\n- Regroupez vos besoins dans une seule demande.\n- Indiquez les quantités et le lieu de livraison.\n- Vérifiez d'abord l'armoire à fournitures de votre étage, s'il y en a une."
+            }
+        ],
+        "forms": [
+            {
+                "key": "premises",
+                "category": "premises",
+                "name": "Signaler un problème dans les locaux",
+                "description": "Éclairage, porte, chauffage, fuite ou propreté.",
+                "illustration": "building",
+                "request_type": "incident",
+                "title": ["nature", "location"],
+                "section": "Le problème",
+                "questions": [
+                    {"key": "nature", "type": "radio", "mandatory": true, "label": "Nature du problème", "options": {"1": "Électricité ou éclairage", "2": "Eau ou sanitaires", "3": "Chauffage ou climatisation", "4": "Porte ou fenêtre", "5": "Propreté", "6": "Autre"}},
+                    {"key": "location", "type": "short", "mandatory": true, "label": "Endroit exact (bâtiment, étage, salle)"},
+                    {"key": "danger", "type": "radio", "mandatory": true, "label": "Y a-t-il un danger ?", "options": {"1": "Non", "2": "Oui"}, "help": "Si oui, éloignez-vous et prévenez tout de suite quelqu'un sur place ou les secours."},
+                    {"key": "details", "type": "long", "mandatory": true, "label": "Ce que vous avez constaté"},
+                    {"key": "photo", "type": "file", "mandatory": false, "label": "Photo", "help": "Sans personne ni document lisible dessus."}
+                ]
+            },
+            {
+                "key": "supplies",
+                "category": "supplies",
+                "name": "Demande de fournitures de bureau",
+                "description": "Papier, stylos, cartouches et autres consommables.",
+                "illustration": "order-supplies",
+                "title": ["items"],
+                "section": "Votre demande",
+                "questions": [
+                    {"key": "items", "type": "short", "mandatory": true, "label": "Fournitures souhaitées"},
+                    {"key": "quantity", "type": "short", "mandatory": true, "label": "Quantités"},
+                    {"key": "location", "type": "short", "mandatory": true, "label": "Lieu de livraison"},
+                    {"key": "date", "type": "date", "mandatory": false, "label": "Date souhaitée"}
+                ]
+            },
+            {
+                "key": "furniture",
+                "category": "furniture",
+                "name": "Demande de mobilier ou d'aménagement de poste",
+                "description": "Bureau, chaise, rangement ou déplacement d'un poste.",
+                "illustration": "inventory",
+                "title": ["need", "location"],
+                "observer_supervisor": true,
+                "section": "Votre demande",
+                "questions": [
+                    {"key": "need", "type": "radio", "mandatory": true, "label": "Besoin", "options": {"1": "Nouveau mobilier", "2": "Remplacement ou réparation", "3": "Déplacement d'un poste"}},
+                    {"key": "location", "type": "short", "mandatory": true, "label": "Endroit concerné (bâtiment, étage, salle)"},
+                    {"key": "destination", "type": "short", "mandatory": true, "label": "Nouvel endroit", "visible_if": ["need", "3"]},
+                    {"key": "details", "type": "long", "mandatory": true, "label": "Description du besoin", "help": "Pour un aménagement lié à la santé, n'indiquez que le matériel souhaité, sans information médicale."}
+                ]
+            }
+        ]
+    },
+    "legal": {
+        "name": "Juridique",
+        "group": {"name": "Juridique", "comment": "Équipe qui traite les demandes adressées au service juridique."},
+        "categories": [
+            {"key": "root", "parent": "", "name": "Administratif, Juridique & Finance"},
+            {"key": "legal", "parent": "root", "name": "Juridique & Contrats"},
+            {"key": "contracts", "parent": "legal", "name": "Relecture et signature"},
+            {"key": "privacy", "parent": "legal", "name": "Données personnelles"}
+        ],
+        "knowbase": {"name": "Juridique & Contrats"},
+        "articles": [
+            {
+                "key": "contract",
+                "name": "Faire relire un contrat : préparer sa demande",
+                "text": "Utilisez le formulaire « Demande de relecture ou signature de contrat » du catalogue de services, le plus tôt possible avant la date de signature.\n\n- Joignez la dernière version du document, si possible modifiable.\n- Indiquez l'autre partie, l'objet et le montant.\n- Signalez les points qui vous posent question.\n\nLe service juridique vous répond avant la signature."
+            },
+            {
+                "key": "contact",
+                "name": "Quand contacter le service juridique",
+                "text": "Contactez le service juridique dès que vous avez un doute, par exemple :\n\n- avant de signer un contrat ou des conditions générales ;\n- à la réception d'une réclamation ou d'un courrier d'avocat ;\n- avant un nouveau traitement de données personnelles.\n\nTransmettez les faits, les dates et les documents reçus."
+            }
+        ],
+        "forms": [
+            {
+                "key": "contract",
+                "category": "contracts",
+                "name": "Demande de relecture ou signature de contrat",
+                "description": "Faire vérifier un document avant de le signer.",
+                "illustration": "legal",
+                "title": ["need", "subject"],
+                "section": "Le document",
+                "questions": [
+                    {"key": "need", "type": "radio", "mandatory": true, "label": "Besoin", "options": {"1": "Relecture", "2": "Signature", "3": "Relecture puis signature"}},
+                    {"key": "subject", "type": "short", "mandatory": true, "label": "Objet du document"},
+                    {"key": "party", "type": "short", "mandatory": true, "label": "Société ou organisme concerné"},
+                    {"key": "deadline", "type": "date", "mandatory": false, "label": "Date limite"},
+                    {"key": "file", "type": "file", "mandatory": false, "label": "Document à relire"},
+                    {"key": "points", "type": "long", "mandatory": false, "label": "Points à vérifier en priorité"}
+                ]
+            },
+            {
+                "key": "question",
+                "category": "legal",
+                "name": "Poser une question au service juridique",
+                "description": "Obtenir un avis avant d'agir.",
+                "illustration": "legal",
+                "title": ["subject"],
+                "section": "Votre question",
+                "questions": [
+                    {"key": "subject", "type": "short", "mandatory": true, "label": "Sujet"},
+                    {"key": "facts", "type": "long", "mandatory": true, "label": "Les faits et votre question", "help": "Ne citez une personne que si c'est nécessaire à la réponse."},
+                    {"key": "deadline", "type": "date", "mandatory": false, "label": "Réponse souhaitée avant le"}
+                ]
+            },
+            {
+                "key": "privacy",
+                "category": "privacy",
+                "name": "Demander un avis sur l'usage de données personnelles",
+                "description": "Nouvel outil, nouveau fichier ou partage de données.",
+                "illustration": "security",
+                "title": ["project"],
+                "section": "Votre projet",
+                "questions": [
+                    {"key": "project", "type": "short", "mandatory": true, "label": "Projet ou outil concerné"},
+                    {"key": "purpose", "type": "long", "mandatory": true, "label": "À quoi serviront les données"},
+                    {"key": "kinds", "type": "long", "mandatory": true, "label": "Types de données utilisées", "help": "Par exemple nom et adresse. Décrivez les types, ne joignez pas les données elles-mêmes."},
+                    {"key": "shared", "type": "radio", "mandatory": true, "label": "Seront-elles transmises à une autre société ?", "options": {"1": "Non", "2": "Oui", "3": "Je ne sais pas"}},
+                    {"key": "recipient", "type": "short", "mandatory": true, "label": "Quelle société ?", "visible_if": ["shared", "2"]}
+                ]
+            }
+        ]
+    }
+}

@@ -105,6 +105,11 @@ final class UsageTabs
     public static function subPages(string $current, ?string $page): array
     {
         [$label, $pages] = match ($current) {
+            // Issue #473 : espaces de service, à côté des Blueprints, sans onglet ni menu en plus.
+            'profiles'     => [__('Profils, Blueprints et espaces', 'configurationglpiauto'), [
+                'profile.php' => [__('Profils et Blueprints', 'configurationglpiauto'), 'ti ti-template'],
+                'space.php'   => [__('Espaces de service', 'configurationglpiauto'), 'ti ti-layout-grid-add'],
+            ]],
             'import'       => [__('Source des tickets', 'configurationglpiauto'), [
                 'jiraimport.php' => [__('Depuis Jira', 'configurationglpiauto'), 'ti ti-transfer-in'],
                 'itopimport.php' => [__('Depuis iTop', 'configurationglpiauto'), 'ti ti-cloud-download'],

@@ -135,6 +135,9 @@ Toutes les autres captures d'écran (les 20 étapes en détail) sont dans le [tu
 - Configuration exportee en Blueprint JSON et reappliquee sur une autre instance, depuis la page
   « Profils et Blueprints » ou en ligne de commande (`bin/console`), ecarts au Blueprint signales,
   historique des configurations appliquees avec restauration
+- Espaces par service (RH, services generaux, juridique) prepares en brouillon puis publies dans l'entite
+  choisie : groupe, categories, formulaires, articles de FAQ et collecteur desactive, apercu et
+  confirmation, sans doublon, textes en francais ou en anglais
 - Plan d'adressage colle depuis un tableur ou importe en CSV : VLAN et reseaux IP crees, controles
   de coherence
 - Referentiels importes depuis un tableau CSV (entites, lieux, groupes, categories de tickets et de
@@ -146,6 +149,8 @@ Toutes les autres captures d'écran (les 20 étapes en détail) sont dans le [tu
 - Regles creees en masse depuis un tableau CSV : habilitations (attribut LDAP ou SSO vers profil,
   entite, groupe), tickets (categorie ou demandeur vers groupe technicien), entite a l'inventaire ;
   apercu obligatoire, regles desactivees par defaut, sans doublon, annulation depuis l'historique
+- Onglet « Ma journee » sur l'accueil de GLPI (desactive par defaut) : tickets ranges selon l'urgence et
+  l'impact, temps restant avant les prochaines echeances, agenda du jour
 - Fusion des doublons dans les intitules (modeles, types, systemes, logiciels)
 - Interface traduite en 7 langues (francais, anglais, allemand, italien, espagnol, polonais,
   portugais)
@@ -237,14 +242,14 @@ reglages recommandes du profil choisi, sans repasser par chaque etape. Voir le
 Le plugin sauvegarde ses données avant de les modifier ou de les supprimer : une désinstallation
 faite par erreur ou une mise à jour qui échoue à mi-chemin (MariaDB n'annule pas une modification
 de structure) ne coûte pas les données. Composant commun à nos plugins (modèle
-`glpi-plugin-template`). L'onglet **Sauvegardes** de **Configuration > Plugins > Configuration
-GLPI Auto** résume tout cela : contenu, emplacement, fichiers présents avec leur contrôle
+`glpi-plugin-template`). La page **Sauvegardes** de **Configuration > Plugins > Configuration
+GLPI Auto** (onglet « Général ») résume tout cela : contenu, emplacement, fichiers présents avec leur contrôle
 d'intégrité, commandes.
 
 **Ce qui est sauvegardé** : toutes les tables du plugin (structure et lignes : réglages de
-l'assistant, Blueprints, historique et points de sauvegarde, profils d'import CSV, correspondance
+l'assistant, Blueprints, espaces de service, historique et points de sauvegarde, profils d'import CSV, correspondance
 des tickets importés (Jira, iTop, Zendesk, Freshdesk, Znuny, CSV), historique des audits, essais et blocages de connexion, journal
-antivirus...), ses réglages rangés dans la configuration de GLPI (antivirus, arrivées et départs,
+antivirus...), ses réglages rangés dans la configuration de GLPI (antivirus, « Ma journée », arrivées et départs,
 catégories de sécurité, couleur des notifications) et ses droits dans chaque profil. Les objets que
 l'assistant crée dans GLPI (entités, lieux, catégories, SLA, gabarits, formulaires...) sont des
 objets de GLPI : la désinstallation ne les supprime pas, ils ne sont donc pas dans la sauvegarde.
@@ -263,7 +268,7 @@ réinstallation les recrée avec leurs valeurs par défaut.
 
 **Où** : `files/_plugins/configurationglpiauto/backups/` (sous le dossier des fichiers de GLPI,
 hors de la racine web), dossier lisible par le seul compte du serveur web (fichiers en 0600). Aucune
-page de GLPI ne télécharge ces fichiers ; l'onglet **Sauvegardes** en montre seulement la liste,
+page de GLPI ne télécharge ces fichiers ; la page **Sauvegardes** en montre seulement la liste,
 aux profils qui peuvent modifier la configuration de GLPI depuis l'entité racine.
 
 **Restaurer** (console, dans le dossier de GLPI, avec le compte du serveur web) :
@@ -280,7 +285,7 @@ php bin/console plugins:configurationglpiauto:backup:rollback [--apply]         
 - La simulation affiche, table par table, le nombre de lignes de la sauvegarde et le nombre de
   lignes actuelles qu'elles remplaceraient. Avec `--apply`, l'état remplacé est d'abord sauvegardé
   (`pre-restore-<date>-<heure>.jsonl.gz`).
-- `backup:list` (et l'onglet **Sauvegardes** de la page du plugin) affiche la **version des
+- `backup:list` (et la page **Sauvegardes** des réglages du plugin) affiche la **version des
   données** de chaque sauvegarde et, pour une copie d'avant mise à jour, la version **vers
   laquelle** la mise à jour allait (colonne « Avant la mise à jour vers »). Version des données
   « Inconnu » : copie prise avant que le plugin ne l'enregistre (première mise à jour depuis la
