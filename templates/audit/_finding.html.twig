@@ -1,0 +1,67 @@
+{#
+ # -------------------------------------------------------------------------
+ # Configuration GLPI Auto plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/Configuration-glpi-auto
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Un constat de l'audit : gravité, ce qui a été trouvé, que faire, et le bouton de correction pour qui a le
+   droit de corriger. Attend finding, can_fix, csrf_token et references. #}
+{% set severityClass = {
+  'critical': 'alert-danger',
+  'warning': 'alert-warning',
+  'info': 'alert-info'
+}[finding.severity]|default('alert-info') %}
+{# Badge commun (charte, section 8) : même couleur et même icône dans tous les plugins. #}
+{% set severityBadge = {
+  'critical': ['danger', __('Critique', 'configurationglpiauto')],
+  'warning': ['warning', __('À surveiller', 'configurationglpiauto')],
+  'info': ['info', __('Information', 'configurationglpiauto')]
+}[finding.severity]|default(['info', __('Information', 'configurationglpiauto')]) %}
+{# Issue #606 : ni conforme ni en échec, le contrôle n'a pas pu conclure. #}
+{% if finding.unverifiable %}
+  {% set severityClass = 'alert-secondary' %}
+  {% set severityBadge = ['neutral', __('Non vérifiable', 'configurationglpiauto')] %}
+{% endif %}
+<div class="alert {{ severityClass }} d-flex justify-content-between align-items-start gap-3">
+  <div>
+    <div class="text-muted small">
+      {% include '@configurationglpiauto/_badge.html.twig' with {kind: severityBadge[0], label: severityBadge[1]} %}
+      {{ finding.domain }}
+    </div>
+    <strong>{{ finding.title }}</strong>
+    <p class="mb-1">{{ finding.description }}</p>
+    <p class="mb-0 small">{{ finding.recommendation }}</p>
+    {% if (references.badges|default({}))[finding.checkKey]|default([]) is not empty %}
+      <div class="mt-1" data-testid="finding-references">
+        {% for short in references.badges[finding.checkKey] %}<span class="badge bg-secondary-subtle text-secondary-emphasis me-1">{{ short }}</span>{% endfor %}
+      </div>
+    {% endif %}
+    {% if finding.links is not empty %}
+      <ul class="mb-0 mt-1 small">
+        {% for label, url in finding.links %}<li><a href="{{ url }}">{{ label }}</a></li>{% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+  {% if finding.fixable and can_fix %}
+    <form method="post" action="{{ config('root_doc') }}/plugins/configurationglpiauto/front/audit.php" class="flex-shrink-0">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="fix" value="{{ finding.checkKey }}">
+      <button type="submit" class="btn btn-sm btn-primary" data-confirm="{{ finding.title }}
+
+{{ finding.recommendation }}
+
+{{ __('Continuer ?', 'configurationglpiauto') }}" onclick="return confirm(this.dataset.confirm)">
+        {% if finding.fixLabel %}<i class="ti ti-ticket me-1"></i>{{ finding.fixLabel }}{% else %}<i class="ti ti-tool me-1"></i>{{ __('Corriger', 'configurationglpiauto') }}{% endif %}
+      </button>
+    </form>
+  {% endif %}
+</div>

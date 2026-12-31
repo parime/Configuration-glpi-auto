@@ -16,14 +16,12 @@
 
 {# Issue #616 : configuration qui ne sert plus. Chaque élément mène à sa fiche ; les catégories et les
    groupes peuvent être masqués, après confirmation, puis rétablis depuis l'historique du plugin. #}
-<div class="card mt-3" id="cga-unused">
-  <div class="card-header">
-    <h3 class="card-title"><i class="ti ti-archive me-2" aria-hidden="true"></i>{{ __('Configuration inutilisée', 'configurationglpiauto') }}</h3>
-    <div class="card-actions">
-      <a href="{{ unused.settings_url }}" class="btn btn-sm btn-outline-secondary"><i class="ti ti-settings me-1" aria-hidden="true"></i>{{ __('Ouvrir les réglages', 'configurationglpiauto') }}</a>
-    </div>
-  </div>
+<details class="card mt-3 cga-fold" id="cga-unused" {{ unused.filter.type or unused.filter.state or unused.filter.text ? 'open' }}>
+  {% include '@configurationglpiauto/_fold_summary.html.twig' with {icon: 'ti-archive', title: __('Configuration inutilisée', 'configurationglpiauto'), rows: unused.enabled ? unused.rows : [], badge: unused.enabled ? null : ['neutral', __('Désactivé', 'configurationglpiauto')]} only %}
   <div class="card-body">
+     <div class="d-flex flex-wrap gap-2 mb-3">
+        <a href="{{ unused.settings_url }}" class="btn btn-sm btn-outline-secondary"><i class="ti ti-settings me-1" aria-hidden="true"></i>{{ __('Ouvrir les réglages', 'configurationglpiauto') }}</a>
+     </div>
     {% if not unused.enabled %}
       <p class="text-muted mb-0">{{ __('Contrôle désactivé : indiquez une période dans les réglages pour l\'activer.', 'configurationglpiauto') }}</p>
     {% else %}
@@ -122,4 +120,4 @@
       {% endfor %}
     {% endif %}
   </div>
-</div>
+</details>

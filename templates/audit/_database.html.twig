@@ -14,15 +14,13 @@
  #}
 
 {# Issues #607 et #613 : état de la base, conservation des journaux et taille. Lecture seule. #}
-<div class="card mt-3" id="cga-database">
-  <div class="card-header">
-    <h3 class="card-title"><i class="ti ti-database me-2" aria-hidden="true"></i>{{ __('Base de données', 'configurationglpiauto') }}</h3>
-    <div class="card-actions">
-      <a href="{{ database.settings_url }}" class="btn btn-sm btn-outline-secondary"><i class="ti ti-settings me-1" aria-hidden="true"></i>{{ __('Ouvrir les réglages', 'configurationglpiauto') }}</a>
-    </div>
-  </div>
+<details class="card mt-3 cga-fold" id="cga-database">
+  {% include '@configurationglpiauto/_fold_summary.html.twig' with {icon: 'ti-database', title: __('Base de données', 'configurationglpiauto'), rows: database.rows} only %}
   <div class="card-body">
+     <div class="d-flex flex-wrap gap-2 mb-3">
+        <a href="{{ database.settings_url }}" class="btn btn-sm btn-outline-secondary"><i class="ti ti-settings me-1" aria-hidden="true"></i>{{ __('Ouvrir les réglages', 'configurationglpiauto') }}</a>
+     </div>
     <p class="text-muted">{{ __('Ce qui peut bloquer la prochaine mise à jour de GLPI, effacer des traces trop tôt ou faire grossir la base. L\'audit regarde seulement : aucune migration ni purge n\'est lancée, et les nombres de lignes sont des estimations du serveur.', 'configurationglpiauto') }}</p>
     {% include '@configurationglpiauto/audit/_control_rows.html.twig' with {rows: database.rows, testid: 'database-controls'} only %}
   </div>
-</div>
+</details>

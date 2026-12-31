@@ -52,7 +52,7 @@
          <div class="card h-100">
             <div class="card-header"><h3 class="card-title"><i class="ti ti-file-spreadsheet me-1"></i>{{ __('Tableau à importer', 'configurationglpiauto') }}</h3></div>
             <div class="card-body">
-               <form method="post" action="{{ action }}" enctype="multipart/form-data">
+               <form method="post" action="{{ action }}#cga-preview" enctype="multipart/form-data">
                   <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
                   <div class="row g-2 mb-2">
                      <div class="col-md-6">
@@ -124,7 +124,7 @@
    </div>
 
    {% if parsed is not null %}
-      <form method="post" action="{{ action }}" class="card mt-3">
+      <form method="post" action="{{ action }}#cga-preview" class="card mt-3" id="cga-preview">
          <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
          <input type="hidden" name="type" value="{{ type }}">
          <input type="hidden" name="entities_id" value="{{ entity_id }}">
@@ -158,12 +158,12 @@
             {% endif %}
             {% include '@configurationglpiauto/referentials/_blueprint.html.twig' %}
             <div class="d-flex flex-wrap gap-2">
-               <button type="submit" name="preview" value="1" class="btn btn-primary"><i class="ti ti-refresh me-1" aria-hidden="true"></i>{{ __('Mettre à jour l\'aperçu', 'configurationglpiauto') }}</button>
+               <button type="submit" name="preview" value="1" class="btn btn-outline-primary"><i class="ti ti-refresh me-1" aria-hidden="true"></i>{{ __('Mettre à jour l\'aperçu', 'configurationglpiauto') }}</button>
                {% if counts.create or counts.update %}
                   <button type="submit" name="import" value="1" class="btn btn-primary"><i class="ti ti-check me-1"></i>{{ __('Créer les lignes valides', 'configurationglpiauto') }}</button>
                {% endif %}
                {% if counts.error %}
-                  <button type="submit" name="export_errors" value="1" class="btn btn-outline-danger"><i class="ti ti-file-export me-1"></i>{{ __('Exporter les lignes en erreur', 'configurationglpiauto') }}</button>
+                  <button type="submit" name="export_errors" value="1" class="btn btn-outline-secondary"><i class="ti ti-file-export me-1"></i>{{ __('Exporter les lignes en erreur', 'configurationglpiauto') }}</button>
                {% endif %}
             </div>
          </div>

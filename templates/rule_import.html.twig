@@ -51,7 +51,7 @@
          <div class="card h-100">
             <div class="card-header"><h3 class="card-title"><i class="ti ti-file-spreadsheet me-1" aria-hidden="true"></i>{{ __('Tableau à importer', 'configurationglpiauto') }}</h3></div>
             <div class="card-body">
-               <form method="post" action="{{ action }}" enctype="multipart/form-data">
+               <form method="post" action="{{ action }}#cga-preview" enctype="multipart/form-data">
                   <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
                   <label class="form-label" for="cga-rule-type">{{ __('Quelles règles voulez-vous créer ?', 'configurationglpiauto') }}</label>
                   <select class="form-select mb-2" id="cga-rule-type" name="type">
@@ -127,7 +127,7 @@
    </div>
 
    {% if parsed is not null %}
-      <div class="card mt-3">
+      <div class="card mt-3" id="cga-preview">
          <div class="card-header d-flex flex-wrap align-items-center gap-2">
             <h3 class="card-title mb-0"><i class="ti ti-list-check me-1" aria-hidden="true"></i>{{ __('Aperçu', 'configurationglpiauto') }}</h3>
             {% if counts.create %}<span class="badge bg-green-subtle text-green-emphasis"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('%d à créer', 'configurationglpiauto')|format(counts.create) }}</span>{% endif %}
@@ -157,7 +157,7 @@
                   <div class="alert alert-info"><i class="ti ti-sort-ascending me-1" aria-hidden="true"></i>{{ __('GLPI s\'arrête à la première règle d\'entité qui correspond, et les nouvelles règles sont placées après les autres. Si une règle plus générale existe déjà, remontez les nouvelles avant elle :', 'configurationglpiauto') }}
                      <a href="{{ rules_url }}" class="text-decoration-underline">{{ __('Voir les règles dans GLPI', 'configurationglpiauto') }}</a></div>
                {% endif %}
-               <form method="post" action="{{ action }}">
+               <form method="post" action="{{ action }}#cga-preview">
                   <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
                   <input type="hidden" name="type" value="{{ type }}">
                   <input type="hidden" name="entities_id" value="{{ options.entities_id }}">
@@ -177,7 +177,7 @@
                         <button type="submit" name="import" value="1" class="btn btn-primary"><i class="ti ti-check me-1" aria-hidden="true"></i>{{ _n('Créer %d règle', 'Créer %d règles', counts.create, 'configurationglpiauto')|format(counts.create) }}</button>
                      {% endif %}
                      {% if counts.error %}
-                        <button type="submit" name="export_errors" value="1" class="btn btn-outline-danger"><i class="ti ti-file-export me-1" aria-hidden="true"></i>{{ __('Exporter les lignes refusées', 'configurationglpiauto') }}</button>
+                        <button type="submit" name="export_errors" value="1" class="btn btn-outline-secondary"><i class="ti ti-file-export me-1" aria-hidden="true"></i>{{ __('Exporter les lignes refusées', 'configurationglpiauto') }}</button>
                      {% endif %}
                   </div>
                </form>

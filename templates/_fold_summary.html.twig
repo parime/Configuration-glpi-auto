@@ -1,0 +1,36 @@
+{#
+ # -------------------------------------------------------------------------
+ # Configuration GLPI Auto plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/Configuration-glpi-auto
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# En-tête d'un bloc repliable (details.cga-fold) : titre et état, lisibles sans l'ouvrir. Aucun lien ni
+   bouton ici : un résumé cliquable ne doit pas en contenir.
+   Usage : icon, title, puis au choix rows (lignes portant un status) ou badge (couple genre et libellé). #}
+{% set fold_rows = rows|default([]) %}
+{% set fold_critical = fold_rows|filter(row => row.status in ['critical', 'danger'])|length %}
+{% set fold_unknown = fold_rows|filter(row => row.status == 'unverifiable')|length %}
+{% set fold_warning = fold_rows|filter(row => row.status == 'warning')|length %}
+<summary class="card-header">
+   <h3 class="card-title"><i class="ti {{ icon }} me-2" aria-hidden="true"></i>{{ title }}</h3>
+   <span class="cga-fold-state">
+      {% if badge|default(null) %}
+         {% include '@configurationglpiauto/_badge.html.twig' with {kind: badge[0], label: badge[1]} only %}
+      {% elseif fold_rows is not empty %}
+         {% if fold_critical > 0 %}{% include '@configurationglpiauto/_badge.html.twig' with {kind: 'danger', label: __('Critique : %d', 'configurationglpiauto')|format(fold_critical)} only %}{% endif %}
+         {% if fold_warning > 0 %}{% include '@configurationglpiauto/_badge.html.twig' with {kind: 'warning', label: __('À surveiller : %d', 'configurationglpiauto')|format(fold_warning)} only %}{% endif %}
+         {% if fold_unknown > 0 %}{% include '@configurationglpiauto/_badge.html.twig' with {kind: 'neutral', label: __('Non vérifiable : %d', 'configurationglpiauto')|format(fold_unknown)} only %}{% endif %}
+         {% if fold_critical + fold_warning + fold_unknown == 0 %}{% include '@configurationglpiauto/_badge.html.twig' with {kind: 'ok', label: __('Rien à traiter', 'configurationglpiauto')} only %}{% endif %}
+      {% endif %}
+   </span>
+   <i class="ti ti-chevron-down cga-fold-arrow" aria-hidden="true"></i>
+</summary>

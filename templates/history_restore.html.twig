@@ -24,6 +24,12 @@
    purpose: __('Comparer, réglage par réglage, la configuration actuelle et la sauvegarde choisie.', 'configurationglpiauto'),
    expected: __('Choisissez les réglages à restaurer, ou restaurez l\'intégralité de cette configuration. Rien n\'est appliqué directement : après confirmation, vérifiez chaque étape de l\'assistant avant de valider.', 'configurationglpiauto'),
 } %}
+{% if not can_deploy %}
+   <div class="alert alert-info">
+      <i class="ti ti-eye me-1" aria-hidden="true"></i>
+      {{ __('Consultation seule : votre profil ne permet pas de modifier la configuration.', 'configurationglpiauto') }}
+   </div>
+{% endif %}
 <div class="card">
   <div class="card-body">
 
@@ -62,7 +68,7 @@
           <h3 class="mt-3">{{ groupLabel }}</h3>
           {% for field, values in fields %}
             <div class="form-check mb-2">
-              <input class="form-check-input" type="checkbox" name="fields[]" value="{{ field }}" id="field_{{ field }}" checked>
+              <input class="form-check-input" type="checkbox" name="fields[]" value="{{ field }}" id="field_{{ field }}" checked{{ can_deploy ? '' : ' disabled' }}>
               <label class="form-check-label" for="field_{{ field }}"><code>{{ field }}</code></label>
               <div class="row small">
                 <div class="col-6">
@@ -78,6 +84,7 @@
           {% endfor %}
         {% endfor %}
 
+        {% if can_deploy %}
         <div class="d-flex flex-wrap gap-2 mt-3">
           <button type="submit" name="restore_selected" value="1" class="btn btn-primary">
             <i class="ti ti-history me-1"></i>{{ __('Restaurer la sélection', 'configurationglpiauto') }}
@@ -85,13 +92,10 @@
           <button type="submit" name="restore_all" value="1" class="btn btn-outline-primary">
             <i class="ti ti-history me-1"></i>{{ __('Restaurer intégralement', 'configurationglpiauto') }}
           </button>
-          {% if can_deploy %}
-            <button type="submit" name="restore_and_deploy" value="1" class="btn btn-primary" aria-describedby="cga-restore-deploy-help">
-              <i class="ti ti-rocket me-1"></i>{{ __('Appliquer la sélection et déployer', 'configurationglpiauto') }}
-            </button>
-          {% endif %}
+          <button type="submit" name="restore_and_deploy" value="1" class="btn btn-outline-primary" aria-describedby="cga-restore-deploy-help">
+            <i class="ti ti-rocket me-1"></i>{{ __('Appliquer la sélection et déployer', 'configurationglpiauto') }}
+          </button>
         </div>
-        {% if can_deploy %}
           <p class="form-text" id="cga-restore-deploy-help">{{ __('Applique la sélection puis affiche le récapitulatif du déploiement, sans repasser par l\'assistant', 'configurationglpiauto') }}</p>
         {% endif %}
       </form>

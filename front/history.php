@@ -51,7 +51,8 @@ Html::header(ConfigHistory::getTypeName(2), \GlpiPlugin\Configurationglpiauto\Fr
 \GlpiPlugin\Configurationglpiauto\UsageTabs::display('history');
 
 TemplateRenderer::getInstance()->display('@configurationglpiauto/history_checkpoint.html.twig', [
-    'action' => \GlpiPlugin\Configurationglpiauto\FrontUrl::get('history.php'),
+    'action'     => \GlpiPlugin\Configurationglpiauto\FrontUrl::get('history.php'),
+    'can_update' => (bool) Session::haveRight(Config::$rightname, UPDATE),
 ]);
 
 Search::show(ConfigHistory::class);

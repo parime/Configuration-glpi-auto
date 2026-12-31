@@ -77,10 +77,10 @@ Html::header(__('Plan d\'adressage', 'configurationglpiauto'), $url, 'config', C
 
 TemplateRenderer::getInstance()->display('@configurationglpiauto/address_plan.html.twig', [
     'action'         => $url,
-    'back_url'       => FrontUrl::get('profile.php'),
     'text'           => $text,
     'rows'           => $rows === null ? null : AddressPlanImporter::withMessages($rows),
     'valid_count'    => $rows === null ? 0 : count(array_filter($rows, static fn (array $r): bool => $r['errors'] === [])),
+    'empty_plan'     => $rows === null && (isset($_POST['preview']) || isset($_POST['import'])),
     'truncated'      => $truncated,
     'result'         => $result,
     'template_site'  => $templateSite,

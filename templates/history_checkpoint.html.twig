@@ -20,15 +20,22 @@
    purpose: __('Retrouver les sauvegardes de la configuration : une automatique à chaque application de l\'assistant, et les points de sauvegarde créés à la main, pour comparer ou revenir en arrière.', 'configurationglpiauto'),
    expected: __('Créez un point de sauvegarde avant un changement important. Ouvrez une sauvegarde de la liste pour la comparer à la configuration actuelle et la restaurer.', 'configurationglpiauto'),
 } %}
+{% if can_update|default(true) %}
 <form method="post" action="{{ action }}" class="card mb-3">
   <div class="card-body d-flex flex-wrap gap-2 align-items-end">
     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
     <div>
-      <label class="form-label" for="cga-checkpoint-label">{{ __('Label du point de sauvegarde', 'configurationglpiauto') }}</label>
+      <label class="form-label" for="cga-checkpoint-label">{{ __('Nom du point de sauvegarde', 'configurationglpiauto') }}</label>
       <input type="text" name="label" id="cga-checkpoint-label" class="form-control" required>
     </div>
     <button type="submit" name="create_checkpoint" value="1" class="btn btn-outline-primary">
-      <i class="ti ti-device-floppy"></i> {{ __('Créer un point de sauvegarde', 'configurationglpiauto') }}
+      <i class="ti ti-device-floppy me-1" aria-hidden="true"></i>{{ __('Créer un point de sauvegarde', 'configurationglpiauto') }}
     </button>
   </div>
 </form>
+{% else %}
+   <div class="alert alert-info">
+      <i class="ti ti-eye me-1" aria-hidden="true"></i>
+      {{ __('Consultation seule : votre profil ne permet pas de modifier la configuration.', 'configurationglpiauto') }}
+   </div>
+{% endif %}

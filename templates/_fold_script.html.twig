@@ -1,0 +1,33 @@
+{#
+ # -------------------------------------------------------------------------
+ # Configuration GLPI Auto plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/Configuration-glpi-auto
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Un lien vers un bloc replié (#identifiant, depuis un constat ou après un enregistrement) l'ouvre et
+   l'amène à l'écran. Sans JavaScript, le bloc s'ouvre d'un clic. #}
+<script>
+   (function () {
+      function openTarget() {
+         const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+         if (!target) {
+            return;
+         }
+         for (let fold = target.closest('details'); fold; fold = fold.parentElement.closest('details')) {
+            fold.open = true;
+         }
+         target.scrollIntoView();
+      }
+      window.addEventListener('hashchange', openTarget);
+      openTarget();
+   })();
+</script>

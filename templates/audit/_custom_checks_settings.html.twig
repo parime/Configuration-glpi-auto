@@ -17,10 +17,8 @@
    recherche enregistrée publique ou valeur de configuration de la liste ; jamais de requête ni de code. #}
 {% set edited = custom_checks.edited %}
 {% set source = edited.source|default('search') %}
-<div class="card mt-3" id="cga-custom-checks">
-   <div class="card-header">
-      <h3 class="card-title"><i class="ti ti-list-check me-2" aria-hidden="true"></i>{{ __('Contrôles personnalisés', 'configurationglpiauto') }}</h3>
-   </div>
+<details class="card mt-3 cga-fold" id="cga-custom-checks">
+   {% include '@configurationglpiauto/_fold_summary.html.twig' with {icon: 'ti-list-check', title: __('Contrôles personnalisés', 'configurationglpiauto')} only %}
    <div class="card-body">
       <p class="text-muted">
          {{ __('Ajoutez vos propres règles à l\'audit. Exemple : la recherche « ordinateurs sans lieu » doit donner 0 résultat. Chaque règle compte dans la note, l\'historique et le rapport par e-mail. Elle ne corrige rien.', 'configurationglpiauto') }}
@@ -170,4 +168,4 @@
          </form>
       {% endif %}
    </div>
-</div>
+</details>
