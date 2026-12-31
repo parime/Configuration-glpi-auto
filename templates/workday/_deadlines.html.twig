@@ -1,0 +1,55 @@
+{#
+ # -------------------------------------------------------------------------
+ # Configuration GLPI Auto plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/Configuration-glpi-auto
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #348 : prochaines échéances de résolution. Les trois étiquettes d'état sont écrites, une seule est
+   visible ; public/js/workday.js change d'étiquette quand l'échéance approche puis passe. #}
+{% set states = {
+   overdue: {label: __('En retard', 'configurationglpiauto'), icon: 'ti ti-alert-triangle', color: 'red'},
+   near: {label: __('Proche', 'configurationglpiauto'), icon: 'ti ti-hourglass-high', color: 'orange'},
+   later: {label: __('À venir', 'configurationglpiauto'), icon: 'ti ti-clock', color: 'blue'},
+} %}
+<section class="card h-100" aria-labelledby="cga-workday-deadlines">
+   <div class="card-header">
+      <h3 class="card-title" id="cga-workday-deadlines"><i class="ti ti-hourglass-high me-2" aria-hidden="true"></i>{{ __('Échéances proches', 'configurationglpiauto') }}</h3>
+      <div class="card-actions">
+         <a href="{{ deadlines.url }}" class="text-decoration-underline">{{ _n('Échéances dans %d heure ou dépassées', 'Échéances dans %d heures ou dépassées', alert_hours, 'configurationglpiauto')|format(alert_hours) }}</a>
+      </div>
+   </div>
+   {% if deadlines.items %}
+      <ul class="list-group list-group-flush">
+         {% for ticket in deadlines.items %}
+            <li class="list-group-item" data-cga-due="{{ ticket.due }}" data-state="{{ ticket.state }}" data-ticket="#{{ ticket.id }} {{ ticket.name }}">
+               <div class="d-flex flex-wrap align-items-center gap-2">
+                  {% for key, state in states %}
+                     <span class="badge bg-{{ state.color }}-subtle text-{{ state.color }}-emphasis" data-cga-state="{{ key }}"{{ key == ticket.state ? '' : ' hidden' }}><i class="{{ state.icon }} me-1" aria-hidden="true"></i>{{ state.label }}</span>
+                  {% endfor %}
+                  <strong class="cga-workday-remaining" data-cga-remaining>{{ ticket.remaining }}</strong>
+                  <span class="text-body-secondary small ms-auto">{{ __('Échéance : %s', 'configurationglpiauto')|format(ticket.due_label) }}</span>
+               </div>
+               <a href="{{ ticket.url }}" class="d-block text-truncate mt-1" title="{{ ticket.name }}">#{{ ticket.id }} {{ ticket.name }}</a>
+            </li>
+         {% endfor %}
+      </ul>
+   {% else %}
+      <div class="card-body text-body-secondary"><i class="ti ti-check me-1" aria-hidden="true"></i>{{ __('Aucune échéance de résolution sur vos tickets.', 'configurationglpiauto') }}</div>
+   {% endif %}
+   <div class="card-footer small text-body-secondary">
+      {{ __('Temps réel, nuits et week-ends compris : l\'échéance de GLPI tient déjà compte des heures ouvrées du SLA.', 'configurationglpiauto') }}
+      {% if deadlines.waiting > 0 %}
+         <div class="mt-1"><i class="ti ti-player-pause me-1" aria-hidden="true"></i><a href="{{ deadlines.waiting_url }}" class="text-decoration-underline">{{ __('Tickets en attente : %d', 'configurationglpiauto')|format(deadlines.waiting) }}</a>
+            {{ __('GLPI suspend leur échéance et la recalcule à la reprise.', 'configurationglpiauto') }}</div>
+      {% endif %}
+   </div>
+</section>

@@ -1,0 +1,73 @@
+{#
+ # -------------------------------------------------------------------------
+ # Configuration GLPI Auto plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/Configuration-glpi-auto
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #348 : onglet « Ma journée » de la page du plugin (Workday\WorkdaySettings::view()), inclus par
+   config.html.twig. #}
+{% set day = workday.settings %}
+<div class="card" id="cga-workday-settings">
+   <div class="card-header">
+      <h3 class="card-title"><i class="ti ti-sun-high me-2" aria-hidden="true"></i>{{ __('Onglet « Ma journée » de l\'accueil', 'configurationglpiauto') }}</h3>
+      <div class="card-actions">
+         {% if day.enabled and day.blocks %}
+            <span class="badge bg-green-subtle text-green-emphasis"><i class="ti ti-check me-1" aria-hidden="true"></i>{{ __('Affiché', 'configurationglpiauto') }}</span>
+         {% else %}
+            <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-eye-off me-1" aria-hidden="true"></i>{{ __('Non affiché', 'configurationglpiauto') }}</span>
+         {% endif %}
+      </div>
+   </div>
+   <div class="card-body">
+      <p class="text-body-secondary">{{ __('Ajoute à l\'accueil de GLPI un onglet qui montre à chaque technicien ses priorités, ses échéances proches et son agenda du jour. Chacun n\'y voit que ce que ses droits et ses entités actives lui permettent de lire. L\'onglet ne modifie rien.', 'configurationglpiauto') }}</p>
+      <form method="post" action="{{ action }}">
+         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+         <div class="form-check form-switch mb-3">
+            <input type="checkbox" class="form-check-input" name="workday_enabled" value="1" id="cga-workday-enabled" {{ day.enabled ? 'checked' : '' }} {{ disabled }}>
+            <label class="form-check-label" for="cga-workday-enabled"><strong>{{ __('Afficher l\'onglet « Ma journée » sur l\'accueil', 'configurationglpiauto') }}</strong></label>
+         </div>
+         <div class="row g-4">
+            <fieldset class="col-lg-6">
+               <legend class="form-label fs-4">{{ __('Blocs affichés', 'configurationglpiauto') }}</legend>
+               {% for key, block in workday.blocks %}
+                  <div class="form-check mb-2">
+                     <input type="checkbox" class="form-check-input" name="workday_blocks[]" value="{{ key }}" id="cga-workday-block-{{ key }}" aria-describedby="cga-workday-help-{{ key }}" {{ key in day.blocks ? 'checked' : '' }} {{ disabled }}>
+                     <label class="form-check-label" for="cga-workday-block-{{ key }}"><i class="{{ block.icon }} me-1" aria-hidden="true"></i>{{ block.label }}</label>
+                     <div class="form-text mt-0" id="cga-workday-help-{{ key }}">{{ block.help }}</div>
+                  </div>
+               {% endfor %}
+            </fieldset>
+            <div class="col-lg-6">
+               <label class="form-label fs-4" for="cga-workday-hours">{{ __('Échéance signalée comme proche (heures avant)', 'configurationglpiauto') }}</label>
+               <input type="number" min="1" max="{{ workday.max }}" class="form-control" name="workday_alert_hours" id="cga-workday-hours" value="{{ day.alert_hours }}" required {{ disabled }}>
+               <fieldset class="mt-4">
+                  <legend class="form-label fs-4">{{ __('Profils concernés', 'configurationglpiauto') }}</legend>
+                  <div class="form-text mt-0 mb-2">{{ __('Aucun profil coché : tous les profils de l\'interface standard.', 'configurationglpiauto') }}</div>
+                  <div class="row">
+                     {% for id, name in workday.profiles %}
+                        <div class="col-sm-6">
+                           <div class="form-check">
+                              <input type="checkbox" class="form-check-input" name="workday_profiles[]" value="{{ id }}" id="cga-workday-profile-{{ id }}" {{ id in day.profiles ? 'checked' : '' }} {{ disabled }}>
+                              <label class="form-check-label" for="cga-workday-profile-{{ id }}">{{ name }}</label>
+                           </div>
+                        </div>
+                     {% endfor %}
+                  </div>
+               </fieldset>
+            </div>
+         </div>
+         {% if can_edit %}
+            <button type="submit" name="save_workday" value="1" class="btn btn-primary mt-3"><i class="ti ti-device-floppy me-1" aria-hidden="true"></i>{{ __('Enregistrer', 'configurationglpiauto') }}</button>
+         {% endif %}
+      </form>
+   </div>
+</div>

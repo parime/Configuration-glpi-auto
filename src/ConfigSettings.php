@@ -39,6 +39,7 @@ use GlpiPlugin\Configurationglpiauto\Install\BackupPage;
 use GlpiPlugin\Configurationglpiauto\LoginGuard\LoginGuard;
 use GlpiPlugin\Configurationglpiauto\LoginGuard\LoginGuardPolicy;
 use GlpiPlugin\Configurationglpiauto\LoginGuard\Networks;
+use GlpiPlugin\Configurationglpiauto\Workday\WorkdaySettings;
 use Notification;
 use Session;
 
@@ -60,8 +61,12 @@ final class ConfigSettings
     public const TAB_ENVIRONMENT = 'environment';
     public const TAB_ANTIVIRUS = 'antivirus';
     public const TAB_BACKUP = 'backup';
+    public const TAB_WORKDAY = 'workday';
 
     /**
+     * Barre d'onglets : sept au plus (charte, section 9). Les sauvegardes sont sous l'onglet « Général »
+     * (subTabs()).
+     *
      * @return array<string, array{0: string, 1: string}>
      */
     public static function tabs(): array
@@ -73,8 +78,22 @@ final class ConfigSettings
             self::TAB_LOGIN   => [__('Connexions', 'configurationglpiauto'), 'ti ti-lock-access'],
             self::TAB_ENVIRONMENT => [__('Environnement', 'configurationglpiauto'), 'ti ti-flag'],
             self::TAB_ANTIVIRUS => [__('Antivirus', 'configurationglpiauto'), 'ti ti-virus-search'],
+            // Issue #348 : onglet « Ma journée » de l'accueil de GLPI.
+            self::TAB_WORKDAY => [__('Ma journée', 'configurationglpiauto'), 'ti ti-sun-high'],
+        ];
+    }
+
+    /**
+     * Pages réunies sous l'onglet « Général », chacune gardant son adresse (?tab=...).
+     *
+     * @return array<string, array{0: string, 1: string}>
+     */
+    public static function subTabs(): array
+    {
+        return [
+            self::TAB_GENERAL => [__('Version et liens', 'configurationglpiauto'), 'ti ti-settings'],
             // Issue #572 : sauvegarde des données du plugin (lecture seule, restauration en console).
-            self::TAB_BACKUP => [__('Sauvegardes', 'configurationglpiauto'), 'ti ti-database-export'],
+            self::TAB_BACKUP  => [__('Sauvegardes', 'configurationglpiauto'), 'ti ti-database-export'],
         ];
     }
 
@@ -86,7 +105,7 @@ final class ConfigSettings
     /** Onglet demandé, ou l'onglet Général s'il n'existe pas. */
     public static function tab(string $tab): string
     {
-        return array_key_exists($tab, self::tabs()) ? $tab : self::TAB_GENERAL;
+        return array_key_exists($tab, self::tabs() + self::subTabs()) ? $tab : self::TAB_GENERAL;
     }
 
     public static function canView(): bool
@@ -112,7 +131,8 @@ final class ConfigSettings
             || isset($post['save_loginguard']) || isset($post['loginguard_unblock'])
             || isset($post['loginguard_unblock_all']) || isset($post['loginguard_purge'])
             || isset($post['save_environment'])
-            || AntivirusPage::isPost($post);
+            || AntivirusPage::isPost($post)
+            || WorkdaySettings::isPost($post);
     }
 
     /**
@@ -173,6 +193,13 @@ final class ConfigSettings
             AntivirusPage::save($post);
 
             return self::TAB_ANTIVIRUS;
+        }
+
+        // Issue #348 : onglet « Ma journée » de l'accueil.
+        if (WorkdaySettings::isPost($post)) {
+            WorkdaySettings::save($post);
+
+            return self::TAB_WORKDAY;
         }
 
         // Issue #306 : délais des contrôles du parc (jours, 0 = contrôle désactivé).
@@ -546,9 +573,14 @@ final class ConfigSettings
         $notifications = (new Notification())->find(['itemtype' => Config::class, 'event' => AuditReportCron::EVENT], [], 1);
         $notificationId = (int) (array_key_first($notifications) ?? 0);
 
+        $barTab = array_key_exists($tab, self::subTabs()) ? self::TAB_GENERAL : $tab;
         $tabs = [];
         foreach (self::tabs() as $key => [$label, $icon]) {
-            $tabs[] = ['key' => $key, 'label' => $label, 'icon' => $icon, 'url' => self::url($key), 'active' => $key === $tab];
+            $tabs[] = ['key' => $key, 'label' => $label, 'icon' => $icon, 'url' => self::url($key), 'active' => $key === $barTab];
+        }
+        $subTabs = [];
+        foreach ($barTab === self::TAB_GENERAL ? self::subTabs() : [] as $key => [$label, $icon]) {
+            $subTabs[] = ['label' => $label, 'icon' => $icon, 'url' => self::url($key), 'active' => $key === $tab];
         }
         // Issue #498 : composant commun « Version du plugin » (parime/glpi-plugin-template#12), lu
         // seulement pour l'onglet Général qui l'affiche (cache de 12 h, délai de 3 s).
@@ -564,6 +596,7 @@ final class ConfigSettings
         return [
             'tab'      => $tab,
             'tabs'     => $tabs,
+            'sub_tabs' => $subTabs,
             'action'   => FrontUrl::get('config.php'),
             'can_edit' => self::canEdit(),
             'version'  => $version,
@@ -628,6 +661,7 @@ final class ConfigSettings
             'environment' => $tab === self::TAB_ENVIRONMENT ? self::environmentView($config) : null,
             'antivirus' => $tab === self::TAB_ANTIVIRUS ? AntivirusPage::view() : null,
             'backup'   => $tab === self::TAB_BACKUP ? BackupPage::view() : null,
+            'workday'  => $tab === self::TAB_WORKDAY ? WorkdaySettings::view() : null,
             'eol'      => [
                 'enabled' => !empty($config->fields['audit_eol_enabled']),
                 'offline' => !empty($config->fields['audit_eol_offline']),
