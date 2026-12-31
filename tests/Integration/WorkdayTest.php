@@ -147,11 +147,14 @@ final class WorkdayTest extends TestCase
         $late = $this->ticket('en retard', ['time_to_resolve' => '2001-01-01 10:00:00']);
         $this->ticket('en attente', ['time_to_resolve' => '2001-01-01 09:00:00', 'status' => Ticket::WAITING]);
         $this->ticket('sans échéance');
+        // Le plus en retard de tous, mais attribué à personne : il ne doit pas apparaître.
+        $other = $this->ticket('à personne', ['time_to_resolve' => '2000-01-01 10:00:00'], ['_users_id_assign' => 0]);
 
         $deadlines = AssignedTickets::deadlines($this->now, 4);
         $this->assertSame($late, $deadlines[0]['id']);
         $this->assertSame(RemainingTime::OVERDUE, $deadlines[0]['state']);
         $this->assertSame((int) strtotime('2001-01-01 10:00:00'), $deadlines[0]['due']);
+        $this->assertNotContains($other, array_column($deadlines, 'id'));
         $this->assertNotContains('en attente', array_column($deadlines, 'name'));
         $this->assertNotContains('sans échéance', array_column($deadlines, 'name'));
         $this->assertLessThanOrEqual(AssignedTickets::DEADLINES, count($deadlines));

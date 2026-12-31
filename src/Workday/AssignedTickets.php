@@ -222,9 +222,10 @@ final class AssignedTickets
         $rows = $DB->request([
             'SELECT' => [$table . '.id', $table . '.name', $table . '.status', $table . '.time_to_resolve'],
             'FROM'   => $table,
+            // Clés nommées seulement : une clé numérique remplacerait celle du filtre des acteurs de where().
             'WHERE'  => [
-                ['NOT' => [$table . '.time_to_resolve' => null]],
-                ['NOT' => [$table . '.status' => Ticket::WAITING]],
+                'NOT'              => [$table . '.time_to_resolve' => null],
+                $table . '.status' => array_values(array_diff(Ticket::getNotSolvedStatusArray(), [Ticket::WAITING])),
             ] + self::where(),
             'ORDER'  => [$table . '.time_to_resolve ASC', $table . '.id ASC'],
             'LIMIT'  => self::DEADLINES,
