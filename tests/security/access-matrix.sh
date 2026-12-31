@@ -69,9 +69,9 @@ done
 P=$BASE/plugins/configurationglpiauto/front
 A=$BASE/plugins/configurationglpiauto/ajax
 case "$ROLE" in
-  none)     OPEN=403; AUDIT=403; AUDIT_FIX=403; JIRA=403; NET=403; MAILTEST=403; DOCKER=403 ;;
-  delegate) OPEN=200; AUDIT=403; AUDIT_FIX=403; JIRA=403; NET=403; MAILTEST=403; DOCKER=403 ;;
-  *)        OPEN=200; AUDIT=200; AUDIT_FIX=302; JIRA=200; NET=200; MAILTEST=404; DOCKER=404 ;;
+  none)     OPEN=403; AUDIT=403; AUDIT_FIX=403; JIRA=403; NET=403; MAILTEST=403; DOCKER=403; HELPDESK=403 ;;
+  delegate) OPEN=200; AUDIT=403; AUDIT_FIX=403; JIRA=403; NET=403; MAILTEST=403; DOCKER=403; HELPDESK=403 ;;
+  *)        OPEN=200; AUDIT=200; AUDIT_FIX=302; JIRA=200; NET=200; MAILTEST=404; DOCKER=404; HELPDESK=400 ;;
 esac
 
 # --- Chaque page du plugin : refusee sans droit, utilisable avec ---
@@ -84,6 +84,9 @@ expect "front/history.php"                      $OPEN "$(code "$P/history.php")"
 expect "front/jiraimport.php"                   $JIRA "$(code "$P/jiraimport.php")"
 # Issue #617 : import iTop, memes droits que l import Jira.
 expect "front/itopimport.php"                   $JIRA "$(code "$P/itopimport.php")"
+# Issue #575 : import Zendesk, Freshdesk et Znuny, memes droits ; service web a telecharger et lecture.
+expect "front/helpdeskimport.php"               $JIRA "$(code "$P/helpdeskimport.php")"
+expect "front/helpdeskimport.php (service web)" $JIRA "$(code "$P/helpdeskimport.php?webservice=1")"
 # Issue #430 : import CSV generique, memes droits que l import Jira (dont la creation de tickets).
 expect "front/csvimport.php"                    $JIRA "$(code "$P/csvimport.php")"
 expect "front/referentials.php"                 $JIRA "$(code "$P/referentials.php")"
@@ -129,6 +132,8 @@ expect "front/audit.php (ancien formulaire)"   $AUDIT_FIX "$(code -d "save_park=
 # Issue #429 : test de connexion d'un collecteur, exige aussi le droit natif config (collecteurs) ;
 # le super-admin obtient 404 pour un collecteur inexistant.
 expect "ajax/mailcollector_test.php"            $MAILTEST "$(code -X POST -H "X-Glpi-Csrf-Token: $(csrf)" -H 'X-Requested-With: XMLHttpRequest' -d 'id=0' "$A/mailcollector_test.php")"
+# Issue #575 : tranche de lecture ; un outil inconnu ne lit rien, meme avec les droits.
+expect "ajax/helpdesk_read.php"                 $HELPDESK "$(code -X POST -H "X-Glpi-Csrf-Token: $(csrf)" -H 'X-Requested-With: XMLHttpRequest' -d 'source=inconnu' "$A/helpdesk_read.php")"
 # Issue #452 : connexions d'Inventaire Docker, exige aussi le droit natif config ; le super-admin
 # obtient 404 quand le plugin Inventaire Docker n'est pas installe (cas de la CI).
 expect "ajax/dockerinventory_connection.php"    $DOCKER "$(code -X POST -H "X-Glpi-Csrf-Token: $(csrf)" -H 'X-Requested-With: XMLHttpRequest' -d 'action=test&type=portainer' "$A/dockerinventory_connection.php")"

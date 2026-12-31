@@ -1,0 +1,54 @@
+#
+# -------------------------------------------------------------------------
+# Configuration GLPI Auto plugin for GLPI
+# Copyright (C) 2026 Vincent GUILLOTTE
+# https://github.com/parime/Configuration-glpi-auto
+# -------------------------------------------------------------------------
+# LICENSE
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version. See LICENSE for the full text.
+# -------------------------------------------------------------------------
+#
+
+---
+Debugger:
+  DebugThreshold: error
+  TestMode: '0'
+Description: GLPI, read only (TicketSearch, TicketGet)
+FrameworkVersion: 6.0.x
+Provider:
+  Operation:
+    TicketGet:
+      Description: Read tickets and their articles
+      MappingInbound: {}
+      MappingOutbound: {}
+      Type: Ticket::TicketGet
+    TicketSearch:
+      Description: List ticket identifiers
+      MappingInbound: {}
+      MappingOutbound: {}
+      Type: Ticket::TicketSearch
+  Transport:
+    Config:
+      AdditionalHeaders: ~
+      KeepAlive: ''
+      MaxLength: '100000'
+      RouteOperationMapping:
+        TicketGet:
+          ParserBackend: JSON
+          RequestMethod:
+            - POST
+          Route: /TicketGet
+        TicketSearch:
+          ParserBackend: JSON
+          RequestMethod:
+            - POST
+          Route: /TicketSearch
+    Type: HTTP::REST
+RemoteSystem: ''
+Requester:
+  Transport:
+    Type: ''

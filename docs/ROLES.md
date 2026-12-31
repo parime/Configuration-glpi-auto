@@ -6,7 +6,7 @@ Chaque parcours tient en quelques étapes : ce que fait la personne, où elle cl
 obtient. Les chemins sont ceux de l'interface en français. Le plugin a une seule entrée de menu,
 **Configuration > Configuration GLPI Auto**, qui ouvre l'assistant ; ses autres écrans sont des
 onglets en haut de page : **Profils et Blueprints**, **Audit de configuration**, **Historique**,
-**Plan d'adressage** et **Importer des tickets** (Jira, iTop ou CSV). Les réglages du plugin (délais des
+**Plan d'adressage** et **Importer des tickets** (Jira, iTop, Zendesk, Freshdesk, Znuny ou CSV). Les réglages du plugin (délais des
 contrôles, rapport périodique, fin de support) sont dans sa page de configuration :
 **Configuration > Plugins**, ligne « Configuration GLPI Auto », icône **Configurer**. Pour le détail des étapes, avec captures, voir le
 [tutoriel](TUTORIAL.md) ; pour la logique ITIL de chaque étape, le [guide ITIL](ITIL_GUIDE.md).
@@ -111,7 +111,7 @@ Objectif : des demandes bien classées dès leur arrivée, par le portail comme 
 7. Après l'assistant, revenir à l'étape 19 : chaque collecteur enregistré a un bouton **Tester la
    connexion** (GLPI compte les messages sans les relever).
 8. **Reprendre l'historique** d'un autre outil : **Importer depuis Jira** (export CSV ou API),
-   **Importer depuis iTop** (API) ou
+   **Importer depuis iTop** (API), **Depuis Zendesk, Freshdesk ou Znuny** (API) ou
    **Importer des tickets (CSV)**, onglet **Importer des tickets** de **Configuration > Configuration
    GLPI Auto**. Chaque import
    montre un aperçu à blanc avant d'écrire, et un réimport ne crée pas de doublon.

@@ -20,7 +20,6 @@ use GlpiPlugin\Configurationglpiauto\Config;
 use GlpiPlugin\Configurationglpiauto\ConfigurationProfile;
 use GlpiPlugin\Configurationglpiauto\FrontUrl;
 use GlpiPlugin\Configurationglpiauto\Import\TicketImportPage;
-use GlpiPlugin\Configurationglpiauto\Import\TicketMapping;
 use GlpiPlugin\Configurationglpiauto\Itop\ItopApiClient;
 use GlpiPlugin\Configurationglpiauto\Itop\ItopAssets;
 use GlpiPlugin\Configurationglpiauto\Itop\ItopConnection;
@@ -106,46 +105,25 @@ if (isset($_POST['import'])) {
     $parsed = $page->requirePending();
     $entitiesId = ItopImporter::pendingEntity();
     $pendingAssets = ItopImporter::pendingAssets();
-    $entities = ItopImporter::entityMap(
-        ItopImporter::organizations($parsed['issues'], $pendingAssets['assets'], $entitiesId),
-        (array) ($_POST['project_entity'] ?? []),
-        (array) ($_POST['project_create'] ?? []),
-        $entitiesId
-    );
-    $notes = [];
-    $errors = [];
-    if ($entities['created'] !== []) {
-        $notes[] = sprintf(__('Entités créées : %s', 'configurationglpiauto'), implode(', ', $entities['created']));
-    }
-    if ($entities['refused'] !== []) {
-        $errors[] = sprintf(__('Entités refusées par GLPI : %s', 'configurationglpiauto'), implode(', ', $entities['refused']));
-    }
-    if (!empty($_POST['import_assets']) && $pendingAssets['assets'] !== [] && ItopAssets::canImportComputers()) {
-        $assets = ItopAssets::import($pendingAssets['assets'], $entities['map'], $entitiesId);
-        $notes[] = sprintf(__('Ordinateurs : %1$d créé(s), %2$d déjà présent(s).', 'configurationglpiauto'), $assets['created'], $assets['unchanged']);
-        $errors = array_merge($errors, $assets['errors']);
-    }
-    if (!empty($_POST['import_software']) && $pendingAssets['software'] !== [] && ItopAssets::canImportSoftware()) {
-        $software = ItopAssets::importSoftware($pendingAssets['software'], $entitiesId);
-        $notes[] = sprintf(__('Logiciels : %1$d créé(s), %2$d déjà présent(s).', 'configurationglpiauto'), $software['created'], $software['unchanged']);
-        if ($software['refused'] !== []) {
-            $errors[] = sprintf(__('Logiciels refusés par GLPI : %s', 'configurationglpiauto'), implode(', ', $software['refused']));
+    $organizations = ItopImporter::organizations($parsed['issues'], $pendingAssets['assets'], $entitiesId);
+    $page->startWithOrganizations($parsed, $organizations, $_POST, static function (array $entityMap) use ($pendingAssets, $entitiesId): array {
+        $notes = [];
+        $errors = [];
+        if (!empty($_POST['import_assets']) && $pendingAssets['assets'] !== [] && ItopAssets::canImportComputers()) {
+            $assets = ItopAssets::import($pendingAssets['assets'], $entityMap, $entitiesId);
+            $notes[] = sprintf(__('Ordinateurs : %1$d créé(s), %2$d déjà présent(s).', 'configurationglpiauto'), $assets['created'], $assets['unchanged']);
+            $errors = $assets['errors'];
         }
-    }
-    $values = static fn (string $field): array => TicketImportPage::values($parsed['issues'], $field);
-    ItopImporter::startJob([
-        'status_map'       => ItopImporter::statusMap($values('status'), (array) ($_POST['status_map'] ?? [])),
-        'type_map'         => ItopImporter::valueMap($values('type'), (array) ($_POST['type_map'] ?? [])),
-        'import_labels'    => false,
-        'project_map'      => $entities['map'],
-        'qualify_security' => false,
-        'value_maps'       => [
-            'priority' => array_map('intval', ItopImporter::valueMap($values('priority'), (array) ($_POST['priority_map'] ?? []))),
-            'category' => ItopImporter::categoryMap($values('category'), (array) ($_POST['category_map'] ?? []), $entitiesId),
-        ],
-    ], count($parsed['issues']));
-    ItopImporter::addJobNotes($notes, $errors);
-    Html::redirect($url . '?step=run');
+        if (!empty($_POST['import_software']) && $pendingAssets['software'] !== [] && ItopAssets::canImportSoftware()) {
+            $software = ItopAssets::importSoftware($pendingAssets['software'], $entitiesId);
+            $notes[] = sprintf(__('Logiciels : %1$d créé(s), %2$d déjà présent(s).', 'configurationglpiauto'), $software['created'], $software['unchanged']);
+            if ($software['refused'] !== []) {
+                $errors[] = sprintf(__('Logiciels refusés par GLPI : %s', 'configurationglpiauto'), implode(', ', $software['refused']));
+            }
+        }
+
+        return ['notes' => $notes, 'errors' => $errors];
+    });
 }
 
 $page->handleContinue();
@@ -166,33 +144,12 @@ if ($progress !== null) {
     $importer = new ItopImporter();
     $preview = $importer->preview($parsed['issues']);
     $organizations = ItopImporter::organizations($parsed['issues'], $pendingAssets['assets'], $entitiesId);
-    $canCreateEntity = ItopImporter::canCreateEntity($entitiesId);
-    $rows = [];
-    foreach ($organizations as $name => $organization) {
-        $key = TicketMapping::projectKey((string) $name);
-        $rows[] = [
-            'name'       => (string) $name,
-            'key'        => $key,
-            'tickets'    => $organization['tickets'],
-            'assets'     => $organization['assets'],
-            'found'      => $organization['found'],
-            'can_create' => $canCreateEntity && !$organization['found'],
-            'dropdown'   => Entity::dropdown([
-                'name'    => 'project_entity[' . $key . ']',
-                'width'   => '100%',
-                'value'   => $organization['entity'],
-                'entity'  => $_SESSION['glpiactiveentities'],
-                'display' => false,
-                'rand'    => random_int(1, 999_999_999),
-            ]),
-        ];
-    }
     $defaultMap = ItopImporter::entityMap($organizations, [], [], $entitiesId)['map'];
     $data += [
         'step'                 => 'preview',
         'preview'              => $preview,
         'comments'             => ItopImporter::countComments($parsed['issues']),
-        'organizations'        => $rows,
+        'organizations'        => TicketImportPage::organizationRows($organizations, ItopImporter::canCreateEntity($entitiesId)),
         'entity_name'          => Dropdown::getDropdownName('glpi_entities', $entitiesId),
         'assets_count'         => count($pendingAssets['assets']),
         'assets'               => ItopAssets::canImportComputers()

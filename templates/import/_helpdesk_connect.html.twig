@@ -1,0 +1,130 @@
+{#
+ # -------------------------------------------------------------------------
+ # Configuration GLPI Auto plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/Configuration-glpi-auto
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #575, étape 1 : outil, adresse, identifiants, dates et entité. La lecture avance par tranches
+   (ajax/helpdesk_read.php) : les identifiants restent dans ce formulaire, le serveur ne les garde pas. #}
+<div class="btn-group mb-3" role="group" aria-label="{{ __('Outil d\'origine', 'configurationglpiauto') }}">
+   {% for item in tools %}<a href="{{ item.url }}" class="btn {{ item.active ? 'btn-primary' : 'btn-outline-secondary' }}"{{ item.active ? ' aria-current="true"' }}>{{ item.name }}</a>{% endfor %}
+</div>
+<p>{{ __('Lecture seule. Les identifiants servent uniquement à cette lecture : ils ne sont jamais enregistrés. Aucune notification n\'est envoyée. Les notes internes deviennent des suivis privés. Les pièces jointes ne sont pas reprises.', 'configurationglpiauto') }}</p>
+{% if tool == 'zendesk' %}
+   <p class="text-muted small"><i class="ti ti-key me-1"></i>{{ __('Il faut l\'accès d\'un administrateur Zendesk : un jeton d\'accès OAuth (portée « read »), sans adresse e-mail, ou un jeton d\'API avec l\'adresse e-mail du compte.', 'configurationglpiauto') }} <a href="https://developer.zendesk.com/api-reference/introduction/security-and-auth/" target="_blank" rel="noopener noreferrer" class="text-decoration-underline">{{ __('Documentation de Zendesk', 'configurationglpiauto') }}</a></p>
+{% elseif tool == 'freshdesk' %}
+   <p class="text-muted small"><i class="ti ti-key me-1"></i>{{ __('La clé d\'API se trouve dans Freshdesk, page « Profile settings » du compte. Le compte doit voir tous les tickets, les agents et les sociétés.', 'configurationglpiauto') }} <a href="https://developers.freshdesk.com/api/#authentication" target="_blank" rel="noopener noreferrer" class="text-decoration-underline">{{ __('Documentation de Freshdesk', 'configurationglpiauto') }}</a></p>
+   <div class="alert alert-warning py-2"><i class="ti ti-archive me-1"></i>{{ __('Les tickets archivés par Freshdesk (clos et sans activité depuis 120 jours) ne figurent pas dans la liste donnée par son API : ils ne sont pas repris. Pour eux, exportez un fichier CSV et', 'configurationglpiauto') }} <a href="{{ csv_url }}" class="text-decoration-underline">{{ __('utilisez l\'import CSV', 'configurationglpiauto') }}</a>.</div>
+{% else %}
+   <ol class="text-muted small">
+      <li><a href="{{ webservice_url }}" class="text-decoration-underline">{{ __('Téléchargez le service web GLPI-Import.yml', 'configurationglpiauto') }}</a> {{ __('(deux opérations de lecture, aucune écriture).', 'configurationglpiauto') }}</li>
+      <li>{{ __('Dans Znuny ou OTRS 6 : Admin > Web Services > Add Web Service > Import web service, choisissez ce fichier sans le renommer.', 'configurationglpiauto') }}</li>
+      <li>{{ __('Utilisez un compte d\'agent qui a le droit « ro » sur les files à reprendre.', 'configurationglpiauto') }}</li>
+   </ol>
+{% endif %}
+<form method="post" action="{{ read_url }}" class="row g-3 align-items-end" autocomplete="off" id="cga-helpdesk-read"
+      data-next="{{ preview_url }}" data-resume="{{ reading ? '1' : '0' }}"
+      data-failed="{{ __('La lecture s\'est interrompue. Vérifiez votre connexion à GLPI, puis reprenez.', 'configurationglpiauto') }}">
+   <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+   <input type="hidden" name="source" value="{{ tool }}">
+   {% if reading %}
+      <div class="col-12"><div class="alert alert-warning mb-0"><i class="ti ti-player-pause me-1"></i>{{ __('Une lecture de %s n\'est pas terminée.', 'configurationglpiauto')|format(reading.address) }} {{ reading.message }} {{ __('Saisissez de nouveau les identifiants pour la reprendre là où elle s\'est arrêtée.', 'configurationglpiauto') }}</div></div>
+   {% else %}
+      <div class="col-md-6"><label class="form-label" for="base_url">{{ __('Adresse de %s', 'configurationglpiauto')|format(tool_name) }}</label><input type="url" id="base_url" name="base_url" class="form-control" placeholder="{{ {zendesk: 'https://example.zendesk.com', freshdesk: 'https://example.freshdesk.com', znuny: 'https://support.example.org/znuny'}[tool] }}" required></div>
+      <div class="col-md-6">{% if tool == 'znuny' %}<div class="form-check"><input class="form-check-input" type="checkbox" id="allow_http" name="allow_http" value="1"><label class="form-check-label" for="allow_http">{{ __('Autoriser HTTP (mot de passe transmis en clair : réseau interne seulement)', 'configurationglpiauto') }}</label></div>{% endif %}</div>
+   {% endif %}
+   {% if tool == 'zendesk' %}
+      <div class="col-md-6"><label class="form-label" for="user">{{ __('Adresse e-mail (seulement avec un jeton d\'API)', 'configurationglpiauto') }}</label><input type="email" id="user" name="user" class="form-control" autocomplete="off"></div>
+   {% elseif tool == 'znuny' %}
+      <div class="col-md-6"><label class="form-label" for="user">{{ __('Identifiant de l\'agent', 'configurationglpiauto') }}</label><input type="text" id="user" name="user" class="form-control" autocomplete="off" required></div>
+      <div class="col-md-6"><label class="form-label" for="password">{{ __('Mot de passe', 'configurationglpiauto') }}</label><input type="password" id="password" name="password" class="form-control" autocomplete="new-password" required></div>
+   {% endif %}
+   {% if tool != 'znuny' %}
+      <div class="col-md-6"><label class="form-label" for="token">{{ tool == 'zendesk' ? __('Jeton Zendesk', 'configurationglpiauto') : __('Clé d\'API Freshdesk', 'configurationglpiauto') }}</label><input type="password" id="token" name="token" class="form-control" autocomplete="new-password" required></div>
+   {% endif %}
+   {% if not reading %}
+      {{ include('@configurationglpiauto/import/_dates.html.twig') }}
+      <div class="col-md-6"><div class="form-label">{{ __('Entité par défaut', 'configurationglpiauto') }}</div>{{ entity_dropdown|raw }}</div>
+   {% endif %}
+   <div class="col-12"><button type="submit" class="btn btn-primary"><i class="ti ti-eye me-1"></i>{{ reading ? __('Reprendre la lecture', 'configurationglpiauto') : __('Aperçu (rien n\'est écrit)', 'configurationglpiauto') }}</button></div>
+</form>
+<div id="cga-helpdesk-progress" class="mt-3" hidden>
+   <p class="mb-1">{{ __('Lecture en cours : gardez cette page ouverte. Un long historique peut demander plusieurs dizaines de minutes, à cause des limites de débit de l\'outil.', 'configurationglpiauto') }}</p>
+   <div class="progress mb-1" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="{{ __('Avancement de la lecture', 'configurationglpiauto') }}"><div class="progress-bar"></div></div>
+   <p class="small text-muted" role="status"></p>
+</div>
+<div id="cga-helpdesk-error" class="alert alert-danger mt-3" role="alert" hidden></div>
+<form method="post" action="{{ url }}" class="mt-2" id="cga-helpdesk-cancel"{{ reading ? '' : ' hidden' }}>
+   <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+   <button type="submit" name="cancel" value="1" class="btn btn-outline-secondary"><i class="ti ti-player-stop me-1"></i>{{ __('Abandonner cette lecture', 'configurationglpiauto') }}</button>
+</form>
+<script>
+(function () {
+  const form = document.getElementById('cga-helpdesk-read');
+  const progress = document.getElementById('cga-helpdesk-progress');
+  const bar = progress.querySelector('.progress');
+  const problem = document.getElementById('cga-helpdesk-error');
+  const button = form.querySelector('button[type="submit"]');
+  let started = form.dataset.resume === '1';
+
+  function stop(message) {
+    problem.textContent = message;
+    problem.hidden = false;
+    progress.hidden = true;
+    button.disabled = false;
+  }
+
+  function show(answer) {
+    const known = typeof answer.percent === 'number';
+    const fill = bar.querySelector('.progress-bar');
+    fill.style.width = known ? answer.percent + '%' : '100%';
+    fill.classList.toggle('progress-bar-striped', !known);
+    fill.classList.toggle('progress-bar-animated', !known);
+    if (known) { bar.setAttribute('aria-valuenow', String(answer.percent)); } else { bar.removeAttribute('aria-valuenow'); }
+    if (answer.message) { progress.querySelector('[role="status"]').textContent = answer.message; }
+  }
+
+  function read() {
+    const data = new FormData(form);
+    if (!started) { data.append('start', '1'); }
+    fetch(form.action, {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: {'X-Requested-With': 'XMLHttpRequest', 'X-Glpi-Csrf-Token': data.get('_glpi_csrf_token')},
+      body: data,
+    }).then(function (response) {
+      if (!response.ok) { throw new Error(String(response.status)); }
+      return response.json();
+    }).then(function (answer) {
+      started = started || !answer.refused;
+      document.getElementById('cga-helpdesk-cancel').hidden = !started;
+      if (answer.error) { stop(answer.error); return; }
+      show(answer);
+      if (answer.done) {
+        form.reset();
+        window.location.assign(form.dataset.next);
+        return;
+      }
+      window.setTimeout(read, Math.max(200, answer.wait * 1000));
+    }).catch(function () { stop(form.dataset.failed); });
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    problem.hidden = true;
+    progress.hidden = false;
+    button.disabled = true;
+    show({percent: null});
+    read();
+  });
+})();
+</script>

@@ -9,6 +9,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Import direct depuis Zendesk, Freshdesk et Znuny** (#575). Tickets, conversations, notes internes et
+  dates sont lus par l'API de l'outil, en lecture seule, avec un accès jamais enregistré. La lecture avance
+  par étapes, respecte les limites de débit et reprend après une coupure. L'aperçu à blanc propose les
+  entités et les correspondances ; les notes internes deviennent des suivis privés. Un service web en
+  lecture seule est fourni pour Znuny et OTRS 6. Un réimport ne crée pas de doublon et aucune notification
+  n'est envoyée. Les pièces jointes ne sont pas reprises.
+
+### Fixed
+
+- **Import de tickets, auteur nommé « Support »** (#575). Un message signé de ce nom n'est plus attribué au
+  compte interne de GLPI, qui porte le même nom : le nom d'origine reste affiché.
+
 ## [1.57.0] - 2026-12-31
 
 - Publiée dans le catalogue de la marketplace GLPI (`configurationglpiauto.xml`).

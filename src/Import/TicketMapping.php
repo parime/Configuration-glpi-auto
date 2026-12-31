@@ -48,7 +48,7 @@ class TicketMapping
         [['a faire', 'to do', 'todo', 'open', 'ouvert', 'backlog', 'nouveau', 'new', 'selected'], self::STATUS_NEW],
     ];
 
-    private const INCIDENT_KEYWORDS = ['incident', 'bug', 'panne', 'anomalie', 'defaut', 'erreur', 'probleme', 'error'];
+    private const INCIDENT_KEYWORDS = ['incident', 'bug', 'panne', 'anomalie', 'defaut', 'erreur', 'problem', 'error'];
 
     /** Étiquettes « Sécurité » reconnues (après CsvReader::slug()). */
     private const SECURITY_LABELS = [
@@ -59,8 +59,8 @@ class TicketMapping
     /** Mots-clés de priorité Jira => priorité GLPI (1 très basse à 5 très haute). */
     private const PRIORITY_KEYWORDS = [
         [['highest', 'critique', 'critical', 'bloquant', 'blocker', 'urgent', 'tres haute',
-            'emergency', 'urgence'], 5],
-        [['lowest', 'tres basse', 'trivial'], 1],
+            'emergency', 'urgence', 'very high'], 5],
+        [['lowest', 'tres basse', 'trivial', 'very low'], 1],
         [['high', 'haute', 'elevee', 'major', 'majeure'], 4],
         [['low', 'basse', 'faible', 'minor', 'mineure'], 2],
         [['medium', 'moyenne', 'normal', 'normale'], 3],

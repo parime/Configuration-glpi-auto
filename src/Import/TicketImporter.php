@@ -901,7 +901,8 @@ abstract class TicketImporter
             foreach ($DB->request([
                 'SELECT' => ['id', 'name', 'firstname', 'realname'],
                 'FROM'   => User::getTable(),
-                'WHERE'  => ['is_active' => 1, 'is_deleted' => 0],
+                // Le compte interne de GLPI s'appelle « Support », comme l'expéditeur de bien des réponses.
+                'WHERE'  => ['is_active' => 1, 'is_deleted' => 0, 'NOT' => ['name' => 'glpi-system']],
             ]) as $row) {
                 $candidates = [
                     CsvReader::slug((string) $row['name']),

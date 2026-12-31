@@ -1,0 +1,19 @@
+{#
+ # -------------------------------------------------------------------------
+ # Configuration GLPI Auto plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/Configuration-glpi-auto
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Aperçu à blanc : tickets lus, remarques de la lecture et historique. Commun aux imports par API (issues #617, #575). #}
+<div class="alert alert-info">{{ __('%1$d ticket(s) lus, dont %2$d déjà importé(s) (mis à jour plutôt que recréés). Entité : %3$s.', 'configurationglpiauto')|format(preview.total, preview.already_imported, entity_name) }}</div>
+{% for error in parse_errors %}<div class="alert alert-warning py-2"><i class="ti ti-alert-triangle me-1"></i>{{ error }}</div>{% endfor %}
+<p><i class="ti ti-messages me-1"></i>{{ __('Historique : %1$d suivi(s) public(s) et %2$d suivi(s) privé(s).', 'configurationglpiauto')|format(comments.public, comments.private) }}</p>
