@@ -49,9 +49,9 @@
             <div class="col-lg-6">
                <label class="form-label fs-4" for="cga-workday-hours">{{ __('Échéance signalée comme proche (heures avant)', 'configurationglpiauto') }}</label>
                <input type="number" min="1" max="{{ workday.max }}" class="form-control" name="workday_alert_hours" id="cga-workday-hours" value="{{ day.alert_hours }}" required {{ disabled }}>
-               <fieldset class="mt-4">
+               <fieldset class="mt-4" aria-describedby="cga-workday-profiles-help">
                   <legend class="form-label fs-4">{{ __('Profils concernés', 'configurationglpiauto') }}</legend>
-                  <div class="form-text mt-0 mb-2">{{ __('Aucun profil coché : tous les profils de l\'interface standard.', 'configurationglpiauto') }}</div>
+                  <div class="form-text mt-0 mb-2" id="cga-workday-profiles-help">{{ __('Aucun profil coché : tous les profils de l\'interface standard.', 'configurationglpiauto') }}</div>
                   <div class="row">
                      {% for id, name in workday.profiles %}
                         <div class="col-sm-6">

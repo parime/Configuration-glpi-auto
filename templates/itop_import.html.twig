@@ -39,7 +39,7 @@
          <div class="col-md-4"><label class="form-label" for="itop_token">{{ __('Ou jeton iTop', 'configurationglpiauto') }}</label><input type="password" id="itop_token" name="itop_token" class="form-control" autocomplete="new-password" aria-describedby="itop_token_help"></div>
          <div class="col-12"><p id="itop_token_help" class="text-muted small mb-0"><i class="ti ti-key me-1"></i>{{ __('Un jeton d\'application ou personnel d\'iTop remplace l\'identifiant et le mot de passe.', 'configurationglpiauto') }}</p></div>
          {{ include('@configurationglpiauto/import/_dates.html.twig') }}
-         <div class="col-md-5"><div class="form-label">{{ __('Entité par défaut', 'configurationglpiauto') }}</div>{{ entity_dropdown|raw }}</div>
+         <div class="col-md-5" role="group" aria-labelledby="cga-itop-entity-label"><div class="form-label" id="cga-itop-entity-label">{{ __('Entité par défaut', 'configurationglpiauto') }}</div>{{ entity_dropdown|raw }}</div>
          <div class="col-md-4"><div class="form-check"><input class="form-check-input" type="checkbox" id="with_assets" name="with_assets" value="1"><label class="form-check-label" for="with_assets">{{ __('Lire aussi les serveurs, les PC et les logiciels', 'configurationglpiauto') }}</label></div></div>
          <div class="col-md-3"><button type="submit" name="fetch_api" value="1" class="btn btn-primary"><i class="ti ti-eye me-1"></i>{{ __('Aperçu (rien n\'est écrit)', 'configurationglpiauto') }}</button></div>
       </form>

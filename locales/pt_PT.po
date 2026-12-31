@@ -16788,3 +16788,9 @@ msgstr ""
 #: src/Team/TeamSettings.php
 msgid "Réglages des défis et des badges enregistrés."
 msgstr "Configurações de desafios e insígnias salvas."
+
+msgid "Heure de début"
+msgstr "Hora de início"
+
+msgid "Heure de fin"
+msgstr "Hora de fim"

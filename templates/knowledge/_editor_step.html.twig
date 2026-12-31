@@ -18,7 +18,7 @@
 {% macro step(item, guide_id, url, action, kinds, edited_id, token) %}
    {% import _self as editor %}
    <li class="cga-steps-item">
-      <div class="cga-step{{ edited_id == item.id ? ' cga-step-active' : '' }}">
+      <div class="cga-step{{ edited_id == item.id ? ' cga-step-active' : '' }}"{% if edited_id == item.id %} aria-current="true"{% endif %}>
          {% if item.parent %}
             <div class="mb-1"><span class="badge bg-blue-subtle text-blue-emphasis text-wrap text-start">{{ __('Réponse', 'configurationglpiauto') }}</span> <strong>{{ item.answer }}</strong></div>
          {% endif %}

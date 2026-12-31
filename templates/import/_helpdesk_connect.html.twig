@@ -53,7 +53,7 @@
    {% endif %}
    {% if not reading %}
       {{ include('@configurationglpiauto/import/_dates.html.twig') }}
-      <div class="col-md-6"><div class="form-label">{{ __('Entité par défaut', 'configurationglpiauto') }}</div>{{ entity_dropdown|raw }}</div>
+      <div class="col-md-6" role="group" aria-labelledby="cga-helpdesk-entity-label"><div class="form-label" id="cga-helpdesk-entity-label">{{ __('Entité par défaut', 'configurationglpiauto') }}</div>{{ entity_dropdown|raw }}</div>
    {% endif %}
    <div class="col-12"><button type="submit" class="btn btn-primary"><i class="ti ti-eye me-1"></i>{{ reading ? __('Reprendre la lecture', 'configurationglpiauto') : __('Aperçu (rien n\'est écrit)', 'configurationglpiauto') }}</button></div>
 </form>

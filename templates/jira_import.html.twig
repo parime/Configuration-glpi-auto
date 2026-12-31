@@ -33,7 +33,7 @@
       <form method="post" enctype="multipart/form-data" action="{{ url }}" class="row g-3 align-items-end">
          <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
          <div class="col-md-5"><label class="form-label" for="jira_csv">{{ __('Export CSV de Jira', 'configurationglpiauto') }}</label><input type="file" id="jira_csv" name="jira_csv" accept=".csv,text/csv" class="form-control" required></div>
-         <div class="col-md-4"><div class="form-label">{{ __('Entité des tickets', 'configurationglpiauto') }}</div>{{ entity_dropdown|raw }}</div>
+         <div class="col-md-4" role="group" aria-labelledby="cga-jira-entity-label"><div class="form-label" id="cga-jira-entity-label">{{ __('Entité des tickets', 'configurationglpiauto') }}</div>{{ entity_dropdown|raw }}</div>
          <div class="col-md-3"><button type="submit" name="upload" value="1" class="btn btn-primary"><i class="ti ti-eye me-1"></i>{{ __('Aperçu (rien n\'est écrit)', 'configurationglpiauto') }}</button></div>
       </form>
 
@@ -55,7 +55,7 @@
          <div class="col-md-4"><label class="form-label" for="jira_updated_since">{{ __('Mis à jour depuis (facultatif)', 'configurationglpiauto') }}</label><input type="date" id="jira_updated_since" name="jira_updated_since" class="form-control" aria-describedby="jira_query_help"></div>
          <div class="col-md-5"><label class="form-label" for="jira_filter">{{ __('Filtre JQL supplémentaire (facultatif)', 'configurationglpiauto') }}</label><input type="text" id="jira_filter" name="jira_filter" class="form-control" placeholder="status != Done" aria-describedby="jira_query_help"></div>
          <div class="col-12"><p id="jira_query_help" class="text-muted small mb-0"><i class="ti ti-filter me-1"></i>{{ __('Jira exige une recherche restreinte : seuls les tickets du ou des projets indiqués (clés séparées par des virgules) sont lus, mis à jour depuis la date choisie, du plus ancien au plus récent. Le filtre s\'ajoute à ces conditions.', 'configurationglpiauto') }}</p></div>
-         <div class="col-md-5"><div class="form-label">{{ __('Entité des tickets', 'configurationglpiauto') }}</div>{{ api_entity_dropdown|raw }}</div>
+         <div class="col-md-5" role="group" aria-labelledby="cga-jira-api-entity-label"><div class="form-label" id="cga-jira-api-entity-label">{{ __('Entité des tickets', 'configurationglpiauto') }}</div>{{ api_entity_dropdown|raw }}</div>
          <div class="col-md-4"><div class="form-check"><input class="form-check-input" type="checkbox" id="allow_http" name="allow_http" value="1"><label class="form-check-label" for="allow_http">{{ __('Autoriser HTTP (jeton transmis en clair : réseau interne seulement)', 'configurationglpiauto') }}</label></div></div>
          <div class="col-md-3"><button type="submit" name="fetch_api" value="1" class="btn btn-primary"><i class="ti ti-eye me-1"></i>{{ __('Aperçu (rien n\'est écrit)', 'configurationglpiauto') }}</button></div>
       </form>

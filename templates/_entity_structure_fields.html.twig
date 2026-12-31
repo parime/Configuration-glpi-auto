@@ -149,6 +149,7 @@
     input.placeholder = depth === 0
       ? (isMsp() ? texts.msp.rootPlaceholder : texts.same.rootPlaceholder)
       : "{{ __('Nom de la sous-entité', 'configurationglpiauto')|e('js') }}";
+    input.setAttribute('aria-label', input.placeholder);
     input.addEventListener('input', function () {
       node.name = input.value;
       syncAndRenderPreview();
@@ -160,6 +161,7 @@
       addBtn.type = 'button';
       addBtn.className = 'btn btn-outline-secondary btn-sm';
       addBtn.title = "{{ __('Ajouter une sous-entité', 'configurationglpiauto')|e('js') }}";
+      addBtn.setAttribute('aria-label', addBtn.title);
       addBtn.innerHTML = '<i class="ti ti-plus"></i>';
       addBtn.addEventListener('click', function () {
         node.children.push({ name: '', children: [] });
@@ -172,6 +174,7 @@
     removeBtn.type = 'button';
     removeBtn.className = 'btn btn-outline-danger btn-sm';
     removeBtn.title = "{{ __('Retirer', 'configurationglpiauto')|e('js') }}";
+    removeBtn.setAttribute('aria-label', removeBtn.title);
     removeBtn.innerHTML = '<i class="ti ti-x"></i>';
     removeBtn.addEventListener('click', function () {
       var idx = parentArray.indexOf(node);

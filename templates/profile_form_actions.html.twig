@@ -14,7 +14,7 @@
  #}
 
 {# Actions d'un profil de configuration : Blueprint enregistré, appliqué ou exporté (issue #355 : passé de PHP à Twig) #}
-<div class="mb-3 d-flex gap-2">
+<div class="mb-3 d-flex flex-wrap gap-2">
    <form method="post" action="{{ action }}" class="d-inline">
       <input type="hidden" name="id" value="{{ profile_id }}">
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">

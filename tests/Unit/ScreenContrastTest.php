@@ -34,7 +34,7 @@ final class ScreenContrastTest extends TestCase
     private const SHEET = self::ROOT . '/public/css/plugin-screens.css';
 
     /** Classes dont la couleur est à vérifier sur fond clair et sur fond sombre. */
-    private const WATCHED = '(?:text-(?:muted|secondary|primary|success|warning|danger|info|azure)'
+    private const WATCHED = '(?:text-(?:muted|secondary|body-secondary|primary|success|warning|danger|info|azure)'
         . '|form-hint|btn-outline-(?!secondary)[a-z]+|btn-outline-secondary|list-group-item-(?!action)[a-z]+'
         . '|table-(?:primary|secondary|success|warning|danger|info|active)|bg-[a-z]+-lt)';
 

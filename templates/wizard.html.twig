@@ -70,9 +70,9 @@
     {% endif %}
 
     <div class="progress mb-2" style="height: 6px;">
-      <div class="progress-bar" id="cga-wizard-progress" role="progressbar" aria-label="{{ __('Progression de l\'assistant', 'configurationglpiauto') }}" style="width: 25%;"></div>
+      <div class="progress-bar" id="cga-wizard-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="5" aria-label="{{ __('Progression de l\'assistant', 'configurationglpiauto') }}" style="width: 25%;"></div>
     </div>
-    <p class="text-muted small mb-4" id="cga-wizard-stepindicator"></p>
+    <p class="text-muted small mb-4" id="cga-wizard-stepindicator" role="status"></p>
 
     <form method="post" enctype="multipart/form-data" action="{{ config('root_doc') }}/plugins/configurationglpiauto/front/wizard.php" id="cga-wizard-form">
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
@@ -123,7 +123,7 @@
 
         {# Issue #583 : les référentiels déjà listés dans un tableur s'importent avec aperçu. #}
         <p class="small"><i class="ti ti-table-import me-1"></i>{{ __('Vos entités, lieux, groupes ou catégories sont déjà dans un tableur ? Importez-les avec un aperçu avant création :', 'configurationglpiauto') }}
-          <a href="{{ config('root_doc') }}/plugins/configurationglpiauto/front/referentials.php" target="_blank" rel="noopener">{{ __('Importer des référentiels', 'configurationglpiauto') }}</a></p>
+          <a href="{{ config('root_doc') }}/plugins/configurationglpiauto/front/referentials.php" target="_blank" rel="noopener" class="text-decoration-underline">{{ __('Importer des référentiels', 'configurationglpiauto') }}</a></p>
 
         {% include '@configurationglpiauto/_entity_structure_fields.html.twig' %}
       </div>
@@ -134,7 +134,7 @@
         <p class="text-muted">{{ __('Optionnel : associez une adresse (ou plus) à une entité de l\'arborescence : rue, ville, coordonnées GPS, alias, téléphone... Aucune adresse saisie, aucun lieu créé, comme sur une installation GLPI neuve.', 'configurationglpiauto') }}</p>
         {# Issue #343 : le plan d'adressage (réseaux IP et VLAN) se déclare par site, une fois les lieux créés. #}
         <p class="small"><i class="ti ti-network me-1"></i>{{ __('Une fois les lieux créés, déclarez leurs réseaux IP et VLAN, ou importez-les depuis un tableau :', 'configurationglpiauto') }}
-          <a href="{{ config('root_doc') }}/plugins/configurationglpiauto/front/addressplan.php" target="_blank" rel="noopener">{{ __('Plan d\'adressage (réseaux et VLAN)', 'configurationglpiauto') }}</a></p>
+          <a href="{{ config('root_doc') }}/plugins/configurationglpiauto/front/addressplan.php" target="_blank" rel="noopener" class="text-decoration-underline">{{ __('Plan d\'adressage (réseaux et VLAN)', 'configurationglpiauto') }}</a></p>
 
         <div class="form-check form-switch mb-2">
           <input type="hidden" name="locations_enabled" value="0">
@@ -219,8 +219,8 @@
 
           <div id="cga-calendar-fields" style="display: none;">
             <div class="mb-3" style="max-width: 320px;">
-              <label class="form-label">{{ __('Nom du calendrier', 'configurationglpiauto') }}</label>
-              <input type="text" name="calendar_name" class="form-control" value="{{ config.calendar_name|default('Horaires standard') }}">
+              <label class="form-label" for="cga-calendar-name">{{ __('Nom du calendrier', 'configurationglpiauto') }}</label>
+              <input type="text" name="calendar_name" id="cga-calendar-name" class="form-control" value="{{ config.calendar_name|default('Horaires standard') }}">
             </div>
 
             <div class="mb-3">
@@ -245,12 +245,12 @@
             </div>
             <div class="row mb-2" id="cga-calendar-lunch-fields" style="max-width: 320px; display: none;">
               <div class="col mb-2">
-                <label class="form-label">{{ __('Début pause', 'configurationglpiauto') }}</label>
-                <input type="time" name="calendar_lunch_begin" class="form-control" value="{{ config.calendar_lunch_begin|default('12:00') }}">
+                <label class="form-label" for="cga-calendar-lunch-begin">{{ __('Début pause', 'configurationglpiauto') }}</label>
+                <input type="time" name="calendar_lunch_begin" id="cga-calendar-lunch-begin" class="form-control" value="{{ config.calendar_lunch_begin|default('12:00') }}">
               </div>
               <div class="col mb-2">
-                <label class="form-label">{{ __('Fin pause', 'configurationglpiauto') }}</label>
-                <input type="time" name="calendar_lunch_end" class="form-control" value="{{ config.calendar_lunch_end|default('13:00') }}">
+                <label class="form-label" for="cga-calendar-lunch-end">{{ __('Fin pause', 'configurationglpiauto') }}</label>
+                <input type="time" name="calendar_lunch_end" id="cga-calendar-lunch-end" class="form-control" value="{{ config.calendar_lunch_end|default('13:00') }}">
               </div>
             </div>
             <p class="text-muted small">{{ __('Si activée, tout jour dont les horaires couvrent la pause est scindé en deux plages (matin + après-midi) au lieu d\'une plage continue.', 'configurationglpiauto') }}</p>
@@ -304,8 +304,8 @@
                 {% for level in priority_levels %}
                   <tr>
                     <td>{{ priority_labels[level] }}</td>
-                    <td><input type="number" min="1" class="form-control form-control-sm" name="sla_tiers[{{ level }}][tto_hours]" value="{{ sla_tiers[level]['tto_hours'] }}"></td>
-                    <td><input type="number" min="1" class="form-control form-control-sm" name="sla_tiers[{{ level }}][ttr_hours]" value="{{ sla_tiers[level]['ttr_hours'] }}"></td>
+                    <td><input type="number" min="1" class="form-control form-control-sm" name="sla_tiers[{{ level }}][tto_hours]" aria-label="{{ priority_labels[level] }} : {{ __('Prise en charge (h)', 'configurationglpiauto') }}" value="{{ sla_tiers[level]['tto_hours'] }}"></td>
+                    <td><input type="number" min="1" class="form-control form-control-sm" name="sla_tiers[{{ level }}][ttr_hours]" aria-label="{{ priority_labels[level] }} : {{ __('Résolution (h)', 'configurationglpiauto') }}" value="{{ sla_tiers[level]['ttr_hours'] }}"></td>
                   </tr>
                 {% endfor %}
               </tbody>
@@ -375,8 +375,8 @@
                 {% for level in priority_levels %}
                   <tr>
                     <td>{{ priority_labels[level] }}</td>
-                    <td><input type="number" min="1" class="form-control form-control-sm" name="ola_tiers[{{ level }}][tto_hours]" value="{{ ola_tiers[level]['tto_hours'] }}"></td>
-                    <td><input type="number" min="1" class="form-control form-control-sm" name="ola_tiers[{{ level }}][ttr_hours]" value="{{ ola_tiers[level]['ttr_hours'] }}"></td>
+                    <td><input type="number" min="1" class="form-control form-control-sm" name="ola_tiers[{{ level }}][tto_hours]" aria-label="{{ priority_labels[level] }} : {{ __('Prise en charge (h)', 'configurationglpiauto') }}" value="{{ ola_tiers[level]['tto_hours'] }}"></td>
+                    <td><input type="number" min="1" class="form-control form-control-sm" name="ola_tiers[{{ level }}][ttr_hours]" aria-label="{{ priority_labels[level] }} : {{ __('Résolution (h)', 'configurationglpiauto') }}" value="{{ ola_tiers[level]['ttr_hours'] }}"></td>
                   </tr>
                 {% endfor %}
               </tbody>
@@ -1030,20 +1030,20 @@
               <input
                 type="text"
                 name="ldap_rights_group_template"
-                id="cga-ldap-rights-template"
+                id="cga-ldap-rights-template" aria-describedby="cga-ldap-rights-template-help"
                 class="form-control"
                 value="{{ config.ldap_rights_group_template|default('GLPI_{ENTITY}') }}"
               >
-              <div class="form-text">{{ __('{ENTITY} est remplacé par le nom du site (espaces convertis en _).', 'configurationglpiauto') }}</div>
+              <div class="form-text" id="cga-ldap-rights-template-help">{{ __('{ENTITY} est remplacé par le nom du site (espaces convertis en _).', 'configurationglpiauto') }}</div>
             </div>
             <div class="col-md-6">
               <label class="form-label" for="cga-ldap-rights-profile">{{ __('Profil attribué', 'configurationglpiauto') }}</label>
-              <select name="ldap_rights_profile" id="cga-ldap-rights-profile" class="form-select">
+              <select name="ldap_rights_profile" id="cga-ldap-rights-profile" class="form-select" aria-describedby="cga-ldap-rights-profile-help">
                 {% for profile_name in native_profile_names %}
                   <option value="{{ profile_name }}" {{ config.ldap_rights_profile|default('Admin') == profile_name ? 'selected' : '' }}>{{ profile_name }}</option>
                 {% endfor %}
               </select>
-              <div class="form-text">{{ __('« Admin » (par défaut) couvre la gestion quotidienne sans le risque d\'auto-élévation de « Super-Admin » : contrairement à Super-Admin, Admin ne peut ni éditer les profils GLPI (donc pas s\'en attribuer plus), ni modifier les règles LDAP/import qui gèrent justement cette synchronisation.', 'configurationglpiauto') }}</div>
+              <div class="form-text" id="cga-ldap-rights-profile-help">{{ __('« Admin » (par défaut) couvre la gestion quotidienne sans le risque d\'auto-élévation de « Super-Admin » : contrairement à Super-Admin, Admin ne peut ni éditer les profils GLPI (donc pas s\'en attribuer plus), ni modifier les règles LDAP/import qui gèrent justement cette synchronisation.', 'configurationglpiauto') }}</div>
             </div>
           </div>
 
@@ -1725,7 +1725,7 @@
 
         <div id="cga-branding-fields" style="display: none;" class="d-flex align-items-start gap-3 flex-wrap">
           <div class="mb-3">
-            <label class="form-label">{{ __('Couleur principale', 'configurationglpiauto') }}</label>
+            <label class="form-label" for="cga-branding-color">{{ __('Couleur principale', 'configurationglpiauto') }}</label>
             <input type="color" name="branding_primary_color" id="cga-branding-color" class="form-control form-control-color" value="{{ config.branding_primary_color|default('#206bc4') }}">
           </div>
 
@@ -1749,11 +1749,11 @@
             name="custom_palette_enabled"
             value="1"
             class="form-check-input"
-            id="cga-custom-palette-enabled"
+            id="cga-custom-palette-enabled" aria-describedby="cga-custom-palette-help"
             {{ config.custom_palette_enabled|default(0) ? 'checked' : '' }}
           >
           <label class="form-check-label" for="cga-custom-palette-enabled">{{ __('Créer une palette GLPI personnalisée avec cette couleur (sélectionnable par tous, appliquée par défaut)', 'configurationglpiauto') }}</label>
-          <div class="form-text">{{ __('Différent de la case ci-dessus : celle-ci force la couleur sur toutes les entités créées ; celle-ci ajoute une palette GLPI native (Configuration > Générale > Apparence) que chaque utilisateur peut choisir dans ses propres préférences, définie ici comme choix par défaut.', 'configurationglpiauto') }}</div>
+          <div class="form-text" id="cga-custom-palette-help">{{ __('Différent de la case ci-dessus : celle-ci force la couleur sur toutes les entités créées ; celle-ci ajoute une palette GLPI native (Configuration > Générale > Apparence) que chaque utilisateur peut choisir dans ses propres préférences, définie ici comme choix par défaut.', 'configurationglpiauto') }}</div>
         </div>
 
         <div class="mb-2 mt-2" id="cga-native-palette-wrap">
@@ -1831,7 +1831,7 @@
 
         <div id="cga-smtp-fields" style="display: none;">
           <div class="mb-3">
-            <label class="form-label">{{ __('Mode d\'envoi', 'configurationglpiauto') }}</label>
+            <label class="form-label" for="cga-smtp-mode">{{ __('Mode d\'envoi', 'configurationglpiauto') }}</label>
             <select name="smtp_mode" id="cga-smtp-mode" class="form-select" style="max-width: 320px;">
               <option value="0" {{ smtp_defaults.mode|default(0) == 0 ? 'selected' : '' }}>{{ __('Fonction mail() native de PHP', 'configurationglpiauto') }}</option>
               <option value="1" {{ smtp_defaults.mode|default(0) == 1 ? 'selected' : '' }}>{{ __('Serveur SMTP', 'configurationglpiauto') }}</option>
@@ -1841,25 +1841,25 @@
           <div id="cga-smtp-server-fields" style="display: none;">
             <div class="d-flex gap-3 flex-wrap mb-3">
               <div>
-                <label class="form-label">{{ __('Serveur SMTP', 'configurationglpiauto') }}</label>
-                <input type="text" name="smtp_host" class="form-control" value="{{ smtp_defaults.host|default('') }}" placeholder="smtp.example.com">
+                <label class="form-label" for="cga-smtp-host">{{ __('Serveur SMTP', 'configurationglpiauto') }}</label>
+                <input type="text" name="smtp_host" id="cga-smtp-host" class="form-control" value="{{ smtp_defaults.host|default('') }}" placeholder="smtp.example.com">
               </div>
               <div>
-                <label class="form-label">{{ __('Port', 'configurationglpiauto') }}</label>
-                <input type="number" name="smtp_port" class="form-control" style="max-width: 120px;" value="{{ smtp_defaults.port|default(25) }}" min="1" max="65535">
+                <label class="form-label" for="cga-smtp-port">{{ __('Port', 'configurationglpiauto') }}</label>
+                <input type="number" name="smtp_port" id="cga-smtp-port" class="form-control" style="max-width: 120px;" value="{{ smtp_defaults.port|default(25) }}" min="1" max="65535">
               </div>
             </div>
             <div class="mb-3">
-              <label class="form-label">{{ __('Adresse d\'expédition', 'configurationglpiauto') }}</label>
-              <input type="email" name="smtp_sender" class="form-control" style="max-width: 320px;" value="{{ smtp_defaults.sender|default('') }}">
+              <label class="form-label" for="cga-smtp-sender">{{ __('Adresse d\'expédition', 'configurationglpiauto') }}</label>
+              <input type="email" name="smtp_sender" id="cga-smtp-sender" class="form-control" style="max-width: 320px;" value="{{ smtp_defaults.sender|default('') }}">
             </div>
             <div class="mb-3">
-              <label class="form-label">{{ __('Nom d\'utilisateur', 'configurationglpiauto') }}</label>
-              <input type="text" name="smtp_username" class="form-control" style="max-width: 320px;" value="{{ smtp_defaults.username|default('') }}" autocomplete="off">
+              <label class="form-label" for="cga-smtp-username">{{ __('Nom d\'utilisateur', 'configurationglpiauto') }}</label>
+              <input type="text" name="smtp_username" id="cga-smtp-username" class="form-control" style="max-width: 320px;" value="{{ smtp_defaults.username|default('') }}" autocomplete="off">
             </div>
             <div class="mb-3">
-              <label class="form-label">{{ __('Mot de passe', 'configurationglpiauto') }}</label>
-              <input type="password" name="smtp_passwd" class="form-control" style="max-width: 320px;" autocomplete="new-password" placeholder="{{ smtp_defaults.has_existing_password|default(false) ? __('Laisser vide pour conserver le mot de passe enregistré', 'configurationglpiauto') : '' }}">
+              <label class="form-label" for="cga-smtp-passwd">{{ __('Mot de passe', 'configurationglpiauto') }}</label>
+              <input type="password" name="smtp_passwd" id="cga-smtp-passwd" class="form-control" style="max-width: 320px;" autocomplete="new-password" placeholder="{{ smtp_defaults.has_existing_password|default(false) ? __('Laisser vide pour conserver le mot de passe enregistré', 'configurationglpiauto') : '' }}">
               {% if smtp_defaults.has_existing_password|default(false) %}
                 <div class="form-check mt-1">
                   <input type="checkbox" name="_blank_smtp_passwd" value="1" class="form-check-input" id="cga-smtp-blank-passwd">
@@ -1886,7 +1886,7 @@
           <i class="ti ti-info-circle"></i>
           <div>
             {{ __('Une fois cette étape terminée, testez l\'envoi d\'un e-mail réel depuis', 'configurationglpiauto') }}
-            <a href="{{ config('root_doc') }}/front/notificationmailingsetting.form.php" target="_blank" rel="noopener">{{ __('Configuration > Notifications', 'configurationglpiauto') }}</a>
+            <a href="{{ config('root_doc') }}/front/notificationmailingsetting.form.php" target="_blank" rel="noopener" class="text-decoration-underline">{{ __('Configuration > Notifications', 'configurationglpiauto') }}</a>
             {{ __('- GLPI y envoie un vrai message de test et affiche le résultat détaillé.', 'configurationglpiauto') }}
           </div>
         </div>
@@ -1946,9 +1946,9 @@
             <i class="ti ti-info-circle mt-1"></i>
             <div>
               {{ __('Les règles créées restent modifiables dans GLPI :', 'configurationglpiauto') }}
-              <a href="{{ config('root_doc') }}/front/rulemailcollector.php" target="_blank" rel="noopener">{{ __('Administration > Règles > Règles d\'affectation d\'un ticket ouvert via un collecteur de courriels', 'configurationglpiauto') }}</a>
+              <a href="{{ config('root_doc') }}/front/rulemailcollector.php" target="_blank" rel="noopener" class="text-decoration-underline">{{ __('Administration > Règles > Règles d\'affectation d\'un ticket ouvert via un collecteur de courriels', 'configurationglpiauto') }}</a>
               {{ __('(entité, refus) et', 'configurationglpiauto') }}
-              <a href="{{ config('root_doc') }}/front/ruleticket.php" target="_blank" rel="noopener">{{ __('Règles métier pour les tickets', 'configurationglpiauto') }}</a>
+              <a href="{{ config('root_doc') }}/front/ruleticket.php" target="_blank" rel="noopener" class="text-decoration-underline">{{ __('Règles métier pour les tickets', 'configurationglpiauto') }}</a>
               {{ __('(catégorie, groupe). La relève automatique passe par l\'action automatique « mailgate » de GLPI.', 'configurationglpiauto') }}
             </div>
           </div>
@@ -2076,7 +2076,7 @@
         <div class="mb-3" style="max-width: 560px;">
           <label class="form-label mb-1" for="cga-glpi-network-registration-key">{{ __('Clé d\'enregistrement GLPI Network', 'configurationglpiauto') }}</label>
           <input type="text" name="glpi_network_registration_key" id="cga-glpi-network-registration-key" class="form-control" value="{{ glpi_network_registration_key|default('') }}" autocomplete="off">
-          <p class="text-muted small mb-0">{{ __('S\'obtient gratuitement sur', 'configurationglpiauto') }} <a href="https://services.glpi-network.com/" target="_blank" rel="noopener">services.glpi-network.com</a>.</p>
+          <p class="text-muted small mb-0">{{ __('S\'obtient gratuitement sur', 'configurationglpiauto') }} <a href="https://services.glpi-network.com/" target="_blank" rel="noopener" class="text-decoration-underline">services.glpi-network.com</a>.</p>
         </div>
 
         <p class="text-muted small mb-2">{{ __('Une fois le marketplace débloqué, ces plugins sont installables en un clic depuis Configuration > Plugins > Marketplace : non installés automatiquement par cet assistant.', 'configurationglpiauto') }}</p>
@@ -2238,6 +2238,7 @@
     hoursWrap.style.display = checked ? '' : 'none';
     var beginInput = document.createElement('input');
     beginInput.type = 'time';
+    beginInput.setAttribute('aria-label', day.label + ' : ' + "{{ __('Heure de début', 'configurationglpiauto')|e('js') }}");
     beginInput.className = 'form-control form-control-sm';
     beginInput.style.width = '110px';
     beginInput.name = 'calendar_day_hours[' + day.value + '][begin]';
@@ -2247,6 +2248,7 @@
     sep.textContent = '-';
     var endInput = document.createElement('input');
     endInput.type = 'time';
+    endInput.setAttribute('aria-label', day.label + ' : ' + "{{ __('Heure de fin', 'configurationglpiauto')|e('js') }}");
     endInput.className = 'form-control form-control-sm';
     endInput.style.width = '110px';
     endInput.name = 'calendar_day_hours[' + day.value + '][end]';
@@ -2525,6 +2527,8 @@
       var input = document.createElement('input');
       input.type = 'color';
       input.name = 'entity_color_' + i;
+      input.id = 'cga-entity-color-' + i;
+      label.htmlFor = input.id;
       input.className = 'form-control form-control-color';
       input.value = brandingColorInput.value;
       wrapper.appendChild(label);
@@ -2546,6 +2550,8 @@
       var input = document.createElement('input');
       input.type = 'file';
       input.name = 'entity_logo_' + i;
+      input.id = 'cga-entity-logo-' + i;
+      label.htmlFor = input.id;
       input.accept = 'image/png,image/jpeg,image/webp,image/gif';
       input.className = 'form-control form-control-sm';
       // Aperçu instantané côté client (FileReader), indépendant de la conversion en data URI
@@ -2590,6 +2596,7 @@
     input.name = name;
     input.className = 'form-control form-control-sm' + (extraClass ? ' ' + extraClass : '');
     input.placeholder = placeholder;
+    input.setAttribute('aria-label', placeholder);
     return input;
   }
 
@@ -2653,6 +2660,7 @@
 
     var commentInput = document.createElement('textarea');
     commentInput.name = 'location_comment_' + path;
+    commentInput.setAttribute('aria-label', "{{ __('Commentaire', 'configurationglpiauto')|e('js') }}");
     commentInput.className = 'form-control form-control-sm mb-1';
     commentInput.rows = 2;
     commentInput.placeholder = "{{ __('Commentaire', 'configurationglpiauto')|e('js') }}";
@@ -2838,6 +2846,7 @@
       nameInput.className = 'form-control form-control-sm';
       nameInput.value = node.name;
       nameInput.placeholder = "{{ __('Nom du lieu enfant (ex. Bâtiment A)', 'configurationglpiauto')|e('js') }}";
+      nameInput.setAttribute('aria-label', nameInput.placeholder);
       nameInput.addEventListener('input', function () {
         node.name = nameInput.value;
         syncChildrenJson();
@@ -2848,6 +2857,7 @@
       addSubBtn.type = 'button';
       addSubBtn.className = 'btn btn-outline-secondary btn-sm';
       addSubBtn.title = "{{ __('Ajouter un lieu enfant', 'configurationglpiauto')|e('js') }}";
+      addSubBtn.setAttribute('aria-label', addSubBtn.title);
       addSubBtn.innerHTML = '<i class="ti ti-plus"></i>';
       addSubBtn.addEventListener('click', function () {
         node.children.push({ name: '', fields: {}, children: [] });
@@ -2859,6 +2869,7 @@
       removeBtn.type = 'button';
       removeBtn.className = 'btn btn-outline-danger btn-sm';
       removeBtn.title = "{{ __('Retirer', 'configurationglpiauto')|e('js') }}";
+      removeBtn.setAttribute('aria-label', removeBtn.title);
       removeBtn.innerHTML = '<i class="ti ti-x"></i>';
       removeBtn.addEventListener('click', function () {
         var idx = parentArray.indexOf(node);
@@ -2881,6 +2892,7 @@
         input.className = 'form-control form-control-sm';
         input.style.maxWidth = '160px';
         input.placeholder = fieldPlaceholders[field];
+        input.setAttribute('aria-label', fieldPlaceholders[field]);
         input.value = node.fields[field] || '';
         input.addEventListener('input', function () {
           if (input.value.trim() === '') {
@@ -3136,6 +3148,7 @@
     groupInput.className = 'form-control form-control-sm';
     groupInput.placeholder = "{{ __('Nom du groupe AD/LDAP', 'configurationglpiauto')|e('js') }}";
     groupInput.value = group || '';
+    groupInput.setAttribute('aria-label', groupInput.placeholder);
     groupCol.appendChild(groupInput);
 
     var profileCol = document.createElement('div');
@@ -3143,6 +3156,7 @@
     var profileSelect = document.createElement('select');
     profileSelect.name = 'ldap_function_rights[' + idx + '][profile]';
     profileSelect.className = 'form-select form-select-sm';
+    profileSelect.setAttribute('aria-label', "{{ __('Profil', 'configurationglpiauto')|e('js') }}");
     NATIVE_PROFILE_NAMES.forEach(function (name) {
       var opt = document.createElement('option');
       opt.value = name;
@@ -3158,6 +3172,7 @@
     removeBtn.type = 'button';
     removeBtn.className = 'btn btn-sm btn-outline-danger';
     removeBtn.textContent = '×';
+    removeBtn.setAttribute('aria-label', "{{ __('Retirer', 'configurationglpiauto')|e('js') }}");
     removeBtn.addEventListener('click', function () { row.remove(); });
     removeCol.appendChild(removeBtn);
 
@@ -3357,6 +3372,8 @@
         inp.min = '1';
         inp.className = 'form-control form-control-sm';
         inp.id = idPrefix + '-' + level + '-' + key;
+        inp.setAttribute('aria-label', PRIORITY_LABELS[level] + ' : ' + (key === 'tto_hours'
+          ? "{{ __('Prise en charge (h)', 'configurationglpiauto')|e('js') }}" : "{{ __('Résolution (h)', 'configurationglpiauto')|e('js') }}"));
         inp.value = (tiers[level] && tiers[level][key]) || 1;
         inp.addEventListener('input', function (e) {
           tiers[level] = tiers[level] || {};
@@ -3459,6 +3476,7 @@
           hoursWrap.style.display = checked ? '' : 'none';
           var beginInput = document.createElement('input');
           beginInput.type = 'time';
+          beginInput.setAttribute('aria-label', day.label + ' : ' + "{{ __('Heure de début', 'configurationglpiauto')|e('js') }}");
           beginInput.className = 'form-control form-control-sm';
           beginInput.style.width = '110px';
           beginInput.value = begin;
@@ -3467,6 +3485,7 @@
           sep.textContent = '-';
           var endInput = document.createElement('input');
           endInput.type = 'time';
+          endInput.setAttribute('aria-label', day.label + ' : ' + "{{ __('Heure de fin', 'configurationglpiauto')|e('js') }}");
           endInput.className = 'form-control form-control-sm';
           endInput.style.width = '110px';
           endInput.value = end;
@@ -3527,8 +3546,10 @@
         var lbl = document.createElement('label');
         lbl.className = 'form-label';
         lbl.textContent = pair[0];
+        lbl.htmlFor = 'cga-cal-pc-' + i + '-' + pair[1];
         var inp = document.createElement('input');
         inp.type = 'time';
+        inp.id = lbl.htmlFor;
         inp.className = 'form-control';
         inp.value = settings[pair[1]];
         inp.addEventListener('input', function (e) {
@@ -4310,6 +4331,7 @@
       stepEl.style.display = (parseInt(stepEl.dataset.step, 10) === currentStep) ? '' : 'none';
     });
     progressBar.style.width = Math.round((currentStep / STEP_COUNT) * 100) + '%';
+    progressBar.setAttribute('aria-valuenow', Math.round((currentStep / STEP_COUNT) * 100));
     stepIndicator.textContent = "{{ __('Étape', 'configurationglpiauto')|e('js') }} " + currentStep + "/" + STEP_COUNT + " - " + stepLabels[currentStep - 1];
     prevBtn.style.display = currentStep === 1 ? 'none' : '';
     nextBtn.style.display = currentStep === STEP_COUNT ? 'none' : '';
@@ -4335,8 +4357,35 @@
     }
   }
 
-  prevBtn.addEventListener('click', function () { showStep(currentStep - 1); });
-  nextBtn.addEventListener('click', function () { showStep(currentStep + 1); });
+  // Aux deux bouts, le bouton actionné disparaît : le focus passe au titre de l'étape au lieu de se
+  // perdre (WCAG 2.4.3).
+  function goToStep(n, button) {
+    showStep(n);
+    if (button.style.display === 'none') {
+      var heading = document.querySelector('.cga-wizard-step[data-step="' + currentStep + '"] h3');
+      if (heading) {
+        heading.setAttribute('tabindex', '-1');
+        heading.focus();
+      }
+    }
+  }
+  prevBtn.addEventListener('click', function () { goToStep(currentStep - 1, prevBtn); });
+  nextBtn.addEventListener('click', function () { goToStep(currentStep + 1, nextBtn); });
+
+  // Un champ refusé par le navigateur dans une étape masquée bloquait « Terminer » sans rien dire :
+  // son étape est affichée et le champ est marqué en erreur (WCAG 3.3.1). Seul le premier compte.
+  var shownInvalid = false;
+  wizardForm.addEventListener('invalid', function (event) {
+    var field = event.target;
+    var step = field.closest('.cga-wizard-step');
+    field.setAttribute('aria-invalid', 'true');
+    if (step && !shownInvalid) {
+      shownInvalid = true;
+      showStep(parseInt(step.dataset.step, 10));
+      window.setTimeout(function () { shownInvalid = false; field.focus(); }, 0);
+    }
+  }, true);
+  wizardForm.addEventListener('input', function (event) { event.target.removeAttribute('aria-invalid'); });
 
   // Profile pre-fill: picking a profile in step 1 suggests a starting point for steps 2-5
   // (entity mode, calendar, SLA): never entity_tree itself (no realistic way to guess real

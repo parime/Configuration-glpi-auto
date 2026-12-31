@@ -331,6 +331,7 @@ sauvegarde : retirez à la main celles qui ne servent plus.
 
 Règles communes à tous les plugins de parime, à lire avant de contribuer : [charte commune des plugins](https://github.com/parime/glpi-plugin-template/blob/main/CHARTE.md).
 
+- [Accessibilité](docs/ACCESSIBILITY.md) : constats de l'audit manuel et limites connues.
 - [Parcours par rôle](docs/ROLES.md) : administrateur GLPI, responsable du parc, responsable du
   helpdesk, auditeur de configuration.
 - [Tutoriel](docs/TUTORIAL.md) : parcours pas a pas des 20 etapes de l'assistant, avec capture

@@ -29,9 +29,9 @@
                <label class="form-check-label" for="cga-knowledge-map-on"><strong><i class="ti ti-sitemap me-1" aria-hidden="true"></i>{{ __('Afficher la carte', 'configurationglpiauto') }}</strong></label>
                <div class="form-text mt-0" id="cga-knowledge-map-help">{{ __('Les articles en arbre cliquable, avec recherche et version en liste.', 'configurationglpiauto') }}</div>
             </div>
-            <fieldset class="mt-4">
+            <fieldset class="mt-4" aria-describedby="cga-knowledge-branches-help">
                <legend class="form-label fs-4">{{ __('Branches affichées', 'configurationglpiauto') }}</legend>
-               <div class="form-text mt-0 mb-2">{{ __('Aucune branche cochée : toute la base.', 'configurationglpiauto') }}</div>
+               <div class="form-text mt-0 mb-2" id="cga-knowledge-branches-help">{{ __('Aucune branche cochée : toute la base.', 'configurationglpiauto') }}</div>
                <div class="cga-knowledge-branches">
                   {% for branch in knowledge.branches %}
                      <div class="form-check">

@@ -37,8 +37,8 @@
                </div>
             </fieldset>
             <div class="row g-3">
-               <div class="col-md-6">
-                  <div class="form-label">{{ __('Entité où tout sera créé', 'configurationglpiauto') }}</div>
+               <div class="col-md-6" role="group" aria-labelledby="cga-space-entity-label">
+                  <div class="form-label" id="cga-space-entity-label">{{ __('Entité où tout sera créé', 'configurationglpiauto') }}</div>
                   {{ entity_dropdown|raw }}
                </div>
                <div class="col-md-6">

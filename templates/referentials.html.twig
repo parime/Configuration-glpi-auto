@@ -35,7 +35,7 @@
       <div class="alert alert-{{ notice[0] }}" role="{{ notice[0] == 'danger' ? 'alert' : 'status' }}"><i class="ti {{ notice[0] == 'danger' ? 'ti-alert-circle' : 'ti-circle-check' }} me-1" aria-hidden="true"></i>{{ notice[1] }}</div>
    {% endfor %}
    {% if file_error %}
-      <div class="alert alert-danger" role="alert"><i class="ti ti-alert-circle me-1"></i>{{ __('Fichier refusé : il faut un fichier CSV de 2 Mo au plus. Un classeur Excel ou LibreOffice doit d\'abord être enregistré au format CSV.', 'configurationglpiauto') }}</div>
+      <div class="alert alert-danger" id="cga-referential-file-error" role="alert"><i class="ti ti-alert-circle me-1"></i>{{ __('Fichier refusé : il faut un fichier CSV de 2 Mo au plus. Un classeur Excel ou LibreOffice doit d\'abord être enregistré au format CSV.', 'configurationglpiauto') }}</div>
    {% endif %}
    {% if outdated %}
       <div class="alert alert-warning" role="alert"><i class="ti ti-refresh-alert me-1" aria-hidden="true"></i>{{ __('Rien n\'a été créé : vos choix ou des données de GLPI ont changé depuis l\'aperçu. Vérifiez le nouvel aperçu ci-dessous, puis confirmez.', 'configurationglpiauto') }}</div>
@@ -44,7 +44,7 @@
       <div class="alert alert-warning" role="alert"><i class="ti ti-columns-off me-1" aria-hidden="true"></i>{{ __('La correspondance « %1$s » concerne « %2$s » : elle n\'a pas été appliquée.', 'configurationglpiauto')|format(mapping.name, types[mapping.type]) }}</div>
    {% endif %}
    {% if entity_error %}
-      <div class="alert alert-danger" role="alert"><i class="ti ti-alert-circle me-1"></i>{{ __('Choisissez une entité à laquelle vous avez accès.', 'configurationglpiauto') }}</div>
+      <div class="alert alert-danger" id="cga-referential-entity-error" role="alert"><i class="ti ti-alert-circle me-1"></i>{{ __('Choisissez une entité à laquelle vous avez accès.', 'configurationglpiauto') }}</div>
    {% endif %}
 
    <div class="row g-3">
@@ -61,10 +61,10 @@
                            {% for key, label in types %}<option value="{{ key }}"{{ key == type ? ' selected' : '' }}>{{ label }}</option>{% endfor %}
                         </select>
                      </div>
-                     <div class="col-md-6">
-                        <div class="form-label">{{ __('Entité cible', 'configurationglpiauto') }}</div>
+                     <div class="col-md-6" role="group" aria-labelledby="cga-referential-entity-label" aria-describedby="{{ entity_error ? 'cga-referential-entity-error ' : '' }}cga-referential-entity-help">
+                        <div class="form-label" id="cga-referential-entity-label">{{ __('Entité cible', 'configurationglpiauto') }}</div>
                         {{ entity_dropdown_safe_html|raw }}
-                        <div class="form-text">{{ __('Pour les entités : celle sous laquelle les nouvelles entités sont créées.', 'configurationglpiauto') }}</div>
+                        <div class="form-text" id="cga-referential-entity-help">{{ __('Pour les entités : celle sous laquelle les nouvelles entités sont créées.', 'configurationglpiauto') }}</div>
                      </div>
                   </div>
                   <div class="form-check form-switch mb-2">
@@ -72,7 +72,7 @@
                      <label class="form-check-label" for="cga-referential-recursive">{{ __('Visibles aussi dans les sous-entités (lieux, groupes, catégories)', 'configurationglpiauto') }}</label>
                   </div>
                   <label class="form-label" for="cga-referential-file">{{ __('Fichier CSV', 'configurationglpiauto') }}</label>
-                  <input type="file" class="form-control mb-2" id="cga-referential-file" name="referential_file" accept=".csv,.txt,text/csv,text/plain">
+                  <input type="file" class="form-control mb-2" id="cga-referential-file" name="referential_file"{% if file_error %} aria-invalid="true" aria-describedby="cga-referential-file-error"{% endif %} accept=".csv,.txt,text/csv,text/plain">
                   <p class="text-muted small mb-2">{{ __('Ou collez le contenu du tableau ci-dessous (la première ligne porte les titres des colonnes). 2 Mo et %d lignes au plus.', 'configurationglpiauto')|format(max_rows) }}</p>
                   <textarea class="form-control font-monospace" name="content" rows="8" aria-label="{{ __('Contenu du tableau', 'configurationglpiauto') }}" placeholder="nom;parent;code&#10;Siège;;SIE&#10;Bâtiment A;Siège;SIE-A">{{ content }}</textarea>
                   {% if mappings is not empty %}
@@ -160,7 +160,7 @@
             <div class="d-flex flex-wrap gap-2">
                <button type="submit" name="preview" value="1" class="btn btn-primary"><i class="ti ti-refresh me-1" aria-hidden="true"></i>{{ __('Mettre à jour l\'aperçu', 'configurationglpiauto') }}</button>
                {% if counts.create or counts.update %}
-                  <button type="submit" name="import" value="1" class="btn btn-success"><i class="ti ti-check me-1"></i>{{ __('Créer les lignes valides', 'configurationglpiauto') }}</button>
+                  <button type="submit" name="import" value="1" class="btn btn-primary"><i class="ti ti-check me-1"></i>{{ __('Créer les lignes valides', 'configurationglpiauto') }}</button>
                {% endif %}
                {% if counts.error %}
                   <button type="submit" name="export_errors" value="1" class="btn btn-outline-danger"><i class="ti ti-file-export me-1"></i>{{ __('Exporter les lignes en erreur', 'configurationglpiauto') }}</button>

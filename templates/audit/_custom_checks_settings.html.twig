@@ -94,13 +94,13 @@
                      <input type="radio" class="form-check-input" id="cga-cc-source-search" name="custom_check[source]" value="search" {{ source == 'search' ? 'checked' : '' }}>
                      <label class="form-check-label" for="cga-cc-source-search"><i class="ti ti-search me-1" aria-hidden="true"></i>{{ __('Compter les résultats d\'une recherche enregistrée', 'configurationglpiauto') }}</label>
                   </div>
-                  <select class="form-select" name="custom_check[search_id]" aria-label="{{ __('Recherche enregistrée', 'configurationglpiauto') }}">
+                  <select class="form-select" name="custom_check[search_id]" aria-describedby="cga-cc-search-help" aria-label="{{ __('Recherche enregistrée', 'configurationglpiauto') }}">
                      <option value="0">{{ __('Choisir une recherche publique', 'configurationglpiauto') }}</option>
                      {% for id, label in custom_checks.searches %}
                         <option value="{{ id }}" {{ edited and edited.search.id == id ? 'selected' : '' }}>{{ label }}</option>
                      {% endfor %}
                   </select>
-                  <div class="form-text">
+                  <div class="form-text" id="cga-cc-search-help">
                      {{ __('Il manque une recherche ? Faites-la dans GLPI, enregistrez-la, puis rendez-la publique.', 'configurationglpiauto') }}
                      <a href="{{ custom_checks.searches_url }}" class="text-decoration-underline">{{ __('Ouvrir les recherches enregistrées', 'configurationglpiauto') }}</a>
                   </div>

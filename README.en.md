@@ -319,6 +319,7 @@ policy. The plugin never deletes a backup: remove the ones you no longer need by
 
 Rules shared by all parime plugins, to read before contributing: [common plugin charter](https://github.com/parime/glpi-plugin-template/blob/main/CHARTE.md) (in French).
 
+- [Accessibility](docs/ACCESSIBILITY.en.md): manual audit findings and known limits.
 - [Guides by role](docs/ROLES.en.md): GLPI administrator, asset manager, helpdesk manager,
   configuration auditor.
 - [Tutorial](docs/TUTORIAL.md): a step-by-step walkthrough of the wizard's 20 steps, with a

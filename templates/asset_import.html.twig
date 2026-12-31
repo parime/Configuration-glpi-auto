@@ -50,13 +50,13 @@
       </div>
    {% endif %}
    {% if file_error %}
-      <div class="alert alert-danger" role="alert"><i class="ti ti-alert-circle me-1" aria-hidden="true"></i>{{ __('Fichier refusé : choisissez un fichier CSV de 2 Mo au plus.', 'configurationglpiauto') }}</div>
+      <div class="alert alert-danger" id="cga-asset-file-error" role="alert"><i class="ti ti-alert-circle me-1" aria-hidden="true"></i>{{ __('Fichier refusé : choisissez un fichier CSV de 2 Mo au plus.', 'configurationglpiauto') }}</div>
    {% endif %}
    {% if model_error %}
-      <div class="alert alert-danger" role="alert"><i class="ti ti-alert-circle me-1" aria-hidden="true"></i>{{ __('Ce fichier n\'est pas une correspondance enregistrée par cette page.', 'configurationglpiauto') }}</div>
+      <div class="alert alert-danger" id="cga-asset-model-error" role="alert"><i class="ti ti-alert-circle me-1" aria-hidden="true"></i>{{ __('Ce fichier n\'est pas une correspondance enregistrée par cette page.', 'configurationglpiauto') }}</div>
    {% endif %}
    {% if scope_error %}
-      <div class="alert alert-danger" role="alert"><i class="ti ti-alert-circle me-1" aria-hidden="true"></i>{{ __('Choisissez une entité à laquelle vous avez accès.', 'configurationglpiauto') }}</div>
+      <div class="alert alert-danger" id="cga-asset-entity-error" role="alert"><i class="ti ti-alert-circle me-1" aria-hidden="true"></i>{{ __('Choisissez une entité à laquelle vous avez accès.', 'configurationglpiauto') }}</div>
    {% endif %}
    {% if outdated %}
       <div class="alert alert-warning" role="alert"><i class="ti ti-refresh-alert me-1" aria-hidden="true"></i>{{ __('Rien n\'a été créé : vos choix ou des données de GLPI ont changé depuis l\'aperçu. Vérifiez le nouvel aperçu ci-dessous, puis confirmez.', 'configurationglpiauto') }}</div>
@@ -83,19 +83,19 @@
                      </div>
                   </div>
                   <label class="form-label" for="cga-asset-file">{{ __('Fichier CSV', 'configurationglpiauto') }}</label>
-                  <input type="file" class="form-control mb-2" id="cga-asset-file" name="assets_file" accept=".csv,.txt,text/csv,text/plain">
+                  <input type="file" class="form-control mb-2" id="cga-asset-file" name="assets_file"{% if file_error %} aria-invalid="true" aria-describedby="cga-asset-file-error"{% endif %} accept=".csv,.txt,text/csv,text/plain">
                   <p class="text-muted small mb-2">{{ __('Ou collez le contenu du tableau ci-dessous (la première ligne porte les titres des colonnes). 2 Mo et %d lignes au plus.', 'configurationglpiauto')|format(max_rows) }}</p>
                   <textarea class="form-control font-monospace mb-3" name="content" rows="6" aria-label="{{ __('Contenu du tableau', 'configurationglpiauto') }}" placeholder="Asset Tag,Serial,Model,Category,Status&#10;INV-0001,SN-0001,Latitude,Laptops,In stock">{{ content }}</textarea>
                   <div class="row g-2 mb-2">
-                     <div class="col-md-6">
-                        <div class="form-label">{{ __('Entité', 'configurationglpiauto') }}</div>
+                     <div class="col-md-6" role="group" aria-labelledby="cga-asset-entity-label" aria-describedby="{{ scope_error ? 'cga-asset-entity-error ' : '' }}cga-asset-entity-help">
+                        <div class="form-label" id="cga-asset-entity-label">{{ __('Entité', 'configurationglpiauto') }}</div>
                         {{ entity_dropdown_safe_html|raw }}
-                        <div class="form-text">{{ __('Où sont créés les matériels et les intitulés manquants.', 'configurationglpiauto') }}</div>
+                        <div class="form-text" id="cga-asset-entity-help">{{ __('Où sont créés les matériels et les intitulés manquants.', 'configurationglpiauto') }}</div>
                      </div>
                      <div class="col-md-6">
                         <label class="form-label" for="cga-asset-model">{{ __('Correspondance enregistrée (facultatif)', 'configurationglpiauto') }}</label>
-                        <input type="file" class="form-control" id="cga-asset-model" name="model_file" accept=".json,application/json">
-                        <div class="form-text">{{ __('Le fichier JSON téléchargé depuis un aperçu précédent.', 'configurationglpiauto') }}</div>
+                        <input type="file" class="form-control" id="cga-asset-model" name="model_file"{% if model_error %} aria-invalid="true"{% endif %} aria-describedby="{{ model_error ? 'cga-asset-model-error ' : '' }}cga-asset-model-help" accept=".json,application/json">
+                        <div class="form-text" id="cga-asset-model-help">{{ __('Le fichier JSON téléchargé depuis un aperçu précédent.', 'configurationglpiauto') }}</div>
                      </div>
                   </div>
                   <div class="form-check form-switch mb-2">
@@ -177,7 +177,7 @@
             <div class="d-flex flex-wrap gap-2">
                <button type="submit" name="preview" value="1" class="btn btn-primary"><i class="ti ti-refresh me-1" aria-hidden="true"></i>{{ __('Mettre à jour l\'aperçu', 'configurationglpiauto') }}</button>
                {% if counts.create %}
-                  <button type="submit" name="import" value="1" class="btn btn-success"><i class="ti ti-check me-1" aria-hidden="true"></i>{{ _n('Créer %d matériel', 'Créer %d matériels', counts.create, 'configurationglpiauto')|format(counts.create) }}</button>
+                  <button type="submit" name="import" value="1" class="btn btn-primary"><i class="ti ti-check me-1" aria-hidden="true"></i>{{ _n('Créer %d matériel', 'Créer %d matériels', counts.create, 'configurationglpiauto')|format(counts.create) }}</button>
                {% endif %}
                {% if counts.error %}
                   <button type="submit" name="export_errors" value="1" class="btn btn-outline-danger"><i class="ti ti-file-export me-1" aria-hidden="true"></i>{{ __('Exporter les lignes refusées', 'configurationglpiauto') }}</button>
