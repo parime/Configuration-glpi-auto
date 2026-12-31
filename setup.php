@@ -23,6 +23,7 @@ use GlpiPlugin\Configurationglpiauto\ConfigurationProfile;
 use GlpiPlugin\Configurationglpiauto\DropdownUnicity;
 use GlpiPlugin\Configurationglpiauto\FuelType;
 use GlpiPlugin\Configurationglpiauto\InstanceEnvironment;
+use GlpiPlugin\Configurationglpiauto\Knowledge\KnowledgePage;
 use GlpiPlugin\Configurationglpiauto\LoginGuard\LoginGuardListener;
 use GlpiPlugin\Configurationglpiauto\Workday\WorkdayTab;
 
@@ -88,6 +89,8 @@ function plugin_init_configurationglpiauto(): void
     Plugin::registerClass(FuelType::class);
     // Issue #348 : onglet « Ma journée » de l'accueil de GLPI (désactivé par défaut, WorkdaySettings).
     Plugin::registerClass(WorkdayTab::class, ['addtabon' => ['Central']]);
+    // Issue #349 : carte de la base de connaissances et parcours guidés (désactivés par défaut).
+    KnowledgePage::register();
     Plugin::registerClass(ConfigHistory::class);
 
     // Issue #298 : pas de fabricant, modele, type ou systeme d'exploitation en double (l'option

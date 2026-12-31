@@ -29,6 +29,8 @@ use GlpiPlugin\Configurationglpiauto\Audit\AuditWatchCron;
 use GlpiPlugin\Configurationglpiauto\Config;
 use GlpiPlugin\Configurationglpiauto\ConfigHistory;
 use GlpiPlugin\Configurationglpiauto\ConfigurationProfile;
+use GlpiPlugin\Configurationglpiauto\Knowledge\Guide;
+use GlpiPlugin\Configurationglpiauto\Knowledge\KnowledgeSettings;
 use GlpiPlugin\Configurationglpiauto\LoginGuard\LoginGuard;
 use GlpiPlugin\Configurationglpiauto\LoginGuard\LoginGuardCron;
 use GlpiPlugin\Configurationglpiauto\Lookup;
@@ -82,6 +84,7 @@ final class Installer
         'glpi_plugin_configurationglpiauto_loginattempts',
         'glpi_plugin_configurationglpiauto_loginblocks',
         'glpi_plugin_configurationglpiauto_antiviruslogs',
+        'glpi_plugin_configurationglpiauto_guides',
     ];
 
     public function install(Migration $migration): bool
@@ -926,6 +929,11 @@ final class Installer
             return false;
         }
 
+        // Issue #349 : parcours guidés de la base de connaissances.
+        if (!$this->installGuidesTable()) {
+            return false;
+        }
+
         // Issue #466 : historique des audits (note de durcissement et statut de chaque contrôle).
         if (!$DB->tableExists(\GlpiPlugin\Configurationglpiauto\Audit\AuditHistory::TABLE)) {
             $charset   = DBConnection::getDefaultCharset();
@@ -1105,6 +1113,7 @@ final class Installer
         }
         AntivirusSettings::uninstall();
         \GlpiPlugin\Configurationglpiauto\Workday\WorkdaySettings::uninstall();
+        KnowledgeSettings::uninstall();
 
         Profile::uninstall();
         \GlpiPlugin\Configurationglpiauto\StaffMovement::uninstall();
@@ -1283,6 +1292,47 @@ final class Installer
         ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}";
         if (!$DB->doQuery($query)) {
             \Toolbox::logInFile('sql-errors', sprintf("[configurationglpiauto] %s: %s\n", AntivirusLog::TABLE, $DB->error()));
+
+            return false;
+        }
+
+        return true;
+    }
+
+    /**
+     * Issue #349 : parcours guidés (l'arbre des questions et réponses est dans `steps`, voir GuideTree).
+     */
+    private function installGuidesTable(): bool
+    {
+        global $DB;
+
+        if ($DB->tableExists(Guide::TABLE)) {
+            return true;
+        }
+        $charset   = DBConnection::getDefaultCharset();
+        $collation = DBConnection::getDefaultCollation();
+        $keySign   = DBConnection::getDefaultPrimaryKeySignOption();
+
+        $query = "CREATE TABLE `" . Guide::TABLE . "` (
+            `id` int {$keySign} NOT NULL AUTO_INCREMENT,
+            `name` varchar(255) NOT NULL DEFAULT '',
+            `description` text,
+            `entities_id` int {$keySign} NOT NULL DEFAULT 0,
+            `is_recursive` tinyint NOT NULL DEFAULT 0,
+            `audience` varchar(16) NOT NULL DEFAULT 'central',
+            `is_published` tinyint NOT NULL DEFAULT 0,
+            `steps` longtext,
+            `date_creation` timestamp NULL DEFAULT NULL,
+            `date_mod` timestamp NULL DEFAULT NULL,
+            PRIMARY KEY (`id`),
+            KEY `entities_id` (`entities_id`),
+            KEY `is_recursive` (`is_recursive`),
+            KEY `is_published` (`is_published`),
+            KEY `date_creation` (`date_creation`),
+            KEY `date_mod` (`date_mod`)
+        ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}";
+        if (!$DB->doQuery($query)) {
+            \Toolbox::logInFile('sql-errors', sprintf("[configurationglpiauto] %s: %s\n", Guide::TABLE, $DB->error()));
 
             return false;
         }

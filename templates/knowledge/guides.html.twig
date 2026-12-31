@@ -1,0 +1,61 @@
+{#
+ # -------------------------------------------------------------------------
+ # Configuration GLPI Auto plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/Configuration-glpi-auto
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+
+{# Issue #349 : parcours guidés que la personne peut suivre (Guide::visible()), brouillons compris pour qui
+   les prépare. #}
+<div class="d-flex flex-wrap align-items-start gap-2 mb-3">
+   <div>
+      <h2 class="mb-1"><i class="ti ti-route me-2" aria-hidden="true"></i>{{ __('Être guidé', 'configurationglpiauto') }}</h2>
+      <p class="text-body-secondary mb-0">{{ __('Répondez à quelques questions : vous arrivez à l\'article ou au formulaire qui convient.', 'configurationglpiauto') }}</p>
+   </div>
+   {% if can_create %}
+      <a href="{{ create_url }}" class="btn btn-primary ms-auto"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Nouveau parcours', 'configurationglpiauto') }}</a>
+   {% endif %}
+</div>
+{% if guides is empty %}
+   <div class="alert alert-info mb-0"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ can_create
+      ? __('Aucun parcours pour le moment. Tant qu\'aucun n\'est publié, les utilisateurs ne voient rien de cette page.', 'configurationglpiauto')
+      : __('Aucun parcours ne vous est ouvert pour le moment.', 'configurationglpiauto') }}</div>
+{% else %}
+   <div class="row g-3">
+      {% for guide in guides %}
+         <div class="col-md-6 col-xl-4">
+            <div class="card h-100">
+               <div class="card-body d-flex flex-column">
+                  <h3 class="card-title mb-2">{{ guide.name }}</h3>
+                  {% if guide.description %}<p class="text-body-secondary cga-knowledge-text">{{ guide.description }}</p>{% endif %}
+                  {% if can_create %}
+                     <p class="mb-3">
+                        {% if guide.published %}
+                           <span class="badge bg-green-subtle text-green-emphasis"><i class="ti ti-check me-1" aria-hidden="true"></i>{{ __('Publié', 'configurationglpiauto') }}</span>
+                        {% else %}
+                           <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-pencil me-1" aria-hidden="true"></i>{{ __('Brouillon', 'configurationglpiauto') }}</span>
+                        {% endif %}
+                        <span class="badge bg-blue-subtle text-blue-emphasis"><i class="ti ti-users me-1" aria-hidden="true"></i>{{ guide.audience == audience_all ? __('Tout le monde', 'configurationglpiauto') : __('Interface standard', 'configurationglpiauto') }}</span>
+                     </p>
+                  {% endif %}
+                  <div class="d-flex flex-wrap gap-2 mt-auto">
+                     <a href="{{ guide.url }}" class="btn {{ guide.published ? 'btn-primary' : 'btn-outline-primary' }}" aria-label="{{ (guide.published ? __('Commencer « %s »', 'configurationglpiauto') : __('Essayer « %s »', 'configurationglpiauto'))|format(guide.name) }}"><i class="ti ti-player-play me-1" aria-hidden="true"></i>{{ guide.published ? __('Commencer', 'configurationglpiauto') : __('Essayer', 'configurationglpiauto') }}</a>
+                     {% if guide.edit_url %}
+                        <a href="{{ guide.edit_url }}" class="btn btn-outline-secondary" aria-label="{{ __('Modifier « %s »', 'configurationglpiauto')|format(guide.name) }}"><i class="ti ti-edit me-1" aria-hidden="true"></i>{{ __('Modifier', 'configurationglpiauto') }}</a>
+                     {% endif %}
+                  </div>
+               </div>
+            </div>
+         </div>
+      {% endfor %}
+   </div>
+{% endif %}

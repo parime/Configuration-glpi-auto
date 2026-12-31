@@ -1,0 +1,37 @@
+{#
+ # -------------------------------------------------------------------------
+ # Configuration GLPI Auto plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/Configuration-glpi-auto
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+
+{# Issue #349 : titre, présentation et public d'un parcours (création et modification). #}
+<div class="mb-3">
+   <label class="form-label required" for="cga-guide-name">{{ __('Titre du parcours', 'configurationglpiauto') }}</label>
+   <input type="text" class="form-control" name="name" id="cga-guide-name" value="{{ guide.name }}" maxlength="150" required placeholder="{{ __('Exemple : Mon imprimante ne fonctionne pas', 'configurationglpiauto') }}">
+</div>
+<div class="mb-3">
+   <label class="form-label" for="cga-guide-description">{{ __('Présentation (facultatif)', 'configurationglpiauto') }}</label>
+   <textarea class="form-control" name="description" id="cga-guide-description" rows="2" maxlength="500">{{ guide.description }}</textarea>
+</div>
+<fieldset class="mb-3">
+   <legend class="form-label fs-4">{{ __('Qui peut le suivre, une fois publié', 'configurationglpiauto') }}</legend>
+   {% for key, choice in {
+      central: [__('Interface standard seulement', 'configurationglpiauto'), __('Les techniciens qui lisent la base de connaissances.', 'configurationglpiauto')],
+      all: [__('Tout le monde', 'configurationglpiauto'), __('Aussi les utilisateurs de l\'interface simplifiée qui lisent la FAQ.', 'configurationglpiauto')],
+   } %}
+      <div class="form-check">
+         <input type="radio" class="form-check-input" name="audience" value="{{ key }}" id="cga-guide-audience-{{ key }}" {{ guide.audience == key ? 'checked' : '' }}>
+         <label class="form-check-label" for="cga-guide-audience-{{ key }}">{{ choice[0] }}<span class="d-block text-body-secondary">{{ choice[1] }}</span></label>
+      </div>
+   {% endfor %}
+</fieldset>

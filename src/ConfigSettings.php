@@ -36,6 +36,7 @@ use GlpiPlugin\Configurationglpiauto\Audit\Health\QueueHealth;
 use GlpiPlugin\Configurationglpiauto\Audit\SoftwareVersions;
 use GlpiPlugin\Configurationglpiauto\Audit\Unused\UnusedConfiguration;
 use GlpiPlugin\Configurationglpiauto\Install\BackupPage;
+use GlpiPlugin\Configurationglpiauto\Knowledge\KnowledgeSettings;
 use GlpiPlugin\Configurationglpiauto\LoginGuard\LoginGuard;
 use GlpiPlugin\Configurationglpiauto\LoginGuard\LoginGuardPolicy;
 use GlpiPlugin\Configurationglpiauto\LoginGuard\Networks;
@@ -62,10 +63,11 @@ final class ConfigSettings
     public const TAB_ANTIVIRUS = 'antivirus';
     public const TAB_BACKUP = 'backup';
     public const TAB_WORKDAY = 'workday';
+    public const TAB_KNOWLEDGE = 'knowledge';
 
     /**
-     * Barre d'onglets : sept au plus (charte, section 9). Les sauvegardes sont sous l'onglet « Général »
-     * (subTabs()).
+     * Barre d'onglets : sept au plus (charte, section 9). Les sauvegardes et l'environnement sont sous
+     * l'onglet « Général » (subTabs()).
      *
      * @return array<string, array{0: string, 1: string}>
      */
@@ -76,10 +78,11 @@ final class ConfigSettings
             self::TAB_AUDIT   => [__('Audit', 'configurationglpiauto'), 'ti ti-shield-check'],
             self::TAB_EOL     => [__('Fin de support', 'configurationglpiauto'), 'ti ti-calendar-off'],
             self::TAB_LOGIN   => [__('Connexions', 'configurationglpiauto'), 'ti ti-lock-access'],
-            self::TAB_ENVIRONMENT => [__('Environnement', 'configurationglpiauto'), 'ti ti-flag'],
             self::TAB_ANTIVIRUS => [__('Antivirus', 'configurationglpiauto'), 'ti ti-virus-search'],
             // Issue #348 : onglet « Ma journée » de l'accueil de GLPI.
             self::TAB_WORKDAY => [__('Ma journée', 'configurationglpiauto'), 'ti ti-sun-high'],
+            // Issue #349 : carte de la base de connaissances et parcours guidés.
+            self::TAB_KNOWLEDGE => [__('Connaissances', 'configurationglpiauto'), 'ti ti-sitemap'],
         ];
     }
 
@@ -92,6 +95,7 @@ final class ConfigSettings
     {
         return [
             self::TAB_GENERAL => [__('Version et liens', 'configurationglpiauto'), 'ti ti-settings'],
+            self::TAB_ENVIRONMENT => [__('Environnement', 'configurationglpiauto'), 'ti ti-flag'],
             // Issue #572 : sauvegarde des données du plugin (lecture seule, restauration en console).
             self::TAB_BACKUP  => [__('Sauvegardes', 'configurationglpiauto'), 'ti ti-database-export'],
         ];
@@ -132,7 +136,8 @@ final class ConfigSettings
             || isset($post['loginguard_unblock_all']) || isset($post['loginguard_purge'])
             || isset($post['save_environment'])
             || AntivirusPage::isPost($post)
-            || WorkdaySettings::isPost($post);
+            || WorkdaySettings::isPost($post)
+            || KnowledgeSettings::isPost($post);
     }
 
     /**
@@ -200,6 +205,13 @@ final class ConfigSettings
             WorkdaySettings::save($post);
 
             return self::TAB_WORKDAY;
+        }
+
+        // Issue #349 : carte de la base de connaissances et parcours guidés.
+        if (KnowledgeSettings::isPost($post)) {
+            KnowledgeSettings::save($post);
+
+            return self::TAB_KNOWLEDGE;
         }
 
         // Issue #306 : délais des contrôles du parc (jours, 0 = contrôle désactivé).
@@ -662,6 +674,7 @@ final class ConfigSettings
             'antivirus' => $tab === self::TAB_ANTIVIRUS ? AntivirusPage::view() : null,
             'backup'   => $tab === self::TAB_BACKUP ? BackupPage::view() : null,
             'workday'  => $tab === self::TAB_WORKDAY ? WorkdaySettings::view() : null,
+            'knowledge' => $tab === self::TAB_KNOWLEDGE ? KnowledgeSettings::view() : null,
             'eol'      => [
                 'enabled' => !empty($config->fields['audit_eol_enabled']),
                 'offline' => !empty($config->fields['audit_eol_offline']),

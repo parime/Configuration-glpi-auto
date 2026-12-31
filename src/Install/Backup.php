@@ -62,7 +62,7 @@ final class Backup
 
     /**
      * Contexte de configuration du cœur propre au plugin : réglages de l'antivirus, de l'onglet « Ma
-     * journée », des arrivées et départs, des catégories de sécurité et couleur de la charte des notifications.
+     * journée », de la carte de la base de connaissances, des arrivées et départs, des catégories de sécurité et couleur de la charte des notifications.
      */
     public const CONFIG_CONTEXTS = ['plugin:configurationglpiauto'];
 

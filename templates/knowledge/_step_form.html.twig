@@ -1,0 +1,73 @@
+{#
+ # -------------------------------------------------------------------------
+ # Configuration GLPI Auto plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/Configuration-glpi-auto
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+
+{# Issue #349 : remplir une étape, ou ajouter une réponse à la question « parent ». #}
+{% set kind = edited ? edited.kind : 'article' %}
+{% set is_root = edited and not edited.parent %}
+<form method="post" action="{{ action }}" class="card border-primary" data-cga-step-form>
+   <input type="hidden" name="_glpi_csrf_token" value="{{ token }}">
+   <input type="hidden" name="id" value="{{ guide.id }}">
+   {% if edited %}<input type="hidden" name="step" value="{{ edited.id }}">{% else %}<input type="hidden" name="parent" value="{{ parent.id }}">{% endif %}
+   <div class="card-header">
+      <h3 class="card-title">{{ is_root ? __('Première question', 'configurationglpiauto') : (edited ? __('Modifier la réponse', 'configurationglpiauto') : __('Nouvelle réponse', 'configurationglpiauto')) }}</h3>
+   </div>
+   <div class="card-body">
+      {% if not is_root %}
+         <p><span class="text-body-secondary">{{ __('À la question', 'configurationglpiauto') }}</span> <strong>{{ parent.text }}</strong></p>
+         <div class="mb-3">
+            <label class="form-label required" for="cga-step-answer">{{ __('Si la personne répond', 'configurationglpiauto') }}</label>
+            <input type="text" class="form-control" name="answer" id="cga-step-answer" value="{{ edited.answer|default('') }}" maxlength="{{ max_answer }}" required{{ edited ? '' : ' autofocus' }} placeholder="{{ __('Exemple : Oui', 'configurationglpiauto') }}">
+         </div>
+         <fieldset class="mb-3">
+            <legend class="form-label fs-4">{{ __('Proposer ensuite', 'configurationglpiauto') }}</legend>
+            {% if has_answers %}
+               <input type="hidden" name="kind" value="question">
+               <p class="mb-0">{{ kinds.question[0] }} <span class="text-body-secondary">{{ __('(elle a déjà des réponses)', 'configurationglpiauto') }}</span></p>
+            {% else %}
+               {% for key, choice in kinds %}
+                  <div class="form-check">
+                     <input type="radio" class="form-check-input" name="kind" value="{{ key }}" id="cga-step-kind-{{ key }}" data-cga-kind {{ kind == key ? 'checked' : '' }}>
+                     <label class="form-check-label" for="cga-step-kind-{{ key }}"><i class="{{ choice[1] }} me-1" aria-hidden="true"></i>{{ choice[0] }}<span class="d-block text-body-secondary">{{ choice[2] }}</span></label>
+                  </div>
+               {% endfor %}
+            {% endif %}
+         </fieldset>
+         {% if not has_answers %}
+            <div class="row" data-cga-kind-for="article"{{ kind == 'article' ? '' : ' hidden' }}>
+               {{ fields.dropdownField('KnowbaseItem', 'articles_id', kind == 'article' ? edited.items_id|default(0) : 0, __('Article à lire', 'configurationglpiauto'), {full_width: true}) }}
+            </div>
+            <div class="row" data-cga-kind-for="form"{{ kind == 'form' ? '' : ' hidden' }}>
+               {{ fields.dropdownField(form_class, 'forms_id', kind == 'form' ? edited.items_id|default(0) : 0, __('Formulaire à remplir', 'configurationglpiauto'), {full_width: true, condition: {is_active: 1}}) }}
+            </div>
+         {% endif %}
+      {% endif %}
+      <div>
+         <label class="form-label" for="cga-step-text">
+            <span data-cga-kind-for="question"{{ kind == 'question' ? '' : ' hidden' }}>{{ __('Question à poser', 'configurationglpiauto') }}</span>
+            <span data-cga-kind-for="message"{{ kind == 'message' ? '' : ' hidden' }}>{{ __('Message à afficher', 'configurationglpiauto') }}</span>
+            <span data-cga-kind-for="article form"{{ kind in ['article', 'form'] ? '' : ' hidden' }}>{{ __('Explication (facultatif)', 'configurationglpiauto') }}</span>
+         </label>
+         <textarea class="form-control" name="text" id="cga-step-text" rows="3" maxlength="{{ max_text }}">{{ edited.text|default('') }}</textarea>
+      </div>
+   </div>
+   <div class="card-footer d-flex flex-wrap gap-2">
+      <button type="submit" name="{{ edited ? 'save_step' : 'add_step' }}" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1" aria-hidden="true"></i>{{ edited ? __('Enregistrer', 'configurationglpiauto') : __('Ajouter la réponse', 'configurationglpiauto') }}</button>
+      <a href="{{ url }}" class="btn btn-outline-secondary">{{ __('Annuler', 'configurationglpiauto') }}</a>
+      {% if edited and not is_root %}
+         <button type="submit" name="delete_step" value="1" formnovalidate class="btn btn-outline-danger ms-auto" data-cga-confirm="{{ edited_size > 1 ? __('Supprimer cette réponse et les %d étapes qui la suivent ?', 'configurationglpiauto')|format(edited_size - 1) : __('Supprimer cette réponse ?', 'configurationglpiauto') }}"><i class="ti ti-trash me-1" aria-hidden="true"></i>{{ __('Supprimer', 'configurationglpiauto') }}</button>
+      {% endif %}
+   </div>
+</form>

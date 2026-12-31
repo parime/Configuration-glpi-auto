@@ -1,0 +1,67 @@
+{#
+ # -------------------------------------------------------------------------
+ # Configuration GLPI Auto plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/Configuration-glpi-auto
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+
+{# Issue #349 : carte de la base de connaissances (KnowledgeMap::load()). Repliage, recherche et choix
+   carte / liste : public/js/knowledge.js, sans rien demander au serveur. #}
+{% import '@configurationglpiauto/knowledge/_node.html.twig' as tree %}
+<div class="cga-knowledge-map" id="cga-knowledge-map" data-view="map">
+   <div class="d-flex flex-wrap align-items-start gap-2 mb-3">
+      <div>
+         <h2 class="mb-1"><i class="ti ti-sitemap me-2" aria-hidden="true"></i>{{ __('Carte de la base de connaissances', 'configurationglpiauto') }}</h2>
+         <p class="text-body-secondary mb-0">{{ __('Ouvrez une branche, puis cliquez sur un article pour le lire. Vous ne voyez que les articles qui vous sont ouverts.', 'configurationglpiauto') }}</p>
+      </div>
+      {% if settings_url %}
+         <a href="{{ settings_url }}" class="btn btn-sm btn-outline-secondary ms-auto"><i class="ti ti-settings me-1" aria-hidden="true"></i>{{ __('Réglages', 'configurationglpiauto') }}</a>
+      {% endif %}
+   </div>
+   {% if map.nodes is empty %}
+      <div class="alert alert-info mb-0"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('Aucun article ne vous est ouvert pour le moment.', 'configurationglpiauto') }}</div>
+   {% else %}
+      <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+         <div class="input-icon cga-knowledge-search">
+            <span class="input-icon-addon"><i class="ti ti-search" aria-hidden="true"></i></span>
+            <input type="search" class="form-control" data-cga-search autocomplete="off" placeholder="{{ __('Chercher un titre…', 'configurationglpiauto') }}" aria-label="{{ __('Chercher dans les titres des branches et des articles', 'configurationglpiauto') }}">
+         </div>
+         <button type="button" class="btn btn-outline-secondary" data-cga-expand="1"><i class="ti ti-arrows-maximize me-1" aria-hidden="true"></i>{{ __('Tout déplier', 'configurationglpiauto') }}</button>
+         <button type="button" class="btn btn-outline-secondary" data-cga-expand="0"><i class="ti ti-arrows-minimize me-1" aria-hidden="true"></i>{{ __('Tout replier', 'configurationglpiauto') }}</button>
+         <div class="btn-group ms-md-auto cga-knowledge-views" role="group" aria-label="{{ __('Affichage', 'configurationglpiauto') }}">
+            <button type="button" class="btn btn-outline-secondary active" data-cga-view="map" aria-pressed="true"><i class="ti ti-sitemap me-1" aria-hidden="true"></i>{{ __('Carte', 'configurationglpiauto') }}</button>
+            <button type="button" class="btn btn-outline-secondary" data-cga-view="list" aria-pressed="false"><i class="ti ti-list-tree me-1" aria-hidden="true"></i>{{ __('Liste', 'configurationglpiauto') }}</button>
+         </div>
+      </div>
+      {% if map.truncated %}
+         <div class="alert alert-warning"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('Base très grande : seuls les %d premiers éléments sont dessinés. Limitez les branches dans les réglages, ou utilisez la recherche de GLPI.', 'configurationglpiauto')|format(max_nodes) }}</div>
+      {% endif %}
+      <p class="text-body-secondary" role="status" data-cga-status data-found="{{ __('Titres trouvés : %d', 'configurationglpiauto') }}"></p>
+      <p data-cga-empty hidden>{{ __('Aucun titre ne correspond.', 'configurationglpiauto') }} <a class="text-decoration-underline" href="{{ knowbase_url }}">{{ __('Chercher dans le texte des articles', 'configurationglpiauto') }}</a></p>
+      <nav class="cga-tree" aria-label="{{ __('Carte de la base de connaissances', 'configurationglpiauto') }}">
+         <div class="cga-tree-root">
+            {% if map.root_url %}
+               <a class="cga-tree-link" href="{{ map.root_url }}"><i class="ti ti-books" aria-hidden="true"></i><span>{{ __('Base de connaissances', 'configurationglpiauto') }}</span></a>
+            {% else %}
+               <i class="ti ti-books" aria-hidden="true"></i><span>{{ __('Base de connaissances', 'configurationglpiauto') }}</span>
+            {% endif %}
+            <span class="badge bg-blue-subtle text-blue-emphasis">{{ map.count }}<span class="visually-hidden"> {{ _n('article', 'articles', map.count, 'configurationglpiauto') }}</span></span>
+         </div>
+         <ul class="cga-tree-children cga-tree-first">
+            {% for item in map.nodes %}
+               {{ tree.node(item, article_url, 'cga-node') }}
+            {% endfor %}
+         </ul>
+      </nav>
+      <script src="{{ js_path('/plugins/configurationglpiauto/js/knowledge.js') }}"></script>
+   {% endif %}
+</div>
