@@ -77,10 +77,13 @@ final class ScreenErgonomicsTest extends TestCase
             'rows'  => array_map(static fn (string $status): array => ['status' => $status], $statuses),
         ]);
 
-        self::assertStringContainsString(sprintf(__('Critique : %d', 'configurationglpiauto'), 1), $summary(['critical', 'ok']));
-        self::assertStringContainsString(sprintf(__('À surveiller : %d', 'configurationglpiauto'), 2), $summary(['warning', 'warning']));
-        self::assertStringContainsString(__('Rien à traiter', 'configurationglpiauto'), $summary(['ok']));
-        self::assertStringNotContainsString(__('Rien à traiter', 'configurationglpiauto'), $summary(['unverifiable']));
+        // Couleurs du badge commun (charte) : rouge critique, orange à surveiller, gris non vérifiable, vert sinon.
+        self::assertMatchesRegularExpression('/bg-red-subtle[^>]*>.*\b1</s', $summary(['critical', 'ok']));
+        self::assertStringNotContainsString('bg-green-subtle', $summary(['critical', 'ok']));
+        self::assertMatchesRegularExpression('/bg-orange-subtle[^>]*>.*\b2</s', $summary(['warning', 'warning']));
+        self::assertStringContainsString('bg-green-subtle', $summary(['ok']));
+        self::assertStringContainsString('bg-secondary-subtle', $summary(['unverifiable']));
+        self::assertStringNotContainsString('bg-green-subtle', $summary(['unverifiable']));
     }
 
     /** @param array<string, mixed> $params */
