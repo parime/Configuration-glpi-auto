@@ -48,10 +48,10 @@
          </fieldset>
          {% if not has_answers %}
             <div class="row" data-cga-kind-for="article"{{ kind == 'article' ? '' : ' hidden' }}>
-               {{ fields.dropdownField('KnowbaseItem', 'articles_id', kind == 'article' ? edited.items_id|default(0) : 0, __('Article à lire', 'configurationglpiauto'), {full_width: true, is_horizontal: false}) }}
+               {{ fields.dropdownField('KnowbaseItem', 'articles_id', kind == 'article' ? edited.items_id|default(0) : 0, __('Article à lire', 'configurationglpiauto'), {full_width: true, is_horizontal: false, comments: false}) }}
             </div>
             <div class="row" data-cga-kind-for="form"{{ kind == 'form' ? '' : ' hidden' }}>
-               {{ fields.dropdownField(form_class, 'forms_id', kind == 'form' ? edited.items_id|default(0) : 0, __('Formulaire à remplir', 'configurationglpiauto'), {full_width: true, is_horizontal: false, condition: {is_active: 1}}) }}
+               {{ fields.dropdownField(form_class, 'forms_id', kind == 'form' ? edited.items_id|default(0) : 0, __('Formulaire à remplir', 'configurationglpiauto'), {full_width: true, is_horizontal: false, comments: false, condition: {is_active: 1}}) }}
             </div>
          {% endif %}
       {% endif %}

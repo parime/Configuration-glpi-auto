@@ -76,6 +76,46 @@ final class TemplateAccessibilityTest extends TestCase
         self::assertSame([], $unnamed, 'Bouton, lien à icône seule ou image sans nom.');
     }
 
+    public function testTooltipsAreNotCarriedByElementsTheKeyboardCannotReach(): void
+    {
+        $unreachable = [];
+        foreach (self::templates() as $name => $source) {
+            preg_match_all('/<(?:span|div|i|td|th|li|p)\b[^>]*\btitle=[^>]*>/', $source, $tags);
+            foreach ($tags[0] as $tag) {
+                if (!str_contains($tag, 'tabindex=')) {
+                    $unreachable[] = $name . ' : ' . $tag;
+                }
+            }
+        }
+
+        self::assertSame([], $unreachable, 'Infobulle inaccessible au clavier : écrire le texte à l\'écran.');
+    }
+
+    /** Le bouton d'information que GLPI ajoute à côté d'une liste n'a pas de nom accessible. */
+    public function testGlpiDropdownsHaveNoUnnamedInformationButton(): void
+    {
+        $root = dirname(__DIR__, 2);
+        $checked = 0;
+        foreach (['front', 'src/Import', 'src/Space', 'src/Team'] as $directory) {
+            foreach (glob($root . '/' . $directory . '/*.php') ?: [] as $file) {
+                $source = (string) file_get_contents($file);
+                preg_match_all('/\b(?:Entity|ITILCategory|Group)::dropdown\(\[.*?\]\)/s', $source, $calls);
+                foreach ($calls[0] as $call) {
+                    ++$checked;
+                    self::assertMatchesRegularExpression("/'comments'\\s*=>\\s*false/", $call, basename($file));
+                }
+            }
+        }
+        self::assertGreaterThan(5, $checked);
+    }
+
+    public function testAddressPlanErrorIsLinkedToBothFields(): void
+    {
+        $source = self::templates()['address_plan.html.twig'];
+
+        self::assertSame(2, substr_count($source, 'aria-describedby="cga-address-template-error"'));
+    }
+
     /**
      * Gabarits affichés à l'écran, commentaires retirés. Les « > » des expressions Twig sont neutralisés
      * pour ne pas couper une balise en deux.

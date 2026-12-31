@@ -114,3 +114,26 @@
     display: inline-block;
     min-height: 24px;
 }
+
+/* Un texte réservé aux lecteurs d'écran, dans un tableau qui défile, ne doit pas élargir la page. */
+.page-body .table-responsive {
+    position: relative;
+}
+
+/* Petits écrans, jusqu'à 320 px ou 400 % de zoom (WCAG 1.4.10) : rien ne dépasse de la page. */
+@media (max-width: 575.98px) {
+    .page-body :is(.btn-group, .card-actions, .card-header, .card-body .d-flex) {
+        flex-wrap: wrap;
+    }
+
+    .page-body :is(.btn, .badge) {
+        max-width: 100%;
+        height: auto;
+        white-space: normal;
+    }
+
+    .page-body :is(.alert, .form-check-label, .col-sm-6) {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+}

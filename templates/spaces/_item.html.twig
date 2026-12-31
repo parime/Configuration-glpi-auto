@@ -39,10 +39,11 @@
       <input type="text" class="form-control" id="{{ id }}-description" name="{{ item.input }}[description]" value="{{ item.description }}" maxlength="255"{{ item.locked ? ' disabled' }}>
       <details class="mt-2">
          <summary>{{ __('Voir les %d questions du formulaire', 'configurationglpiauto')|format(item.questions|length) }}</summary>
+         <p class="small text-muted mb-0 mt-1" aria-hidden="true">* {{ __('Obligatoire', 'configurationglpiauto') }}</p>
          <ul class="mb-0 mt-1">
             {% for question in item.questions %}
                <li>
-                  {{ question.label }}{% if question.mandatory %} <span class="text-danger" title="{{ __('Obligatoire', 'configurationglpiauto') }}">*</span>{% endif %}
+                  {{ question.label }}{% if question.mandatory %} <span class="text-danger" aria-hidden="true">*</span><span class="visually-hidden"> ({{ __('Obligatoire', 'configurationglpiauto') }})</span>{% endif %}
                   {% if question.options is defined %}<span class="text-muted">({{ question.options|join(', ') }})</span>{% endif %}
                   {% if question.visible_if is defined %}<span class="badge bg-blue-subtle text-blue-emphasis">{{ __('selon la réponse précédente', 'configurationglpiauto') }}</span>{% endif %}
                   {% if question.help is defined %}<div class="small text-muted">{{ question.help }}</div>{% endif %}

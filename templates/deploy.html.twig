@@ -34,7 +34,11 @@
     {% else %}
       <div class="d-flex flex-wrap gap-2 mb-3">
         {% for label, names in groups %}
-          <span class="badge bg-blue-subtle text-blue-emphasis" title="{{ names|join(', ') }}"><i class="ti ti-check me-1"></i>{{ label }} ({{ names|length }})</span>
+          {# Détail ouvrable au clavier et au toucher, là où une infobulle ne se montre qu'à la souris. #}
+          <details class="mw-100">
+            <summary><span class="badge bg-blue-subtle text-blue-emphasis"><i class="ti ti-check me-1" aria-hidden="true"></i>{{ label }} ({{ names|length }})</span></summary>
+            <div class="small text-muted text-break">{{ names|join(', ') }}</div>
+          </details>
         {% endfor %}
       </div>
     {% endif %}

@@ -63,7 +63,7 @@
    {% else %}
       {# Étape 2 : aperçu à blanc et correspondances. #}
       <div class="alert alert-info">{{ __('%1$d ticket(s) lus, dont %2$d déjà importé(s) (mis à jour plutôt que recréés). Entité : %3$s.', 'configurationglpiauto')|format(preview.total, preview.already_imported, entity_name) }}</div>
-      {% for error in parse_errors %}<div class="alert alert-warning py-2">{{ __('Ligne %1$d : %2$s', 'configurationglpiauto')|format(error.line, error.label) }}</div>{% endfor %}
+      {% for error in parse_errors %}<div class="alert alert-warning py-2" role="status">{{ __('Ligne %1$d : %2$s', 'configurationglpiauto')|format(error.line, error.label) }}</div>{% endfor %}
       <form method="post" action="{{ url }}">
          <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
          <div class="row g-4">

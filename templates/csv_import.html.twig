@@ -181,7 +181,7 @@
       {# Étape 3 : aperçu à blanc et correspondances des valeurs. #}
       <div class="alert alert-info">{{ __('%1$d ticket(s) lus, dont %2$d déjà importé(s) (mis à jour plutôt que recréés). Entité : %3$s.', 'configurationglpiauto')|format(preview.total, preview.already_imported, entity_name) }}
          {{ __('Outil d\'origine : %s.', 'configurationglpiauto')|format(source_name) }}</div>
-      {% for error in parse_errors %}<div class="alert alert-warning py-2">{{ __('Ligne %1$d : %2$s', 'configurationglpiauto')|format(error.line, error.label) }}</div>{% endfor %}
+      {% for error in parse_errors %}<div class="alert alert-warning py-2" role="status">{{ __('Ligne %1$d : %2$s', 'configurationglpiauto')|format(error.line, error.label) }}</div>{% endfor %}
       {# Issue #617 : historique rattaché, lignes sans ticket correspondant, ou historique non fourni. #}
       {% if not history.provided %}
          <div class="alert alert-info py-2"><i class="ti ti-message-off me-1"></i>{{ __('Historique non fourni : les tickets seront importés sans suivi.', 'configurationglpiauto') }}

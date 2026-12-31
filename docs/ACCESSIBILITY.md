@@ -31,11 +31,25 @@ de dire que le plugin est conforme.
 | Parcours (préparation) | 1.3.1 | Étape ouverte signalée par sa seule bordure | Corrigé |
 | Blueprint | 1.4.10 | Boutons débordant à 200 % de zoom | Corrigé |
 
+## Passe suivante : 320 px, infobulles et noms
+
+Mêmes outils, GLPI 11.0.13 en français.
+
+| Écran | Critère WCAG 2.2 | Constat | État |
+|---|---|---|---|
+| Rangées de boutons, étiquettes, champs, assistant | 1.4.10 | Défilement horizontal à 320 px | Corrigé |
+| Déploiement, assistant, audit, historique, espaces | 1.4.13, 2.1.1 | Texte lisible seulement au survol | Corrigé |
+| Listes d'entité, de groupe, de catégorie, d'article | 4.1.2 | Bouton d'information sans nom | Retiré |
+| Défis et badges | 4.1.2 | Liste multiple sans nom | Corrigé |
+| Imports, audit, plan d'adressage | 4.1.3 | Résultats et alertes sans rôle | Corrigé |
+
+Reste à 320 px : les deux dates du pied de fiche de GLPI dépassent de 4 px sur la fiche d'un modèle.
+
 ## Ce qui vient de GLPI (non contourné)
 
 | Élément de GLPI | Critère | Constat |
 |---|---|---|
-| Listes déroulantes | 4.1.2 | Bouton d'information à côté de la liste sans nom ; champ de recherche d'une liste multiple sans libellé ; le libellé visible n'est pas relié à la liste (le plugin nomme le groupe qui l'entoure) |
+| Listes déroulantes | 4.1.2 | Champ de recherche d'une liste multiple sans libellé ; le libellé visible n'est pas relié à la liste (le plugin nomme le groupe qui l'entoure) |
 | Matrice des droits d'un profil | 1.3.1, 4.1.2 | Cases sans libellé, en-tête de colonne vide |
 | En-tête d'une fiche, menu utilisateur, fil d'Ariane | 1.4.3, 2.5.8 | Contraste de 4,1:1, cibles petites |
 | Listes de recherche (profils, historique, carburants) | 1.3.1, 2.1.1 | En-tête de colonne vide, infobulles portées par des éléments non focalisables |

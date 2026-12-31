@@ -195,8 +195,8 @@ final class ChallengeForm
             'workday_enabled'  => \GlpiPlugin\Configurationglpiauto\Workday\WorkdaySettings::get()['enabled'],
             'workday_url'      => ConfigSettings::url(ConfigSettings::TAB_WORKDAY),
             'new_url'          => ConfigSettings::url(ConfigSettings::TAB_TEAM),
-            'group_dropdown'   => $canEdit ? Group::dropdown(['name' => 'groups_id', 'value' => $form['groups_id'], 'entity' => $_SESSION['glpiactiveentities'] ?? [], 'condition' => ['is_assign' => 1], 'width' => '100%', 'display' => false]) : '',
-            'entity_dropdown'  => $canEdit ? Entity::dropdown(['name' => 'entities_id', 'value' => $form['entities_id'], 'entity' => $_SESSION['glpiactiveentities'] ?? [], 'width' => '100%', 'display' => false]) : '',
+            'group_dropdown'   => $canEdit ? Group::dropdown(['name' => 'groups_id', 'value' => $form['groups_id'], 'entity' => $_SESSION['glpiactiveentities'] ?? [], 'condition' => ['is_assign' => 1], 'width' => '100%', 'display' => false, 'comments' => false]) : '',
+            'entity_dropdown'  => $canEdit ? Entity::dropdown(['name' => 'entities_id', 'value' => $form['entities_id'], 'entity' => $_SESSION['glpiactiveentities'] ?? [], 'width' => '100%', 'display' => false, 'comments' => false]) : '',
             'badge_groups_dropdown' => $canEdit ? (string) \Dropdown::showFromArray('team_badge_groups', self::visibleGroups(), ['multiple' => true, 'values' => $settings['groups'], 'width' => '100%', 'display' => false]) : '',
         ];
     }
