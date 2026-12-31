@@ -171,12 +171,12 @@
             {
                 "key": "contract",
                 "name": "Faire relire un contrat : préparer sa demande",
-                "text": "Utilisez le formulaire « Demande de relecture ou signature de contrat » du catalogue de services, le plus tôt possible avant la date de signature.\n\n- Joignez la dernière version du document, si possible modifiable.\n- Indiquez l'autre partie, l'objet et le montant.\n- Signalez les points qui vous posent question.\n\nNe signez pas et ne donnez pas d'accord par message avant la réponse du service juridique."
+                "text": "Utilisez le formulaire « Demande de relecture ou signature de contrat » du catalogue de services, le plus tôt possible avant la date de signature.\n\n- Joignez la dernière version du document, si possible modifiable.\n- Indiquez l'autre partie, l'objet et le montant.\n- Signalez les points qui vous posent question.\n\nLe service juridique vous répond avant la signature."
             },
             {
                 "key": "contact",
                 "name": "Quand contacter le service juridique",
-                "text": "Contactez le service juridique dès que vous avez un doute, par exemple :\n\n- avant de signer un contrat ou des conditions générales ;\n- à la réception d'une réclamation ou d'un courrier d'avocat ;\n- avant un nouveau traitement de données personnelles.\n\nTransmettez les faits et les dates. Gardez les documents originaux et ne répondez pas à une réclamation avant d'avoir reçu un avis."
+                "text": "Contactez le service juridique dès que vous avez un doute, par exemple :\n\n- avant de signer un contrat ou des conditions générales ;\n- à la réception d'une réclamation ou d'un courrier d'avocat ;\n- avant un nouveau traitement de données personnelles.\n\nTransmettez les faits, les dates et les documents reçus."
             }
         ],
         "forms": [

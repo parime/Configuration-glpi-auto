@@ -171,12 +171,12 @@
             {
                 "key": "contract",
                 "name": "Having a contract reviewed: preparing your request",
-                "text": "Use the \"Contract review or signature request\" form in the service catalogue, as early as possible before the signing date.\n\n- Attach the latest version of the document, editable if possible.\n- Give the other party, the purpose and the amount.\n- Point out what you have questions about.\n\nDo not sign and do not agree by message before the legal department has answered."
+                "text": "Use the \"Contract review or signature request\" form in the service catalogue, as early as possible before the signing date.\n\n- Attach the latest version of the document, editable if possible.\n- Give the other party, the purpose and the amount.\n- Point out what you have questions about.\n\nThe legal department answers you before the signature."
             },
             {
                 "key": "contact",
                 "name": "When to contact the legal department",
-                "text": "Contact the legal department as soon as you have a doubt, for example:\n\n- before signing a contract or terms and conditions;\n- when you receive a claim or a letter from a lawyer;\n- before a new use of personal data.\n\nPass on the facts and the dates. Keep the original documents and do not answer a claim before you have received advice."
+                "text": "Contact the legal department as soon as you have a doubt, for example:\n\n- before signing a contract or terms and conditions;\n- when you receive a claim or a letter from a lawyer;\n- before a new use of personal data.\n\nPass on the facts, the dates and the documents you received."
             }
         ],
         "forms": [

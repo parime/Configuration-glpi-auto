@@ -14769,7 +14769,7 @@ msgid "Il est dans la corbeille de GLPI : restaurez-le là-bas pour l'utiliser."
 msgstr "Está na lixeira do GLPI: restaure-o lá para usá-lo."
 
 msgid "Ce groupe ne peut pas recevoir de tickets : cochez « Attribué à » sur sa fiche."
-msgstr "Este grupo não pode receber chamados: marque “Atribuído para” na ficha dele."
+msgstr "Este grupo não pode receber chamados: marque “Atribuído” na ficha dele."
 
 msgid "Ce collecteur existait déjà : ses règles ne sont pas modifiées."
 msgstr "Este coletor já existia: as regras dele não são alteradas."

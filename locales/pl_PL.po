@@ -14751,7 +14751,7 @@ msgid "Ce groupe ne peut pas recevoir de tickets : cochez « Attribué à » sur
 msgstr "Ta grupa nie może otrzymywać zgłoszeń: zaznacz „Przypisane do” na jej karcie."
 
 msgid "Ce collecteur existait déjà : ses règles ne sont pas modifiées."
-msgstr "Ten kolektor już istniał: jego reguły nie są zmieniane."
+msgstr "Ten odbiornik już istniał: jego reguły nie są zmieniane."
 
 msgid "GLPI a refusé la création."
 msgstr "GLPI odrzuciło utworzenie."
@@ -14772,10 +14772,10 @@ msgid "Formulaire"
 msgstr "Formularz"
 
 msgid "Collecteur de courriels"
-msgstr "Kolektor poczty"
+msgstr "Odbiornik poczty"
 
 msgid "Règle du collecteur"
-msgstr "Reguła kolektora"
+msgstr "Reguła odbiornika"
 
 msgid "Ressources humaines"
 msgstr "Dział kadr"
@@ -14810,14 +14810,14 @@ msgid "Adresse de la boîte"
 msgstr "Adres skrzynki"
 
 msgid "Après la publication, ouvrez le collecteur dans GLPI : vérifiez la connexion (IMAP, SSL, port 993 par défaut), indiquez le compte et le mot de passe, testez, puis activez-le."
-msgstr "Po publikacji otwórz kolektor w GLPI: sprawdź połączenie (domyślnie IMAP, SSL, port 993), podaj konto i hasło, przetestuj, a następnie go włącz."
+msgstr "Po publikacji otwórz odbiornik w GLPI: sprawdź połączenie (domyślnie IMAP, SSL, port 993), podaj konto i hasło, przetestuj, a następnie go włącz."
 
 #, php-format
 msgid "Dans : %s"
 msgstr "W: %s"
 
 msgid "Facultatif : les courriels envoyés à cette adresse deviendront des tickets de l'espace. Le collecteur est créé désactivé, sans compte ni mot de passe."
-msgstr "Opcjonalnie: wiadomości wysłane na ten adres staną się zgłoszeniami przestrzeni. Kolektor jest tworzony jako wyłączony, bez konta i hasła."
+msgstr "Opcjonalnie: wiadomości wysłane na ten adres staną się zgłoszeniami przestrzeni. Odbiornik jest tworzony jako wyłączony, bez konta i hasła."
 
 msgid "Obligatoire"
 msgstr "Wymagane"
@@ -14885,7 +14885,7 @@ msgid "Ceci est un brouillon : rien n'est créé dans GLPI avant la publication.
 msgstr "To jest szkic: przed publikacją w GLPI nic nie powstaje. Odznacz to, czego nie potrzebujesz, i dostosuj teksty."
 
 msgid "Complétez le compte et le mot de passe du collecteur, testez-le, puis activez-le"
-msgstr "Uzupełnij konto i hasło kolektora, przetestuj go, a następnie włącz"
+msgstr "Uzupełnij konto i hasło odbiornika, przetestuj go, a następnie włącz"
 
 msgid "Enregistrer et vérifier avant de publier"
 msgstr "Zapisz i sprawdź przed publikacją"

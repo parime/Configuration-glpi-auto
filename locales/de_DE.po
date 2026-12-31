@@ -14976,10 +14976,10 @@ msgid "Il est dans la corbeille de GLPI : restaurez-le là-bas pour l'utiliser."
 msgstr "Es liegt im GLPI-Papierkorb: Stellen Sie es dort wieder her, um es zu verwenden."
 
 msgid "Ce groupe ne peut pas recevoir de tickets : cochez « Attribué à » sur sa fiche."
-msgstr "Diese Gruppe kann keine Tickets erhalten: Aktivieren Sie „Zugewiesen an“ auf ihrer Seite."
+msgstr "Diese Gruppe kann keine Tickets erhalten: Aktivieren Sie „Bearbeiter“ auf ihrer Seite."
 
 msgid "Ce collecteur existait déjà : ses règles ne sont pas modifiées."
-msgstr "Dieser Mail-Empfänger war bereits vorhanden: Seine Regeln werden nicht geändert."
+msgstr "Dieser E-Mail-Empfänger war bereits vorhanden: Seine Regeln werden nicht geändert."
 
 msgid "GLPI a refusé la création."
 msgstr "GLPI hat die Erstellung abgelehnt."
@@ -15000,10 +15000,10 @@ msgid "Formulaire"
 msgstr "Formular"
 
 msgid "Collecteur de courriels"
-msgstr "Mail-Empfänger"
+msgstr "E-Mail-Empfänger"
 
 msgid "Règle du collecteur"
-msgstr "Regel des Mail-Empfängers"
+msgstr "Regel des E-Mail-Empfängers"
 
 msgid "Ressources humaines"
 msgstr "Personalabteilung"
@@ -15038,14 +15038,14 @@ msgid "Adresse de la boîte"
 msgstr "Adresse des Postfachs"
 
 msgid "Après la publication, ouvrez le collecteur dans GLPI : vérifiez la connexion (IMAP, SSL, port 993 par défaut), indiquez le compte et le mot de passe, testez, puis activez-le."
-msgstr "Öffnen Sie nach der Veröffentlichung den Mail-Empfänger in GLPI: Prüfen Sie die Verbindung (standardmäßig IMAP, SSL, Port 993), geben Sie Konto und Passwort ein, testen Sie ihn und aktivieren Sie ihn dann."
+msgstr "Öffnen Sie nach der Veröffentlichung den E-Mail-Empfänger in GLPI: Prüfen Sie die Verbindung (standardmäßig IMAP, SSL, Port 993), geben Sie Konto und Passwort ein, testen Sie ihn und aktivieren Sie ihn dann."
 
 #, php-format
 msgid "Dans : %s"
 msgstr "In: %s"
 
 msgid "Facultatif : les courriels envoyés à cette adresse deviendront des tickets de l'espace. Le collecteur est créé désactivé, sans compte ni mot de passe."
-msgstr "Optional: E-Mails an diese Adresse werden zu Tickets des Bereichs. Der Mail-Empfänger wird deaktiviert erstellt, ohne Konto und Passwort."
+msgstr "Optional: E-Mails an diese Adresse werden zu Tickets des Bereichs. Der E-Mail-Empfänger wird deaktiviert erstellt, ohne Konto und Passwort."
 
 msgid "Obligatoire"
 msgstr "Pflichtfeld"
@@ -15113,7 +15113,7 @@ msgid "Ceci est un brouillon : rien n'est créé dans GLPI avant la publication.
 msgstr "Dies ist ein Entwurf: Vor der Veröffentlichung wird in GLPI nichts erstellt. Wählen Sie ab, was Sie nicht brauchen, und passen Sie die Texte an."
 
 msgid "Complétez le compte et le mot de passe du collecteur, testez-le, puis activez-le"
-msgstr "Tragen Sie Konto und Passwort des Mail-Empfängers ein, testen Sie ihn und aktivieren Sie ihn dann"
+msgstr "Tragen Sie Konto und Passwort des E-Mail-Empfängers ein, testen Sie ihn und aktivieren Sie ihn dann"
 
 msgid "Enregistrer et vérifier avant de publier"
 msgstr "Speichern und vor der Veröffentlichung prüfen"
