@@ -62,8 +62,13 @@ final class SpaceCatalog
         if (!self::exists($service, $language)) {
             throw new \InvalidArgumentException('Service ou langue inconnu.');
         }
+        // Le nom du fichier est une constante : la langue reçue ne sert jamais à composer un chemin.
+        $file = match ($language) {
+            'fr_FR' => 'fr_FR.json',
+            'en_GB' => 'en_GB.json',
+        };
         self::$loaded[$language] ??= (array) json_decode(
-            (string) file_get_contents(dirname(__DIR__, 2) . '/data/service-spaces/' . $language . '.json'),
+            (string) file_get_contents(dirname(__DIR__, 2) . '/data/service-spaces/' . $file),
             true
         );
 
