@@ -145,8 +145,8 @@ final class DayAgenda
             'to'      => $to === $end ? '24:00' : substr($to, 11, 5),
             'name'    => $name !== '' ? $name : __('Sans titre', 'configurationglpiauto'),
             'type'    => (string) $type::getTypeName(1),
-            // Un événement du planning n'a pas d'icône propre : GLPI renvoie alors une icône vide.
-            'icon'    => str_starts_with($icon, 'ti ') ? $icon : 'ti ti-calendar-event',
+            // Un événement du planning n'a pas d'icône propre : GLPI renvoie alors une icône invisible.
+            'icon'    => $icon === '' || str_contains($icon, 'invisible') ? 'ti ti-calendar-event' : $icon,
             'url'     => (string) ($event['url'] ?? ''),
             'done'    => (int) ($event['state'] ?? Planning::INFO) === Planning::DONE,
             'moment'  => match (true) {

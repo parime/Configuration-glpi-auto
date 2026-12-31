@@ -213,6 +213,7 @@ final class WorkdayTest extends TestCase
         $this->assertSame(DayAgenda::NEXT, $items['Tâche de problème']['moment']);
         $this->assertSame('15:00', $items['Point hebdomadaire']['from']);
         $this->assertSame('15:30', $items['Point hebdomadaire']['to']);
+        $this->assertStringNotContainsString('invisible', $items['Point hebdomadaire']['icon']);
         $this->assertArrayNotHasKey('Demain', $items);
     }
 
