@@ -205,7 +205,7 @@ final class SpacePublisher
      *
      * @param array{itemtype: string, id: int} $tracked
      */
-    private static function load(array $tracked): ?CommonDBTM
+    public static function load(array $tracked): ?CommonDBTM
     {
         $item = getItemForItemtype($tracked['itemtype']);
 

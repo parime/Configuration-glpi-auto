@@ -105,6 +105,28 @@ class ServiceSpace extends ServiceSpaceBase
     }
 
     /**
+     * Ce que cet espace a créé : clé de l'élément => type et identifiant.
+     *
+     * @return array<string, array{itemtype: string, id: int}>
+     */
+    public function getCreated(): array
+    {
+        $created = json_decode((string) ($this->fields['published'] ?? ''), true);
+
+        return is_array($created) ? $created : [];
+    }
+
+    /**
+     * Éléments créés et toujours présents dans GLPI : leurs textes se modifient là-bas.
+     *
+     * @return list<string>
+     */
+    public function getLockedKeys(): array
+    {
+        return array_keys(array_filter($this->getCreated(), static fn (array $tracked): bool => SpacePublisher::load($tracked) !== null));
+    }
+
+    /**
      * Espaces des entités actives, les plus récents d'abord.
      *
      * @return list<array<string, mixed>>

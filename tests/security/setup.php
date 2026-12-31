@@ -91,6 +91,16 @@ if (($argv[1] ?? '') === 'xss') {
         'history'  => \GlpiPlugin\Configurationglpiauto\ConfigHistory::captureManual($config, $canary),
         'fueltype' => (int) (new \GlpiPlugin\Configurationglpiauto\FuelType())->add(['name' => $canary, 'comment' => $canary]),
     ];
+    // #473 : brouillon d'espace de service, charge dans chaque texte modifiable.
+    $content = \GlpiPlugin\Configurationglpiauto\Space\SpaceContent::defaults('hr', 'fr_FR');
+    $content['group']['name'] = $canary;
+    $content['categories']['root']['name'] = $canary;
+    $content['articles']['leave'] = ['include' => true, 'name' => $canary, 'text' => $canary];
+    $content['forms']['leave'] = ['include' => true, 'name' => $canary, 'description' => $canary];
+    $content['collector'] = ['include' => true, 'address' => $canary, 'server' => $canary];
+    $ids['space'] = (int) (new \GlpiPlugin\Configurationglpiauto\Space\ServiceSpace())->add(
+        \GlpiPlugin\Configurationglpiauto\Space\ServiceSpace::draftInput('hr', 'fr_FR', 0, true, $content)
+    );
     // #609 : règle créée par un import (préfixe et valeur piégés), relue depuis l'historique.
     $rows = \GlpiPlugin\Configurationglpiauto\RuleImport\RuleTableParser::parse(
         "critere;valeur;profil\nmemberof;" . $canary . ";Self-Service\n",
@@ -251,5 +261,11 @@ $ids = [
     'history' => \GlpiPlugin\Configurationglpiauto\ConfigHistory::captureManual($config, 'Point securite'),
     'fueltype' => (int) (new \GlpiPlugin\Configurationglpiauto\FuelType())->add(['name' => 'Carburant securite']),
 ];
+// #473 : brouillon d'espace de service avec un collecteur, dans l'entité racine.
+$content = \GlpiPlugin\Configurationglpiauto\Space\SpaceContent::defaults('hr', 'fr_FR');
+$content['collector'] = ['include' => true, 'address' => 'rh@exemple.test', 'server' => 'imap.exemple.test'];
+$ids['space'] = (int) (new \GlpiPlugin\Configurationglpiauto\Space\ServiceSpace())->add(
+    \GlpiPlugin\Configurationglpiauto\Space\ServiceSpace::draftInput('hr', 'fr_FR', 0, true, $content)
+);
 
 echo json_encode($ids), "\n";

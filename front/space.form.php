@@ -53,11 +53,10 @@ if (isset($_POST['save']) || isset($_POST['review'])) {
     $content = (array) ($_POST['content'] ?? []);
     if ($id > 0) {
         $item->check($id, UPDATE);
-        $created = $item->getCreated();
         $previous = SpaceContent::decode($service, $language, (string) $item->fields['content']);
         $item->update(['id' => $id, 'content' => ServiceSpace::encode(
-            SpaceContent::fromInput($service, $language, $content, $previous, array_keys($created))
-        )] + ($created === [] ? ['is_recursive' => empty($_POST['is_recursive']) ? 0 : 1] : []));
+            SpaceContent::fromInput($service, $language, $content, $previous, $item->getLockedKeys())
+        )] + ($item->getCreated() === [] ? ['is_recursive' => empty($_POST['is_recursive']) ? 0 : 1] : []));
     } else {
         $input = ServiceSpace::draftInput(
             $service,
