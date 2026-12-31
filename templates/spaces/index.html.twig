@@ -1,0 +1,87 @@
+{#
+ # -------------------------------------------------------------------------
+ # Configuration GLPI Auto plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/Configuration-glpi-auto
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #473 : espaces de service (préparation et liste) #}
+<div class="container-fluid">
+   {% include '@configurationglpiauto/_page_help.html.twig' with {
+      page: 'spaces',
+      purpose: __('Préparer l\'espace d\'un service (ressources humaines, services généraux, juridique) : son groupe, ses catégories, ses formulaires, ses articles et, si vous le voulez, sa boîte aux lettres.', 'configurationglpiauto'),
+      expected: __('Choisissez un service et une entité, adaptez les textes proposés, enregistrez le brouillon, puis publiez-le. Rien n\'est créé dans GLPI avant la publication.', 'configurationglpiauto'),
+   } %}
+
+   {% if can_create %}
+      <form method="get" action="{{ form_url }}" class="card mb-3">
+         <div class="card-header"><h2 class="card-title"><i class="ti ti-layout-grid-add me-1" aria-hidden="true"></i>{{ __('Préparer un espace', 'configurationglpiauto') }}</h2></div>
+         <div class="card-body">
+            <fieldset class="mb-3">
+               <legend class="form-label">{{ __('Service', 'configurationglpiauto') }}</legend>
+               <div class="d-flex flex-wrap gap-3">
+                  {% for key, service in services %}
+                     <label class="form-check mb-0">
+                        <input type="radio" class="form-check-input" name="service" value="{{ key }}"{{ loop.first ? ' checked' }}>
+                        <span class="form-check-label"><i class="{{ service.icon }} me-1" aria-hidden="true"></i>{{ service.name }}</span>
+                     </label>
+                  {% endfor %}
+               </div>
+            </fieldset>
+            <div class="row g-3">
+               <div class="col-md-6">
+                  <div class="form-label">{{ __('Entité où tout sera créé', 'configurationglpiauto') }}</div>
+                  {{ entity_dropdown|raw }}
+               </div>
+               <div class="col-md-6">
+                  <label class="form-label" for="cga-space-language">{{ __('Langue des textes', 'configurationglpiauto') }}</label>
+                  <select class="form-select" id="cga-space-language" name="language">
+                     {% for code, name in languages %}<option value="{{ code }}"{{ code == language ? ' selected' }}>{{ name }}</option>{% endfor %}
+                  </select>
+               </div>
+            </div>
+         </div>
+         <div class="card-footer">
+            <button type="submit" class="btn btn-primary"><i class="ti ti-eye me-1" aria-hidden="true"></i>{{ __('Voir ce qui sera créé', 'configurationglpiauto') }}</button>
+         </div>
+      </form>
+   {% endif %}
+
+   <div class="card">
+      <div class="card-header"><h2 class="card-title"><i class="ti ti-list me-1" aria-hidden="true"></i>{{ __('Espaces préparés', 'configurationglpiauto') }}</h2></div>
+      {% if spaces is empty %}
+         <div class="card-body text-muted">{{ __('Aucun espace pour le moment.', 'configurationglpiauto') }}</div>
+      {% else %}
+         <div class="table-responsive">
+            <table class="table table-vcenter card-table">
+               <thead>
+                  <tr>
+                     <th>{{ __('Service', 'configurationglpiauto') }}</th>
+                     <th>{{ __('Entité', 'configurationglpiauto') }}</th>
+                     <th>{{ __('État', 'configurationglpiauto') }}</th>
+                     <th>{{ __('Dernière modification', 'configurationglpiauto') }}</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for space in spaces %}
+                     <tr>
+                        <td><a class="text-decoration-underline" href="{{ form_url }}?id={{ space.id }}"><i class="{{ space.icon }} me-1" aria-hidden="true"></i>{{ services[space.service].name }}</a> <span class="text-muted small">{{ languages[space.language] }}</span></td>
+                        <td>{{ space.entity }}</td>
+                        <td><span class="badge {{ statuses[space.status][1] }}">{{ statuses[space.status][0] }}</span></td>
+                        <td>{{ space.date }}</td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      {% endif %}
+   </div>
+</div>

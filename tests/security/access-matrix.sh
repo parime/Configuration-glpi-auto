@@ -69,9 +69,9 @@ done
 P=$BASE/plugins/configurationglpiauto/front
 A=$BASE/plugins/configurationglpiauto/ajax
 case "$ROLE" in
-  none)     OPEN=403; AUDIT=403; AUDIT_FIX=403; JIRA=403; NET=403; MAILTEST=403; DOCKER=403; HELPDESK=403 ;;
-  delegate) OPEN=200; AUDIT=403; AUDIT_FIX=403; JIRA=403; NET=403; MAILTEST=403; DOCKER=403; HELPDESK=403 ;;
-  *)        OPEN=200; AUDIT=200; AUDIT_FIX=302; JIRA=200; NET=200; MAILTEST=404; DOCKER=404; HELPDESK=400 ;;
+  none)     OPEN=403; SPACE=403; AUDIT=403; AUDIT_FIX=403; JIRA=403; NET=403; MAILTEST=403; DOCKER=403; HELPDESK=403 ;;
+  delegate) OPEN=200; SPACE=302; AUDIT=403; AUDIT_FIX=403; JIRA=403; NET=403; MAILTEST=403; DOCKER=403; HELPDESK=403 ;;
+  *)        OPEN=200; SPACE=302; AUDIT=200; AUDIT_FIX=302; JIRA=200; NET=200; MAILTEST=404; DOCKER=404; HELPDESK=400 ;;
 esac
 
 # --- Chaque page du plugin : refusee sans droit, utilisable avec ---
@@ -79,6 +79,14 @@ expect "front/wizard.php"                       $OPEN "$(code "$P/wizard.php")"
 expect "front/profile.php"                      $OPEN "$(code "$P/profile.php")"
 expect "front/profile.form.php (blueprint)"     $OPEN "$(code "$P/profile.form.php?id=$(id profile)")"
 expect "front/blueprint_import.php"             $OPEN "$(code "$P/blueprint_import.php")"
+# Issue #473 : espaces de service, droit des profils et Blueprints ; un service inconnu renvoie a la
+# liste. Publier avec une empreinte perimee n ecrit rien (la CI compare les objets natifs).
+expect "front/space.php"                        $OPEN "$(code "$P/space.php")"
+expect "front/space.form.php (nouvel espace)"   $OPEN "$(code "$P/space.form.php?service=hr&language=fr_FR&entities_id=0")"
+expect "front/space.form.php (brouillon)"       $OPEN "$(code "$P/space.form.php?id=$(id space)")"
+expect "front/space.form.php (confirmation)"    $OPEN "$(code "$P/space.form.php?id=$(id space)&review=1")"
+expect "front/space.form.php (enregistrement)"  $SPACE "$(code -d "save=1&service=legal&language=en_GB&entities_id=0&_glpi_csrf_token=$(csrf)" "$P/space.form.php")"
+expect "front/space.form.php (publication)"     $OPEN "$(code -d "publish=1&id=$(id space)&fingerprint=faux&_glpi_csrf_token=$(csrf)" "$P/space.form.php")"
 expect "front/history.php"                      $OPEN "$(code "$P/history.php")"
 # Issue #345 : import Jira, exige aussi le droit natif de creer des tickets (absent du delegue).
 expect "front/jiraimport.php"                   $JIRA "$(code "$P/jiraimport.php")"
@@ -156,6 +164,10 @@ if [ "$ROLE" = delegate ]; then
     -d "finish=1&validation_supervisor_routing_enabled=1&field_unicity_enabled=1&manufacturer_dictionary_enabled=1&software_dictionary_enabled=1&os_dictionary_enabled=1&virtual_printers_ignored=1&software_categories_enabled=1&asset_types_enabled=1&assetsign_triggers_enabled=1&custom_palette_enabled=1&mail_collectors_enabled=1&mail_collectors%5B0%5D%5Baddress%5D=support%40exemple.test&mail_collectors%5B0%5D%5Bserver%5D=imap.exemple.test&mail_reject_auto_replies=1&mail_allowed_domains=exemple.test&_glpi_csrf_token=$(csrf)" \
     "$P/wizard.php" > /dev/null
   calendar_is_json "assistant soumis avec une charge XSS"
+  # Issue #473 : publication confirmee avec la vraie empreinte. Sans droit natif sur les collecteurs et
+  # leurs regles, rien n est cree de ce cote (snapshot) et l espace le dit.
+  fingerprint=$(page "$P/space.form.php?id=$(id space)&review=1" | grep -o 'name="fingerprint" value="[^"]*"' | sed 's/.*value="//;s/"//')
+  code -d "publish=1&id=$(id space)&fingerprint=$fingerprint&_glpi_csrf_token=$(csrf)" "$P/space.form.php" > /dev/null
   # Blueprint piege (memes charges, stockees dans le fichier) restaure en entier.
   code -d "restore_all=1&itemtype=GlpiPlugin%5CConfigurationglpiauto%5CConfigurationProfile&id=$(id profile)&_glpi_csrf_token=$(csrf)" \
     "$P/history_restore.php" > /dev/null

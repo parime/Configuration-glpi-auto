@@ -135,6 +135,9 @@ Toutes les autres captures d'écran (les 20 étapes en détail) sont dans le [tu
 - Configuration exportee en Blueprint JSON et reappliquee sur une autre instance, depuis la page
   « Profils et Blueprints » ou en ligne de commande (`bin/console`), ecarts au Blueprint signales,
   historique des configurations appliquees avec restauration
+- Espaces par service (RH, services generaux, juridique) prepares en brouillon puis publies dans l'entite
+  choisie : groupe, categories, formulaires, articles de FAQ et collecteur desactive, apercu et
+  confirmation, sans doublon, textes en francais ou en anglais
 - Plan d'adressage colle depuis un tableur ou importe en CSV : VLAN et reseaux IP crees, controles
   de coherence
 - Referentiels importes depuis un tableau CSV (entites, lieux, groupes, categories de tickets et de
@@ -244,7 +247,7 @@ GLPI Auto** (onglet « Général ») résume tout cela : contenu, emplacement, f
 d'intégrité, commandes.
 
 **Ce qui est sauvegardé** : toutes les tables du plugin (structure et lignes : réglages de
-l'assistant, Blueprints, historique et points de sauvegarde, profils d'import CSV, correspondance
+l'assistant, Blueprints, espaces de service, historique et points de sauvegarde, profils d'import CSV, correspondance
 des tickets importés (Jira, iTop, Zendesk, Freshdesk, Znuny, CSV), historique des audits, essais et blocages de connexion, journal
 antivirus...), ses réglages rangés dans la configuration de GLPI (antivirus, « Ma journée », arrivées et départs,
 catégories de sécurité, couleur des notifications) et ses droits dans chaque profil. Les objets que

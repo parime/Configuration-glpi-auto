@@ -37,6 +37,7 @@ use GlpiPlugin\Configurationglpiauto\Lookup;
 use GlpiPlugin\Configurationglpiauto\NotificationTargetConfig;
 use GlpiPlugin\Configurationglpiauto\PluginTemplate;
 use GlpiPlugin\Configurationglpiauto\Profile;
+use GlpiPlugin\Configurationglpiauto\Space\ServiceSpace;
 use GlpiPlugin\Configurationglpiauto\StateBuilder;
 use Migration;
 use Notification;
@@ -85,6 +86,7 @@ final class Installer
         'glpi_plugin_configurationglpiauto_loginblocks',
         'glpi_plugin_configurationglpiauto_antiviruslogs',
         'glpi_plugin_configurationglpiauto_guides',
+        'glpi_plugin_configurationglpiauto_spaces',
     ];
 
     public function install(Migration $migration): bool
@@ -934,6 +936,11 @@ final class Installer
             return false;
         }
 
+        // Issue #473 : espaces de service en brouillon et trace de ce qu'ils ont créé.
+        if (!$this->installSpacesTable()) {
+            return false;
+        }
+
         // Issue #466 : historique des audits (note de durcissement et statut de chaque contrôle).
         if (!$DB->tableExists(\GlpiPlugin\Configurationglpiauto\Audit\AuditHistory::TABLE)) {
             $charset   = DBConnection::getDefaultCharset();
@@ -1333,6 +1340,49 @@ final class Installer
         ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}";
         if (!$DB->doQuery($query)) {
             \Toolbox::logInFile('sql-errors', sprintf("[configurationglpiauto] %s: %s\n", Guide::TABLE, $DB->error()));
+
+            return false;
+        }
+
+        return true;
+    }
+
+    /**
+     * Issue #473 : espaces de service (brouillon, puis identifiants des objets publiés).
+     */
+    private function installSpacesTable(): bool
+    {
+        global $DB;
+
+        if ($DB->tableExists(ServiceSpace::TABLE)) {
+            return true;
+        }
+        $charset   = DBConnection::getDefaultCharset();
+        $collation = DBConnection::getDefaultCollation();
+        $keySign   = DBConnection::getDefaultPrimaryKeySignOption();
+
+        $query = "CREATE TABLE `" . ServiceSpace::TABLE . "` (
+            `id` int {$keySign} NOT NULL AUTO_INCREMENT,
+            `name` varchar(255) NOT NULL DEFAULT '',
+            `service` varchar(32) NOT NULL DEFAULT '',
+            `language` varchar(10) NOT NULL DEFAULT 'fr_FR',
+            `entities_id` int {$keySign} NOT NULL DEFAULT 0,
+            `is_recursive` tinyint NOT NULL DEFAULT 0,
+            `status` varchar(16) NOT NULL DEFAULT 'draft',
+            `content` longtext,
+            `published` longtext,
+            `users_id` int {$keySign} NOT NULL DEFAULT 0,
+            `date_publication` timestamp NULL DEFAULT NULL,
+            `date_creation` timestamp NULL DEFAULT NULL,
+            `date_mod` timestamp NULL DEFAULT NULL,
+            PRIMARY KEY (`id`),
+            KEY `entities_id` (`entities_id`),
+            KEY `is_recursive` (`is_recursive`),
+            KEY `users_id` (`users_id`),
+            KEY `date_mod` (`date_mod`)
+        ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}";
+        if (!$DB->doQuery($query)) {
+            \Toolbox::logInFile('sql-errors', sprintf("[configurationglpiauto] %s: %s\n", ServiceSpace::TABLE, $DB->error()));
 
             return false;
         }

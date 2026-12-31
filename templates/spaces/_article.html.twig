@@ -1,0 +1,23 @@
+{#
+ # -------------------------------------------------------------------------
+ # Configuration GLPI Auto plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/Configuration-glpi-auto
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Texte simple d'un article (SpaceContent::blocks()) mis en paragraphes et en listes. #}
+{%- for block in blocks -%}
+   {%- if block.list -%}
+      <ul>{% for line in block.lines %}<li>{{ line }}</li>{% endfor %}</ul>
+   {%- else -%}
+      <p>{% for line in block.lines %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>
+   {%- endif -%}
+{%- endfor -%}
