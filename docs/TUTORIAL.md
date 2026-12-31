@@ -596,6 +596,36 @@ ce que ses droits et ses entités actives lui permettent de lire.
 Le bouton « Actualiser » relit les tickets et l'agenda ; rien n'est relu tout seul, pour ne pas
 prolonger la session d'un poste laissé ouvert.
 
+**Base de connaissances : la carte et les parcours guidés** : deux aides pour trouver une réponse avant
+d'ouvrir un ticket. Elles sont désactivées par défaut : Configuration > Plugins > Configuration GLPI
+Auto, onglet « Connaissances ». Elles s'ouvrent ensuite depuis Outils > Base de connaissances, onglets
+« Être guidé » et « Carte » (sur GLPI 12, qui ouvre la base sur un article, ces onglets sont ceux de
+l'article), et depuis l'entrée « Trouver une solution » du menu de l'interface simplifiée. Aucun article
+n'est modifié.
+
+- **La carte** : les articles rangés en arbre, par catégorie sur GLPI 11, sous leur article parent sur
+  GLPI 12. Un clic ouvre une branche, un clic sur un titre ouvre l'article. La recherche porte sur les
+  titres, sans tenir compte des accents ni des majuscules. Le bouton « Liste » présente la même chose en
+  liste ; le choix est retenu par le navigateur. Au clavier : Tab pour avancer, Entrée pour ouvrir. Dans
+  les réglages, « Branches affichées » limite la carte à une partie de la base.
+- **Les parcours guidés** : une question par page, une réponse par bouton, et à la fin un article, un
+  formulaire de GLPI ou une simple consigne. Les réponses ne sont pas enregistrées.
+- **Chacun ne voit que ce que GLPI lui ouvre** : un article que la personne ne peut pas lire n'apparaît
+  ni par son nom, ni dans les compteurs. Si un parcours y mène, la page le dit sans le nommer et propose
+  de faire une demande.
+
+*Préparer un parcours*, avec le droit « Administration de la base de connaissances » du profil :
+
+1. Base de connaissances, onglet « Être guidé », bouton « Nouveau parcours » : un nom (« Mon
+   imprimante n'imprime plus »), la première question (« Est-elle allumée ? ») et les personnes visées.
+2. Pour chaque réponse possible, « Ajouter une réponse » : le texte du bouton, puis ce qui suit, soit une
+   autre question, soit la fin (article, formulaire ou consigne).
+3. La page signale les réponses qui ne mènent encore nulle part. Quand il n'en reste plus, « Publier » le
+   rend visible. Une modification qui le rend incomplet le remet en brouillon.
+
+*Limites* : les textes d'un parcours sont écrits dans une seule langue ; la carte montre 3 000 lignes au
+plus et le dit quand elle est coupée ; la FAQ publique, sans connexion, n'est pas concernée.
+
 **Sauvegarde des données du plugin** : avant une désinstallation et avant chaque mise à jour, le
 plugin sauvegarde ses propres données (réglages de l'assistant, Blueprints, historique, droits...).
 La page « Sauvegardes » de Configuration > Plugins > Configuration GLPI Auto (onglet « Général ») dit ce que contient
@@ -1101,6 +1131,35 @@ changes nothing, and everyone only sees what their rights and active entities le
 
 The "Refresh" button reads the tickets and the schedule again; nothing is read automatically, so that a
 workstation left open does not keep its session alive.
+
+**Knowledge base: the map and guided paths**: two ways to find an answer before opening a ticket. They are
+off by default: Setup > Plugins > Configuration GLPI Auto, "Knowledge" tab. They then open from
+Tools > Knowledge base, "Get guided" and "Map" tabs (on GLPI 12, which opens the base on an article, these
+are tabs of the article), and from the "Find a solution" entry of the simplified interface menu. No
+article is changed.
+
+- **The map**: articles arranged as a tree, by category on GLPI 11, under their parent article on
+  GLPI 12. Click a branch to open it, click a title to open the article. The search looks at titles and
+  ignores accents and capitals. The "List" button shows the same content as a list; the browser remembers
+  the choice. With the keyboard: Tab to move, Enter to open. In the settings, "Branches shown" limits the
+  map to part of the base.
+- **Guided paths**: one question per page, one button per answer, and at the end an article, a GLPI form
+  or a simple instruction. Answers are not recorded.
+- **Everyone only sees what GLPI lets them open**: an article the person cannot read appears neither by
+  name nor in the counters. If a path leads to it, the page says so without naming it and offers to make
+  a request.
+
+*Preparing a path*, with the "Knowledge base administration" right of the profile:
+
+1. Knowledge base, "Get guided" tab, "New path" button: a name ("My printer no longer prints"),
+   the first question ("Is it switched on?") and who it is for.
+2. For each possible answer, "Add an answer": the button text, then what comes next, either another
+   question or the end (article, form or instruction).
+3. The page points out the answers that lead nowhere yet. Once there are none left, "Publish" makes the
+   path visible. A change that makes it incomplete turns it back into a draft.
+
+*Limits*: the texts of a path are written in one language only; the map shows 3,000 lines at most and says
+so when it is cut; the public FAQ, without signing in, is not covered.
 
 **Plugin data backup**: before an uninstallation and before each update, the plugin backs up its
 own data (wizard settings, Blueprints, history, rights...). The "Backups" page of Setup > Plugins >

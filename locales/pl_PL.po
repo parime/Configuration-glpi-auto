@@ -15626,3 +15626,630 @@ msgid_plural "Espaces de service"
 msgstr[0] "Przestrzeń działu"
 msgstr[1] "Przestrzenie działów"
 msgstr[2] "Przestrzeni działów"
+
+#: front/guide.form.php templates/knowledge/create.html.twig
+msgid "Nouveau parcours guidé"
+msgstr "Nowa ścieżka pomocy"
+
+#: front/knowledge.php src/Knowledge/KnowledgePage.php
+#: src/Knowledge/KnowledgeTab.php templates/knowledge/_navigation.html.twig
+msgid "Trouver une solution"
+msgstr "Znajdź rozwiązanie"
+
+#: src/ConfigSettings.php
+msgid "Connaissances"
+msgstr "Wiedza"
+
+#: src/Install/BackupPage.php
+msgid "Parcours guidés"
+msgstr "Ścieżki pomocy"
+
+#: src/Knowledge/Guide.php
+msgid "Parcours guidé"
+msgid_plural "Parcours guidés"
+msgstr[0] "Ścieżka pomocy"
+msgstr[1] "Ścieżki pomocy"
+msgstr[2] "Ścieżek pomocy"
+
+#: src/Knowledge/GuideEditor.php
+msgid "Indiquez un titre et une première question."
+msgstr "Podaj tytuł i pierwsze pytanie."
+
+#: src/Knowledge/GuideEditor.php
+msgid ""
+"Parcours créé en brouillon. Ajoutez maintenant les réponses possibles à la "
+"première question."
+msgstr ""
+"Ścieżkę utworzono jako szkic. Dodaj teraz możliwe odpowiedzi na pierwsze "
+"pytanie."
+
+#: src/Knowledge/GuideEditor.php
+msgid "Indiquez un titre."
+msgstr "Podaj tytuł."
+
+#: src/Knowledge/GuideEditor.php
+msgid "Présentation du parcours enregistrée."
+msgstr "Zapisano opis ścieżki."
+
+#: src/Knowledge/GuideEditor.php
+msgid ""
+"Ce parcours n'est pas encore complet : corrigez d'abord les étapes "
+"signalées."
+msgstr ""
+"Ta ścieżka nie jest jeszcze kompletna: najpierw popraw oznaczone kroki."
+
+#: src/Knowledge/GuideEditor.php
+msgid "Parcours publié : visible de tous, interface simplifiée comprise."
+msgstr ""
+"Ścieżka opublikowana: widoczna dla wszystkich, także w interfejsie "
+"uproszczonym."
+
+#: src/Knowledge/GuideEditor.php
+msgid "Parcours publié : visible dans l'interface standard seulement."
+msgstr "Ścieżka opublikowana: widoczna tylko w interfejsie standardowym."
+
+#: src/Knowledge/GuideEditor.php
+msgid "Parcours remis en brouillon : il n'est plus proposé."
+msgstr "Ścieżka jest znów szkicem: nie jest już proponowana."
+
+#: src/Knowledge/GuideEditor.php
+msgid ""
+"Parcours supprimé. Les articles et les formulaires qu'il proposait sont "
+"conservés."
+msgstr ""
+"Ścieżkę usunięto. Artykuły i formularze, które proponowała, pozostają."
+
+#: src/Knowledge/GuideEditor.php
+msgid ""
+"Cet article ou ce formulaire n'existe pas, ou vous ne pouvez pas le lire."
+msgstr "Ten artykuł lub formularz nie istnieje albo nie możesz go czytać."
+
+#: src/Knowledge/GuideEditor.php
+msgid ""
+"Une question qui a déjà des réponses reste une question : supprimez d'abord "
+"ses réponses."
+msgstr ""
+"Pytanie, które ma już odpowiedzi, pozostaje pytaniem: najpierw usuń jego "
+"odpowiedzi."
+
+#: src/Knowledge/GuideEditor.php
+#, php-format
+msgid ""
+"Réponse refusée : un parcours compte %d étapes au plus, et seule une "
+"question reçoit des réponses."
+msgstr ""
+"Odpowiedź odrzucona: ścieżka ma najwyżej %d kroków, a odpowiedzi może mieć "
+"tylko pytanie."
+
+#: src/Knowledge/GuideEditor.php
+msgid "Étape enregistrée."
+msgstr "Krok zapisany."
+
+#: src/Knowledge/GuideEditor.php
+msgid "Réponse supprimée, avec tout ce qui la suivait."
+msgstr "Odpowiedź usunięto wraz ze wszystkim, co po niej następowało."
+
+#: src/Knowledge/GuideEditor.php
+msgid ""
+"La première question ne se supprime pas : modifiez-la, ou supprimez le "
+"parcours."
+msgstr "Pierwszego pytania nie można usunąć: zmień je albo usuń ścieżkę."
+
+#: src/Knowledge/GuideEditor.php
+msgid "Ordre des réponses enregistré."
+msgstr "Zapisano kolejność odpowiedzi."
+
+#: src/Knowledge/GuideEditor.php
+msgid ""
+"Le parcours n'est plus complet : il est repassé en brouillon jusqu'à sa "
+"prochaine publication."
+msgstr ""
+"Ścieżka nie jest już kompletna: do następnej publikacji jest znów szkicem."
+
+#: src/Knowledge/GuideView.php
+msgid "Pour préciser avant de proposer une solution."
+msgstr "Aby doprecyzować przed zaproponowaniem rozwiązania."
+
+#: src/Knowledge/GuideView.php
+msgid "Une autre question"
+msgstr "Kolejne pytanie"
+
+#: src/Knowledge/GuideView.php
+msgid "De la base de connaissances ou de la FAQ."
+msgstr "Z bazy wiedzy lub FAQ."
+
+#: src/Knowledge/GuideView.php
+msgid "Un article"
+msgstr "Artykuł"
+
+#: src/Knowledge/GuideView.php
+msgid "Du catalogue de services, pour faire une demande."
+msgstr "Z katalogu usług, aby złożyć zgłoszenie."
+
+#: src/Knowledge/GuideView.php
+msgid "Un formulaire"
+msgstr "Formularz"
+
+#: src/Knowledge/GuideView.php
+msgid "Un message"
+msgstr "Komunikat"
+
+#: src/Knowledge/GuideView.php
+msgid "Une consigne courte, par exemple un numéro à appeler."
+msgstr "Krótka wskazówka, na przykład numer telefonu."
+
+#: src/Knowledge/GuideView.php
+msgid "Ajoutez au moins une réponse"
+msgstr "Dodaj co najmniej jedną odpowiedź"
+
+#: src/Knowledge/GuideView.php
+msgid "Choisissez l'article ou le formulaire"
+msgstr "Wybierz artykuł lub formularz"
+
+#: src/Knowledge/GuideView.php
+msgid "Complétez le texte"
+msgstr "Uzupełnij tekst"
+
+#: src/Knowledge/KnowledgeMap.php
+msgid "Sans catégorie"
+msgstr "Bez kategorii"
+
+#: src/Knowledge/KnowledgePage.php templates/knowledge/guides.html.twig
+msgid "Être guidé"
+msgstr "Pomoc krok po kroku"
+
+#: src/Knowledge/KnowledgePage.php templates/knowledge/map.html.twig
+msgid "Carte"
+msgstr "Mapa"
+
+#: src/Knowledge/KnowledgeSettings.php
+msgid "Réglages de la base de connaissances enregistrés."
+msgstr "Zapisano ustawienia bazy wiedzy."
+
+#: templates/knowledge/_editor_step.html.twig
+msgid "Ajouter une réponse"
+msgstr "Dodaj odpowiedź"
+
+#: templates/knowledge/_editor_step.html.twig
+#, php-format
+msgid "Ajouter une réponse à « %s »"
+msgstr "Dodaj odpowiedź do „%s”"
+
+#: templates/knowledge/_editor_step.html.twig
+#: templates/knowledge/guides.html.twig
+#, php-format
+msgid "Modifier « %s »"
+msgstr "Edytuj „%s”"
+
+#: templates/knowledge/_editor_step.html.twig
+msgid "Monter"
+msgstr "W górę"
+
+#: templates/knowledge/_editor_step.html.twig
+#, php-format
+msgid "Monter la réponse « %s »"
+msgstr "Przesuń odpowiedź „%s” w górę"
+
+#: templates/knowledge/_editor_step.html.twig
+msgid "Réponse"
+msgstr "Odpowiedź"
+
+#: templates/knowledge/_editor_step.html.twig
+msgid "Supprimé, inactif ou fermé à votre compte"
+msgstr "Usunięty, nieaktywny lub niedostępny dla Twojego konta"
+
+#: templates/knowledge/_header_fields.html.twig
+msgid "Aussi les utilisateurs de l'interface simplifiée qui lisent la FAQ."
+msgstr "Także użytkownicy interfejsu uproszczonego, którzy czytają FAQ."
+
+#: templates/knowledge/_header_fields.html.twig
+msgid "Exemple : Mon imprimante ne fonctionne pas"
+msgstr "Przykład: Moja drukarka nie działa"
+
+#: templates/knowledge/_header_fields.html.twig
+msgid "Interface standard seulement"
+msgstr "Tylko interfejs standardowy"
+
+#: templates/knowledge/_header_fields.html.twig
+msgid "Les techniciens qui lisent la base de connaissances."
+msgstr "Technicy, którzy czytają bazę wiedzy."
+
+#: templates/knowledge/_header_fields.html.twig
+msgid "Présentation (facultatif)"
+msgstr "Opis (opcjonalnie)"
+
+#: templates/knowledge/_header_fields.html.twig
+msgid "Qui peut le suivre, une fois publié"
+msgstr "Kto może z niej korzystać po publikacji"
+
+#: templates/knowledge/_header_fields.html.twig
+msgid "Titre du parcours"
+msgstr "Tytuł ścieżki"
+
+#: templates/knowledge/_header_fields.html.twig
+#: templates/knowledge/guides.html.twig
+msgid "Tout le monde"
+msgstr "Wszyscy"
+
+#: templates/knowledge/_node.html.twig
+#, php-format
+msgid "Articles rangés sous « %s »"
+msgstr "Artykuły w „%s”"
+
+#: templates/knowledge/_node.html.twig templates/knowledge/map.html.twig
+msgid "article"
+msgid_plural "articles"
+msgstr[0] "artykuł"
+msgstr[1] "artykuły"
+msgstr[2] "artykułów"
+
+#: templates/knowledge/_recursive_field.html.twig
+msgid "Proposer aussi dans les sous-entités"
+msgstr "Proponuj także w podjednostkach"
+
+#: templates/knowledge/_settings.html.twig
+msgid "Afficher la carte"
+msgstr "Pokaż mapę"
+
+#: templates/knowledge/_settings.html.twig
+msgid ""
+"Ajoute deux onglets à la base de connaissances, et l'entrée « Trouver une "
+"solution » au menu de l'interface simplifiée. Aucun article n'est modifié, "
+"et chacun ne voit que les articles que GLPI lui ouvre."
+msgstr ""
+"Dodaje dwie karty do bazy wiedzy oraz pozycję „Znajdź rozwiązanie” do menu "
+"interfejsu uproszczonego. Żaden artykuł nie jest zmieniany, a każdy widzi "
+"tylko artykuły, które GLPI mu udostępnia."
+
+#: templates/knowledge/_settings.html.twig
+msgid "Aucune branche cochée : toute la base."
+msgstr "Nie zaznaczono gałęzi: cała baza."
+
+#: templates/knowledge/_settings.html.twig
+msgid "Base de connaissances : carte et parcours guidés"
+msgstr "Baza wiedzy: mapa i ścieżki pomocy"
+
+#: templates/knowledge/_settings.html.twig
+msgid "Branches affichées"
+msgstr "Wyświetlane gałęzie"
+
+#: templates/knowledge/_settings.html.twig
+#, php-format
+msgid ""
+"Branches retenues que vous ne pouvez pas lire, ou supprimées : %d. Elles "
+"sont conservées."
+msgstr ""
+"Wybrane gałęzie, których nie możesz czytać lub które usunięto: %d. Są "
+"zachowane."
+
+#: templates/knowledge/_settings.html.twig
+msgid ""
+"Des questions et des réponses qui mènent à un article ou à un formulaire. "
+"Les utilisateurs ne voient rien tant qu'aucun parcours n'est publié."
+msgstr ""
+"Pytania i odpowiedzi, które prowadzą do artykułu lub formularza. Użytkownicy"
+" nic nie widzą, dopóki żadna ścieżka nie jest opublikowana."
+
+#: templates/knowledge/_settings.html.twig
+msgid ""
+"La base de connaissances n'a pas encore d'article que vous pouvez lire."
+msgstr "Baza wiedzy nie ma jeszcze artykułu, który możesz czytać."
+
+#: templates/knowledge/_settings.html.twig
+msgid "Les articles en arbre cliquable, avec recherche et version en liste."
+msgstr ""
+"Artykuły w klikalnym drzewie, z wyszukiwaniem i wersją w postaci listy."
+
+#: templates/knowledge/_settings.html.twig
+msgid ""
+"Les parcours se préparent dans la base de connaissances, onglet « Être guidé"
+" », avec le droit « Administration de la base de connaissances » du profil "
+"GLPI."
+msgstr ""
+"Ścieżki przygotowuje się w bazie wiedzy, na karcie „Pomoc krok po kroku”, z "
+"uprawnieniem „Administracja bazą wiedzy” profilu GLPI."
+
+#: templates/knowledge/_settings.html.twig
+msgid "Ouvrir la base de connaissances"
+msgstr "Otwórz bazę wiedzy"
+
+#: templates/knowledge/_settings.html.twig
+msgid "Permettre les parcours guidés"
+msgstr "Zezwól na ścieżki pomocy"
+
+#: templates/knowledge/_settings.html.twig
+msgid "Préparer les parcours"
+msgstr "Przygotuj ścieżki"
+
+#: templates/knowledge/_settings.html.twig
+msgid "Voir les profils"
+msgstr "Zobacz profile"
+
+#: templates/knowledge/_step_form.html.twig
+msgid "(elle a déjà des réponses)"
+msgstr "(ma już odpowiedzi)"
+
+#: templates/knowledge/_step_form.html.twig
+msgid "Ajouter la réponse"
+msgstr "Dodaj odpowiedź"
+
+#: templates/knowledge/_step_form.html.twig
+msgid "Article à lire"
+msgstr "Artykuł do przeczytania"
+
+#: templates/knowledge/_step_form.html.twig
+msgid "Exemple : Oui"
+msgstr "Przykład: Tak"
+
+#: templates/knowledge/_step_form.html.twig
+msgid "Explication (facultatif)"
+msgstr "Wyjaśnienie (opcjonalnie)"
+
+#: templates/knowledge/_step_form.html.twig
+msgid "Formulaire à remplir"
+msgstr "Formularz do wypełnienia"
+
+#: templates/knowledge/_step_form.html.twig
+msgid "Message à afficher"
+msgstr "Komunikat do wyświetlenia"
+
+#: templates/knowledge/_step_form.html.twig
+msgid "Modifier la réponse"
+msgstr "Edytuj odpowiedź"
+
+#: templates/knowledge/_step_form.html.twig
+msgid "Nouvelle réponse"
+msgstr "Nowa odpowiedź"
+
+#: templates/knowledge/_step_form.html.twig
+#: templates/knowledge/create.html.twig
+msgid "Première question"
+msgstr "Pierwsze pytanie"
+
+#: templates/knowledge/_step_form.html.twig
+msgid "Proposer ensuite"
+msgstr "Następnie zaproponuj"
+
+#: templates/knowledge/_step_form.html.twig
+msgid "Question à poser"
+msgstr "Pytanie do zadania"
+
+#: templates/knowledge/_step_form.html.twig
+msgid "Si la personne répond"
+msgstr "Jeśli osoba odpowie"
+
+#: templates/knowledge/_step_form.html.twig
+msgid "Supprimer cette réponse ?"
+msgstr "Usunąć tę odpowiedź?"
+
+#: templates/knowledge/_step_form.html.twig
+#, php-format
+msgid "Supprimer cette réponse et les %d étapes qui la suivent ?"
+msgstr "Usunąć tę odpowiedź i następujące po niej kroki (%d)?"
+
+#: templates/knowledge/_step_form.html.twig
+msgid "À la question"
+msgstr "Na pytanie"
+
+#: templates/knowledge/create.html.twig
+msgid "Créer le brouillon"
+msgstr "Utwórz szkic"
+
+#: templates/knowledge/create.html.twig
+msgid "Exemple : Le voyant de l'imprimante est-il allumé ?"
+msgstr "Przykład: Czy lampka drukarki się świeci?"
+
+#: templates/knowledge/create.html.twig
+msgid "Il est créé en brouillon : personne ne le voit avant sa publication."
+msgstr "Powstaje jako szkic: nikt jej nie widzi przed publikacją."
+
+#: templates/knowledge/create.html.twig templates/knowledge/editor.html.twig
+#: templates/knowledge/guide.html.twig
+msgid "Tous les parcours"
+msgstr "Wszystkie ścieżki"
+
+#: templates/knowledge/editor.html.twig
+#, php-format
+msgid ""
+"%d étape reste à compléter avant de pouvoir publier. Elle est signalée ci-"
+"dessous."
+msgid_plural ""
+"%d étapes restent à compléter avant de pouvoir publier. Elles sont signalées"
+" ci-dessous."
+msgstr[0] ""
+"Przed publikacją trzeba uzupełnić jeszcze %d krok. Jest oznaczony poniżej."
+msgstr[1] ""
+"Przed publikacją trzeba uzupełnić jeszcze %d kroki. Są oznaczone poniżej."
+msgstr[2] ""
+"Przed publikacją trzeba uzupełnić jeszcze %d kroków. Są oznaczone poniżej."
+
+#: templates/knowledge/editor.html.twig templates/knowledge/guides.html.twig
+msgid "Essayer"
+msgstr "Wypróbuj"
+
+#: templates/knowledge/editor.html.twig
+msgid "Présentation du parcours"
+msgstr "Opis ścieżki"
+
+#: templates/knowledge/editor.html.twig
+msgid "Publier"
+msgstr "Opublikuj"
+
+#: templates/knowledge/editor.html.twig
+msgid "Questions et réponses"
+msgstr "Pytania i odpowiedzi"
+
+#: templates/knowledge/editor.html.twig
+msgid "Remettre en brouillon"
+msgstr "Przywróć jako szkic"
+
+#: templates/knowledge/editor.html.twig
+msgid ""
+"Supprimer ce parcours ? Les articles et les formulaires sont conservés."
+msgstr "Usunąć tę ścieżkę? Artykuły i formularze pozostają."
+
+#: templates/knowledge/editor.html.twig
+msgid "Supprimer le parcours"
+msgstr "Usuń ścieżkę"
+
+#: templates/knowledge/guide.html.twig
+msgid "Brouillon : essai"
+msgstr "Szkic: próba"
+
+#: templates/knowledge/guide.html.twig
+msgid "Ce parcours n'a pas encore de question."
+msgstr "Ta ścieżka nie ma jeszcze pytania."
+
+#: templates/knowledge/guide.html.twig
+msgid "Ce que nous vous proposons"
+msgstr "Nasza propozycja"
+
+#: templates/knowledge/guide.html.twig
+msgid "Cette question n'a pas encore de réponse."
+msgstr "To pytanie nie ma jeszcze odpowiedzi."
+
+#: templates/knowledge/guide.html.twig
+msgid "Changer"
+msgstr "Zmień"
+
+#: templates/knowledge/guide.html.twig
+#, php-format
+msgid "Changer la réponse « %s »"
+msgstr "Zmień odpowiedź „%s”"
+
+#: templates/knowledge/guide.html.twig
+msgid ""
+"La suite de ce parcours n'est pas ouverte à votre compte, ou n'existe plus. "
+"Contactez votre support informatique."
+msgstr ""
+"Dalsza część tej ścieżki nie jest dostępna dla Twojego konta lub już nie "
+"istnieje. Skontaktuj się z pomocą informatyczną."
+
+#: templates/knowledge/guide.html.twig
+#, php-format
+msgid "Lire l'article « %s »"
+msgstr "Przeczytaj artykuł „%s”"
+
+#: templates/knowledge/guide.html.twig
+#, php-format
+msgid "Ouvrir le formulaire « %s »"
+msgstr "Otwórz formularz „%s”"
+
+#: templates/knowledge/guide.html.twig
+msgid "Question précédente"
+msgstr "Poprzednie pytanie"
+
+#: templates/knowledge/guide.html.twig
+msgid "Recommencer"
+msgstr "Zacznij od nowa"
+
+#: templates/knowledge/guide.html.twig
+msgid "Rien ne convient : faire une demande"
+msgstr "Nic nie pasuje: złóż zgłoszenie"
+
+#: templates/knowledge/guide.html.twig
+msgid "Vos réponses"
+msgstr "Twoje odpowiedzi"
+
+#: templates/knowledge/guides.html.twig
+msgid "Aucun parcours ne vous est ouvert pour le moment."
+msgstr "Obecnie żadna ścieżka nie jest dla Ciebie dostępna."
+
+#: templates/knowledge/guides.html.twig
+msgid ""
+"Aucun parcours pour le moment. Tant qu'aucun n'est publié, les utilisateurs "
+"ne voient rien de cette page."
+msgstr ""
+"Nie ma jeszcze ścieżek. Dopóki żadna nie jest opublikowana, użytkownicy nie "
+"widzą nic z tej strony."
+
+#: templates/knowledge/guides.html.twig
+msgid "Commencer"
+msgstr "Rozpocznij"
+
+#: templates/knowledge/guides.html.twig
+#, php-format
+msgid "Commencer « %s »"
+msgstr "Rozpocznij „%s”"
+
+#: templates/knowledge/guides.html.twig
+#, php-format
+msgid "Essayer « %s »"
+msgstr "Wypróbuj „%s”"
+
+#: templates/knowledge/guides.html.twig
+msgid "Interface standard"
+msgstr "Interfejs standardowy"
+
+#: templates/knowledge/guides.html.twig
+msgid "Nouveau parcours"
+msgstr "Nowa ścieżka"
+
+#: templates/knowledge/guides.html.twig
+msgid ""
+"Répondez à quelques questions : vous arrivez à l'article ou au formulaire "
+"qui convient."
+msgstr ""
+"Odpowiedz na kilka pytań, aby dotrzeć do właściwego artykułu lub formularza."
+
+#: templates/knowledge/map.html.twig
+msgid "Affichage"
+msgstr "Widok"
+
+#: templates/knowledge/map.html.twig
+msgid "Aucun article ne vous est ouvert pour le moment."
+msgstr "Obecnie żaden artykuł nie jest dla Ciebie dostępny."
+
+#: templates/knowledge/map.html.twig
+msgid "Aucun titre ne correspond."
+msgstr "Żaden tytuł nie pasuje."
+
+#: templates/knowledge/map.html.twig
+#, php-format
+msgid ""
+"Base très grande : seuls les %d premiers éléments sont dessinés. Limitez les"
+" branches dans les réglages, ou utilisez la recherche de GLPI."
+msgstr ""
+"Bardzo duża baza: rysowanych jest tylko pierwszych %d elementów. Ogranicz "
+"gałęzie w ustawieniach lub użyj wyszukiwarki GLPI."
+
+#: templates/knowledge/map.html.twig
+msgid "Carte de la base de connaissances"
+msgstr "Mapa bazy wiedzy"
+
+#: templates/knowledge/map.html.twig
+msgid "Chercher dans le texte des articles"
+msgstr "Szukaj w treści artykułów"
+
+#: templates/knowledge/map.html.twig
+msgid "Chercher dans les titres des branches et des articles"
+msgstr "Szukaj w tytułach gałęzi i artykułów"
+
+#: templates/knowledge/map.html.twig
+msgid "Chercher un titre…"
+msgstr "Szukaj tytułu…"
+
+#: templates/knowledge/map.html.twig
+msgid "Liste"
+msgstr "Lista"
+
+#: templates/knowledge/map.html.twig
+msgid ""
+"Ouvrez une branche, puis cliquez sur un article pour le lire. Vous ne voyez "
+"que les articles qui vous sont ouverts."
+msgstr ""
+"Otwórz gałąź, a następnie kliknij artykuł, aby go przeczytać. Widzisz tylko "
+"artykuły, które są dla Ciebie dostępne."
+
+#: templates/knowledge/map.html.twig
+#, php-format
+msgid "Titres trouvés : %d"
+msgstr "Znalezione tytuły: %d"
+
+#: templates/knowledge/map.html.twig
+msgid "Tout déplier"
+msgstr "Rozwiń wszystko"
+
+#: templates/knowledge/map.html.twig
+msgid "Tout replier"
+msgstr "Zwiń wszystko"

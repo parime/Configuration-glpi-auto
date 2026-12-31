@@ -148,6 +148,8 @@ All other screenshots (all 20 steps in detail) are in the [tutorial](docs/TUTORI
   rules disabled by default, no duplicates, undo from the history
 - "My day" tab on the GLPI home page (off by default): tickets sorted by urgency and impact, time left
   before the next deadlines, schedule of the day
+- Knowledge base map and guided paths made of questions and answers, in the knowledge base and in the
+  simplified interface (off by default), following GLPI reading rights
 - Merging of duplicate dropdown entries (models, types, operating systems, software)
 - Interface translated into 7 languages (French, English, German, Italian, Spanish, Polish,
   Portuguese)
@@ -241,9 +243,9 @@ Plugins > Configuration GLPI Auto** ("General" tab) sums it up: content, locatio
 integrity check, commands.
 
 **What is saved**: every table of the plugin (structure and rows: wizard settings, Blueprints,
-department spaces, history and checkpoints, CSV import profiles, mapping of imported tickets (Jira, iTop, Zendesk, Freshdesk, Znuny, CSV), audit history,
+department spaces, guided paths, history and checkpoints, CSV import profiles, mapping of imported tickets (Jira, iTop, Zendesk, Freshdesk, Znuny, CSV), audit history,
 login attempts and blocks, antivirus log...), its settings stored in the GLPI configuration
-(antivirus, "My day", arrivals and departures, security categories, notification colour) and its rights in
+(antivirus, "My day", knowledge base map, arrivals and departures, security categories, notification colour) and its rights in
 each profile. The objects the wizard creates in GLPI (entities, locations, categories, SLAs,
 templates, forms...) are GLPI objects: the uninstallation does not delete them, so they are not in
 the backup. Neither are the plugin notifications and the settings of its automatic actions: the

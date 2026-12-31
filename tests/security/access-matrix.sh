@@ -69,9 +69,9 @@ done
 P=$BASE/plugins/configurationglpiauto/front
 A=$BASE/plugins/configurationglpiauto/ajax
 case "$ROLE" in
-  none)     OPEN=403; SPACE=403; AUDIT=403; AUDIT_FIX=403; JIRA=403; NET=403; MAILTEST=403; DOCKER=403; HELPDESK=403 ;;
-  delegate) OPEN=200; SPACE=302; AUDIT=403; AUDIT_FIX=403; JIRA=403; NET=403; MAILTEST=403; DOCKER=403; HELPDESK=403 ;;
-  *)        OPEN=200; SPACE=302; AUDIT=200; AUDIT_FIX=302; JIRA=200; NET=200; MAILTEST=404; DOCKER=404; HELPDESK=400 ;;
+  none)     OPEN=403; KNOW=403; KNOW_FIX=403; SPACE=403; AUDIT=403; AUDIT_FIX=403; JIRA=403; NET=403; MAILTEST=403; DOCKER=403; HELPDESK=403 ;;
+  delegate) OPEN=200; KNOW=403; KNOW_FIX=403; SPACE=302; AUDIT=403; AUDIT_FIX=403; JIRA=403; NET=403; MAILTEST=403; DOCKER=403; HELPDESK=403 ;;
+  *)        OPEN=200; KNOW=200; KNOW_FIX=302; SPACE=302; AUDIT=200; AUDIT_FIX=302; JIRA=200; NET=200; MAILTEST=404; DOCKER=404; HELPDESK=400 ;;
 esac
 
 # --- Chaque page du plugin : refusee sans droit, utilisable avec ---
@@ -88,6 +88,18 @@ expect "front/space.form.php (confirmation)"    $OPEN "$(code "$P/space.form.php
 expect "front/space.form.php (enregistrement)"  $SPACE "$(code -d "save=1&service=legal&language=en_GB&entities_id=0&_glpi_csrf_token=$(csrf)" "$P/space.form.php")"
 expect "front/space.form.php (publication)"     $OPEN "$(code -d "publish=1&id=$(id space)&fingerprint=faux&_glpi_csrf_token=$(csrf)" "$P/space.form.php")"
 expect "front/history.php"                      $OPEN "$(code "$P/history.php")"
+# Issue #349 : carte de la base et parcours guides, droits natifs de la base de connaissances (absents
+# du delegue) ; preparer un parcours exige le droit natif d administrer la base.
+expect "front/knowledge.php (carte)"            $KNOW "$(code "$P/knowledge.php?view=map")"
+expect "front/knowledge.php (parcours)"         $KNOW "$(code "$P/knowledge.php?view=guides")"
+expect "front/guide.php (parcours publie)"      $KNOW "$(code "$P/guide.php?id=$(id guide)")"
+expect "front/guide.form.php (preparation)"     $KNOW "$(code "$P/guide.form.php?id=$(id guide)")"
+expect "front/guide.form.php (nouveau)"         $KNOW "$(code "$P/guide.form.php")"
+expect "front/guide.form.php (creation)"        $KNOW_FIX "$(code -d "create=1&name=Matrice&text=Question&entities_id=0&_glpi_csrf_token=$(csrf)" "$P/guide.form.php")"
+expect "front/guide.form.php (publication)"     $KNOW_FIX "$(code -d "publish=1&id=$(id guide)&_glpi_csrf_token=$(csrf)" "$P/guide.form.php")"
+if [ "$KNOW" = 403 ]; then
+  shows "front/guide.php : nom non divulgue" "Parcours securite" non "$(page "$P/guide.php?id=$(id guide)")"
+fi
 # Issue #345 : import Jira, exige aussi le droit natif de creer des tickets (absent du delegue).
 expect "front/jiraimport.php"                   $JIRA "$(code "$P/jiraimport.php")"
 # Issue #617 : import iTop, memes droits que l import Jira.
@@ -135,6 +147,9 @@ expect "front/antivirus.php"                    $AUDIT "$(code "$P/antivirus.php
 expect "front/config.php (onglet General)"     $AUDIT "$(code "$P/config.php")"
 expect "front/config.php (onglet Audit)"       $AUDIT "$(code "$P/config.php?tab=controls")"
 expect "front/config.php (onglet Fin de support)" $AUDIT "$(code "$P/config.php?tab=eol")"
+# Issue #349 : reglages de la carte et des parcours, memes droits que les autres reglages.
+expect "front/config.php (onglet Connaissances)" $AUDIT "$(code "$P/config.php?tab=knowledge")"
+expect "front/config.php (save_knowledge)"     $AUDIT_FIX "$(code -d "save_knowledge=1&knowledge_map=1&knowledge_guides=1&_glpi_csrf_token=$(csrf)" "$P/config.php")"
 # Issue #348 : reglages de l onglet « Ma journee », memes droits que les autres reglages.
 expect "front/config.php (onglet Ma journee)"  $AUDIT "$(code "$P/config.php?tab=workday")"
 expect "front/config.php (save_workday)"       $AUDIT_FIX "$(code -d "save_workday=1&workday_alert_hours=4&_glpi_csrf_token=$(csrf)" "$P/config.php")"

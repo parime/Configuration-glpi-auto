@@ -112,6 +112,9 @@ email.
    from iTop** (API), **From Zendesk, Freshdesk or Znuny** (API) or **Import
    tickets (CSV)**, **Import tickets** tab of **Setup > Configuration GLPI Auto**. Each import shows a dry-run preview
    before writing, and re-importing creates no duplicates.
+9. **Answer before the ticket**: **Setup > Plugins > Configuration GLPI Auto**, **Knowledge** tab, show
+   the knowledge base map and allow guided paths; then prepare a path in **Tools > Knowledge base**,
+   **Get guided** tab (example: "My printer no longer prints").
 
 ## Configuration auditor
 

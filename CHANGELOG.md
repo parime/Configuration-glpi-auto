@@ -11,6 +11,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Base de connaissances : carte des articles et parcours guidés** (#349). La carte montre les articles en
+  arbre cliquable, avec recherche dans les titres et version en liste, utilisable au clavier et sur
+  téléphone. Un parcours guidé pose des questions, une par page, et mène à un article, à un formulaire de
+  GLPI ou à une consigne ; il se prépare sur la page, reste en brouillon tant qu'une réponse ne mène nulle
+  part, puis se publie. Chacun ne voit que les articles et formulaires que GLPI lui ouvre, compteurs
+  compris. Deux onglets dans la base de connaissances et une entrée « Trouver une solution » dans
+  l'interface simplifiée ; désactivé par défaut, réglé dans l'onglet « Connaissances » de la page du plugin.
 - **Espaces par service : RH, services généraux, juridique** (#473). Dans l'onglet « Profils et
   Blueprints », choisissez un service, une entité et une langue : la page montre le groupe, les
   catégories, les formulaires, les articles de FAQ et le collecteur proposés. Le brouillon s'enregistre et
@@ -27,6 +34,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Page du plugin, sauvegardes** (#348). La page « Sauvegardes » est désormais sous l'onglet « Général »,
   pour garder sept onglets ; son adresse ne change pas.
+- **Page du plugin, environnement** (#349). La page « Environnement » rejoint « Sauvegardes » sous l'onglet
+  « Général », pour la même raison ; son adresse ne change pas.
 
 ## [1.58.0] - 2026-12-31
 

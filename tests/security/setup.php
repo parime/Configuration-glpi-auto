@@ -91,6 +91,24 @@ if (($argv[1] ?? '') === 'xss') {
         'history'  => \GlpiPlugin\Configurationglpiauto\ConfigHistory::captureManual($config, $canary),
         'fueltype' => (int) (new \GlpiPlugin\Configurationglpiauto\FuelType())->add(['name' => $canary, 'comment' => $canary]),
     ];
+    // #349 : carte et parcours guidé, charge dans le nom d'une branche, d'un article et de chaque texte.
+    \Config::setConfigurationValues('plugin:configurationglpiauto', ['knowledge_map' => 1, 'knowledge_guides' => 1]);
+    if (\GlpiPlugin\Configurationglpiauto\Compat\GlpiVersion::isAtLeast12()) {
+        $branch = (int) (new KnowbaseItem())->add(['name' => $canary, 'answer' => 'essai']);
+        $article = (int) (new KnowbaseItem())->add(['name' => $canary, 'answer' => 'essai', '_parents' => [$branch]]);
+    } else {
+        $categoryClass = 'KnowbaseItemCategory';
+        $branch = (int) (new $categoryClass())->add(['name' => $canary, 'entities_id' => 0, 'is_recursive' => 1]);
+        $article = (int) (new KnowbaseItem())->add(['name' => $canary, 'answer' => 'essai', '_categories' => [$branch]]);
+    }
+    $steps = new \GlpiPlugin\Configurationglpiauto\Knowledge\GuideTree();
+    $steps->add(0, ['text' => $canary]);
+    $steps->add(1, ['answer' => $canary, 'kind' => 'article', 'items_id' => $article]);
+    $steps->add(1, ['answer' => $canary, 'kind' => 'message', 'text' => $canary]);
+    $ids['guide'] = (int) (new \GlpiPlugin\Configurationglpiauto\Knowledge\Guide())->add([
+        'name' => $canary, 'description' => $canary, 'entities_id' => 0, 'is_recursive' => 1,
+        'audience' => 'all', 'is_published' => 1, 'steps' => $steps->encode(),
+    ]);
     // #473 : brouillon d'espace de service, charge dans chaque texte modifiable.
     $content = \GlpiPlugin\Configurationglpiauto\Space\SpaceContent::defaults('hr', 'fr_FR');
     $content['group']['name'] = $canary;
@@ -261,6 +279,15 @@ $ids = [
     'history' => \GlpiPlugin\Configurationglpiauto\ConfigHistory::captureManual($config, 'Point securite'),
     'fueltype' => (int) (new \GlpiPlugin\Configurationglpiauto\FuelType())->add(['name' => 'Carburant securite']),
 ];
+// #349 : carte et parcours guidés activés, un parcours publié pour tous.
+\Config::setConfigurationValues('plugin:configurationglpiauto', ['knowledge_map' => 1, 'knowledge_guides' => 1]);
+$steps = new \GlpiPlugin\Configurationglpiauto\Knowledge\GuideTree();
+$steps->add(0, ['text' => 'Question']);
+$steps->add(1, ['answer' => 'Oui', 'kind' => 'message', 'text' => 'Fin']);
+$ids['guide'] = (int) (new \GlpiPlugin\Configurationglpiauto\Knowledge\Guide())->add([
+    'name' => 'Parcours securite', 'entities_id' => 0, 'is_recursive' => 1,
+    'audience' => 'all', 'is_published' => 1, 'steps' => $steps->encode(),
+]);
 // #473 : brouillon d'espace de service avec un collecteur, dans l'entité racine.
 $content = \GlpiPlugin\Configurationglpiauto\Space\SpaceContent::defaults('hr', 'fr_FR');
 $content['collector'] = ['include' => true, 'address' => 'rh@exemple.test', 'server' => 'imap.exemple.test'];
