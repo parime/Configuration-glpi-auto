@@ -16,6 +16,7 @@
  */
 
 use Glpi\Application\View\TemplateRenderer;
+use Glpi\Exception\Http\AccessDeniedHttpException;
 use GlpiPlugin\Configurationglpiauto\ConfigurationProfile;
 use GlpiPlugin\Configurationglpiauto\FrontUrl;
 use GlpiPlugin\Configurationglpiauto\Space\ServiceSpace;
@@ -58,10 +59,14 @@ if (isset($_POST['save']) || isset($_POST['review'])) {
             SpaceContent::fromInput($service, $language, $content, $previous, $item->getLockedKeys())
         )] + ($item->getCreated() === [] ? ['is_recursive' => empty($_POST['is_recursive']) ? 0 : 1] : []));
     } else {
+        $entitiesId = (int) ($_POST['entities_id'] ?? 0);
+        if (!Session::haveAccessToEntity($entitiesId)) {
+            throw new AccessDeniedHttpException();
+        }
         $input = ServiceSpace::draftInput(
             $service,
             $language,
-            (int) ($_POST['entities_id'] ?? 0),
+            $entitiesId,
             !empty($_POST['is_recursive']),
             SpaceContent::fromInput($service, $language, $content)
         );
@@ -98,6 +103,9 @@ if ($id > 0) {
     $canEdit = $item->can($id, UPDATE);
 } else {
     $entitiesId = (int) ($_GET['entities_id'] ?? $_SESSION['glpiactive_entity']);
+    if (!Session::haveAccessToEntity($entitiesId)) {
+        throw new AccessDeniedHttpException();
+    }
     $space = ServiceSpace::draftInput($service, $language, $entitiesId, true, SpaceContent::defaults($service, $language));
     $item->check(-1, CREATE, $space);
     $canEdit = true;

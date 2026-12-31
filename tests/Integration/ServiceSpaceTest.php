@@ -22,6 +22,7 @@ use Glpi\Application\View\TemplateRenderer;
 use Glpi\Form\AnswersHandler\AnswersHandler;
 use Glpi\Form\Form;
 use Glpi\Form\Question;
+use GlpiPlugin\Configurationglpiauto\KnowbaseCategoryBuilder;
 use GlpiPlugin\Configurationglpiauto\Space\ServiceSpace;
 use GlpiPlugin\Configurationglpiauto\Space\SpaceContent;
 use GlpiPlugin\Configurationglpiauto\Space\SpacePublisher;
@@ -277,7 +278,7 @@ final class ServiceSpaceTest extends TestCase
     public function testMissingNativeRightsAreReportedAndCompletedLater(): void
     {
         $space = $this->draft($this->withCollector('rh-droits@exemple.test'));
-        foreach (['group', 'config', KnowbaseItem::$rightname] as $right) {
+        foreach (['group', 'config', KnowbaseItem::$rightname, KnowbaseCategoryBuilder::emptyRubric()::$rightname] as $right) {
             $_SESSION['glpiactiveprofile'][$right] = 0;
         }
         $before = self::counts();
