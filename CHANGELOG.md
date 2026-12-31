@@ -9,6 +9,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Audit de configuration plus court.** La note, puis les constats à traiter ; les informations sans effet
+  sur la note, l'historique, le calcul de la note et le détail par thème sont repliés, avec leur état lisible
+  dans le titre. L'onglet « Audit » des réglages est rangé de même et revient sur le bloc enregistré.
+- **Assistant.** Le bilan de « Terminer » reste affiché en liste, avec un lien vers l'audit. Le récapitulatif
+  permet de revenir à l'étape d'une ligne (« Modifier ») et s'ouvre depuis chaque étape ; il montre aussi la
+  configuration SMTP. Les longues listes d'aperçu sont repliées.
+- **Imports.** La page s'ouvre sur l'aperçu demandé ; un envoi sans tableau ni fichier le dit.
+- **Consultation seule.** Les écrans de l'assistant, de l'historique et des profils l'indiquent et n'affichent
+  plus les boutons d'enregistrement.
+- Sauvegardes présentes affichées avant leur description ; « Nom du point de sauvegarde ».
+
+### Fixed
+
+- **Assistant : la touche Entrée dans un champ lançait la configuration express.** Elle n'envoie plus rien,
+  et la configuration express demande d'abord de choisir un profil.
+- **Une action de l'audit demande confirmation** (corriger, fusionner, classer, créer les tickets), comme le
+  remplacement d'un Blueprint, « Tout débloquer » et la purge des essais de connexion.
+- **Textes affichés deux fois**, ou suivis de leur version française, dans cinq messages de l'audit
+  (toutes les langues sauf l'anglais et le polonais).
+- **GLPI 12 : messages coupés en colonnes étroites.** Le titre est de nouveau au-dessus du texte.
+
 ## [1.62.0] - 2026-12-31
 
 ### Fixed

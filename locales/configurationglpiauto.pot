@@ -5352,10 +5352,6 @@ msgid_plural "Historique de configuration"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/history_checkpoint.html.twig src/ConfigHistory.php:84
-msgid "Label du point de sauvegarde"
-msgstr ""
-
 #: src/ConfigHistory.php:85
 msgid "Point de sauvegarde manuel"
 msgstr ""
@@ -9930,12 +9926,6 @@ msgstr ""
 
 #: templates/audit.html.twig
 msgid "Afficher les constats liés à"
-msgstr ""
-
-#: templates/audit.html.twig
-msgid ""
-"Analyse de l'état actuel de votre instance GLPI : indépendante de ce que cet "
-"assistant a lui-même configuré."
 msgstr ""
 
 #: templates/audit.html.twig
@@ -14654,13 +14644,6 @@ msgstr ""
 
 #: templates/wizard.html.twig
 msgid ""
-"Optionnel : des intitulés pour le module Projets, aucun n'existe par défaut "
-"dans GLPI (hors les 3 statuts natifs, déjà suffisants : non modifiés dans "
-"l'export de production audité)."
-msgstr ""
-
-#: templates/wizard.html.twig
-msgid ""
 "Optionnel : des intitulés prêts à l'emploi pour qualifier le travail "
 "technique et clôturer les tickets, aucun n'existe par défaut dans GLPI."
 msgstr ""
@@ -15380,15 +15363,6 @@ msgid ""
 "réglages généraux, les modèles de tickets, les droits LDAP, les intitulés de "
 "tâches/solutions/validations, les lieux/fabricants/catégories de base de "
 "connaissances, et les types/gabarits/modèles de projet."
-msgstr ""
-
-#: templates/wizard.html.twig
-msgid ""
-"applique tout de suite les réglages recommandés ci-dessus pour le profil "
-"sélectionné, sans repasser par chacune des 18 étapes. Idéal pour une "
-"installation simple/mono-site ; pour une structure multi-site ou MSP, "
-"l'arborescence réelle (étape 2) reste à construire ensuite, sans quoi tout "
-"s'applique à l'entité racine seule."
 msgstr ""
 
 #: templates/wizard.html.twig
@@ -17185,4 +17159,183 @@ msgid "Heure de début"
 msgstr ""
 
 msgid "Heure de fin"
+msgstr ""
+
+#: templates/history_restore.html.twig templates/history_checkpoint.html.twig
+msgid ""
+"Consultation seule : votre profil ne permet pas de modifier la configuration."
+msgstr ""
+
+#: templates/profile_form_actions.html.twig
+msgid ""
+"Ce profil contient déjà un Blueprint : il sera remplacé par la configuration "
+"actuelle. Continuer ?"
+msgstr ""
+
+#: templates/profile_form_actions.html.twig
+msgid "Comparer avec la configuration actuelle"
+msgstr ""
+
+#: templates/_fold_summary.html.twig templates/audit/_hardening_score.html.twig
+#, php-format
+msgid "Critique : %d"
+msgstr ""
+
+#: templates/_fold_summary.html.twig templates/audit/_hardening_score.html.twig
+#, php-format
+msgid "À surveiller : %d"
+msgstr ""
+
+#: templates/_fold_summary.html.twig
+#, php-format
+msgid "Non vérifiable : %d"
+msgstr ""
+
+#: templates/_fold_summary.html.twig
+msgid "Rien à traiter"
+msgstr ""
+
+#: templates/audit/_blueprint_drift.html.twig
+msgid "Aucun écart"
+msgstr ""
+
+#: templates/audit/_blueprint_drift.html.twig
+#, php-format
+msgid "Écarts : %d"
+msgstr ""
+
+#: templates/audit/_hardening_score.html.twig
+msgid "Domaines à améliorer :"
+msgstr ""
+
+#: templates/audit/_hardening_score.html.twig
+msgid "Domaines sans point perdu :"
+msgstr ""
+
+#: templates/audit/_history.html.twig
+#, php-format
+msgid "Écart : %s"
+msgstr ""
+
+#: templates/audit/_finding.html.twig
+msgid "Continuer ?"
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"Ouvrez le bloc à régler. Chaque bloc a son propre bouton « Enregistrer » : "
+"enregistrez-en un avant de passer au suivant."
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"Débloquer tous les comptes et toutes les adresses, et effacer les essais "
+"notés ?"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Effacer les essais de connexion notés il y a plus de 24 heures ?"
+msgstr ""
+
+#: templates/address_plan.html.twig templates/asset_import.html.twig
+#: templates/referentials.html.twig templates/rule_import.html.twig
+msgid ""
+"Rien à afficher : collez le tableau ou choisissez un fichier CSV de 2 Mo au "
+"plus, puis demandez l'aperçu."
+msgstr ""
+
+#: templates/audit.html.twig
+msgid ""
+"Vérifier les réglages, la sécurité et les données de ce GLPI, même ceux que "
+"le plugin n'a pas mis en place. Ouvrir cette page ne modifie rien."
+msgstr ""
+
+#: templates/audit.html.twig
+msgid "Constats à traiter"
+msgstr ""
+
+#: templates/audit.html.twig
+msgid "Aucun constat critique ni à surveiller."
+msgstr ""
+
+#: templates/audit.html.twig
+#, php-format
+msgid "Pour information, sans effet sur la note (%d)"
+msgstr ""
+
+#: templates/audit.html.twig
+msgid "Détail par thème"
+msgstr ""
+
+#: templates/audit.html.twig
+msgid ""
+"Chaque bloc montre tous les contrôles d'un thème, conformes ou non. Ouvrez-"
+"le pour voir le détail."
+msgstr ""
+
+#: templates/wizard.html.twig
+msgid "Configuration appliquée"
+msgstr ""
+
+#: templates/wizard.html.twig
+msgid "Étape suivante : vérifier le résultat et ce qui reste à régler."
+msgstr ""
+
+#: templates/wizard.html.twig
+msgid "Ouvrir l'audit"
+msgstr ""
+
+#: templates/wizard.html.twig
+msgid ""
+"Consultation seule : vous pouvez parcourir les étapes, mais votre profil ne "
+"permet pas d'appliquer la configuration."
+msgstr ""
+
+#: templates/wizard.html.twig
+msgid ""
+"applique tout de suite les réglages recommandés du profil choisi ci-dessus, "
+"sans passer par les étapes suivantes. Convient à une organisation sur un "
+"seul site. Si vous avez plusieurs sites ou clients, passez plutôt par les "
+"étapes : sinon, tout s'applique à l'entité racine."
+msgstr ""
+
+#: templates/wizard.html.twig
+#, php-format
+msgid "Voir la liste (%d)"
+msgstr ""
+
+#: templates/wizard.html.twig
+msgid ""
+"Optionnel : des intitulés pour le module Projets, aucun n'existe par défaut "
+"dans GLPI, hors les trois statuts Nouveau, En cours et Fermé, qui sont "
+"conservés."
+msgstr ""
+
+#: templates/wizard.html.twig
+#, php-format
+msgid "Modifier : %s"
+msgstr ""
+
+#: templates/wizard.html.twig
+msgid "Aller au récapitulatif"
+msgstr ""
+
+#: templates/wizard.html.twig
+msgid "Modifiée"
+msgstr ""
+
+#: templates/wizard.html.twig
+msgid "Inchangée"
+msgstr ""
+
+#: templates/wizard.html.twig
+msgid "Choisissez d'abord un profil."
+msgstr ""
+
+#: templates/history_checkpoint.html.twig src/ConfigHistory.php:84
+msgid "Nom du point de sauvegarde"
+msgstr ""
+
+#: front/wizard.php:1162
+msgid "Configuration appliquée : le détail est affiché en haut de cette page."
 msgstr ""
