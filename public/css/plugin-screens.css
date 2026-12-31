@@ -135,6 +135,10 @@
     list-style: none;
 }
 
+.page-body .cga-fold > summary > .card-title {
+    flex: 1 1 10rem;
+}
+
 .page-body .cga-fold > summary::-webkit-details-marker {
     display: none;
 }
@@ -157,6 +161,12 @@
 .page-body .cga-fold-inner > summary {
     min-height: 24px;
     cursor: pointer;
+}
+
+/* Valeur d'un réglage, parfois sur une seule longue ligne : elle passe à la ligne au lieu de défiler. */
+.page-body .cga-value {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
 /* Longue liste de phrases courtes : deux colonnes quand la largeur le permet. */

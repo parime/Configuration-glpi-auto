@@ -73,11 +73,11 @@
               <div class="row small">
                 <div class="col-6">
                   <div class="text-muted">{{ __('Valeur actuelle', 'configurationglpiauto') }}</div>
-                  <pre class="mb-0">{{ values.current is iterable ? values.current|json_encode(constant('JSON_PRETTY_PRINT')) : values.current }}</pre>
+                  <pre class="mb-0 cga-value">{{ values.current is iterable ? values.current|json_encode(constant('JSON_PRETTY_PRINT')) : values.current }}</pre>
                 </div>
                 <div class="col-6">
                   <div class="text-muted">{{ __('Valeur dans la sauvegarde', 'configurationglpiauto') }}</div>
-                  <pre class="mb-0">{{ values.snapshot is iterable ? values.snapshot|json_encode(constant('JSON_PRETTY_PRINT')) : values.snapshot }}</pre>
+                  <pre class="mb-0 cga-value">{{ values.snapshot is iterable ? values.snapshot|json_encode(constant('JSON_PRETTY_PRINT')) : values.snapshot }}</pre>
                 </div>
               </div>
             </div>
