@@ -27,7 +27,7 @@
                   {% if event.all_day %}{{ __('Journée', 'configurationglpiauto') }}{% elseif event.from == event.to %}{{ event.from }}{% else %}{{ event.from }} - {{ event.to }}{% endif %}
                </span>
                <span class="flex-fill overflow-hidden">
-                  {% if event.url %}<a href="{{ event.url }}" class="d-block text-truncate" title="{{ event.name }}">{{ event.name }}</a>{% else %}<span class="d-block text-truncate" title="{{ event.name }}">{{ event.name }}</span>{% endif %}
+                  {% if event.url %}<a href="{{ event.url }}" class="d-block text-truncate" title="{{ event.name }}">{{ event.name }}</a>{% else %}<span class="d-block text-break">{{ event.name }}</span>{% endif %}
                   <span class="small text-body-secondary"><i class="{{ event.icon }} me-1" aria-hidden="true"></i>{{ event.type }}</span>
                </span>
                {% if event.done %}

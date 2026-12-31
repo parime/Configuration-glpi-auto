@@ -27,7 +27,7 @@
          <p class="text-body-secondary">{{ __('Il est créé en brouillon : personne ne le voit avant sa publication.', 'configurationglpiauto') }}</p>
          {% include '@configurationglpiauto/knowledge/_header_fields.html.twig' %}
          {% if multi_entities %}
-            <div class="row">{{ fields.dropdownField('Entity', 'entities_id', entities_id, __('Entité', 'configurationglpiauto'), {full_width: true}) }}</div>
+            <div class="row">{{ fields.dropdownField('Entity', 'entities_id', entities_id, __('Entité', 'configurationglpiauto'), {full_width: true, comments: false}) }}</div>
          {% endif %}
          {% include '@configurationglpiauto/knowledge/_recursive_field.html.twig' %}
          <div class="mb-0">

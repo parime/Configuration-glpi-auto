@@ -33,7 +33,7 @@
        bannière n'apparaît donc qu'une seule fois par lot de nouveaux constats. Message déjà rendu
        côté PHP (front/audit.php) : extract-locales n'extrait `_n()` que depuis le code PHP. #}
     {% if new_critical_message is not null %}
-      <div class="alert alert-danger">
+      <div class="alert alert-danger" role="alert">
         <i class="ti ti-alert-triangle me-1"></i>
         {{ new_critical_message }}
       </div>

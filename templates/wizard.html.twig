@@ -171,7 +171,7 @@
             <label class="form-check-label" for="cga-country-holidays-enabled">{{ __('Fermetures automatiques selon le pays (jours fériés)', 'configurationglpiauto') }}</label>
           </div>
           <p class="text-muted small mb-2">{{ __('Ajoute les jours fériés à date fixe du pays saisi ci-dessous, rattachés automatiquement au calendrier du site/client concerné : France par défaut si aucun pays n\'est saisi (y compris en mode mono-site sans adresse). Un pays saisi mais non reconnu est simplement ignoré, sans rien inventer.', 'configurationglpiauto') }}</p>
-          <div class="alert alert-warning py-2 px-3 mb-3" id="cga-country-holidays-warning" style="display: none;">
+          <div class="alert alert-warning py-2 px-3 mb-3" id="cga-country-holidays-warning" role="status" style="display: none;">
             <i class="ti ti-alert-triangle"></i>
             {{ __('Sans adresse complétée ci-dessous pour un site/client, celui-ci recevra les jours fériés français par défaut : complétez au moins le champ "Pays" de chaque site pour que les sites hors France reçoivent leurs propres jours fériés.', 'configurationglpiauto') }}
           </div>
@@ -606,6 +606,10 @@
 
         <div id="cga-service-catalog-fields" style="display: none;">
           <p class="text-muted small">{{ __('Un service par ligne, groupé par branche cochée à l\'étape Catégories : décocher une branche là-bas retire aussi ses services ici.', 'configurationglpiauto') }}</p>
+          <p class="small text-muted mb-2">
+            <span class="badge bg-azure-subtle text-azure-emphasis">{{ __('titre calculé', 'configurationglpiauto') }}</span> {{ __('Titre de ticket calculé automatiquement à partir des réponses', 'configurationglpiauto') }}<br>
+            <span class="badge bg-purple-subtle text-purple-emphasis">{{ __('question conditionnelle', 'configurationglpiauto') }}</span> {{ __('Certaines questions ne s\'affichent que selon la réponse donnée à une question précédente', 'configurationglpiauto') }}
+          </p>
           <div id="cga-service-catalog-preview">
             {% for branch in categories_preview %}
               {% set branch_services = services_preview|filter(s => s.branch == branch.key) %}
@@ -617,10 +621,10 @@
                       <li>
                         {{ service.name }}
                         {% if service.smart_title %}
-                          <span class="badge bg-azure-subtle text-azure-emphasis" title="{{ __('Titre de ticket calculé automatiquement à partir des réponses', 'configurationglpiauto') }}">{{ __('titre calculé', 'configurationglpiauto') }}</span>
+                          <span class="badge bg-azure-subtle text-azure-emphasis">{{ __('titre calculé', 'configurationglpiauto') }}</span>
                         {% endif %}
                         {% if service.smart_conditional %}
-                          <span class="badge bg-purple-subtle text-purple-emphasis" title="{{ __('Certaines questions ne s\'affichent que selon la réponse donnée à une question précédente', 'configurationglpiauto') }}">{{ __('question conditionnelle', 'configurationglpiauto') }}</span>
+                          <span class="badge bg-purple-subtle text-purple-emphasis">{{ __('question conditionnelle', 'configurationglpiauto') }}</span>
                         {% endif %}
                       </li>
                     {% endfor %}
@@ -1175,7 +1179,7 @@
           <input type="hidden" name="twofa_profiles[]" value="">
           <ul class="list-group mb-3" style="max-width: 560px;">
             {% for profile in twofa_profiles_preview %}
-              <li class="list-group-item d-flex align-items-center justify-content-between gap-2">
+              <li class="list-group-item d-flex flex-wrap align-items-center justify-content-between gap-2">
                 <div class="form-check mb-0">
                   <input type="checkbox" name="twofa_profiles[]" value="{{ profile.name }}" class="form-check-input" id="cga-twofa-profile-{{ profile.id }}" {{ profile.name in twofa_selected_profiles ? 'checked' : '' }} {{ profile.enforced ? 'disabled' : '' }}>
                   <label class="form-check-label" for="cga-twofa-profile-{{ profile.id }}">{{ profile.name }}</label>
@@ -1729,9 +1733,9 @@
             <input type="color" name="branding_primary_color" id="cga-branding-color" class="form-control form-control-color" value="{{ config.branding_primary_color|default('#206bc4') }}">
           </div>
 
-          <div class="mb-3">
+          <div class="mb-3 mw-100">
             <p class="text-muted small mb-1">{{ __('Aperçu en direct de l\'en-tête GLPI', 'configurationglpiauto') }}</p>
-            <div style="border: 1px solid var(--tblr-border-color, #dee2e6); border-radius: 4px; overflow: hidden; width: 320px;">
+            <div style="border: 1px solid var(--tblr-border-color, #dee2e6); border-radius: 4px; overflow: hidden; width: 320px; max-width: 100%;">
               <div id="cga-branding-preview-header" style="display: flex; align-items: center; gap: .5rem; padding: .5rem .75rem;">
                 <div id="cga-branding-preview-logo" style="width: 28px; height: 28px; flex-shrink: 0; border-radius: 4px; background-color: rgba(255,255,255,.25); background-size: contain; background-repeat: no-repeat; background-position: center;"></div>
                 <strong style="color: #fff;">GLPI</strong>

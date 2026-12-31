@@ -558,3 +558,8 @@
     outline-offset: 2px;
     z-index: 3;
 }
+
+/* « Ma journée » : un titre coupé se lit en entier quand le clavier s'y arrête, pas seulement au survol. */
+.cga-workday a.text-truncate:focus-visible {
+    white-space: normal;
+}

@@ -56,6 +56,7 @@ final class SpaceView
                 'value'   => $_SESSION['glpiactive_entity'],
                 'entity'  => $_SESSION['glpiactiveentities'],
                 'display' => false,
+                'comments' => false,
             ]) : '',
         ];
     }

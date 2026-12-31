@@ -21,7 +21,7 @@
    expected: __('Créez un point de sauvegarde avant un changement important. Ouvrez une sauvegarde de la liste pour la comparer à la configuration actuelle et la restaurer.', 'configurationglpiauto'),
 } %}
 <form method="post" action="{{ action }}" class="card mb-3">
-  <div class="card-body d-flex gap-2 align-items-end">
+  <div class="card-body d-flex flex-wrap gap-2 align-items-end">
     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
     <div>
       <label class="form-label" for="cga-checkpoint-label">{{ __('Label du point de sauvegarde', 'configurationglpiauto') }}</label>

@@ -9,6 +9,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **Écrans du plugin à 320 px de large** (ou 400 % de zoom). Les rangées de boutons, les étiquettes et les
+  champs passent à la ligne au lieu de faire défiler la page de côté.
+- **Infobulles sans équivalent au clavier.** Le détail du déploiement s'ouvre maintenant d'un clic ou avec
+  Entrée ; les explications des écarts au Blueprint, du catalogue de services, de la restauration et du
+  signe « obligatoire » sont écrites à l'écran.
+- **Noms et messages pour les lecteurs d'écran.** Plus de bouton sans nom à côté des listes d'entité, de
+  groupe, de catégorie et d'article (l'infobulle de détail de GLPI n'y est plus affichée), liste des groupes
+  à badges nommée, résultats d'import et alertes annoncés, erreur du modèle de plan d'adressage reliée aux
+  deux champs concernés.
+
 ## [1.61.0] - 2026-12-31
 
 - Publiée dans le catalogue de la marketplace GLPI (`configurationglpiauto.xml`).

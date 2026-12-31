@@ -103,6 +103,7 @@ TemplateRenderer::getInstance()->display('@configurationglpiauto/rule_import.htm
         'value'   => $options['entities_id'],
         'entity'  => $_SESSION['glpiactiveentities'],
         'display' => false,
+        'comments' => false,
     ]),
     'options'                   => $options,
     'can_create_groups'         => RuleImporter::canCreateGroups(),

@@ -31,11 +31,25 @@ to say that the plugin conforms.
 | Guided path editor | 1.3.1 | Open step shown by its border only | Fixed |
 | Blueprint | 1.4.10 | Buttons overflowing at 200% zoom | Fixed |
 
+## Next pass: 320 px, tooltips and names
+
+Same tools, GLPI 11.0.13 in French.
+
+| Screen | WCAG 2.2 criterion | Finding | Status |
+|---|---|---|---|
+| Button rows, labels, fields, wizard | 1.4.10 | Horizontal scrolling at 320 px | Fixed |
+| Deployment, wizard, audit, history, spaces | 1.4.13, 2.1.1 | Text readable on hover only | Fixed |
+| Entity, group, category and article lists | 4.1.2 | Unnamed information button | Removed |
+| Challenges and badges | 4.1.2 | Unnamed multiple list | Fixed |
+| Imports, audit, address plan | 4.1.3 | Results and alerts without a role | Fixed |
+
+Left at 320 px: the two dates in GLPI's form footer overflow by 4 px on a profile template.
+
 ## Coming from GLPI (not worked around)
 
 | GLPI element | Criterion | Finding |
 |---|---|---|
-| Dropdown lists | 4.1.2 | Unnamed information button next to the list; unlabeled search field of a multiple list; the visible label is not linked to the list (the plugin names the surrounding group) |
+| Dropdown lists | 4.1.2 | Unlabeled search field of a multiple list; the visible label is not linked to the list (the plugin names the surrounding group) |
 | Profile rights matrix | 1.3.1, 4.1.2 | Unlabeled checkboxes, empty column header |
 | Item header, user menu, breadcrumb | 1.4.3, 2.5.8 | 4.1:1 contrast, small targets |
 | Search lists (profiles, history, fuel types) | 1.3.1, 2.1.1 | Empty column header, tooltips on elements that cannot be focused |

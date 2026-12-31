@@ -47,9 +47,13 @@ $roleNames = AddressPlanImporter::roleNames();
 $templateSite = trim((string) ($_POST['template_site'] ?? ''));
 $templateBase = trim((string) ($_POST['template_base'] ?? ''));
 $templateError = false;
+$siteError = false;
+$baseError = false;
 if (isset($_POST['make_template'])) {
     $template = AddressPlanParser::template($templateSite, $templateBase, $roleNames);
-    $templateError = $template === null || $templateSite === '';
+    $siteError = $templateSite === '';
+    $baseError = AddressPlanParser::template('-', $templateBase, $roleNames) === null;
+    $templateError = $siteError || $baseError;
     if (!$templateError) {
         $text = (string) $template;
     }
@@ -82,6 +86,8 @@ TemplateRenderer::getInstance()->display('@configurationglpiauto/address_plan.ht
     'template_site'  => $templateSite,
     'template_base'  => $templateBase,
     'template_error' => $templateError,
+    'site_error'     => $siteError,
+    'base_error'     => $baseError,
     'sites'          => AddressPlanImporter::siteNames(),
     'roles'          => $roleNames,
     'max_rows'       => AddressPlanParser::MAX_ROWS,

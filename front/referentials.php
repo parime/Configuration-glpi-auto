@@ -168,6 +168,7 @@ TemplateRenderer::getInstance()->display('@configurationglpiauto/referentials.ht
         'value'   => $entitiesId,
         'entity'  => $_SESSION['glpiactiveentities'],
         'display' => false,
+        'comments' => false,
     ]),
     'entity_id'       => $entitiesId,
     'recursive'       => $recursive,

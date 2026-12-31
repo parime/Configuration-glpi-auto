@@ -57,9 +57,11 @@
                </div>
             {% endfor %}
             {% if can_edit %}
-               <div class="form-label mt-3">{{ __('Groupes à qui proposer les badges (aucun : tous les techniciens)', 'configurationglpiauto') }}</div>
+               <div role="group" aria-labelledby="cga-badge-groups-label">
+               <div class="form-label mt-3" id="cga-badge-groups-label">{{ __('Groupes à qui proposer les badges (aucun : tous les techniciens)', 'configurationglpiauto') }}</div>
                {% set badge_groups_dropdown = team.badge_groups_dropdown %}
                {{ badge_groups_dropdown|raw }}
+               </div>
             {% endif %}
          </fieldset>
       </div>

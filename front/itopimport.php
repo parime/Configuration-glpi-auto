@@ -167,6 +167,7 @@ if ($progress !== null) {
             'value'   => Session::getActiveEntity(),
             'entity'  => $_SESSION['glpiactiveentities'],
             'display' => false,
+            'comments' => false,
         ]),
         'csv_url'         => FrontUrl::get('csvimport.php'),
         'max_tickets'     => ItopApiClient::MAX_TICKETS,

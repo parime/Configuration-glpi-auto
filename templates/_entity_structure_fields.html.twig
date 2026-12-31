@@ -23,8 +23,8 @@
    branch" shape. The whole tree is serialized to one hidden field (entity_tree_json) on every
    change rather than kept in sync via indexed input names, since add/remove at an arbitrary
    depth would otherwise require renumbering siblings on every edit. #}
-<div class="row flex-nowrap align-items-start" style="gap: 1rem;">
-  <div class="col" style="min-width: 360px; max-width: 520px;">
+<div class="row flex-wrap flex-md-nowrap align-items-start" style="gap: 1rem;">
+  <div class="col" style="min-width: min(360px, 100%); max-width: 520px;">
     {% for mode_key, mode_label in modes %}
       <div class="form-check mb-2">
         <input

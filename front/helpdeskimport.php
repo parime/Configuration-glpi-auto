@@ -109,6 +109,7 @@ if ($progress !== null) {
             'value'   => Session::getActiveEntity(),
             'entity'  => $_SESSION['glpiactiveentities'],
             'display' => false,
+            'comments' => false,
         ]),
     ];
 }

@@ -130,6 +130,7 @@ TemplateRenderer::getInstance()->display('@configurationglpiauto/asset_import.ht
         'value'   => $entitiesId,
         'entity'  => $_SESSION['glpiactiveentities'],
         'display' => false,
+        'comments' => false,
     ]),
     'options'                   => $options,
     'content'                   => $content,
