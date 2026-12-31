@@ -149,6 +149,7 @@ final class BackupPage
             $prefix . 'auditruns'         => __('Historique des audits', 'configurationglpiauto'),
             $prefix . 'loginattempts'     => __('Essais de connexion notés', 'configurationglpiauto'),
             $prefix . 'loginblocks'       => __('Comptes et adresses bloqués', 'configurationglpiauto'),
+            $prefix . 'spaces'            => __('Espaces de service (brouillons et publications)', 'configurationglpiauto'),
             $prefix . 'antiviruslogs'     => __('Journal antivirus', 'configurationglpiauto'),
         ];
     }

@@ -57,9 +57,27 @@ final class ReAuth
     public static function canRead(CommonDBTM $item, int $id): bool
     {
         $input = null;
+
+        return self::allows($item, $id, READ, $input);
+    }
+
+    /**
+     * Droit de créer un objet, pour un aperçu : comme canRead(), le mot de passe à confirmer n'est
+     * pas annoncé comme un droit manquant. La création elle-même passe par confirmFor() puis can().
+     *
+     * @param array<string, mixed> $input
+     */
+    public static function canCreate(CommonDBTM $item, array $input): bool
+    {
+        return self::allows($item, -1, CREATE, $input);
+    }
+
+    /** @param array<string, mixed>|null $input */
+    private static function allows(CommonDBTM $item, int $id, int $right, ?array $input): bool
+    {
         // GLPI 12 n'accepte que null à l'appel, puis y écrit un booléen.
         $confirmationNeeded = null;
-        $arguments = [$id, READ, &$input, &$confirmationNeeded];
+        $arguments = [$id, $right, &$input, &$confirmationNeeded];
 
         return (bool) call_user_func_array([$item, 'can'], $arguments) || self::isTrue($confirmationNeeded);
     }

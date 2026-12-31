@@ -101,6 +101,8 @@ class ConfigurationProfile extends Compat\Base\ConfigurationProfileBase
         $pages = [
             // Issue #495 : liste des profils et historique, auparavant hors menu.
             'profiles'    => [__('Profils et Blueprints', 'configurationglpiauto'), 'profile.php', 'ti ti-template'],
+            // Issue #473 : espaces de service en brouillon, sous le même onglet.
+            'spaces'      => [__('Espaces de service', 'configurationglpiauto'), 'space.php', 'ti ti-layout-grid-add'],
             'history'     => [__('Historique', 'configurationglpiauto'), 'history.php', 'ti ti-history'],
             'audit'       => [__('Audit de configuration', 'configurationglpiauto'), 'audit.php', 'ti ti-shield-check'],
             'addressplan' => [__('Plan d\'adressage', 'configurationglpiauto'), 'addressplan.php', 'ti ti-network'],

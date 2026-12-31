@@ -1,0 +1,232 @@
+{
+    "hr": {
+        "name": "Human resources",
+        "group": {"name": "Human resources", "comment": "Team that handles requests sent to human resources."},
+        "categories": [
+            {"key": "root", "parent": "", "name": "Human Resources"},
+            {"key": "leave", "parent": "root", "name": "Absences & Leave"},
+            {"key": "training", "parent": "root", "name": "Training & Upskilling"},
+            {"key": "admin", "parent": "root", "name": "HR administration"}
+        ],
+        "knowbase": {"name": "Human Resources"},
+        "articles": [
+            {
+                "key": "leave",
+                "name": "How to request leave or an absence",
+                "text": "Use the \"Leave or absence request\" form in the service catalogue.\n\n- Give the first and last day of the absence.\n- Tell your manager before you send the request.\n- Wait for the answer before you book a trip.\n\nDo not write any medical or family reason: it is not needed to process the request."
+            },
+            {
+                "key": "contact",
+                "name": "Writing to human resources: what to put in your request",
+                "text": "A clear request gets a faster answer.\n\n- One subject per request.\n- The date by which you need the answer.\n- The period or document concerned.\n\nDo not send your social security number, bank details or health information. If a sensitive document is needed, human resources will tell you how to hand it over."
+            }
+        ],
+        "forms": [
+            {
+                "key": "leave",
+                "category": "leave",
+                "name": "Leave or absence request",
+                "description": "Announce an absence and ask for approval.",
+                "illustration": "group",
+                "title": ["type", "from"],
+                "observer_supervisor": true,
+                "section": "Your request",
+                "questions": [
+                    {"key": "type", "type": "radio", "mandatory": true, "label": "Type of absence", "options": {"1": "Paid leave", "2": "Time off in lieu", "3": "Unpaid leave", "4": "Other absence"}, "help": "Choose \"Other absence\" without giving any personal or medical reason."},
+                    {"key": "from", "type": "date", "mandatory": true, "label": "First day of absence"},
+                    {"key": "to", "type": "date", "mandatory": true, "label": "Last day of absence"},
+                    {"key": "handover", "type": "long", "mandatory": false, "label": "Arrangements during the absence", "help": "For example, who to contact about work in progress."}
+                ]
+            },
+            {
+                "key": "certificate",
+                "category": "admin",
+                "name": "Request a certificate",
+                "description": "Get a proof of employment or another document from human resources.",
+                "illustration": "group",
+                "title": ["document"],
+                "section": "Your request",
+                "questions": [
+                    {"key": "document", "type": "radio", "mandatory": true, "label": "Document requested", "options": {"1": "Proof of employment", "2": "Copy of a payslip", "3": "Other document"}},
+                    {"key": "period", "type": "short", "mandatory": true, "label": "Month concerned", "visible_if": ["document", "2"]},
+                    {"key": "other", "type": "short", "mandatory": true, "label": "Which document?", "visible_if": ["document", "3"]},
+                    {"key": "date", "type": "date", "mandatory": false, "label": "Date needed"}
+                ]
+            },
+            {
+                "key": "training",
+                "category": "training",
+                "name": "Training request",
+                "description": "Suggest a course that is useful for your job.",
+                "illustration": "presentation",
+                "title": ["subject"],
+                "observer_supervisor": true,
+                "section": "Your request",
+                "questions": [
+                    {"key": "subject", "type": "short", "mandatory": true, "label": "Course requested"},
+                    {"key": "goal", "type": "long", "mandatory": true, "label": "What it will bring to your work"},
+                    {"key": "date", "type": "date", "mandatory": false, "label": "Preferred date"},
+                    {"key": "link", "type": "short", "mandatory": false, "label": "Provider or web page, if you know them"}
+                ]
+            },
+            {
+                "key": "question",
+                "category": "root",
+                "name": "Ask human resources a question",
+                "description": "Contract, pay, working time or another subject.",
+                "illustration": "group",
+                "title": ["topic"],
+                "section": "Your question",
+                "questions": [
+                    {"key": "topic", "type": "radio", "mandatory": true, "label": "Subject", "options": {"1": "Contract", "2": "Pay", "3": "Working time", "4": "Other subject"}},
+                    {"key": "question", "type": "long", "mandatory": true, "label": "Your question", "help": "Do not give health information, your social security number or bank details."}
+                ]
+            }
+        ]
+    },
+    "facilities": {
+        "name": "Facilities",
+        "group": {"name": "Facilities", "comment": "Team that handles requests about premises, furniture and supplies."},
+        "categories": [
+            {"key": "root", "parent": "", "name": "General Services & Workplace Life"},
+            {"key": "supplies", "parent": "root", "name": "Consumables & Supplies"},
+            {"key": "premises", "parent": "root", "name": "Premises & Repairs"},
+            {"key": "furniture", "parent": "root", "name": "Furniture & Layout"}
+        ],
+        "knowbase": {"name": "General Services & Workplace Life"},
+        "articles": [
+            {
+                "key": "premises",
+                "name": "Reporting a problem on the premises",
+                "text": "Use the \"Report a problem on the premises\" form in the service catalogue.\n\n- Give the exact place: building, floor, room.\n- Describe what you see or hear.\n- Add a photo with nobody in it, if it helps.\n\nIf there is any danger, move away and first warn someone on site or the emergency services. Do not wait for the answer to a request."
+            },
+            {
+                "key": "supplies",
+                "name": "Ordering office supplies",
+                "text": "Use the \"Office supplies request\" form in the service catalogue.\n\n- Put all your needs in a single request.\n- Give the quantities and the delivery place.\n- First check the supplies cupboard on your floor, if there is one."
+            }
+        ],
+        "forms": [
+            {
+                "key": "premises",
+                "category": "premises",
+                "name": "Report a problem on the premises",
+                "description": "Lighting, door, heating, leak or cleanliness.",
+                "illustration": "building",
+                "request_type": "incident",
+                "title": ["nature", "location"],
+                "section": "The problem",
+                "questions": [
+                    {"key": "nature", "type": "radio", "mandatory": true, "label": "Kind of problem", "options": {"1": "Electricity or lighting", "2": "Water or toilets", "3": "Heating or air conditioning", "4": "Door or window", "5": "Cleanliness", "6": "Other"}},
+                    {"key": "location", "type": "short", "mandatory": true, "label": "Exact place (building, floor, room)"},
+                    {"key": "danger", "type": "radio", "mandatory": true, "label": "Is there any danger?", "options": {"1": "No", "2": "Yes"}, "help": "If so, move away and immediately warn someone on site or the emergency services."},
+                    {"key": "details", "type": "long", "mandatory": true, "label": "What you noticed"},
+                    {"key": "photo", "type": "file", "mandatory": false, "label": "Photo", "help": "With nobody and no readable document in it."}
+                ]
+            },
+            {
+                "key": "supplies",
+                "category": "supplies",
+                "name": "Office supplies request",
+                "description": "Paper, pens, cartridges and other consumables.",
+                "illustration": "order-supplies",
+                "title": ["items"],
+                "section": "Your request",
+                "questions": [
+                    {"key": "items", "type": "short", "mandatory": true, "label": "Supplies needed"},
+                    {"key": "quantity", "type": "short", "mandatory": true, "label": "Quantities"},
+                    {"key": "location", "type": "short", "mandatory": true, "label": "Delivery place"},
+                    {"key": "date", "type": "date", "mandatory": false, "label": "Date needed"}
+                ]
+            },
+            {
+                "key": "furniture",
+                "category": "furniture",
+                "name": "Furniture or workstation layout request",
+                "description": "Desk, chair, storage or moving a workstation.",
+                "illustration": "inventory",
+                "title": ["need", "location"],
+                "observer_supervisor": true,
+                "section": "Your request",
+                "questions": [
+                    {"key": "need", "type": "radio", "mandatory": true, "label": "Need", "options": {"1": "New furniture", "2": "Replacement or repair", "3": "Moving a workstation"}},
+                    {"key": "location", "type": "short", "mandatory": true, "label": "Place concerned (building, floor, room)"},
+                    {"key": "destination", "type": "short", "mandatory": true, "label": "New place", "visible_if": ["need", "3"]},
+                    {"key": "details", "type": "long", "mandatory": true, "label": "Description of the need", "help": "For a health-related arrangement, only give the equipment needed, with no medical information."}
+                ]
+            }
+        ]
+    },
+    "legal": {
+        "name": "Legal",
+        "group": {"name": "Legal", "comment": "Team that handles requests sent to the legal department."},
+        "categories": [
+            {"key": "root", "parent": "", "name": "Administration, Legal & Finance"},
+            {"key": "legal", "parent": "root", "name": "Legal & Contracts"},
+            {"key": "contracts", "parent": "legal", "name": "Review and signature"},
+            {"key": "privacy", "parent": "legal", "name": "Personal data"}
+        ],
+        "knowbase": {"name": "Legal & Contracts"},
+        "articles": [
+            {
+                "key": "contract",
+                "name": "Having a contract reviewed: preparing your request",
+                "text": "Use the \"Contract review or signature request\" form in the service catalogue, as early as possible before the signing date.\n\n- Attach the latest version of the document, editable if possible.\n- Give the other party, the purpose and the amount.\n- Point out what you have questions about.\n\nDo not sign and do not agree by message before the legal department has answered."
+            },
+            {
+                "key": "contact",
+                "name": "When to contact the legal department",
+                "text": "Contact the legal department as soon as you have a doubt, for example:\n\n- before signing a contract or terms and conditions;\n- when you receive a claim or a letter from a lawyer;\n- before a new use of personal data.\n\nPass on the facts and the dates. Keep the original documents and do not answer a claim before you have received advice."
+            }
+        ],
+        "forms": [
+            {
+                "key": "contract",
+                "category": "contracts",
+                "name": "Contract review or signature request",
+                "description": "Have a document checked before it is signed.",
+                "illustration": "legal",
+                "title": ["need", "subject"],
+                "section": "The document",
+                "questions": [
+                    {"key": "need", "type": "radio", "mandatory": true, "label": "Need", "options": {"1": "Review", "2": "Signature", "3": "Review, then signature"}},
+                    {"key": "subject", "type": "short", "mandatory": true, "label": "Purpose of the document"},
+                    {"key": "party", "type": "short", "mandatory": true, "label": "Company or organisation concerned"},
+                    {"key": "deadline", "type": "date", "mandatory": false, "label": "Deadline"},
+                    {"key": "file", "type": "file", "mandatory": false, "label": "Document to review"},
+                    {"key": "points", "type": "long", "mandatory": false, "label": "Points to check first"}
+                ]
+            },
+            {
+                "key": "question",
+                "category": "legal",
+                "name": "Ask the legal department a question",
+                "description": "Get advice before you act.",
+                "illustration": "legal",
+                "title": ["subject"],
+                "section": "Your question",
+                "questions": [
+                    {"key": "subject", "type": "short", "mandatory": true, "label": "Subject"},
+                    {"key": "facts", "type": "long", "mandatory": true, "label": "The facts and your question", "help": "Only name a person if the answer requires it."},
+                    {"key": "deadline", "type": "date", "mandatory": false, "label": "Answer needed by"}
+                ]
+            },
+            {
+                "key": "privacy",
+                "category": "privacy",
+                "name": "Ask for advice on the use of personal data",
+                "description": "New tool, new file or data sharing.",
+                "illustration": "security",
+                "title": ["project"],
+                "section": "Your project",
+                "questions": [
+                    {"key": "project", "type": "short", "mandatory": true, "label": "Project or tool concerned"},
+                    {"key": "purpose", "type": "long", "mandatory": true, "label": "What the data will be used for"},
+                    {"key": "kinds", "type": "long", "mandatory": true, "label": "Kinds of data used", "help": "For example name and address. Describe the kinds, do not attach the data itself."},
+                    {"key": "shared", "type": "radio", "mandatory": true, "label": "Will the data be passed on to another company?", "options": {"1": "No", "2": "Yes", "3": "I do not know"}},
+                    {"key": "recipient", "type": "short", "mandatory": true, "label": "Which company?", "visible_if": ["shared", "2"]}
+                ]
+            }
+        ]
+    }
+}

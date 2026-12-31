@@ -29,7 +29,12 @@ use Glpi\Form\Condition\VisibilityStrategy;
 use Glpi\Form\Destination\CommonITILField\AssociatedItemsField;
 use Glpi\Form\Destination\CommonITILField\AssociatedItemsFieldConfig;
 use Glpi\Form\Destination\CommonITILField\AssociatedItemsFieldStrategy;
+use Glpi\Form\Destination\CommonITILField\AssigneeField;
+use Glpi\Form\Destination\CommonITILField\AssigneeFieldConfig;
 use Glpi\Form\Destination\CommonITILField\ContentField;
+use Glpi\Form\Destination\CommonITILField\EntityField;
+use Glpi\Form\Destination\CommonITILField\EntityFieldConfig;
+use Glpi\Form\Destination\CommonITILField\EntityFieldStrategy;
 use Glpi\Form\Destination\CommonITILField\ITILActorFieldStrategy;
 use Glpi\Form\Destination\CommonITILField\ITILCategoryField;
 use Glpi\Form\Destination\CommonITILField\ITILCategoryFieldConfig;
@@ -78,6 +83,7 @@ use Glpi\Form\Section;
 use Glpi\Form\Tag\AnswerTagProvider;
 use Glpi\Form\Tag\FormTagProvider;
 use GlpiPlugin\Configurationglpiauto\Data\RequestFormLibraryCatalog;
+use Group;
 use Location;
 use Ramsey\Uuid\Uuid;
 use Ticket;
@@ -386,6 +392,32 @@ class RequestFormLibraryBuilder
         ManagedForm::record($managedKey, (int) $formId, $definitionHash);
 
         return ManagedForm::CREATED;
+    }
+
+    /**
+     * Issue #473 : crée un formulaire hors de l'assistant (espace d'un service), sans jamais en
+     * modifier un autre. Un formulaire resté incomplet est supprimé.
+     *
+     * @param array<string, mixed> $definition
+     * @param array<string, mixed> $input champs du formulaire (nom, entité, illustration...)
+     * @param int $itilCategoryId catégorie des tickets, 0 pour n'en imposer aucune
+     * @return int identifiant, 0 en cas d'échec
+     */
+    public function createForm(array $definition, array $input, int $itilCategoryId): int
+    {
+        $form = new Form();
+        $formId = (int) $form->add($input);
+        if ($formId <= 0) {
+            return 0;
+        }
+        $form->getFromDB($formId);
+        if (!$this->fillForm($form, $definition, $itilCategoryId, [])) {
+            $form->delete(['id' => $formId], true);
+
+            return 0;
+        }
+
+        return $formId;
     }
 
     /**
@@ -729,6 +761,9 @@ class RequestFormLibraryBuilder
      */
     private static function withCategory(array $config, int $itilCategoryId): array
     {
+        if ($itilCategoryId === 0) {
+            return $config;
+        }
         $config[ITILCategoryField::getKey()] = (new ITILCategoryFieldConfig(
             strategy: ITILCategoryFieldStrategy::SPECIFIC_VALUE,
             specific_itilcategory_id: $itilCategoryId,
@@ -800,6 +835,16 @@ class RequestFormLibraryBuilder
             $config[ObserverField::getKey()] = (new ObserverFieldConfig(
                 strategies: [ITILActorFieldStrategy::FORM_FILLER_SUPERVISOR],
             ))->jsonSerialize();
+        }
+
+        if (!empty($definition['assign_group'])) {
+            $config[AssigneeField::getKey()] = (new AssigneeFieldConfig(
+                strategies: [ITILActorFieldStrategy::SPECIFIC_VALUES],
+                specific_itilactors_ids: [Group::class => [(int) $definition['assign_group']]],
+            ))->jsonSerialize();
+        }
+        if (!empty($definition['entity_from_form'])) {
+            $config[EntityField::getKey()] = (new EntityFieldConfig(EntityFieldStrategy::FROM_FORM))->jsonSerialize();
         }
 
         return $config;

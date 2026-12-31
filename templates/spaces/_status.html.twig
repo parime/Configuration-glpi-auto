@@ -1,0 +1,26 @@
+{#
+ # -------------------------------------------------------------------------
+ # Configuration GLPI Auto plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/Configuration-glpi-auto
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Ce que fait la publication d'un élément. step : SpaceView::labelled() ; done : après la publication. #}
+{% set badges = {
+   'create': [done|default(false) ? __('créé', 'configurationglpiauto') : __('à créer', 'configurationglpiauto'), 'bg-green-subtle text-green-emphasis', 'ti-plus'],
+   'done': [__('déjà créé, laissé tel quel', 'configurationglpiauto'), 'bg-secondary-subtle text-secondary-emphasis', 'ti-check'],
+   'exists': [__('existe déjà, laissé tel quel', 'configurationglpiauto'), 'bg-secondary-subtle text-secondary-emphasis', 'ti-copy'],
+   'refused': [done|default(false) ? __('refusé', 'configurationglpiauto') : __('ne sera pas créé', 'configurationglpiauto'), 'bg-orange-subtle text-orange-emphasis', 'ti-alert-triangle']
+} %}
+{% set badge = badges[step.status] %}
+<span class="badge {{ badge[1] }}"><i class="ti {{ badge[2] }} me-1" aria-hidden="true"></i>{{ badge[0] }}</span>
+{% if step.url %}<a class="text-decoration-underline ms-1" href="{{ step.url }}">{{ __('Ouvrir dans GLPI', 'configurationglpiauto') }}</a>{% endif %}
+{% if step.message %}<div class="small text-orange-emphasis mt-1">{{ step.message }}</div>{% endif %}

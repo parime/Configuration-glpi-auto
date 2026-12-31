@@ -23,7 +23,7 @@ use GlpiPlugin\Configurationglpiauto\UsageTabs;
 Session::checkRight(ConfigurationProfile::$rightname, READ);
 
 Html::header(ConfigurationProfile::getTypeName(2), FrontUrl::get('profile.php'), 'config', ConfigurationProfile::class, 'profiles');
-UsageTabs::display('profiles');
+UsageTabs::display('profiles', 'profile.php');
 
 // Search::show() alone generates no create link (same pitfall documented on remise-glpi). Chaque
 // bouton n'apparaît qu'avec les droits que sa page exige. Issue #495 : les autres écrans sont des
