@@ -76,7 +76,8 @@ if ($progress !== null) {
 } elseif ($parsed !== null) {
     // Étape 2 : aperçu à blanc et correspondances.
     $entitiesId = $importerClass::pendingEntity();
-    $importer = new $importerClass();
+    // Classe prise dans la liste fixe HelpDeskImporter::TOOLS, jamais dans l'adresse.
+    $importer = new $importerClass(); // nosemgrep: php.lang.security.injection.tainted-object-instantiation.tainted-object-instantiation
     $preview = $importer->preview($parsed['issues']);
     $organizations = $importerClass::organizations($parsed['issues'], [], $entitiesId);
     $data += [
