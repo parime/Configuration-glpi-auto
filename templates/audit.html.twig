@@ -133,7 +133,7 @@
       {% if eol.cache is empty %}
         {% include '@configurationglpiauto/_empty_list.html.twig' with {
            text: __('Aucune date pour l\'instant.', 'configurationglpiauto'),
-           url: eol.offline ? settings_url.eol : null,
+           url: can_fix and eol.offline ? settings_url.eol : null,
            label: __('Importer un fichier de dates', 'configurationglpiauto'),
            icon: 'ti-file-import',
         } only %}
