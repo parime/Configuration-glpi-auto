@@ -123,11 +123,11 @@
       </div>
       <div class="card-body">
          <div class="row g-3">
-            <div class="col-md-6"><div class="form-label">{{ __('Équipe (groupe)', 'configurationglpiauto') }}</div>
+            <div class="col-md-6" role="group" aria-labelledby="cga-challenge-group-label" aria-describedby="cga-challenge-group-help"><div class="form-label" id="cga-challenge-group-label">{{ __('Équipe (groupe)', 'configurationglpiauto') }}</div>
                {% set group_dropdown = team.group_dropdown %}
                {{ group_dropdown|raw }}
-               <div class="form-text">{{ __('%d membres actifs au moins, pour ne jamais désigner une personne.', 'configurationglpiauto')|format(team.min_members) }}</div></div>
-            <div class="col-md-6"><div class="form-label">{{ __('Entité des tickets', 'configurationglpiauto') }}</div>
+               <div class="form-text" id="cga-challenge-group-help">{{ __('%d membres actifs au moins, pour ne jamais désigner une personne.', 'configurationglpiauto')|format(team.min_members) }}</div></div>
+            <div class="col-md-6" role="group" aria-labelledby="cga-challenge-entity-label"><div class="form-label" id="cga-challenge-entity-label">{{ __('Entité des tickets', 'configurationglpiauto') }}</div>
                {% set entity_dropdown = team.entity_dropdown %}
                {{ entity_dropdown|raw }}
                <div class="form-check mt-2">
@@ -145,11 +145,11 @@
             <div class="col-md-6"><label class="form-label" for="cga-challenge-end">{{ __('Dernier jour, compris', 'configurationglpiauto') }}</label>
                <input type="date" class="form-control" name="end_date" id="cga-challenge-end" value="{{ form.end_date }}" required></div>
             <div class="col-md-6"><label class="form-label" for="cga-challenge-min">{{ __('Nombre minimal de tickets ou de réponses', 'configurationglpiauto') }}</label>
-               <input type="number" min="{{ team.least_tickets }}" max="10000" class="form-control" name="min_tickets" id="cga-challenge-min" value="{{ form.min_tickets }}" required>
-               <div class="form-text">{{ __('En dessous, aucun chiffre n\'est affiché : il ne voudrait rien dire.', 'configurationglpiauto') }}</div></div>
+               <input type="number" min="{{ team.least_tickets }}" max="10000" class="form-control" name="min_tickets" id="cga-challenge-min" aria-describedby="cga-challenge-min-help" value="{{ form.min_tickets }}" required>
+               <div class="form-text" id="cga-challenge-min-help">{{ __('En dessous, aucun chiffre n\'est affiché : il ne voudrait rien dire.', 'configurationglpiauto') }}</div></div>
             <div class="col-md-6"><label class="form-label" for="cga-challenge-old">{{ __('Ancienneté d\'un ticket ancien (jours)', 'configurationglpiauto') }}</label>
-               <input type="number" min="1" max="3650" class="form-control" name="old_days" id="cga-challenge-old" value="{{ form.old_days }}" required>
-               <div class="form-text">{{ __('Sert seulement à l\'indicateur « Tickets anciens traités ».', 'configurationglpiauto') }}</div></div>
+               <input type="number" min="1" max="3650" class="form-control" name="old_days" id="cga-challenge-old" aria-describedby="cga-challenge-old-help" value="{{ form.old_days }}" required>
+               <div class="form-text" id="cga-challenge-old-help">{{ __('Sert seulement à l\'indicateur « Tickets anciens traités ».', 'configurationglpiauto') }}</div></div>
             <div class="col-md-6"><label class="form-label" for="cga-challenge-name">{{ __('Nom affiché (facultatif)', 'configurationglpiauto') }}</label>
                <input type="text" maxlength="100" class="form-control" name="name" id="cga-challenge-name" value="{{ form.name }}"></div>
          </div>

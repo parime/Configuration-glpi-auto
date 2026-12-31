@@ -9,6 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **Accessibilité : corrections issues d'un audit manuel** (#444). Assistant : chaque champ porte un nom, le
+  changement d'étape est annoncé, le focus ne se perd plus et une valeur refusée dans une étape masquée est
+  affichée au lieu de bloquer « Terminer » sans rien dire. Aides et messages d'erreur reliés à leur champ,
+  boutons verts remplacés (contraste), textes de « Ma journée » lisibles en palette sombre, liens soulignés,
+  cibles de 24 px, boutons qui passent à la ligne à 200 % de zoom. Constats, limites et ce qui vient de GLPI :
+  [docs/ACCESSIBILITY.md](docs/ACCESSIBILITY.md).
+
 ## [1.60.0] - 2026-12-31
 
 - Publiée dans le catalogue de la marketplace GLPI (`configurationglpiauto.xml`).

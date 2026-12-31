@@ -17057,3 +17057,9 @@ msgstr ""
 #: src/Team/TeamSettings.php
 msgid "Réglages des défis et des badges enregistrés."
 msgstr "Einstellungen für Herausforderungen und Abzeichen gespeichert."
+
+msgid "Heure de début"
+msgstr "Beginnzeit"
+
+msgid "Heure de fin"
+msgstr "Endzeit"

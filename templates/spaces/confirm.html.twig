@@ -33,7 +33,7 @@
       {% include '@configurationglpiauto/spaces/_steps.html.twig' with {done: false} %}
       <div class="card-footer d-flex flex-wrap gap-2">
          {% if counts.create %}
-            <button type="submit" name="publish" value="1" class="btn btn-success"><i class="ti ti-check me-1" aria-hidden="true"></i>{{ __('Confirmer et publier', 'configurationglpiauto') }}</button>
+            <button type="submit" name="publish" value="1" class="btn btn-primary"><i class="ti ti-check me-1" aria-hidden="true"></i>{{ __('Confirmer et publier', 'configurationglpiauto') }}</button>
          {% endif %}
          <a class="btn btn-outline-secondary" href="{{ action }}?id={{ space.id }}">{{ __('Revenir au brouillon', 'configurationglpiauto') }}</a>
       </div>

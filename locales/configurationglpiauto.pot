@@ -17180,3 +17180,9 @@ msgstr ""
 #: templates/knowledge/map.html.twig
 msgid "Tout replier"
 msgstr ""
+
+msgid "Heure de début"
+msgstr ""
+
+msgid "Heure de fin"
+msgstr ""

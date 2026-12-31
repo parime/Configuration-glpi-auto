@@ -40,27 +40,27 @@
       <p class="text-muted small"><i class="ti ti-brand-jira me-1"></i>{{ __('Vos tickets viennent de Jira ?', 'configurationglpiauto') }} <a href="{{ jira_url }}" class="text-decoration-underline">{{ __('Utilisez l\'import Jira', 'configurationglpiauto') }}</a></p>
       <form method="post" enctype="multipart/form-data" action="{{ url }}" class="row g-3 align-items-end">
          <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
-         <div class="col-md-6"><label class="form-label" for="tickets_csv">{{ __('Fichier CSV des tickets', 'configurationglpiauto') }}</label><input type="file" id="tickets_csv" name="tickets_csv" accept=".csv,.txt,text/csv" class="form-control" required>
-            <div class="form-text">{{ __('UTF-8 ou Windows-1252 (« CSV » d\'Excel), séparateur virgule, point-virgule ou tabulation : détectés seuls.', 'configurationglpiauto') }}</div></div>
-         <div class="col-md-6"><div class="form-label">{{ __('Entité des tickets', 'configurationglpiauto') }}</div>{{ entity_dropdown|raw }}</div>
-         <div class="col-md-6"><label class="form-label" for="source_name">{{ __('Nom de l\'outil d\'origine', 'configurationglpiauto') }}</label><input type="text" id="source_name" name="source_name" class="form-control" maxlength="100" placeholder="{{ __('Ex. : Ancien outil d\'assistance', 'configurationglpiauto') }}">
-            <div class="form-text">{{ __('Mentionné dans chaque ticket. Réimportez avec le même nom pour mettre à jour les tickets au lieu de les recréer.', 'configurationglpiauto') }}</div></div>
+         <div class="col-md-6"><label class="form-label" for="tickets_csv">{{ __('Fichier CSV des tickets', 'configurationglpiauto') }}</label><input type="file" id="tickets_csv" name="tickets_csv" aria-describedby="cga-csv-file-help" accept=".csv,.txt,text/csv" class="form-control" required>
+            <div class="form-text" id="cga-csv-file-help">{{ __('UTF-8 ou Windows-1252 (« CSV » d\'Excel), séparateur virgule, point-virgule ou tabulation : détectés seuls.', 'configurationglpiauto') }}</div></div>
+         <div class="col-md-6" role="group" aria-labelledby="cga-csv-entity-label"><div class="form-label" id="cga-csv-entity-label">{{ __('Entité des tickets', 'configurationglpiauto') }}</div>{{ entity_dropdown|raw }}</div>
+         <div class="col-md-6"><label class="form-label" for="source_name">{{ __('Nom de l\'outil d\'origine', 'configurationglpiauto') }}</label><input type="text" id="source_name" name="source_name" aria-describedby="cga-csv-source-help" class="form-control" maxlength="100" placeholder="{{ __('Ex. : Ancien outil d\'assistance', 'configurationglpiauto') }}">
+            <div class="form-text" id="cga-csv-source-help">{{ __('Mentionné dans chaque ticket. Réimportez avec le même nom pour mettre à jour les tickets au lieu de les recréer.', 'configurationglpiauto') }}</div></div>
          <div class="col-md-6"><label class="form-label" for="profile_id">{{ __('Modèle de correspondance', 'configurationglpiauto') }}</label>
-            <select id="profile_id" name="profile_id" class="form-select">
+            <select id="profile_id" name="profile_id" aria-describedby="cga-csv-profile-help" class="form-select">
                <option value="0">{{ __('Aucun : proposer d\'après les en-têtes', 'configurationglpiauto') }}</option>
                <option value="{{ osticket_preset }}">{{ __('osTicket (export CSV d\'une file de tickets)', 'configurationglpiauto') }}</option>
                {% for profile in profiles %}<option value="{{ profile.id }}">{{ profile.name }}</option>{% endfor %}
             </select>
-            <div class="form-text">{{ __('osTicket : ouvrez une file de tickets, puis « Export ». Ce fichier ne contient pas les réponses ; pour les reprendre, ajoutez un second fichier dans les options.', 'configurationglpiauto') }}</div></div>
+            <div class="form-text" id="cga-csv-profile-help">{{ __('osTicket : ouvrez une file de tickets, puis « Export ». Ce fichier ne contient pas les réponses ; pour les reprendre, ajoutez un second fichier dans les options.', 'configurationglpiauto') }}</div></div>
          <div class="col-12">
             <details>
                <summary>{{ __('Options : commentaires dans un second fichier, pièces jointes', 'configurationglpiauto') }}</summary>
                <div class="row g-3 mt-1">
-                  <div class="col-md-6"><label class="form-label" for="comments_csv">{{ __('Fichier CSV des commentaires (facultatif)', 'configurationglpiauto') }}</label><input type="file" id="comments_csv" name="comments_csv" accept=".csv,.txt,text/csv" class="form-control">
-                     <div class="form-text">{{ __('Une ligne par commentaire, avec les colonnes « Identifiant du ticket », « Date », « Auteur » et « Commentaire ».', 'configurationglpiauto') }}</div></div>
+                  <div class="col-md-6"><label class="form-label" for="comments_csv">{{ __('Fichier CSV des commentaires (facultatif)', 'configurationglpiauto') }}</label><input type="file" id="comments_csv" name="comments_csv" aria-describedby="cga-csv-comments-help" accept=".csv,.txt,text/csv" class="form-control">
+                     <div class="form-text" id="cga-csv-comments-help">{{ __('Une ligne par commentaire, avec les colonnes « Identifiant du ticket », « Date », « Auteur » et « Commentaire ».', 'configurationglpiauto') }}</div></div>
                   {% if zip_available %}
-                     <div class="col-md-6"><label class="form-label" for="attachments_zip">{{ __('Archive ZIP des pièces jointes (facultatif)', 'configurationglpiauto') }}</label><input type="file" id="attachments_zip" name="attachments_zip" accept=".zip,application/zip" class="form-control">
-                        <div class="form-text">{{ __('Un dossier par ticket, nommé d\'après son identifiant d\'origine (par exemple 1042/capture.png). 10 Mo par fichier, 200 Mo en tout ; extensions autorisées par GLPI seulement.', 'configurationglpiauto') }}</div></div>
+                     <div class="col-md-6"><label class="form-label" for="attachments_zip">{{ __('Archive ZIP des pièces jointes (facultatif)', 'configurationglpiauto') }}</label><input type="file" id="attachments_zip" name="attachments_zip" aria-describedby="cga-csv-zip-help" accept=".zip,application/zip" class="form-control">
+                        <div class="form-text" id="cga-csv-zip-help">{{ __('Un dossier par ticket, nommé d\'après son identifiant d\'origine (par exemple 1042/capture.png). 10 Mo par fichier, 200 Mo en tout ; extensions autorisées par GLPI seulement.', 'configurationglpiauto') }}</div></div>
                   {% endif %}
                </div>
             </details>
@@ -147,11 +147,11 @@
             {% endif %}
             {# Issue #617 : clé de rapprochement explicite, à choisir quand le fichier a plusieurs identifiants. #}
             <div class="row g-3 mb-3"><div class="col-md-6"><label class="form-label" for="comments_key">{{ __('Fichier des commentaires : colonne du numéro de ticket', 'configurationglpiauto') }}</label>
-               <select id="comments_key" name="comments_key" class="form-select">
+               <select id="comments_key" name="comments_key" aria-describedby="cga-csv-key-help" class="form-select">
                   {% if comments.key_column is null %}<option value="">{{ __('Choisissez une colonne', 'configurationglpiauto') }}</option>{% endif %}
                   {% for position, label in comments.header %}<option value="{{ position }}" {{ position is same as(comments.key_column) ? 'selected' }}>{{ label }}</option>{% endfor %}
                </select>
-               <div class="form-text">{{ __('Les mêmes valeurs que l\'identifiant d\'origine des tickets, et non le numéro du message.', 'configurationglpiauto') }}</div></div></div>
+               <div class="form-text" id="cga-csv-key-help">{{ __('Les mêmes valeurs que l\'identifiant d\'origine des tickets, et non le numéro du message.', 'configurationglpiauto') }}</div></div></div>
          {% endif %}
          {% if attachments_count > 0 %}
             <div class="alert alert-info py-2"><i class="ti ti-paperclip me-1"></i>{{ __('Archive des pièces jointes : %d fichier(s) prêts.', 'configurationglpiauto')|format(attachments_count) }}</div>

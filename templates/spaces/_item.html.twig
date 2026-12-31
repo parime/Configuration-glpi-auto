@@ -31,8 +31,8 @@
    </div>
    {% if item.name is defined %}
       <label class="form-label mt-2 mb-1" for="{{ id }}-name">{{ __('Nom', 'configurationglpiauto') }}</label>
-      <input type="text" class="form-control" id="{{ id }}-name" name="{{ item.input }}[name]" value="{{ item.name }}" maxlength="255"{{ item.locked ? ' disabled' }}>
-      {% if item.step.parent_name|default %}<div class="form-text">{{ __('Dans : %s', 'configurationglpiauto')|format(item.step.parent_name) }}</div>{% endif %}
+      <input type="text" class="form-control" id="{{ id }}-name" name="{{ item.input }}[name]"{% if item.step.parent_name|default %} aria-describedby="{{ id }}-name-help"{% endif %} value="{{ item.name }}" maxlength="255"{{ item.locked ? ' disabled' }}>
+      {% if item.step.parent_name|default %}<div class="form-text" id="{{ id }}-name-help">{{ __('Dans : %s', 'configurationglpiauto')|format(item.step.parent_name) }}</div>{% endif %}
    {% endif %}
    {% if item.description is defined %}
       <label class="form-label mt-2 mb-1" for="{{ id }}-description">{{ __('Présentation dans le catalogue', 'configurationglpiauto') }}</label>
@@ -53,8 +53,8 @@
    {% endif %}
    {% if item.text is defined %}
       <label class="form-label mt-2 mb-1" for="{{ id }}-text">{{ __('Texte', 'configurationglpiauto') }}</label>
-      <textarea class="form-control" id="{{ id }}-text" name="{{ item.input }}[text]" rows="8"{{ item.locked ? ' disabled' }}>{{ item.text }}</textarea>
-      <div class="form-text">{{ __('Une ligne vide sépare deux paragraphes. Une ligne qui commence par « - » devient un point de liste.', 'configurationglpiauto') }}</div>
+      <textarea class="form-control" id="{{ id }}-text" aria-describedby="{{ id }}-text-help" name="{{ item.input }}[text]" rows="8"{{ item.locked ? ' disabled' }}>{{ item.text }}</textarea>
+      <div class="form-text" id="{{ id }}-text-help">{{ __('Une ligne vide sépare deux paragraphes. Une ligne qui commence par « - » devient un point de liste.', 'configurationglpiauto') }}</div>
    {% endif %}
    {% if item.address is defined %}
       <p class="mb-2 mt-2">{{ __('Facultatif : les courriels envoyés à cette adresse deviendront des tickets de l\'espace. Le collecteur est créé désactivé, sans compte ni mot de passe.', 'configurationglpiauto') }}</p>

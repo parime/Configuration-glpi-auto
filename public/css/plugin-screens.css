@@ -27,7 +27,7 @@
     --tblr-secondary-color: var(--cga-dim);
 }
 
-[data-glpi-theme-dark="1"] .page-body :is(.text-muted, .text-secondary, .form-hint,
+[data-glpi-theme-dark="1"] .page-body :is(.text-muted, .text-secondary, .text-body-secondary, .form-hint,
     .btn-outline-secondary:not(:hover, :active, .active, .show)) {
     color: var(--cga-dim) !important;
 }
@@ -107,4 +107,10 @@
 
 .page-body .table-danger .text-muted {
     color: var(--tblr-body-color) !important;
+}
+
+/* Liens de liste de l'audit : cible de 24 px de haut au moins (WCAG 2.5.8). */
+.page-body .card-body :is(li, td) > a:not(.btn, .badge) {
+    display: inline-block;
+    min-height: 24px;
 }

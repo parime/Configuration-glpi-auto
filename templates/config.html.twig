@@ -57,7 +57,7 @@
       <input type="hidden" name="version_check" value="0">
       <div class="d-flex flex-wrap align-items-center gap-3">
          <div class="form-check form-switch mb-0">
-            <input type="checkbox" class="form-check-input" name="version_check" value="1" id="cga-version-check"
+            <input type="checkbox" class="form-check-input" name="version_check" value="1" id="cga-version-check" aria-describedby="cga-version-check-help"
                    {{ version_check ? 'checked' : '' }} {{ disabled }}>
             <label class="form-check-label" for="cga-version-check">
                <i class="ti ti-world-search me-1"></i>{{ __('Vérifier les nouvelles versions sur GitHub', 'configurationglpiauto') }}
@@ -69,7 +69,7 @@
             </button>
          {% endif %}
       </div>
-      <div class="form-hint">{{ __('Lit la dernière version publiée sur GitHub au plus toutes les 12 heures, sans envoyer aucune information sur ce GLPI. À désactiver sur un serveur sans accès à Internet.', 'configurationglpiauto') }}</div>
+      <div class="form-hint" id="cga-version-check-help">{{ __('Lit la dernière version publiée sur GitHub au plus toutes les 12 heures, sans envoyer aucune information sur ce GLPI. À désactiver sur un serveur sans accès à Internet.', 'configurationglpiauto') }}</div>
    </form>
    <div class="card">
       <div class="card-header">
@@ -211,8 +211,8 @@
                </div>
                <div class="col-md-8">
                   <label class="form-label" for="cga-report-emails">{{ __('Adresses supplémentaires (facultatif)', 'configurationglpiauto') }}</label>
-                  <textarea class="form-control" name="audit_report_emails" id="cga-report-emails" rows="3" placeholder="rssi@exemple.fr" {{ disabled }}>{{ report.emails }}</textarea>
-                  <small class="form-hint">{{ __('Une adresse par ligne, pour des destinataires sans compte GLPI. Par défaut, le rapport part à l\'administrateur GLPI ; profils et groupes se choisissent dans les destinataires de la notification.', 'configurationglpiauto') }}</small>
+                  <textarea class="form-control" name="audit_report_emails" id="cga-report-emails" aria-describedby="cga-report-emails-help" rows="3" placeholder="rssi@exemple.fr" {{ disabled }}>{{ report.emails }}</textarea>
+                  <small class="form-hint" id="cga-report-emails-help">{{ __('Une adresse par ligne, pour des destinataires sans compte GLPI. Par défaut, le rapport part à l\'administrateur GLPI ; profils et groupes se choisissent dans les destinataires de la notification.', 'configurationglpiauto') }}</small>
                </div>
             </div>
             <div class="d-flex flex-wrap align-items-center gap-2 mt-3">
@@ -264,8 +264,8 @@
                </div>
                <div class="col-12">
                   <label class="form-label" for="cga-eol-mapping"><i class="ti ti-arrows-exchange me-1"></i>{{ __('Correspondances : une ligne par nom de système ou de modèle, tel qu\'il apparaît dans GLPI', 'configurationglpiauto') }}</label>
-                  <textarea class="form-control font-monospace" rows="6" name="audit_eol_mapping" id="cga-eol-mapping" placeholder="Microsoft Windows 11 Professionnel = windows&#10;Debian GNU/Linux = debian&#10;iPhone 12 = iphone 12" {{ disabled }}>{{ eol.mapping }}</textarea>
-                  <div class="form-text">{{ __('Forme : « Nom dans GLPI = produit », ou « Nom dans GLPI = produit cycle » pour imposer le cycle. Le produit est l\'identifiant de la page endoflife.date (par exemple windows pour endoflife.date/windows). Les noms sans correspondance ne sont pas contrôlés.', 'configurationglpiauto') }}</div>
+                  <textarea class="form-control font-monospace" rows="6" name="audit_eol_mapping" id="cga-eol-mapping" aria-describedby="cga-eol-mapping-help" placeholder="Microsoft Windows 11 Professionnel = windows&#10;Debian GNU/Linux = debian&#10;iPhone 12 = iphone 12" {{ disabled }}>{{ eol.mapping }}</textarea>
+                  <div class="form-text" id="cga-eol-mapping-help">{{ __('Forme : « Nom dans GLPI = produit », ou « Nom dans GLPI = produit cycle » pour imposer le cycle. Le produit est l\'identifiant de la page endoflife.date (par exemple windows pour endoflife.date/windows). Les noms sans correspondance ne sont pas contrôlés.', 'configurationglpiauto') }}</div>
                </div>
             </div>
             {% if can_edit %}
