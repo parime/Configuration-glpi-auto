@@ -81,9 +81,11 @@ function plugin_init_configurationglpiauto(): void
     // Issue #581 : style du bandeau d'environnement et de son aperçu sur la page du plugin (quelques
     // lignes, sans effet tant qu'aucun bandeau n'est affiché).
     $PLUGIN_HOOKS[Hooks::ADD_CSS]['configurationglpiauto'][] = InstanceEnvironment::CSS_FILE;
-    // Contraste des textes (palettes sombres comprises) : sur les seules pages du plugin.
+    // Contraste des textes (palettes sombres comprises), tableaux défilants au clavier : sur les seules
+    // pages du plugin.
     if (str_contains((string) ($_SERVER['REQUEST_URI'] ?? ''), '/configurationglpiauto/front/')) {
         $PLUGIN_HOOKS[Hooks::ADD_CSS]['configurationglpiauto'][] = 'css/plugin-screens.css';
+        $PLUGIN_HOOKS[Hooks::ADD_JAVASCRIPT]['configurationglpiauto'][] = 'js/scroll-tables.js';
     }
 
     Plugin::registerClass(ConfigurationProfile::class);

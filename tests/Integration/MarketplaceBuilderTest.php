@@ -55,7 +55,7 @@ final class MarketplaceBuilderTest extends TestCase
         $this->assertSame('ABCD-1234-EFGH', (new GLPIKey())->decrypt($row['value']));
     }
 
-    public function testGetRecommendedPluginsPreviewListsEveryEntryWithARealMarketplaceKeyOrAnExplicitNote(): void
+    public function testGetRecommendedPluginsPreviewListsEveryEntryWithItsCatalogueKey(): void
     {
         $plugins = MarketplaceBuilder::getRecommendedPluginsPreview();
 
@@ -65,9 +65,8 @@ final class MarketplaceBuilderTest extends TestCase
             $this->assertNotSame('', $plugin['description']);
             $this->assertNotSame('', $plugin['url']);
             $this->assertNotSame('', $plugin['note']);
-            // Either a real marketplace `key` (installable in one click) or an explicit note saying
-            // it isn't on the marketplace yet: never silently missing both.
-            $this->assertTrue($plugin['key'] !== null || str_contains($plugin['note'], 'marketplace'));
+            // Clé du catalogue public : installable depuis GLPI.
+            $this->assertMatchesRegularExpression('/^[a-z]+$/', $plugin['key']);
         }
     }
 }

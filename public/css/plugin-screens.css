@@ -120,6 +120,12 @@
     position: relative;
 }
 
+/* Tableau qui défile, atteint au clavier (js/scroll-tables.js). */
+.page-body [data-cga-scroller]:focus-visible {
+    outline: 2px solid var(--tblr-body-color);
+    outline-offset: 2px;
+}
+
 /* Un message garde son titre au-dessus de son texte (GLPI 12 les met côte à côte, en colonnes étroites). */
 .page-body .alert:not(.d-flex) {
     display: block;

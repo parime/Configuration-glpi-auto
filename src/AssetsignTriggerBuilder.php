@@ -57,6 +57,23 @@ class AssetsignTriggerBuilder
     public const ACTION_MISSING = 'missing';
 
     /**
+     * Libellés des déclencheurs, dans l'assistant et sur la page de restauration.
+     *
+     * @return array<string, string>
+     */
+    public static function labels(): array
+    {
+        return [
+            'handover_states'    => __('Remise (attribution)', 'configurationglpiauto'),
+            'return_states'      => __('Restitution', 'configurationglpiauto'),
+            'donation_states'    => __('Don', 'configurationglpiauto'),
+            'vente_states'       => __('Vente', 'configurationglpiauto'),
+            'destruction_states' => __('Destruction', 'configurationglpiauto'),
+            'reforme_states'     => __('Réforme (date de mise au rebut)', 'configurationglpiauto'),
+        ];
+    }
+
+    /**
      * Pure : ce que l'assistant fera pour chaque déclencheur sélectionné.
      *
      * @param array<string, mixed> $assetsignRow ligne racine actuelle de la config assetsign

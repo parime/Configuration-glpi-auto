@@ -41,6 +41,8 @@ namespace GlpiPlugin\Configurationglpiauto;
  * - confirmed the hard way that `one-timesecret` (the repo name) and `onetimesecret` (the real
  * marketplace key) actually differ.
  *
+ * Les quatre plugins ci-dessous sont dans le catalogue public (plugins.glpi-project.org/#/plugin/<clé>).
+ *
  * The first two entries below are this plugin's own sibling repos (same author, deliberately
  * complementary rather than overlapping: see this plugin's own ROADMAP.md "Vision"): `assetsign-glpi`
  * interoperates directly with `StateBuilder`'s recommended states (see that class' own docblock),
@@ -55,32 +57,28 @@ class MarketplaceBuilder
 {
     private const RECOMMENDED_PLUGINS = [
         [
-            'name' => 'assetsign-glpi',
-            'key' => null,
+            'name' => 'AssetSign',
+            'key' => 'assetsign',
             'description' => 'Plugin GLPI de remise, restitution, don et vente de matériel : signature électronique intégrée (sans service tiers), état des lieux visuel, passeport numérique et score de santé du matériel.',
             'url' => 'https://github.com/parime/assetsign-glpi',
-            'note' => 'Pas encore publié sur le marketplace natif : installation manuelle depuis GitHub.',
         ],
         [
-            'name' => 'glpi-iso27001-management',
-            'key' => null,
+            'name' => 'GLPI GRC Manager',
+            'key' => 'grcmanager',
             'description' => 'Plateforme open source de gouvernance, risques et conformité (GRC/ISO 27001) intégrée à GLPI : registre des risques, incidents de sécurité, audits, non-conformités et plan de traitement, sans quitter GLPI.',
             'url' => 'https://github.com/parime/glpi-iso27001-management',
-            'note' => 'Pas encore publié sur le marketplace natif : installation manuelle depuis GitHub.',
         ],
         [
             'name' => 'Escalade',
             'key' => 'escalade',
             'description' => 'Simplifie l\'escalade de ticket vers des groupes différents (pas des utilisateurs individuels) : historique graphique des groupes assignés, widget de tableau de bord, critère de recherche dédié, clonage de ticket.',
             'url' => 'https://github.com/pluginsGLPI/escalade',
-            'note' => 'Gratuit, installable en un clic depuis Configuration > Plugins > Marketplace.',
         ],
         [
             'name' => 'One-Time Secret',
             'key' => 'onetimesecret',
             'description' => 'Ajoute un bouton sur la timeline d\'un ticket pour partager un mot de passe via un lien à usage unique et durée de vie configurable, plutôt que de l\'écrire en clair dans le ticket.',
             'url' => 'https://tic.gal/en/project/onetimesecret/',
-            'note' => 'Gratuit, installable en un clic depuis Configuration > Plugins > Marketplace.',
         ],
     ];
 
@@ -103,10 +101,12 @@ class MarketplaceBuilder
     }
 
     /**
-     * @return array<int, array{name: string, key: ?string, description: string, url: string, note: string}>
+     * @return array<int, array{name: string, key: string, description: string, url: string, note: string}>
      */
     public static function getRecommendedPluginsPreview(): array
     {
-        return self::RECOMMENDED_PLUGINS;
+        $note = __('Gratuit, installable en un clic depuis Configuration > Plugins > Marketplace.', 'configurationglpiauto');
+
+        return array_map(static fn (array $plugin): array => $plugin + ['note' => $note], self::RECOMMENDED_PLUGINS);
     }
 }

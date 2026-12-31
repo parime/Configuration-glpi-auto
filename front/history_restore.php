@@ -20,11 +20,10 @@ use GlpiPlugin\Configurationglpiauto\AssetImport\AssetImportJournal;
 use GlpiPlugin\Configurationglpiauto\Audit\Unused\HiddenConfiguration;
 use GlpiPlugin\Configurationglpiauto\Blueprint\BlueprintSerializer;
 use GlpiPlugin\Configurationglpiauto\Blueprint\FieldGroupLabel;
+use GlpiPlugin\Configurationglpiauto\Blueprint\SettingValue;
 use GlpiPlugin\Configurationglpiauto\Config;
 use GlpiPlugin\Configurationglpiauto\ConfigHistory;
 use GlpiPlugin\Configurationglpiauto\ConfigurationProfile;
-use GlpiPlugin\Configurationglpiauto\Referential\ReferentialBlueprint;
-use GlpiPlugin\Configurationglpiauto\Referential\ReferentialSets;
 use GlpiPlugin\Configurationglpiauto\RuleImport\RuleImporter;
 use GlpiPlugin\Configurationglpiauto\RuleImport\RuleImportJournal;
 use GlpiPlugin\Configurationglpiauto\RuleImport\RuleImportLabels;
@@ -181,8 +180,7 @@ $diff = BlueprintSerializer::diff(Config::getConfig()->fields, $fullyDefaulted);
 
 $groups = [];
 foreach ($diff as $field => $values) {
-    // Issue #595 : des centaines de lignes de référentiels se résument par type.
-    $groups[FieldGroupLabel::for($field)][$field] = $field === ReferentialSets::FIELD ? array_map(ReferentialBlueprint::describe(...), $values) : $values;
+    $groups[FieldGroupLabel::for($field)][] = SettingValue::compare($field, $values);
 }
 ksort($groups);
 
@@ -194,9 +192,9 @@ ksort($groups);
 // $sanitized "ce qui serait réellement écrit une fois passé par le même sanitizeur que Config::
 // update() applique de toute façon" - jamais bloquant, purement informatif.
 $sanitized = (new Config())->prepareInputForAdd($fullyDefaulted);
-$autoCorrections = BlueprintSerializer::diff($fullyDefaulted, $sanitized);
-if (isset($autoCorrections[ReferentialSets::FIELD])) {
-    $autoCorrections[ReferentialSets::FIELD] = array_map(ReferentialBlueprint::describe(...), $autoCorrections[ReferentialSets::FIELD]);
+$autoCorrections = [];
+foreach (BlueprintSerializer::diff($fullyDefaulted, $sanitized) as $field => $values) {
+    $autoCorrections[] = SettingValue::compare($field, $values);
 }
 
 \Glpi\Application\View\TemplateRenderer::getInstance()->display('@configurationglpiauto/history_restore.html.twig', [

@@ -66,13 +66,32 @@ final class FieldGroupLabel
             // Issue #429
             'mail' => __('Réception des tickets par e-mail', 'configurationglpiauto'),
             'twofa' => __('Double authentification', 'configurationglpiauto'),
+            'configurationprofiles' => __('Profil', 'configurationglpiauto'),
+            'native' => __('Personnalisation', 'configurationglpiauto'),
+            'helpdesk' => __('Tickets', 'configurationglpiauto'),
+            'webhook' => __('Webhooks d\'alerte', 'configurationglpiauto'),
+            'virtual' => __('Inventaire', 'configurationglpiauto'),
+            'version' => __('Version du plugin', 'configurationglpiauto'),
+            'instance' => __('Environnement', 'configurationglpiauto'),
+            'loginguard' => __('Protection des connexions', 'configurationglpiauto'),
+            'grcmanager' => __('GRC Manager', 'configurationglpiauto'),
         ];
     }
 
     public static function for(string $field): string
     {
-        $prefix = substr($field, 0, strpos($field, '_') ?: strlen($field));
+        $prefix = self::prefix($field);
 
         return self::labels()[$prefix] ?? ucfirst($prefix);
+    }
+
+    public static function isKnown(string $field): bool
+    {
+        return array_key_exists(self::prefix($field), self::labels());
+    }
+
+    private static function prefix(string $field): string
+    {
+        return substr($field, 0, strpos($field, '_') ?: strlen($field));
     }
 }

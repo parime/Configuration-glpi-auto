@@ -17,6 +17,7 @@
 
 use GlpiPlugin\Configurationglpiauto\Audit\BlueprintDrift;
 use GlpiPlugin\Configurationglpiauto\Blueprint\DeploymentPlan;
+use GlpiPlugin\Configurationglpiauto\Blueprint\SettingLabel;
 use GlpiPlugin\Configurationglpiauto\Config;
 use GlpiPlugin\Configurationglpiauto\ConfigurationProfile;
 use GlpiPlugin\Configurationglpiauto\DeploymentRights;
@@ -46,7 +47,7 @@ Html::header(
 
 \Glpi\Application\View\TemplateRenderer::getInstance()->display('@configurationglpiauto/deploy.html.twig', [
     'fields'             => DeploymentPlan::formFields($fields),
-    'groups'             => DeploymentPlan::enabledGroups($fields),
+    'groups'             => array_map(static fn (array $names): array => array_map(SettingLabel::full(...), $names), DeploymentPlan::enabledGroups($fields)),
     'entities'           => is_array($entityTree) ? count($entityTree) : 0,
     // Issue #595 : référentiels gardés dans le Blueprint, simulés avant toute création.
     'referentials'       => ReferentialBlueprint::preview(ReferentialSets::sanitize($fields[ReferentialSets::FIELD] ?? [])),
