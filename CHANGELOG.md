@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.61.0] - 2026-12-31
+
 ### Fixed
 
 - **Accessibilité : corrections issues d'un audit manuel** (#444). Assistant : chaque champ porte un nom, le
