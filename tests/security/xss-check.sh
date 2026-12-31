@@ -28,6 +28,14 @@ JAR=$(mktemp)
 FAIL=0
 RENDERED=0
 id() { jq -r ".$1" <<< "$IDS"; }
+# GLPI 11 protège ses formulaires par un jeton ; GLPI 12 par l'origine de la requête, que le navigateur
+# annonce dans Sec-Fetch-Site. ORIGIN accompagne chaque envoi.
+MAJOR=$(id glpi_major)
+case $MAJOR in
+  11) ORIGIN=() ;;
+  12) ORIGIN=(-H 'Sec-Fetch-Site: same-origin') ;;
+  *) echo "::error::version de GLPI inconnue : $MAJOR"; exit 1 ;;
+esac
 check() { # libelle, url
   local body status
   body=$(curl -s -w '\n%{http_code}' -c "$JAR" -b "$JAR" "$2")
@@ -54,9 +62,25 @@ for try in 1 2 3 4 5; do
 done
 
 P=$BASE/plugins/configurationglpiauto/front
+# GLPI 12 n'ouvre l'import de regles qu'apres une nouvelle saisie du mot de passe : sans elle, la page et
+# son apercu ne seraient pas verifies.
+if [ "$MAJOR" = 12 ]; then
+  rules_page() { curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -c "$JAR" -b "$JAR" "$P/ruleimport.php"; }
+  got=$(rules_page)
+  if [ "$got" != "302 $BASE/ReAuth/Prompt" ]; then
+    echo "::error::front/ruleimport.php : attendu la demande de mot de passe, obtenu $got"; FAIL=1
+  fi
+  curl -s -o /dev/null -c "$JAR" -b "$JAR" "${ORIGIN[@]}" --data-urlencode "user_input=glpi" "$BASE/ReAuth/Verify"
+  got=$(rules_page)
+  if [ "$got" = "200 " ]; then
+    echo "OK  import de regles ouvert apres la nouvelle saisie du mot de passe"
+  else
+    echo "::error::front/ruleimport.php : toujours ferme apres la saisie du mot de passe ($got)"; FAIL=1
+  fi
+fi
 # Issue #609 : apercu d'un tableau de regles piege (nom, valeur, colonne inconnue, objets introuvables).
 token=$(curl -s -c "$JAR" -b "$JAR" "$BASE/front/central.php" | grep -o 'glpi:csrf_token" content="[^"]*"' | sed 's/.*content="//;s/"//')
-preview=$(curl -s -c "$JAR" -b "$JAR" -d "preview=1&type=right" --data-urlencode "prefix=$CANARY" --data-urlencode "_glpi_csrf_token=$token" \
+preview=$(curl -s -c "$JAR" -b "$JAR" "${ORIGIN[@]}" -d "preview=1&type=right" --data-urlencode "prefix=$CANARY" --data-urlencode "_glpi_csrf_token=$token" \
   --data-urlencode "content=$(printf 'nom;critere;valeur;profil;groupe;%s\n%s;memberof;%s;Self-Service;%s;\n%s;%s;x;%s;;\n' "$CANARY" "$CANARY" "$CANARY" "$CANARY" "$CANARY" "$CANARY" "$CANARY")" "$P/ruleimport.php")
 if grep -qF "$CANARY" <<< "$preview" || ! grep -q "xss-canary" <<< "$preview"; then
   echo "::error::front/ruleimport.php (apercu) : charge XSS restituee sans echappement, ou apercu absent"; FAIL=1
@@ -66,7 +90,7 @@ fi
 # Issue #595 : titres, valeurs, titres en double et nom de correspondance pieges ; la correspondance
 # enregistree est ensuite affichee par la page elle-meme (boucle plus bas).
 token=$(curl -s -c "$JAR" -b "$JAR" "$BASE/front/central.php" | grep -o 'glpi:csrf_token" content="[^"]*"' | sed 's/.*content="//;s/"//')
-preview=$(curl -s -c "$JAR" -b "$JAR" -d "save_mapping=1&type=location&entities_id=0&column[name]=0" --data-urlencode "mapping_name=$CANARY" --data-urlencode "_glpi_csrf_token=$token" \
+preview=$(curl -s -c "$JAR" -b "$JAR" "${ORIGIN[@]}" -d "save_mapping=1&type=location&entities_id=0&column[name]=0" --data-urlencode "mapping_name=$CANARY" --data-urlencode "_glpi_csrf_token=$token" \
   --data-urlencode "content=$(printf 'nom;ville;%s;%s\n%s;%s;%s;\n' "$CANARY" "$CANARY" "$CANARY" "$CANARY" "$CANARY")" "$P/referentials.php")
 if grep -qF "$CANARY" <<< "$preview" || [ "$(grep -c "xss-canary" <<< "$preview")" -lt 5 ]; then
   echo "::error::front/referentials.php (apercu) : charge XSS restituee sans echappement, ou apercu absent"; FAIL=1
@@ -75,7 +99,7 @@ else
 fi
 # Issue #608 : apercu d'un parc piege (toutes les colonnes, colonne inconnue, objets introuvables).
 token=$(curl -s -c "$JAR" -b "$JAR" "$BASE/front/central.php" | grep -o 'glpi:csrf_token" content="[^"]*"' | sed 's/.*content="//;s/"//')
-preview=$(curl -s -c "$JAR" -b "$JAR" -d "preview=1&preset=generic&default_type=Computer&create_missing=1" --data-urlencode "_glpi_csrf_token=$token" \
+preview=$(curl -s -c "$JAR" -b "$JAR" "${ORIGIN[@]}" -d "preview=1&preset=generic&default_type=Computer&create_missing=1" --data-urlencode "_glpi_csrf_token=$token" \
   --data-urlencode "content=$(printf 'nom;numero de serie;categorie;modele;lieu;utilisateur;groupe;prix;%s\n%s;1;%s;%s;%s;%s;;;\nx;2;;;;;%s;%s;\n' "$CANARY" "$CANARY" "$CANARY" "$CANARY" "$CANARY" "$CANARY" "$CANARY" "$CANARY")" "$P/assetimport.php")
 if grep -qF "$CANARY" <<< "$preview" || [ "$(grep -c "xss-canary" <<< "$preview")" -lt 5 ]; then
   echo "::error::front/assetimport.php (apercu) : charge XSS restituee sans echappement, ou apercu absent"; FAIL=1

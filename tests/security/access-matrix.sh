@@ -26,6 +26,10 @@
 #              blueprint piege neutralise une fois restaure
 #   admin    : super-admin -> tout reste accessible (detecte un controle trop strict)
 #
+# GLPI 12 redemande le mot de passe avant de toucher aux groupes : pour le super-admin, les pages
+# concernees doivent d'abord y renvoyer, puis repondre comme sur GLPI 11 une fois le mot de passe ressaisi.
+# Une redirection n'est acceptee que vers la destination attendue.
+#
 # Chaque page de front/ et ajax/ est soit testee ici (son chemin apparait dans ce fichier), soit
 # justifiee dans tests/security/not-covered.txt : la CI le verifie.
 set -u
@@ -33,8 +37,23 @@ BASE=$1 ROLE=$2 LOGIN=$3 PASSWORD=$4 IDS=$5
 JAR=$(mktemp)
 FAIL=0
 id() { jq -r ".$1" <<< "$IDS"; }
-code() { curl -s -o /dev/null -w '%{http_code}' -c "$JAR" -b "$JAR" "$@"; }
-page() { curl -s -c "$JAR" -b "$JAR" "$@"; }
+# GLPI 11 protège ses formulaires par un jeton ; GLPI 12 par l'origine de la requête, que le navigateur
+# annonce dans Sec-Fetch-Site. ORIGIN accompagne chaque envoi.
+MAJOR=$(id glpi_major)
+case $MAJOR in
+  11) ORIGIN=() ;;
+  12) ORIGIN=(-H 'Sec-Fetch-Site: same-origin') ;;
+  *) echo "::error::version de GLPI inconnue : $MAJOR"; exit 1 ;;
+esac
+code() { curl -s -o /dev/null -w '%{http_code}' -c "$JAR" -b "$JAR" "${ORIGIN[@]}" "$@"; }
+# Code HTTP, suivi de la destination en cas de redirection (sans l'adresse de GLPI).
+dest() {
+  local got
+  got=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -c "$JAR" -b "$JAR" "${ORIGIN[@]}" "$@")
+  got=${got% }
+  echo "${got/"$BASE"/}"
+}
+page() { curl -s -c "$JAR" -b "$JAR" "${ORIGIN[@]}" "$@"; }
 csrf() { curl -s -c "$JAR" -b "$JAR" "$BASE/front/central.php" | grep -o 'glpi:csrf_token" content="[^"]*"' | sed 's/.*content="//;s/"//'; }
 expect() { # libelle, attendu, obtenu
   if [ "$2" = "$3" ]; then echo "OK  $1 ($3)"; else echo "::error::$ROLE - $1 : attendu $2, obtenu $3"; FAIL=1; fi
@@ -56,23 +75,35 @@ calendar_is_json() {
   done
 }
 
-for try in 1 2 3 4 5; do
-  rm -f "$JAR"
-  token=$(curl -s -c "$JAR" -b "$JAR" "$BASE/" | grep -o 'name="_glpi_csrf_token" value="[^"]*"' | sed 's/.*value="//;s/"//')
-  curl -s -o /dev/null -c "$JAR" -b "$JAR" --data-urlencode "login_name=$LOGIN" --data-urlencode "login_password=$PASSWORD" \
-    --data-urlencode "_glpi_csrf_token=$token" -d noAUTO=1 "$BASE/front/login.php"
-  [ "$(code "$BASE/front/central.php")" = 200 ] && break
-  [ "$try" = 5 ] && { echo "::error::connexion impossible pour $LOGIN"; exit 1; }
-  sleep 3
-done
+login() {
+  local try token
+  for try in 1 2 3 4 5; do
+    rm -f "$JAR"
+    token=$(curl -s -c "$JAR" -b "$JAR" "$BASE/" | grep -o 'name="_glpi_csrf_token" value="[^"]*"' | sed 's/.*value="//;s/"//')
+    curl -s -o /dev/null -c "$JAR" -b "$JAR" --data-urlencode "login_name=$LOGIN" --data-urlencode "login_password=$PASSWORD" \
+      --data-urlencode "_glpi_csrf_token=$token" -d noAUTO=1 "$BASE/front/login.php"
+    [ "$(code "$BASE/front/central.php")" = 200 ] && return
+    sleep 3
+  done
+  echo "::error::connexion impossible pour $LOGIN"; exit 1
+}
+login
 
 P=$BASE/plugins/configurationglpiauto/front
 A=$BASE/plugins/configurationglpiauto/ajax
+F=/plugins/configurationglpiauto/front
 case "$ROLE" in
   none)     OPEN=403; SPACE=403; AUDIT=403; AUDIT_FIX=403; JIRA=403; NET=403; MAILTEST=403; DOCKER=403; HELPDESK=403 ;;
   delegate) OPEN=200; SPACE=302; AUDIT=403; AUDIT_FIX=403; JIRA=403; NET=403; MAILTEST=403; DOCKER=403; HELPDESK=403 ;;
   *)        OPEN=200; SPACE=302; AUDIT=200; AUDIT_FIX=302; JIRA=200; NET=200; MAILTEST=404; DOCKER=404; HELPDESK=400 ;;
 esac
+# Une redirection (302) n'est attendue que la ou le droit est detenu : sa destination est verifiee.
+to() { # code attendu, destination
+  if [ "$1" = 302 ]; then echo "302 $F/$2"; else echo "$1"; fi
+}
+# Demandes pour lesquelles GLPI 12 redemande d'abord le mot de passe au super-admin.
+CONFIRM=$OPEN; RULES=$JIRA
+if [ "$MAJOR" = 12 ] && [ "$ROLE" = admin ]; then CONFIRM='302 /ReAuth/Prompt'; RULES='302 /ReAuth/Prompt'; fi
 
 # --- Chaque page du plugin : refusee sans droit, utilisable avec ---
 expect "front/wizard.php"                       $OPEN "$(code "$P/wizard.php")"
@@ -85,8 +116,10 @@ expect "front/space.php"                        $OPEN "$(code "$P/space.php")"
 expect "front/space.form.php (nouvel espace)"   $OPEN "$(code "$P/space.form.php?service=hr&language=fr_FR&entities_id=0")"
 expect "front/space.form.php (brouillon)"       $OPEN "$(code "$P/space.form.php?id=$(id space)")"
 expect "front/space.form.php (confirmation)"    $OPEN "$(code "$P/space.form.php?id=$(id space)&review=1")"
-expect "front/space.form.php (enregistrement)"  $SPACE "$(code -d "save=1&service=legal&language=en_GB&entities_id=0&_glpi_csrf_token=$(csrf)" "$P/space.form.php")"
-expect "front/space.form.php (publication)"     $OPEN "$(code -d "publish=1&id=$(id space)&fingerprint=faux&_glpi_csrf_token=$(csrf)" "$P/space.form.php")"
+saved=$(dest -d "save=1&service=legal&language=en_GB&entities_id=0&_glpi_csrf_token=$(csrf)" "$P/space.form.php")
+# L'identifiant du nouveau brouillon varie : seule la page de destination est comparee.
+expect "front/space.form.php (enregistrement)"  "$(to $SPACE 'space.form.php?id=N')" "$(sed 's/?id=[0-9]*$/?id=N/' <<< "$saved")"
+expect "front/space.form.php (publication)"     "$CONFIRM" "$(dest -d "publish=1&id=$(id space)&fingerprint=faux&_glpi_csrf_token=$(csrf)" "$P/space.form.php")"
 expect "front/history.php"                      $OPEN "$(code "$P/history.php")"
 # Issue #345 : import Jira, exige aussi le droit natif de creer des tickets (absent du delegue).
 expect "front/jiraimport.php"                   $JIRA "$(code "$P/jiraimport.php")"
@@ -108,9 +141,9 @@ expect "front/assetimport.php"                  $JIRA "$(code "$P/assetimport.ph
 expect "front/assetimport.php (modele)"         $JIRA "$(code "$P/assetimport.php?template=1")"
 expect "front/assetimport.php (creation)"       $JIRA "$(code -d "import=1&preset=generic&default_type=Computer&fingerprint=faux&content=nom%0Amatrice-608&_glpi_csrf_token=$(csrf)" "$P/assetimport.php")"
 # Issue #609 : import de regles, exige aussi le droit natif de creer un des types de regle.
-expect "front/ruleimport.php"                   $JIRA "$(code "$P/ruleimport.php")"
+expect "front/ruleimport.php"                   "$RULES" "$(dest "$P/ruleimport.php")"
 expect "front/ruleimport.php (modele)"          $JIRA "$(code "$P/ruleimport.php?template=right")"
-expect "front/ruleimport.php (creation)"        $JIRA "$(code -d "import=1&type=right&fingerprint=faux&content=critere;valeur;profil%0Amemberof;matrice-609;Super-Admin&_glpi_csrf_token=$(csrf)" "$P/ruleimport.php")"
+expect "front/ruleimport.php (creation)"        "$RULES" "$(dest -d "import=1&type=right&fingerprint=faux&content=critere;valeur;profil%0Amemberof;matrice-609;Super-Admin&_glpi_csrf_token=$(csrf)" "$P/ruleimport.php")"
 # Issue #343 : plan d'adressage, exige aussi les droits natifs sur les VLAN et reseaux IP.
 expect "front/addressplan.php"                  $NET "$(code "$P/addressplan.php")"
 expect "front/addressplan.php (creation)"       $NET "$(code -d "import=1&plan=Securite%091%09Securite%09192.0.2.0/24&_glpi_csrf_token=$(csrf)" "$P/addressplan.php")"
@@ -120,14 +153,14 @@ expect "front/deploy.php"                       $OPEN "$(code "$P/deploy.php")"
 expect "front/fueltype.php"                     $OPEN "$(code "$P/fueltype.php")"
 expect "front/fueltype.form.php"                $OPEN "$(code "$P/fueltype.form.php?id=$(id fueltype)")"
 expect "front/audit.php (consultation)"         $AUDIT "$(code "$P/audit.php")"
-expect "front/audit.php (correction)"           $AUDIT_FIX "$(code -d "fix=notifications_disabled&_glpi_csrf_token=$(csrf)" "$P/audit.php")"
+expect "front/audit.php (correction)"           "$(to $AUDIT_FIX 'audit.php')" "$(dest -d "fix=notifications_disabled&_glpi_csrf_token=$(csrf)" "$P/audit.php")"
 # Issues #614 et #615 : exports de la correspondance et controles personnalises, memes droits.
 expect "front/audit.php (export CSV)"           $AUDIT "$(code "$P/audit.php?export=csv&framework=cis")"
 expect "front/audit.php (export JSON)"          $AUDIT "$(code "$P/audit.php?export=json")"
 # Issue #616 : liste de la configuration inutilisee et masquage confirme, memes droits que l audit.
 expect "front/audit.php (export inutilises)"    $AUDIT "$(code "$P/audit.php?export=unused")"
-expect "front/audit.php (masquage)"             $AUDIT_FIX "$(code -d "hide_unused=unused_categories&_glpi_csrf_token=$(csrf)" "$P/audit.php")"
-expect "front/config.php (controle perso)"     $AUDIT_FIX "$(code -d "delete_custom_check=absent&_glpi_csrf_token=$(csrf)" "$P/config.php")"
+expect "front/audit.php (masquage)"             "$(to $AUDIT_FIX 'audit.php?unused_type=unused_categories#cga-unused')" "$(dest -d "hide_unused=unused_categories&_glpi_csrf_token=$(csrf)" "$P/audit.php")"
+expect "front/config.php (controle perso)"     "$(to $AUDIT_FIX 'config.php?tab=controls')" "$(dest -d "delete_custom_check=absent&_glpi_csrf_token=$(csrf)" "$P/config.php")"
 # Issue #580 : journal de l analyse antivirus, memes droits que l audit.
 expect "front/antivirus.php"                    $AUDIT "$(code "$P/antivirus.php")"
 # Issue #495 : page de configuration du plugin (reglages de l audit deplaces), memes droits que
@@ -137,9 +170,9 @@ expect "front/config.php (onglet Audit)"       $AUDIT "$(code "$P/config.php?tab
 expect "front/config.php (onglet Fin de support)" $AUDIT "$(code "$P/config.php?tab=eol")"
 # Issue #348 : reglages de l onglet « Ma journee », memes droits que les autres reglages.
 expect "front/config.php (onglet Ma journee)"  $AUDIT "$(code "$P/config.php?tab=workday")"
-expect "front/config.php (save_workday)"       $AUDIT_FIX "$(code -d "save_workday=1&workday_alert_hours=4&_glpi_csrf_token=$(csrf)" "$P/config.php")"
-expect "front/config.php (enregistrement)"     $AUDIT_FIX "$(code -d "save_park=1&audit_ghost_days=30&audit_warranty_days=30&_glpi_csrf_token=$(csrf)" "$P/config.php")"
-expect "front/audit.php (ancien formulaire)"   $AUDIT_FIX "$(code -d "save_park=1&audit_ghost_days=30&audit_warranty_days=30&_glpi_csrf_token=$(csrf)" "$P/audit.php")"
+expect "front/config.php (save_workday)"       "$(to $AUDIT_FIX 'config.php?tab=workday')" "$(dest -d "save_workday=1&workday_alert_hours=4&_glpi_csrf_token=$(csrf)" "$P/config.php")"
+expect "front/config.php (enregistrement)"     "$(to $AUDIT_FIX 'config.php?tab=controls')" "$(dest -d "save_park=1&audit_ghost_days=30&audit_warranty_days=30&_glpi_csrf_token=$(csrf)" "$P/config.php")"
+expect "front/audit.php (ancien formulaire)"   "$(to $AUDIT_FIX 'config.php?tab=controls')" "$(dest -d "save_park=1&audit_ghost_days=30&audit_warranty_days=30&_glpi_csrf_token=$(csrf)" "$P/audit.php")"
 # Issue #429 : test de connexion d'un collecteur, exige aussi le droit natif config (collecteurs) ;
 # le super-admin obtient 404 pour un collecteur inexistant.
 expect "ajax/mailcollector_test.php"            $MAILTEST "$(code -X POST -H "X-Glpi-Csrf-Token: $(csrf)" -H 'X-Requested-With: XMLHttpRequest' -d 'id=0' "$A/mailcollector_test.php")"
@@ -148,6 +181,18 @@ expect "ajax/helpdesk_read.php"                 $HELPDESK "$(code -X POST -H "X-
 # Issue #452 : connexions d'Inventaire Docker, exige aussi le droit natif config ; le super-admin
 # obtient 404 quand le plugin Inventaire Docker n'est pas installe (cas de la CI).
 expect "ajax/dockerinventory_connection.php"    $DOCKER "$(code -X POST -H "X-Glpi-Csrf-Token: $(csrf)" -H 'X-Requested-With: XMLHttpRequest' -d 'action=test&type=portainer' "$A/dockerinventory_connection.php")"
+# Mot de passe ressaisi : les memes demandes repondent comme sur GLPI 11. Session a part : partout
+# ailleurs, la matrice reste sans cette saisie, comme une personne qui vient de se connecter.
+if [ "$MAJOR" = 12 ] && [ "$ROLE" = admin ]; then
+  MAIN_JAR=$JAR; JAR=$(mktemp)
+  login
+  expect "ruleimport avant la saisie du mot de passe" '302 /ReAuth/Prompt' "$(dest "$P/ruleimport.php")"
+  code --data-urlencode "user_input=$PASSWORD" "$BASE/ReAuth/Verify" > /dev/null
+  expect "front/space.form.php (publication, mot de passe saisi)" $OPEN "$(dest -d "publish=1&id=$(id space)&fingerprint=faux" "$P/space.form.php")"
+  expect "front/ruleimport.php (mot de passe saisi)"           $JIRA "$(dest "$P/ruleimport.php")"
+  expect "front/ruleimport.php (creation, mot de passe saisi)" $JIRA "$(dest -d "import=1&type=right&fingerprint=faux&content=critere;valeur;profil%0Amemberof;matrice-609;Super-Admin" "$P/ruleimport.php")"
+  rm -f "$JAR"; JAR=$MAIN_JAR
+fi
 if [ "$ROLE" = none ]; then
   expect "ajax/geocode.php" 403 "$(code "$A/geocode.php?q=rue%20de%20la%20Paix")"
   rm -f "$JAR"; exit $FAIL
@@ -160,17 +205,19 @@ shows "ajax/geocode.php : adresse interne refusee" "misconfigured_endpoint" oui 
 if [ "$ROLE" = delegate ]; then
   # Soumission de l'assistant demandant toutes les regles natives, avec une charge XSS envoyee
   # directement sous les noms de COLONNES (contournement de prepareInput() de la 1.3.0).
-  code --data-urlencode "calendar_days=0;alert(document.cookie)//" --data-urlencode "calendar_day_hours=1;alert(1)//" \
+  expect "assistant : envoi traite" '302 '"$F/wizard.php" "$(dest --data-urlencode "calendar_days=0;alert(document.cookie)//" --data-urlencode "calendar_day_hours=1;alert(1)//" \
     -d "finish=1&validation_supervisor_routing_enabled=1&field_unicity_enabled=1&manufacturer_dictionary_enabled=1&software_dictionary_enabled=1&os_dictionary_enabled=1&virtual_printers_ignored=1&software_categories_enabled=1&asset_types_enabled=1&assetsign_triggers_enabled=1&custom_palette_enabled=1&mail_collectors_enabled=1&mail_collectors%5B0%5D%5Baddress%5D=support%40exemple.test&mail_collectors%5B0%5D%5Bserver%5D=imap.exemple.test&mail_reject_auto_replies=1&mail_allowed_domains=exemple.test&_glpi_csrf_token=$(csrf)" \
-    "$P/wizard.php" > /dev/null
+    "$P/wizard.php")"
   calendar_is_json "assistant soumis avec une charge XSS"
   # Issue #473 : publication confirmee avec la vraie empreinte. Sans droit natif sur les collecteurs et
   # leurs regles, rien n est cree de ce cote (snapshot) et l espace le dit.
   fingerprint=$(page "$P/space.form.php?id=$(id space)&review=1" | grep -o 'name="fingerprint" value="[^"]*"' | sed 's/.*value="//;s/"//')
-  code -d "publish=1&id=$(id space)&fingerprint=$fingerprint&_glpi_csrf_token=$(csrf)" "$P/space.form.php" > /dev/null
+  expect "publication confirmee : envoi traite" "302 $F/space.form.php?id=$(id space)" \
+    "$(dest -d "publish=1&id=$(id space)&fingerprint=$fingerprint&_glpi_csrf_token=$(csrf)" "$P/space.form.php")"
   # Blueprint piege (memes charges, stockees dans le fichier) restaure en entier.
-  code -d "restore_all=1&itemtype=GlpiPlugin%5CConfigurationglpiauto%5CConfigurationProfile&id=$(id profile)&_glpi_csrf_token=$(csrf)" \
-    "$P/history_restore.php" > /dev/null
+  expect "blueprint piege : restauration traitee" "302 $F/wizard.php" \
+    "$(dest -d "restore_all=1&itemtype=GlpiPlugin%5CConfigurationglpiauto%5CConfigurationProfile&id=$(id profile)&_glpi_csrf_token=$(csrf)" \
+    "$P/history_restore.php")"
   calendar_is_json "blueprint piege restaure"
 fi
 
