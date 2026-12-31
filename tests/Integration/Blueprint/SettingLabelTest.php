@@ -92,9 +92,9 @@ final class SettingLabelTest extends TestCase
 
     public function testAnUnknownSettingKeepsAReadableName(): void
     {
-        self::assertFalse(SettingLabel::isKnown('zorglub_delay_days'));
-        self::assertSame('Zorglub delay days', SettingLabel::for('zorglub_delay_days'));
-        self::assertSame('Zorglub delay days', SettingLabel::full('zorglub_delay_days'));
+        self::assertFalse(SettingLabel::isKnown('zorglub_delay'));
+        self::assertSame('Zorglub delay', SettingLabel::for('zorglub_delay'));
+        self::assertSame('Zorglub delay', SettingLabel::full('zorglub_delay'));
     }
 
     public function testAShortLabelSaysWhatItRelatesTo(): void

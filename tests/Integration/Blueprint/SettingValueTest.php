@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Configurationglpiauto\Tests\Integration\Blueprint;
 
 use CommonITILObject;
+use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Configurationglpiauto\Blueprint\BlueprintSerializer;
 use GlpiPlugin\Configurationglpiauto\Blueprint\SettingLabel;
@@ -33,9 +34,9 @@ final class SettingValueTest extends TestCase
 {
     public function testSimpleValuesAreReadable(): void
     {
-        self::assertSame(__('Yes'), SettingValue::view('sla_enabled', '1')['text']);
-        self::assertSame(__('No'), SettingValue::view('sla_enabled', 0)['text']);
-        self::assertSame(__('No'), SettingValue::view('loginguard_enabled', null)['text']);
+        self::assertSame(Dropdown::getYesNo(1), SettingValue::view('sla_enabled', '1')['text']);
+        self::assertSame(Dropdown::getYesNo(0), SettingValue::view('sla_enabled', 0)['text']);
+        self::assertSame(Dropdown::getYesNo(0), SettingValue::view('loginguard_enabled', null)['text']);
         self::assertSame(Config::getModes()[Config::MODE_MONO], SettingValue::view('entity_mode', Config::MODE_MONO)['text']);
         self::assertSame('75 %', SettingValue::view('sla_escalation_threshold_percent', 75)['text']);
         self::assertSame(SettingValue::KIND_COLOR, SettingValue::view('branding_primary_color', '#206bc4')['kind']);
@@ -87,7 +88,7 @@ final class SettingValueTest extends TestCase
         self::assertStringContainsString('08:00 - 17:00', $items[1]);
         self::assertStringContainsString('12:00 - 13:00', $items[1]);
         self::assertStringContainsString('1 h / 4 h', $items[2]);
-        self::assertStringEndsWith(__('No'), $items[3]);
+        self::assertStringEndsWith(Dropdown::getYesNo(0), $items[3]);
         self::assertStringContainsString('N1 → N2', $items[4]);
         self::assertSame('Client A > Agence', $items[5]);
     }

@@ -33,7 +33,6 @@ use GlpiPlugin\Configurationglpiauto\Config;
 use GlpiPlugin\Configurationglpiauto\MailCollectorBuilder;
 use GlpiPlugin\Configurationglpiauto\Referential\ReferentialBlueprint;
 use GlpiPlugin\Configurationglpiauto\Referential\ReferentialSets;
-use GlpiPlugin\Configurationglpiauto\WebhookTemplateBuilder;
 
 /**
  * Valeur d'un réglage écrite pour être lue (« Oui », nom du choix, liste, court tableau) au lieu de sa
