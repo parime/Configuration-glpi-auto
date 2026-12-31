@@ -39,6 +39,9 @@ use GlpiPlugin\Configurationglpiauto\PluginTemplate;
 use GlpiPlugin\Configurationglpiauto\Profile;
 use GlpiPlugin\Configurationglpiauto\Space\ServiceSpace;
 use GlpiPlugin\Configurationglpiauto\StateBuilder;
+use GlpiPlugin\Configurationglpiauto\Team\BadgeShare;
+use GlpiPlugin\Configurationglpiauto\Team\Challenge;
+use GlpiPlugin\Configurationglpiauto\Team\ChallengeCron;
 use Migration;
 use Notification;
 use NotificationTemplate;
@@ -87,6 +90,8 @@ final class Installer
         'glpi_plugin_configurationglpiauto_antiviruslogs',
         'glpi_plugin_configurationglpiauto_guides',
         'glpi_plugin_configurationglpiauto_spaces',
+        'glpi_plugin_configurationglpiauto_challenges',
+        'glpi_plugin_configurationglpiauto_badgeshares',
     ];
 
     public function install(Migration $migration): bool
@@ -941,6 +946,11 @@ final class Installer
             return false;
         }
 
+        // Issue #337 : défis d'équipe et accords de partage des badges.
+        if (!$this->installTeamTables()) {
+            return false;
+        }
+
         // Issue #466 : historique des audits (note de durcissement et statut de chaque contrôle).
         if (!$DB->tableExists(\GlpiPlugin\Configurationglpiauto\Audit\AuditHistory::TABLE)) {
             $charset   = DBConnection::getDefaultCharset();
@@ -1058,6 +1068,11 @@ final class Installer
             'state' => CronTask::STATE_WAITING,
             'mode'  => CronTask::MODE_INTERNAL,
         ]);
+        // Issue #337 : résultat des défis terminés. Ne fait rien tant que les défis sont désactivés.
+        CronTask::register(ChallengeCron::class, ChallengeCron::TASK_NAME, DAY_TIMESTAMP, [
+            'state' => CronTask::STATE_WAITING,
+            'mode'  => CronTask::MODE_INTERNAL,
+        ]);
     }
 
     public function uninstall(Migration $migration): bool
@@ -1121,6 +1136,7 @@ final class Installer
         AntivirusSettings::uninstall();
         \GlpiPlugin\Configurationglpiauto\Workday\WorkdaySettings::uninstall();
         KnowledgeSettings::uninstall();
+        \GlpiPlugin\Configurationglpiauto\Team\TeamSettings::uninstall();
 
         Profile::uninstall();
         \GlpiPlugin\Configurationglpiauto\StaffMovement::uninstall();
@@ -1385,6 +1401,63 @@ final class Installer
             \Toolbox::logInFile('sql-errors', sprintf("[configurationglpiauto] %s: %s\n", ServiceSpace::TABLE, $DB->error()));
 
             return false;
+        }
+
+        return true;
+    }
+
+    /**
+     * Issue #337 : défis d'équipe (résultat du groupe seulement) et personnes qui acceptent de montrer
+     * leurs badges.
+     */
+    private function installTeamTables(): bool
+    {
+        global $DB;
+
+        $charset   = DBConnection::getDefaultCharset();
+        $collation = DBConnection::getDefaultCollation();
+        $keySign   = DBConnection::getDefaultPrimaryKeySignOption();
+        $tables = [
+            Challenge::TABLE => "
+                `name` varchar(255) NOT NULL DEFAULT '',
+                `groups_id` int {$keySign} NOT NULL DEFAULT 0,
+                `entities_id` int {$keySign} NOT NULL DEFAULT 0,
+                `is_recursive` tinyint NOT NULL DEFAULT 0,
+                `indicator` varchar(32) NOT NULL DEFAULT '',
+                `target` decimal(5,1) NOT NULL DEFAULT 0,
+                `begin_date` date DEFAULT NULL,
+                `end_date` date DEFAULT NULL,
+                `min_tickets` int NOT NULL DEFAULT 20,
+                `old_days` int NOT NULL DEFAULT 30,
+                `result_total` int NOT NULL DEFAULT 0,
+                `result_good` int NOT NULL DEFAULT 0,
+                `result_value` decimal(5,1) DEFAULT NULL,
+                `date_result` timestamp NULL DEFAULT NULL,
+                `date_creation` timestamp NULL DEFAULT NULL,
+                `date_mod` timestamp NULL DEFAULT NULL,
+                PRIMARY KEY (`id`),
+                KEY `groups_id` (`groups_id`),
+                KEY `entities_id` (`entities_id`),
+                KEY `is_recursive` (`is_recursive`),
+                KEY `end_date` (`end_date`),
+                KEY `date_result` (`date_result`)",
+            BadgeShare::TABLE => "
+                `users_id` int {$keySign} NOT NULL DEFAULT 0,
+                `date_creation` timestamp NULL DEFAULT NULL,
+                PRIMARY KEY (`id`),
+                UNIQUE KEY `users_id` (`users_id`)",
+        ];
+        foreach ($tables as $table => $columns) {
+            if ($DB->tableExists($table)) {
+                continue;
+            }
+            $query = "CREATE TABLE `{$table}` (`id` int {$keySign} NOT NULL AUTO_INCREMENT,{$columns}
+                ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}";
+            if (!$DB->doQuery($query)) {
+                \Toolbox::logInFile('sql-errors', sprintf("[configurationglpiauto] %s: %s\n", $table, $DB->error()));
+
+                return false;
+            }
         }
 
         return true;

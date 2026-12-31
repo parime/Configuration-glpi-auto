@@ -27,6 +27,7 @@ use Glpi\Application\View\TemplateRenderer;
 use Glpi\Search\SearchEngine;
 use Group;
 use GlpiPlugin\Configurationglpiauto\ConfigSettings;
+use GlpiPlugin\Configurationglpiauto\Team\TeamSettings;
 use GlpiPlugin\Configurationglpiauto\Workday\AssignedTickets;
 use GlpiPlugin\Configurationglpiauto\Workday\DayAgenda;
 use GlpiPlugin\Configurationglpiauto\Workday\RemainingTime;
@@ -60,7 +61,7 @@ final class WorkdayTest extends TestCase
         // Midi : les éléments créés autour de l'heure courante restent dans la journée.
         $this->now = (int) strtotime(date('Y-m-d 12:00:00'));
         $DB->beginTransaction();
-        CoreConfig::deleteConfigurationValues(WorkdaySettings::CONTEXT, WorkdaySettings::KEYS);
+        CoreConfig::deleteConfigurationValues(WorkdaySettings::CONTEXT, array_merge(WorkdaySettings::KEYS, TeamSettings::KEYS));
     }
 
     protected function tearDown(): void

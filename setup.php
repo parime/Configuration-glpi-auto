@@ -25,6 +25,8 @@ use GlpiPlugin\Configurationglpiauto\FuelType;
 use GlpiPlugin\Configurationglpiauto\InstanceEnvironment;
 use GlpiPlugin\Configurationglpiauto\Knowledge\KnowledgePage;
 use GlpiPlugin\Configurationglpiauto\LoginGuard\LoginGuardListener;
+use GlpiPlugin\Configurationglpiauto\Team\BadgeShare;
+use GlpiPlugin\Configurationglpiauto\Team\Challenge;
 use GlpiPlugin\Configurationglpiauto\Workday\WorkdayTab;
 
 // Hard runtime requirement: GLPI does not autoload plugin src/ classes on its own.
@@ -101,6 +103,13 @@ function plugin_init_configurationglpiauto(): void
         + DocumentScanner::hooks('preItemAdd');
     $PLUGIN_HOOKS[Hooks::PRE_ITEM_UPDATE]['configurationglpiauto'] = DropdownUnicity::hooks('preItemUpdate')
         + DocumentScanner::hooks('preItemUpdate');
+
+    // Issue #337 : défis d'un groupe ou d'une entité supprimés, accord de partage d'un compte supprimé.
+    $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['configurationglpiauto'] = [
+        'Group'  => [Challenge::class, 'ownerPurged'],
+        'Entity' => [Challenge::class, 'ownerPurged'],
+        'User'   => [BadgeShare::class, 'userPurged'],
+    ];
 
     // Issue #579 : protection facultative contre les essais répétés de mot de passe (désactivée par
     // défaut). Ne s'accroche qu'à l'envoi des formulaires de connexion et de mot de passe oublié.

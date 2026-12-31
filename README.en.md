@@ -150,6 +150,8 @@ All other screenshots (all 20 steps in detail) are in the [tutorial](docs/TUTORI
   before the next deadlines, schedule of the day
 - Knowledge base map and guided paths made of questions and answers, in the knowledge base and in the
   simplified interface (off by default), following GLPI reading rights
+- Team challenges and personal badges in "My day" (off by default): a shared quality goal per group, no
+  ranking of people, badges visible to their owner only unless they choose to show them
 - Merging of duplicate dropdown entries (models, types, operating systems, software)
 - Interface translated into 7 languages (French, English, German, Italian, Spanish, Polish,
   Portuguese)
@@ -243,7 +245,7 @@ Plugins > Configuration GLPI Auto** ("General" tab) sums it up: content, locatio
 integrity check, commands.
 
 **What is saved**: every table of the plugin (structure and rows: wizard settings, Blueprints,
-department spaces, guided paths, history and checkpoints, CSV import profiles, mapping of imported tickets (Jira, iTop, Zendesk, Freshdesk, Znuny, CSV), audit history,
+department spaces, guided paths, team challenges and consent to show badges, history and checkpoints, CSV import profiles, mapping of imported tickets (Jira, iTop, Zendesk, Freshdesk, Znuny, CSV), audit history,
 login attempts and blocks, antivirus log...), its settings stored in the GLPI configuration
 (antivirus, "My day", knowledge base map, arrivals and departures, security categories, notification colour) and its rights in
 each profile. The objects the wizard creates in GLPI (entities, locations, categories, SLAs,

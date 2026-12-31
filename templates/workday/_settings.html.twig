@@ -20,7 +20,7 @@
    <div class="card-header">
       <h3 class="card-title"><i class="ti ti-sun-high me-2" aria-hidden="true"></i>{{ __('Onglet « Ma journée » de l\'accueil', 'configurationglpiauto') }}</h3>
       <div class="card-actions">
-         {% if day.enabled and day.blocks %}
+         {% if workday.shown %}
             <span class="badge bg-green-subtle text-green-emphasis"><i class="ti ti-check me-1" aria-hidden="true"></i>{{ __('Affiché', 'configurationglpiauto') }}</span>
          {% else %}
             <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-eye-off me-1" aria-hidden="true"></i>{{ __('Non affiché', 'configurationglpiauto') }}</span>

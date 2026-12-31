@@ -36,7 +36,7 @@
    </ul>
 </nav>
 {% if sub_tabs %}
-   <div class="btn-group mb-3" role="group" aria-label="{{ __('Général', 'configurationglpiauto') }}">
+   <div class="btn-group mb-3" role="group" aria-label="{{ sub_tabs_label }}">
       {% for item in sub_tabs %}
          <a href="{{ item.url }}" class="btn btn-sm {{ item.active ? 'btn-secondary' : 'btn-outline-secondary' }}"{% if item.active %} aria-current="page"{% endif %}>
             <i class="{{ item.icon }} me-1" aria-hidden="true"></i>{{ item.label }}
@@ -578,4 +578,6 @@
    {% include '@configurationglpiauto/workday/_settings.html.twig' %}
 {% elseif tab == 'knowledge' %}
    {% include '@configurationglpiauto/knowledge/_settings.html.twig' %}
+{% elseif tab == 'team' %}
+   {% include '@configurationglpiauto/team/_settings.html.twig' %}
 {% endif %}

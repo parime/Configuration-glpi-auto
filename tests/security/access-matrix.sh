@@ -153,6 +153,12 @@ expect "front/config.php (save_knowledge)"     $AUDIT_FIX "$(code -d "save_knowl
 # Issue #348 : reglages de l onglet « Ma journee », memes droits que les autres reglages.
 expect "front/config.php (onglet Ma journee)"  $AUDIT "$(code "$P/config.php?tab=workday")"
 expect "front/config.php (save_workday)"       $AUDIT_FIX "$(code -d "save_workday=1&workday_alert_hours=4&_glpi_csrf_token=$(csrf)" "$P/config.php")"
+# Issue #337 : reglages des defis et badges ; le partage des badges ne lit aucun identifiant et reste
+# refuse tant que les badges sont desactives.
+expect "front/config.php (page Defis et badges)" $AUDIT "$(code "$P/config.php?tab=team&challenge=$(id challenge)")"
+expect "front/config.php (save_team)"          $AUDIT_FIX "$(code -d "save_team=1&_glpi_csrf_token=$(csrf)" "$P/config.php")"
+expect "front/config.php (save_challenge)"     $AUDIT_FIX "$(code -d "save_challenge=1&challenge_id=$(id challenge)&_glpi_csrf_token=$(csrf)" "$P/config.php")"
+expect "front/badge.form.php (badges desactives)" 403 "$(code -d "share_badges=1&_glpi_csrf_token=$(csrf)" "$P/badge.form.php")"
 expect "front/config.php (enregistrement)"     $AUDIT_FIX "$(code -d "save_park=1&audit_ghost_days=30&audit_warranty_days=30&_glpi_csrf_token=$(csrf)" "$P/config.php")"
 expect "front/audit.php (ancien formulaire)"   $AUDIT_FIX "$(code -d "save_park=1&audit_ghost_days=30&audit_warranty_days=30&_glpi_csrf_token=$(csrf)" "$P/audit.php")"
 # Issue #429 : test de connexion d'un collecteur, exige aussi le droit natif config (collecteurs) ;

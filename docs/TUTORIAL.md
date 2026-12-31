@@ -596,6 +596,40 @@ ce que ses droits et ses entités actives lui permettent de lire.
 Le bouton « Actualiser » relit les tickets et l'agenda ; rien n'est relu tout seul, pour ne pas
 prolonger la session d'un poste laissé ouvert.
 
+**Défis d'équipe et badges, dans « Ma journée »** : deux fonctions séparées, désactivées par défaut, pour
+encourager la qualité du support sans mettre les personnes en concurrence. Elles se règlent dans
+Configuration > Plugins > Configuration GLPI Auto, onglet « Ma journée », page « Défis et badges ».
+
+*Avant d'activer* : informez les personnes concernées, et leurs représentants si votre pays le demande, car
+ces fonctions utilisent des données sur leur travail. N'en faites pas un outil d'évaluation (ni notation,
+ni prime, ni sanction). Il n'existe ni points, ni classement de personnes.
+
+- **Un défi** : un groupe, une entité (avec ou sans ses sous-entités), une période, un indicateur, un
+  objectif. Les membres du groupe suivent la progression dans « Ma journée », à condition d'avoir accès à
+  toutes les entités comptées. Un groupe de moins de trois membres actifs est refusé, et aucun chiffre
+  n'est affiché sous le nombre minimal de tickets (20 par défaut, 5 au moins).
+- **Ce qui est compté** : les tickets attribués au groupe ou à l'un de ses membres actuels, une seule fois
+  même s'ils ont plusieurs techniciens. Les tickets supprimés, fusionnés ou marqués comme doublon d'un
+  autre sont exclus. La période va du premier jour à 0 h au dernier jour à minuit, dans le fuseau du
+  serveur. Les valeurs sont arrondies au dixième inférieur : 89,96 % n'atteint pas 90 %.
+- **Le résultat** est provisoire pendant trois jours après la fin (un ticket peut encore être rouvert),
+  puis enregistré par l'action automatique `teamchallenges` et gardé dans « Défis terminés ».
+
+| Indicateur | Calcul | Limite |
+|---|---|---|
+| Tickets résolus dans les délais | Parmi les tickets résolus pendant la période avec une échéance de résolution, part de ceux résolus avant elle | Un ticket en retard toujours ouvert ne compte pas encore |
+| Tickets sans réouverture | Parmi les tickets résolus pendant la période, y compris ceux rouverts depuis, part de ceux jamais rouverts | Une réouverture peut venir d'un nouveau besoin ; un ticket résolu sans solution écrite n'en garde pas la trace |
+| Satisfaction moyenne | Moyenne sur 5 des enquêtes répondues pendant la période | Peu de demandeurs répondent ; GLPI efface l'enquête d'un ticket rouvert |
+| Tickets anciens traités | Parmi les tickets ouverts depuis 30 jours (réglable) au premier jour, part de ceux résolus pendant la période | Certains attendent un tiers ; un ticket attribué en cours de route rejoint la liste |
+
+- **Les badges** : « Résolu pour de bon » (10 tickets résolus et jamais rouverts), « À l'heure » (10
+  tickets résolus avant leur échéance) et « Savoir partagé » (1 article de la base de connaissances écrit à
+  partir d'un ticket), sur les douze derniers mois. Les seuils se règlent, 0 retire un badge. Ils sont
+  calculés à l'affichage et ne sont pas enregistrés : un badge peut donc disparaître quand le travail
+  compté a plus d'un an.
+- **Qui les voit** : la personne seule. Le bouton « Montrer mes badges obtenus à mon équipe » les rend
+  visibles des membres de ses groupes, sans aucun nombre ; « Ne plus les montrer » l'annule aussitôt.
+
 **Base de connaissances : la carte et les parcours guidés** : deux aides pour trouver une réponse avant
 d'ouvrir un ticket. Elles sont désactivées par défaut : Configuration > Plugins > Configuration GLPI
 Auto, onglet « Connaissances ». Elles s'ouvrent ensuite depuis Outils > Base de connaissances, onglets
@@ -1132,6 +1166,39 @@ changes nothing, and everyone only sees what their rights and active entities le
 
 The "Refresh" button reads the tickets and the schedule again; nothing is read automatically, so that a
 workstation left open does not keep its session alive.
+
+**Team challenges and badges, in "My day"**: two separate features, off by default, to encourage support
+quality without making people compete. Set them in Setup > Plugins > Configuration GLPI Auto, "My day" tab,
+"Challenges and badges" page.
+
+*Before you turn this on*: tell the people concerned, and their representatives if your country requires
+it, because these features use data about their work. Do not turn it into an evaluation tool (no grading,
+no bonus, no sanction). There are no points and no ranking of people.
+
+- **A challenge**: a group, an entity (with or without its child entities), a period, an indicator, a goal.
+  Members of the group follow the progress in "My day", provided they have access to every entity counted.
+  A group with fewer than three active members is refused, and no figure is shown below the minimum number
+  of tickets (20 by default, at least 5).
+- **What is counted**: tickets assigned to the group or to one of its current members, only once even with
+  several technicians. Deleted or merged tickets and tickets marked as a duplicate of another are left out.
+  The period runs from the first day at 0:00 to the last day at midnight, in the server time zone. Values
+  are rounded down to one decimal: 89.96% does not reach 90%.
+- **The result** is provisional for three days after the end (a ticket can still be reopened), then saved
+  by the `teamchallenges` automatic action and kept under "Finished challenges".
+
+| Indicator | Calculation | Limit |
+|---|---|---|
+| Tickets solved on time | Among tickets solved during the period with a resolution deadline, the share solved before it | A late ticket that is still open does not count yet |
+| Tickets without reopening | Among tickets solved during the period, including those reopened since, the share never reopened | A reopening may come from a new need; a ticket solved without a written solution keeps no trace of it |
+| Average satisfaction | Average out of 5 of the surveys answered during the period | Few requesters answer; GLPI deletes the survey of a reopened ticket |
+| Old tickets handled | Among tickets open for 30 days (adjustable) on the first day, the share solved during the period | Some wait for a third party; a ticket assigned along the way joins the list |
+
+- **Badges**: "Solved for good" (10 tickets solved and never reopened), "On time" (10 tickets solved before
+  their deadline) and "Shared knowledge" (1 knowledge base article written from a ticket), over the last
+  twelve months. Thresholds can be changed, 0 removes a badge. They are calculated on display and never
+  saved: a badge can therefore disappear once the work counted is more than a year old.
+- **Who sees them**: only the person. The "Show my earned badges to my team" button makes them visible to
+  members of their groups, without any number; "Stop showing them" cancels it at once.
 
 **Knowledge base: the map and guided paths**: two ways to find an answer before opening a ticket. They are
 off by default: Setup > Plugins > Configuration GLPI Auto, "Knowledge" tab. They then open from

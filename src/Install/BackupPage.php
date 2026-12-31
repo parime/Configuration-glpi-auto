@@ -151,6 +151,8 @@ final class BackupPage
             $prefix . 'loginblocks'       => __('Comptes et adresses bloqués', 'configurationglpiauto'),
             $prefix . 'guides'            => __('Parcours guidés', 'configurationglpiauto'),
             $prefix . 'spaces'            => __('Espaces de service (brouillons et publications)', 'configurationglpiauto'),
+            $prefix . 'challenges'        => __('Défis d\'équipe et leurs résultats', 'configurationglpiauto'),
+            $prefix . 'badgeshares'       => __('Personnes qui montrent leurs badges à leur équipe', 'configurationglpiauto'),
             $prefix . 'antiviruslogs'     => __('Journal antivirus', 'configurationglpiauto'),
         ];
     }

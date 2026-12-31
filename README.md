@@ -153,6 +153,8 @@ Toutes les autres captures d'écran (les 20 étapes en détail) sont dans le [tu
   l'impact, temps restant avant les prochaines echeances, agenda du jour
 - Carte de la base de connaissances et parcours guides par questions et reponses, dans la base et dans
   l'interface simplifiee (desactives par defaut), selon les droits de lecture de GLPI
+- Defis d'equipe et badges personnels dans « Ma journee » (desactives par defaut) : un objectif de qualite
+  commun a un groupe, aucun classement de personnes, badges visibles de leur seul proprietaire sauf accord
 - Fusion des doublons dans les intitules (modeles, types, systemes, logiciels)
 - Interface traduite en 7 langues (francais, anglais, allemand, italien, espagnol, polonais,
   portugais)
@@ -249,7 +251,7 @@ GLPI Auto** (onglet « Général ») résume tout cela : contenu, emplacement, f
 d'intégrité, commandes.
 
 **Ce qui est sauvegardé** : toutes les tables du plugin (structure et lignes : réglages de
-l'assistant, Blueprints, espaces de service, parcours guidés, historique et points de sauvegarde, profils d'import CSV, correspondance
+l'assistant, Blueprints, espaces de service, parcours guidés, défis d'équipe et accords de partage des badges, historique et points de sauvegarde, profils d'import CSV, correspondance
 des tickets importés (Jira, iTop, Zendesk, Freshdesk, Znuny, CSV), historique des audits, essais et blocages de connexion, journal
 antivirus...), ses réglages rangés dans la configuration de GLPI (antivirus, « Ma journée », carte de la base de connaissances, arrivées et départs,
 catégories de sécurité, couleur des notifications) et ses droits dans chaque profil. Les objets que
