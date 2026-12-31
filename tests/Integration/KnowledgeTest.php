@@ -111,9 +111,19 @@ final class KnowledgeTest extends TestCase
         if (GlpiVersion::isAtLeast12()) {
             return $this->article($name, $parent, $readable);
         }
-        $class = 'KnowbaseItemCategory';
+        return self::category(['name' => $name, 'knowbaseitemcategories_id' => $parent, 'entities_id' => 0, 'is_recursive' => 1]);
+    }
 
-        return (int) (new $class())->add(['name' => $name, 'knowbaseitemcategories_id' => $parent, 'entities_id' => 0, 'is_recursive' => 1]);
+    /**
+     * Catégorie de GLPI 11 (classe absente de GLPI 12).
+     *
+     * @param array<string, mixed> $input
+     */
+    private static function category(array $input): int
+    {
+        $category = getItemForItemtype('KnowbaseItemCategory');
+
+        return $category instanceof \CommonDBTM ? (int) $category->add($input) : 0;
     }
 
     private function article(string $name, int $branch, bool $readable = true, bool $faq = true, int $entity = 0): int
@@ -154,18 +164,19 @@ final class KnowledgeTest extends TestCase
 
     public function testNothingAppearsWithoutTheRightToReadIt(): void
     {
+        // GLPI 12 : un article hérite de la visibilité de son parent, l'article réservé est donc rangé ailleurs.
+        $nested = GlpiVersion::isAtLeast12() ? 1 : 0;
         $network = $this->branch('Réseau 349');
         $wifi = $this->branch('Wi-Fi 349', $network);
         $this->article('Certificat 349', $wifi);
-        $this->article('Réservé 349', $wifi, false);
+        $this->article('Réservé 349', $nested === 1 ? 0 : $wifi, false);
         $this->article('Technique 349', $wifi, true, false);
         $secret = $this->branch('Confidentiel 349', 0, false);
         $this->article('Licenciement 349', $secret, false);
-        $nested = GlpiVersion::isAtLeast12() ? 1 : 0;
 
         $admin = self::names();
         $this->assertArrayHasKey('Licenciement 349', $admin);
-        $this->assertSame(3, $admin['Wi-Fi 349']);
+        $this->assertSame(3 - $nested, $admin['Wi-Fi 349']);
 
         $this->connect('helpdesk');
         $user = self::names();
@@ -218,15 +229,15 @@ final class KnowledgeTest extends TestCase
 
         $first = (int) (new Entity())->add(['name' => 'Entité A 349', 'entities_id' => 0]);
         $second = (int) (new Entity())->add(['name' => 'Entité B 349', 'entities_id' => 0]);
-        $branch = $this->branch('Branche 349');
+        // GLPI 12 : branche non partagée, sinon ses articles hériteraient de sa visibilité.
+        $branch = $this->branch('Branche 349', 0, !GlpiVersion::isAtLeast12());
         $this->article('Pour A 349', $branch, true, true, $first);
         $this->article('Pour B 349', $branch, true, true, $second);
         $expired = $this->article('Expiré 349', $branch);
         $DB->update('glpi_knowbaseitems', ['end_date' => '2020-01-01 00:00:00'], ['id' => $expired]);
         $categoryOfB = 0;
         if (!GlpiVersion::isAtLeast12()) {
-            $class = 'KnowbaseItemCategory';
-            $categoryOfB = (int) (new $class())->add(['name' => 'Catégorie de B 349', 'entities_id' => $second, 'is_recursive' => 0]);
+            $categoryOfB = self::category(['name' => 'Catégorie de B 349', 'entities_id' => $second, 'is_recursive' => 0]);
             $this->article('Rangé chez B 349', $categoryOfB);
         }
 
@@ -335,7 +346,7 @@ final class KnowledgeTest extends TestCase
     {
         $branch = $this->branch('Branche 349');
         $open = $this->guide(['kind' => GuideTree::ARTICLE, 'items_id' => $this->article('Ouvert 349', $branch)]);
-        $closed = $this->guide(['kind' => GuideTree::ARTICLE, 'items_id' => $this->article('Fermé 349', $branch, false)]);
+        $closed = $this->guide(['kind' => GuideTree::ARTICLE, 'items_id' => $this->article('Fermé 349', GlpiVersion::isAtLeast12() ? 0 : $branch, false)]);
         $missing = $this->guide(['kind' => GuideTree::ARTICLE, 'items_id' => 99999999]);
 
         $this->connect('helpdesk');

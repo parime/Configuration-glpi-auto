@@ -298,6 +298,10 @@
     --tblr-secondary-color: var(--tblr-muted);
 }
 
+.cga-knowledge-map {
+    container: cga-knowledge / inline-size;
+}
+
 .cga-knowledge-search {
     flex: 1 1 14rem;
     max-width: 24rem;
@@ -433,7 +437,8 @@
     border-top-width: 1px;
 }
 
-@media (min-width: 768px) {
+/* Largeur du bloc et non de l'écran : l'onglet d'un article de GLPI 12 n'en occupe qu'une partie. */
+@container cga-knowledge (min-width: 640px) {
     [data-view="map"] .cga-tree,
     [data-view="map"] .cga-tree-item {
         display: flex;
@@ -474,7 +479,7 @@
     }
 }
 
-@media (max-width: 767.98px) {
+@container cga-knowledge (max-width: 639.98px) {
     .cga-knowledge-views {
         display: none;
     }

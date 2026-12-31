@@ -611,7 +611,8 @@ n'est modifié.
 - **Les parcours guidés** : une question par page, une réponse par bouton, et à la fin un article, un
   formulaire de GLPI ou une simple consigne. Les réponses ne sont pas enregistrées.
 - **Chacun ne voit que ce que GLPI lui ouvre** : un article que la personne ne peut pas lire n'apparaît
-  ni par son nom, ni dans les compteurs. Si un parcours y mène, la page le dit sans le nommer et propose
+  ni par son nom, ni dans les compteurs. Sur GLPI 12, partager un article partage aussi ceux qui sont
+  rangés dessous : c'est une règle de GLPI. Si un parcours y mène, la page le dit sans le nommer et propose
   de faire une demande.
 
 *Préparer un parcours*, avec le droit « Administration de la base de connaissances » du profil :
@@ -1146,7 +1147,8 @@ article is changed.
 - **Guided paths**: one question per page, one button per answer, and at the end an article, a GLPI form
   or a simple instruction. Answers are not recorded.
 - **Everyone only sees what GLPI lets them open**: an article the person cannot read appears neither by
-  name nor in the counters. If a path leads to it, the page says so without naming it and offers to make
+  name nor in the counters. On GLPI 12, sharing an article also shares the ones filed under it: this is a
+  GLPI rule. If a path leads to it, the page says so without naming it and offers to make
   a request.
 
 *Preparing a path*, with the "Knowledge base administration" right of the profile:

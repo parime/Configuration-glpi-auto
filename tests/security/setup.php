@@ -97,8 +97,7 @@ if (($argv[1] ?? '') === 'xss') {
         $branch = (int) (new KnowbaseItem())->add(['name' => $canary, 'answer' => 'essai']);
         $article = (int) (new KnowbaseItem())->add(['name' => $canary, 'answer' => 'essai', '_parents' => [$branch]]);
     } else {
-        $categoryClass = 'KnowbaseItemCategory';
-        $branch = (int) (new $categoryClass())->add(['name' => $canary, 'entities_id' => 0, 'is_recursive' => 1]);
+        $branch = (int) getItemForItemtype('KnowbaseItemCategory')->add(['name' => $canary, 'entities_id' => 0, 'is_recursive' => 1]);
         $article = (int) (new KnowbaseItem())->add(['name' => $canary, 'answer' => 'essai', '_categories' => [$branch]]);
     }
     $steps = new \GlpiPlugin\Configurationglpiauto\Knowledge\GuideTree();
