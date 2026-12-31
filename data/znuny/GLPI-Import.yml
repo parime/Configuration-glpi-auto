@@ -40,12 +40,12 @@ Provider:
         TicketGet:
           ParserBackend: JSON
           RequestMethod:
-          - POST
+            - POST
           Route: /TicketGet
         TicketSearch:
           ParserBackend: JSON
           RequestMethod:
-          - POST
+            - POST
           Route: /TicketSearch
     Type: HTTP::REST
 RemoteSystem: ''
