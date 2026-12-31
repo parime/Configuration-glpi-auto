@@ -20,9 +20,9 @@ declare(strict_types=1);
 namespace GlpiPlugin\Configurationglpiauto\Team;
 
 use Entity;
-use Group;
 use GlpiPlugin\Configurationglpiauto\Compat\ReAuth;
 use GlpiPlugin\Configurationglpiauto\ConfigSettings;
+use Group;
 use Session;
 
 /**

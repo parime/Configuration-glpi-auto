@@ -70,6 +70,7 @@ final class TeamTest extends TestCase
         Session::changeActiveEntities('all');
         $DB->beginTransaction();
         CoreConfig::deleteConfigurationValues(TeamSettings::CONTEXT, array_merge(TeamSettings::KEYS, WorkdaySettings::KEYS));
+        $DB->delete(Challenge::TABLE, [1]);
         $this->group = $this->newGroup('Équipe essai');
         $this->members = [];
         foreach (['un', 'deux', 'trois'] as $name) {

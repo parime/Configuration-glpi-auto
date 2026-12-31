@@ -15769,10 +15769,6 @@ msgid "Défi"
 msgstr "Wyzwanie"
 
 #: templates/team/_challenges.html.twig templates/team/_settings.html.twig
-msgid "Équipe"
-msgstr "Zespół"
-
-#: templates/team/_challenges.html.twig templates/team/_settings.html.twig
 msgid "Période"
 msgstr "Okres"
 
