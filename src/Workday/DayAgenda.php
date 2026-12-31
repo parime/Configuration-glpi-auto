@@ -54,10 +54,11 @@ final class DayAgenda
         $end = date('Y-m-d 00:00:00', (int) strtotime('+1 day', (int) strtotime($begin)));
         $events = [];
         foreach ($CFG_GLPI['planning_types'] as $type) {
-            if (!is_a($type, \CommonDBTM::class, true) || !method_exists($type, 'populatePlanning') || !$type::canView()) {
+            $populate = [$type, 'populatePlanning'];
+            if (!is_a($type, \CommonDBTM::class, true) || !is_callable($populate) || !$type::canView()) {
                 continue;
             }
-            $found = $type::populatePlanning([
+            $found = $populate([
                 'who'              => (int) Session::getLoginUserID(),
                 'whogroup'         => 0,
                 'begin'            => $begin,
@@ -144,7 +145,8 @@ final class DayAgenda
             'to'      => $to === $end ? '24:00' : substr($to, 11, 5),
             'name'    => $name !== '' ? $name : __('Sans titre', 'configurationglpiauto'),
             'type'    => (string) $type::getTypeName(1),
-            'icon'    => $icon !== '' ? $icon : 'ti ti-calendar-event',
+            // Un événement du planning n'a pas d'icône propre : GLPI renvoie alors une icône vide.
+            'icon'    => str_starts_with($icon, 'ti ') ? $icon : 'ti ti-calendar-event',
             'url'     => (string) ($event['url'] ?? ''),
             'done'    => (int) ($event['state'] ?? Planning::INFO) === Planning::DONE,
             'moment'  => match (true) {

@@ -31,11 +31,11 @@
                   <span class="small text-body-secondary"><i class="{{ event.icon }} me-1" aria-hidden="true"></i>{{ event.type }}</span>
                </span>
                {% if event.done %}
-                  <span class="badge bg-green-subtle text-green-emphasis align-self-center"><i class="ti ti-check me-1" aria-hidden="true"></i>{{ __('Fait', 'configurationglpiauto') }}</span>
+                  <span class="badge bg-green-subtle text-green-emphasis align-self-center flex-shrink-0"><i class="ti ti-check me-1" aria-hidden="true"></i>{{ __('Fait', 'configurationglpiauto') }}</span>
                {% elseif event.moment == 'current' %}
-                  <span class="badge bg-blue-subtle text-blue-emphasis align-self-center"><i class="ti ti-player-play me-1" aria-hidden="true"></i>{{ __('En cours', 'configurationglpiauto') }}</span>
+                  <span class="badge bg-blue-subtle text-blue-emphasis align-self-center flex-shrink-0"><i class="ti ti-player-play me-1" aria-hidden="true"></i>{{ __('En cours', 'configurationglpiauto') }}</span>
                {% elseif event.moment == 'past' %}
-                  <span class="badge bg-secondary-subtle text-secondary-emphasis align-self-center"><i class="ti ti-history me-1" aria-hidden="true"></i>{{ __('Terminé', 'configurationglpiauto') }}</span>
+                  <span class="badge bg-secondary-subtle text-secondary-emphasis align-self-center flex-shrink-0"><i class="ti ti-history me-1" aria-hidden="true"></i>{{ __('Terminé', 'configurationglpiauto') }}</span>
                {% endif %}
             </li>
          {% endfor %}
