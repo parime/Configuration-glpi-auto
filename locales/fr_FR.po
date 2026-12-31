@@ -14811,3 +14811,246 @@ msgstr "Utilisez un compte d'agent qui a le droit « ro » sur les files à repr
 
 msgid "utilisez l'import CSV"
 msgstr "utilisez l'import CSV"
+
+msgid "Brouillon supprimé. Les objets déjà créés dans GLPI sont conservés."
+msgstr "Brouillon supprimé. Les objets déjà créés dans GLPI sont conservés."
+
+msgid "Brouillon enregistré. Rien n'a été créé dans GLPI."
+msgstr "Brouillon enregistré. Rien n'a été créé dans GLPI."
+
+msgid "Espaces de service"
+msgstr "Espaces de service"
+
+msgid "Espaces de service (brouillons et publications)"
+msgstr "Espaces de service (brouillons et publications)"
+
+msgid "Brouillon"
+msgstr "Brouillon"
+
+msgid "Publié en partie"
+msgstr "Publié en partie"
+
+msgid "Publié"
+msgstr "Publié"
+
+#, php-format
+msgid "Dépend de « %s », qui ne peut pas être créé."
+msgstr "Dépend de « %s », qui ne peut pas être créé."
+
+msgid "Indiquez une adresse et un serveur de messagerie valides."
+msgstr "Indiquez une adresse et un serveur de messagerie valides."
+
+msgid "Il vous manque le droit GLPI de publier dans la FAQ."
+msgstr "Il vous manque le droit GLPI de publier dans la FAQ."
+
+msgid "Il vous manque le droit GLPI de créer cet objet dans cette entité."
+msgstr "Il vous manque le droit GLPI de créer cet objet dans cette entité."
+
+msgid "Il est dans la corbeille de GLPI : restaurez-le là-bas pour l'utiliser."
+msgstr "Il est dans la corbeille de GLPI : restaurez-le là-bas pour l'utiliser."
+
+msgid "Ce groupe ne peut pas recevoir de tickets : cochez « Attribué à » sur sa fiche."
+msgstr "Ce groupe ne peut pas recevoir de tickets : cochez « Attribué à » sur sa fiche."
+
+msgid "Ce collecteur existait déjà : ses règles ne sont pas modifiées."
+msgstr "Ce collecteur existait déjà : ses règles ne sont pas modifiées."
+
+msgid "GLPI a refusé la création."
+msgstr "GLPI a refusé la création."
+
+msgid "Groupe"
+msgstr "Groupe"
+
+msgid "Catégorie de tickets"
+msgstr "Catégorie de tickets"
+
+msgid "Rubrique de la base de connaissances"
+msgstr "Rubrique de la base de connaissances"
+
+msgid "Article de la FAQ"
+msgstr "Article de la FAQ"
+
+msgid "Formulaire"
+msgstr "Formulaire"
+
+msgid "Collecteur de courriels"
+msgstr "Collecteur de courriels"
+
+msgid "Règle du collecteur"
+msgstr "Règle du collecteur"
+
+msgid "Ressources humaines"
+msgstr "Ressources humaines"
+
+msgid "Services généraux"
+msgstr "Services généraux"
+
+msgid "Juridique"
+msgstr "Juridique"
+
+msgid "Ranger les courriels reçus dans l'entité de l'espace"
+msgstr "Ranger les courriels reçus dans l'entité de l'espace"
+
+msgid "Attribuer les courriels reçus au groupe et à la catégorie de l'espace"
+msgstr "Attribuer les courriels reçus au groupe et à la catégorie de l'espace"
+
+msgid "Profils, Blueprints et espaces"
+msgstr "Profils, Blueprints et espaces"
+
+#, php-format
+msgid "Entité : %s"
+msgstr "Entité : %s"
+
+#, php-format
+msgid "Espace « %s »"
+msgstr "Espace « %s »"
+
+msgid "Retour aux espaces"
+msgstr "Retour aux espaces"
+
+msgid "Adresse de la boîte"
+msgstr "Adresse de la boîte"
+
+msgid "Après la publication, ouvrez le collecteur dans GLPI : vérifiez la connexion (IMAP, SSL, port 993 par défaut), indiquez le compte et le mot de passe, testez, puis activez-le."
+msgstr "Après la publication, ouvrez le collecteur dans GLPI : vérifiez la connexion (IMAP, SSL, port 993 par défaut), indiquez le compte et le mot de passe, testez, puis activez-le."
+
+#, php-format
+msgid "Dans : %s"
+msgstr "Dans : %s"
+
+msgid "Facultatif : les courriels envoyés à cette adresse deviendront des tickets de l'espace. Le collecteur est créé désactivé, sans compte ni mot de passe."
+msgstr "Facultatif : les courriels envoyés à cette adresse deviendront des tickets de l'espace. Le collecteur est créé désactivé, sans compte ni mot de passe."
+
+msgid "Obligatoire"
+msgstr "Obligatoire"
+
+msgid "Présentation dans le catalogue"
+msgstr "Présentation dans le catalogue"
+
+msgid "Texte"
+msgstr "Texte"
+
+msgid "Une ligne vide sépare deux paragraphes. Une ligne qui commence par « - » devient un point de liste."
+msgstr "Une ligne vide sépare deux paragraphes. Une ligne qui commence par « - » devient un point de liste."
+
+#, php-format
+msgid "Voir les %d questions du formulaire"
+msgstr "Voir les %d questions du formulaire"
+
+msgid "non retenu"
+msgstr "non retenu"
+
+msgid "selon la réponse précédente"
+msgstr "selon la réponse précédente"
+
+msgid "créé"
+msgstr "créé"
+
+msgid "déjà créé, laissé tel quel"
+msgstr "déjà créé, laissé tel quel"
+
+msgid "existe déjà, laissé tel quel"
+msgstr "existe déjà, laissé tel quel"
+
+msgid "ne sera pas créé"
+msgstr "ne sera pas créé"
+
+msgid "refusé"
+msgstr "refusé"
+
+#, php-format
+msgid "%1$d à créer, %2$d laissé(s) tel(s) quel(s), %3$d impossible(s) à créer."
+msgstr "%1$d à créer, %2$d laissé(s) tel(s) quel(s), %3$d impossible(s) à créer."
+
+msgid "Ce que la publication va faire"
+msgstr "Ce que la publication va faire"
+
+msgid "Confirmer et publier"
+msgstr "Confirmer et publier"
+
+msgid "Les formulaires et les articles seront visibles tout de suite par les utilisateurs de l'entité. Aucun objet existant n'est modifié."
+msgstr "Les formulaires et les articles seront visibles tout de suite par les utilisateurs de l'entité. Aucun objet existant n'est modifié."
+
+msgid "Revenir au brouillon"
+msgstr "Revenir au brouillon"
+
+msgid "Rien n'a été créé : le brouillon ou des données de GLPI ont changé depuis l'aperçu. Vérifiez cette liste, puis confirmez."
+msgstr "Rien n'a été créé : le brouillon ou des données de GLPI ont changé depuis l'aperçu. Vérifiez cette liste, puis confirmez."
+
+msgid "Ajoutez les membres du service au groupe"
+msgstr "Ajoutez les membres du service au groupe"
+
+msgid "Boîte aux lettres"
+msgstr "Boîte aux lettres"
+
+msgid "Ceci est un brouillon : rien n'est créé dans GLPI avant la publication. Décochez ce qui ne vous convient pas et adaptez les textes."
+msgstr "Ceci est un brouillon : rien n'est créé dans GLPI avant la publication. Décochez ce qui ne vous convient pas et adaptez les textes."
+
+msgid "Complétez le compte et le mot de passe du collecteur, testez-le, puis activez-le"
+msgstr "Complétez le compte et le mot de passe du collecteur, testez-le, puis activez-le"
+
+msgid "Enregistrer et vérifier avant de publier"
+msgstr "Enregistrer et vérifier avant de publier"
+
+msgid "Enregistrer le brouillon"
+msgstr "Enregistrer le brouillon"
+
+msgid "Formulaires du catalogue de services"
+msgstr "Formulaires du catalogue de services"
+
+msgid "Groupe qui reçoit les demandes"
+msgstr "Groupe qui reçoit les demandes"
+
+#, php-format
+msgid "Publication terminée : %1$d créé(s), %2$d laissé(s) tel(s) quel(s), %3$d refusé(s)."
+msgstr "Publication terminée : %1$d créé(s), %2$d laissé(s) tel(s) quel(s), %3$d refusé(s)."
+
+msgid "Reste à faire dans GLPI"
+msgstr "Reste à faire dans GLPI"
+
+msgid "Supprimer ce brouillon"
+msgstr "Supprimer ce brouillon"
+
+msgid "Supprimer ce brouillon ? Les objets déjà créés dans GLPI sont conservés."
+msgstr "Supprimer ce brouillon ? Les objets déjà créés dans GLPI sont conservés."
+
+msgid "Visible aussi dans les sous-entités"
+msgstr "Visible aussi dans les sous-entités"
+
+msgid "Vérifiez qui peut lire ces tickets : un profil qui voit tous les tickets de l'entité voit aussi ceux du service."
+msgstr "Vérifiez qui peut lire ces tickets : un profil qui voit tous les tickets de l'entité voit aussi ceux du service."
+
+msgid "Aucun espace pour le moment."
+msgstr "Aucun espace pour le moment."
+
+msgid "Choisissez un service et une entité, adaptez les textes proposés, enregistrez le brouillon, puis publiez-le. Rien n'est créé dans GLPI avant la publication."
+msgstr "Choisissez un service et une entité, adaptez les textes proposés, enregistrez le brouillon, puis publiez-le. Rien n'est créé dans GLPI avant la publication."
+
+msgid "Dernière modification"
+msgstr "Dernière modification"
+
+msgid "Entité où tout sera créé"
+msgstr "Entité où tout sera créé"
+
+msgid "Espaces préparés"
+msgstr "Espaces préparés"
+
+msgid "Langue des textes"
+msgstr "Langue des textes"
+
+msgid "Préparer l'espace d'un service (ressources humaines, services généraux, juridique) : son groupe, ses catégories, ses formulaires, ses articles et, si vous le voulez, sa boîte aux lettres."
+msgstr "Préparer l'espace d'un service (ressources humaines, services généraux, juridique) : son groupe, ses catégories, ses formulaires, ses articles et, si vous le voulez, sa boîte aux lettres."
+
+msgid "Préparer un espace"
+msgstr "Préparer un espace"
+
+msgid "Service"
+msgstr "Service"
+
+msgid "Voir ce qui sera créé"
+msgstr "Voir ce qui sera créé"
+
+msgid "Espace de service"
+msgid_plural "Espaces de service"
+msgstr[0] "Espace de service"
+msgstr[1] "Espaces de service"

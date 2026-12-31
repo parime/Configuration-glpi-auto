@@ -14475,3 +14475,246 @@ msgstr "Use an agent account that has the \"ro\" permission on the queues to imp
 
 msgid "utilisez l'import CSV"
 msgstr "use the CSV import"
+
+msgid "Brouillon supprimé. Les objets déjà créés dans GLPI sont conservés."
+msgstr "Draft deleted. Objects already created in GLPI are kept."
+
+msgid "Brouillon enregistré. Rien n'a été créé dans GLPI."
+msgstr "Draft saved. Nothing was created in GLPI."
+
+msgid "Espaces de service"
+msgstr "Department spaces"
+
+msgid "Espaces de service (brouillons et publications)"
+msgstr "Department spaces (drafts and publications)"
+
+msgid "Brouillon"
+msgstr "Draft"
+
+msgid "Publié en partie"
+msgstr "Partly published"
+
+msgid "Publié"
+msgstr "Published"
+
+#, php-format
+msgid "Dépend de « %s », qui ne peut pas être créé."
+msgstr "Depends on \"%s\", which cannot be created."
+
+msgid "Indiquez une adresse et un serveur de messagerie valides."
+msgstr "Enter a valid address and mail server."
+
+msgid "Il vous manque le droit GLPI de publier dans la FAQ."
+msgstr "You do not have the GLPI right to publish in the FAQ."
+
+msgid "Il vous manque le droit GLPI de créer cet objet dans cette entité."
+msgstr "You do not have the GLPI right to create this object in this entity."
+
+msgid "Il est dans la corbeille de GLPI : restaurez-le là-bas pour l'utiliser."
+msgstr "It is in the GLPI trash bin: restore it there to use it."
+
+msgid "Ce groupe ne peut pas recevoir de tickets : cochez « Attribué à » sur sa fiche."
+msgstr "This group cannot receive tickets: tick \"Assigned to\" on its page."
+
+msgid "Ce collecteur existait déjà : ses règles ne sont pas modifiées."
+msgstr "This receiver already existed: its rules are not changed."
+
+msgid "GLPI a refusé la création."
+msgstr "GLPI refused the creation."
+
+msgid "Groupe"
+msgstr "Group"
+
+msgid "Catégorie de tickets"
+msgstr "Ticket category"
+
+msgid "Rubrique de la base de connaissances"
+msgstr "Knowledge base category"
+
+msgid "Article de la FAQ"
+msgstr "FAQ article"
+
+msgid "Formulaire"
+msgstr "Form"
+
+msgid "Collecteur de courriels"
+msgstr "Mail receiver"
+
+msgid "Règle du collecteur"
+msgstr "Receiver rule"
+
+msgid "Ressources humaines"
+msgstr "Human resources"
+
+msgid "Services généraux"
+msgstr "Facilities"
+
+msgid "Juridique"
+msgstr "Legal"
+
+msgid "Ranger les courriels reçus dans l'entité de l'espace"
+msgstr "File received emails in the space's entity"
+
+msgid "Attribuer les courriels reçus au groupe et à la catégorie de l'espace"
+msgstr "Assign received emails to the space's group and category"
+
+msgid "Profils, Blueprints et espaces"
+msgstr "Profiles, Blueprints and spaces"
+
+#, php-format
+msgid "Entité : %s"
+msgstr "Entity: %s"
+
+#, php-format
+msgid "Espace « %s »"
+msgstr "\"%s\" space"
+
+msgid "Retour aux espaces"
+msgstr "Back to spaces"
+
+msgid "Adresse de la boîte"
+msgstr "Mailbox address"
+
+msgid "Après la publication, ouvrez le collecteur dans GLPI : vérifiez la connexion (IMAP, SSL, port 993 par défaut), indiquez le compte et le mot de passe, testez, puis activez-le."
+msgstr "After publication, open the receiver in GLPI: check the connection (IMAP, SSL, port 993 by default), enter the account and password, test it, then enable it."
+
+#, php-format
+msgid "Dans : %s"
+msgstr "In: %s"
+
+msgid "Facultatif : les courriels envoyés à cette adresse deviendront des tickets de l'espace. Le collecteur est créé désactivé, sans compte ni mot de passe."
+msgstr "Optional: emails sent to this address will become tickets of this space. The receiver is created disabled, without an account or password."
+
+msgid "Obligatoire"
+msgstr "Required"
+
+msgid "Présentation dans le catalogue"
+msgstr "Description in the catalogue"
+
+msgid "Texte"
+msgstr "Text"
+
+msgid "Une ligne vide sépare deux paragraphes. Une ligne qui commence par « - » devient un point de liste."
+msgstr "A blank line separates two paragraphs. A line starting with \"-\" becomes a bullet point."
+
+#, php-format
+msgid "Voir les %d questions du formulaire"
+msgstr "Show the form's %d questions"
+
+msgid "non retenu"
+msgstr "not included"
+
+msgid "selon la réponse précédente"
+msgstr "depending on the previous answer"
+
+msgid "créé"
+msgstr "created"
+
+msgid "déjà créé, laissé tel quel"
+msgstr "already created, left as is"
+
+msgid "existe déjà, laissé tel quel"
+msgstr "already exists, left as is"
+
+msgid "ne sera pas créé"
+msgstr "will not be created"
+
+msgid "refusé"
+msgstr "refused"
+
+#, php-format
+msgid "%1$d à créer, %2$d laissé(s) tel(s) quel(s), %3$d impossible(s) à créer."
+msgstr "%1$d to create, %2$d left as is, %3$d cannot be created."
+
+msgid "Ce que la publication va faire"
+msgstr "What publishing will do"
+
+msgid "Confirmer et publier"
+msgstr "Confirm and publish"
+
+msgid "Les formulaires et les articles seront visibles tout de suite par les utilisateurs de l'entité. Aucun objet existant n'est modifié."
+msgstr "Forms and articles will be visible to the entity's users straight away. No existing object is changed."
+
+msgid "Revenir au brouillon"
+msgstr "Back to draft"
+
+msgid "Rien n'a été créé : le brouillon ou des données de GLPI ont changé depuis l'aperçu. Vérifiez cette liste, puis confirmez."
+msgstr "Nothing was created: the draft or GLPI data changed since the preview. Check this list, then confirm."
+
+msgid "Ajoutez les membres du service au groupe"
+msgstr "Add the department's members to the group"
+
+msgid "Boîte aux lettres"
+msgstr "Mailbox"
+
+msgid "Ceci est un brouillon : rien n'est créé dans GLPI avant la publication. Décochez ce qui ne vous convient pas et adaptez les textes."
+msgstr "This is a draft: nothing is created in GLPI before publication. Untick what you do not need and adapt the texts."
+
+msgid "Complétez le compte et le mot de passe du collecteur, testez-le, puis activez-le"
+msgstr "Fill in the receiver's account and password, test it, then enable it"
+
+msgid "Enregistrer et vérifier avant de publier"
+msgstr "Save and review before publishing"
+
+msgid "Enregistrer le brouillon"
+msgstr "Save draft"
+
+msgid "Formulaires du catalogue de services"
+msgstr "Service catalogue forms"
+
+msgid "Groupe qui reçoit les demandes"
+msgstr "Group that receives the requests"
+
+#, php-format
+msgid "Publication terminée : %1$d créé(s), %2$d laissé(s) tel(s) quel(s), %3$d refusé(s)."
+msgstr "Publication finished: %1$d created, %2$d left as is, %3$d refused."
+
+msgid "Reste à faire dans GLPI"
+msgstr "Left to do in GLPI"
+
+msgid "Supprimer ce brouillon"
+msgstr "Delete this draft"
+
+msgid "Supprimer ce brouillon ? Les objets déjà créés dans GLPI sont conservés."
+msgstr "Delete this draft? Objects already created in GLPI are kept."
+
+msgid "Visible aussi dans les sous-entités"
+msgstr "Also visible in child entities"
+
+msgid "Vérifiez qui peut lire ces tickets : un profil qui voit tous les tickets de l'entité voit aussi ceux du service."
+msgstr "Check who can read these tickets: a profile that sees all the entity's tickets also sees the department's."
+
+msgid "Aucun espace pour le moment."
+msgstr "No spaces yet."
+
+msgid "Choisissez un service et une entité, adaptez les textes proposés, enregistrez le brouillon, puis publiez-le. Rien n'est créé dans GLPI avant la publication."
+msgstr "Choose a department and an entity, adapt the suggested texts, save the draft, then publish it. Nothing is created in GLPI before publication."
+
+msgid "Dernière modification"
+msgstr "Last update"
+
+msgid "Entité où tout sera créé"
+msgstr "Entity where everything will be created"
+
+msgid "Espaces préparés"
+msgstr "Prepared spaces"
+
+msgid "Langue des textes"
+msgstr "Language of the texts"
+
+msgid "Préparer l'espace d'un service (ressources humaines, services généraux, juridique) : son groupe, ses catégories, ses formulaires, ses articles et, si vous le voulez, sa boîte aux lettres."
+msgstr "Prepare a department's space (human resources, facilities, legal): its group, categories, forms, articles and, if you wish, its mailbox."
+
+msgid "Préparer un espace"
+msgstr "Prepare a space"
+
+msgid "Service"
+msgstr "Department"
+
+msgid "Voir ce qui sera créé"
+msgstr "See what will be created"
+
+msgid "Espace de service"
+msgid_plural "Espaces de service"
+msgstr[0] "Department space"
+msgstr[1] "Department spaces"

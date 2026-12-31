@@ -14730,3 +14730,246 @@ msgstr "Use uma conta de agente que tenha a permissão \"ro\" nas filas a import
 
 msgid "utilisez l'import CSV"
 msgstr "use a importação CSV"
+
+msgid "Brouillon supprimé. Les objets déjà créés dans GLPI sont conservés."
+msgstr "Rascunho excluído. Os objetos já criados no GLPI são mantidos."
+
+msgid "Brouillon enregistré. Rien n'a été créé dans GLPI."
+msgstr "Rascunho salvo. Nada foi criado no GLPI."
+
+msgid "Espaces de service"
+msgstr "Espaços de departamento"
+
+msgid "Espaces de service (brouillons et publications)"
+msgstr "Espaços de departamento (rascunhos e publicações)"
+
+msgid "Brouillon"
+msgstr "Rascunho"
+
+msgid "Publié en partie"
+msgstr "Publicado em parte"
+
+msgid "Publié"
+msgstr "Publicado"
+
+#, php-format
+msgid "Dépend de « %s », qui ne peut pas être créé."
+msgstr "Depende de “%s”, que não pode ser criado."
+
+msgid "Indiquez une adresse et un serveur de messagerie valides."
+msgstr "Informe um endereço e um servidor de e-mail válidos."
+
+msgid "Il vous manque le droit GLPI de publier dans la FAQ."
+msgstr "Falta a você o direito do GLPI de publicar na FAQ."
+
+msgid "Il vous manque le droit GLPI de créer cet objet dans cette entité."
+msgstr "Falta a você o direito do GLPI de criar este objeto nesta entidade."
+
+msgid "Il est dans la corbeille de GLPI : restaurez-le là-bas pour l'utiliser."
+msgstr "Está na lixeira do GLPI: restaure-o lá para usá-lo."
+
+msgid "Ce groupe ne peut pas recevoir de tickets : cochez « Attribué à » sur sa fiche."
+msgstr "Este grupo não pode receber chamados: marque “Atribuído para” na ficha dele."
+
+msgid "Ce collecteur existait déjà : ses règles ne sont pas modifiées."
+msgstr "Este coletor já existia: as regras dele não são alteradas."
+
+msgid "GLPI a refusé la création."
+msgstr "O GLPI recusou a criação."
+
+msgid "Groupe"
+msgstr "Grupo"
+
+msgid "Catégorie de tickets"
+msgstr "Categoria de chamados"
+
+msgid "Rubrique de la base de connaissances"
+msgstr "Categoria da base de conhecimento"
+
+msgid "Article de la FAQ"
+msgstr "Artigo da FAQ"
+
+msgid "Formulaire"
+msgstr "Formulário"
+
+msgid "Collecteur de courriels"
+msgstr "Coletor de e-mails"
+
+msgid "Règle du collecteur"
+msgstr "Regra do coletor"
+
+msgid "Ressources humaines"
+msgstr "Recursos humanos"
+
+msgid "Services généraux"
+msgstr "Serviços gerais"
+
+msgid "Juridique"
+msgstr "Jurídico"
+
+msgid "Ranger les courriels reçus dans l'entité de l'espace"
+msgstr "Colocar os e-mails recebidos na entidade do espaço"
+
+msgid "Attribuer les courriels reçus au groupe et à la catégorie de l'espace"
+msgstr "Atribuir os e-mails recebidos ao grupo e à categoria do espaço"
+
+msgid "Profils, Blueprints et espaces"
+msgstr "Perfis, Blueprints e espaços"
+
+#, php-format
+msgid "Entité : %s"
+msgstr "Entidade: %s"
+
+#, php-format
+msgid "Espace « %s »"
+msgstr "Espaço “%s”"
+
+msgid "Retour aux espaces"
+msgstr "Voltar aos espaços"
+
+msgid "Adresse de la boîte"
+msgstr "Endereço da caixa"
+
+msgid "Après la publication, ouvrez le collecteur dans GLPI : vérifiez la connexion (IMAP, SSL, port 993 par défaut), indiquez le compte et le mot de passe, testez, puis activez-le."
+msgstr "Após a publicação, abra o coletor no GLPI: verifique a conexão (IMAP, SSL, porta 993 por padrão), informe a conta e a senha, teste e depois ative-o."
+
+#, php-format
+msgid "Dans : %s"
+msgstr "Em: %s"
+
+msgid "Facultatif : les courriels envoyés à cette adresse deviendront des tickets de l'espace. Le collecteur est créé désactivé, sans compte ni mot de passe."
+msgstr "Opcional: os e-mails enviados a este endereço se tornarão chamados do espaço. O coletor é criado desativado, sem conta nem senha."
+
+msgid "Obligatoire"
+msgstr "Obrigatório"
+
+msgid "Présentation dans le catalogue"
+msgstr "Descrição no catálogo"
+
+msgid "Texte"
+msgstr "Texto"
+
+msgid "Une ligne vide sépare deux paragraphes. Une ligne qui commence par « - » devient un point de liste."
+msgstr "Uma linha vazia separa dois parágrafos. Uma linha que começa com “-” vira um item de lista."
+
+#, php-format
+msgid "Voir les %d questions du formulaire"
+msgstr "Ver as %d perguntas do formulário"
+
+msgid "non retenu"
+msgstr "não incluído"
+
+msgid "selon la réponse précédente"
+msgstr "conforme a resposta anterior"
+
+msgid "créé"
+msgstr "criado"
+
+msgid "déjà créé, laissé tel quel"
+msgstr "já criado, mantido como está"
+
+msgid "existe déjà, laissé tel quel"
+msgstr "já existe, mantido como está"
+
+msgid "ne sera pas créé"
+msgstr "não será criado"
+
+msgid "refusé"
+msgstr "recusado"
+
+#, php-format
+msgid "%1$d à créer, %2$d laissé(s) tel(s) quel(s), %3$d impossible(s) à créer."
+msgstr "%1$d a criar, %2$d mantidos como estão, %3$d impossíveis de criar."
+
+msgid "Ce que la publication va faire"
+msgstr "O que a publicação vai fazer"
+
+msgid "Confirmer et publier"
+msgstr "Confirmar e publicar"
+
+msgid "Les formulaires et les articles seront visibles tout de suite par les utilisateurs de l'entité. Aucun objet existant n'est modifié."
+msgstr "Os formulários e artigos ficarão visíveis imediatamente para os usuários da entidade. Nenhum objeto existente é alterado."
+
+msgid "Revenir au brouillon"
+msgstr "Voltar ao rascunho"
+
+msgid "Rien n'a été créé : le brouillon ou des données de GLPI ont changé depuis l'aperçu. Vérifiez cette liste, puis confirmez."
+msgstr "Nada foi criado: o rascunho ou dados do GLPI mudaram desde a prévia. Verifique esta lista e confirme."
+
+msgid "Ajoutez les membres du service au groupe"
+msgstr "Adicione os membros do departamento ao grupo"
+
+msgid "Boîte aux lettres"
+msgstr "Caixa de e-mail"
+
+msgid "Ceci est un brouillon : rien n'est créé dans GLPI avant la publication. Décochez ce qui ne vous convient pas et adaptez les textes."
+msgstr "Este é um rascunho: nada é criado no GLPI antes da publicação. Desmarque o que não precisar e adapte os textos."
+
+msgid "Complétez le compte et le mot de passe du collecteur, testez-le, puis activez-le"
+msgstr "Preencha a conta e a senha do coletor, teste e depois ative-o"
+
+msgid "Enregistrer et vérifier avant de publier"
+msgstr "Salvar e revisar antes de publicar"
+
+msgid "Enregistrer le brouillon"
+msgstr "Salvar rascunho"
+
+msgid "Formulaires du catalogue de services"
+msgstr "Formulários do catálogo de serviços"
+
+msgid "Groupe qui reçoit les demandes"
+msgstr "Grupo que recebe as solicitações"
+
+#, php-format
+msgid "Publication terminée : %1$d créé(s), %2$d laissé(s) tel(s) quel(s), %3$d refusé(s)."
+msgstr "Publicação concluída: %1$d criados, %2$d mantidos como estão, %3$d recusados."
+
+msgid "Reste à faire dans GLPI"
+msgstr "O que falta fazer no GLPI"
+
+msgid "Supprimer ce brouillon"
+msgstr "Excluir este rascunho"
+
+msgid "Supprimer ce brouillon ? Les objets déjà créés dans GLPI sont conservés."
+msgstr "Excluir este rascunho? Os objetos já criados no GLPI são mantidos."
+
+msgid "Visible aussi dans les sous-entités"
+msgstr "Visível também nas subentidades"
+
+msgid "Vérifiez qui peut lire ces tickets : un profil qui voit tous les tickets de l'entité voit aussi ceux du service."
+msgstr "Verifique quem pode ler estes chamados: um perfil que vê todos os chamados da entidade também vê os do departamento."
+
+msgid "Aucun espace pour le moment."
+msgstr "Nenhum espaço por enquanto."
+
+msgid "Choisissez un service et une entité, adaptez les textes proposés, enregistrez le brouillon, puis publiez-le. Rien n'est créé dans GLPI avant la publication."
+msgstr "Escolha um departamento e uma entidade, adapte os textos propostos, salve o rascunho e depois publique-o. Nada é criado no GLPI antes da publicação."
+
+msgid "Dernière modification"
+msgstr "Última modificação"
+
+msgid "Entité où tout sera créé"
+msgstr "Entidade onde tudo será criado"
+
+msgid "Espaces préparés"
+msgstr "Espaços preparados"
+
+msgid "Langue des textes"
+msgstr "Idioma dos textos"
+
+msgid "Préparer l'espace d'un service (ressources humaines, services généraux, juridique) : son groupe, ses catégories, ses formulaires, ses articles et, si vous le voulez, sa boîte aux lettres."
+msgstr "Preparar o espaço de um departamento (recursos humanos, serviços gerais, jurídico): o grupo, as categorias, os formulários, os artigos e, se desejar, a caixa de e-mail."
+
+msgid "Préparer un espace"
+msgstr "Preparar um espaço"
+
+msgid "Service"
+msgstr "Departamento"
+
+msgid "Voir ce qui sera créé"
+msgstr "Ver o que será criado"
+
+msgid "Espace de service"
+msgid_plural "Espaces de service"
+msgstr[0] "Espaço de departamento"
+msgstr[1] "Espaços de departamento"

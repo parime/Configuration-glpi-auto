@@ -22,5 +22,5 @@
 } %}
 {% set badge = badges[step.status] %}
 <span class="badge {{ badge[1] }}"><i class="ti {{ badge[2] }} me-1" aria-hidden="true"></i>{{ badge[0] }}</span>
-{% if step.url %}<a class="text-decoration-underline ms-1" href="{{ step.url }}">{{ __('Ouvrir dans GLPI', 'configurationglpiauto') }}</a>{% endif %}
+{% if step.url %}<a class="text-decoration-underline text-nowrap ms-1" href="{{ step.url }}">{{ __('Ouvrir dans GLPI', 'configurationglpiauto') }}</a>{% endif %}
 {% if step.message %}<div class="small text-orange-emphasis mt-1">{{ step.message }}</div>{% endif %}
