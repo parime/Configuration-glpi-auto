@@ -121,9 +121,7 @@ final class KnowledgeTest extends TestCase
      */
     private static function category(array $input): int
     {
-        $category = getItemForItemtype('KnowbaseItemCategory');
-
-        return $category instanceof \CommonDBTM ? (int) $category->add($input) : 0;
+        return (int) getItemForItemtype('KnowbaseItemCategory')->add($input);
     }
 
     private function article(string $name, int $branch, bool $readable = true, bool $faq = true, int $entity = 0): int

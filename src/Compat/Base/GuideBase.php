@@ -19,6 +19,7 @@ namespace GlpiPlugin\Configurationglpiauto\Compat\Base;
 
 use CommonDBTM;
 use GlpiPlugin\Configurationglpiauto\Compat\GlpiVersion;
+use GlpiPlugin\Configurationglpiauto\Knowledge\Guide;
 
 /*
  * Parent of \GlpiPlugin\Configurationglpiauto\Knowledge\Guide: same reason and same shape as
@@ -28,11 +29,11 @@ use GlpiPlugin\Configurationglpiauto\Compat\GlpiVersion;
 if (GlpiVersion::isAtLeast12()) {
     abstract class GuideBase extends CommonDBTM
     {
-        public static string $rightname = 'knowbase';
+        public static string $rightname = Guide::RIGHTNAME;
     }
 } else {
     abstract class GuideBase extends CommonDBTM
     {
-        public static $rightname = 'knowbase';
+        public static $rightname = Guide::RIGHTNAME;
     }
 }

@@ -33,6 +33,9 @@ use Session;
  */
 class Guide extends GuideBase
 {
+    /** Droit natif de GLPI sur la base de connaissances. */
+    public const RIGHTNAME = 'knowbase';
+
     public const TABLE = 'glpi_plugin_configurationglpiauto_guides';
 
     /** Public : techniciens (interface standard), ou tout le monde. */
@@ -79,7 +82,7 @@ class Guide extends GuideBase
     {
         return KnowledgeSettings::get()['guides']
             && Session::getCurrentInterface() === 'central'
-            && (bool) Session::haveRight('knowbase', KnowbaseItem::KNOWBASEADMIN);
+            && (bool) Session::haveRight(self::RIGHTNAME, KnowbaseItem::KNOWBASEADMIN);
     }
 
     public static function canView(): bool
