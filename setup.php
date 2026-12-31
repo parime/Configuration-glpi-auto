@@ -24,6 +24,7 @@ use GlpiPlugin\Configurationglpiauto\DropdownUnicity;
 use GlpiPlugin\Configurationglpiauto\FuelType;
 use GlpiPlugin\Configurationglpiauto\InstanceEnvironment;
 use GlpiPlugin\Configurationglpiauto\LoginGuard\LoginGuardListener;
+use GlpiPlugin\Configurationglpiauto\Workday\WorkdayTab;
 
 // Hard runtime requirement: GLPI does not autoload plugin src/ classes on its own.
 // `composer install --no-dev` must be run after cloning, and any release package must bundle
@@ -85,6 +86,8 @@ function plugin_init_configurationglpiauto(): void
     // notification « Rapport d'audit périodique » (voir NotificationTargetConfig).
     Plugin::registerClass(Config::class, ['notificationtemplates_types' => true]);
     Plugin::registerClass(FuelType::class);
+    // Issue #348 : onglet « Ma journée » de l'accueil de GLPI (désactivé par défaut, WorkdaySettings).
+    Plugin::registerClass(WorkdayTab::class, ['addtabon' => ['Central']]);
     Plugin::registerClass(ConfigHistory::class);
 
     // Issue #298 : pas de fabricant, modele, type ou systeme d'exploitation en double (l'option

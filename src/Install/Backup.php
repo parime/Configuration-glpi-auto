@@ -61,8 +61,8 @@ final class Backup
     public const TABLES = Installer::TABLES;
 
     /**
-     * Contexte de configuration du cœur propre au plugin : réglages de l'antivirus, des arrivées et
-     * départs, des catégories de sécurité et couleur de la charte des notifications.
+     * Contexte de configuration du cœur propre au plugin : réglages de l'antivirus, de l'onglet « Ma
+     * journée », des arrivées et départs, des catégories de sécurité et couleur de la charte des notifications.
      */
     public const CONFIG_CONTEXTS = ['plugin:configurationglpiauto'];
 

@@ -127,6 +127,9 @@ expect "front/antivirus.php"                    $AUDIT "$(code "$P/antivirus.php
 expect "front/config.php (onglet General)"     $AUDIT "$(code "$P/config.php")"
 expect "front/config.php (onglet Audit)"       $AUDIT "$(code "$P/config.php?tab=controls")"
 expect "front/config.php (onglet Fin de support)" $AUDIT "$(code "$P/config.php?tab=eol")"
+# Issue #348 : reglages de l onglet « Ma journee », memes droits que les autres reglages.
+expect "front/config.php (onglet Ma journee)"  $AUDIT "$(code "$P/config.php?tab=workday")"
+expect "front/config.php (save_workday)"       $AUDIT_FIX "$(code -d "save_workday=1&workday_alert_hours=4&_glpi_csrf_token=$(csrf)" "$P/config.php")"
 expect "front/config.php (enregistrement)"     $AUDIT_FIX "$(code -d "save_park=1&audit_ghost_days=30&audit_warranty_days=30&_glpi_csrf_token=$(csrf)" "$P/config.php")"
 expect "front/audit.php (ancien formulaire)"   $AUDIT_FIX "$(code -d "save_park=1&audit_ghost_days=30&audit_warranty_days=30&_glpi_csrf_token=$(csrf)" "$P/audit.php")"
 # Issue #429 : test de connexion d'un collecteur, exige aussi le droit natif config (collecteurs) ;

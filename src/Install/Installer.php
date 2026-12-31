@@ -1104,6 +1104,7 @@ final class Installer
             $DB->doQuery("DROP TABLE IF EXISTS `" . $table . "`");
         }
         AntivirusSettings::uninstall();
+        \GlpiPlugin\Configurationglpiauto\Workday\WorkdaySettings::uninstall();
 
         Profile::uninstall();
         \GlpiPlugin\Configurationglpiauto\StaffMovement::uninstall();

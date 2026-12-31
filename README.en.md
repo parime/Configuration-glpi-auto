@@ -143,6 +143,8 @@ All other screenshots (all 20 steps in detail) are in the [tutorial](docs/TUTORI
 - Rules created in bulk from a CSV table: authorizations (LDAP or SSO attribute to profile, entity,
   group), tickets (category or requester to technician group), inventory entity; mandatory preview,
   rules disabled by default, no duplicates, undo from the history
+- "My day" tab on the GLPI home page (off by default): tickets sorted by urgency and impact, time left
+  before the next deadlines, schedule of the day
 - Merging of duplicate dropdown entries (models, types, operating systems, software)
 - Interface translated into 7 languages (French, English, German, Italian, Spanish, Polish,
   Portuguese)
@@ -231,14 +233,14 @@ of each step.
 
 The plugin backs up its data before changing or deleting it: an uninstallation made by mistake or
 an update that fails halfway (MariaDB does not roll back a structure change) does not cost the
-data. Common component of our plugins (`glpi-plugin-template`). The **Backups** tab of **Setup >
-Plugins > Configuration GLPI Auto** sums it up: content, location, existing files with their
+data. Common component of our plugins (`glpi-plugin-template`). The **Backups** page of **Setup >
+Plugins > Configuration GLPI Auto** ("General" tab) sums it up: content, location, existing files with their
 integrity check, commands.
 
 **What is saved**: every table of the plugin (structure and rows: wizard settings, Blueprints,
 history and checkpoints, CSV import profiles, mapping of imported tickets (Jira, iTop, Zendesk, Freshdesk, Znuny, CSV), audit history,
 login attempts and blocks, antivirus log...), its settings stored in the GLPI configuration
-(antivirus, arrivals and departures, security categories, notification colour) and its rights in
+(antivirus, "My day", arrivals and departures, security categories, notification colour) and its rights in
 each profile. The objects the wizard creates in GLPI (entities, locations, categories, SLAs,
 templates, forms...) are GLPI objects: the uninstallation does not delete them, so they are not in
 the backup. Neither are the plugin notifications and the settings of its automatic actions: the
@@ -255,7 +257,7 @@ reinstallation recreates them with their default values.
 
 **Where**: `files/_plugins/configurationglpiauto/backups/` (under the GLPI files folder, outside
 the web root), readable by the web server account only (files in 0600). No GLPI page downloads
-these files; the **Backups** tab only lists them, for profiles allowed to change the GLPI
+these files; the **Backups** page only lists them, for profiles allowed to change the GLPI
 configuration from the root entity.
 
 **Restore** (console, in the GLPI folder, as the web server account):
@@ -272,7 +274,7 @@ php bin/console plugins:configurationglpiauto:backup:rollback [--apply]       # 
 - The simulation shows, table by table, the number of rows in the backup and the number of current
   rows they would replace. With `--apply`, the replaced state is saved first
   (`pre-restore-<date>-<time>.jsonl.gz`).
-- `backup:list` (and the **Backups** tab of the plugin page) shows the **data version** of each
+- `backup:list` (and the **Backups** page of the plugin settings) shows the **data version** of each
   backup and, for a copy from before an update, the version the update was going **to** ("Before
   update to" column). Data version "Unknown": copy taken before the plugin recorded it (first
   update from 1.45.0 or an earlier version).

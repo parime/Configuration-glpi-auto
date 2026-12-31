@@ -14730,3 +14730,255 @@ msgstr "Use uma conta de agente que tenha a permissão \"ro\" nas filas a import
 
 msgid "utilisez l'import CSV"
 msgstr "use a importação CSV"
+
+#: src/ConfigSettings.php
+#: src/Workday/WorkdayTab.php
+#: templates/workday/tab.html.twig
+msgid "Ma journée"
+msgstr "Meu dia"
+
+#: src/ConfigSettings.php
+msgid "Version et liens"
+msgstr "Versão e links"
+
+#: src/Workday/AssignedTickets.php
+#: src/Workday/DayAgenda.php
+msgid "Sans titre"
+msgstr "Sem título"
+
+#: src/Workday/RemainingTime.php
+#, php-format
+msgid "Reste %s"
+msgstr "Restam %s"
+
+#: src/Workday/RemainingTime.php
+#, php-format
+msgid "Dépassée de %s"
+msgstr "Vencido há %s"
+
+#: src/Workday/RemainingTime.php
+#, php-format
+msgid "%1$d min"
+msgstr "%1$d min"
+
+#: src/Workday/RemainingTime.php
+#, php-format
+msgid "%1$d h %2$d min"
+msgstr "%1$d h %2$d min"
+
+#: src/Workday/RemainingTime.php
+#, php-format
+msgid "%1$d j %2$d h"
+msgstr "%1$d d %2$d h"
+
+#: src/Workday/WorkdaySettings.php
+msgid "Réglages enregistrés, mais aucun bloc n'est coché : l'onglet « Ma journée » n'est pas affiché."
+msgstr "Configurações salvas, mas nenhum bloco está marcado: a aba \"Meu dia\" não é exibida."
+
+#: src/Workday/WorkdaySettings.php
+msgid "Onglet « Ma journée » activé sur l'accueil de GLPI."
+msgstr "Aba \"Meu dia\" ativada na página inicial do GLPI."
+
+#: src/Workday/WorkdaySettings.php
+msgid "Réglages enregistrés : l'onglet « Ma journée » n'est pas affiché."
+msgstr "Configurações salvas: a aba \"Meu dia\" não é exibida."
+
+#: src/Workday/WorkdaySettings.php
+#: templates/workday/_priorities.html.twig
+msgid "Mes priorités"
+msgstr "Minhas prioridades"
+
+#: src/Workday/WorkdaySettings.php
+msgid "Tickets non résolus attribués à la personne ou à ses groupes, rangés en quatre cases selon l'urgence et l'impact."
+msgstr "Chamados não solucionados atribuídos à pessoa ou aos seus grupos, organizados em quatro quadros conforme a urgência e o impacto."
+
+#: src/Workday/WorkdaySettings.php
+#: templates/workday/_deadlines.html.twig
+msgid "Échéances proches"
+msgstr "Prazos próximos"
+
+#: src/Workday/WorkdaySettings.php
+msgid "Temps restant avant l'échéance de résolution calculée par GLPI ; les tickets en attente sont comptés à part."
+msgstr "Tempo restante até o prazo de solução calculado pelo GLPI; os chamados pendentes são contados à parte."
+
+#: src/Workday/WorkdaySettings.php
+#: templates/workday/_agenda.html.twig
+msgid "Mon agenda du jour"
+msgstr "Minha agenda do dia"
+
+#: src/Workday/WorkdaySettings.php
+msgid "Tâches planifiées des tickets, changements, problèmes et projets, rappels et événements du planning de GLPI."
+msgstr "Tarefas planejadas de chamados, mudanças, problemas e projetos, lembretes e eventos do planejamento do GLPI."
+
+#: templates/workday/_agenda.html.twig
+#, php-format
+msgid "Et %d autre élément dans le planning."
+msgid_plural "Et %d autres éléments dans le planning."
+msgstr[0] "E mais %d item no planejamento."
+msgstr[1] "E mais %d itens no planejamento."
+
+#: templates/workday/_agenda.html.twig
+msgid "Fait"
+msgstr "Feito"
+
+#: templates/workday/_agenda.html.twig
+msgid "Journée"
+msgstr "Dia inteiro"
+
+#: templates/workday/_agenda.html.twig
+msgid "Ouvrir le planning"
+msgstr "Abrir o planejamento"
+
+#: templates/workday/_agenda.html.twig
+msgid "Rien de planifié aujourd'hui."
+msgstr "Nada planejado para hoje."
+
+#: templates/workday/_agenda.html.twig
+msgid "Terminé"
+msgstr "Encerrado"
+
+#: templates/workday/_deadlines.html.twig
+msgid "Aucune échéance de résolution sur vos tickets."
+msgstr "Nenhum prazo de solução nos seus chamados."
+
+#: templates/workday/_deadlines.html.twig
+msgid "En retard"
+msgstr "Atrasado"
+
+#: templates/workday/_deadlines.html.twig
+msgid "GLPI suspend leur échéance et la recalcule à la reprise."
+msgstr "O GLPI suspende o prazo deles e o recalcula na retomada."
+
+#: templates/workday/_deadlines.html.twig
+msgid "Proche"
+msgstr "Próximo"
+
+#: templates/workday/_deadlines.html.twig
+msgid "Temps réel, nuits et week-ends compris : l'échéance de GLPI tient déjà compte des heures ouvrées du SLA."
+msgstr "Tempo real, noites e fins de semana incluídos: o prazo do GLPI já considera o horário útil do SLA."
+
+#: templates/workday/_deadlines.html.twig
+#, php-format
+msgid "Tickets en attente : %d"
+msgstr "Chamados pendentes: %d"
+
+#: templates/workday/_deadlines.html.twig
+msgid "À venir"
+msgstr "A vir"
+
+#: templates/workday/_deadlines.html.twig
+#, php-format
+msgid "Échéance : %s"
+msgstr "Prazo: %s"
+
+#: templates/workday/_deadlines.html.twig
+#, php-format
+msgid "Échéances dans %d heure ou dépassées"
+msgid_plural "Échéances dans %d heures ou dépassées"
+msgstr[0] "Vencem em %d hora ou vencidos"
+msgstr[1] "Vencem em %d horas ou vencidos"
+
+#: templates/workday/_priorities.html.twig
+msgid "Aucun ticket ici."
+msgstr "Nenhum chamado aqui."
+
+#: templates/workday/_priorities.html.twig
+#, php-format
+msgid "Dont en attente : %d"
+msgstr "Dos quais pendentes: %d"
+
+#: templates/workday/_priorities.html.twig
+msgid "Important, pas urgent"
+msgstr "Importante, não urgente"
+
+#: templates/workday/_priorities.html.twig
+msgid "Ni urgent, ni important"
+msgstr "Nem urgente, nem importante"
+
+#: templates/workday/_priorities.html.twig
+msgid "Plus tard"
+msgstr "Mais tarde"
+
+#: templates/workday/_priorities.html.twig
+msgid "Urgent et important"
+msgstr "Urgente e importante"
+
+#: templates/workday/_priorities.html.twig
+msgid "Urgent, moins important"
+msgstr "Urgente, menos importante"
+
+#: templates/workday/_priorities.html.twig
+#, php-format
+msgid "Vos tickets non résolus et ceux de vos groupes. Urgent : urgence « %1$s » ou « %2$s ». Important : impact « %3$s » ou « %4$s »."
+msgstr "Seus chamados não solucionados e os dos seus grupos. Urgente: urgência \"%1$s\" ou \"%2$s\". Importante: impacto \"%3$s\" ou \"%4$s\"."
+
+#: templates/workday/_priorities.html.twig
+msgid "ticket"
+msgid_plural "tickets"
+msgstr[0] "chamado"
+msgstr[1] "chamados"
+
+#: templates/workday/_priorities.html.twig
+msgid "À déléguer ou à traiter vite"
+msgstr "Delegar ou tratar rapidamente"
+
+#: templates/workday/_priorities.html.twig
+msgid "À faire maintenant"
+msgstr "Fazer agora"
+
+#: templates/workday/_priorities.html.twig
+msgid "À planifier"
+msgstr "A planejar"
+
+#: templates/workday/_settings.html.twig
+msgid "Afficher l'onglet « Ma journée » sur l'accueil"
+msgstr "Mostrar a aba \"Meu dia\" na página inicial"
+
+#: templates/workday/_settings.html.twig
+msgid "Affiché"
+msgstr "Exibida"
+
+#: templates/workday/_settings.html.twig
+msgid "Ajoute à l'accueil de GLPI un onglet qui montre à chaque technicien ses priorités, ses échéances proches et son agenda du jour. Chacun n'y voit que ce que ses droits et ses entités actives lui permettent de lire. L'onglet ne modifie rien."
+msgstr "Adiciona à página inicial do GLPI uma aba que mostra a cada técnico suas prioridades, seus prazos próximos e sua agenda do dia. Cada um vê apenas o que seus direitos e suas entidades ativas permitem ler. A aba não altera nada."
+
+#: templates/workday/_settings.html.twig
+msgid "Aucun profil coché : tous les profils de l'interface standard."
+msgstr "Nenhum perfil marcado: todos os perfis da interface padrão."
+
+#: templates/workday/_settings.html.twig
+msgid "Blocs affichés"
+msgstr "Blocos exibidos"
+
+#: templates/workday/_settings.html.twig
+msgid "Non affiché"
+msgstr "Não exibida"
+
+#: templates/workday/_settings.html.twig
+msgid "Onglet « Ma journée » de l'accueil"
+msgstr "Aba \"Meu dia\" da página inicial"
+
+#: templates/workday/_settings.html.twig
+msgid "Profils concernés"
+msgstr "Perfis envolvidos"
+
+#: templates/workday/_settings.html.twig
+msgid "Échéance signalée comme proche (heures avant)"
+msgstr "Prazo sinalizado como próximo (horas antes)"
+
+#: templates/workday/tab.html.twig
+msgid "Actualiser"
+msgstr "Atualizar"
+
+#: templates/workday/tab.html.twig
+msgid "Ma journée est à jour."
+msgstr "Meu dia está atualizado."
+
+#: templates/workday/tab.html.twig
+#, php-format
+msgid "Mis à jour à %s"
+msgstr "Atualizado às %s"
+
+#: templates/workday/tab.html.twig
+msgid "Réglages"
+msgstr "Configurações"

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 22:57+0000\n"
+"POT-Creation-Date: 2026-12-31 01:15+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -119,7 +119,7 @@ msgid ""
 "GLPI Auto."
 msgstr ""
 
-#: front/audit.php:148 src/ConfigSettings.php:334
+#: front/audit.php:148 src/ConfigSettings.php:361
 msgid "Activez d'abord le contrôle de fin de support."
 msgstr ""
 
@@ -2362,7 +2362,7 @@ msgid ""
 "générés et la conformité."
 msgstr ""
 
-#: src/Audit/Checks/FailedLoginsCheck.php:45 src/ConfigSettings.php:73
+#: src/Audit/Checks/FailedLoginsCheck.php:45 src/ConfigSettings.php:78
 msgid "Connexions"
 msgstr ""
 
@@ -5355,150 +5355,159 @@ msgstr ""
 msgid "Sauvegarde automatique avant application"
 msgstr ""
 
-#: src/ConfigSettings.php:70
+#: src/ConfigSettings.php:75 templates/config.html.twig
 msgid "Général"
 msgstr ""
 
-#: src/ConfigSettings.php:71
+#: src/ConfigSettings.php:76
 msgid "Audit"
 msgstr ""
 
-#: src/ConfigSettings.php:72
+#: src/ConfigSettings.php:77
 msgid "Fin de support"
 msgstr ""
 
-#: src/ConfigSettings.php:74
+#: src/ConfigSettings.php:79
 msgid "Environnement"
 msgstr ""
 
-#: src/ConfigSettings.php:75
+#: src/ConfigSettings.php:80
 msgid "Antivirus"
 msgstr ""
 
-#: src/ConfigSettings.php:77
+#: src/ConfigSettings.php:82 src/Workday/WorkdayTab.php:38
+#: templates/workday/tab.html.twig
+msgid "Ma journée"
+msgstr ""
+
+#: src/ConfigSettings.php:94
+msgid "Version et liens"
+msgstr ""
+
+#: src/ConfigSettings.php:96
 msgid "Sauvegardes"
 msgstr ""
 
-#: src/ConfigSettings.php:151
+#: src/ConfigSettings.php:171
 msgid "Vérification des nouvelles versions enregistrée."
 msgstr ""
 
-#: src/ConfigSettings.php:186
+#: src/ConfigSettings.php:213
 msgid "Contrôles du parc enregistrés."
 msgstr ""
 
-#: src/ConfigSettings.php:199
+#: src/ConfigSettings.php:226
 msgid "Contrôle de l'exposition enregistré."
 msgstr ""
 
-#: src/ConfigSettings.php:210
+#: src/ConfigSettings.php:237
 msgid "Contrôle des accès par API enregistré."
 msgstr ""
 
-#: src/ConfigSettings.php:226
+#: src/ConfigSettings.php:253
 msgid "Contrôle de la santé de GLPI enregistré."
 msgstr ""
 
-#: src/ConfigSettings.php:238
+#: src/ConfigSettings.php:265
 msgid "Contrôle de la base de données enregistré."
 msgstr ""
 
-#: src/ConfigSettings.php:251
+#: src/ConfigSettings.php:278
 msgid "Contrôle de la configuration inutilisée enregistré."
 msgstr ""
 
-#: src/ConfigSettings.php:261
+#: src/ConfigSettings.php:288
 msgid "Contrôle personnalisé enregistré."
 msgstr ""
 
-#: src/ConfigSettings.php:262
+#: src/ConfigSettings.php:289
 msgid ""
 "Contrôle personnalisé refusé : indiquez un nom, un seuil et une source que "
 "vous pouvez lire."
 msgstr ""
 
-#: src/ConfigSettings.php:272
+#: src/ConfigSettings.php:299
 msgid "Ce contrôle personnalisé n'existe plus."
 msgstr ""
 
-#: src/ConfigSettings.php:272
+#: src/ConfigSettings.php:299
 msgid "Contrôle personnalisé supprimé."
 msgstr ""
 
-#: src/ConfigSettings.php:287
+#: src/ConfigSettings.php:314
 msgid "Éléments surveillés enregistrés."
 msgstr ""
 
-#: src/ConfigSettings.php:310
+#: src/ConfigSettings.php:337
 msgid "Réglages du rapport d'audit enregistrés."
 msgstr ""
 
-#: src/ConfigSettings.php:325
+#: src/ConfigSettings.php:352
 msgid "Réglages de fin de support enregistrés."
 msgstr ""
 
-#: src/ConfigSettings.php:331
+#: src/ConfigSettings.php:358
 msgid ""
 "Correspondances proposées ajoutées : vérifiez-les avant de télécharger les "
 "dates."
 msgstr ""
 
-#: src/ConfigSettings.php:345
+#: src/ConfigSettings.php:372
 #, php-format
 msgid "%1$d cycle(s) importé(s) pour %2$s."
 msgstr ""
 
-#: src/ConfigSettings.php:347
+#: src/ConfigSettings.php:374
 msgid ""
 "Fichier refusé : choisissez le fichier JSON d'un produit endoflife.date (2 "
 "Mo au plus) et indiquez son identifiant, par exemple « windows »."
 msgstr ""
 
-#: src/ConfigSettings.php:366
+#: src/ConfigSettings.php:393
 msgid "Blocage levé."
 msgstr ""
 
-#: src/ConfigSettings.php:366
+#: src/ConfigSettings.php:393
 msgid "Ce blocage n'existe plus."
 msgstr ""
 
-#: src/ConfigSettings.php:375 src/Console/LoginGuardCommand.php:59
+#: src/ConfigSettings.php:402 src/Console/LoginGuardCommand.php:59
 #, php-format
 msgid "%d blocage(s) levé(s), essais notés effacés."
 msgstr ""
 
-#: src/ConfigSettings.php:381
+#: src/ConfigSettings.php:408
 #, php-format
 msgid "%d ancien(s) essai(s) ou blocage(s) terminé(s) supprimé(s)."
 msgstr ""
 
-#: src/ConfigSettings.php:406
+#: src/ConfigSettings.php:433
 msgid ""
 "Réglages enregistrés, mais la protection reste désactivée : ajoutez d'abord "
 "aux comptes exclus du blocage au moins un compte d'administration actif "
 "(compte de secours)."
 msgstr ""
 
-#: src/ConfigSettings.php:415
+#: src/ConfigSettings.php:442
 msgid "Protection des connexions activée."
 msgstr ""
 
-#: src/ConfigSettings.php:416
+#: src/ConfigSettings.php:443
 msgid ""
 "Réglages de la protection des connexions enregistrés (protection désactivée)."
 msgstr ""
 
-#: src/ConfigSettings.php:438
+#: src/ConfigSettings.php:465
 msgid ""
 "Adresse de production ignorée : saisissez une adresse complète commençant "
 "par http:// ou https://."
 msgstr ""
 
-#: src/ConfigSettings.php:444
+#: src/ConfigSettings.php:471
 msgid "Environnement enregistré : production, aucun bandeau n'est affiché."
 msgstr ""
 
-#: src/ConfigSettings.php:446
+#: src/ConfigSettings.php:473
 #, php-format
 msgid ""
 "Environnement enregistré : %s. Le bandeau s'affiche à la prochaine page "
@@ -8865,6 +8874,83 @@ msgstr ""
 msgid "Type de modification"
 msgstr ""
 
+#: src/Workday/AssignedTickets.php:262 src/Workday/DayAgenda.php:146
+msgid "Sans titre"
+msgstr ""
+
+#: src/Workday/RemainingTime.php:48
+#, php-format
+msgid "Reste %s"
+msgstr ""
+
+#: src/Workday/RemainingTime.php:49
+#, php-format
+msgid "Dépassée de %s"
+msgstr ""
+
+#: src/Workday/RemainingTime.php:50 templates/wizard.html.twig
+msgid "moins d'une minute"
+msgstr ""
+
+#: src/Workday/RemainingTime.php:51
+#, php-format
+msgid "%1$d min"
+msgstr ""
+
+#: src/Workday/RemainingTime.php:52
+#, php-format
+msgid "%1$d h %2$d min"
+msgstr ""
+
+#: src/Workday/RemainingTime.php:53
+#, php-format
+msgid "%1$d j %2$d h"
+msgstr ""
+
+#: src/Workday/WorkdaySettings.php:133
+msgid ""
+"Réglages enregistrés, mais aucun bloc n'est coché : l'onglet « Ma journée » "
+"n'est pas affiché."
+msgstr ""
+
+#: src/Workday/WorkdaySettings.php:141
+msgid "Onglet « Ma journée » activé sur l'accueil de GLPI."
+msgstr ""
+
+#: src/Workday/WorkdaySettings.php:142
+msgid "Réglages enregistrés : l'onglet « Ma journée » n'est pas affiché."
+msgstr ""
+
+#: src/Workday/WorkdaySettings.php:164 templates/workday/_priorities.html.twig
+msgid "Mes priorités"
+msgstr ""
+
+#: src/Workday/WorkdaySettings.php:165
+msgid ""
+"Tickets non résolus attribués à la personne ou à ses groupes, rangés en "
+"quatre cases selon l'urgence et l'impact."
+msgstr ""
+
+#: src/Workday/WorkdaySettings.php:169 templates/workday/_deadlines.html.twig
+msgid "Échéances proches"
+msgstr ""
+
+#: src/Workday/WorkdaySettings.php:170
+msgid ""
+"Temps restant avant l'échéance de résolution calculée par GLPI ; les tickets "
+"en attente sont comptés à part."
+msgstr ""
+
+#: src/Workday/WorkdaySettings.php:174 templates/workday/_agenda.html.twig
+msgid "Mon agenda du jour"
+msgstr ""
+
+#: src/Workday/WorkdaySettings.php:175
+msgid ""
+"Tâches planifiées des tickets, changements, problèmes et projets, rappels et "
+"événements du planning de GLPI."
+msgstr ""
+
 #: templates/_antivirus_settings.html.twig
 #, php-format
 msgid "%d refus en 30 jours"
@@ -8923,6 +9009,7 @@ msgstr ""
 #: templates/audit/_database_settings.html.twig
 #: templates/audit/_health_settings.html.twig
 #: templates/audit/_unused_settings.html.twig templates/config.html.twig
+#: templates/workday/_settings.html.twig
 msgid "Enregistrer"
 msgstr ""
 
@@ -15164,10 +15251,6 @@ msgid "modèles de projet"
 msgstr ""
 
 #: templates/wizard.html.twig
-msgid "moins d'une minute"
-msgstr ""
-
-#: templates/wizard.html.twig
 msgid "mot de passe manquant"
 msgstr ""
 
@@ -15352,6 +15435,7 @@ msgid ""
 msgstr ""
 
 #: templates/wizard_docker_inventory.html.twig
+#: templates/workday/_agenda.html.twig
 msgid "En cours"
 msgstr ""
 
@@ -15499,4 +15583,185 @@ msgstr ""
 
 #: templates/wizard_docker_inventory.html.twig
 msgid "Échec"
+msgstr ""
+
+#: templates/workday/_agenda.html.twig
+#, php-format
+msgid "Et %d autre élément dans le planning."
+msgid_plural "Et %d autres éléments dans le planning."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/workday/_agenda.html.twig
+msgid "Fait"
+msgstr ""
+
+#: templates/workday/_agenda.html.twig
+msgid "Journée"
+msgstr ""
+
+#: templates/workday/_agenda.html.twig
+msgid "Ouvrir le planning"
+msgstr ""
+
+#: templates/workday/_agenda.html.twig
+msgid "Rien de planifié aujourd'hui."
+msgstr ""
+
+#: templates/workday/_agenda.html.twig
+msgid "Terminé"
+msgstr ""
+
+#: templates/workday/_deadlines.html.twig
+msgid "Aucune échéance de résolution sur vos tickets."
+msgstr ""
+
+#: templates/workday/_deadlines.html.twig
+msgid "En retard"
+msgstr ""
+
+#: templates/workday/_deadlines.html.twig
+msgid "GLPI suspend leur échéance et la recalcule à la reprise."
+msgstr ""
+
+#: templates/workday/_deadlines.html.twig
+msgid "Proche"
+msgstr ""
+
+#: templates/workday/_deadlines.html.twig
+msgid ""
+"Temps réel, nuits et week-ends compris : l'échéance de GLPI tient déjà "
+"compte des heures ouvrées du SLA."
+msgstr ""
+
+#: templates/workday/_deadlines.html.twig
+#, php-format
+msgid "Tickets en attente : %d"
+msgstr ""
+
+#: templates/workday/_deadlines.html.twig
+msgid "À venir"
+msgstr ""
+
+#: templates/workday/_deadlines.html.twig
+#, php-format
+msgid "Échéance : %s"
+msgstr ""
+
+#: templates/workday/_deadlines.html.twig
+#, php-format
+msgid "Échéances dans %d heure ou dépassées"
+msgid_plural "Échéances dans %d heures ou dépassées"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/workday/_priorities.html.twig
+msgid "Aucun ticket ici."
+msgstr ""
+
+#: templates/workday/_priorities.html.twig
+#, php-format
+msgid "Dont en attente : %d"
+msgstr ""
+
+#: templates/workday/_priorities.html.twig
+msgid "Important, pas urgent"
+msgstr ""
+
+#: templates/workday/_priorities.html.twig
+msgid "Ni urgent, ni important"
+msgstr ""
+
+#: templates/workday/_priorities.html.twig
+msgid "Plus tard"
+msgstr ""
+
+#: templates/workday/_priorities.html.twig
+msgid "Urgent et important"
+msgstr ""
+
+#: templates/workday/_priorities.html.twig
+msgid "Urgent, moins important"
+msgstr ""
+
+#: templates/workday/_priorities.html.twig
+#, php-format
+msgid ""
+"Vos tickets non résolus et ceux de vos groupes. Urgent : urgence « %1$s » ou "
+"« %2$s ». Important : impact « %3$s » ou « %4$s »."
+msgstr ""
+
+#: templates/workday/_priorities.html.twig
+msgid "ticket"
+msgid_plural "tickets"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/workday/_priorities.html.twig
+msgid "À déléguer ou à traiter vite"
+msgstr ""
+
+#: templates/workday/_priorities.html.twig
+msgid "À faire maintenant"
+msgstr ""
+
+#: templates/workday/_priorities.html.twig
+msgid "À planifier"
+msgstr ""
+
+#: templates/workday/_settings.html.twig
+msgid "Afficher l'onglet « Ma journée » sur l'accueil"
+msgstr ""
+
+#: templates/workday/_settings.html.twig
+msgid "Affiché"
+msgstr ""
+
+#: templates/workday/_settings.html.twig
+msgid ""
+"Ajoute à l'accueil de GLPI un onglet qui montre à chaque technicien ses "
+"priorités, ses échéances proches et son agenda du jour. Chacun n'y voit que "
+"ce que ses droits et ses entités actives lui permettent de lire. L'onglet ne "
+"modifie rien."
+msgstr ""
+
+#: templates/workday/_settings.html.twig
+msgid "Aucun profil coché : tous les profils de l'interface standard."
+msgstr ""
+
+#: templates/workday/_settings.html.twig
+msgid "Blocs affichés"
+msgstr ""
+
+#: templates/workday/_settings.html.twig
+msgid "Non affiché"
+msgstr ""
+
+#: templates/workday/_settings.html.twig
+msgid "Onglet « Ma journée » de l'accueil"
+msgstr ""
+
+#: templates/workday/_settings.html.twig
+msgid "Profils concernés"
+msgstr ""
+
+#: templates/workday/_settings.html.twig
+msgid "Échéance signalée comme proche (heures avant)"
+msgstr ""
+
+#: templates/workday/tab.html.twig
+msgid "Actualiser"
+msgstr ""
+
+#: templates/workday/tab.html.twig
+msgid "Ma journée est à jour."
+msgstr ""
+
+#: templates/workday/tab.html.twig
+#, php-format
+msgid "Mis à jour à %s"
+msgstr ""
+
+#: templates/workday/tab.html.twig
+msgid "Réglages"
 msgstr ""

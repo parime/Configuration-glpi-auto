@@ -14937,3 +14937,255 @@ msgstr "Verwenden Sie ein Agentenkonto mit dem Recht „ro“ auf den zu überne
 
 msgid "utilisez l'import CSV"
 msgstr "nutzen Sie den CSV-Import"
+
+#: src/ConfigSettings.php
+#: src/Workday/WorkdayTab.php
+#: templates/workday/tab.html.twig
+msgid "Ma journée"
+msgstr "Mein Tag"
+
+#: src/ConfigSettings.php
+msgid "Version et liens"
+msgstr "Version und Links"
+
+#: src/Workday/AssignedTickets.php
+#: src/Workday/DayAgenda.php
+msgid "Sans titre"
+msgstr "Ohne Titel"
+
+#: src/Workday/RemainingTime.php
+#, php-format
+msgid "Reste %s"
+msgstr "Noch %s"
+
+#: src/Workday/RemainingTime.php
+#, php-format
+msgid "Dépassée de %s"
+msgstr "Überschritten seit %s"
+
+#: src/Workday/RemainingTime.php
+#, php-format
+msgid "%1$d min"
+msgstr "%1$d Min."
+
+#: src/Workday/RemainingTime.php
+#, php-format
+msgid "%1$d h %2$d min"
+msgstr "%1$d Std. %2$d Min."
+
+#: src/Workday/RemainingTime.php
+#, php-format
+msgid "%1$d j %2$d h"
+msgstr "%1$d T. %2$d Std."
+
+#: src/Workday/WorkdaySettings.php
+msgid "Réglages enregistrés, mais aucun bloc n'est coché : l'onglet « Ma journée » n'est pas affiché."
+msgstr "Einstellungen gespeichert, aber kein Block ist angekreuzt: Die Registerkarte „Mein Tag“ wird nicht angezeigt."
+
+#: src/Workday/WorkdaySettings.php
+msgid "Onglet « Ma journée » activé sur l'accueil de GLPI."
+msgstr "Registerkarte „Mein Tag“ auf der GLPI-Startseite aktiviert."
+
+#: src/Workday/WorkdaySettings.php
+msgid "Réglages enregistrés : l'onglet « Ma journée » n'est pas affiché."
+msgstr "Einstellungen gespeichert: Die Registerkarte „Mein Tag“ wird nicht angezeigt."
+
+#: src/Workday/WorkdaySettings.php
+#: templates/workday/_priorities.html.twig
+msgid "Mes priorités"
+msgstr "Meine Prioritäten"
+
+#: src/Workday/WorkdaySettings.php
+msgid "Tickets non résolus attribués à la personne ou à ses groupes, rangés en quatre cases selon l'urgence et l'impact."
+msgstr "Ungelöste Tickets, die der Person oder ihren Gruppen zugewiesen sind, nach Dringlichkeit und Auswirkung in vier Felder geordnet."
+
+#: src/Workday/WorkdaySettings.php
+#: templates/workday/_deadlines.html.twig
+msgid "Échéances proches"
+msgstr "Nahe Fristen"
+
+#: src/Workday/WorkdaySettings.php
+msgid "Temps restant avant l'échéance de résolution calculée par GLPI ; les tickets en attente sont comptés à part."
+msgstr "Verbleibende Zeit bis zur von GLPI berechneten Lösungsfrist; wartende Tickets werden getrennt gezählt."
+
+#: src/Workday/WorkdaySettings.php
+#: templates/workday/_agenda.html.twig
+msgid "Mon agenda du jour"
+msgstr "Mein Tagesplan"
+
+#: src/Workday/WorkdaySettings.php
+msgid "Tâches planifiées des tickets, changements, problèmes et projets, rappels et événements du planning de GLPI."
+msgstr "Geplante Aufgaben von Tickets, Änderungen, Problemen und Projekten, Erinnerungen und Ereignisse der GLPI-Planung."
+
+#: templates/workday/_agenda.html.twig
+#, php-format
+msgid "Et %d autre élément dans le planning."
+msgid_plural "Et %d autres éléments dans le planning."
+msgstr[0] "Und %d weiterer Eintrag in der Planung."
+msgstr[1] "Und %d weitere Einträge in der Planung."
+
+#: templates/workday/_agenda.html.twig
+msgid "Fait"
+msgstr "Erledigt"
+
+#: templates/workday/_agenda.html.twig
+msgid "Journée"
+msgstr "Ganztägig"
+
+#: templates/workday/_agenda.html.twig
+msgid "Ouvrir le planning"
+msgstr "Planung öffnen"
+
+#: templates/workday/_agenda.html.twig
+msgid "Rien de planifié aujourd'hui."
+msgstr "Heute ist nichts geplant."
+
+#: templates/workday/_agenda.html.twig
+msgid "Terminé"
+msgstr "Vorbei"
+
+#: templates/workday/_deadlines.html.twig
+msgid "Aucune échéance de résolution sur vos tickets."
+msgstr "Keine Lösungsfrist für Ihre Tickets."
+
+#: templates/workday/_deadlines.html.twig
+msgid "En retard"
+msgstr "Überfällig"
+
+#: templates/workday/_deadlines.html.twig
+msgid "GLPI suspend leur échéance et la recalcule à la reprise."
+msgstr "GLPI setzt ihre Frist aus und berechnet sie bei der Wiederaufnahme neu."
+
+#: templates/workday/_deadlines.html.twig
+msgid "Proche"
+msgstr "Bald fällig"
+
+#: templates/workday/_deadlines.html.twig
+msgid "Temps réel, nuits et week-ends compris : l'échéance de GLPI tient déjà compte des heures ouvrées du SLA."
+msgstr "Echtzeit, einschließlich Nächten und Wochenenden: Die GLPI-Frist berücksichtigt bereits die Arbeitszeiten des SLA."
+
+#: templates/workday/_deadlines.html.twig
+#, php-format
+msgid "Tickets en attente : %d"
+msgstr "Wartende Tickets: %d"
+
+#: templates/workday/_deadlines.html.twig
+msgid "À venir"
+msgstr "Anstehend"
+
+#: templates/workday/_deadlines.html.twig
+#, php-format
+msgid "Échéance : %s"
+msgstr "Frist: %s"
+
+#: templates/workday/_deadlines.html.twig
+#, php-format
+msgid "Échéances dans %d heure ou dépassées"
+msgid_plural "Échéances dans %d heures ou dépassées"
+msgstr[0] "In %d Stunde fällig oder überfällig"
+msgstr[1] "In %d Stunden fällig oder überfällig"
+
+#: templates/workday/_priorities.html.twig
+msgid "Aucun ticket ici."
+msgstr "Hier keine Tickets."
+
+#: templates/workday/_priorities.html.twig
+#, php-format
+msgid "Dont en attente : %d"
+msgstr "Davon wartend: %d"
+
+#: templates/workday/_priorities.html.twig
+msgid "Important, pas urgent"
+msgstr "Wichtig, nicht dringend"
+
+#: templates/workday/_priorities.html.twig
+msgid "Ni urgent, ni important"
+msgstr "Weder dringend noch wichtig"
+
+#: templates/workday/_priorities.html.twig
+msgid "Plus tard"
+msgstr "Später"
+
+#: templates/workday/_priorities.html.twig
+msgid "Urgent et important"
+msgstr "Dringend und wichtig"
+
+#: templates/workday/_priorities.html.twig
+msgid "Urgent, moins important"
+msgstr "Dringend, weniger wichtig"
+
+#: templates/workday/_priorities.html.twig
+#, php-format
+msgid "Vos tickets non résolus et ceux de vos groupes. Urgent : urgence « %1$s » ou « %2$s ». Important : impact « %3$s » ou « %4$s »."
+msgstr "Ihre ungelösten Tickets und die Ihrer Gruppen. Dringend: Dringlichkeit „%1$s“ oder „%2$s“. Wichtig: Auswirkung „%3$s“ oder „%4$s“."
+
+#: templates/workday/_priorities.html.twig
+msgid "ticket"
+msgid_plural "tickets"
+msgstr[0] "Ticket"
+msgstr[1] "Tickets"
+
+#: templates/workday/_priorities.html.twig
+msgid "À déléguer ou à traiter vite"
+msgstr "Delegieren oder schnell erledigen"
+
+#: templates/workday/_priorities.html.twig
+msgid "À faire maintenant"
+msgstr "Jetzt erledigen"
+
+#: templates/workday/_priorities.html.twig
+msgid "À planifier"
+msgstr "Einplanen"
+
+#: templates/workday/_settings.html.twig
+msgid "Afficher l'onglet « Ma journée » sur l'accueil"
+msgstr "Registerkarte „Mein Tag“ auf der Startseite anzeigen"
+
+#: templates/workday/_settings.html.twig
+msgid "Affiché"
+msgstr "Angezeigt"
+
+#: templates/workday/_settings.html.twig
+msgid "Ajoute à l'accueil de GLPI un onglet qui montre à chaque technicien ses priorités, ses échéances proches et son agenda du jour. Chacun n'y voit que ce que ses droits et ses entités actives lui permettent de lire. L'onglet ne modifie rien."
+msgstr "Fügt der GLPI-Startseite eine Registerkarte hinzu, die jedem Techniker seine Prioritäten, nahen Fristen und seinen Tagesplan zeigt. Jeder sieht nur, was seine Rechte und aktiven Entitäten zu lesen erlauben. Die Registerkarte ändert nichts."
+
+#: templates/workday/_settings.html.twig
+msgid "Aucun profil coché : tous les profils de l'interface standard."
+msgstr "Kein Profil angekreuzt: alle Profile der Standardoberfläche."
+
+#: templates/workday/_settings.html.twig
+msgid "Blocs affichés"
+msgstr "Angezeigte Blöcke"
+
+#: templates/workday/_settings.html.twig
+msgid "Non affiché"
+msgstr "Nicht angezeigt"
+
+#: templates/workday/_settings.html.twig
+msgid "Onglet « Ma journée » de l'accueil"
+msgstr "Registerkarte „Mein Tag“ der Startseite"
+
+#: templates/workday/_settings.html.twig
+msgid "Profils concernés"
+msgstr "Betroffene Profile"
+
+#: templates/workday/_settings.html.twig
+msgid "Échéance signalée comme proche (heures avant)"
+msgstr "Frist als bald fällig melden (Stunden vorher)"
+
+#: templates/workday/tab.html.twig
+msgid "Actualiser"
+msgstr "Aktualisieren"
+
+#: templates/workday/tab.html.twig
+msgid "Ma journée est à jour."
+msgstr "Mein Tag ist aktuell."
+
+#: templates/workday/tab.html.twig
+#, php-format
+msgid "Mis à jour à %s"
+msgstr "Aktualisiert um %s"
+
+#: templates/workday/tab.html.twig
+msgid "Réglages"
+msgstr "Einstellungen"
