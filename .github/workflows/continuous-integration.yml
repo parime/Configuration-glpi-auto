@@ -499,7 +499,7 @@ jobs:
 
       - name: "Démarre GLPI 12 et installe sa base"
         run: |
-          docker run -d --name glpi --network configurationglpiauto-glpi12 -e TIMEZONE=Europe/Paris "$GLPI12_IMAGE"
+          docker run -d --name glpi --network configurationglpiauto-glpi12 -p 8080:80 -e TIMEZONE=Europe/Paris "$GLPI12_IMAGE"
           for i in $(seq 1 12); do
             docker exec glpi php bin/console database:install --db-host=mariadb --db-name=glpidb \
               --db-user=glpi_user --db-password=glpi_password --no-interaction && exit 0
@@ -572,6 +572,52 @@ jobs:
 
       - name: "PHPStan contre les sources de GLPI 12 (méthodes du cœur supprimées)"
         run: docker exec glpi sh -c 'cd /var/www/glpi/plugins/configurationglpiauto && php vendor/bin/phpstan analyse -c phpstan.glpi12.neon --no-progress --memory-limit=2G'
+
+      # Mêmes contrôles de sécurité de bout en bout que le job access-control (GLPI 11) : GLPI 12 protège
+      # les formulaires autrement (origine de la requête) et redemande le mot de passe avant de toucher aux
+      # groupes. Après PHPUnit, pour que leurs données n'y changent rien, sur la même image mais avec une
+      # base neuve (la suite de tests laisse ses données et le plugin désactivé) et les seules dépendances
+      # de production, comme l'archive publiée.
+      - name: "Matrice d'accès sur GLPI 12 : sans droit, délégué, puis super-admin"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          docker exec -e COMPOSER_AUTH="{\"github-oauth\":{\"github.com\":\"$GH_TOKEN\"}}" glpi sh -c '
+            export COMPOSER_HOME=/tmp/composer-home
+            cd /var/www/glpi/plugins/configurationglpiauto
+            php /tmp/composer.phar install --no-interaction --prefer-dist --no-dev
+          '
+          # Base supprimée puis recréée : « --force » seul garderait les tables du plugin.
+          docker exec mariadb mariadb -uroot -pglpi_password -e 'DROP DATABASE glpidb; CREATE DATABASE glpidb'
+          docker exec glpi php bin/console database:install --reconfigure --force --db-host=mariadb \
+            --db-name=glpidb --db-user=glpi_user --db-password=glpi_password --no-interaction
+          docker exec glpi php bin/console plugin:install configurationglpiauto --username=glpi --no-interaction
+          docker exec glpi php bin/console plugin:activate configurationglpiauto --no-interaction
+          docker exec -u root glpi chown -R www-data:www-data /var/glpi/files
+          run() { docker exec -u www-data glpi php /var/www/glpi/plugins/configurationglpiauto/tests/security/setup.php "$@" | tail -1; }
+          ids=$(run); echo "$ids"
+          bash tests/security/access-matrix.sh http://localhost:8080 none securite-sans-droit 'Secrev#2026' "$ids"
+          before=$(run snapshot)
+          bash tests/security/access-matrix.sh http://localhost:8080 delegate securite-delegue 'Secrev#2026' "$ids"
+          after=$(run snapshot)
+          if [ "$before" != "$after" ]; then
+            echo "::error::l'assistant a ecrit des objets natifs privilegies pour un profil sans droit natif"
+            echo "avant : $before"; echo "apres : $after"
+            exit 1
+          fi
+          echo "OK  aucun objet natif privilegie ecrit par le profil delegue"
+          bash tests/security/access-matrix.sh http://localhost:8080 admin glpi glpi "$ids"
+
+      - name: "Test XSS sur GLPI 12 (charge piégée dans chaque champ texte libre)"
+        run: |
+          xss=$(docker exec -u www-data glpi php /var/www/glpi/plugins/configurationglpiauto/tests/security/setup.php xss | tail -1)
+          bash tests/security/xss-check.sh http://localhost:8080 "$xss"
+
+      - name: "Test des téléversements sur GLPI 12 (import de Blueprint)"
+        run: |
+          setup="docker exec -u www-data glpi php /var/www/glpi/plugins/configurationglpiauto/tests/security/setup.php"
+          $setup > /dev/null
+          bash tests/security/upload-check.sh http://localhost:8080 "$setup uploads" "$setup blueprint"
 
       - name: "Logs GLPI (en cas d'échec)"
         if: failure()
