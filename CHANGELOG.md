@@ -41,7 +41,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (toutes les langues sauf l'anglais et le polonais).
 - **GLPI 12 : messages coupés en colonnes étroites.** Le titre est de nouveau au-dessus du texte.
 - **Tableaux plus larges que l'écran** (320 px ou 400 % de zoom) : ils se font défiler au clavier.
-- Jours de la semaine affichés en français dans l'assistant, quelle que soit la langue.
+- Jours de la semaine de l'assistant traduits : ils restaient en français dans toutes les langues.
 
 ## [1.62.0] - 2026-12-31
 
