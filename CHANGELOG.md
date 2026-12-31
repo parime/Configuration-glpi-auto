@@ -17,6 +17,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   entités et les correspondances ; les notes internes deviennent des suivis privés. Un service web en
   lecture seule est fourni pour Znuny et OTRS 6. Un réimport ne crée pas de doublon et aucune notification
   n'est envoyée. Les pièces jointes ne sont pas reprises.
+- **Onglet « Ma journée » sur l'accueil de GLPI** (#348). Trois blocs pour commencer la journée : les
+  tickets de la personne et de ses groupes rangés selon l'urgence et l'impact, chaque case menant à la
+  liste filtrée ; les prochaines échéances de résolution avec le temps restant, qui avance sans recharger
+  la page ; l'agenda du jour, d'après le planning de GLPI. Désactivé par défaut, sans entrée de menu,
+  réglé dans l'onglet « Ma journée » de la page du plugin (blocs, délai d'alerte, profils).
+
+### Changed
+
+- **Page du plugin, sauvegardes** (#348). La page « Sauvegardes » est désormais sous l'onglet « Général »,
+  pour garder sept onglets ; son adresse ne change pas.
 
 ### Fixed
 
