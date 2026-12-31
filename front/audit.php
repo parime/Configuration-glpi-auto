@@ -132,7 +132,7 @@ if (ConfigSettings::isSettingsPost($_POST)) {
     $tab = ConfigSettings::handle($_POST, $_FILES);
     Session::addMessageAfterRedirect(__('Ces réglages sont maintenant dans Configuration > Plugins > Configuration GLPI Auto.', 'configurationglpiauto'), false, INFO);
 
-    Html::redirect(ConfigSettings::url($tab));
+    Html::redirect(ConfigSettings::url($tab) . ConfigSettings::anchor($_POST));
 }
 
 // Issue #467 : fin de support (endoflife.date). Téléchargement des dates à la demande (action

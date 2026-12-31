@@ -165,14 +165,14 @@ expect "front/deploy.php"                       $OPEN "$(code "$P/deploy.php")"
 expect "front/fueltype.php"                     $OPEN "$(code "$P/fueltype.php")"
 expect "front/fueltype.form.php"                $OPEN "$(code "$P/fueltype.form.php?id=$(id fueltype)")"
 expect "front/audit.php (consultation)"         $AUDIT "$(code "$P/audit.php")"
-expect "front/audit.php (correction)"           "$(to $AUDIT_FIX 'audit.php')" "$(dest -d "fix=notifications_disabled&_glpi_csrf_token=$(csrf)" "$P/audit.php")"
+expect "front/audit.php (correction)"           "$(to $AUDIT_FIX 'audit.php#cga-findings')" "$(dest -d "fix=notifications_disabled&_glpi_csrf_token=$(csrf)" "$P/audit.php")"
 # Issues #614 et #615 : exports de la correspondance et controles personnalises, memes droits.
 expect "front/audit.php (export CSV)"           $AUDIT "$(code "$P/audit.php?export=csv&framework=cis")"
 expect "front/audit.php (export JSON)"          $AUDIT "$(code "$P/audit.php?export=json")"
 # Issue #616 : liste de la configuration inutilisee et masquage confirme, memes droits que l audit.
 expect "front/audit.php (export inutilises)"    $AUDIT "$(code "$P/audit.php?export=unused")"
 expect "front/audit.php (masquage)"             "$(to $AUDIT_FIX 'audit.php?unused_type=unused_categories#cga-unused')" "$(dest -d "hide_unused=unused_categories&_glpi_csrf_token=$(csrf)" "$P/audit.php")"
-expect "front/config.php (controle perso)"     "$(to $AUDIT_FIX 'config.php?tab=controls')" "$(dest -d "delete_custom_check=absent&_glpi_csrf_token=$(csrf)" "$P/config.php")"
+expect "front/config.php (controle perso)"     "$(to $AUDIT_FIX 'config.php?tab=controls#cga-custom-checks')" "$(dest -d "delete_custom_check=absent&_glpi_csrf_token=$(csrf)" "$P/config.php")"
 # Issue #580 : journal de l analyse antivirus, memes droits que l audit.
 expect "front/antivirus.php"                    $AUDIT "$(code "$P/antivirus.php")"
 # Issue #495 : page de configuration du plugin (reglages de l audit deplaces), memes droits que
@@ -192,8 +192,8 @@ expect "front/config.php (page Defis et badges)" $AUDIT "$(code "$P/config.php?t
 expect "front/config.php (save_team)"          $AUDIT_FIX "$(code -d "save_team=1&_glpi_csrf_token=$(csrf)" "$P/config.php")"
 expect "front/config.php (save_challenge)"     $AUDIT_FIX "$(code -d "save_challenge=1&challenge_id=$(id challenge)&_glpi_csrf_token=$(csrf)" "$P/config.php")"
 expect "front/badge.form.php (badges desactives)" 403 "$(code -d "share_badges=1&_glpi_csrf_token=$(csrf)" "$P/badge.form.php")"
-expect "front/config.php (enregistrement)"     "$(to $AUDIT_FIX 'config.php?tab=controls')" "$(dest -d "save_park=1&audit_ghost_days=30&audit_warranty_days=30&_glpi_csrf_token=$(csrf)" "$P/config.php")"
-expect "front/audit.php (ancien formulaire)"   "$(to $AUDIT_FIX 'config.php?tab=controls')" "$(dest -d "save_park=1&audit_ghost_days=30&audit_warranty_days=30&_glpi_csrf_token=$(csrf)" "$P/audit.php")"
+expect "front/config.php (enregistrement)"     "$(to $AUDIT_FIX 'config.php?tab=controls#cga-park-settings')" "$(dest -d "save_park=1&audit_ghost_days=30&audit_warranty_days=30&_glpi_csrf_token=$(csrf)" "$P/config.php")"
+expect "front/audit.php (ancien formulaire)"   "$(to $AUDIT_FIX 'config.php?tab=controls#cga-park-settings')" "$(dest -d "save_park=1&audit_ghost_days=30&audit_warranty_days=30&_glpi_csrf_token=$(csrf)" "$P/audit.php")"
 # Issue #429 : test de connexion d'un collecteur, exige aussi le droit natif config (collecteurs) ;
 # le super-admin obtient 404 pour un collecteur inexistant.
 expect "ajax/mailcollector_test.php"            $MAILTEST "$(code -X POST -H "X-Glpi-Csrf-Token: $(csrf)" -H 'X-Requested-With: XMLHttpRequest' -d 'id=0' "$A/mailcollector_test.php")"
