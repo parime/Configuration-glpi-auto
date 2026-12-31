@@ -174,6 +174,7 @@ TemplateRenderer::getInstance()->display('@configurationglpiauto/referentials.ht
     'recursive'       => $recursive,
     'content'         => $content,
     'file_error'      => $fileError,
+    'empty_table'     => $actions !== [] && !$fileError && trim($content) === '',
     'entity_error'    => $entityError,
     'parsed'          => $parsed,
     'rows'            => $rows === null ? null : ReferentialImporter::withMessages($rows),

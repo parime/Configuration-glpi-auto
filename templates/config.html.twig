@@ -87,7 +87,9 @@
       </div>
    </div>
 {% elseif tab == 'controls' %}
-   <p class="text-muted mb-0">{{ __('Ouvrez le bloc à régler. Chaque bloc a son propre bouton « Enregistrer » : enregistrez-en un avant de passer au suivant.', 'configurationglpiauto') }}</p>
+   {% if can_edit %}
+      <p class="text-muted mb-0">{{ __('Ouvrez le bloc à régler. Chaque bloc a son propre bouton « Enregistrer » : enregistrez-en un avant de passer au suivant.', 'configurationglpiauto') }}</p>
+   {% endif %}
    {# Issue #306 : délais des contrôles du parc #}
    <details class="card mt-3 cga-fold" id="cga-park-settings">
       {% include '@configurationglpiauto/_fold_summary.html.twig' with {icon: 'ti-devices-search', title: __('Contrôles du parc', 'configurationglpiauto')} only %}

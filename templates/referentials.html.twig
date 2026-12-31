@@ -34,6 +34,9 @@
    {% for notice in notices %}
       <div class="alert alert-{{ notice[0] }}" role="{{ notice[0] == 'danger' ? 'alert' : 'status' }}"><i class="ti {{ notice[0] == 'danger' ? 'ti-alert-circle' : 'ti-circle-check' }} me-1" aria-hidden="true"></i>{{ notice[1] }}</div>
    {% endfor %}
+   {% if empty_table|default(false) %}
+      <div class="alert alert-warning" id="cga-referential-empty" role="alert"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('Rien à afficher : collez le tableau ou choisissez un fichier CSV de 2 Mo au plus, puis demandez l\'aperçu.', 'configurationglpiauto') }}</div>
+   {% endif %}
    {% if file_error %}
       <div class="alert alert-danger" id="cga-referential-file-error" role="alert"><i class="ti ti-alert-circle me-1"></i>{{ __('Fichier refusé : il faut un fichier CSV de 2 Mo au plus. Un classeur Excel ou LibreOffice doit d\'abord être enregistré au format CSV.', 'configurationglpiauto') }}</div>
    {% endif %}
@@ -74,7 +77,7 @@
                   <label class="form-label" for="cga-referential-file">{{ __('Fichier CSV', 'configurationglpiauto') }}</label>
                   <input type="file" class="form-control mb-2" id="cga-referential-file" name="referential_file"{% if file_error %} aria-invalid="true" aria-describedby="cga-referential-file-error"{% endif %} accept=".csv,.txt,text/csv,text/plain">
                   <p class="text-muted small mb-2">{{ __('Ou collez le contenu du tableau ci-dessous (la première ligne porte les titres des colonnes). 2 Mo et %d lignes au plus.', 'configurationglpiauto')|format(max_rows) }}</p>
-                  <textarea class="form-control font-monospace" name="content" rows="8" aria-label="{{ __('Contenu du tableau', 'configurationglpiauto') }}" placeholder="nom;parent;code&#10;Siège;;SIE&#10;Bâtiment A;Siège;SIE-A">{{ content }}</textarea>
+                  <textarea class="form-control font-monospace" name="content"{% if empty_table|default(false) %} aria-invalid="true" aria-describedby="cga-referential-empty"{% endif %} rows="8" aria-label="{{ __('Contenu du tableau', 'configurationglpiauto') }}" placeholder="nom;parent;code&#10;Siège;;SIE&#10;Bâtiment A;Siège;SIE-A">{{ content }}</textarea>
                   {% if mappings is not empty %}
                      <label class="form-label mt-2" for="cga-referential-mapping">{{ __('Correspondance enregistrée (facultatif)', 'configurationglpiauto') }}</label>
                      <select class="form-select" id="cga-referential-mapping" name="mapping_id">

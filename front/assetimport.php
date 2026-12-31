@@ -135,6 +135,7 @@ TemplateRenderer::getInstance()->display('@configurationglpiauto/asset_import.ht
     'options'                   => $options,
     'content'                   => $content,
     'file_error'                => $fileError,
+    'empty_table'               => $actions !== [] && !$fileError && trim($content) === '',
     'model_error'               => $modelError,
     'scope_error'               => $scopeError,
     'outdated'                  => $outdated,

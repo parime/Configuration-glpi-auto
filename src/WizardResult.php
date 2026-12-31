@@ -25,9 +25,15 @@ final class WizardResult
 {
     private const SESSION_KEY = 'plugin_configurationglpiauto_wizard_result';
 
-    /** @param list<string> $lines */
+    /**
+     * Garde le bilan. Les « Élément modifié » que GLPI a empilés pendant l'application, un par objet
+     * touché, sont retirés : ils couvraient la page. Ses avertissements et ses erreurs restent.
+     *
+     * @param list<string> $lines
+     */
     public static function store(array $lines): void
     {
+        unset($_SESSION['MESSAGE_AFTER_REDIRECT'][INFO]);
         $_SESSION[self::SESSION_KEY] = $lines;
     }
 

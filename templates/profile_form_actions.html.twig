@@ -15,7 +15,7 @@
 
 {# Actions d'un profil de configuration : Blueprint enregistré, appliqué ou exporté (issue #355 : passé de PHP à Twig) #}
 <div class="mb-3 d-flex flex-wrap gap-2">
-   {% if can_update|default(true) %}
+   {% if can_update ?? true %}
       <form method="post" action="{{ action }}" class="d-inline"{% if has_snapshot %} data-confirm="{{ __('Ce profil contient déjà un Blueprint : il sera remplacé par la configuration actuelle. Continuer ?', 'configurationglpiauto') }}" onsubmit="return confirm(this.dataset.confirm)"{% endif %}>
          <input type="hidden" name="id" value="{{ profile_id }}">
          <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
@@ -27,7 +27,7 @@
          <input type="hidden" name="id" value="{{ profile_id }}">
          <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
          <button type="submit" name="apply_snapshot" value="1" class="btn btn-outline-dark">
-            {%- if can_update|default(true) -%}
+            {%- if can_update ?? true -%}
                <i class="ti ti-wand me-1" aria-hidden="true"></i>{{ __('Appliquer ce Blueprint (via l\'assistant)', 'configurationglpiauto') }}
             {%- else -%}
                <i class="ti ti-arrows-diff me-1" aria-hidden="true"></i>{{ __('Comparer avec la configuration actuelle', 'configurationglpiauto') }}

@@ -41,7 +41,7 @@
       <h3 class="card-title"><i class="ti ti-circle-check text-success me-2" aria-hidden="true"></i>{{ __('Configuration appliquée', 'configurationglpiauto') }}</h3>
     </div>
     <div class="card-body">
-      <ul class="mb-3">
+      <ul class="mb-3 cga-columns">
         {% for line in wizard_result %}<li>{{ line }}</li>{% endfor %}
       </ul>
       {% if audit_url|default(null) %}
@@ -51,7 +51,7 @@
     </div>
   </div>
 {% endif %}
-{% set can_update = can_update|default(true) %}
+{% set can_update = can_update ?? true %}
 {% if not can_update %}
   <div class="alert alert-info">
     <i class="ti ti-eye me-1" aria-hidden="true"></i>

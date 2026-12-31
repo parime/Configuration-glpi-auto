@@ -109,6 +109,7 @@ TemplateRenderer::getInstance()->display('@configurationglpiauto/rule_import.htm
     'can_create_groups'         => RuleImporter::canCreateGroups(),
     'content'                   => $content,
     'file_error'                => $fileError,
+    'empty_table'               => $wanted && !$fileError && trim($content) === '',
     'scope_error'               => $scopeError,
     'outdated'                  => $outdated,
     'parsed'                    => $parsed,

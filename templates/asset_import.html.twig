@@ -49,6 +49,9 @@
          </div>
       </div>
    {% endif %}
+   {% if empty_table|default(false) %}
+      <div class="alert alert-warning" id="cga-asset-empty" role="alert"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('Rien à afficher : collez le tableau ou choisissez un fichier CSV de 2 Mo au plus, puis demandez l\'aperçu.', 'configurationglpiauto') }}</div>
+   {% endif %}
    {% if file_error %}
       <div class="alert alert-danger" id="cga-asset-file-error" role="alert"><i class="ti ti-alert-circle me-1" aria-hidden="true"></i>{{ __('Fichier refusé : choisissez un fichier CSV de 2 Mo au plus.', 'configurationglpiauto') }}</div>
    {% endif %}
@@ -85,7 +88,7 @@
                   <label class="form-label" for="cga-asset-file">{{ __('Fichier CSV', 'configurationglpiauto') }}</label>
                   <input type="file" class="form-control mb-2" id="cga-asset-file" name="assets_file"{% if file_error %} aria-invalid="true" aria-describedby="cga-asset-file-error"{% endif %} accept=".csv,.txt,text/csv,text/plain">
                   <p class="text-muted small mb-2">{{ __('Ou collez le contenu du tableau ci-dessous (la première ligne porte les titres des colonnes). 2 Mo et %d lignes au plus.', 'configurationglpiauto')|format(max_rows) }}</p>
-                  <textarea class="form-control font-monospace mb-3" name="content" rows="6" aria-label="{{ __('Contenu du tableau', 'configurationglpiauto') }}" placeholder="Asset Tag,Serial,Model,Category,Status&#10;INV-0001,SN-0001,Latitude,Laptops,In stock">{{ content }}</textarea>
+                  <textarea class="form-control font-monospace mb-3" name="content"{% if empty_table|default(false) %} aria-invalid="true" aria-describedby="cga-asset-empty"{% endif %} rows="6" aria-label="{{ __('Contenu du tableau', 'configurationglpiauto') }}" placeholder="Asset Tag,Serial,Model,Category,Status&#10;INV-0001,SN-0001,Latitude,Laptops,In stock">{{ content }}</textarea>
                   <div class="row g-2 mb-2">
                      <div class="col-md-6" role="group" aria-labelledby="cga-asset-entity-label" aria-describedby="{{ scope_error ? 'cga-asset-entity-error ' : '' }}cga-asset-entity-help">
                         <div class="form-label" id="cga-asset-entity-label">{{ __('Entité', 'configurationglpiauto') }}</div>
