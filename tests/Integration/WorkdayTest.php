@@ -311,7 +311,7 @@ final class WorkdayTest extends TestCase
         $this->assertSame(count(WorkdaySettings::BLOCKS), substr_count($html, 'name="workday_blocks[]"'));
 
         $view = ConfigSettings::view(ConfigSettings::TAB_BACKUP);
-        $this->assertSame([false, true], array_column($view['sub_tabs'], 'active'));
+        $this->assertSame([false, false, true], array_column($view['sub_tabs'], 'active'));
         $this->assertSame([ConfigSettings::TAB_GENERAL], array_column(array_filter($view['tabs'], static fn (array $tab): bool => $tab['active']), 'key'));
         $this->assertSame(ConfigSettings::TAB_BACKUP, ConfigSettings::tab(ConfigSettings::TAB_BACKUP));
         $this->assertStringContainsString('aria-current="page"', TemplateRenderer::getInstance()->render('@configurationglpiauto/config.html.twig', $view));

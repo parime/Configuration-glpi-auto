@@ -44,7 +44,9 @@ final class TreeBuilder
     /**
      * @param array<int, string> $articles articles lisibles : identifiant => titre
      */
-    public function __construct(private readonly array $articles, private readonly int $maxNodes = self::MAX_NODES) {}
+    public function __construct(private readonly array $articles, private readonly int $maxNodes = self::MAX_NODES)
+    {
+    }
 
     public function isTruncated(): bool
     {

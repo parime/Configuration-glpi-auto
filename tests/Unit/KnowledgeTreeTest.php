@@ -227,8 +227,8 @@ final class KnowledgeTreeTest extends TestCase
         ]));
 
         $this->assertSame(2, $tree->count());
-        $this->assertSame(GuideTree::QUESTION, $tree->get(4)['kind'] ?? null);
-        $this->assertSame('', $tree->get(4)['text'] ?? null);
+        $step = $tree->get(4);
+        $this->assertSame([GuideTree::QUESTION, ''], [$step['kind'] ?? null, $step['text'] ?? null]);
     }
 
     public function testGuideHasAMaximumSize(): void

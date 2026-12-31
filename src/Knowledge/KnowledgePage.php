@@ -134,7 +134,7 @@ final class KnowledgePage
      */
     public static function redefineMenus($menu)
     {
-        if (!is_array($menu) || Session::getCurrentInterface() !== 'helpdesk' || Session::getLoginUserID() === false) {
+        if (Session::getCurrentInterface() !== 'helpdesk' || Session::getLoginUserID() === false) {
             return $menu;
         }
         $view = array_key_first(self::views());
