@@ -42,6 +42,10 @@ if (!(new Auth())->login('glpi', 'glpi', false)) {
 
 global $DB;
 
+// Version majeure de GLPI, lue par les scripts : GLPI 12 protège les formulaires autrement (origine de
+// la requête) et redemande le mot de passe avant de toucher aux groupes.
+$glpiMajor = (int) GLPI_VERSION;
+
 if (($argv[1] ?? '') === 'fleet') {
     // Type d'actif Vehicule : son champ « type_carburant » pointe vers une classe de ce plugin, et le
     // controle commun des restes doit le voir retire a la desinstallation.
@@ -91,6 +95,23 @@ if (($argv[1] ?? '') === 'xss') {
         'history'  => \GlpiPlugin\Configurationglpiauto\ConfigHistory::captureManual($config, $canary),
         'fueltype' => (int) (new \GlpiPlugin\Configurationglpiauto\FuelType())->add(['name' => $canary, 'comment' => $canary]),
     ];
+    // #349 : carte et parcours guidé, charge dans le nom d'une branche, d'un article et de chaque texte.
+    \Config::setConfigurationValues('plugin:configurationglpiauto', ['knowledge_map' => 1, 'knowledge_guides' => 1]);
+    if (\GlpiPlugin\Configurationglpiauto\Compat\GlpiVersion::isAtLeast12()) {
+        $branch = (int) (new KnowbaseItem())->add(['name' => $canary, 'answer' => 'essai']);
+        $article = (int) (new KnowbaseItem())->add(['name' => $canary, 'answer' => 'essai', '_parents' => [$branch]]);
+    } else {
+        $branch = (int) getItemForItemtype('KnowbaseItemCategory')->add(['name' => $canary, 'entities_id' => 0, 'is_recursive' => 1]);
+        $article = (int) (new KnowbaseItem())->add(['name' => $canary, 'answer' => 'essai', '_categories' => [$branch]]);
+    }
+    $steps = new \GlpiPlugin\Configurationglpiauto\Knowledge\GuideTree();
+    $steps->add(0, ['text' => $canary]);
+    $steps->add(1, ['answer' => $canary, 'kind' => 'article', 'items_id' => $article]);
+    $steps->add(1, ['answer' => $canary, 'kind' => 'message', 'text' => $canary]);
+    $ids['guide'] = (int) (new \GlpiPlugin\Configurationglpiauto\Knowledge\Guide())->add([
+        'name' => $canary, 'description' => $canary, 'entities_id' => 0, 'is_recursive' => 1,
+        'audience' => 'all', 'is_published' => 1, 'steps' => $steps->encode(),
+    ]);
     // #473 : brouillon d'espace de service, charge dans chaque texte modifiable.
     $content = \GlpiPlugin\Configurationglpiauto\Space\SpaceContent::defaults('hr', 'fr_FR');
     $content['group']['name'] = $canary;
@@ -101,6 +122,11 @@ if (($argv[1] ?? '') === 'xss') {
     $ids['space'] = (int) (new \GlpiPlugin\Configurationglpiauto\Space\ServiceSpace())->add(
         \GlpiPlugin\Configurationglpiauto\Space\ServiceSpace::draftInput('hr', 'fr_FR', 0, true, $content)
     );
+    // #337 : défi d'équipe au nom piégé, relu dans les réglages.
+    $ids['challenge'] = (int) (new \GlpiPlugin\Configurationglpiauto\Team\Challenge())->add([
+        'name' => $canary, 'entities_id' => 0, 'indicator' => 'lasting', 'target' => 90,
+        'begin_date' => date('Y-m-d'), 'end_date' => date('Y-m-d', time() + 30 * DAY_TIMESTAMP),
+    ]);
     // #609 : règle créée par un import (préfixe et valeur piégés), relue depuis l'historique.
     $rows = \GlpiPlugin\Configurationglpiauto\RuleImport\RuleTableParser::parse(
         "critere;valeur;profil\nmemberof;" . $canary . ";Self-Service\n",
@@ -131,7 +157,7 @@ if (($argv[1] ?? '') === 'xss') {
     $DB->update('glpi_entities', ['autopurge_delay' => Entity::CONFIG_NEVER], ['id' => 0]);
     Session::changeActiveEntities('all');
     $ids['hidden_items'] = \GlpiPlugin\Configurationglpiauto\Audit\Unused\HiddenConfiguration::hide('unused_categories', [$category])['journal'];
-    echo json_encode($ids), "\n";
+    echo json_encode($ids + ['glpi_major' => $glpiMajor]), "\n";
     exit(0);
 }
 
@@ -141,6 +167,7 @@ if (($argv[1] ?? '') === 'uploads') {
     $table = \GlpiPlugin\Configurationglpiauto\ConfigurationProfile::getTable();
     $latest = $DB->request(['SELECT' => ['snapshot'], 'FROM' => $table, 'ORDER' => 'id DESC', 'LIMIT' => 1])->current();
     echo json_encode([
+        'glpi_major' => $glpiMajor,
         'profiles' => countElementsInTable($table),
         'latest'   => strlen((string) ($latest['snapshot'] ?? '')),
         'endpoint' => (string) \GlpiPlugin\Configurationglpiauto\Config::getConfig()->fields['location_geocoding_endpoint'],
@@ -261,11 +288,25 @@ $ids = [
     'history' => \GlpiPlugin\Configurationglpiauto\ConfigHistory::captureManual($config, 'Point securite'),
     'fueltype' => (int) (new \GlpiPlugin\Configurationglpiauto\FuelType())->add(['name' => 'Carburant securite']),
 ];
+// #349 : carte et parcours guidés activés, un parcours publié pour tous.
+\Config::setConfigurationValues('plugin:configurationglpiauto', ['knowledge_map' => 1, 'knowledge_guides' => 1]);
+$steps = new \GlpiPlugin\Configurationglpiauto\Knowledge\GuideTree();
+$steps->add(0, ['text' => 'Question']);
+$steps->add(1, ['answer' => 'Oui', 'kind' => 'message', 'text' => 'Fin']);
+$ids['guide'] = (int) (new \GlpiPlugin\Configurationglpiauto\Knowledge\Guide())->add([
+    'name' => 'Parcours securite', 'entities_id' => 0, 'is_recursive' => 1,
+    'audience' => 'all', 'is_published' => 1, 'steps' => $steps->encode(),
+]);
 // #473 : brouillon d'espace de service avec un collecteur, dans l'entité racine.
 $content = \GlpiPlugin\Configurationglpiauto\Space\SpaceContent::defaults('hr', 'fr_FR');
 $content['collector'] = ['include' => true, 'address' => 'rh@exemple.test', 'server' => 'imap.exemple.test'];
 $ids['space'] = (int) (new \GlpiPlugin\Configurationglpiauto\Space\ServiceSpace())->add(
     \GlpiPlugin\Configurationglpiauto\Space\ServiceSpace::draftInput('hr', 'fr_FR', 0, true, $content)
 );
+// #337 : défi d'équipe, sans groupe : visible des seules personnes qui règlent le plugin.
+$ids['challenge'] = (int) (new \GlpiPlugin\Configurationglpiauto\Team\Challenge())->add([
+    'name' => 'Defi securite', 'entities_id' => 0, 'indicator' => 'lasting', 'target' => 90,
+    'begin_date' => date('Y-m-d'), 'end_date' => date('Y-m-d', time() + 30 * DAY_TIMESTAMP),
+]);
 
-echo json_encode($ids), "\n";
+echo json_encode($ids + ['glpi_major' => $glpiMajor]), "\n";

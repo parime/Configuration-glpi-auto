@@ -9,6 +9,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Base de connaissances : carte des articles et parcours guidés** (#349). La carte montre les articles en
+  arbre cliquable, avec recherche dans les titres et version en liste, utilisable au clavier et sur
+  téléphone. Un parcours guidé pose des questions, une par page, et mène à un article, à un formulaire de
+  GLPI ou à une consigne ; il se prépare sur la page, reste en brouillon tant qu'une réponse ne mène nulle
+  part, puis se publie. Chacun ne voit que les articles et formulaires que GLPI lui ouvre, compteurs
+  compris. Deux onglets dans la base de connaissances et une entrée « Trouver une solution » dans
+  l'interface simplifiée ; désactivé par défaut, réglé dans l'onglet « Connaissances » de la page du plugin.
+- **Défis d'équipe et badges personnels** (#337). Dans « Ma journée », une équipe suit un objectif commun
+  sur une période : tickets résolus dans les délais, tickets sans réouverture, satisfaction moyenne ou
+  tickets anciens traités. La règle de calcul et ses limites sont écrites à côté du chiffre ; en dessous
+  d'un nombre minimal de tickets ou de trois membres, aucun chiffre n'est affiché. Le résultat est
+  enregistré trois jours après la fin. Chaque technicien voit aussi trois badges sur ses douze derniers mois ; lui
+  seul peut choisir de les montrer à son équipe, sans aucun nombre, et changer d'avis à tout moment. Pas
+  de points, pas de classement de personnes. Désactivé par défaut, réglé dans l'onglet « Ma journée » de
+  la page du plugin.
+
+### Changed
+
+- **Contrôles de sécurité de bout en bout vérifiés aussi sur GLPI 12** par l'intégration continue (accès,
+  affichage des saisies libres, import de Blueprint), avec les mêmes exigences que sur GLPI 11. Aucun
+  changement à l'écran.
+- **Page du plugin, environnement** (#349). La page « Environnement » rejoint « Sauvegardes » sous l'onglet
+  « Général », pour la même raison ; son adresse ne change pas.
+
+### Fixed
+
+- **Textes illisibles dans les palettes sombres de GLPI** (#663). Aide des formulaires, lignes en erreur,
+  listes, boutons à contour et étiquettes de couleur des écrans du plugin suivent maintenant le thème,
+  en palette sombre comme en palette claire. Les écrans de GLPI ne sont pas modifiés.
+
 ## [1.59.0] - 2026-12-31
 
 - Publiée dans le catalogue de la marketplace GLPI (`configurationglpiauto.xml`).

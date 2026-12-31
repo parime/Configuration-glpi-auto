@@ -1,0 +1,49 @@
+{#
+ # -------------------------------------------------------------------------
+ # Configuration GLPI Auto plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/Configuration-glpi-auto
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+
+{# Issue #349 : une étape dans l'écran de préparation, puis ses réponses (GuideView::branch()). #}
+{% macro step(item, guide_id, url, action, kinds, edited_id, token) %}
+   {% import _self as editor %}
+   <li class="cga-steps-item">
+      <div class="cga-step{{ edited_id == item.id ? ' cga-step-active' : '' }}">
+         {% if item.parent %}
+            <div class="mb-1"><span class="badge bg-blue-subtle text-blue-emphasis text-wrap text-start">{{ __('Réponse', 'configurationglpiauto') }}</span> <strong>{{ item.answer }}</strong></div>
+         {% endif %}
+         <div><i class="{{ kinds[item.kind][1] }} me-1" aria-hidden="true"></i><span class="visually-hidden">{{ kinds[item.kind][0] }} : </span>{% if item.target %}{{ item.target }}{% if item.text %}<span class="d-block text-body-secondary">{{ item.text|length > 120 ? item.text|slice(0, 120) ~ '…' : item.text }}</span>{% endif %}{% else %}{{ item.text|length > 160 ? item.text|slice(0, 160) ~ '…' : item.text }}{% endif %}</div>
+         {% if item.closed %}<div><span class="badge bg-orange-subtle text-orange-emphasis text-wrap text-start"><i class="ti ti-lock me-1" aria-hidden="true"></i>{{ __('Supprimé, inactif ou fermé à votre compte', 'configurationglpiauto') }}</span></div>{% endif %}
+         {% if item.problem %}<div><span class="badge bg-orange-subtle text-orange-emphasis text-wrap text-start"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ item.problem }}</span></div>{% endif %}
+         <div class="d-flex flex-wrap gap-1 mt-2">
+            {% if item.kind == 'question' %}
+               <a class="btn btn-sm btn-outline-secondary" href="{{ url }}&amp;parent={{ item.id }}#cga-step-form" aria-label="{{ __('Ajouter une réponse à « %s »', 'configurationglpiauto')|format(item.text) }}"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Ajouter une réponse', 'configurationglpiauto') }}</a>
+            {% endif %}
+            <a class="btn btn-sm btn-outline-secondary" href="{{ url }}&amp;step={{ item.id }}#cga-step-form" aria-label="{{ __('Modifier « %s »', 'configurationglpiauto')|format(item.answer ?: item.text) }}"><i class="ti ti-edit me-1" aria-hidden="true"></i>{{ __('Modifier', 'configurationglpiauto') }}</a>
+            {% if not item.first %}
+               <form method="post" action="{{ action }}" class="d-inline">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ token }}">
+                  <input type="hidden" name="id" value="{{ guide_id }}">
+                  <input type="hidden" name="step" value="{{ item.id }}">
+                  <button type="submit" name="up_step" value="1" class="btn btn-sm btn-outline-secondary" aria-label="{{ __('Monter la réponse « %s »', 'configurationglpiauto')|format(item.answer) }}" title="{{ __('Monter', 'configurationglpiauto') }}"><i class="ti ti-arrow-up" aria-hidden="true"></i></button>
+               </form>
+            {% endif %}
+         </div>
+      </div>
+      {% if item.children %}
+         <ul class="cga-steps">
+            {% for child in item.children %}{{ editor.step(child, guide_id, url, action, kinds, edited_id, token) }}{% endfor %}
+         </ul>
+      {% endif %}
+   </li>
+{% endmacro %}

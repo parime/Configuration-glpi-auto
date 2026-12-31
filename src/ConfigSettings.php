@@ -36,9 +36,11 @@ use GlpiPlugin\Configurationglpiauto\Audit\Health\QueueHealth;
 use GlpiPlugin\Configurationglpiauto\Audit\SoftwareVersions;
 use GlpiPlugin\Configurationglpiauto\Audit\Unused\UnusedConfiguration;
 use GlpiPlugin\Configurationglpiauto\Install\BackupPage;
+use GlpiPlugin\Configurationglpiauto\Knowledge\KnowledgeSettings;
 use GlpiPlugin\Configurationglpiauto\LoginGuard\LoginGuard;
 use GlpiPlugin\Configurationglpiauto\LoginGuard\LoginGuardPolicy;
 use GlpiPlugin\Configurationglpiauto\LoginGuard\Networks;
+use GlpiPlugin\Configurationglpiauto\Team\ChallengeForm;
 use GlpiPlugin\Configurationglpiauto\Workday\WorkdaySettings;
 use Notification;
 use Session;
@@ -62,10 +64,12 @@ final class ConfigSettings
     public const TAB_ANTIVIRUS = 'antivirus';
     public const TAB_BACKUP = 'backup';
     public const TAB_WORKDAY = 'workday';
+    public const TAB_KNOWLEDGE = 'knowledge';
+    public const TAB_TEAM = 'team';
 
     /**
-     * Barre d'onglets : sept au plus (charte, section 9). Les sauvegardes sont sous l'onglet « Général »
-     * (subTabs()).
+     * Barre d'onglets : sept au plus (charte, section 9). Les sauvegardes et l'environnement sont sous
+     * l'onglet « Général » (subTabs()).
      *
      * @return array<string, array{0: string, 1: string}>
      */
@@ -76,25 +80,46 @@ final class ConfigSettings
             self::TAB_AUDIT   => [__('Audit', 'configurationglpiauto'), 'ti ti-shield-check'],
             self::TAB_EOL     => [__('Fin de support', 'configurationglpiauto'), 'ti ti-calendar-off'],
             self::TAB_LOGIN   => [__('Connexions', 'configurationglpiauto'), 'ti ti-lock-access'],
-            self::TAB_ENVIRONMENT => [__('Environnement', 'configurationglpiauto'), 'ti ti-flag'],
             self::TAB_ANTIVIRUS => [__('Antivirus', 'configurationglpiauto'), 'ti ti-virus-search'],
             // Issue #348 : onglet « Ma journée » de l'accueil de GLPI.
             self::TAB_WORKDAY => [__('Ma journée', 'configurationglpiauto'), 'ti ti-sun-high'],
+            // Issue #349 : carte de la base de connaissances et parcours guidés.
+            self::TAB_KNOWLEDGE => [__('Connaissances', 'configurationglpiauto'), 'ti ti-sitemap'],
         ];
     }
 
     /**
-     * Pages réunies sous l'onglet « Général », chacune gardant son adresse (?tab=...).
+     * Onglets qui réunissent plusieurs pages, chacune gardant son adresse (?tab=...).
      *
-     * @return array<string, array{0: string, 1: string}>
+     * @return array<string, array<string, array{0: string, 1: string}>>
      */
     public static function subTabs(): array
     {
         return [
-            self::TAB_GENERAL => [__('Version et liens', 'configurationglpiauto'), 'ti ti-settings'],
-            // Issue #572 : sauvegarde des données du plugin (lecture seule, restauration en console).
-            self::TAB_BACKUP  => [__('Sauvegardes', 'configurationglpiauto'), 'ti ti-database-export'],
+            self::TAB_GENERAL => [
+                self::TAB_GENERAL => [__('Version et liens', 'configurationglpiauto'), 'ti ti-settings'],
+                self::TAB_ENVIRONMENT => [__('Environnement', 'configurationglpiauto'), 'ti ti-flag'],
+                // Issue #572 : sauvegarde des données du plugin (lecture seule, restauration en console).
+                self::TAB_BACKUP  => [__('Sauvegardes', 'configurationglpiauto'), 'ti ti-database-export'],
+            ],
+            self::TAB_WORKDAY => [
+                self::TAB_WORKDAY => [__('Onglet de l\'accueil', 'configurationglpiauto'), 'ti ti-sun-high'],
+                // Issue #337 : défis d'équipe et badges personnels, affichés dans « Ma journée ».
+                self::TAB_TEAM    => [__('Défis et badges', 'configurationglpiauto'), 'ti ti-target-arrow'],
+            ],
         ];
+    }
+
+    /** Onglet de la barre sous lequel se trouve cette page. */
+    private static function barTab(string $tab): string
+    {
+        foreach (self::subTabs() as $parent => $pages) {
+            if (array_key_exists($tab, $pages)) {
+                return $parent;
+            }
+        }
+
+        return $tab;
     }
 
     public static function url(string $tab = self::TAB_GENERAL): string
@@ -105,7 +130,7 @@ final class ConfigSettings
     /** Onglet demandé, ou l'onglet Général s'il n'existe pas. */
     public static function tab(string $tab): string
     {
-        return array_key_exists($tab, self::tabs() + self::subTabs()) ? $tab : self::TAB_GENERAL;
+        return array_key_exists(self::barTab($tab), self::tabs()) ? $tab : self::TAB_GENERAL;
     }
 
     public static function canView(): bool
@@ -132,7 +157,9 @@ final class ConfigSettings
             || isset($post['loginguard_unblock_all']) || isset($post['loginguard_purge'])
             || isset($post['save_environment'])
             || AntivirusPage::isPost($post)
-            || WorkdaySettings::isPost($post);
+            || WorkdaySettings::isPost($post)
+            || KnowledgeSettings::isPost($post)
+            || ChallengeForm::isPost($post);
     }
 
     /**
@@ -200,6 +227,20 @@ final class ConfigSettings
             WorkdaySettings::save($post);
 
             return self::TAB_WORKDAY;
+        }
+
+        // Issue #349 : carte de la base de connaissances et parcours guidés.
+        if (KnowledgeSettings::isPost($post)) {
+            KnowledgeSettings::save($post);
+
+            return self::TAB_KNOWLEDGE;
+        }
+
+        // Issue #337 : défis d'équipe et badges personnels.
+        if (ChallengeForm::isPost($post)) {
+            ChallengeForm::handle($post);
+
+            return self::TAB_TEAM;
         }
 
         // Issue #306 : délais des contrôles du parc (jours, 0 = contrôle désactivé).
@@ -573,13 +614,13 @@ final class ConfigSettings
         $notifications = (new Notification())->find(['itemtype' => Config::class, 'event' => AuditReportCron::EVENT], [], 1);
         $notificationId = (int) (array_key_first($notifications) ?? 0);
 
-        $barTab = array_key_exists($tab, self::subTabs()) ? self::TAB_GENERAL : $tab;
+        $barTab = self::barTab($tab);
         $tabs = [];
         foreach (self::tabs() as $key => [$label, $icon]) {
             $tabs[] = ['key' => $key, 'label' => $label, 'icon' => $icon, 'url' => self::url($key), 'active' => $key === $barTab];
         }
         $subTabs = [];
-        foreach ($barTab === self::TAB_GENERAL ? self::subTabs() : [] as $key => [$label, $icon]) {
+        foreach (self::subTabs()[$barTab] ?? [] as $key => [$label, $icon]) {
             $subTabs[] = ['label' => $label, 'icon' => $icon, 'url' => self::url($key), 'active' => $key === $tab];
         }
         // Issue #498 : composant commun « Version du plugin » (parime/glpi-plugin-template#12), lu
@@ -597,6 +638,7 @@ final class ConfigSettings
             'tab'      => $tab,
             'tabs'     => $tabs,
             'sub_tabs' => $subTabs,
+            'sub_tabs_label' => self::tabs()[$barTab][0],
             'action'   => FrontUrl::get('config.php'),
             'can_edit' => self::canEdit(),
             'version'  => $version,
@@ -662,6 +704,8 @@ final class ConfigSettings
             'antivirus' => $tab === self::TAB_ANTIVIRUS ? AntivirusPage::view() : null,
             'backup'   => $tab === self::TAB_BACKUP ? BackupPage::view() : null,
             'workday'  => $tab === self::TAB_WORKDAY ? WorkdaySettings::view() : null,
+            'knowledge' => $tab === self::TAB_KNOWLEDGE ? KnowledgeSettings::view() : null,
+            'team'     => $tab === self::TAB_TEAM ? ChallengeForm::view($_GET['challenge'] ?? null) : null,
             'eol'      => [
                 'enabled' => !empty($config->fields['audit_eol_enabled']),
                 'offline' => !empty($config->fields['audit_eol_offline']),

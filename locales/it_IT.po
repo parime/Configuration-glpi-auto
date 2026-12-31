@@ -15734,3 +15734,1132 @@ msgid "Espace de service"
 msgid_plural "Espaces de service"
 msgstr[0] "Spazio del servizio"
 msgstr[1] "Spazi dei servizi"
+
+#: front/guide.form.php templates/knowledge/create.html.twig
+msgid "Nouveau parcours guidé"
+msgstr "Nuovo percorso guidato"
+
+#: front/knowledge.php src/Knowledge/KnowledgePage.php
+#: src/Knowledge/KnowledgeTab.php templates/knowledge/_navigation.html.twig
+msgid "Trouver une solution"
+msgstr "Trovare una soluzione"
+
+#: src/ConfigSettings.php
+msgid "Connaissances"
+msgstr "Conoscenze"
+
+#: src/Install/BackupPage.php
+msgid "Parcours guidés"
+msgstr "Percorsi guidati"
+
+#: src/Knowledge/Guide.php
+msgid "Parcours guidé"
+msgid_plural "Parcours guidés"
+msgstr[0] "Percorso guidato"
+msgstr[1] "Percorsi guidati"
+
+#: src/Knowledge/GuideEditor.php
+msgid "Indiquez un titre et une première question."
+msgstr "Indicare un titolo e una prima domanda."
+
+#: src/Knowledge/GuideEditor.php
+msgid ""
+"Parcours créé en brouillon. Ajoutez maintenant les réponses possibles à la "
+"première question."
+msgstr ""
+"Percorso creato come bozza. Aggiungere ora le risposte possibili alla prima "
+"domanda."
+
+#: src/Knowledge/GuideEditor.php
+msgid "Indiquez un titre."
+msgstr "Indicare un titolo."
+
+#: src/Knowledge/GuideEditor.php
+msgid "Présentation du parcours enregistrée."
+msgstr "Presentazione del percorso salvata."
+
+#: src/Knowledge/GuideEditor.php
+msgid ""
+"Ce parcours n'est pas encore complet : corrigez d'abord les étapes signalées."
+msgstr ""
+"Questo percorso non è ancora completo: correggere prima i passaggi segnalati."
+
+#: src/Knowledge/GuideEditor.php
+msgid "Parcours publié : visible de tous, interface simplifiée comprise."
+msgstr ""
+"Percorso pubblicato: visibile a tutti, compresa l'interfaccia semplificata."
+
+#: src/Knowledge/GuideEditor.php
+msgid "Parcours publié : visible dans l'interface standard seulement."
+msgstr "Percorso pubblicato: visibile solo nell'interfaccia standard."
+
+#: src/Knowledge/GuideEditor.php
+msgid "Parcours remis en brouillon : il n'est plus proposé."
+msgstr "Percorso riportato in bozza: non viene più proposto."
+
+#: src/Knowledge/GuideEditor.php
+msgid ""
+"Parcours supprimé. Les articles et les formulaires qu'il proposait sont "
+"conservés."
+msgstr ""
+"Percorso eliminato. Gli articoli e i moduli che proponeva sono conservati."
+
+#: src/Knowledge/GuideEditor.php
+msgid ""
+"Cet article ou ce formulaire n'existe pas, ou vous ne pouvez pas le lire."
+msgstr "Questo articolo o modulo non esiste, oppure non è possibile leggerlo."
+
+#: src/Knowledge/GuideEditor.php
+msgid ""
+"Une question qui a déjà des réponses reste une question : supprimez d'abord "
+"ses réponses."
+msgstr ""
+"Una domanda che ha già delle risposte resta una domanda: eliminare prima le "
+"sue risposte."
+
+#: src/Knowledge/GuideEditor.php
+#, php-format
+msgid ""
+"Réponse refusée : un parcours compte %d étapes au plus, et seule une "
+"question reçoit des réponses."
+msgstr ""
+"Risposta rifiutata: un percorso ha al massimo %d passaggi e solo una domanda "
+"riceve risposte."
+
+#: src/Knowledge/GuideEditor.php
+msgid "Étape enregistrée."
+msgstr "Passaggio salvato."
+
+#: src/Knowledge/GuideEditor.php
+msgid "Réponse supprimée, avec tout ce qui la suivait."
+msgstr "Risposta eliminata, con tutto ciò che la seguiva."
+
+#: src/Knowledge/GuideEditor.php
+msgid ""
+"La première question ne se supprime pas : modifiez-la, ou supprimez le "
+"parcours."
+msgstr ""
+"La prima domanda non si può eliminare: modificarla oppure eliminare il "
+"percorso."
+
+#: src/Knowledge/GuideEditor.php
+msgid "Ordre des réponses enregistré."
+msgstr "Ordine delle risposte salvato."
+
+#: src/Knowledge/GuideEditor.php
+msgid ""
+"Le parcours n'est plus complet : il est repassé en brouillon jusqu'à sa "
+"prochaine publication."
+msgstr ""
+"Il percorso non è più completo: torna in bozza fino alla prossima "
+"pubblicazione."
+
+#: src/Knowledge/GuideView.php
+msgid "Pour préciser avant de proposer une solution."
+msgstr "Per precisare prima di proporre una soluzione."
+
+#: src/Knowledge/GuideView.php
+msgid "Une autre question"
+msgstr "Un'altra domanda"
+
+#: src/Knowledge/GuideView.php
+msgid "De la base de connaissances ou de la FAQ."
+msgstr "Dalla base di conoscenza o dalle FAQ."
+
+#: src/Knowledge/GuideView.php
+msgid "Un article"
+msgstr "Un articolo"
+
+#: src/Knowledge/GuideView.php
+msgid "Du catalogue de services, pour faire une demande."
+msgstr "Dal catalogo dei servizi, per fare una richiesta."
+
+#: src/Knowledge/GuideView.php
+msgid "Un formulaire"
+msgstr "Un modulo"
+
+#: src/Knowledge/GuideView.php
+msgid "Un message"
+msgstr "Un messaggio"
+
+#: src/Knowledge/GuideView.php
+msgid "Une consigne courte, par exemple un numéro à appeler."
+msgstr "Una breve indicazione, ad esempio un numero da chiamare."
+
+#: src/Knowledge/GuideView.php
+msgid "Ajoutez au moins une réponse"
+msgstr "Aggiungere almeno una risposta"
+
+#: src/Knowledge/GuideView.php
+msgid "Choisissez l'article ou le formulaire"
+msgstr "Scegliere l'articolo o il modulo"
+
+#: src/Knowledge/GuideView.php
+msgid "Complétez le texte"
+msgstr "Completare il testo"
+
+#: src/Knowledge/KnowledgeMap.php
+msgid "Sans catégorie"
+msgstr "Senza categoria"
+
+#: src/Knowledge/KnowledgePage.php templates/knowledge/guides.html.twig
+msgid "Être guidé"
+msgstr "Essere guidati"
+
+#: src/Knowledge/KnowledgePage.php templates/knowledge/map.html.twig
+msgid "Carte"
+msgstr "Mappa"
+
+#: src/Knowledge/KnowledgeSettings.php
+msgid "Réglages de la base de connaissances enregistrés."
+msgstr "Impostazioni della base di conoscenza salvate."
+
+#: templates/knowledge/_editor_step.html.twig
+msgid "Ajouter une réponse"
+msgstr "Aggiungi una risposta"
+
+#: templates/knowledge/_editor_step.html.twig
+#, php-format
+msgid "Ajouter une réponse à « %s »"
+msgstr "Aggiungi una risposta a «%s»"
+
+#: templates/knowledge/_editor_step.html.twig
+#: templates/knowledge/guides.html.twig
+#, php-format
+msgid "Modifier « %s »"
+msgstr "Modifica «%s»"
+
+#: templates/knowledge/_editor_step.html.twig
+msgid "Monter"
+msgstr "Sposta su"
+
+#: templates/knowledge/_editor_step.html.twig
+#, php-format
+msgid "Monter la réponse « %s »"
+msgstr "Sposta su la risposta «%s»"
+
+#: templates/knowledge/_editor_step.html.twig
+msgid "Réponse"
+msgstr "Risposta"
+
+#: templates/knowledge/_editor_step.html.twig
+msgid "Supprimé, inactif ou fermé à votre compte"
+msgstr "Eliminato, inattivo o non accessibile al proprio account"
+
+#: templates/knowledge/_header_fields.html.twig
+msgid "Aussi les utilisateurs de l'interface simplifiée qui lisent la FAQ."
+msgstr "Anche gli utenti dell'interfaccia semplificata che leggono le FAQ."
+
+#: templates/knowledge/_header_fields.html.twig
+msgid "Exemple : Mon imprimante ne fonctionne pas"
+msgstr "Esempio: La mia stampante non funziona"
+
+#: templates/knowledge/_header_fields.html.twig
+msgid "Interface standard seulement"
+msgstr "Solo interfaccia standard"
+
+#: templates/knowledge/_header_fields.html.twig
+msgid "Les techniciens qui lisent la base de connaissances."
+msgstr "I tecnici che leggono la base di conoscenza."
+
+#: templates/knowledge/_header_fields.html.twig
+msgid "Présentation (facultatif)"
+msgstr "Presentazione (facoltativa)"
+
+#: templates/knowledge/_header_fields.html.twig
+msgid "Qui peut le suivre, une fois publié"
+msgstr "Chi può seguirlo, una volta pubblicato"
+
+#: templates/knowledge/_header_fields.html.twig
+msgid "Titre du parcours"
+msgstr "Titolo del percorso"
+
+#: templates/knowledge/_header_fields.html.twig
+#: templates/knowledge/guides.html.twig
+msgid "Tout le monde"
+msgstr "Tutti"
+
+#: templates/knowledge/_node.html.twig
+#, php-format
+msgid "Articles rangés sous « %s »"
+msgstr "Articoli classificati in «%s»"
+
+#: templates/knowledge/_node.html.twig templates/knowledge/map.html.twig
+msgid "article"
+msgid_plural "articles"
+msgstr[0] "articolo"
+msgstr[1] "articoli"
+
+#: templates/knowledge/_recursive_field.html.twig
+msgid "Proposer aussi dans les sous-entités"
+msgstr "Proporre anche nelle sotto-entità"
+
+#: templates/knowledge/_settings.html.twig
+msgid "Afficher la carte"
+msgstr "Mostra la mappa"
+
+#: templates/knowledge/_settings.html.twig
+msgid ""
+"Ajoute deux onglets à la base de connaissances, et l'entrée « Trouver une "
+"solution » au menu de l'interface simplifiée. Aucun article n'est modifié, "
+"et chacun ne voit que les articles que GLPI lui ouvre."
+msgstr ""
+"Aggiunge due schede alla base di conoscenza e la voce «Trovare una "
+"soluzione» al menu dell'interfaccia semplificata. Nessun articolo viene "
+"modificato e ognuno vede solo gli articoli che GLPI gli consente di aprire."
+
+#: templates/knowledge/_settings.html.twig
+msgid "Aucune branche cochée : toute la base."
+msgstr "Nessun ramo selezionato: tutta la base."
+
+#: templates/knowledge/_settings.html.twig
+msgid "Base de connaissances : carte et parcours guidés"
+msgstr "Base di conoscenza: mappa e percorsi guidati"
+
+#: templates/knowledge/_settings.html.twig
+msgid "Branches affichées"
+msgstr "Rami mostrati"
+
+#: templates/knowledge/_settings.html.twig
+#, php-format
+msgid ""
+"Branches retenues que vous ne pouvez pas lire, ou supprimées : %d. Elles "
+"sont conservées."
+msgstr ""
+"Rami scelti che non è possibile leggere, o eliminati: %d. Sono conservati."
+
+#: templates/knowledge/_settings.html.twig
+msgid ""
+"Des questions et des réponses qui mènent à un article ou à un formulaire. "
+"Les utilisateurs ne voient rien tant qu'aucun parcours n'est publié."
+msgstr ""
+"Domande e risposte che portano a un articolo o a un modulo. Gli utenti non "
+"vedono nulla finché nessun percorso è pubblicato."
+
+#: templates/knowledge/_settings.html.twig
+msgid "La base de connaissances n'a pas encore d'article que vous pouvez lire."
+msgstr "La base di conoscenza non ha ancora articoli che è possibile leggere."
+
+#: templates/knowledge/_settings.html.twig
+msgid "Les articles en arbre cliquable, avec recherche et version en liste."
+msgstr ""
+"Gli articoli in un albero cliccabile, con ricerca e versione in elenco."
+
+#: templates/knowledge/_settings.html.twig
+msgid ""
+"Les parcours se préparent dans la base de connaissances, onglet « Être "
+"guidé », avec le droit « Administration de la base de connaissances » du "
+"profil GLPI."
+msgstr ""
+"I percorsi si preparano nella base di conoscenza, scheda «Essere guidati», "
+"con il diritto «Amministrazione della base di conoscenza» del profilo GLPI."
+
+#: templates/knowledge/_settings.html.twig
+msgid "Ouvrir la base de connaissances"
+msgstr "Apri la base di conoscenza"
+
+#: templates/knowledge/_settings.html.twig
+msgid "Permettre les parcours guidés"
+msgstr "Consenti i percorsi guidati"
+
+#: templates/knowledge/_settings.html.twig
+msgid "Préparer les parcours"
+msgstr "Prepara i percorsi"
+
+#: templates/knowledge/_settings.html.twig
+msgid "Voir les profils"
+msgstr "Vedi i profili"
+
+#: templates/knowledge/_step_form.html.twig
+msgid "(elle a déjà des réponses)"
+msgstr "(ha già delle risposte)"
+
+#: templates/knowledge/_step_form.html.twig
+msgid "Ajouter la réponse"
+msgstr "Aggiungi la risposta"
+
+#: templates/knowledge/_step_form.html.twig
+msgid "Article à lire"
+msgstr "Articolo da leggere"
+
+#: templates/knowledge/_step_form.html.twig
+msgid "Exemple : Oui"
+msgstr "Esempio: Sì"
+
+#: templates/knowledge/_step_form.html.twig
+msgid "Explication (facultatif)"
+msgstr "Spiegazione (facoltativa)"
+
+#: templates/knowledge/_step_form.html.twig
+msgid "Formulaire à remplir"
+msgstr "Modulo da compilare"
+
+#: templates/knowledge/_step_form.html.twig
+msgid "Message à afficher"
+msgstr "Messaggio da mostrare"
+
+#: templates/knowledge/_step_form.html.twig
+msgid "Modifier la réponse"
+msgstr "Modifica la risposta"
+
+#: templates/knowledge/_step_form.html.twig
+msgid "Nouvelle réponse"
+msgstr "Nuova risposta"
+
+#: templates/knowledge/_step_form.html.twig
+#: templates/knowledge/create.html.twig
+msgid "Première question"
+msgstr "Prima domanda"
+
+#: templates/knowledge/_step_form.html.twig
+msgid "Proposer ensuite"
+msgstr "Poi proporre"
+
+#: templates/knowledge/_step_form.html.twig
+msgid "Question à poser"
+msgstr "Domanda da porre"
+
+#: templates/knowledge/_step_form.html.twig
+msgid "Si la personne répond"
+msgstr "Se la persona risponde"
+
+#: templates/knowledge/_step_form.html.twig
+msgid "Supprimer cette réponse ?"
+msgstr "Eliminare questa risposta?"
+
+#: templates/knowledge/_step_form.html.twig
+#, php-format
+msgid "Supprimer cette réponse et les %d étapes qui la suivent ?"
+msgstr "Eliminare questa risposta e i %d passaggi che la seguono?"
+
+#: templates/knowledge/_step_form.html.twig
+msgid "À la question"
+msgstr "Alla domanda"
+
+#: templates/knowledge/create.html.twig
+msgid "Créer le brouillon"
+msgstr "Crea la bozza"
+
+#: templates/knowledge/create.html.twig
+msgid "Exemple : Le voyant de l'imprimante est-il allumé ?"
+msgstr "Esempio: La spia della stampante è accesa?"
+
+#: templates/knowledge/create.html.twig
+msgid "Il est créé en brouillon : personne ne le voit avant sa publication."
+msgstr "Viene creato come bozza: nessuno lo vede prima della pubblicazione."
+
+#: templates/knowledge/create.html.twig templates/knowledge/editor.html.twig
+#: templates/knowledge/guide.html.twig
+msgid "Tous les parcours"
+msgstr "Tutti i percorsi"
+
+#: templates/knowledge/editor.html.twig
+#, php-format
+msgid ""
+"%d étape reste à compléter avant de pouvoir publier. Elle est signalée ci-"
+"dessous."
+msgid_plural ""
+"%d étapes restent à compléter avant de pouvoir publier. Elles sont signalées "
+"ci-dessous."
+msgstr[0] ""
+"Resta %d passaggio da completare prima di poter pubblicare. È segnalato qui "
+"sotto."
+msgstr[1] ""
+"Restano %d passaggi da completare prima di poter pubblicare. Sono segnalati "
+"qui sotto."
+
+#: templates/knowledge/editor.html.twig templates/knowledge/guides.html.twig
+msgid "Essayer"
+msgstr "Prova"
+
+#: templates/knowledge/editor.html.twig
+msgid "Présentation du parcours"
+msgstr "Presentazione del percorso"
+
+#: templates/knowledge/editor.html.twig
+msgid "Publier"
+msgstr "Pubblica"
+
+#: templates/knowledge/editor.html.twig
+msgid "Questions et réponses"
+msgstr "Domande e risposte"
+
+#: templates/knowledge/editor.html.twig
+msgid "Remettre en brouillon"
+msgstr "Riporta in bozza"
+
+#: templates/knowledge/editor.html.twig
+msgid "Supprimer ce parcours ? Les articles et les formulaires sont conservés."
+msgstr "Eliminare questo percorso? Gli articoli e i moduli sono conservati."
+
+#: templates/knowledge/editor.html.twig
+msgid "Supprimer le parcours"
+msgstr "Elimina il percorso"
+
+#: templates/knowledge/guide.html.twig
+msgid "Brouillon : essai"
+msgstr "Bozza: prova"
+
+#: templates/knowledge/guide.html.twig
+msgid "Ce parcours n'a pas encore de question."
+msgstr "Questo percorso non ha ancora domande."
+
+#: templates/knowledge/guide.html.twig
+msgid "Ce que nous vous proposons"
+msgstr "Che cosa proponiamo"
+
+#: templates/knowledge/guide.html.twig
+msgid "Cette question n'a pas encore de réponse."
+msgstr "Questa domanda non ha ancora risposte."
+
+#: templates/knowledge/guide.html.twig
+msgid "Changer"
+msgstr "Cambia"
+
+#: templates/knowledge/guide.html.twig
+#, php-format
+msgid "Changer la réponse « %s »"
+msgstr "Cambia la risposta «%s»"
+
+#: templates/knowledge/guide.html.twig
+msgid ""
+"La suite de ce parcours n'est pas ouverte à votre compte, ou n'existe plus. "
+"Contactez votre support informatique."
+msgstr ""
+"Il seguito di questo percorso non è accessibile al proprio account, o non "
+"esiste più. Contattare il supporto informatico."
+
+#: templates/knowledge/guide.html.twig
+#, php-format
+msgid "Lire l'article « %s »"
+msgstr "Leggi l'articolo «%s»"
+
+#: templates/knowledge/guide.html.twig
+#, php-format
+msgid "Ouvrir le formulaire « %s »"
+msgstr "Apri il modulo «%s»"
+
+#: templates/knowledge/guide.html.twig
+msgid "Question précédente"
+msgstr "Domanda precedente"
+
+#: templates/knowledge/guide.html.twig
+msgid "Recommencer"
+msgstr "Ricomincia"
+
+#: templates/knowledge/guide.html.twig
+msgid "Rien ne convient : faire une demande"
+msgstr "Niente di adatto: fai una richiesta"
+
+#: templates/knowledge/guide.html.twig
+msgid "Vos réponses"
+msgstr "Le tue risposte"
+
+#: templates/knowledge/guides.html.twig
+msgid "Aucun parcours ne vous est ouvert pour le moment."
+msgstr "Nessun percorso è accessibile per il momento."
+
+#: templates/knowledge/guides.html.twig
+msgid ""
+"Aucun parcours pour le moment. Tant qu'aucun n'est publié, les utilisateurs "
+"ne voient rien de cette page."
+msgstr ""
+"Nessun percorso per il momento. Finché nessuno è pubblicato, gli utenti non "
+"vedono nulla di questa pagina."
+
+#: templates/knowledge/guides.html.twig
+msgid "Commencer"
+msgstr "Inizia"
+
+#: templates/knowledge/guides.html.twig
+#, php-format
+msgid "Commencer « %s »"
+msgstr "Inizia «%s»"
+
+#: templates/knowledge/guides.html.twig
+#, php-format
+msgid "Essayer « %s »"
+msgstr "Prova «%s»"
+
+#: templates/knowledge/guides.html.twig
+msgid "Interface standard"
+msgstr "Interfaccia standard"
+
+#: templates/knowledge/guides.html.twig
+msgid "Nouveau parcours"
+msgstr "Nuovo percorso"
+
+#: templates/knowledge/guides.html.twig
+msgid ""
+"Répondez à quelques questions : vous arrivez à l'article ou au formulaire "
+"qui convient."
+msgstr ""
+"Rispondendo a qualche domanda si arriva all'articolo o al modulo adatto."
+
+#: templates/knowledge/map.html.twig
+msgid "Affichage"
+msgstr "Visualizzazione"
+
+#: templates/knowledge/map.html.twig
+msgid "Aucun article ne vous est ouvert pour le moment."
+msgstr "Nessun articolo è accessibile per il momento."
+
+#: templates/knowledge/map.html.twig
+msgid "Aucun titre ne correspond."
+msgstr "Nessun titolo corrisponde."
+
+#: templates/knowledge/map.html.twig
+#, php-format
+msgid ""
+"Base très grande : seuls les %d premiers éléments sont dessinés. Limitez les "
+"branches dans les réglages, ou utilisez la recherche de GLPI."
+msgstr ""
+"Base molto grande: sono disegnati solo i primi %d elementi. Limitare i rami "
+"nelle impostazioni o usare la ricerca di GLPI."
+
+#: templates/knowledge/map.html.twig
+msgid "Carte de la base de connaissances"
+msgstr "Mappa della base di conoscenza"
+
+#: templates/knowledge/map.html.twig
+msgid "Chercher dans le texte des articles"
+msgstr "Cerca nel testo degli articoli"
+
+#: templates/knowledge/map.html.twig
+msgid "Chercher dans les titres des branches et des articles"
+msgstr "Cerca nei titoli dei rami e degli articoli"
+
+#: templates/knowledge/map.html.twig
+msgid "Chercher un titre…"
+msgstr "Cerca un titolo…"
+
+#: templates/knowledge/map.html.twig
+msgid "Liste"
+msgstr "Elenco"
+
+#: templates/knowledge/map.html.twig
+msgid ""
+"Ouvrez une branche, puis cliquez sur un article pour le lire. Vous ne voyez "
+"que les articles qui vous sont ouverts."
+msgstr ""
+"Aprire un ramo, poi fare clic su un articolo per leggerlo. Si vedono solo "
+"gli articoli accessibili."
+
+#: templates/knowledge/map.html.twig
+#, php-format
+msgid "Titres trouvés : %d"
+msgstr "Titoli trovati: %d"
+
+#: templates/knowledge/map.html.twig
+msgid "Tout déplier"
+msgstr "Espandi tutto"
+
+#: templates/knowledge/map.html.twig
+msgid "Tout replier"
+msgstr "Comprimi tutto"
+
+#: templates/team/_badges.html.twig
+msgid "Mes badges"
+msgstr "I miei badge"
+
+#: templates/team/_badges.html.twig
+msgid ""
+"Calculés sur vos douze derniers mois, dans les entités affichées, et jamais "
+"enregistrés. Vous seul voyez ces nombres ; ils ne servent pas à vous évaluer."
+msgstr ""
+"Calcolati sugli ultimi dodici mesi, nelle entità mostrate, e mai salvati. "
+"Solo lei vede questi numeri; non servono a valutarla."
+
+#: templates/team/_badges.html.twig
+msgid "Obtenu"
+msgstr "Ottenuto"
+
+#: templates/team/_badges.html.twig
+#, php-format
+msgid "%1$d sur %2$d"
+msgstr "%1$d su %2$d"
+
+#: templates/team/_badges.html.twig
+msgid ""
+"Les membres de vos groupes voient les badges que vous avez obtenus, sans "
+"aucun nombre."
+msgstr ""
+"I membri dei suoi gruppi vedono i badge che ha ottenuto, senza alcun numero."
+
+#: templates/team/_badges.html.twig
+msgid "Ne plus les montrer"
+msgstr "Non mostrarli più"
+
+#: templates/team/_badges.html.twig
+msgid "Vous seul voyez vos badges."
+msgstr "Solo lei vede i suoi badge."
+
+#: templates/team/_badges.html.twig
+msgid "Montrer mes badges obtenus à mon équipe"
+msgstr "Mostrare i badge ottenuti al mio team"
+
+#: templates/team/_badges.html.twig
+msgid "Badges de l'équipe"
+msgstr "Badge del team"
+
+#: templates/team/_badges.html.twig
+msgid ""
+"Par ordre alphabétique : seules les personnes qui l'ont accepté apparaissent."
+msgstr "In ordine alfabetico: compaiono solo le persone che hanno accettato."
+
+#: templates/team/_challenges.html.twig
+msgid "Résultat provisoire"
+msgstr "Risultato provvisorio"
+
+#: templates/team/_challenges.html.twig templates/team/_settings.html.twig
+msgid "Défis d'équipe"
+msgstr "Sfide di team"
+
+#: templates/team/_challenges.html.twig
+msgid ""
+"Un objectif commun, jamais individuel : aucun chiffre par personne n'est "
+"calculé, et ces résultats ne servent pas à évaluer quelqu'un."
+msgstr ""
+"Un obiettivo comune, mai individuale: non viene calcolata alcuna cifra per "
+"persona e questi risultati non servono a valutare nessuno."
+
+#: templates/team/_challenges.html.twig
+msgid "Objectif atteint"
+msgstr "Obiettivo raggiunto"
+
+#: templates/team/_challenges.html.twig
+#, php-format
+msgid "Objectif : %s"
+msgstr "Obiettivo: %s"
+
+#: templates/team/_challenges.html.twig
+msgid "L'équipe a trop peu de membres actifs : aucun chiffre n'est affiché."
+msgstr ""
+"Il team ha troppo pochi membri attivi: non viene mostrata alcuna cifra."
+
+#: templates/team/_challenges.html.twig
+#, php-format
+msgid ""
+"Pas encore assez de données pour un chiffre fiable : %1$d sur %2$d (%3$s)."
+msgstr ""
+"Dati non ancora sufficienti per una cifra affidabile: %1$d su %2$d (%3$s)."
+
+#: templates/team/_challenges.html.twig
+#, php-format
+msgid "Calculé sur : %1$d (%2$s)"
+msgstr "Calcolato su: %1$d (%2$s)"
+
+#: templates/team/_challenges.html.twig
+#, php-format
+msgid "%1$d sur %2$d (%3$s)"
+msgstr "%1$d su %2$d (%3$s)"
+
+#: templates/team/_challenges.html.twig
+#, php-format
+msgid "Résultat enregistré à partir du %s."
+msgstr "Risultato registrato a partire dal %s."
+
+#: templates/team/_challenges.html.twig
+msgid "Comment est-ce calculé ?"
+msgstr "Come viene calcolato?"
+
+#: templates/team/_challenges.html.twig
+#, php-format
+msgid "Ancienneté retenue : %d jours au moins."
+msgstr "Anzianità considerata: almeno %d giorni."
+
+#: templates/team/_challenges.html.twig templates/team/_settings.html.twig
+msgid "Limite :"
+msgstr "Limite:"
+
+#: templates/team/_challenges.html.twig
+msgid "Aucun défi en cours pour vos groupes."
+msgstr "Nessuna sfida in corso per i suoi gruppi."
+
+#: templates/team/_challenges.html.twig
+#, php-format
+msgid ""
+"Tickets attribués au groupe ou à ses membres actuels, comptés une seule "
+"fois ; tickets supprimés, fusionnés ou en doublon exclus. Jours entiers, "
+"fuseau %s. Valeurs arrondies au dixième inférieur."
+msgstr ""
+"Ticket assegnati al gruppo o ai suoi membri attuali, contati una sola volta; "
+"esclusi quelli eliminati, uniti o duplicati. Giorni interi, fuso orario %s. "
+"Valori arrotondati per difetto a un decimale."
+
+#: templates/team/_challenges.html.twig
+msgid "Défis terminés"
+msgstr "Sfide terminate"
+
+#: templates/team/_challenges.html.twig templates/team/_settings.html.twig
+msgid "Défi"
+msgstr "Sfida"
+
+#: templates/team/_challenges.html.twig templates/team/_settings.html.twig
+msgid "Période"
+msgstr "Periodo"
+
+#: templates/team/_challenges.html.twig templates/team/_settings.html.twig
+msgid "Objectif"
+msgstr "Obiettivo"
+
+#: templates/team/_challenges.html.twig
+msgid "Pas assez de données"
+msgstr "Dati insufficienti"
+
+#: templates/team/_settings.html.twig
+msgid "Avant d'activer"
+msgstr "Prima di attivare"
+
+#: templates/team/_settings.html.twig
+msgid ""
+"Informez les personnes concernées, et leurs représentants si votre pays le "
+"demande : ces fonctions utilisent des données sur leur travail."
+msgstr ""
+"Informi le persone interessate, e i loro rappresentanti se il suo Paese lo "
+"richiede: queste funzioni usano dati sul loro lavoro."
+
+#: templates/team/_settings.html.twig
+msgid ""
+"N'en faites pas un outil d'évaluation : ni notation, ni prime, ni sanction. "
+"Il n'existe volontairement aucun classement de personnes et aucun point "
+"retiré."
+msgstr ""
+"Non ne faccia uno strumento di valutazione: né voti, né premi, né sanzioni. "
+"Volutamente non esiste alcuna classifica di persone e nessun punto viene "
+"tolto."
+
+#: templates/team/_settings.html.twig
+msgid ""
+"Préférez la qualité à la vitesse, et changez d'indicateur de temps en "
+"temps : un seul chiffre suivi longtemps finit par être travaillé pour lui-"
+"même."
+msgstr ""
+"Preferisca la qualità alla velocità e cambi indicatore di tanto in tanto: "
+"una sola cifra seguita a lungo finisce per diventare fine a sé stessa."
+
+#: templates/team/_settings.html.twig
+msgid ""
+"Défis et badges s'affichent dans l'onglet « Ma journée », qui n'est pas "
+"activé."
+msgstr ""
+"Sfide e badge compaiono nella scheda «La mia giornata», che non è attivata."
+
+#: templates/team/_settings.html.twig
+msgid "Activer l'onglet"
+msgstr "Attivare la scheda"
+
+#: templates/team/_settings.html.twig
+msgid "Activation"
+msgstr "Attivazione"
+
+#: templates/team/_settings.html.twig
+msgid ""
+"Chaque technicien voit les défis de ses groupes, s'il a accès à toutes les "
+"entités comptées."
+msgstr ""
+"Ogni tecnico vede le sfide dei suoi gruppi, se ha accesso a tutte le entità "
+"conteggiate."
+
+#: templates/team/_settings.html.twig
+msgid "Badges personnels"
+msgstr "Badge personali"
+
+#: templates/team/_settings.html.twig
+msgid ""
+"Chacun ne voit que les siens. Lui seul peut choisir de les montrer à son "
+"équipe, et changer d'avis à tout moment."
+msgstr ""
+"Ognuno vede solo i propri. Solo l'interessato può scegliere di mostrarli al "
+"suo team e cambiare idea in qualsiasi momento."
+
+#: templates/team/_settings.html.twig
+msgid "Seuils des badges, sur douze mois (0 : badge retiré)"
+msgstr "Soglie dei badge, su dodici mesi (0: badge rimosso)"
+
+#: templates/team/_settings.html.twig
+msgid "Groupes à qui proposer les badges (aucun : tous les techniciens)"
+msgstr "Gruppi a cui proporre i badge (nessuno: tutti i tecnici)"
+
+#: templates/team/_settings.html.twig
+msgid "Défis préparés"
+msgstr "Sfide preparate"
+
+#: templates/team/_settings.html.twig
+msgid "Supprimer ce défi et son résultat ?"
+msgstr "Eliminare questa sfida e il suo risultato?"
+
+#: templates/team/_settings.html.twig
+msgid "Aucun défi pour le moment."
+msgstr "Nessuna sfida per il momento."
+
+#: templates/team/_settings.html.twig
+msgid "Modifier le défi"
+msgstr "Modificare la sfida"
+
+#: templates/team/_settings.html.twig
+msgid "Nouveau défi"
+msgstr "Nuova sfida"
+
+#: templates/team/_settings.html.twig
+msgid "Équipe (groupe)"
+msgstr "Team (gruppo)"
+
+#: templates/team/_settings.html.twig
+#, php-format
+msgid "%d membres actifs au moins, pour ne jamais désigner une personne."
+msgstr "Almeno %d membri attivi, per non indicare mai una singola persona."
+
+#: templates/team/_settings.html.twig
+msgid "Compter aussi les sous-entités"
+msgstr "Contare anche le sotto-entità"
+
+#: templates/team/_settings.html.twig
+msgid "Indicateur"
+msgstr "Indicatore"
+
+#: templates/team/_settings.html.twig
+msgid "Objectif (en %, ou note sur 5 pour la satisfaction)"
+msgstr "Obiettivo (in %, o voto su 5 per la soddisfazione)"
+
+#: templates/team/_settings.html.twig
+msgid "Premier jour"
+msgstr "Primo giorno"
+
+#: templates/team/_settings.html.twig
+msgid "Dernier jour, compris"
+msgstr "Ultimo giorno, compreso"
+
+#: templates/team/_settings.html.twig
+msgid "Nombre minimal de tickets ou de réponses"
+msgstr "Numero minimo di ticket o di risposte"
+
+#: templates/team/_settings.html.twig
+msgid "En dessous, aucun chiffre n'est affiché : il ne voudrait rien dire."
+msgstr "Al di sotto non viene mostrata alcuna cifra: non avrebbe significato."
+
+#: templates/team/_settings.html.twig
+msgid "Ancienneté d'un ticket ancien (jours)"
+msgstr "Anzianità di un ticket vecchio (giorni)"
+
+#: templates/team/_settings.html.twig
+msgid "Sert seulement à l'indicateur « Tickets anciens traités »."
+msgstr "Serve solo all'indicatore «Ticket vecchi trattati»."
+
+#: templates/team/_settings.html.twig
+msgid "Nom affiché (facultatif)"
+msgstr "Nome visualizzato (facoltativo)"
+
+#: templates/team/_settings.html.twig
+#, php-format
+msgid ""
+"Jours entiers dans le fuseau du serveur (%1$s). Le résultat est enregistré "
+"%2$d jours après la fin, par l'action automatique « teamchallenges »."
+msgstr ""
+"Giorni interi nel fuso orario del server (%1$s). Il risultato viene "
+"registrato %2$d giorni dopo la fine, dall'azione automatica «teamchallenges»."
+
+#: templates/team/_settings.html.twig
+msgid "Créer le défi"
+msgstr "Creare la sfida"
+
+#: templates/team/_settings.html.twig
+msgid "Ce que mesure chaque indicateur, et ses limites"
+msgstr "Cosa misura ogni indicatore, e i suoi limiti"
+
+#: front/badge.form.php
+msgid "Vos badges sont visibles des membres de vos groupes."
+msgstr "I suoi badge sono visibili ai membri dei suoi gruppi."
+
+#: front/badge.form.php
+msgid "Vos badges ne sont plus visibles que de vous."
+msgstr "I suoi badge ora sono visibili solo a lei."
+
+#: src/ConfigSettings.php
+msgid "Onglet de l'accueil"
+msgstr "Scheda della pagina iniziale"
+
+#: src/ConfigSettings.php
+msgid "Défis et badges"
+msgstr "Sfide e badge"
+
+#: src/Install/BackupPage.php
+msgid "Défis d'équipe et leurs résultats"
+msgstr "Sfide di team e relativi risultati"
+
+#: src/Install/BackupPage.php
+msgid "Personnes qui montrent leurs badges à leur équipe"
+msgstr "Persone che mostrano i badge al proprio team"
+
+#: src/Team/Badges.php
+msgid "Résolu pour de bon"
+msgstr "Risolto davvero"
+
+#: src/Team/Badges.php
+msgid "Tickets résolus et jamais rouverts"
+msgstr "Ticket risolti e mai riaperti"
+
+#: src/Team/Badges.php
+msgid "À l'heure"
+msgstr "Puntuale"
+
+#: src/Team/Badges.php
+msgid "Tickets résolus avant leur échéance"
+msgstr "Ticket risolti prima della scadenza"
+
+#: src/Team/Badges.php
+msgid "Savoir partagé"
+msgstr "Sapere condiviso"
+
+#: src/Team/Badges.php
+msgid "Articles de la base de connaissances écrits à partir d'un ticket"
+msgstr "Articoli della knowledge base scritti a partire da un ticket"
+
+#: src/Team/Challenge.php
+msgid "Défi d'équipe"
+msgid_plural "Défis d'équipe"
+msgstr[0] "Sfida di team"
+msgstr[1] "Sfide di team"
+
+#: src/Team/ChallengeCron.php
+msgid "Enregistre le résultat des défis d'équipe terminés"
+msgstr "Registra il risultato delle sfide di team terminate"
+
+#: src/Team/ChallengeForm.php
+msgid "Défi supprimé."
+msgstr "Sfida eliminata."
+
+#: src/Team/ChallengeForm.php
+msgid "Ce défi n'existe plus ou ne vous est pas accessible."
+msgstr "Questa sfida non esiste più o non le è accessibile."
+
+#: src/Team/ChallengeForm.php
+msgid ""
+"Choisissez un groupe à qui l'on peut attribuer des tickets dans cette entité."
+msgstr "Scelga un gruppo a cui si possano assegnare ticket in questa entità."
+
+#: src/Team/ChallengeForm.php
+#, php-format
+msgid ""
+"Ce groupe a moins de %d membres actifs : le chiffre désignerait une personne."
+msgstr ""
+"Questo gruppo ha meno di %d membri attivi: la cifra indicherebbe una singola "
+"persona."
+
+#: src/Team/ChallengeForm.php
+msgid "Défi non enregistré."
+msgstr "Sfida non salvata."
+
+#: src/Team/ChallengeForm.php
+msgid "Défi enregistré."
+msgstr "Sfida salvata."
+
+#: src/Team/ChallengeForm.php
+msgid "Choisissez un indicateur."
+msgstr "Scelga un indicatore."
+
+#: src/Team/ChallengeForm.php
+#, php-format
+msgid "L'objectif doit être compris entre 1 et %d."
+msgstr "L'obiettivo deve essere compreso tra 1 e %d."
+
+#: src/Team/ChallengeForm.php
+msgid ""
+"Indiquez un premier et un dernier jour, un an au plus, qui ne soient pas "
+"déjà passés."
+msgstr ""
+"Indichi un primo e un ultimo giorno, un anno al massimo, non già trascorsi."
+
+#: src/Team/Indicator.php
+msgid "tickets"
+msgstr "ticket"
+
+#: src/Team/Indicator.php
+msgid "Tickets résolus dans les délais"
+msgstr "Ticket risolti nei tempi"
+
+#: src/Team/Indicator.php
+msgid ""
+"Parmi les tickets résolus pendant la période et qui ont une échéance de "
+"résolution (SLA), part de ceux résolus avant cette échéance."
+msgstr ""
+"Tra i ticket risolti durante il periodo che hanno una scadenza di "
+"risoluzione (SLA), quota di quelli risolti prima di tale scadenza."
+
+#: src/Team/Indicator.php
+msgid ""
+"Un ticket en retard et toujours ouvert ne compte pas encore : surveillez "
+"aussi les tickets anciens."
+msgstr ""
+"Un ticket in ritardo e ancora aperto non conta ancora: tenga d'occhio anche "
+"i ticket vecchi."
+
+#: src/Team/Indicator.php
+msgid "Tickets sans réouverture"
+msgstr "Ticket senza riapertura"
+
+#: src/Team/Indicator.php
+msgid ""
+"Parmi les tickets résolus pendant la période, y compris ceux rouverts "
+"depuis, part de ceux qui n'ont jamais été rouverts."
+msgstr ""
+"Tra i ticket risolti durante il periodo, compresi quelli riaperti in "
+"seguito, quota di quelli mai riaperti."
+
+#: src/Team/Indicator.php
+msgid ""
+"Une réouverture peut venir d'un nouveau besoin du demandeur. Un ticket "
+"résolu sans solution écrite ne garde aucune trace de réouverture."
+msgstr ""
+"Una riapertura può nascere da una nuova esigenza del richiedente. Un ticket "
+"risolto senza soluzione scritta non conserva traccia della riapertura."
+
+#: src/Team/Indicator.php
+msgid "Satisfaction moyenne"
+msgstr "Soddisfazione media"
+
+#: src/Team/Indicator.php
+msgid ""
+"Moyenne sur 5 des enquêtes de satisfaction auxquelles les demandeurs ont "
+"répondu pendant la période."
+msgstr ""
+"Media su 5 dei sondaggi di soddisfazione a cui i richiedenti hanno risposto "
+"durante il periodo."
+
+#: src/Team/Indicator.php
+msgid ""
+"Seuls certains demandeurs répondent, et la note juge aussi des choses que "
+"l'équipe ne maîtrise pas. GLPI efface l'enquête d'un ticket rouvert."
+msgstr ""
+"Rispondono solo alcuni richiedenti, e il voto giudica anche cose che il team "
+"non controlla. GLPI elimina il sondaggio di un ticket riaperto."
+
+#: src/Team/Indicator.php
+msgid "réponses"
+msgstr "risposte"
+
+#: src/Team/Indicator.php
+msgid "Tickets anciens traités"
+msgstr "Ticket vecchi trattati"
+
+#: src/Team/Indicator.php
+msgid ""
+"Parmi les tickets déjà ouverts depuis longtemps au premier jour du défi, "
+"part de ceux résolus pendant la période. La liste de départ est fixe : "
+"laisser vieillir un ticket ne rapporte rien."
+msgstr ""
+"Tra i ticket già aperti da tempo il primo giorno della sfida, quota di "
+"quelli risolti durante il periodo. L'elenco di partenza è fisso: lasciare "
+"invecchiare un ticket non porta alcun vantaggio."
+
+#: src/Team/Indicator.php
+msgid ""
+"Certains tickets anciens attendent un tiers ou une livraison. Un ticket "
+"attribué à l'équipe en cours de route rejoint la liste."
+msgstr ""
+"Alcuni ticket vecchi attendono un terzo o una consegna. Un ticket assegnato "
+"al team strada facendo entra nell'elenco."
+
+#: src/Team/TeamSettings.php
+msgid "Réglages des défis et des badges enregistrés."
+msgstr "Impostazioni di sfide e badge salvate."

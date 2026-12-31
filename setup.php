@@ -23,7 +23,10 @@ use GlpiPlugin\Configurationglpiauto\ConfigurationProfile;
 use GlpiPlugin\Configurationglpiauto\DropdownUnicity;
 use GlpiPlugin\Configurationglpiauto\FuelType;
 use GlpiPlugin\Configurationglpiauto\InstanceEnvironment;
+use GlpiPlugin\Configurationglpiauto\Knowledge\KnowledgePage;
 use GlpiPlugin\Configurationglpiauto\LoginGuard\LoginGuardListener;
+use GlpiPlugin\Configurationglpiauto\Team\BadgeShare;
+use GlpiPlugin\Configurationglpiauto\Team\Challenge;
 use GlpiPlugin\Configurationglpiauto\Workday\WorkdayTab;
 
 // Hard runtime requirement: GLPI does not autoload plugin src/ classes on its own.
@@ -78,6 +81,10 @@ function plugin_init_configurationglpiauto(): void
     // Issue #581 : style du bandeau d'environnement et de son aperçu sur la page du plugin (quelques
     // lignes, sans effet tant qu'aucun bandeau n'est affiché).
     $PLUGIN_HOOKS[Hooks::ADD_CSS]['configurationglpiauto'][] = InstanceEnvironment::CSS_FILE;
+    // Contraste des textes (palettes sombres comprises) : sur les seules pages du plugin.
+    if (str_contains((string) ($_SERVER['REQUEST_URI'] ?? ''), '/configurationglpiauto/front/')) {
+        $PLUGIN_HOOKS[Hooks::ADD_CSS]['configurationglpiauto'][] = 'css/plugin-screens.css';
+    }
 
     Plugin::registerClass(ConfigurationProfile::class);
     // Onglet des profils GLPI : attribuer les droits du plugin depuis l'interface.
@@ -88,6 +95,8 @@ function plugin_init_configurationglpiauto(): void
     Plugin::registerClass(FuelType::class);
     // Issue #348 : onglet « Ma journée » de l'accueil de GLPI (désactivé par défaut, WorkdaySettings).
     Plugin::registerClass(WorkdayTab::class, ['addtabon' => ['Central']]);
+    // Issue #349 : carte de la base de connaissances et parcours guidés (désactivés par défaut).
+    KnowledgePage::register();
     Plugin::registerClass(ConfigHistory::class);
 
     // Issue #298 : pas de fabricant, modele, type ou systeme d'exploitation en double (l'option
@@ -98,6 +107,13 @@ function plugin_init_configurationglpiauto(): void
         + DocumentScanner::hooks('preItemAdd');
     $PLUGIN_HOOKS[Hooks::PRE_ITEM_UPDATE]['configurationglpiauto'] = DropdownUnicity::hooks('preItemUpdate')
         + DocumentScanner::hooks('preItemUpdate');
+
+    // Issue #337 : défis d'un groupe ou d'une entité supprimés, accord de partage d'un compte supprimé.
+    $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['configurationglpiauto'] = [
+        'Group'  => [Challenge::class, 'ownerPurged'],
+        'Entity' => [Challenge::class, 'ownerPurged'],
+        'User'   => [BadgeShare::class, 'userPurged'],
+    ];
 
     // Issue #579 : protection facultative contre les essais répétés de mot de passe (désactivée par
     // défaut). Ne s'accroche qu'à l'envoi des formulaires de connexion et de mot de passe oublié.

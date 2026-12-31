@@ -50,18 +50,18 @@ msgstr ""
 msgid "Échec de la connexion : %s"
 msgstr ""
 
-#: front/addressplan.php:71 src/ConfigurationProfile.php:108
-#: src/UsageTabs.php:51 templates/address_plan.html.twig
+#: templates/address_plan.html.twig front/addressplan.php:71
+#: src/ConfigurationProfile.php:108 src/UsageTabs.php:51
 msgid "Plan d'adressage"
 msgstr ""
 
 #: front/antivirus.php:31 src/Audit/Checks/AntivirusCheck.php:99
-#: src/Install/BackupPage.php:153
+#: src/Install/BackupPage.php:155
 msgid "Journal antivirus"
 msgstr ""
 
-#: front/assetimport.php:117 src/ConfigurationProfile.php:119
-#: templates/asset_import.html.twig
+#: templates/asset_import.html.twig front/assetimport.php:117
+#: src/ConfigurationProfile.php:119
 msgid "Importer un parc"
 msgstr ""
 
@@ -119,7 +119,7 @@ msgid ""
 "GLPI Auto."
 msgstr ""
 
-#: front/audit.php:148 src/ConfigSettings.php:334
+#: front/audit.php:148 src/ConfigSettings.php:390
 msgid "Activez d'abord le contrôle de fin de support."
 msgstr ""
 
@@ -145,7 +145,7 @@ msgid ""
 "site injoignable). Les dates déjà en cache sont gardées."
 msgstr ""
 
-#: front/audit.php:206 templates/audit.html.twig templates/config.html.twig
+#: templates/audit.html.twig templates/config.html.twig front/audit.php:206
 msgid ""
 "Les notifications par e-mail de GLPI sont désactivées : activez-les dans "
 "Configuration > Notifications."
@@ -252,8 +252,8 @@ msgstr ""
 msgid "Modèle « %s » enregistré."
 msgstr ""
 
-#: front/csvimport.php:184 src/ConfigurationProfile.php:115
-#: templates/csv_import.html.twig
+#: templates/csv_import.html.twig front/csvimport.php:184
+#: src/ConfigurationProfile.php:115
 msgid "Importer des tickets (CSV)"
 msgstr ""
 
@@ -274,22 +274,21 @@ msgstr ""
 msgid "Statut"
 msgstr ""
 
-#: front/csvimport.php:192 src/ConfigurationProfile.php:174
-#: src/Console/LoginGuardCommand.php:95
-#: src/Referential/DataInjectionModels.php:306 templates/config.html.twig
-#: templates/deploy.html.twig templates/jira_import.html.twig
-#: templates/referentials/_datainjection.html.twig
-#: templates/spaces/_steps.html.twig
+#: templates/jira_import.html.twig templates/spaces/_steps.html.twig
+#: templates/referentials/_datainjection.html.twig templates/deploy.html.twig
+#: templates/config.html.twig front/csvimport.php:192
+#: src/ConfigurationProfile.php:174 src/Console/LoginGuardCommand.php:95
+#: src/Referential/DataInjectionModels.php:306
 msgid "Type"
 msgstr ""
 
-#: front/csvimport.php:193 src/WebhookTemplateBuilder.php:241
-#: templates/wizard.html.twig
+#: templates/wizard.html.twig front/csvimport.php:193
+#: src/WebhookTemplateBuilder.php:241
 msgid "Priorité"
 msgstr ""
 
-#: front/csvimport.php:194 templates/jira_import.html.twig
-#: templates/wizard.html.twig
+#: templates/jira_import.html.twig templates/wizard.html.twig
+#: front/csvimport.php:194
 msgid "Catégorie"
 msgstr ""
 
@@ -325,8 +324,8 @@ msgstr ""
 msgid "Commentaires"
 msgstr ""
 
-#: front/csvimport.php:203 src/Blueprint/FieldGroupLabel.php:55
-#: templates/import/_preview_common.html.twig
+#: templates/import/_preview_common.html.twig front/csvimport.php:203
+#: src/Blueprint/FieldGroupLabel.php:55
 msgid "Étiquettes"
 msgstr ""
 
@@ -367,7 +366,7 @@ msgstr ""
 msgid "virgule"
 msgstr ""
 
-#: front/deploy.php:40 templates/deploy.html.twig
+#: templates/deploy.html.twig front/deploy.php:40
 msgid "Déployer la configuration"
 msgstr ""
 
@@ -404,7 +403,7 @@ msgid ""
 "%3$d déjà absente(s), %4$d refusée(s) par GLPI."
 msgstr ""
 
-#: front/history_restore.php:82 templates/rule_import_undo.html.twig
+#: templates/rule_import_undo.html.twig front/history_restore.php:82
 msgid "Import de règles"
 msgstr ""
 
@@ -415,7 +414,7 @@ msgid ""
 "et gardé(s), %3$d déjà absent(s), %4$d refusé(s) par GLPI."
 msgstr ""
 
-#: front/history_restore.php:110 templates/asset_import_undo.html.twig
+#: templates/asset_import_undo.html.twig front/history_restore.php:110
 msgid "Import de matériels"
 msgstr ""
 
@@ -426,7 +425,7 @@ msgid ""
 "supprimé(s) depuis, %4$d refusé(s) par GLPI."
 msgstr ""
 
-#: front/history_restore.php:137 templates/hidden_items.html.twig
+#: templates/hidden_items.html.twig front/history_restore.php:137
 msgid "Éléments masqués"
 msgstr ""
 
@@ -551,8 +550,8 @@ msgstr ""
 msgid "Logiciels refusés par GLPI : %s"
 msgstr ""
 
-#: front/itopimport.php:131 src/ConfigurationProfile.php:111
-#: templates/itop_import.html.twig
+#: templates/itop_import.html.twig front/itopimport.php:131
+#: src/ConfigurationProfile.php:111
 msgid "Importer depuis iTop"
 msgstr ""
 
@@ -619,8 +618,8 @@ msgid ""
 "date ou le filtre pour le reste."
 msgstr ""
 
-#: front/jiraimport.php:154 src/ConfigurationProfile.php:109
-#: templates/jira_import.html.twig
+#: templates/jira_import.html.twig front/jiraimport.php:154
+#: src/ConfigurationProfile.php:109
 msgid "Importer depuis Jira"
 msgstr ""
 
@@ -676,8 +675,8 @@ msgstr ""
 msgid "Correspondance « %s » enregistrée : choisissez-la au prochain import."
 msgstr ""
 
+#: templates/referentials/_blueprint.html.twig templates/deploy.html.twig
 #: front/referentials.php:124 src/Blueprint/FieldGroupLabel.php:65
-#: templates/deploy.html.twig templates/referentials/_blueprint.html.twig
 msgid "Référentiels importés"
 msgstr ""
 
@@ -700,8 +699,8 @@ msgstr ""
 msgid "Vous n'avez pas le droit de créer ou de modifier ce Blueprint."
 msgstr ""
 
+#: templates/wizard.html.twig templates/referentials.html.twig
 #: front/referentials.php:155 src/ConfigurationProfile.php:117
-#: templates/referentials.html.twig templates/wizard.html.twig
 msgid "Importer des référentiels"
 msgstr ""
 
@@ -709,16 +708,16 @@ msgstr ""
 msgid "Import :"
 msgstr ""
 
-#: front/ruleimport.php:92 src/ConfigurationProfile.php:121
-#: templates/rule_import.html.twig
+#: templates/rule_import.html.twig front/ruleimport.php:92
+#: src/ConfigurationProfile.php:121
 msgid "Importer des règles"
 msgstr ""
 
-#: front/space.form.php:48
+#: front/space.form.php:49
 msgid "Brouillon supprimé. Les objets déjà créés dans GLPI sont conservés."
 msgstr ""
 
-#: front/space.form.php:72
+#: front/space.form.php:77
 msgid "Brouillon enregistré. Rien n'a été créé dans GLPI."
 msgstr ""
 
@@ -1367,16 +1366,16 @@ msgstr ""
 msgid "Import de matériels (%d)"
 msgstr ""
 
+#: templates/spaces/_item.html.twig templates/spaces/_steps.html.twig
+#: templates/referentials.html.twig templates/wizard_docker_inventory.html.twig
+#: templates/address_plan.html.twig
+#: templates/audit/_custom_checks_settings.html.twig
 #: src/AssetImport/AssetImportLabels.php:42
 #: src/Referential/DataInjectionModels.php:279
 #: src/Referential/DataInjectionModels.php:288
 #: src/Referential/DataInjectionModels.php:303
 #: src/Referential/ReferentialImporter.php:97
-#: src/RuleImport/RuleImportLabels.php:138 templates/address_plan.html.twig
-#: templates/audit/_custom_checks_settings.html.twig
-#: templates/referentials.html.twig templates/spaces/_item.html.twig
-#: templates/spaces/_steps.html.twig
-#: templates/wizard_docker_inventory.html.twig
+#: src/RuleImport/RuleImportLabels.php:138
 msgid "Nom"
 msgstr ""
 
@@ -1412,16 +1411,16 @@ msgstr ""
 msgid "Garantie (mois)"
 msgstr ""
 
-#: src/AssetImport/AssetImportLabels.php:62
+#: templates/wizard.html.twig src/AssetImport/AssetImportLabels.php:62
 #: src/Referential/DataInjectionModels.php:274
-#: src/Referential/ReferentialImporter.php:101 templates/wizard.html.twig
+#: src/Referential/ReferentialImporter.php:101
 msgid "Commentaire"
 msgstr ""
 
+#: templates/jira_import.html.twig templates/csv_import.html.twig
 #: src/AssetImport/AssetImportLabels.php:94
 #: src/Referential/ReferentialImporter.php:361
-#: src/RuleImport/RuleImporter.php:225 templates/csv_import.html.twig
-#: templates/jira_import.html.twig
+#: src/RuleImport/RuleImporter.php:225
 #, php-format
 msgid "Ligne %1$d : %2$s"
 msgstr ""
@@ -1858,8 +1857,8 @@ msgstr ""
 msgid "Garanties expirées ou proches"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:105 templates/audit.html.twig
-#: templates/config.html.twig
+#: templates/audit.html.twig templates/config.html.twig
+#: src/Audit/AuditControlCatalog.php:105
 msgid "Fin de support des systèmes et du matériel"
 msgstr ""
 
@@ -1943,14 +1942,14 @@ msgstr ""
 msgid "Exposition de l'instance : dossiers servis par le web"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:126 src/Audit/Checks/ApiAccessCheck.php:37
 #: templates/audit/_api_access.html.twig
 #: templates/audit/_api_access_settings.html.twig
+#: src/Audit/AuditControlCatalog.php:126 src/Audit/Checks/ApiAccessCheck.php:37
 msgid "Accès par API"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:127
-#: src/Audit/Checks/CronHealthCheck.php:38 templates/config.html.twig
+#: templates/config.html.twig src/Audit/AuditControlCatalog.php:127
+#: src/Audit/Checks/CronHealthCheck.php:38
 msgid "Actions automatiques"
 msgstr ""
 
@@ -1968,8 +1967,8 @@ msgstr ""
 msgid "Conservation des journaux et taille de la base"
 msgstr ""
 
-#: src/Audit/AuditControlCatalog.php:131 templates/audit/_unused.html.twig
-#: templates/audit/_unused_settings.html.twig
+#: templates/audit/_unused_settings.html.twig templates/audit/_unused.html.twig
+#: src/Audit/AuditControlCatalog.php:131
 msgid "Configuration inutilisée"
 msgstr ""
 
@@ -1983,21 +1982,21 @@ msgid ""
 "critiques"
 msgstr ""
 
-#: src/Audit/BlueprintDrift.php:68 src/Blueprint/FieldGroupLabel.php:44
-#: templates/wizard.html.twig
+#: templates/wizard.html.twig src/Audit/BlueprintDrift.php:68
+#: src/Blueprint/FieldGroupLabel.php:44
 msgid "Calendrier"
 msgstr ""
 
+#: templates/wizard.html.twig templates/spaces/form.html.twig
 #: src/Audit/BlueprintDrift.php:69
 #: src/Audit/Checks/NoTicketCategoriesCheck.php:41
-#: src/Referential/ReferentialImporter.php:56 templates/spaces/form.html.twig
-#: templates/wizard.html.twig
+#: src/Referential/ReferentialImporter.php:56
 msgid "Catégories de tickets"
 msgstr ""
 
-#: src/Audit/BlueprintDrift.php:70
+#: templates/wizard.html.twig src/Audit/BlueprintDrift.php:70
 #: src/Audit/Checks/MissingRecommendedStatesCheck.php:43
-#: src/Audit/Checks/NoStatesConfiguredCheck.php:42 templates/wizard.html.twig
+#: src/Audit/Checks/NoStatesConfiguredCheck.php:42
 msgid "Statuts des éléments"
 msgstr ""
 
@@ -2013,8 +2012,8 @@ msgstr ""
 msgid "Active"
 msgstr ""
 
-#: src/Audit/BlueprintDrift.php:375 templates/_antivirus_settings.html.twig
-#: templates/audit/_session_security.html.twig templates/config.html.twig
+#: templates/config.html.twig templates/_antivirus_settings.html.twig
+#: templates/audit/_session_security.html.twig src/Audit/BlueprintDrift.php:375
 msgid "Désactivée"
 msgstr ""
 
@@ -2109,8 +2108,8 @@ msgid ""
 "son poste."
 msgstr ""
 
-#: src/Audit/Checks/BlueprintDriftCheck.php:40
 #: templates/referentials/_blueprint.html.twig
+#: src/Audit/Checks/BlueprintDriftCheck.php:40
 msgid "Blueprint"
 msgstr ""
 
@@ -2140,9 +2139,9 @@ msgstr ""
 msgid "Voir les écarts"
 msgstr ""
 
+#: templates/audit/_database.html.twig
 #: src/Audit/Checks/DatabaseRetentionCheck.php:38
 #: src/Audit/Checks/DatabaseStateCheck.php:38
-#: templates/audit/_database.html.twig
 msgid "Base de données"
 msgstr ""
 
@@ -2356,8 +2355,9 @@ msgid ""
 "donnée du matériel n'a été modifiée."
 msgstr ""
 
+#: templates/wizard.html.twig
 #: src/Audit/Checks/EntitiesWithoutAddressCheck.php:40
-#: src/Blueprint/FieldGroupLabel.php:44 templates/wizard.html.twig
+#: src/Blueprint/FieldGroupLabel.php:44
 msgid "Entités"
 msgstr ""
 
@@ -2374,7 +2374,7 @@ msgid ""
 "générés et la conformité."
 msgstr ""
 
-#: src/Audit/Checks/FailedLoginsCheck.php:45 src/ConfigSettings.php:73
+#: src/Audit/Checks/FailedLoginsCheck.php:45 src/ConfigSettings.php:80
 msgid "Connexions"
 msgstr ""
 
@@ -2608,15 +2608,15 @@ msgid ""
 "été modifiée."
 msgstr ""
 
+#: templates/config.html.twig templates/audit/_exposure.html.twig
 #: src/Audit/Checks/InstanceExposureCheck.php:37
 #: src/Audit/Checks/WebExposureCheck.php:37
 #: src/Audit/Exposure/ExposureConnection.php:30
-#: templates/audit/_exposure.html.twig templates/config.html.twig
 msgid "Exposition de l'instance"
 msgstr ""
 
-#: src/Audit/Checks/MailCollectorCheck.php:59
-#: src/Blueprint/FieldGroupLabel.php:67 templates/wizard.html.twig
+#: templates/wizard.html.twig src/Audit/Checks/MailCollectorCheck.php:59
+#: src/Blueprint/FieldGroupLabel.php:67
 msgid "Réception des tickets par e-mail"
 msgstr ""
 
@@ -2710,8 +2710,8 @@ msgid ""
 "réglage existant n'est jamais remplacé)."
 msgstr ""
 
-#: src/Audit/Checks/NetworkConsistencyCheck.php:50
 #: templates/address_plan.html.twig
+#: src/Audit/Checks/NetworkConsistencyCheck.php:50
 msgid "Réseau"
 msgstr ""
 
@@ -2796,8 +2796,8 @@ msgid ""
 "manuellement."
 msgstr ""
 
-#: src/Audit/Checks/NoSlaConfiguredCheck.php:40
-#: src/Blueprint/FieldGroupLabel.php:44 templates/wizard.html.twig
+#: templates/wizard.html.twig src/Audit/Checks/NoSlaConfiguredCheck.php:40
+#: src/Blueprint/FieldGroupLabel.php:44
 msgid "SLA"
 msgstr ""
 
@@ -2871,10 +2871,10 @@ msgid ""
 "Notifications, ou dirigez l'envoi vers une boîte de test."
 msgstr ""
 
+#: templates/wizard.html.twig templates/config.html.twig
 #: src/Audit/Checks/NonProductionInstanceCheck.php:84
 #: src/Audit/Checks/NotificationsDisabledCheck.php:42
-#: src/Blueprint/FieldGroupLabel.php:46 templates/config.html.twig
-#: templates/wizard.html.twig
+#: src/Blueprint/FieldGroupLabel.php:46
 msgid "Notifications"
 msgstr ""
 
@@ -3032,8 +3032,8 @@ msgid ""
 "personne configure son application à sa prochaine connexion."
 msgstr ""
 
-#: src/Audit/Checks/SessionSecurityCheck.php:46
 #: templates/audit/_session_security.html.twig
+#: src/Audit/Checks/SessionSecurityCheck.php:46
 msgid "Sessions et ré-authentification"
 msgstr ""
 
@@ -3535,8 +3535,9 @@ msgstr ""
 msgid "Mode maintenance activé"
 msgstr ""
 
-#: src/Audit/Custom/CustomCheck.php:44 templates/audit/_custom_checks.html.twig
+#: templates/audit/_custom_checks.html.twig
 #: templates/audit/_custom_checks_settings.html.twig
+#: src/Audit/Custom/CustomCheck.php:44
 msgid "Contrôles personnalisés"
 msgstr ""
 
@@ -3647,35 +3648,32 @@ msgstr ""
 msgid "exactement"
 msgstr ""
 
-#: src/Audit/Custom/CustomChecks.php:313
-#: src/Audit/Framework/ReferenceReport.php:250 templates/audit.html.twig
-#: templates/audit/_api_access.html.twig
+#: templates/audit.html.twig templates/audit/_session_security.html.twig
+#: templates/audit/_api_access.html.twig templates/audit/_references.html.twig
 #: templates/audit/_control_rows.html.twig templates/audit/_exposure.html.twig
-#: templates/audit/_references.html.twig
-#: templates/audit/_session_security.html.twig
+#: src/Audit/Custom/CustomChecks.php:313
+#: src/Audit/Framework/ReferenceReport.php:250
 msgid "À surveiller"
 msgstr ""
 
-#: src/Audit/Custom/CustomChecks.php:314
-#: src/Audit/Framework/ReferenceReport.php:251 templates/audit.html.twig
-#: templates/audit/_api_access.html.twig
+#: templates/audit.html.twig templates/audit/_session_security.html.twig
+#: templates/audit/_api_access.html.twig templates/audit/_references.html.twig
 #: templates/audit/_control_rows.html.twig templates/audit/_exposure.html.twig
-#: templates/audit/_references.html.twig
-#: templates/audit/_session_security.html.twig
+#: src/Audit/Custom/CustomChecks.php:314
+#: src/Audit/Framework/ReferenceReport.php:251
 msgid "Critique"
 msgstr ""
 
-#: src/Audit/Custom/CustomChecks.php:315
-#: src/Audit/Framework/ReferenceReport.php:249 templates/audit.html.twig
-#: templates/audit/_api_access.html.twig
+#: templates/audit.html.twig templates/audit/_session_security.html.twig
+#: templates/audit/_api_access.html.twig templates/audit/_references.html.twig
 #: templates/audit/_control_rows.html.twig templates/audit/_exposure.html.twig
-#: templates/audit/_references.html.twig
-#: templates/audit/_session_security.html.twig
+#: src/Audit/Custom/CustomChecks.php:315
+#: src/Audit/Framework/ReferenceReport.php:249
 msgid "Information"
 msgstr ""
 
+#: templates/wizard.html.twig templates/import/_preview_common.html.twig
 #: src/Audit/Custom/CustomChecks.php:318
-#: templates/import/_preview_common.html.twig templates/wizard.html.twig
 msgid "Sécurité"
 msgstr ""
 
@@ -4114,10 +4112,10 @@ msgid ""
 "gère la base avant d'atteindre la limite."
 msgstr ""
 
+#: templates/audit/_control_rows.html.twig templates/audit/_exposure.html.twig
 #: src/Audit/Exposure/InstanceExposure.php:210
 #: src/Audit/Health/HealthReport.php:129
 #: src/Audit/Unused/UnusedConfiguration.php:424
-#: templates/audit/_control_rows.html.twig templates/audit/_exposure.html.twig
 #, php-format
 msgid "Exception acceptée : %s"
 msgstr ""
@@ -4127,8 +4125,8 @@ msgstr ""
 msgid "Justification : %s"
 msgstr ""
 
-#: src/Audit/Exposure/InstanceExposure.php:213
 #: templates/audit/_exposure.html.twig
+#: src/Audit/Exposure/InstanceExposure.php:213
 msgid "Documentation officielle de GLPI"
 msgstr ""
 
@@ -4631,31 +4629,31 @@ msgstr ""
 msgid "Référentiel"
 msgstr ""
 
-#: src/Audit/Framework/ReferenceReport.php:194
 #: templates/audit/_references.html.twig
+#: src/Audit/Framework/ReferenceReport.php:194
 msgid "Mesure"
 msgstr ""
 
-#: src/Audit/Framework/ReferenceReport.php:195
 #: templates/audit/_references.html.twig
+#: src/Audit/Framework/ReferenceReport.php:195
 msgid "Intitulé rédigé par le projet"
 msgstr ""
 
-#: src/Audit/Framework/ReferenceReport.php:196
 #: templates/audit/_api_access.html.twig
 #: templates/audit/_control_rows.html.twig templates/audit/_exposure.html.twig
+#: src/Audit/Framework/ReferenceReport.php:196
 msgid "Contrôle"
 msgstr ""
 
+#: templates/rule_import_undo.html.twig templates/spaces/index.html.twig
+#: templates/asset_import_undo.html.twig
+#: templates/audit/_session_security.html.twig
+#: templates/audit/_api_access.html.twig templates/audit/_references.html.twig
+#: templates/audit/_control_rows.html.twig templates/audit/_exposure.html.twig
+#: templates/audit/_custom_checks_settings.html.twig
+#: templates/audit/_unused.html.twig templates/hidden_items.html.twig
 #: src/Audit/Framework/ReferenceReport.php:197
 #: src/Audit/Unused/UnusedConfiguration.php:674
-#: templates/asset_import_undo.html.twig templates/audit/_api_access.html.twig
-#: templates/audit/_control_rows.html.twig
-#: templates/audit/_custom_checks_settings.html.twig
-#: templates/audit/_exposure.html.twig templates/audit/_references.html.twig
-#: templates/audit/_session_security.html.twig
-#: templates/audit/_unused.html.twig templates/hidden_items.html.twig
-#: templates/rule_import_undo.html.twig templates/spaces/index.html.twig
 msgid "État"
 msgstr ""
 
@@ -4670,23 +4668,22 @@ msgid ""
 "préparer une revue et ne prouvent pas une conformité."
 msgstr ""
 
-#: src/Audit/Framework/ReferenceReport.php:248
 #: templates/audit/_references.html.twig
+#: src/Audit/Framework/ReferenceReport.php:248
 msgid "Aucun constat"
 msgstr ""
 
-#: src/Audit/Framework/ReferenceReport.php:252
-#: src/NotificationTargetConfig.php:128 templates/audit.html.twig
-#: templates/audit/_api_access.html.twig
-#: templates/audit/_control_rows.html.twig templates/audit/_exposure.html.twig
+#: templates/audit.html.twig templates/audit/_api_access.html.twig
 #: templates/audit/_references.html.twig
+#: templates/audit/_control_rows.html.twig templates/audit/_exposure.html.twig
+#: src/Audit/Framework/ReferenceReport.php:252
+#: src/NotificationTargetConfig.php:128
 msgid "Non vérifiable"
 msgstr ""
 
-#: src/Audit/Framework/ReferenceReport.php:253
-#: templates/audit/_api_access.html.twig
+#: templates/audit/_api_access.html.twig templates/audit/_references.html.twig
 #: templates/audit/_control_rows.html.twig
-#: templates/audit/_references.html.twig
+#: src/Audit/Framework/ReferenceReport.php:253
 msgid "Sans objet"
 msgstr ""
 
@@ -5067,8 +5064,8 @@ msgid ""
 "GLPI ne permet pas de masquer ce type d'élément : décidez depuis sa fiche."
 msgstr ""
 
-#: src/Audit/Unused/UnusedConfiguration.php:671
 #: templates/audit/_unused.html.twig templates/hidden_items.html.twig
+#: src/Audit/Unused/UnusedConfiguration.php:671
 msgid "Type d'élément"
 msgstr ""
 
@@ -5076,47 +5073,47 @@ msgstr ""
 msgid "Identifiant"
 msgstr ""
 
+#: templates/wizard.html.twig templates/audit/_blueprint_drift.html.twig
+#: templates/audit/_unused.html.twig templates/hidden_items.html.twig
 #: src/Audit/Unused/UnusedConfiguration.php:673
-#: templates/audit/_blueprint_drift.html.twig templates/audit/_unused.html.twig
-#: templates/hidden_items.html.twig templates/wizard.html.twig
 msgid "Élément"
 msgstr ""
 
-#: src/Audit/Unused/UnusedConfiguration.php:675
 #: templates/audit/_unused.html.twig
+#: src/Audit/Unused/UnusedConfiguration.php:675
 msgid "Pourquoi"
 msgstr ""
 
-#: src/Audit/Unused/UnusedConfiguration.php:676
 #: templates/audit/_unused.html.twig
+#: src/Audit/Unused/UnusedConfiguration.php:676
 msgid "Créé le"
 msgstr ""
 
-#: src/Audit/Unused/UnusedConfiguration.php:677
 #: templates/audit/_unused.html.twig
+#: src/Audit/Unused/UnusedConfiguration.php:677
 msgid "Dernier usage daté"
 msgstr ""
 
-#: src/Audit/Unused/UnusedConfiguration.php:686
 #: templates/audit/_unused.html.twig
+#: src/Audit/Unused/UnusedConfiguration.php:686
 msgid "Inutilisé"
 msgstr ""
 
-#: src/Audit/Unused/UnusedConfiguration.php:686
 #: templates/audit/_unused.html.twig
+#: src/Audit/Unused/UnusedConfiguration.php:686
 msgid "À vérifier"
 msgstr ""
 
-#: src/Audit/Unused/UnusedConfiguration.php:694
 #: templates/audit/_unused.html.twig
+#: src/Audit/Unused/UnusedConfiguration.php:694
 #, php-format
 msgid ""
 "%d élément(s) non affiché(s) : GLPI demande d'abord de confirmer votre mot "
 "de passe."
 msgstr ""
 
-#: src/Audit/Unused/UnusedConfiguration.php:695
 #: templates/audit/_unused.html.twig
+#: src/Audit/Unused/UnusedConfiguration.php:695
 #, php-format
 msgid ""
 "%d élément(s) non affiché(s) : votre profil ne permet pas de les ouvrir."
@@ -5139,8 +5136,8 @@ msgstr ""
 msgid "OLA"
 msgstr ""
 
-#: src/Blueprint/FieldGroupLabel.php:45 templates/import/_value_maps.html.twig
-#: templates/wizard.html.twig
+#: templates/wizard.html.twig templates/import/_value_maps.html.twig
+#: src/Blueprint/FieldGroupLabel.php:45
 msgid "Catégories"
 msgstr ""
 
@@ -5148,8 +5145,8 @@ msgstr ""
 msgid "Escalade"
 msgstr ""
 
-#: src/Blueprint/FieldGroupLabel.php:45 templates/import/_value_maps.html.twig
-#: templates/wizard.html.twig
+#: templates/wizard.html.twig templates/import/_value_maps.html.twig
+#: src/Blueprint/FieldGroupLabel.php:45
 msgid "Statuts"
 msgstr ""
 
@@ -5157,13 +5154,13 @@ msgstr ""
 msgid "LDAP"
 msgstr ""
 
-#: src/Blueprint/FieldGroupLabel.php:46 src/Blueprint/FieldGroupLabel.php:59
-#: templates/wizard.html.twig
+#: templates/wizard.html.twig src/Blueprint/FieldGroupLabel.php:46
+#: src/Blueprint/FieldGroupLabel.php:59
 msgid "Personnalisation"
 msgstr ""
 
-#: src/Blueprint/FieldGroupLabel.php:47 src/Blueprint/FieldGroupLabel.php:61
-#: templates/wizard.html.twig
+#: templates/wizard.html.twig src/Blueprint/FieldGroupLabel.php:47
+#: src/Blueprint/FieldGroupLabel.php:61
 msgid "Lieux"
 msgstr ""
 
@@ -5179,7 +5176,7 @@ msgstr ""
 msgid "Validations"
 msgstr ""
 
-#: src/Blueprint/FieldGroupLabel.php:48 templates/spaces/form.html.twig
+#: templates/spaces/form.html.twig src/Blueprint/FieldGroupLabel.php:48
 msgid "Base de connaissances"
 msgstr ""
 
@@ -5187,7 +5184,7 @@ msgstr ""
 msgid "Changements"
 msgstr ""
 
-#: src/Blueprint/FieldGroupLabel.php:48 templates/wizard.html.twig
+#: templates/wizard.html.twig src/Blueprint/FieldGroupLabel.php:48
 msgid "Projets"
 msgstr ""
 
@@ -5204,7 +5201,7 @@ msgstr ""
 msgid "Comité de validation"
 msgstr ""
 
-#: src/Blueprint/FieldGroupLabel.php:50 templates/wizard.html.twig
+#: templates/wizard.html.twig src/Blueprint/FieldGroupLabel.php:50
 msgid "Raisons d'attente"
 msgstr ""
 
@@ -5212,7 +5209,7 @@ msgstr ""
 msgid "Satisfaction"
 msgstr ""
 
-#: src/Blueprint/FieldGroupLabel.php:51 templates/wizard.html.twig
+#: templates/wizard.html.twig src/Blueprint/FieldGroupLabel.php:51
 msgid "Catalogue de services"
 msgstr ""
 
@@ -5272,11 +5269,11 @@ msgstr ""
 msgid "Sécurité incendie"
 msgstr ""
 
-#: src/Blueprint/FieldGroupLabel.php:56 templates/wizard.html.twig
+#: templates/wizard.html.twig src/Blueprint/FieldGroupLabel.php:56
 msgid "Informations financières"
 msgstr ""
 
-#: src/Blueprint/FieldGroupLabel.php:56 templates/wizard.html.twig
+#: templates/wizard.html.twig src/Blueprint/FieldGroupLabel.php:56
 msgid "Réglages généraux"
 msgstr ""
 
@@ -5316,7 +5313,7 @@ msgstr ""
 msgid "Espace concerné"
 msgstr ""
 
-#: src/CalendarBuilder.php:76 src/Config.php:154 templates/wizard.html.twig
+#: templates/wizard.html.twig src/CalendarBuilder.php:76 src/Config.php:154
 msgid "Horaires standard"
 msgstr ""
 
@@ -5355,7 +5352,7 @@ msgid_plural "Historique de configuration"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/ConfigHistory.php:84 templates/history_checkpoint.html.twig
+#: templates/history_checkpoint.html.twig src/ConfigHistory.php:84
 msgid "Label du point de sauvegarde"
 msgstr ""
 
@@ -5367,150 +5364,150 @@ msgstr ""
 msgid "Sauvegarde automatique avant application"
 msgstr ""
 
-#: src/ConfigSettings.php:70
+#: src/ConfigSettings.php:77
 msgid "Général"
 msgstr ""
 
-#: src/ConfigSettings.php:71
+#: src/ConfigSettings.php:78
 msgid "Audit"
 msgstr ""
 
-#: src/ConfigSettings.php:72
+#: src/ConfigSettings.php:79
 msgid "Fin de support"
 msgstr ""
 
-#: src/ConfigSettings.php:74
+#: src/ConfigSettings.php:81
 msgid "Environnement"
 msgstr ""
 
-#: src/ConfigSettings.php:75
+#: src/ConfigSettings.php:82
 msgid "Antivirus"
 msgstr ""
 
-#: src/ConfigSettings.php:77
+#: src/ConfigSettings.php:99
 msgid "Sauvegardes"
 msgstr ""
 
-#: src/ConfigSettings.php:151
+#: src/ConfigSettings.php:193
 msgid "Vérification des nouvelles versions enregistrée."
 msgstr ""
 
-#: src/ConfigSettings.php:186
+#: src/ConfigSettings.php:242
 msgid "Contrôles du parc enregistrés."
 msgstr ""
 
-#: src/ConfigSettings.php:199
+#: src/ConfigSettings.php:255
 msgid "Contrôle de l'exposition enregistré."
 msgstr ""
 
-#: src/ConfigSettings.php:210
+#: src/ConfigSettings.php:266
 msgid "Contrôle des accès par API enregistré."
 msgstr ""
 
-#: src/ConfigSettings.php:226
+#: src/ConfigSettings.php:282
 msgid "Contrôle de la santé de GLPI enregistré."
 msgstr ""
 
-#: src/ConfigSettings.php:238
+#: src/ConfigSettings.php:294
 msgid "Contrôle de la base de données enregistré."
 msgstr ""
 
-#: src/ConfigSettings.php:251
+#: src/ConfigSettings.php:307
 msgid "Contrôle de la configuration inutilisée enregistré."
 msgstr ""
 
-#: src/ConfigSettings.php:261
+#: src/ConfigSettings.php:317
 msgid "Contrôle personnalisé enregistré."
 msgstr ""
 
-#: src/ConfigSettings.php:262
+#: src/ConfigSettings.php:318
 msgid ""
 "Contrôle personnalisé refusé : indiquez un nom, un seuil et une source que "
 "vous pouvez lire."
 msgstr ""
 
-#: src/ConfigSettings.php:272
+#: src/ConfigSettings.php:328
 msgid "Ce contrôle personnalisé n'existe plus."
 msgstr ""
 
-#: src/ConfigSettings.php:272
+#: src/ConfigSettings.php:328
 msgid "Contrôle personnalisé supprimé."
 msgstr ""
 
-#: src/ConfigSettings.php:287
+#: src/ConfigSettings.php:343
 msgid "Éléments surveillés enregistrés."
 msgstr ""
 
-#: src/ConfigSettings.php:310
+#: src/ConfigSettings.php:366
 msgid "Réglages du rapport d'audit enregistrés."
 msgstr ""
 
-#: src/ConfigSettings.php:325
+#: src/ConfigSettings.php:381
 msgid "Réglages de fin de support enregistrés."
 msgstr ""
 
-#: src/ConfigSettings.php:331
+#: src/ConfigSettings.php:387
 msgid ""
 "Correspondances proposées ajoutées : vérifiez-les avant de télécharger les "
 "dates."
 msgstr ""
 
-#: src/ConfigSettings.php:345
+#: src/ConfigSettings.php:401
 #, php-format
 msgid "%1$d cycle(s) importé(s) pour %2$s."
 msgstr ""
 
-#: src/ConfigSettings.php:347
+#: src/ConfigSettings.php:403
 msgid ""
 "Fichier refusé : choisissez le fichier JSON d'un produit endoflife.date (2 "
 "Mo au plus) et indiquez son identifiant, par exemple « windows »."
 msgstr ""
 
-#: src/ConfigSettings.php:366
+#: src/ConfigSettings.php:422
 msgid "Blocage levé."
 msgstr ""
 
-#: src/ConfigSettings.php:366
+#: src/ConfigSettings.php:422
 msgid "Ce blocage n'existe plus."
 msgstr ""
 
-#: src/ConfigSettings.php:375 src/Console/LoginGuardCommand.php:59
+#: src/ConfigSettings.php:431 src/Console/LoginGuardCommand.php:59
 #, php-format
 msgid "%d blocage(s) levé(s), essais notés effacés."
 msgstr ""
 
-#: src/ConfigSettings.php:381
+#: src/ConfigSettings.php:437
 #, php-format
 msgid "%d ancien(s) essai(s) ou blocage(s) terminé(s) supprimé(s)."
 msgstr ""
 
-#: src/ConfigSettings.php:406
+#: src/ConfigSettings.php:462
 msgid ""
 "Réglages enregistrés, mais la protection reste désactivée : ajoutez d'abord "
 "aux comptes exclus du blocage au moins un compte d'administration actif "
 "(compte de secours)."
 msgstr ""
 
-#: src/ConfigSettings.php:415
+#: src/ConfigSettings.php:471
 msgid "Protection des connexions activée."
 msgstr ""
 
-#: src/ConfigSettings.php:416
+#: src/ConfigSettings.php:472
 msgid ""
 "Réglages de la protection des connexions enregistrés (protection désactivée)."
 msgstr ""
 
-#: src/ConfigSettings.php:438
+#: src/ConfigSettings.php:494
 msgid ""
 "Adresse de production ignorée : saisissez une adresse complète commençant "
 "par http:// ou https://."
 msgstr ""
 
-#: src/ConfigSettings.php:444
+#: src/ConfigSettings.php:500
 msgid "Environnement enregistré : production, aucun bandeau n'est affiché."
 msgstr ""
 
-#: src/ConfigSettings.php:446
+#: src/ConfigSettings.php:502
 #, php-format
 msgid ""
 "Environnement enregistré : %s. Le bandeau s'affiche à la prochaine page "
@@ -5700,7 +5697,7 @@ msgstr ""
 msgid "Aucune sauvegarde pour l'instant."
 msgstr ""
 
-#: src/Console/BackupListCommand.php:53 templates/_backup_settings.html.twig
+#: templates/_backup_settings.html.twig src/Console/BackupListCommand.php:53
 msgid "Version des données"
 msgstr ""
 
@@ -5731,8 +5728,8 @@ msgstr ""
 msgid "Appliquer un Blueprint JSON à la configuration (simulation par défaut)"
 msgstr ""
 
-#: src/Console/BlueprintApplyCommand.php:46
 #: templates/blueprint_import.html.twig
+#: src/Console/BlueprintApplyCommand.php:46
 msgid "Fichier Blueprint (.json)"
 msgstr ""
 
@@ -5761,10 +5758,10 @@ msgstr ""
 msgid "Champ"
 msgstr ""
 
-#: src/Console/BlueprintApplyCommand.php:119
-#: src/Data/RequestFormLibraryCatalog.php:192
 #: templates/audit/_session_security.html.twig
 #: templates/history_restore.html.twig
+#: src/Console/BlueprintApplyCommand.php:119
+#: src/Data/RequestFormLibraryCatalog.php:192
 msgid "Valeur actuelle"
 msgstr ""
 
@@ -5863,7 +5860,7 @@ msgstr ""
 msgid "activée"
 msgstr ""
 
-#: src/Console/LoginGuardCommand.php:84 templates/rule_import_undo.html.twig
+#: templates/rule_import_undo.html.twig src/Console/LoginGuardCommand.php:84
 msgid "désactivée"
 msgstr ""
 
@@ -5876,17 +5873,17 @@ msgstr ""
 msgid "Aucun blocage en cours."
 msgstr ""
 
-#: src/Console/LoginGuardCommand.php:95 src/NotificationTargetConfig.php:173
-#: templates/config.html.twig
+#: templates/config.html.twig src/Console/LoginGuardCommand.php:95
+#: src/NotificationTargetConfig.php:173
 msgid "Bloqué jusqu'au"
 msgstr ""
 
-#: src/Console/LoginGuardCommand.php:95 templates/config.html.twig
+#: templates/config.html.twig src/Console/LoginGuardCommand.php:95
 msgid "Compte ou adresse"
 msgstr ""
 
-#: src/Console/LoginGuardCommand.php:95 src/NotificationTargetConfig.php:172
-#: templates/config.html.twig
+#: templates/config.html.twig src/Console/LoginGuardCommand.php:95
+#: src/NotificationTargetConfig.php:172
 msgid "Essais échoués"
 msgstr ""
 
@@ -5898,7 +5895,7 @@ msgstr ""
 msgid "Document à faire relire ou signer"
 msgstr ""
 
-#: src/DashboardBuilder.php:71 templates/wizard.html.twig
+#: templates/wizard.html.twig src/DashboardBuilder.php:71
 msgid "Tableau de bord ITIL"
 msgstr ""
 
@@ -6075,11 +6072,12 @@ msgstr ""
 msgid "Site ou entité de destination"
 msgstr ""
 
-#: src/Data/BranchFormCatalog.php:208 src/Data/BranchFormCatalog.php:321
+#: templates/_backup_settings.html.twig src/Data/BranchFormCatalog.php:208
+#: src/Data/BranchFormCatalog.php:321
 #: src/Data/RequestFormLibraryCatalog.php:374
 #: src/Data/RequestFormLibraryCatalog.php:697
 #: src/Data/RequestFormLibraryCatalog.php:728 src/FuelCardFormBuilder.php:91
-#: src/FurnitureRequestFormBuilder.php:86 templates/_backup_settings.html.twig
+#: src/FurnitureRequestFormBuilder.php:86
 msgid "Motif"
 msgstr ""
 
@@ -6662,8 +6660,8 @@ msgstr ""
 msgid "Partenaire"
 msgstr ""
 
-#: src/Data/RequestFormLibraryCatalog.php:171
 #: templates/audit/_blueprint_drift.html.twig
+#: src/Data/RequestFormLibraryCatalog.php:171
 msgid "Objet"
 msgstr ""
 
@@ -6723,7 +6721,7 @@ msgstr ""
 msgid "Filtres (période, site, client, statut…)"
 msgstr ""
 
-#: src/Data/RequestFormLibraryCatalog.php:210 templates/config.html.twig
+#: templates/config.html.twig src/Data/RequestFormLibraryCatalog.php:210
 msgid "Fréquence"
 msgstr ""
 
@@ -6874,8 +6872,8 @@ msgstr ""
 msgid "Site de travail"
 msgstr ""
 
-#: src/Data/RequestFormLibraryCatalog.php:331 templates/asset_import.html.twig
-#: templates/asset_import_undo.html.twig
+#: templates/asset_import_undo.html.twig templates/asset_import.html.twig
+#: src/Data/RequestFormLibraryCatalog.php:331
 msgid "Matériel"
 msgstr ""
 
@@ -6943,7 +6941,7 @@ msgstr ""
 msgid "Matériel à récupérer"
 msgstr ""
 
-#: src/Data/RequestFormLibraryCatalog.php:391 templates/wizard.html.twig
+#: templates/wizard.html.twig src/Data/RequestFormLibraryCatalog.php:391
 msgid "Restitution"
 msgstr ""
 
@@ -7444,8 +7442,8 @@ msgstr ""
 msgid "Nombre d'écrans"
 msgstr ""
 
-#: src/Data/RequestFormLibraryCatalog.php:826
 #: templates/_backup_settings.html.twig
+#: src/Data/RequestFormLibraryCatalog.php:826
 msgid "Taille"
 msgstr ""
 
@@ -7480,7 +7478,7 @@ msgstr ""
 msgid "Pourquoi un poste supplémentaire ?"
 msgstr ""
 
-#: src/Data/RequestFormLibraryCatalog.php:855 templates/csv_import.html.twig
+#: templates/csv_import.html.twig src/Data/RequestFormLibraryCatalog.php:855
 msgid "Modèle"
 msgstr ""
 
@@ -7933,8 +7931,8 @@ msgstr ""
 msgid "Incident"
 msgstr ""
 
-#: src/Import/TicketImporter.php:236 templates/_backup_settings.html.twig
-#: templates/antivirus_log.html.twig
+#: templates/_backup_settings.html.twig templates/antivirus_log.html.twig
+#: src/Import/TicketImporter.php:236
 msgid "Date"
 msgstr ""
 
@@ -8013,7 +8011,7 @@ msgstr ""
 msgid "À la demande"
 msgstr ""
 
-#: src/Install/BackupPage.php:98 templates/audit/_unused.html.twig
+#: templates/audit/_unused.html.twig src/Install/BackupPage.php:98
 msgid "Inconnu"
 msgstr ""
 
@@ -8057,7 +8055,7 @@ msgstr ""
 msgid "Essais de connexion notés"
 msgstr ""
 
-#: src/Install/BackupPage.php:151 templates/config.html.twig
+#: templates/config.html.twig src/Install/BackupPage.php:151
 msgid "Comptes et adresses bloqués"
 msgstr ""
 
@@ -8278,12 +8276,12 @@ msgstr ""
 msgid "Signature détectée ou cause du refus"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:177 templates/antivirus_log.html.twig
-#: templates/config.html.twig templates/wizard_docker_inventory.html.twig
+#: templates/wizard_docker_inventory.html.twig templates/config.html.twig
+#: templates/antivirus_log.html.twig src/NotificationTargetConfig.php:177
 msgid "Compte"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:178 templates/antivirus_log.html.twig
+#: templates/antivirus_log.html.twig src/NotificationTargetConfig.php:178
 msgid "Élément visé"
 msgstr ""
 
@@ -8300,7 +8298,7 @@ msgstr ""
 msgid "analyse impossible : %s"
 msgstr ""
 
-#: src/NotificationTargetConfig.php:230 templates/antivirus_log.html.twig
+#: templates/antivirus_log.html.twig src/NotificationTargetConfig.php:230
 msgid "Collecteur ou action automatique"
 msgstr ""
 
@@ -8318,8 +8316,8 @@ msgid ""
 "modèle, remplissez-le, puis lancez l'import dans Outils > Data Injection."
 msgstr ""
 
-#: src/Referential/DataInjectionModels.php:272
-#: src/Referential/ReferentialImporter.php:111 templates/wizard.html.twig
+#: templates/wizard.html.twig src/Referential/DataInjectionModels.php:272
+#: src/Referential/ReferentialImporter.php:111
 msgid "Téléphone"
 msgstr ""
 
@@ -8340,29 +8338,29 @@ msgstr ""
 msgid "Type de fournisseur"
 msgstr ""
 
+#: templates/wizard_docker_inventory.html.twig
 #: src/Referential/DataInjectionModels.php:290
 #: src/Referential/ReferentialImporter.php:102
-#: templates/wizard_docker_inventory.html.twig
 msgid "Adresse"
 msgstr ""
 
-#: src/Referential/DataInjectionModels.php:291
-#: src/Referential/ReferentialImporter.php:103 templates/wizard.html.twig
+#: templates/wizard.html.twig src/Referential/DataInjectionModels.php:291
+#: src/Referential/ReferentialImporter.php:103
 msgid "Code postal"
 msgstr ""
 
-#: src/Referential/DataInjectionModels.php:292
-#: src/Referential/ReferentialImporter.php:104 templates/wizard.html.twig
+#: templates/wizard.html.twig src/Referential/DataInjectionModels.php:292
+#: src/Referential/ReferentialImporter.php:104
 msgid "Ville"
 msgstr ""
 
-#: src/Referential/DataInjectionModels.php:293
-#: src/Referential/ReferentialImporter.php:106 templates/wizard.html.twig
+#: templates/wizard.html.twig src/Referential/DataInjectionModels.php:293
+#: src/Referential/ReferentialImporter.php:106
 msgid "Pays"
 msgstr ""
 
-#: src/Referential/DataInjectionModels.php:296
-#: src/Referential/ReferentialImporter.php:113 templates/wizard.html.twig
+#: templates/wizard.html.twig src/Referential/DataInjectionModels.php:296
+#: src/Referential/ReferentialImporter.php:113
 msgid "Site web"
 msgstr ""
 
@@ -8395,8 +8393,8 @@ msgstr ""
 msgid "Utilisateur"
 msgstr ""
 
+#: templates/wizard.html.twig templates/audit/_unused.html.twig
 #: src/Referential/ReferentialBlueprint.php:209
-#: templates/audit/_unused.html.twig templates/wizard.html.twig
 msgid "Aucun"
 msgstr ""
 
@@ -8418,8 +8416,8 @@ msgstr ""
 msgid "vous n'avez pas le droit de créer ces éléments."
 msgstr ""
 
+#: templates/wizard.html.twig templates/_entity_structure_fields.html.twig
 #: src/Referential/ReferentialBlueprint.php:294
-#: templates/_entity_structure_fields.html.twig templates/wizard.html.twig
 msgid "Entité racine"
 msgstr ""
 
@@ -8443,11 +8441,11 @@ msgstr ""
 msgid "Parent"
 msgstr ""
 
-#: src/Referential/ReferentialImporter.php:99 templates/referentials.html.twig
+#: templates/referentials.html.twig src/Referential/ReferentialImporter.php:99
 msgid "Nom complet"
 msgstr ""
 
-#: src/Referential/ReferentialImporter.php:100 templates/wizard.html.twig
+#: templates/wizard.html.twig src/Referential/ReferentialImporter.php:100
 msgid "Code"
 msgstr ""
 
@@ -8455,7 +8453,7 @@ msgstr ""
 msgid "Région"
 msgstr ""
 
-#: src/Referential/ReferentialImporter.php:107 templates/wizard.html.twig
+#: templates/wizard.html.twig src/Referential/ReferentialImporter.php:107
 msgid "Bâtiment"
 msgstr ""
 
@@ -8463,11 +8461,11 @@ msgstr ""
 msgid "Salle"
 msgstr ""
 
-#: src/Referential/ReferentialImporter.php:109 templates/wizard.html.twig
+#: templates/wizard.html.twig src/Referential/ReferentialImporter.php:109
 msgid "Latitude"
 msgstr ""
 
-#: src/Referential/ReferentialImporter.php:110 templates/wizard.html.twig
+#: templates/wizard.html.twig src/Referential/ReferentialImporter.php:110
 msgid "Longitude"
 msgstr ""
 
@@ -8739,15 +8737,15 @@ msgid_plural "Espaces de service"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Space/ServiceSpace.php:139
+#: src/Space/ServiceSpace.php:151
 msgid "Brouillon"
 msgstr ""
 
-#: src/Space/ServiceSpace.php:140
+#: src/Space/ServiceSpace.php:152
 msgid "Publié en partie"
 msgstr ""
 
-#: src/Space/ServiceSpace.php:141
+#: src/Space/ServiceSpace.php:153
 msgid "Publié"
 msgstr ""
 
@@ -8972,10 +8970,10 @@ msgstr ""
 msgid "Ticket en retard sur le temps de résolution"
 msgstr ""
 
-#: src/WebhookTemplateBuilder.php:243 templates/asset_import.html.twig
-#: templates/import/_organizations.html.twig templates/jira_import.html.twig
-#: templates/rule_import.html.twig templates/spaces/index.html.twig
-#: templates/wizard.html.twig
+#: templates/rule_import.html.twig templates/jira_import.html.twig
+#: templates/wizard.html.twig templates/spaces/index.html.twig
+#: templates/import/_organizations.html.twig templates/asset_import.html.twig
+#: src/WebhookTemplateBuilder.php:243
 msgid "Entité"
 msgstr ""
 
@@ -9002,8 +9000,8 @@ msgid ""
 "commencer)"
 msgstr ""
 
-#: templates/_antivirus_settings.html.twig
-#: templates/audit/_session_security.html.twig templates/config.html.twig
+#: templates/config.html.twig templates/_antivirus_settings.html.twig
+#: templates/audit/_session_security.html.twig
 msgid "Activée"
 msgstr ""
 
@@ -9043,12 +9041,13 @@ msgstr ""
 msgid "Délai maximal d'analyse (secondes)"
 msgstr ""
 
-#: templates/_antivirus_settings.html.twig
-#: templates/audit/_api_access_settings.html.twig
-#: templates/audit/_custom_checks_settings.html.twig
+#: templates/config.html.twig templates/_antivirus_settings.html.twig
 #: templates/audit/_database_settings.html.twig
 #: templates/audit/_health_settings.html.twig
-#: templates/audit/_unused_settings.html.twig templates/config.html.twig
+#: templates/audit/_unused_settings.html.twig
+#: templates/audit/_custom_checks_settings.html.twig
+#: templates/audit/_api_access_settings.html.twig
+#: templates/workday/_settings.html.twig templates/team/_settings.html.twig
 msgid "Enregistrer"
 msgstr ""
 
@@ -9299,13 +9298,13 @@ msgstr ""
 msgid "Ajouter une sous-entité"
 msgstr ""
 
+#: templates/rule_import.html.twig templates/referentials.html.twig
 #: templates/_entity_structure_fields.html.twig
-#: templates/address_plan.html.twig templates/asset_import.html.twig
-#: templates/referentials.html.twig templates/rule_import.html.twig
+#: templates/asset_import.html.twig templates/address_plan.html.twig
 msgid "Aperçu"
 msgstr ""
 
-#: templates/_entity_structure_fields.html.twig templates/wizard.html.twig
+#: templates/wizard.html.twig templates/_entity_structure_fields.html.twig
 msgid "Arborescence"
 msgstr ""
 
@@ -9325,7 +9324,7 @@ msgstr ""
 msgid "Nom de la sous-entité"
 msgstr ""
 
-#: templates/_entity_structure_fields.html.twig templates/wizard.html.twig
+#: templates/wizard.html.twig templates/_entity_structure_fields.html.twig
 msgid "Retirer"
 msgstr ""
 
@@ -9488,7 +9487,7 @@ msgid ""
 "fichier CSV."
 msgstr ""
 
-#: templates/address_plan.html.twig templates/referentials.html.twig
+#: templates/referentials.html.twig templates/address_plan.html.twig
 msgid "Créer les lignes valides"
 msgstr ""
 
@@ -9500,8 +9499,8 @@ msgid ""
 "noms au lieu de dupliquer."
 msgstr ""
 
-#: templates/address_plan.html.twig templates/asset_import.html.twig
-#: templates/referentials.html.twig templates/rule_import.html.twig
+#: templates/rule_import.html.twig templates/referentials.html.twig
+#: templates/asset_import.html.twig templates/address_plan.html.twig
 msgid "Fichier CSV"
 msgstr ""
 
@@ -9509,8 +9508,8 @@ msgstr ""
 msgid "Indiquez un site et un réseau IPv4 en /16, par exemple 10.20.0.0/16."
 msgstr ""
 
-#: templates/address_plan.html.twig templates/asset_import.html.twig
-#: templates/referentials.html.twig templates/rule_import.html.twig
+#: templates/rule_import.html.twig templates/referentials.html.twig
+#: templates/asset_import.html.twig templates/address_plan.html.twig
 msgid "Ligne"
 msgstr ""
 
@@ -9534,15 +9533,15 @@ msgstr ""
 msgid "Réseau du site (/16)"
 msgstr ""
 
-#: templates/address_plan.html.twig templates/antivirus_log.html.twig
-#: templates/asset_import.html.twig templates/deploy.html.twig
-#: templates/referentials.html.twig templates/rule_import.html.twig
-#: templates/spaces/_steps.html.twig
+#: templates/rule_import.html.twig templates/spaces/_steps.html.twig
+#: templates/referentials.html.twig templates/asset_import.html.twig
+#: templates/deploy.html.twig templates/address_plan.html.twig
+#: templates/antivirus_log.html.twig templates/team/_challenges.html.twig
 msgid "Résultat"
 msgstr ""
 
-#: templates/address_plan.html.twig templates/asset_import.html.twig
-#: templates/referentials.html.twig templates/rule_import.html.twig
+#: templates/rule_import.html.twig templates/referentials.html.twig
+#: templates/asset_import.html.twig templates/address_plan.html.twig
 #, php-format
 msgid "Seules les %d premières lignes sont lues."
 msgstr ""
@@ -9574,9 +9573,9 @@ msgstr ""
 msgid "nom mis à jour"
 msgstr ""
 
-#: templates/address_plan.html.twig templates/asset_import.html.twig
-#: templates/referentials.html.twig templates/rule_import.html.twig
-#: templates/spaces/_status.html.twig
+#: templates/rule_import.html.twig templates/spaces/_status.html.twig
+#: templates/referentials.html.twig templates/asset_import.html.twig
+#: templates/address_plan.html.twig
 msgid "à créer"
 msgstr ""
 
@@ -9623,19 +9622,19 @@ msgid ""
 "%1$d matériel(s) créé(s), %2$d déjà présent(s), %3$d intitulé(s) créé(s)."
 msgstr ""
 
+#: templates/rule_import.html.twig templates/referentials.html.twig
 #: templates/asset_import.html.twig templates/deploy.html.twig
-#: templates/referentials.html.twig templates/rule_import.html.twig
 #, php-format
 msgid "%d déjà présent(s), ignoré(s)"
 msgstr ""
 
-#: templates/asset_import.html.twig templates/rule_import.html.twig
+#: templates/rule_import.html.twig templates/asset_import.html.twig
 #, php-format
 msgid "%d refusée(s)"
 msgstr ""
 
+#: templates/rule_import.html.twig templates/referentials.html.twig
 #: templates/asset_import.html.twig templates/deploy.html.twig
-#: templates/referentials.html.twig templates/rule_import.html.twig
 #, php-format
 msgid "%d à créer"
 msgstr ""
@@ -9663,8 +9662,8 @@ msgid ""
 "colonnes ci-dessus puis mettez l'aperçu à jour."
 msgstr ""
 
-#: templates/asset_import.html.twig templates/referentials.html.twig
-#: templates/rule_import.html.twig
+#: templates/rule_import.html.twig templates/referentials.html.twig
+#: templates/asset_import.html.twig
 msgid "Aucune ligne à importer sous les titres."
 msgstr ""
 
@@ -9686,25 +9685,25 @@ msgid ""
 "catégorie et les lignes refusées, puis créez les matériels."
 msgstr ""
 
-#: templates/asset_import.html.twig templates/referentials.html.twig
+#: templates/referentials.html.twig templates/asset_import.html.twig
 msgid "Choisissez une entité à laquelle vous avez accès."
 msgstr ""
 
-#: templates/asset_import.html.twig templates/referentials.html.twig
+#: templates/referentials.html.twig templates/asset_import.html.twig
 #, php-format
 msgid "Colonnes non importées : %s"
 msgstr ""
 
-#: templates/asset_import.html.twig templates/referentials.html.twig
-#: templates/rule_import.html.twig
+#: templates/rule_import.html.twig templates/referentials.html.twig
+#: templates/asset_import.html.twig
 msgid "Contenu du tableau"
 msgstr ""
 
-#: templates/asset_import.html.twig templates/referentials/_mapping.html.twig
+#: templates/referentials/_mapping.html.twig templates/asset_import.html.twig
 msgid "Correspondance des colonnes"
 msgstr ""
 
-#: templates/asset_import.html.twig templates/referentials.html.twig
+#: templates/referentials.html.twig templates/asset_import.html.twig
 msgid "Correspondance enregistrée (facultatif)"
 msgstr ""
 
@@ -9742,11 +9741,11 @@ msgstr ""
 msgid "Enregistrer la correspondance (JSON)"
 msgstr ""
 
-#: templates/asset_import.html.twig templates/rule_import.html.twig
+#: templates/rule_import.html.twig templates/asset_import.html.twig
 msgid "Exporter les lignes refusées"
 msgstr ""
 
-#: templates/asset_import.html.twig templates/rule_import.html.twig
+#: templates/rule_import.html.twig templates/asset_import.html.twig
 msgid "Fichier refusé : choisissez un fichier CSV de 2 Mo au plus."
 msgstr ""
 
@@ -9754,7 +9753,7 @@ msgstr ""
 msgid "Le fichier JSON téléchargé depuis un aperçu précédent."
 msgstr ""
 
-#: templates/asset_import.html.twig templates/referentials.html.twig
+#: templates/referentials.html.twig templates/asset_import.html.twig
 msgid "Mettre à jour l'aperçu"
 msgstr ""
 
@@ -9762,12 +9761,12 @@ msgstr ""
 msgid "Ne pas importer"
 msgstr ""
 
-#: templates/asset_import.html.twig templates/referentials/_mapping.html.twig
+#: templates/referentials/_mapping.html.twig templates/asset_import.html.twig
 msgid "Non importé"
 msgstr ""
 
-#: templates/asset_import.html.twig templates/referentials.html.twig
-#: templates/rule_import.html.twig
+#: templates/rule_import.html.twig templates/referentials.html.twig
+#: templates/asset_import.html.twig
 #, php-format
 msgid ""
 "Ou collez le contenu du tableau ci-dessous (la première ligne porte les "
@@ -9786,22 +9785,22 @@ msgstr ""
 msgid "Quel type de matériel GLPI pour chaque catégorie ?"
 msgstr ""
 
-#: templates/asset_import.html.twig templates/rule_import.html.twig
+#: templates/rule_import.html.twig templates/asset_import.html.twig
 msgid "Revoir ou annuler cet import"
 msgstr ""
 
-#: templates/asset_import.html.twig templates/referentials.html.twig
+#: templates/referentials.html.twig templates/asset_import.html.twig
 msgid ""
 "Rien n'a été créé : vos choix ou des données de GLPI ont changé depuis "
 "l'aperçu. Vérifiez le nouvel aperçu ci-dessous, puis confirmez."
 msgstr ""
 
-#: templates/asset_import.html.twig templates/rule_import.html.twig
+#: templates/rule_import.html.twig templates/asset_import.html.twig
 msgid "Rien n'est créé à cette étape."
 msgstr ""
 
-#: templates/asset_import.html.twig templates/referentials.html.twig
-#: templates/rule_import.html.twig
+#: templates/rule_import.html.twig templates/referentials.html.twig
+#: templates/asset_import.html.twig
 msgid "Tableau à importer"
 msgstr ""
 
@@ -9845,7 +9844,7 @@ msgid ""
 "L'export de la liste des actifs convient aussi."
 msgstr ""
 
-#: templates/asset_import.html.twig templates/rule_import.html.twig
+#: templates/rule_import.html.twig templates/asset_import.html.twig
 msgid "refusée"
 msgstr ""
 
@@ -9893,8 +9892,8 @@ msgstr ""
 msgid "Matériel n° %d"
 msgstr ""
 
-#: templates/asset_import_undo.html.twig templates/hidden_items.html.twig
-#: templates/rule_import_undo.html.twig
+#: templates/rule_import_undo.html.twig templates/asset_import_undo.html.twig
+#: templates/hidden_items.html.twig
 msgid "Retour à l'historique"
 msgstr ""
 
@@ -9923,8 +9922,9 @@ msgstr ""
 msgid "supprimé"
 msgstr ""
 
-#: templates/audit.html.twig templates/audit/_custom_checks_settings.html.twig
-#: templates/audit/_session_security.html.twig templates/config.html.twig
+#: templates/audit.html.twig templates/config.html.twig
+#: templates/audit/_session_security.html.twig
+#: templates/audit/_custom_checks_settings.html.twig
 msgid "Activé"
 msgstr ""
 
@@ -9984,8 +9984,9 @@ msgid ""
 "réglages sont dans Configuration > Plugins > Configuration GLPI Auto."
 msgstr ""
 
-#: templates/audit.html.twig templates/audit/_custom_checks_settings.html.twig
-#: templates/audit/_session_security.html.twig templates/config.html.twig
+#: templates/audit.html.twig templates/config.html.twig
+#: templates/audit/_session_security.html.twig
+#: templates/audit/_custom_checks_settings.html.twig
 msgid "Désactivé"
 msgstr ""
 
@@ -10013,9 +10014,9 @@ msgstr ""
 msgid "Mis à jour le"
 msgstr ""
 
-#: templates/audit.html.twig templates/audit/_api_access.html.twig
-#: templates/audit/_custom_checks.html.twig templates/audit/_database.html.twig
-#: templates/audit/_exposure.html.twig templates/audit/_health.html.twig
+#: templates/audit.html.twig templates/audit/_database.html.twig
+#: templates/audit/_health.html.twig templates/audit/_custom_checks.html.twig
+#: templates/audit/_api_access.html.twig templates/audit/_exposure.html.twig
 #: templates/audit/_unused.html.twig
 msgid "Ouvrir les réglages"
 msgstr ""
@@ -10048,9 +10049,9 @@ msgstr ""
 msgid "Clients d'API jamais utilisés"
 msgstr ""
 
+#: templates/audit/_session_security.html.twig
 #: templates/audit/_api_access.html.twig
 #: templates/audit/_control_rows.html.twig templates/audit/_exposure.html.twig
-#: templates/audit/_session_security.html.twig
 msgid "Conforme"
 msgstr ""
 
@@ -10105,9 +10106,10 @@ msgstr ""
 msgid "Signaler un accès par API inutilisé depuis (jours)"
 msgstr ""
 
+#: templates/referentials/_datainjection.html.twig templates/config.html.twig
 #: templates/audit/_blueprint_drift.html.twig
-#: templates/audit/_custom_checks_settings.html.twig templates/config.html.twig
-#: templates/referentials/_datainjection.html.twig
+#: templates/audit/_custom_checks_settings.html.twig
+#: templates/team/_settings.html.twig
 msgid "Actions"
 msgstr ""
 
@@ -10170,8 +10172,8 @@ msgstr ""
 msgid "Modifié"
 msgstr ""
 
-#: templates/audit/_blueprint_drift.html.twig
 #: templates/spaces/_status.html.twig
+#: templates/audit/_blueprint_drift.html.twig
 msgid "Ouvrir dans GLPI"
 msgstr ""
 
@@ -10199,8 +10201,8 @@ msgstr ""
 msgid "Écart"
 msgstr ""
 
-#: templates/audit/_blueprint_drift.html.twig templates/config.html.twig
-#: templates/deploy.html.twig
+#: templates/deploy.html.twig templates/config.html.twig
+#: templates/audit/_blueprint_drift.html.twig
 msgid "Écarts avec le dernier Blueprint appliqué"
 msgstr ""
 
@@ -10228,9 +10230,10 @@ msgid ""
 "l'historique et le rapport par e-mail. Elle ne corrige rien."
 msgstr ""
 
+#: templates/jira_import.html.twig templates/import/_preview_buttons.html.twig
+#: templates/deploy.html.twig templates/csv_import.html.twig
 #: templates/audit/_custom_checks_settings.html.twig
-#: templates/csv_import.html.twig templates/deploy.html.twig
-#: templates/import/_preview_buttons.html.twig templates/jira_import.html.twig
+#: templates/team/_settings.html.twig
 msgid "Annuler"
 msgstr ""
 
@@ -10277,6 +10280,7 @@ msgid "Lire une valeur de configuration"
 msgstr ""
 
 #: templates/audit/_custom_checks_settings.html.twig
+#: templates/team/_settings.html.twig
 msgid "Modifier"
 msgstr ""
 
@@ -10329,8 +10333,9 @@ msgid ""
 "résultat (respecté ou non), jamais le nombre ni la liste des éléments."
 msgstr ""
 
+#: templates/referentials.html.twig templates/csv_import.html.twig
 #: templates/audit/_custom_checks_settings.html.twig
-#: templates/csv_import.html.twig templates/referentials.html.twig
+#: templates/team/_settings.html.twig
 msgid "Supprimer"
 msgstr ""
 
@@ -10363,9 +10368,9 @@ msgstr ""
 msgid "Base de données et conservation des journaux"
 msgstr ""
 
-#: templates/audit/_database_settings.html.twig
+#: templates/config.html.twig templates/audit/_database_settings.html.twig
 #: templates/audit/_health_settings.html.twig
-#: templates/audit/_unused_settings.html.twig templates/config.html.twig
+#: templates/audit/_unused_settings.html.twig
 msgid "Exceptions justifiées"
 msgstr ""
 
@@ -10478,6 +10483,7 @@ msgid "Contrôles retirés ou désactivés"
 msgstr ""
 
 #: templates/audit/_hardening_score.html.twig
+#: templates/team/_challenges.html.twig templates/team/_settings.html.twig
 #, php-format
 msgid "Du %1$s au %2$s"
 msgstr ""
@@ -11424,8 +11430,8 @@ msgid ""
 "importée(s) (par exemple : %2$s). Vérifiez la colonne du numéro de ticket."
 msgstr ""
 
-#: templates/csv_import.html.twig templates/import/_preview_head.html.twig
-#: templates/jira_import.html.twig
+#: templates/jira_import.html.twig templates/import/_preview_head.html.twig
+#: templates/csv_import.html.twig
 #, php-format
 msgid ""
 "%1$d ticket(s) lus, dont %2$d déjà importé(s) (mis à jour plutôt que "
@@ -11448,8 +11454,8 @@ msgstr ""
 msgid "3. Aperçu et import"
 msgstr ""
 
-#: templates/csv_import.html.twig templates/import/_helpdesk_connect.html.twig
 #: templates/itop_import.html.twig templates/jira_import.html.twig
+#: templates/import/_helpdesk_connect.html.twig templates/csv_import.html.twig
 msgid "Aperçu (rien n'est écrit)"
 msgstr ""
 
@@ -11527,7 +11533,8 @@ msgid ""
 "Enregistrer ces choix comme modèle, pour le prochain fichier du même outil"
 msgstr ""
 
-#: templates/csv_import.html.twig templates/jira_import.html.twig
+#: templates/jira_import.html.twig templates/csv_import.html.twig
+#: templates/team/_settings.html.twig
 msgid "Entité des tickets"
 msgstr ""
 
@@ -11574,8 +11581,8 @@ msgstr ""
 msgid "Historique non fourni : les tickets seront importés sans suivi."
 msgstr ""
 
-#: templates/csv_import.html.twig templates/import/_preview_buttons.html.twig
-#: templates/jira_import.html.twig
+#: templates/jira_import.html.twig templates/import/_preview_buttons.html.twig
+#: templates/csv_import.html.twig
 #, php-format
 msgid "Importer %d ticket(s)"
 msgstr ""
@@ -11635,7 +11642,7 @@ msgstr ""
 msgid "Options : commentaires dans un second fichier, pièces jointes"
 msgstr ""
 
-#: templates/csv_import.html.twig templates/import/_helpdesk_connect.html.twig
+#: templates/import/_helpdesk_connect.html.twig templates/csv_import.html.twig
 msgid "Outil d'origine"
 msgstr ""
 
@@ -11771,7 +11778,7 @@ msgstr ""
 msgid "Importé de %1$s : %2$s"
 msgstr ""
 
-#: templates/deploy.html.twig templates/referentials.html.twig
+#: templates/referentials.html.twig templates/deploy.html.twig
 #, php-format
 msgid "%d en erreur, ignorée(s)"
 msgstr ""
@@ -11783,7 +11790,7 @@ msgid_plural "%d entités de premier niveau (clients ou sites)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/deploy.html.twig templates/referentials.html.twig
+#: templates/referentials.html.twig templates/deploy.html.twig
 #, php-format
 msgid "%d à compléter"
 msgstr ""
@@ -11812,7 +11819,7 @@ msgstr ""
 msgid "Déployer maintenant"
 msgstr ""
 
-#: templates/deploy.html.twig templates/referentials.html.twig
+#: templates/referentials.html.twig templates/deploy.html.twig
 msgid "Entité cible"
 msgstr ""
 
@@ -12007,7 +12014,7 @@ msgid ""
 "période par période."
 msgstr ""
 
-#: templates/import/_dates.html.twig templates/jira_import.html.twig
+#: templates/jira_import.html.twig templates/import/_dates.html.twig
 msgid "Mis à jour depuis (facultatif)"
 msgstr ""
 
@@ -12036,7 +12043,7 @@ msgstr ""
 msgid "Adresse e-mail (seulement avec un jeton d'API)"
 msgstr ""
 
-#: templates/import/_helpdesk_connect.html.twig templates/itop_import.html.twig
+#: templates/itop_import.html.twig templates/import/_helpdesk_connect.html.twig
 msgid ""
 "Autoriser HTTP (mot de passe transmis en clair : réseau interne seulement)"
 msgstr ""
@@ -12063,7 +12070,7 @@ msgstr ""
 msgid "Documentation de Zendesk"
 msgstr ""
 
-#: templates/import/_helpdesk_connect.html.twig templates/itop_import.html.twig
+#: templates/itop_import.html.twig templates/import/_helpdesk_connect.html.twig
 msgid "Entité par défaut"
 msgstr ""
 
@@ -12115,7 +12122,7 @@ msgid ""
 "Pour eux, exportez un fichier CSV et"
 msgstr ""
 
-#: templates/import/_helpdesk_connect.html.twig templates/wizard.html.twig
+#: templates/wizard.html.twig templates/import/_helpdesk_connect.html.twig
 #: templates/wizard_docker_inventory.html.twig
 msgid "Mot de passe"
 msgstr ""
@@ -12727,7 +12734,7 @@ msgid ""
 "La correspondance « %1$s » concerne « %2$s » : elle n'a pas été appliquée."
 msgstr ""
 
-#: templates/referentials.html.twig templates/rule_import.html.twig
+#: templates/rule_import.html.twig templates/referentials.html.twig
 msgid "Modèles à remplir"
 msgstr ""
 
@@ -13079,7 +13086,8 @@ msgstr ""
 msgid "déjà présente"
 msgstr ""
 
-#: templates/rule_import.html.twig
+#: templates/rule_import.html.twig templates/team/_challenges.html.twig
+#: templates/team/_settings.html.twig
 msgid "et ses sous-entités"
 msgstr ""
 
@@ -13181,7 +13189,7 @@ msgstr ""
 msgid "Présentation dans le catalogue"
 msgstr ""
 
-#: templates/spaces/_item.html.twig templates/wizard.html.twig
+#: templates/wizard.html.twig templates/spaces/_item.html.twig
 msgid "Serveur de messagerie"
 msgstr ""
 
@@ -13228,7 +13236,7 @@ msgstr ""
 msgid "refusé"
 msgstr ""
 
-#: templates/spaces/confirm.html.twig templates/spaces/form.html.twig
+#: templates/spaces/form.html.twig templates/spaces/confirm.html.twig
 #, php-format
 msgid ""
 "%1$d à créer, %2$d laissé(s) tel(s) quel(s), %3$d impossible(s) à créer."
@@ -15521,7 +15529,7 @@ msgstr ""
 msgid "modèles de projet"
 msgstr ""
 
-#: templates/wizard.html.twig
+#: templates/wizard.html.twig src/Workday/RemainingTime.php:50
 msgid "moins d'une minute"
 msgstr ""
 
@@ -15710,6 +15718,7 @@ msgid ""
 msgstr ""
 
 #: templates/wizard_docker_inventory.html.twig
+#: templates/workday/_agenda.html.twig templates/team/_challenges.html.twig
 msgid "En cours"
 msgstr ""
 
@@ -15859,16 +15868,16 @@ msgstr ""
 msgid "Échec"
 msgstr ""
 
-#: src/ConfigSettings.php:82 src/Workday/WorkdayTab.php:38
-#: templates/workday/tab.html.twig
+#: templates/workday/tab.html.twig src/ConfigSettings.php:84
+#: src/Workday/WorkdayTab.php:43
 msgid "Ma journée"
 msgstr ""
 
-#: src/ConfigSettings.php:94
+#: src/ConfigSettings.php:97
 msgid "Version et liens"
 msgstr ""
 
-#: src/Workday/AssignedTickets.php:262 src/Workday/DayAgenda.php:146
+#: src/Workday/AssignedTickets.php:263 src/Workday/DayAgenda.php:146
 msgid "Sans titre"
 msgstr ""
 
@@ -15897,45 +15906,45 @@ msgstr ""
 msgid "%1$d j %2$d h"
 msgstr ""
 
-#: src/Workday/WorkdaySettings.php:133
+#: src/Workday/WorkdaySettings.php:134
 msgid ""
 "Réglages enregistrés, mais aucun bloc n'est coché : l'onglet « Ma journée » "
 "n'est pas affiché."
 msgstr ""
 
-#: src/Workday/WorkdaySettings.php:141
+#: src/Workday/WorkdaySettings.php:142
 msgid "Onglet « Ma journée » activé sur l'accueil de GLPI."
 msgstr ""
 
-#: src/Workday/WorkdaySettings.php:142
+#: src/Workday/WorkdaySettings.php:143
 msgid "Réglages enregistrés : l'onglet « Ma journée » n'est pas affiché."
 msgstr ""
 
-#: src/Workday/WorkdaySettings.php:164 templates/workday/_priorities.html.twig
+#: templates/workday/_priorities.html.twig src/Workday/WorkdaySettings.php:166
 msgid "Mes priorités"
 msgstr ""
 
-#: src/Workday/WorkdaySettings.php:165
+#: src/Workday/WorkdaySettings.php:167
 msgid ""
 "Tickets non résolus attribués à la personne ou à ses groupes, rangés en "
 "quatre cases selon l'urgence et l'impact."
 msgstr ""
 
-#: src/Workday/WorkdaySettings.php:169 templates/workday/_deadlines.html.twig
+#: templates/workday/_deadlines.html.twig src/Workday/WorkdaySettings.php:171
 msgid "Échéances proches"
 msgstr ""
 
-#: src/Workday/WorkdaySettings.php:170
+#: src/Workday/WorkdaySettings.php:172
 msgid ""
 "Temps restant avant l'échéance de résolution calculée par GLPI ; les tickets "
 "en attente sont comptés à part."
 msgstr ""
 
-#: src/Workday/WorkdaySettings.php:174 templates/workday/_agenda.html.twig
+#: templates/workday/_agenda.html.twig src/Workday/WorkdaySettings.php:176
 msgid "Mon agenda du jour"
 msgstr ""
 
-#: src/Workday/WorkdaySettings.php:175
+#: src/Workday/WorkdaySettings.php:177
 msgid ""
 "Tâches planifiées des tickets, changements, problèmes et projets, rappels et "
 "événements du planning de GLPI."
@@ -15964,7 +15973,7 @@ msgstr ""
 msgid "Rien de planifié aujourd'hui."
 msgstr ""
 
-#: templates/workday/_agenda.html.twig
+#: templates/workday/_agenda.html.twig templates/team/_settings.html.twig
 msgid "Terminé"
 msgstr ""
 
@@ -15995,7 +16004,7 @@ msgstr ""
 msgid "Tickets en attente : %d"
 msgstr ""
 
-#: templates/workday/_deadlines.html.twig
+#: templates/workday/_deadlines.html.twig templates/team/_challenges.html.twig
 msgid "À venir"
 msgstr ""
 
@@ -16120,4 +16129,1054 @@ msgstr ""
 
 #: templates/workday/tab.html.twig
 msgid "Réglages"
+msgstr ""
+
+#: templates/team/_badges.html.twig
+msgid "Mes badges"
+msgstr ""
+
+#: templates/team/_badges.html.twig
+msgid ""
+"Calculés sur vos douze derniers mois, dans les entités affichées, et jamais "
+"enregistrés. Vous seul voyez ces nombres ; ils ne servent pas à vous évaluer."
+msgstr ""
+
+#: templates/team/_badges.html.twig
+msgid "Obtenu"
+msgstr ""
+
+#: templates/team/_badges.html.twig
+#, php-format
+msgid "%1$d sur %2$d"
+msgstr ""
+
+#: templates/team/_badges.html.twig
+msgid ""
+"Les membres de vos groupes voient les badges que vous avez obtenus, sans "
+"aucun nombre."
+msgstr ""
+
+#: templates/team/_badges.html.twig
+msgid "Ne plus les montrer"
+msgstr ""
+
+#: templates/team/_badges.html.twig
+msgid "Vous seul voyez vos badges."
+msgstr ""
+
+#: templates/team/_badges.html.twig
+msgid "Montrer mes badges obtenus à mon équipe"
+msgstr ""
+
+#: templates/team/_badges.html.twig
+msgid "Badges de l'équipe"
+msgstr ""
+
+#: templates/team/_badges.html.twig
+msgid ""
+"Par ordre alphabétique : seules les personnes qui l'ont accepté apparaissent."
+msgstr ""
+
+#: templates/team/_challenges.html.twig
+msgid "Résultat provisoire"
+msgstr ""
+
+#: templates/team/_challenges.html.twig templates/team/_settings.html.twig
+msgid "Défis d'équipe"
+msgstr ""
+
+#: templates/team/_challenges.html.twig
+msgid ""
+"Un objectif commun, jamais individuel : aucun chiffre par personne n'est "
+"calculé, et ces résultats ne servent pas à évaluer quelqu'un."
+msgstr ""
+
+#: templates/team/_challenges.html.twig
+msgid "Objectif atteint"
+msgstr ""
+
+#: templates/team/_challenges.html.twig
+#, php-format
+msgid "Objectif : %s"
+msgstr ""
+
+#: templates/team/_challenges.html.twig
+msgid "L'équipe a trop peu de membres actifs : aucun chiffre n'est affiché."
+msgstr ""
+
+#: templates/team/_challenges.html.twig
+#, php-format
+msgid ""
+"Pas encore assez de données pour un chiffre fiable : %1$d sur %2$d (%3$s)."
+msgstr ""
+
+#: templates/team/_challenges.html.twig
+#, php-format
+msgid "Calculé sur : %1$d (%2$s)"
+msgstr ""
+
+#: templates/team/_challenges.html.twig
+#, php-format
+msgid "%1$d sur %2$d (%3$s)"
+msgstr ""
+
+#: templates/team/_challenges.html.twig
+#, php-format
+msgid "Résultat enregistré à partir du %s."
+msgstr ""
+
+#: templates/team/_challenges.html.twig
+msgid "Comment est-ce calculé ?"
+msgstr ""
+
+#: templates/team/_challenges.html.twig
+#, php-format
+msgid "Ancienneté retenue : %d jours au moins."
+msgstr ""
+
+#: templates/team/_challenges.html.twig templates/team/_settings.html.twig
+msgid "Limite :"
+msgstr ""
+
+#: templates/team/_challenges.html.twig
+msgid "Aucun défi en cours pour vos groupes."
+msgstr ""
+
+#: templates/team/_challenges.html.twig
+#, php-format
+msgid ""
+"Tickets attribués au groupe ou à ses membres actuels, comptés une seule "
+"fois ; tickets supprimés, fusionnés ou en doublon exclus. Jours entiers, "
+"fuseau %s. Valeurs arrondies au dixième inférieur."
+msgstr ""
+
+#: templates/team/_challenges.html.twig
+msgid "Défis terminés"
+msgstr ""
+
+#: templates/team/_challenges.html.twig templates/team/_settings.html.twig
+msgid "Défi"
+msgstr ""
+
+#: templates/team/_challenges.html.twig templates/team/_settings.html.twig
+msgid "Période"
+msgstr ""
+
+#: templates/team/_challenges.html.twig templates/team/_settings.html.twig
+msgid "Objectif"
+msgstr ""
+
+#: templates/team/_challenges.html.twig
+msgid "Pas assez de données"
+msgstr ""
+
+#: templates/team/_settings.html.twig
+msgid "Avant d'activer"
+msgstr ""
+
+#: templates/team/_settings.html.twig
+msgid ""
+"Informez les personnes concernées, et leurs représentants si votre pays le "
+"demande : ces fonctions utilisent des données sur leur travail."
+msgstr ""
+
+#: templates/team/_settings.html.twig
+msgid ""
+"N'en faites pas un outil d'évaluation : ni notation, ni prime, ni sanction. "
+"Il n'existe volontairement aucun classement de personnes et aucun point "
+"retiré."
+msgstr ""
+
+#: templates/team/_settings.html.twig
+msgid ""
+"Préférez la qualité à la vitesse, et changez d'indicateur de temps en "
+"temps : un seul chiffre suivi longtemps finit par être travaillé pour lui-"
+"même."
+msgstr ""
+
+#: templates/team/_settings.html.twig
+msgid ""
+"Défis et badges s'affichent dans l'onglet « Ma journée », qui n'est pas "
+"activé."
+msgstr ""
+
+#: templates/team/_settings.html.twig
+msgid "Activer l'onglet"
+msgstr ""
+
+#: templates/team/_settings.html.twig
+msgid "Activation"
+msgstr ""
+
+#: templates/team/_settings.html.twig
+msgid ""
+"Chaque technicien voit les défis de ses groupes, s'il a accès à toutes les "
+"entités comptées."
+msgstr ""
+
+#: templates/team/_settings.html.twig
+msgid "Badges personnels"
+msgstr ""
+
+#: templates/team/_settings.html.twig
+msgid ""
+"Chacun ne voit que les siens. Lui seul peut choisir de les montrer à son "
+"équipe, et changer d'avis à tout moment."
+msgstr ""
+
+#: templates/team/_settings.html.twig
+msgid "Seuils des badges, sur douze mois (0 : badge retiré)"
+msgstr ""
+
+#: templates/team/_settings.html.twig
+msgid "Groupes à qui proposer les badges (aucun : tous les techniciens)"
+msgstr ""
+
+#: templates/team/_settings.html.twig
+msgid "Défis préparés"
+msgstr ""
+
+#: templates/team/_settings.html.twig
+msgid "Supprimer ce défi et son résultat ?"
+msgstr ""
+
+#: templates/team/_settings.html.twig
+msgid "Aucun défi pour le moment."
+msgstr ""
+
+#: templates/team/_settings.html.twig
+msgid "Modifier le défi"
+msgstr ""
+
+#: templates/team/_settings.html.twig
+msgid "Nouveau défi"
+msgstr ""
+
+#: templates/team/_settings.html.twig
+msgid "Équipe (groupe)"
+msgstr ""
+
+#: templates/team/_settings.html.twig
+#, php-format
+msgid "%d membres actifs au moins, pour ne jamais désigner une personne."
+msgstr ""
+
+#: templates/team/_settings.html.twig
+msgid "Compter aussi les sous-entités"
+msgstr ""
+
+#: templates/team/_settings.html.twig
+msgid "Indicateur"
+msgstr ""
+
+#: templates/team/_settings.html.twig
+msgid "Objectif (en %, ou note sur 5 pour la satisfaction)"
+msgstr ""
+
+#: templates/team/_settings.html.twig
+msgid "Premier jour"
+msgstr ""
+
+#: templates/team/_settings.html.twig
+msgid "Dernier jour, compris"
+msgstr ""
+
+#: templates/team/_settings.html.twig
+msgid "Nombre minimal de tickets ou de réponses"
+msgstr ""
+
+#: templates/team/_settings.html.twig
+msgid "En dessous, aucun chiffre n'est affiché : il ne voudrait rien dire."
+msgstr ""
+
+#: templates/team/_settings.html.twig
+msgid "Ancienneté d'un ticket ancien (jours)"
+msgstr ""
+
+#: templates/team/_settings.html.twig
+msgid "Sert seulement à l'indicateur « Tickets anciens traités »."
+msgstr ""
+
+#: templates/team/_settings.html.twig
+msgid "Nom affiché (facultatif)"
+msgstr ""
+
+#: templates/team/_settings.html.twig
+#, php-format
+msgid ""
+"Jours entiers dans le fuseau du serveur (%1$s). Le résultat est enregistré "
+"%2$d jours après la fin, par l'action automatique « teamchallenges »."
+msgstr ""
+
+#: templates/team/_settings.html.twig
+msgid "Créer le défi"
+msgstr ""
+
+#: templates/team/_settings.html.twig
+msgid "Ce que mesure chaque indicateur, et ses limites"
+msgstr ""
+
+#: front/badge.form.php:35
+msgid "Vos badges sont visibles des membres de vos groupes."
+msgstr ""
+
+#: front/badge.form.php:36
+msgid "Vos badges ne sont plus visibles que de vous."
+msgstr ""
+
+#: src/ConfigSettings.php:102
+msgid "Onglet de l'accueil"
+msgstr ""
+
+#: src/ConfigSettings.php:104
+msgid "Défis et badges"
+msgstr ""
+
+#: src/Install/BackupPage.php:153
+msgid "Défis d'équipe et leurs résultats"
+msgstr ""
+
+#: src/Install/BackupPage.php:154
+msgid "Personnes qui montrent leurs badges à leur équipe"
+msgstr ""
+
+#: src/Team/Badges.php:52
+msgid "Résolu pour de bon"
+msgstr ""
+
+#: src/Team/Badges.php:55
+msgid "Tickets résolus et jamais rouverts"
+msgstr ""
+
+#: src/Team/Badges.php:58
+msgid "À l'heure"
+msgstr ""
+
+#: src/Team/Badges.php:61
+msgid "Tickets résolus avant leur échéance"
+msgstr ""
+
+#: src/Team/Badges.php:64
+msgid "Savoir partagé"
+msgstr ""
+
+#: src/Team/Badges.php:67
+msgid "Articles de la base de connaissances écrits à partir d'un ticket"
+msgstr ""
+
+#: src/Team/Challenge.php:53
+msgid "Défi d'équipe"
+msgid_plural "Défis d'équipe"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Team/ChallengeCron.php:37
+msgid "Enregistre le résultat des défis d'équipe terminés"
+msgstr ""
+
+#: src/Team/ChallengeForm.php:54
+msgid "Défi supprimé."
+msgstr ""
+
+#: src/Team/ChallengeForm.php:54 src/Team/ChallengeForm.php:90
+msgid "Ce défi n'existe plus ou ne vous est pas accessible."
+msgstr ""
+
+#: src/Team/ChallengeForm.php:71
+msgid ""
+"Choisissez un groupe à qui l'on peut attribuer des tickets dans cette entité."
+msgstr ""
+
+#: src/Team/ChallengeForm.php:74
+#, php-format
+msgid ""
+"Ce groupe a moins de %d membres actifs : le chiffre désignerait une personne."
+msgstr ""
+
+#: src/Team/ChallengeForm.php:77
+msgid "Défi non enregistré."
+msgstr ""
+
+#: src/Team/ChallengeForm.php:90
+msgid "Défi enregistré."
+msgstr ""
+
+#: src/Team/ChallengeForm.php:127
+msgid "Choisissez un indicateur."
+msgstr ""
+
+#: src/Team/ChallengeForm.php:130
+#, php-format
+msgid "L'objectif doit être compris entre 1 et %d."
+msgstr ""
+
+#: src/Team/ChallengeForm.php:136
+msgid ""
+"Indiquez un premier et un dernier jour, un an au plus, qui ne soient pas "
+"déjà passés."
+msgstr ""
+
+#: src/Team/Indicator.php:65
+msgid "tickets"
+msgstr ""
+
+#: src/Team/Indicator.php:69
+msgid "Tickets résolus dans les délais"
+msgstr ""
+
+#: src/Team/Indicator.php:71
+msgid ""
+"Parmi les tickets résolus pendant la période et qui ont une échéance de "
+"résolution (SLA), part de ceux résolus avant cette échéance."
+msgstr ""
+
+#: src/Team/Indicator.php:72
+msgid ""
+"Un ticket en retard et toujours ouvert ne compte pas encore : surveillez "
+"aussi les tickets anciens."
+msgstr ""
+
+#: src/Team/Indicator.php:76
+msgid "Tickets sans réouverture"
+msgstr ""
+
+#: src/Team/Indicator.php:78
+msgid ""
+"Parmi les tickets résolus pendant la période, y compris ceux rouverts "
+"depuis, part de ceux qui n'ont jamais été rouverts."
+msgstr ""
+
+#: src/Team/Indicator.php:79
+msgid ""
+"Une réouverture peut venir d'un nouveau besoin du demandeur. Un ticket "
+"résolu sans solution écrite ne garde aucune trace de réouverture."
+msgstr ""
+
+#: src/Team/Indicator.php:83
+msgid "Satisfaction moyenne"
+msgstr ""
+
+#: src/Team/Indicator.php:85
+msgid ""
+"Moyenne sur 5 des enquêtes de satisfaction auxquelles les demandeurs ont "
+"répondu pendant la période."
+msgstr ""
+
+#: src/Team/Indicator.php:86
+msgid ""
+"Seuls certains demandeurs répondent, et la note juge aussi des choses que "
+"l'équipe ne maîtrise pas. GLPI efface l'enquête d'un ticket rouvert."
+msgstr ""
+
+#: src/Team/Indicator.php:87
+msgid "réponses"
+msgstr ""
+
+#: src/Team/Indicator.php:90
+msgid "Tickets anciens traités"
+msgstr ""
+
+#: src/Team/Indicator.php:92
+msgid ""
+"Parmi les tickets déjà ouverts depuis longtemps au premier jour du défi, "
+"part de ceux résolus pendant la période. La liste de départ est fixe : "
+"laisser vieillir un ticket ne rapporte rien."
+msgstr ""
+
+#: src/Team/Indicator.php:93
+msgid ""
+"Certains tickets anciens attendent un tiers ou une livraison. Un ticket "
+"attribué à l'équipe en cours de route rejoint la liste."
+msgstr ""
+
+#: src/Team/TeamSettings.php:120
+msgid "Réglages des défis et des badges enregistrés."
+msgstr ""
+
+#: front/guide.form.php:44 templates/knowledge/create.html.twig
+msgid "Nouveau parcours guidé"
+msgstr ""
+
+#: front/knowledge.php:35 src/Knowledge/KnowledgePage.php:147
+#: src/Knowledge/KnowledgeTab.php:36 templates/knowledge/_navigation.html.twig
+msgid "Trouver une solution"
+msgstr ""
+
+#: src/ConfigSettings.php:85
+msgid "Connaissances"
+msgstr ""
+
+#: src/Install/BackupPage.php:152
+msgid "Parcours guidés"
+msgstr ""
+
+#: src/Knowledge/Guide.php:49
+msgid "Parcours guidé"
+msgid_plural "Parcours guidés"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Knowledge/GuideEditor.php:44
+msgid "Indiquez un titre et une première question."
+msgstr ""
+
+#: src/Knowledge/GuideEditor.php:51
+msgid ""
+"Parcours créé en brouillon. Ajoutez maintenant les réponses possibles à la "
+"première question."
+msgstr ""
+
+#: src/Knowledge/GuideEditor.php:94
+msgid "Indiquez un titre."
+msgstr ""
+
+#: src/Knowledge/GuideEditor.php:97
+msgid "Présentation du parcours enregistrée."
+msgstr ""
+
+#: src/Knowledge/GuideEditor.php:106
+msgid ""
+"Ce parcours n'est pas encore complet : corrigez d'abord les étapes signalées."
+msgstr ""
+
+#: src/Knowledge/GuideEditor.php:110
+msgid "Parcours publié : visible de tous, interface simplifiée comprise."
+msgstr ""
+
+#: src/Knowledge/GuideEditor.php:111
+msgid "Parcours publié : visible dans l'interface standard seulement."
+msgstr ""
+
+#: src/Knowledge/GuideEditor.php:120
+msgid "Parcours remis en brouillon : il n'est plus proposé."
+msgstr ""
+
+#: src/Knowledge/GuideEditor.php:129
+msgid ""
+"Parcours supprimé. Les articles et les formulaires qu'il proposait sont "
+"conservés."
+msgstr ""
+
+#: src/Knowledge/GuideEditor.php:151
+msgid ""
+"Cet article ou ce formulaire n'existe pas, ou vous ne pouvez pas le lire."
+msgstr ""
+
+#: src/Knowledge/GuideEditor.php:158
+msgid ""
+"Une question qui a déjà des réponses reste une question : supprimez d'abord "
+"ses réponses."
+msgstr ""
+
+#: src/Knowledge/GuideEditor.php:159
+#, php-format
+msgid ""
+"Réponse refusée : un parcours compte %d étapes au plus, et seule une "
+"question reçoit des réponses."
+msgstr ""
+
+#: src/Knowledge/GuideEditor.php:163
+msgid "Étape enregistrée."
+msgstr ""
+
+#: src/Knowledge/GuideEditor.php:176
+msgid "Réponse supprimée, avec tout ce qui la suivait."
+msgstr ""
+
+#: src/Knowledge/GuideEditor.php:178
+msgid ""
+"La première question ne se supprime pas : modifiez-la, ou supprimez le "
+"parcours."
+msgstr ""
+
+#: src/Knowledge/GuideEditor.php:188
+msgid "Ordre des réponses enregistré."
+msgstr ""
+
+#: src/Knowledge/GuideEditor.php:199
+msgid ""
+"Le parcours n'est plus complet : il est repassé en brouillon jusqu'à sa "
+"prochaine publication."
+msgstr ""
+
+#: src/Knowledge/GuideView.php:156
+msgid "Pour préciser avant de proposer une solution."
+msgstr ""
+
+#: src/Knowledge/GuideView.php:156
+msgid "Une autre question"
+msgstr ""
+
+#: src/Knowledge/GuideView.php:157
+msgid "De la base de connaissances ou de la FAQ."
+msgstr ""
+
+#: src/Knowledge/GuideView.php:157
+msgid "Un article"
+msgstr ""
+
+#: src/Knowledge/GuideView.php:158
+msgid "Du catalogue de services, pour faire une demande."
+msgstr ""
+
+#: src/Knowledge/GuideView.php:158
+msgid "Un formulaire"
+msgstr ""
+
+#: src/Knowledge/GuideView.php:159
+msgid "Un message"
+msgstr ""
+
+#: src/Knowledge/GuideView.php:159
+msgid "Une consigne courte, par exemple un numéro à appeler."
+msgstr ""
+
+#: src/Knowledge/GuideView.php:167
+msgid "Ajoutez au moins une réponse"
+msgstr ""
+
+#: src/Knowledge/GuideView.php:168
+msgid "Choisissez l'article ou le formulaire"
+msgstr ""
+
+#: src/Knowledge/GuideView.php:169
+msgid "Complétez le texte"
+msgstr ""
+
+#: src/Knowledge/KnowledgeMap.php:66
+msgid "Sans catégorie"
+msgstr ""
+
+#: src/Knowledge/KnowledgePage.php:50 templates/knowledge/guides.html.twig
+msgid "Être guidé"
+msgstr ""
+
+#: src/Knowledge/KnowledgePage.php:51 templates/knowledge/map.html.twig
+msgid "Carte"
+msgstr ""
+
+#: src/Knowledge/KnowledgeSettings.php:96
+msgid "Réglages de la base de connaissances enregistrés."
+msgstr ""
+
+#: templates/knowledge/_editor_step.html.twig
+msgid "Ajouter une réponse"
+msgstr ""
+
+#: templates/knowledge/_editor_step.html.twig
+#, php-format
+msgid "Ajouter une réponse à « %s »"
+msgstr ""
+
+#: templates/knowledge/_editor_step.html.twig
+#: templates/knowledge/guides.html.twig
+#, php-format
+msgid "Modifier « %s »"
+msgstr ""
+
+#: templates/knowledge/_editor_step.html.twig
+msgid "Monter"
+msgstr ""
+
+#: templates/knowledge/_editor_step.html.twig
+#, php-format
+msgid "Monter la réponse « %s »"
+msgstr ""
+
+#: templates/knowledge/_editor_step.html.twig
+msgid "Réponse"
+msgstr ""
+
+#: templates/knowledge/_editor_step.html.twig
+msgid "Supprimé, inactif ou fermé à votre compte"
+msgstr ""
+
+#: templates/knowledge/_header_fields.html.twig
+msgid "Aussi les utilisateurs de l'interface simplifiée qui lisent la FAQ."
+msgstr ""
+
+#: templates/knowledge/_header_fields.html.twig
+msgid "Exemple : Mon imprimante ne fonctionne pas"
+msgstr ""
+
+#: templates/knowledge/_header_fields.html.twig
+msgid "Interface standard seulement"
+msgstr ""
+
+#: templates/knowledge/_header_fields.html.twig
+msgid "Les techniciens qui lisent la base de connaissances."
+msgstr ""
+
+#: templates/knowledge/_header_fields.html.twig
+msgid "Présentation (facultatif)"
+msgstr ""
+
+#: templates/knowledge/_header_fields.html.twig
+msgid "Qui peut le suivre, une fois publié"
+msgstr ""
+
+#: templates/knowledge/_header_fields.html.twig
+msgid "Titre du parcours"
+msgstr ""
+
+#: templates/knowledge/_header_fields.html.twig
+#: templates/knowledge/guides.html.twig
+msgid "Tout le monde"
+msgstr ""
+
+#: templates/knowledge/_node.html.twig
+#, php-format
+msgid "Articles rangés sous « %s »"
+msgstr ""
+
+#: templates/knowledge/_node.html.twig templates/knowledge/map.html.twig
+msgid "article"
+msgid_plural "articles"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/knowledge/_recursive_field.html.twig
+msgid "Proposer aussi dans les sous-entités"
+msgstr ""
+
+#: templates/knowledge/_settings.html.twig
+msgid "Afficher la carte"
+msgstr ""
+
+#: templates/knowledge/_settings.html.twig
+msgid ""
+"Ajoute deux onglets à la base de connaissances, et l'entrée « Trouver une "
+"solution » au menu de l'interface simplifiée. Aucun article n'est modifié, "
+"et chacun ne voit que les articles que GLPI lui ouvre."
+msgstr ""
+
+#: templates/knowledge/_settings.html.twig
+msgid "Aucune branche cochée : toute la base."
+msgstr ""
+
+#: templates/knowledge/_settings.html.twig
+msgid "Base de connaissances : carte et parcours guidés"
+msgstr ""
+
+#: templates/knowledge/_settings.html.twig
+msgid "Branches affichées"
+msgstr ""
+
+#: templates/knowledge/_settings.html.twig
+#, php-format
+msgid ""
+"Branches retenues que vous ne pouvez pas lire, ou supprimées : %d. Elles "
+"sont conservées."
+msgstr ""
+
+#: templates/knowledge/_settings.html.twig
+msgid ""
+"Des questions et des réponses qui mènent à un article ou à un formulaire. "
+"Les utilisateurs ne voient rien tant qu'aucun parcours n'est publié."
+msgstr ""
+
+#: templates/knowledge/_settings.html.twig
+msgid "La base de connaissances n'a pas encore d'article que vous pouvez lire."
+msgstr ""
+
+#: templates/knowledge/_settings.html.twig
+msgid "Les articles en arbre cliquable, avec recherche et version en liste."
+msgstr ""
+
+#: templates/knowledge/_settings.html.twig
+msgid ""
+"Les parcours se préparent dans la base de connaissances, onglet « Être "
+"guidé », avec le droit « Administration de la base de connaissances » du "
+"profil GLPI."
+msgstr ""
+
+#: templates/knowledge/_settings.html.twig
+msgid "Ouvrir la base de connaissances"
+msgstr ""
+
+#: templates/knowledge/_settings.html.twig
+msgid "Permettre les parcours guidés"
+msgstr ""
+
+#: templates/knowledge/_settings.html.twig
+msgid "Préparer les parcours"
+msgstr ""
+
+#: templates/knowledge/_settings.html.twig
+msgid "Voir les profils"
+msgstr ""
+
+#: templates/knowledge/_step_form.html.twig
+msgid "(elle a déjà des réponses)"
+msgstr ""
+
+#: templates/knowledge/_step_form.html.twig
+msgid "Ajouter la réponse"
+msgstr ""
+
+#: templates/knowledge/_step_form.html.twig
+msgid "Article à lire"
+msgstr ""
+
+#: templates/knowledge/_step_form.html.twig
+msgid "Exemple : Oui"
+msgstr ""
+
+#: templates/knowledge/_step_form.html.twig
+msgid "Explication (facultatif)"
+msgstr ""
+
+#: templates/knowledge/_step_form.html.twig
+msgid "Formulaire à remplir"
+msgstr ""
+
+#: templates/knowledge/_step_form.html.twig
+msgid "Message à afficher"
+msgstr ""
+
+#: templates/knowledge/_step_form.html.twig
+msgid "Modifier la réponse"
+msgstr ""
+
+#: templates/knowledge/_step_form.html.twig
+msgid "Nouvelle réponse"
+msgstr ""
+
+#: templates/knowledge/_step_form.html.twig
+#: templates/knowledge/create.html.twig
+msgid "Première question"
+msgstr ""
+
+#: templates/knowledge/_step_form.html.twig
+msgid "Proposer ensuite"
+msgstr ""
+
+#: templates/knowledge/_step_form.html.twig
+msgid "Question à poser"
+msgstr ""
+
+#: templates/knowledge/_step_form.html.twig
+msgid "Si la personne répond"
+msgstr ""
+
+#: templates/knowledge/_step_form.html.twig
+msgid "Supprimer cette réponse ?"
+msgstr ""
+
+#: templates/knowledge/_step_form.html.twig
+#, php-format
+msgid "Supprimer cette réponse et les %d étapes qui la suivent ?"
+msgstr ""
+
+#: templates/knowledge/_step_form.html.twig
+msgid "À la question"
+msgstr ""
+
+#: templates/knowledge/create.html.twig
+msgid "Créer le brouillon"
+msgstr ""
+
+#: templates/knowledge/create.html.twig
+msgid "Exemple : Le voyant de l'imprimante est-il allumé ?"
+msgstr ""
+
+#: templates/knowledge/create.html.twig
+msgid "Il est créé en brouillon : personne ne le voit avant sa publication."
+msgstr ""
+
+#: templates/knowledge/create.html.twig templates/knowledge/editor.html.twig
+#: templates/knowledge/guide.html.twig
+msgid "Tous les parcours"
+msgstr ""
+
+#: templates/knowledge/editor.html.twig
+#, php-format
+msgid ""
+"%d étape reste à compléter avant de pouvoir publier. Elle est signalée ci-"
+"dessous."
+msgid_plural ""
+"%d étapes restent à compléter avant de pouvoir publier. Elles sont signalées "
+"ci-dessous."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/knowledge/editor.html.twig templates/knowledge/guides.html.twig
+msgid "Essayer"
+msgstr ""
+
+#: templates/knowledge/editor.html.twig
+msgid "Présentation du parcours"
+msgstr ""
+
+#: templates/knowledge/editor.html.twig
+msgid "Publier"
+msgstr ""
+
+#: templates/knowledge/editor.html.twig
+msgid "Questions et réponses"
+msgstr ""
+
+#: templates/knowledge/editor.html.twig
+msgid "Remettre en brouillon"
+msgstr ""
+
+#: templates/knowledge/editor.html.twig
+msgid "Supprimer ce parcours ? Les articles et les formulaires sont conservés."
+msgstr ""
+
+#: templates/knowledge/editor.html.twig
+msgid "Supprimer le parcours"
+msgstr ""
+
+#: templates/knowledge/guide.html.twig
+msgid "Brouillon : essai"
+msgstr ""
+
+#: templates/knowledge/guide.html.twig
+msgid "Ce parcours n'a pas encore de question."
+msgstr ""
+
+#: templates/knowledge/guide.html.twig
+msgid "Ce que nous vous proposons"
+msgstr ""
+
+#: templates/knowledge/guide.html.twig
+msgid "Cette question n'a pas encore de réponse."
+msgstr ""
+
+#: templates/knowledge/guide.html.twig
+msgid "Changer"
+msgstr ""
+
+#: templates/knowledge/guide.html.twig
+#, php-format
+msgid "Changer la réponse « %s »"
+msgstr ""
+
+#: templates/knowledge/guide.html.twig
+msgid ""
+"La suite de ce parcours n'est pas ouverte à votre compte, ou n'existe plus. "
+"Contactez votre support informatique."
+msgstr ""
+
+#: templates/knowledge/guide.html.twig
+#, php-format
+msgid "Lire l'article « %s »"
+msgstr ""
+
+#: templates/knowledge/guide.html.twig
+#, php-format
+msgid "Ouvrir le formulaire « %s »"
+msgstr ""
+
+#: templates/knowledge/guide.html.twig
+msgid "Question précédente"
+msgstr ""
+
+#: templates/knowledge/guide.html.twig
+msgid "Recommencer"
+msgstr ""
+
+#: templates/knowledge/guide.html.twig
+msgid "Rien ne convient : faire une demande"
+msgstr ""
+
+#: templates/knowledge/guide.html.twig
+msgid "Vos réponses"
+msgstr ""
+
+#: templates/knowledge/guides.html.twig
+msgid "Aucun parcours ne vous est ouvert pour le moment."
+msgstr ""
+
+#: templates/knowledge/guides.html.twig
+msgid ""
+"Aucun parcours pour le moment. Tant qu'aucun n'est publié, les utilisateurs "
+"ne voient rien de cette page."
+msgstr ""
+
+#: templates/knowledge/guides.html.twig
+msgid "Commencer"
+msgstr ""
+
+#: templates/knowledge/guides.html.twig
+#, php-format
+msgid "Commencer « %s »"
+msgstr ""
+
+#: templates/knowledge/guides.html.twig
+#, php-format
+msgid "Essayer « %s »"
+msgstr ""
+
+#: templates/knowledge/guides.html.twig
+msgid "Interface standard"
+msgstr ""
+
+#: templates/knowledge/guides.html.twig
+msgid "Nouveau parcours"
+msgstr ""
+
+#: templates/knowledge/guides.html.twig
+msgid ""
+"Répondez à quelques questions : vous arrivez à l'article ou au formulaire "
+"qui convient."
+msgstr ""
+
+#: templates/knowledge/map.html.twig
+msgid "Affichage"
+msgstr ""
+
+#: templates/knowledge/map.html.twig
+msgid "Aucun article ne vous est ouvert pour le moment."
+msgstr ""
+
+#: templates/knowledge/map.html.twig
+msgid "Aucun titre ne correspond."
+msgstr ""
+
+#: templates/knowledge/map.html.twig
+#, php-format
+msgid ""
+"Base très grande : seuls les %d premiers éléments sont dessinés. Limitez les "
+"branches dans les réglages, ou utilisez la recherche de GLPI."
+msgstr ""
+
+#: templates/knowledge/map.html.twig
+msgid "Carte de la base de connaissances"
+msgstr ""
+
+#: templates/knowledge/map.html.twig
+msgid "Chercher dans le texte des articles"
+msgstr ""
+
+#: templates/knowledge/map.html.twig
+msgid "Chercher dans les titres des branches et des articles"
+msgstr ""
+
+#: templates/knowledge/map.html.twig
+msgid "Chercher un titre…"
+msgstr ""
+
+#: templates/knowledge/map.html.twig
+msgid "Liste"
+msgstr ""
+
+#: templates/knowledge/map.html.twig
+msgid ""
+"Ouvrez une branche, puis cliquez sur un article pour le lire. Vous ne voyez "
+"que les articles qui vous sont ouverts."
+msgstr ""
+
+#: templates/knowledge/map.html.twig
+#, php-format
+msgid "Titres trouvés : %d"
+msgstr ""
+
+#: templates/knowledge/map.html.twig
+msgid "Tout déplier"
+msgstr ""
+
+#: templates/knowledge/map.html.twig
+msgid "Tout replier"
 msgstr ""

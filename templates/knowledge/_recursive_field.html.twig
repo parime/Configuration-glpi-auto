@@ -1,0 +1,25 @@
+{#
+ # -------------------------------------------------------------------------
+ # Configuration GLPI Auto plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/Configuration-glpi-auto
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+
+{# Issue #349 : parcours aussi proposé dans les entités filles (seulement s'il y a plusieurs entités). #}
+{% if multi_entities %}
+   <div class="form-check form-switch mb-3">
+      <input type="checkbox" class="form-check-input" name="is_recursive" value="1" id="cga-guide-recursive" {{ guide.is_recursive ? 'checked' : '' }}>
+      <label class="form-check-label" for="cga-guide-recursive">{{ __('Proposer aussi dans les sous-entités', 'configurationglpiauto') }}</label>
+   </div>
+{% elseif guide.is_recursive %}
+   <input type="hidden" name="is_recursive" value="1">
+{% endif %}

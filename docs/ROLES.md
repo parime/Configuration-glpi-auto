@@ -115,6 +115,10 @@ Objectif : des demandes bien classées dès leur arrivée, par le portail comme 
    **Importer des tickets (CSV)**, onglet **Importer des tickets** de **Configuration > Configuration
    GLPI Auto**. Chaque import
    montre un aperçu à blanc avant d'écrire, et un réimport ne crée pas de doublon.
+9. **Répondre avant le ticket** : **Configuration > Plugins > Configuration GLPI Auto**, onglet
+   **Connaissances**, afficher la carte de la base et permettre les parcours guidés ; puis préparer un
+   parcours dans **Outils > Base de connaissances**, onglet **Être guidé** (exemple : « Mon imprimante
+   n'imprime plus »).
 
 ## Auditeur de configuration
 

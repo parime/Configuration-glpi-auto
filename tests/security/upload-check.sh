@@ -34,6 +34,14 @@ DIR=$(mktemp -d)
 FAIL=0
 state() { eval "$STATE_CMD" | tail -1 | jq -r ".$1"; }
 profiles() { state profiles; }
+# GLPI 11 protège ses formulaires par un jeton ; GLPI 12 par l'origine de la requête, que le navigateur
+# annonce dans Sec-Fetch-Site. ORIGIN accompagne chaque envoi.
+MAJOR=$(state glpi_major)
+case $MAJOR in
+  11) ORIGIN=() ;;
+  12) ORIGIN=(-H 'Sec-Fetch-Site: same-origin') ;;
+  *) echo "::error::version de GLPI inconnue : $MAJOR"; exit 1 ;;
+esac
 expect() { # libelle, attendu, obtenu
   if [ "$2" = "$3" ]; then echo "OK  $1 ($3)"; else echo "::error::$1 : attendu $2, obtenu $3"; FAIL=1; fi
 }
@@ -51,7 +59,7 @@ login() { # identifiant, mot de passe
   echo "::error::connexion impossible pour $1"; exit 1
 }
 import() { # fichier local, nom annonce -> "code url_de_redirection"
-  curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -c "$JAR" -b "$JAR" -F import=1 \
+  curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -c "$JAR" -b "$JAR" "${ORIGIN[@]}" -e "$P/blueprint_import.php" -F import=1 \
     -F "_glpi_csrf_token=$(csrf)" -F "blueprint_file=@$1;filename=$2;type=application/json" "$P/blueprint_import.php"
 }
 calendar_is_json() {
@@ -82,7 +90,10 @@ expect "sans droit : aucun profil cree" "$n0" "$(profiles)"
 
 login securite-delegue 'Secrev#2026'
 for f in script:shell.php script:blueprint.json image:blueprint.json notblueprint:blueprint.json; do
-  code=$(import "$DIR/${f%%:*}" "${f#*:}" | cut -d' ' -f1)
+  read -r code target <<< "$(import "$DIR/${f%%:*}" "${f#*:}")"
+  # Le refus doit venir de la page d'import : une autre redirection (mot de passe redemande, connexion)
+  # signifierait que le fichier n'a pas ete examine.
+  expect "import de ${f%%:*} (${f#*:}) : refuse par la page d'import" "302 $P/blueprint_import.php" "$code $target"
   case "$code" in
     5*) echo "::error::import de ${f%%:*} (${f#*:}) : erreur serveur $code"; FAIL=1 ;;
     *) echo "OK  import de ${f%%:*} (${f#*:}) : pas d'erreur serveur ($code)" ;;
@@ -102,9 +113,10 @@ else
   else
     echo "OK  nom du Blueprint importe echappe"
   fi
-  curl -s -o /dev/null -c "$JAR" -b "$JAR" \
+  restored=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -c "$JAR" -b "$JAR" "${ORIGIN[@]}" \
     -d "restore_all=1&itemtype=GlpiPlugin%5CConfigurationglpiauto%5CConfigurationProfile&id=$profile&_glpi_csrf_token=$(csrf)" \
-    "$P/history_restore.php"
+    "$P/history_restore.php")
+  expect "Blueprint piege : restauration traitee" "302 $P/wizard.php" "$restored"
   calendar_is_json "Blueprint piege importe puis restaure"
   endpoint=$(state endpoint)
   case "$endpoint" in
@@ -114,7 +126,9 @@ else
 fi
 
 # Un fichier au format Blueprint charge de plusieurs Mo hors du format : seul le format est stocke.
+n1=$(profiles)
 import "$DIR/big" blueprint.json > /dev/null
+expect "Blueprint de 8 Mo hors format : importe" $((n1 + 1)) "$(profiles)"
 latest=$(state latest)
 if [ "$latest" -lt 1000000 ]; then
   echo "OK  Blueprint de 8 Mo hors format : seul le format est stocke ($latest octets)"

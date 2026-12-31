@@ -1,0 +1,72 @@
+{#
+ # -------------------------------------------------------------------------
+ # Configuration GLPI Auto plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/Configuration-glpi-auto
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+
+{# Issue #349 : une étape d'un parcours guidé (GuideView::follow()). Chaque réponse est un lien. #}
+<div class="cga-guide cga-knowledge mx-auto">
+   <nav class="mb-3" aria-label="{{ __('Retour', 'configurationglpiauto') }}">
+      <a class="text-decoration-underline" href="{{ guides_url }}"><i class="ti ti-arrow-left me-1" aria-hidden="true"></i>{{ __('Tous les parcours', 'configurationglpiauto') }}</a>
+   </nav>
+   <div class="card">
+      <div class="card-header d-flex flex-wrap gap-2">
+         <h2 class="card-title"><i class="ti ti-route me-2" aria-hidden="true"></i>{{ guide.name }}</h2>
+         {% if not guide.is_published %}<span class="badge bg-secondary-subtle text-secondary-emphasis">{{ __('Brouillon : essai', 'configurationglpiauto') }}</span>{% endif %}
+         {% if edit_url %}<a href="{{ edit_url }}" class="btn btn-sm btn-outline-secondary ms-auto"><i class="ti ti-edit me-1" aria-hidden="true"></i>{{ __('Modifier', 'configurationglpiauto') }}</a>{% endif %}
+      </div>
+      <div class="card-body">
+         {% if not given and guide.description %}<p class="text-body-secondary cga-knowledge-text">{{ guide.description }}</p>{% endif %}
+         {% if given %}
+            <h3 class="fs-4 text-body-secondary">{{ __('Vos réponses', 'configurationglpiauto') }}</h3>
+            <ol class="list-unstyled mb-4">
+               {% for item in given %}
+                  <li class="mb-1"><i class="ti ti-check me-1 text-success" aria-hidden="true"></i>{{ item.question }} <strong>{{ item.answer }}</strong>
+                     <a class="text-decoration-underline ms-1" href="{{ item.url }}" aria-label="{{ __('Changer la réponse « %s »', 'configurationglpiauto')|format(item.answer) }}">{{ __('Changer', 'configurationglpiauto') }}</a></li>
+               {% endfor %}
+            </ol>
+         {% endif %}
+         {% if step is null %}
+            <p>{{ __('Ce parcours n\'a pas encore de question.', 'configurationglpiauto') }}</p>
+         {% elseif step.kind == 'question' %}
+            <h3 class="fs-2 mb-3 cga-knowledge-text" id="cga-guide-question">{{ step.text }}</h3>
+            {% if answers %}
+               <ul class="list-unstyled d-grid gap-2 mb-0" aria-labelledby="cga-guide-question">
+                  {% for answer in answers %}
+                     <li><a href="{{ answer.url }}" class="btn btn-lg btn-outline-secondary cga-guide-answer w-100 justify-content-start text-start text-wrap"><i class="ti ti-chevron-right me-2" aria-hidden="true"></i>{{ answer.label }}</a></li>
+                  {% endfor %}
+               </ul>
+            {% else %}
+               <p>{{ __('Cette question n\'a pas encore de réponse.', 'configurationglpiauto') }}</p>
+            {% endif %}
+         {% else %}
+            <h3 class="fs-2 mb-3"><i class="ti ti-bulb me-2" aria-hidden="true"></i>{{ __('Ce que nous vous proposons', 'configurationglpiauto') }}</h3>
+            {% if step.text %}<p class="fs-3 cga-knowledge-text">{{ step.text }}</p>{% endif %}
+            {% if target %}
+               <a href="{{ target.url }}" class="btn btn-lg btn-primary text-wrap"><i class="ti {{ step.kind == 'form' ? 'ti-forms' : 'ti-file-text' }} me-2" aria-hidden="true"></i>{{ (step.kind == 'form' ? __('Ouvrir le formulaire « %s »', 'configurationglpiauto') : __('Lire l\'article « %s »', 'configurationglpiauto'))|format(target.name) }}</a>
+            {% elseif has_target %}
+               <div class="alert alert-warning mb-0"><i class="ti ti-lock me-1" aria-hidden="true"></i>{{ __('La suite de ce parcours n\'est pas ouverte à votre compte, ou n\'existe plus. Contactez votre support informatique.', 'configurationglpiauto') }}</div>
+            {% endif %}
+         {% endif %}
+      </div>
+      <div class="card-footer d-flex flex-wrap gap-2">
+         {% if back_url %}
+            <a href="{{ back_url }}" class="btn btn-outline-secondary"><i class="ti ti-arrow-left me-1" aria-hidden="true"></i>{{ __('Question précédente', 'configurationglpiauto') }}</a>
+            <a href="{{ restart_url }}" class="btn btn-outline-secondary"><i class="ti ti-refresh me-1" aria-hidden="true"></i>{{ __('Recommencer', 'configurationglpiauto') }}</a>
+         {% endif %}
+         {% if request_url %}
+            <a href="{{ request_url }}" class="btn btn-ghost-secondary ms-auto"><i class="ti ti-lifebuoy me-1" aria-hidden="true"></i>{{ __('Rien ne convient : faire une demande', 'configurationglpiauto') }}</a>
+         {% endif %}
+      </div>
+   </div>
+</div>

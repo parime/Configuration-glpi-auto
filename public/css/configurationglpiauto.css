@@ -290,3 +290,256 @@
 .cga-workday-current {
     box-shadow: inset 3px 0 0 var(--tblr-primary);
 }
+
+/* Issue #349 : carte de la base de connaissances. Une seule liste imbriquée : la carte la dessine de gauche
+   à droite avec des traits, la liste (et tout écran étroit) de haut en bas. */
+/* Palettes sombres de GLPI : la couleur des textes secondaires y reste celle du thème clair, illisible. */
+[data-glpi-theme-dark="1"] .cga-knowledge {
+    --tblr-secondary-color: var(--tblr-muted);
+}
+
+.cga-knowledge-map {
+    container: cga-knowledge / inline-size;
+}
+
+.cga-knowledge-search {
+    flex: 1 1 14rem;
+    max-width: 24rem;
+}
+
+.cga-knowledge-text {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.cga-knowledge-branches {
+    max-height: 18rem;
+    overflow-y: auto;
+}
+
+.cga-tree {
+    --cga-tree-line: var(--tblr-border-color-active, #a5aebb);
+    overflow-x: auto;
+    padding-bottom: 1rem;
+}
+
+.cga-tree ul {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 1.5rem;
+}
+
+.cga-tree [hidden] {
+    display: none !important;
+}
+
+.cga-tree-root,
+.cga-tree-node {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    min-height: 2.25rem;
+    max-width: 100%;
+    padding: .15rem .6rem;
+    border: 1px solid var(--cga-tree-line);
+    border-radius: var(--tblr-border-radius, 4px);
+    background-color: var(--tblr-bg-surface, var(--tblr-body-bg));
+    color: var(--tblr-body-color);
+}
+
+.cga-tree-root {
+    font-weight: 600;
+    border-color: var(--tblr-primary);
+}
+
+.cga-tree-category {
+    padding: 0;
+    border-left: 4px solid var(--tblr-primary);
+}
+
+.cga-tree-article {
+    border-style: dashed;
+}
+
+.cga-tree-toggle.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    min-height: 2.1rem;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    white-space: normal;
+    text-align: start;
+    font-size: inherit;
+}
+
+.cga-tree-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    color: inherit;
+}
+
+.cga-tree-label {
+    overflow-wrap: anywhere;
+}
+
+.cga-tree-link:hover .cga-tree-label {
+    text-decoration: underline;
+}
+
+.cga-tree-toggle:focus-visible,
+.cga-tree-link:focus-visible {
+    outline: 2px solid var(--tblr-primary);
+    outline-offset: 2px;
+}
+
+.cga-tree-toggle[aria-expanded="true"] .cga-tree-chevron {
+    transform: rotate(90deg);
+}
+
+.cga-tree-item {
+    position: relative;
+    padding: .2rem 0;
+}
+
+.cga-tree-match > .cga-tree-node {
+    border-color: var(--tblr-primary);
+    box-shadow: 0 0 0 1px var(--tblr-primary);
+}
+
+/* Traits : un vertical le long des enfants (coupé au dernier), un horizontal vers chacun. */
+.cga-tree-item::before,
+.cga-tree-item::after {
+    content: "";
+    position: absolute;
+    left: -.85rem;
+    border-color: var(--cga-tree-line);
+    border-style: solid;
+    border-width: 0;
+}
+
+.cga-tree-item::before {
+    top: 0;
+    bottom: 0;
+    border-left-width: 1px;
+}
+
+.cga-tree-item:nth-last-child(1 of :not([hidden]))::before {
+    bottom: auto;
+    height: 1.35rem;
+}
+
+.cga-tree-item::after {
+    top: 1.35rem;
+    width: .85rem;
+    border-top-width: 1px;
+}
+
+/* Largeur du bloc et non de l'écran : l'onglet d'un article de GLPI 12 n'en occupe qu'une partie. */
+@container cga-knowledge (min-width: 640px) {
+    [data-view="map"] .cga-tree,
+    [data-view="map"] .cga-tree-item {
+        display: flex;
+        align-items: flex-start;
+    }
+
+    [data-view="map"] .cga-tree-root,
+    [data-view="map"] .cga-tree-node {
+        flex: 0 0 auto;
+        max-width: 18rem;
+    }
+
+    [data-view="map"] .cga-tree-root {
+        margin-top: .2rem;
+    }
+
+    [data-view="map"] .cga-tree ul {
+        position: relative;
+        padding-left: 2.6rem;
+    }
+
+    /* Du parent à la colonne de ses enfants. */
+    [data-view="map"] .cga-tree ul::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 1.35rem;
+        width: 1.75rem;
+        border-top: 1px solid var(--cga-tree-line);
+    }
+
+    [data-view="map"] .cga-tree-item:first-child::before {
+        top: 1.35rem;
+    }
+
+    [data-view="map"] .cga-tree-item:only-child::before {
+        display: none;
+    }
+}
+
+@container cga-knowledge (max-width: 639.98px) {
+    .cga-knowledge-views {
+        display: none;
+    }
+
+    .cga-tree ul {
+        padding-left: 1.1rem;
+    }
+}
+
+/* Issue #349 : parcours guidés. */
+.cga-guide-answer.btn:not(:hover) {
+    color: var(--tblr-body-color);
+}
+
+.cga-guide {
+    max-width: 46rem;
+}
+
+.cga-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 1rem;
+    border-left: 2px solid var(--tblr-border-color);
+}
+
+.cga-steps-first {
+    padding-left: 0;
+    border-left: 0;
+}
+
+.cga-steps-item {
+    padding: .35rem 0;
+}
+
+.cga-step {
+    padding: .5rem .75rem;
+    border: 1px solid var(--tblr-border-color);
+    border-radius: var(--tblr-border-radius, 4px);
+    overflow-wrap: anywhere;
+}
+
+.cga-step-active {
+    border-color: var(--tblr-primary);
+    box-shadow: 0 0 0 1px var(--tblr-primary);
+}
+
+/* Issue #337 : progression d'un défi, avec un repère à la place de l'objectif. */
+.cga-team-value {
+    font-variant-numeric: tabular-nums;
+}
+
+.cga-team-bar {
+    position: relative;
+}
+
+.cga-team-goal {
+    position: absolute;
+    top: -3px;
+    bottom: -3px;
+    width: 3px;
+    margin-left: -3px;
+    background: var(--tblr-body-color);
+}

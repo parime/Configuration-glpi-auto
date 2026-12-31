@@ -40,5 +40,7 @@
          <div class="{{ deadlines is not null ? 'col-xl-6' : 'col-12' }}">{% include '@configurationglpiauto/workday/_agenda.html.twig' %}</div>
       {% endif %}
    </div>
+   {% if challenges is not null %}{% include '@configurationglpiauto/team/_challenges.html.twig' %}{% endif %}
+   {% if badges is not null %}{% include '@configurationglpiauto/team/_badges.html.twig' %}{% endif %}
 </div>
 <script src="{{ js_path('/plugins/configurationglpiauto/js/workday.js') }}"></script>

@@ -596,6 +596,71 @@ ce que ses droits et ses entités actives lui permettent de lire.
 Le bouton « Actualiser » relit les tickets et l'agenda ; rien n'est relu tout seul, pour ne pas
 prolonger la session d'un poste laissé ouvert.
 
+**Défis d'équipe et badges, dans « Ma journée »** : deux fonctions séparées, désactivées par défaut, pour
+encourager la qualité du support sans mettre les personnes en concurrence. Elles se règlent dans
+Configuration > Plugins > Configuration GLPI Auto, onglet « Ma journée », page « Défis et badges ».
+
+*Avant d'activer* : informez les personnes concernées, et leurs représentants si votre pays le demande, car
+ces fonctions utilisent des données sur leur travail. N'en faites pas un outil d'évaluation (ni notation,
+ni prime, ni sanction). Il n'existe ni points, ni classement de personnes.
+
+- **Un défi** : un groupe, une entité (avec ou sans ses sous-entités), une période, un indicateur, un
+  objectif. Les membres du groupe suivent la progression dans « Ma journée », à condition d'avoir accès à
+  toutes les entités comptées. Un groupe de moins de trois membres actifs est refusé, et aucun chiffre
+  n'est affiché sous le nombre minimal de tickets (20 par défaut, 5 au moins).
+- **Ce qui est compté** : les tickets attribués au groupe ou à l'un de ses membres actuels, une seule fois
+  même s'ils ont plusieurs techniciens. Les tickets supprimés, fusionnés ou marqués comme doublon d'un
+  autre sont exclus. La période va du premier jour à 0 h au dernier jour à minuit, dans le fuseau du
+  serveur. Les valeurs sont arrondies au dixième inférieur : 89,96 % n'atteint pas 90 %.
+- **Le résultat** est provisoire pendant trois jours après la fin (un ticket peut encore être rouvert),
+  puis enregistré par l'action automatique `teamchallenges` et gardé dans « Défis terminés ».
+
+| Indicateur | Calcul | Limite |
+|---|---|---|
+| Tickets résolus dans les délais | Parmi les tickets résolus pendant la période avec une échéance de résolution, part de ceux résolus avant elle | Un ticket en retard toujours ouvert ne compte pas encore |
+| Tickets sans réouverture | Parmi les tickets résolus pendant la période, y compris ceux rouverts depuis, part de ceux jamais rouverts | Une réouverture peut venir d'un nouveau besoin ; un ticket résolu sans solution écrite n'en garde pas la trace |
+| Satisfaction moyenne | Moyenne sur 5 des enquêtes répondues pendant la période | Peu de demandeurs répondent ; GLPI efface l'enquête d'un ticket rouvert |
+| Tickets anciens traités | Parmi les tickets ouverts depuis 30 jours (réglable) au premier jour, part de ceux résolus pendant la période | Certains attendent un tiers ; un ticket attribué en cours de route rejoint la liste |
+
+- **Les badges** : « Résolu pour de bon » (10 tickets résolus et jamais rouverts), « À l'heure » (10
+  tickets résolus avant leur échéance) et « Savoir partagé » (1 article de la base de connaissances écrit à
+  partir d'un ticket), sur les douze derniers mois. Les seuils se règlent, 0 retire un badge. Ils sont
+  calculés à l'affichage et ne sont pas enregistrés : un badge peut donc disparaître quand le travail
+  compté a plus d'un an.
+- **Qui les voit** : la personne seule. Le bouton « Montrer mes badges obtenus à mon équipe » les rend
+  visibles des membres de ses groupes, sans aucun nombre ; « Ne plus les montrer » l'annule aussitôt.
+
+**Base de connaissances : la carte et les parcours guidés** : deux aides pour trouver une réponse avant
+d'ouvrir un ticket. Elles sont désactivées par défaut : Configuration > Plugins > Configuration GLPI
+Auto, onglet « Connaissances ». Elles s'ouvrent ensuite depuis Outils > Base de connaissances, onglets
+« Être guidé » et « Carte » (sur GLPI 12, qui ouvre la base sur un article, ces onglets sont ceux de
+l'article), et depuis l'entrée « Trouver une solution » du menu de l'interface simplifiée. Aucun article
+n'est modifié.
+
+- **La carte** : les articles rangés en arbre, par catégorie sur GLPI 11, sous leur article parent sur
+  GLPI 12. Un clic ouvre une branche, un clic sur un titre ouvre l'article. La recherche porte sur les
+  titres, sans tenir compte des accents ni des majuscules. Le bouton « Liste » présente la même chose en
+  liste ; le choix est retenu par le navigateur. Au clavier : Tab pour avancer, Entrée pour ouvrir. Dans
+  les réglages, « Branches affichées » limite la carte à une partie de la base.
+- **Les parcours guidés** : une question par page, une réponse par bouton, et à la fin un article, un
+  formulaire de GLPI ou une simple consigne. Les réponses ne sont pas enregistrées.
+- **Chacun ne voit que ce que GLPI lui ouvre** : un article que la personne ne peut pas lire n'apparaît
+  ni par son nom, ni dans les compteurs. Sur GLPI 12, partager un article partage aussi ceux qui sont
+  rangés dessous : c'est une règle de GLPI. Si un parcours y mène, la page le dit sans le nommer et propose
+  de faire une demande.
+
+*Préparer un parcours*, avec le droit « Administration de la base de connaissances » du profil :
+
+1. Base de connaissances, onglet « Être guidé », bouton « Nouveau parcours » : un nom (« Mon
+   imprimante n'imprime plus »), la première question (« Est-elle allumée ? ») et les personnes visées.
+2. Pour chaque réponse possible, « Ajouter une réponse » : le texte du bouton, puis ce qui suit, soit une
+   autre question, soit la fin (article, formulaire ou consigne).
+3. La page signale les réponses qui ne mènent encore nulle part. Quand il n'en reste plus, « Publier » le
+   rend visible. Une modification qui le rend incomplet le remet en brouillon.
+
+*Limites* : les textes d'un parcours sont écrits dans une seule langue ; la carte montre 3 000 lignes au
+plus et le dit quand elle est coupée ; la FAQ publique, sans connexion, n'est pas concernée.
+
 **Sauvegarde des données du plugin** : avant une désinstallation et avant chaque mise à jour, le
 plugin sauvegarde ses propres données (réglages de l'assistant, Blueprints, historique, droits...).
 La page « Sauvegardes » de Configuration > Plugins > Configuration GLPI Auto (onglet « Général ») dit ce que contient
@@ -1101,6 +1166,69 @@ changes nothing, and everyone only sees what their rights and active entities le
 
 The "Refresh" button reads the tickets and the schedule again; nothing is read automatically, so that a
 workstation left open does not keep its session alive.
+
+**Team challenges and badges, in "My day"**: two separate features, off by default, to encourage support
+quality without making people compete. Set them in Setup > Plugins > Configuration GLPI Auto, "My day" tab,
+"Challenges and badges" page.
+
+*Before you turn this on*: tell the people concerned, and their representatives if your country requires
+it, because these features use data about their work. Do not turn it into an evaluation tool (no grading,
+no bonus, no sanction). There are no points and no ranking of people.
+
+- **A challenge**: a group, an entity (with or without its child entities), a period, an indicator, a goal.
+  Members of the group follow the progress in "My day", provided they have access to every entity counted.
+  A group with fewer than three active members is refused, and no figure is shown below the minimum number
+  of tickets (20 by default, at least 5).
+- **What is counted**: tickets assigned to the group or to one of its current members, only once even with
+  several technicians. Deleted or merged tickets and tickets marked as a duplicate of another are left out.
+  The period runs from the first day at 0:00 to the last day at midnight, in the server time zone. Values
+  are rounded down to one decimal: 89.96% does not reach 90%.
+- **The result** is provisional for three days after the end (a ticket can still be reopened), then saved
+  by the `teamchallenges` automatic action and kept under "Finished challenges".
+
+| Indicator | Calculation | Limit |
+|---|---|---|
+| Tickets solved on time | Among tickets solved during the period with a resolution deadline, the share solved before it | A late ticket that is still open does not count yet |
+| Tickets without reopening | Among tickets solved during the period, including those reopened since, the share never reopened | A reopening may come from a new need; a ticket solved without a written solution keeps no trace of it |
+| Average satisfaction | Average out of 5 of the surveys answered during the period | Few requesters answer; GLPI deletes the survey of a reopened ticket |
+| Old tickets handled | Among tickets open for 30 days (adjustable) on the first day, the share solved during the period | Some wait for a third party; a ticket assigned along the way joins the list |
+
+- **Badges**: "Solved for good" (10 tickets solved and never reopened), "On time" (10 tickets solved before
+  their deadline) and "Shared knowledge" (1 knowledge base article written from a ticket), over the last
+  twelve months. Thresholds can be changed, 0 removes a badge. They are calculated on display and never
+  saved: a badge can therefore disappear once the work counted is more than a year old.
+- **Who sees them**: only the person. The "Show my earned badges to my team" button makes them visible to
+  members of their groups, without any number; "Stop showing them" cancels it at once.
+
+**Knowledge base: the map and guided paths**: two ways to find an answer before opening a ticket. They are
+off by default: Setup > Plugins > Configuration GLPI Auto, "Knowledge" tab. They then open from
+Tools > Knowledge base, "Get guided" and "Map" tabs (on GLPI 12, which opens the base on an article, these
+are tabs of the article), and from the "Find a solution" entry of the simplified interface menu. No
+article is changed.
+
+- **The map**: articles arranged as a tree, by category on GLPI 11, under their parent article on
+  GLPI 12. Click a branch to open it, click a title to open the article. The search looks at titles and
+  ignores accents and capitals. The "List" button shows the same content as a list; the browser remembers
+  the choice. With the keyboard: Tab to move, Enter to open. In the settings, "Branches shown" limits the
+  map to part of the base.
+- **Guided paths**: one question per page, one button per answer, and at the end an article, a GLPI form
+  or a simple instruction. Answers are not recorded.
+- **Everyone only sees what GLPI lets them open**: an article the person cannot read appears neither by
+  name nor in the counters. On GLPI 12, sharing an article also shares the ones filed under it: this is a
+  GLPI rule. If a path leads to it, the page says so without naming it and offers to make
+  a request.
+
+*Preparing a path*, with the "Knowledge base administration" right of the profile:
+
+1. Knowledge base, "Get guided" tab, "New path" button: a name ("My printer no longer prints"),
+   the first question ("Is it switched on?") and who it is for.
+2. For each possible answer, "Add an answer": the button text, then what comes next, either another
+   question or the end (article, form or instruction).
+3. The page points out the answers that lead nowhere yet. Once there are none left, "Publish" makes the
+   path visible. A change that makes it incomplete turns it back into a draft.
+
+*Limits*: the texts of a path are written in one language only; the map shows 3,000 lines at most and says
+so when it is cut; the public FAQ, without signing in, is not covered.
 
 **Plugin data backup**: before an uninstallation and before each update, the plugin backs up its
 own data (wizard settings, Blueprints, history, rights...). The "Backups" page of Setup > Plugins >

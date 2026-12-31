@@ -1,0 +1,110 @@
+/*
+ * -------------------------------------------------------------------------
+ * Configuration GLPI Auto plugin for GLPI
+ * Copyright (C) 2026 Vincent GUILLOTTE
+ * https://github.com/parime/Configuration-glpi-auto
+ * -------------------------------------------------------------------------
+ * LICENSE
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version. See LICENSE for the full text.
+ * -------------------------------------------------------------------------
+ */
+
+
+/*
+ * Contraste des écrans du plugin dans toutes les palettes de GLPI (WCAG 1.4.3 : 4,5:1). Feuille chargée
+ * uniquement sur les pages du plugin (voir setup.php) : rien ici ne touche GLPI ni les autres plugins.
+ * Aucune couleur fixe : les variables du thème, dont seule la clarté est ajustée.
+ * Vérifiée par tests/Unit/ScreenContrastTest.php.
+ */
+
+/* Palettes sombres : textes secondaires repris de la couleur du texte (issue #349). */
+[data-glpi-theme-dark="1"] .page-body {
+    --cga-dim: color-mix(in srgb, var(--tblr-body-color) 90%, var(--tblr-body-bg));
+    --tblr-secondary-color: var(--cga-dim);
+}
+
+[data-glpi-theme-dark="1"] .page-body :is(.text-muted, .text-secondary, .form-hint,
+    .btn-outline-secondary:not(:hover, :active, .active, .show)) {
+    color: var(--cga-dim) !important;
+}
+
+[data-glpi-theme-dark="1"] .page-body .badge.bg-secondary-lt {
+    color: var(--tblr-body-color) !important;
+}
+
+/* Textes, boutons et étiquettes de couleur : même teinte, éclaircie sur fond sombre... */
+[data-glpi-theme-dark="1"] .page-body {
+    --cga-lightness-min: 0.76;
+    --cga-lightness-max: 1;
+}
+
+/* ... et assombrie sur fond clair. */
+:root:not([data-glpi-theme-dark="1"]) .page-body {
+    --cga-lightness-min: 0;
+    --cga-lightness-max: 0.5;
+}
+
+.page-body .text-success {
+    color: oklch(from var(--tblr-success) clamp(var(--cga-lightness-min), l, var(--cga-lightness-max)) c h) !important;
+}
+
+.page-body .text-warning {
+    color: oklch(from var(--tblr-warning) clamp(var(--cga-lightness-min), l, var(--cga-lightness-max)) c h) !important;
+}
+
+.page-body .text-info {
+    color: oklch(from var(--tblr-info) clamp(var(--cga-lightness-min), l, var(--cga-lightness-max)) c h) !important;
+}
+
+.page-body .text-azure {
+    color: oklch(from var(--tblr-azure) clamp(var(--cga-lightness-min), l, var(--cga-lightness-max)) c h) !important;
+}
+
+.page-body .text-danger {
+    color: oklch(from var(--tblr-danger) clamp(var(--cga-lightness-min), l, var(--cga-lightness-max)) c h) !important;
+}
+
+.page-body .btn-outline-primary:not(:hover, :active, .active, .show) {
+    color: oklch(from var(--tblr-primary) clamp(var(--cga-lightness-min), l, var(--cga-lightness-max)) c h);
+}
+
+.page-body .btn-outline-success:not(:hover, :active, .active, .show) {
+    color: oklch(from var(--tblr-success) clamp(var(--cga-lightness-min), l, var(--cga-lightness-max)) c h);
+}
+
+.page-body .btn-outline-danger:not(:hover, :active, .active, .show) {
+    color: oklch(from var(--tblr-danger) clamp(var(--cga-lightness-min), l, var(--cga-lightness-max)) c h);
+}
+
+.page-body .badge.bg-blue-lt {
+    color: oklch(from var(--tblr-blue) clamp(var(--cga-lightness-min), l, var(--cga-lightness-max)) c h) !important;
+}
+
+:root:not([data-glpi-theme-dark="1"]) .page-body .badge.bg-secondary-lt {
+    color: oklch(from var(--tblr-secondary) clamp(var(--cga-lightness-min), l, var(--cga-lightness-max)) c h) !important;
+}
+
+/* Noir sur noir en « midnight » : le bouton prend la couleur du texte. */
+.page-body .btn-outline-dark:not(:hover, :active, .active, .show) {
+    color: var(--tblr-body-color);
+    border-color: var(--tblr-body-color);
+}
+
+.page-body .list-group-item-secondary {
+    color: var(--tblr-body-color);
+}
+
+/* Lignes en erreur : fond clair sous un texte clair en palette sombre. */
+.page-body .table-danger {
+    --cga-dim: var(--tblr-body-color);
+    --tblr-table-color: var(--tblr-body-color);
+    --tblr-table-bg: color-mix(in srgb, var(--tblr-danger) 10%, var(--tblr-body-bg));
+}
+
+.page-body .table-danger .text-muted {
+    color: var(--tblr-body-color) !important;
+}

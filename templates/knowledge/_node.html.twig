@@ -1,0 +1,46 @@
+{#
+ # -------------------------------------------------------------------------
+ # Configuration GLPI Auto plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/Configuration-glpi-auto
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+
+{# Issue #349 : un nœud de la carte et ses enfants. Liste imbriquée et vrais boutons : la même structure sert
+   à la carte (dessinée par la feuille de style) et à la liste, au clavier comme aux lecteurs d'écran. #}
+{% macro node(item, article_url, prefix) %}
+   {% import _self as tree %}
+   {% set children_id = prefix ~ '-' ~ item.key %}
+   {% set is_article = item.type == 'article' %}
+   <li class="cga-tree-item" data-cga-node data-cga-name="{{ item.name }}">
+      <div class="cga-tree-node{{ is_article ? ' cga-tree-article' : ' cga-tree-category' }}">
+         {% if item.children %}
+            <button type="button" class="btn btn-sm cga-tree-toggle" data-cga-toggle aria-expanded="false" aria-controls="{{ children_id }}"{% if is_article %} aria-label="{{ __('Articles rangés sous « %s »', 'configurationglpiauto')|format(item.name) }}"{% endif %}>
+               <i class="ti ti-chevron-right cga-tree-chevron" aria-hidden="true"></i>
+               {% if not is_article %}
+                  <i class="ti ti-folder" aria-hidden="true"></i><span class="cga-tree-label">{{ item.name }}</span>
+               {% endif %}
+               <span class="badge bg-blue-subtle text-blue-emphasis">{{ item.count }}<span class="visually-hidden"> {{ _n('article', 'articles', item.count, 'configurationglpiauto') }}</span></span>
+            </button>
+         {% endif %}
+         {% if is_article %}
+            <a class="cga-tree-link" href="{{ article_url }}?id={{ item.id }}"><i class="ti ti-file-text" aria-hidden="true"></i><span class="cga-tree-label">{{ item.name }}</span></a>
+         {% endif %}
+      </div>
+      {% if item.children %}
+         <ul class="cga-tree-children" id="{{ children_id }}" hidden>
+            {% for child in item.children %}
+               {{ tree.node(child, article_url, children_id) }}
+            {% endfor %}
+         </ul>
+      {% endif %}
+   </li>
+{% endmacro %}
