@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.63.0] - 2026-12-31
+
 ### Changed
 
 - **Audit de configuration plus court.** La note, puis les constats à traiter ; les informations sans effet
