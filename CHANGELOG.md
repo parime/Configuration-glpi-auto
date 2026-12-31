@@ -18,6 +18,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   part, puis se publie. Chacun ne voit que les articles et formulaires que GLPI lui ouvre, compteurs
   compris. Deux onglets dans la base de connaissances et une entrée « Trouver une solution » dans
   l'interface simplifiée ; désactivé par défaut, réglé dans l'onglet « Connaissances » de la page du plugin.
+- **Défis d'équipe et badges personnels** (#337). Dans « Ma journée », une équipe suit un objectif commun
+  sur une période : tickets résolus dans les délais, tickets sans réouverture, satisfaction moyenne ou
+  tickets anciens traités. La règle de calcul et ses limites sont écrites à côté du chiffre ; en dessous
+  d'un nombre minimal de tickets ou de trois membres, aucun chiffre n'est affiché. Le résultat est
+  enregistré trois jours après la fin. Chaque technicien voit aussi trois badges sur ses douze derniers mois ; lui
+  seul peut choisir de les montrer à son équipe, sans aucun nombre, et changer d'avis à tout moment. Pas
+  de points, pas de classement de personnes. Désactivé par défaut, réglé dans l'onglet « Ma journée » de
+  la page du plugin.
+
+### Changed
+
+- **Page du plugin, environnement** (#349). La page « Environnement » rejoint « Sauvegardes » sous l'onglet
+  « Général », pour la même raison ; son adresse ne change pas.
+
+### Fixed
+
+- **Textes illisibles dans les palettes sombres de GLPI** (#663). Aide des formulaires, lignes en erreur,
+  listes, boutons à contour et étiquettes de couleur des écrans du plugin suivent maintenant le thème,
+  en palette sombre comme en palette claire. Les écrans de GLPI ne sont pas modifiés.
+
+## [1.59.0] - 2026-12-31
+
+- Publiée dans le catalogue de la marketplace GLPI (`configurationglpiauto.xml`).
+
+### Added
+
 - **Espaces par service : RH, services généraux, juridique** (#473). Dans l'onglet « Profils et
   Blueprints », choisissez un service, une entité et une langue : la page montre le groupe, les
   catégories, les formulaires, les articles de FAQ et le collecteur proposés. Le brouillon s'enregistre et
@@ -30,27 +56,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   la page ; l'agenda du jour, d'après le planning de GLPI. Désactivé par défaut, sans entrée de menu,
   réglé dans l'onglet « Ma journée » de la page du plugin (blocs, délai d'alerte, profils).
 
-- **Défis d'équipe et badges personnels** (#337). Dans « Ma journée », une équipe suit un objectif commun
-  sur une période : tickets résolus dans les délais, tickets sans réouverture, satisfaction moyenne ou
-  tickets anciens traités. La règle de calcul et ses limites sont écrites à côté du chiffre ; en dessous
-  d'un nombre minimal de tickets ou de trois membres, aucun chiffre n'est affiché. Le résultat est
-  enregistré trois jours après la fin. Chaque technicien voit aussi trois badges sur ses douze derniers mois ; lui
-  seul peut choisir de les montrer à son équipe, sans aucun nombre, et changer d'avis à tout moment. Pas
-  de points, pas de classement de personnes. Désactivé par défaut, réglé dans l'onglet « Ma journée » de
-  la page du plugin.
-
 ### Changed
 
 - **Page du plugin, sauvegardes** (#348). La page « Sauvegardes » est désormais sous l'onglet « Général »,
   pour garder sept onglets ; son adresse ne change pas.
-- **Page du plugin, environnement** (#349). La page « Environnement » rejoint « Sauvegardes » sous l'onglet
-  « Général », pour la même raison ; son adresse ne change pas.
-
-### Fixed
-
-- **Textes illisibles dans les palettes sombres de GLPI** (#663). Aide des formulaires, lignes en erreur,
-  listes, boutons à contour et étiquettes de couleur des écrans du plugin suivent maintenant le thème,
-  en palette sombre comme en palette claire. Les écrans de GLPI ne sont pas modifiés.
 
 ## [1.58.0] - 2026-12-31
 
