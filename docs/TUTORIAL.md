@@ -455,6 +455,12 @@ l'audit » montre ce qui reste à régler. Vous pouvez relancer l'assistant à t
 site ou ajuster un SLA) : les réglages déjà en place ne sont pas dupliqués, seuls les éléments
 manquants sont créés.
 
+**Revenir en arrière** : l'assistant garde une copie de sa configuration avant chaque application. Ouvrez
+l'onglet « Historique », puis la sauvegarde voulue : la page montre, réglage par réglage, la valeur actuelle
+et celle de la sauvegarde. Décochez ce que vous voulez garder, puis cliquez sur « Restaurer la sélection ».
+« Nom technique » donne, pour chaque réglage, le nom et la valeur enregistrés. Mots de passe et clés n'y
+figurent jamais.
+
 **Ouvrir un espace à un service (RH, services généraux, juridique)** : ouvrez Configuration >
 Configuration GLPI Auto, onglet « Profils et Blueprints », puis « Espaces de service ». Choisissez le
 service, l'entité et la langue des textes, puis cliquez sur « Voir ce qui sera créé ». La page montre le
@@ -1046,6 +1052,11 @@ next login; no need to restart GLPI or wait for a scheduled task. The "Configura
 was done, and "Open the audit" shows what is left to set up. You can re-run the wizard at
 any time (for example to add a new site or adjust an SLA): settings already in place aren't
 duplicated, only missing elements are created.
+
+**Going back**: the wizard keeps a copy of its configuration before each application. Open the "History" tab,
+then the backup you want: the page shows, setting by setting, the current value and the one in the backup.
+Untick what you want to keep, then click "Restore selection". "Technical name" gives the stored name and value
+of each setting. Passwords and keys never appear there.
 
 **Opening a space for a department (HR, facilities, legal)**: open Setup > Configuration GLPI Auto,
 "Profiles and Blueprints" tab, then "Department spaces". Choose the department, the entity and the language

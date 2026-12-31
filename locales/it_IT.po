@@ -26,16 +26,6 @@ msgid "Vérification de l'environnement"
 msgstr "Verifica dell'ambiente"
 
 #: templates/wizard.html.twig
-msgid ""
-"certains points ci-dessous peuvent limiter des fonctionnalités du wizard. "
-"Cela n'empêche pas de continuer, mais corrigez-les si la fonctionnalité "
-"concernée vous intéresse."
-msgstr ""
-"alcuni punti sotto possono limitare alcune funzionalità della procedura "
-"guidata. Questo non impedisce di continuare, ma correggili se la "
-"funzionalità in questione ti interessa."
-
-#: templates/wizard.html.twig
 msgid "Droits de l'opérateur actuel"
 msgstr "Diritti dell'operatore attuale"
 
@@ -17028,3 +17018,139 @@ msgstr "Nome del punto di salvataggio"
 msgid "Configuration appliquée : le détail est affiché en haut de cette page."
 msgstr ""
 "Configurazione applicata: il dettaglio è mostrato in cima a questa pagina."
+
+#: src/Blueprint/FieldGroupLabel.php
+msgid "Webhooks d'alerte"
+msgstr "Webhook di avviso"
+
+#: src/Blueprint/FieldGroupLabel.php
+msgid "GRC Manager"
+msgstr "GRC Manager"
+
+#: src/Blueprint/SettingLabel.php
+msgid "Jours ouvrés"
+msgstr "Giorni lavorativi"
+
+#: src/Blueprint/SettingLabel.php
+msgid "Début de journée"
+msgstr "Inizio della giornata"
+
+#: src/Blueprint/SettingLabel.php
+msgid "Fin de journée"
+msgstr "Fine della giornata"
+
+#: src/Blueprint/SettingLabel.php
+msgid "Horaires propres à certains jours"
+msgstr "Orari propri di alcuni giorni"
+
+#: src/Blueprint/SettingLabel.php
+msgid "Palette GLPI par défaut"
+msgstr "Tavolozza GLPI predefinita"
+
+#: src/Blueprint/SettingLabel.php
+msgid "Délais des SLA par priorité"
+msgstr "Tempi degli SLA per priorità"
+
+#: src/Blueprint/SettingLabel.php
+msgid "Délais des OLA par priorité"
+msgstr "Tempi degli OLA per priorità"
+
+#: src/Blueprint/SettingLabel.php
+msgid "Branches de catégories à créer"
+msgstr "Rami di categorie da creare"
+
+#: src/Blueprint/SettingLabel.php
+msgid "Statuts à créer"
+msgstr "Stati da creare"
+
+#: src/Blueprint/SettingLabel.php
+msgid "Boîtes e-mail à relever"
+msgstr "Caselle e-mail da controllare"
+
+#: src/Blueprint/SettingLabel.php
+msgid "Déclencheurs assetsign à relier"
+msgstr "Trigger di assetsign da collegare"
+
+#: src/Blueprint/SettingValue.php
+msgid "24h/24, 7j/7"
+msgstr "24 ore su 24, 7 giorni su 7"
+
+#: src/MarketplaceBuilder.php
+msgid ""
+"Gratuit, installable en un clic depuis Configuration > Plugins > "
+"Marketplace."
+msgstr ""
+"Gratuito, installabile con un clic da Configurazione > Plugin > Marketplace."
+
+#: templates/_setting_compare.html.twig
+msgid ""
+"Les deux valeurs se lisent de la même façon : la différence porte sur un "
+"détail technique ou sur une valeur masquée."
+msgstr ""
+"I due valori si leggono allo stesso modo: la differenza riguarda un "
+"dettaglio tecnico o un valore nascosto."
+
+#: templates/_setting_compare.html.twig
+msgid "Nom technique"
+msgstr "Nome tecnico"
+
+#: templates/_setting_value.html.twig
+msgid "Vide"
+msgstr "Vuoto"
+
+#: templates/_setting_value.html.twig
+#, php-format
+msgid "Voir la suite (%d)"
+msgstr "Mostra il resto (%d)"
+
+#: templates/config.html.twig
+msgid ""
+"Serveur sans accès à Internet ? Cochez le mode hors ligne et enregistrez : "
+"l'import de fichiers s'affichera ici."
+msgstr ""
+"Server senza accesso a Internet? Selezioni la modalità offline e salvi: "
+"l'importazione dei file apparirà qui."
+
+#: templates/fuel_type_help.html.twig
+msgid ""
+"La liste est remplie par l'assistant quand il crée le type de matériel « "
+"Véhicule ». Ajoutez ce qui manque à votre flotte avec le bouton « Ajouter »."
+" Renommer une ligne la renomme sur tous les véhicules qui l'utilisent."
+msgstr ""
+"L'assistente riempie questo elenco quando crea il tipo di risorsa «Véhicule»"
+" (veicolo). Aggiunga ciò che manca alla sua flotta con il pulsante "
+"«Aggiungi». Rinominare una riga la rinomina su tutti i veicoli che la usano."
+
+#: templates/fuel_type_help.html.twig
+msgid ""
+"La liste est remplie par l'assistant quand il crée le type de matériel « "
+"Véhicule ». Votre profil permet de la consulter."
+msgstr ""
+"L'assistente riempie questo elenco quando crea il tipo di risorsa «Véhicule»"
+" (veicolo). Il suo profilo consente di consultarlo."
+
+#: templates/fuel_type_help.html.twig
+msgid ""
+"Tenir la liste des énergies proposées dans le champ « Type de carburant / "
+"motorisation » de la fiche d'un véhicule."
+msgstr ""
+"Gestire l'elenco delle alimentazioni proposte nel campo «Type de carburant /"
+" motorisation» (tipo di carburante) della scheda di un veicolo."
+
+#: templates/history_restore.html.twig
+msgid "Valeur qui sera appliquée"
+msgstr "Valore che verrà applicato"
+
+#: templates/wizard.html.twig
+msgid ""
+"certains points ci-dessous peuvent limiter des fonctionnalités de "
+"l'assistant. Cela n'empêche pas de continuer, mais corrigez-les si la "
+"fonctionnalité concernée vous intéresse."
+msgstr ""
+"alcuni punti sotto possono limitare alcune funzionalità della procedura "
+"guidata. Questo non impedisce di continuare, ma correggili se la "
+"funzionalità in questione ti interessa."
+
+#: templates/wizard.html.twig
+msgid "À corriger"
+msgstr "Da correggere"
