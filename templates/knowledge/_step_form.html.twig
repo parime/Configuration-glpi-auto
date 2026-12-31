@@ -15,6 +15,7 @@
 
 
 {# Issue #349 : remplir une étape, ou ajouter une réponse à la question « parent ». #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
 {% set kind = edited ? edited.kind : 'article' %}
 {% set is_root = edited and not edited.parent %}
 <form method="post" action="{{ action }}" class="card border-primary" data-cga-step-form>
@@ -47,10 +48,10 @@
          </fieldset>
          {% if not has_answers %}
             <div class="row" data-cga-kind-for="article"{{ kind == 'article' ? '' : ' hidden' }}>
-               {{ fields.dropdownField('KnowbaseItem', 'articles_id', kind == 'article' ? edited.items_id|default(0) : 0, __('Article à lire', 'configurationglpiauto'), {full_width: true}) }}
+               {{ fields.dropdownField('KnowbaseItem', 'articles_id', kind == 'article' ? edited.items_id|default(0) : 0, __('Article à lire', 'configurationglpiauto'), {full_width: true, is_horizontal: false}) }}
             </div>
             <div class="row" data-cga-kind-for="form"{{ kind == 'form' ? '' : ' hidden' }}>
-               {{ fields.dropdownField(form_class, 'forms_id', kind == 'form' ? edited.items_id|default(0) : 0, __('Formulaire à remplir', 'configurationglpiauto'), {full_width: true, condition: {is_active: 1}}) }}
+               {{ fields.dropdownField(form_class, 'forms_id', kind == 'form' ? edited.items_id|default(0) : 0, __('Formulaire à remplir', 'configurationglpiauto'), {full_width: true, is_horizontal: false, condition: {is_active: 1}}) }}
             </div>
          {% endif %}
       {% endif %}

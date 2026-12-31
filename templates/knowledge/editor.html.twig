@@ -15,7 +15,6 @@
 
 
 {# Issue #349 : préparer un parcours guidé (GuideView::editor()) : l'arbre, puis l'étape à remplir. #}
-{% import 'components/form/fields_macros.html.twig' as fields %}
 {% import '@configurationglpiauto/knowledge/_editor_step.html.twig' as steps %}
 {% set token = csrf_token() %}
 <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
@@ -29,7 +28,7 @@
    <form method="post" action="{{ action }}" class="ms-auto d-flex flex-wrap gap-2">
       <input type="hidden" name="_glpi_csrf_token" value="{{ token }}">
       <input type="hidden" name="id" value="{{ guide.id }}">
-      <a href="{{ preview_url }}" class="btn btn-outline-primary"><i class="ti ti-player-play me-1" aria-hidden="true"></i>{{ __('Essayer', 'configurationglpiauto') }}</a>
+      <a href="{{ preview_url }}" class="btn btn-outline-secondary"><i class="ti ti-player-play me-1" aria-hidden="true"></i>{{ __('Essayer', 'configurationglpiauto') }}</a>
       {% if guide.is_published %}
          <button type="submit" name="unpublish" value="1" class="btn btn-outline-secondary"><i class="ti ti-eye-off me-1" aria-hidden="true"></i>{{ __('Remettre en brouillon', 'configurationglpiauto') }}</button>
       {% else %}

@@ -43,7 +43,7 @@
             {% if answers %}
                <ul class="list-unstyled d-grid gap-2 mb-0" aria-labelledby="cga-guide-question">
                   {% for answer in answers %}
-                     <li><a href="{{ answer.url }}" class="btn btn-lg btn-outline-primary w-100 justify-content-start text-start text-wrap"><i class="ti ti-chevron-right me-2" aria-hidden="true"></i>{{ answer.label }}</a></li>
+                     <li><a href="{{ answer.url }}" class="btn btn-lg btn-outline-secondary cga-guide-answer w-100 justify-content-start text-start text-wrap"><i class="ti ti-chevron-right me-2" aria-hidden="true"></i>{{ answer.label }}</a></li>
                   {% endfor %}
                </ul>
             {% else %}

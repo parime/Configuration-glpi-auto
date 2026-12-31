@@ -47,7 +47,7 @@ final class KnowledgeSettings
         $branches = is_string($branches) ? json_decode($branches, true) : $branches;
         $valid = array_filter(
             is_array($branches) ? $branches : [],
-            static fn (mixed $key): bool => is_string($key) && preg_match('/^[ac](0|[1-9][0-9]*)$/', $key) === 1
+            static fn (mixed $key): bool => is_string($key) && preg_match('/^[ac](0|[1-9][0-9]*)$/D', $key) === 1
         );
 
         return [

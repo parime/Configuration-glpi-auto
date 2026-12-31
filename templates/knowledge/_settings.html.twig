@@ -53,7 +53,7 @@
             </div>
             <p class="mt-3 mb-2">{{ __('Les parcours se préparent dans la base de connaissances, onglet « Être guidé », avec le droit « Administration de la base de connaissances » du profil GLPI.', 'configurationglpiauto') }}
                <a class="text-decoration-underline" href="{{ knowledge.rights_url }}">{{ __('Voir les profils', 'configurationglpiauto') }}</a></p>
-            {% if knowledge.guides_url %}<a href="{{ knowledge.guides_url }}" class="btn btn-outline-primary"><i class="ti ti-route me-1" aria-hidden="true"></i>{{ __('Préparer les parcours', 'configurationglpiauto') }}</a>{% endif %}
+            {% if knowledge.guides_url %}<a href="{{ knowledge.guides_url }}" class="btn btn-outline-secondary"><i class="ti ti-route me-1" aria-hidden="true"></i>{{ __('Préparer les parcours', 'configurationglpiauto') }}</a>{% endif %}
          </div>
       </div>
    </div>

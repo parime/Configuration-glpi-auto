@@ -27,7 +27,7 @@
          {% if item.problem %}<div><span class="badge bg-orange-subtle text-orange-emphasis text-wrap text-start"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ item.problem }}</span></div>{% endif %}
          <div class="d-flex flex-wrap gap-1 mt-2">
             {% if item.kind == 'question' %}
-               <a class="btn btn-sm btn-outline-primary" href="{{ url }}&amp;parent={{ item.id }}#cga-step-form" aria-label="{{ __('Ajouter une réponse à « %s »', 'configurationglpiauto')|format(item.text) }}"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Ajouter une réponse', 'configurationglpiauto') }}</a>
+               <a class="btn btn-sm btn-outline-secondary" href="{{ url }}&amp;parent={{ item.id }}#cga-step-form" aria-label="{{ __('Ajouter une réponse à « %s »', 'configurationglpiauto')|format(item.text) }}"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Ajouter une réponse', 'configurationglpiauto') }}</a>
             {% endif %}
             <a class="btn btn-sm btn-outline-secondary" href="{{ url }}&amp;step={{ item.id }}#cga-step-form" aria-label="{{ __('Modifier « %s »', 'configurationglpiauto')|format(item.answer ?: item.text) }}"><i class="ti ti-edit me-1" aria-hidden="true"></i>{{ __('Modifier', 'configurationglpiauto') }}</a>
             {% if not item.first %}

@@ -48,7 +48,7 @@
                      </p>
                   {% endif %}
                   <div class="d-flex flex-wrap gap-2 mt-auto">
-                     <a href="{{ guide.url }}" class="btn {{ guide.published ? 'btn-primary' : 'btn-outline-primary' }}" aria-label="{{ (guide.published ? __('Commencer « %s »', 'configurationglpiauto') : __('Essayer « %s »', 'configurationglpiauto'))|format(guide.name) }}"><i class="ti ti-player-play me-1" aria-hidden="true"></i>{{ guide.published ? __('Commencer', 'configurationglpiauto') : __('Essayer', 'configurationglpiauto') }}</a>
+                     <a href="{{ guide.url }}" class="btn {{ guide.published ? 'btn-primary' : 'btn-outline-secondary' }}" aria-label="{{ (guide.published ? __('Commencer « %s »', 'configurationglpiauto') : __('Essayer « %s »', 'configurationglpiauto'))|format(guide.name) }}"><i class="ti ti-player-play me-1" aria-hidden="true"></i>{{ guide.published ? __('Commencer', 'configurationglpiauto') : __('Essayer', 'configurationglpiauto') }}</a>
                      {% if guide.edit_url %}
                         <a href="{{ guide.edit_url }}" class="btn btn-outline-secondary" aria-label="{{ __('Modifier « %s »', 'configurationglpiauto')|format(guide.name) }}"><i class="ti ti-edit me-1" aria-hidden="true"></i>{{ __('Modifier', 'configurationglpiauto') }}</a>
                      {% endif %}

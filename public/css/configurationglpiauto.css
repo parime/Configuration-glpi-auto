@@ -417,7 +417,7 @@
     border-left-width: 1px;
 }
 
-.cga-tree-item:last-child::before {
+.cga-tree-item:nth-last-child(1 of :not([hidden]))::before {
     bottom: auto;
     height: 1.35rem;
 }
@@ -480,6 +480,10 @@
 }
 
 /* Issue #349 : parcours guidés. */
+.cga-guide-answer.btn:not(:hover) {
+    color: var(--tblr-body-color);
+}
+
 .cga-guide {
     max-width: 46rem;
 }

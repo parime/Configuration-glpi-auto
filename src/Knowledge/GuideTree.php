@@ -163,7 +163,7 @@ final class GuideTree
         $id = $this->steps === [] ? 1 : max(array_keys($this->steps)) + 1;
         $content = self::content($input);
         if ($parent === 0) {
-            $content = ['answer' => '', 'kind' => self::QUESTION, 'items_id' => 0] + $content;
+            $content = array_merge($content, ['answer' => '', 'kind' => self::QUESTION, 'items_id' => 0]);
         }
         $this->steps[$id] = ['id' => $id, 'parent' => $parent] + $content;
 
@@ -183,7 +183,7 @@ final class GuideTree
         }
         $content = self::content($input);
         if ($step['parent'] === 0) {
-            $content = ['answer' => '', 'kind' => self::QUESTION, 'items_id' => 0] + $content;
+            $content = array_merge($content, ['answer' => '', 'kind' => self::QUESTION, 'items_id' => 0]);
         }
         if ($content['kind'] !== self::QUESTION && $this->children($id) !== []) {
             return false;
