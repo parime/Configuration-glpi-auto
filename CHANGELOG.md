@@ -11,6 +11,34 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Saisie conservée après un refus.** Quand un défi, un contrôle personnalisé, un parcours guidé, un Blueprint, un
+  fichier de tickets ou de dates de fin de support est refusé, les champs déjà remplis reviennent, avec la raison
+  au-dessus du formulaire. La modification d'un défi ou d'un contrôle reste ouverte. Les fichiers sont à choisir de
+  nouveau, la page le rappelle.
+- **Listes vides avec un bouton.** Parcours guidés, articles, espaces de service, défis, contrôles personnalisés,
+  écarts avec un Blueprint, dates de fin de support et profils : l'écran vide dit quoi faire et propose le bouton
+  utile, selon les droits de la personne.
+- **Restauration d'une sauvegarde ou d'un Blueprint.** Chaque réglage porte le nom que lui donne l'assistant,
+  et ses valeurs se lisent : Oui ou Non, nom du choix, liste, court tableau. Le nom technique et la valeur
+  enregistrée restent disponibles, repliés. Mêmes noms à l'export d'un Blueprint et avant un déploiement.
+- **Nom du calendrier par défaut** proposé dans la langue de la personne, au lieu de « Standard hours » après une
+  installation en ligne de commande. Un calendrier déjà créé garde son nom et l'assistant le retrouve.
+- Alertes de prérequis et de droits de l'assistant : « Conforme » ou « À corriger » au lieu d'émojis.
+- Page « Types de carburant » : encadré « À quoi sert cette page ? ».
+- Fin de support : l'import de fichiers ne s'affiche qu'en mode hors ligne.
+- AssetSign et GLPI GRC Manager indiqués comme installables depuis la marketplace de GLPI.
+
+### Fixed
+
+- **Tableaux plus larges que l'écran** (320 px ou 400 % de zoom) : ils se font défiler au clavier.
+- Jours de la semaine de l'assistant traduits : ils restaient en français dans toutes les langues.
+
+## [1.63.0] - 2026-12-31
+
+- Publiée dans le catalogue de la marketplace GLPI (`configurationglpiauto.xml`).
+
+### Changed
+
 - **Audit de configuration plus court.** La note, puis les constats à traiter ; les informations sans effet
   sur la note, l'historique, le calcul de la note et le détail par thème sont repliés, avec leur état lisible
   dans le titre. L'onglet « Audit » des réglages est rangé de même et revient sur le bloc enregistré.
@@ -20,22 +48,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Imports.** La page s'ouvre sur l'aperçu demandé ; un envoi sans tableau ni fichier le dit.
 - **Consultation seule.** Les écrans de l'assistant, de l'historique et des profils l'indiquent et n'affichent
   plus les boutons d'enregistrement.
-- **Restauration d'une sauvegarde ou d'un Blueprint.** Chaque réglage porte le nom que lui donne l'assistant,
-  et ses valeurs se lisent : Oui ou Non, nom du choix, liste, court tableau. Le nom technique et la valeur
-  enregistrée restent disponibles, repliés. Mêmes noms à l'export d'un Blueprint et avant un déploiement.
-- **Saisie conservée après un refus.** Quand un défi, un contrôle personnalisé, un parcours guidé, un Blueprint, un
-  fichier de tickets ou de dates de fin de support est refusé, les champs déjà remplis reviennent, avec la raison
-  au-dessus du formulaire. La modification d'un défi ou d'un contrôle reste ouverte. Les fichiers sont à choisir de
-  nouveau, la page le rappelle.
-- **Listes vides avec un bouton.** Parcours guidés, articles, espaces de service, défis, contrôles personnalisés,
-  écarts avec un Blueprint, dates de fin de support et profils : l'écran vide dit quoi faire et propose le bouton
-  utile, selon les droits de la personne.
-- **Nom du calendrier par défaut** proposé dans la langue de la personne, au lieu de « Standard hours » après une
-  installation en ligne de commande. Un calendrier déjà créé garde son nom et l'assistant le retrouve.
-- Alertes de prérequis et de droits de l'assistant : « Conforme » ou « À corriger » au lieu d'émojis.
-- Page « Types de carburant » : encadré « À quoi sert cette page ? ».
-- Fin de support : l'import de fichiers ne s'affiche qu'en mode hors ligne.
-- AssetSign et GLPI GRC Manager indiqués comme installables depuis la marketplace de GLPI.
 - Sauvegardes présentes affichées avant leur description ; « Nom du point de sauvegarde ».
 
 ### Fixed
@@ -47,8 +59,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Textes affichés deux fois**, ou suivis de leur version française, dans cinq messages de l'audit
   (toutes les langues sauf l'anglais et le polonais).
 - **GLPI 12 : messages coupés en colonnes étroites.** Le titre est de nouveau au-dessus du texte.
-- **Tableaux plus larges que l'écran** (320 px ou 400 % de zoom) : ils se font défiler au clavier.
-- Jours de la semaine de l'assistant traduits : ils restaient en français dans toutes les langues.
 
 ## [1.62.0] - 2026-12-31
 
