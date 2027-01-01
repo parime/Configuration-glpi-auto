@@ -29,7 +29,14 @@
       </div>
 
       {% if custom_checks.list is empty %}
-         <p>{{ __('Aucun contrôle personnalisé pour l\'instant.', 'configurationglpiauto') }}</p>
+         <div class="mb-3">
+            {% include '@configurationglpiauto/_empty_list.html.twig' with {
+               text: __('Aucun contrôle personnalisé pour l\'instant.', 'configurationglpiauto'),
+               url: can_edit ? '#cga-custom-check-form' : null,
+               label: __('Ajouter un contrôle', 'configurationglpiauto'),
+               icon: 'ti-plus',
+            } only %}
+         </div>
       {% else %}
          <div class="table-responsive mb-3">
             <table class="table table-sm table-striped" data-testid="custom-checks-list">
@@ -72,7 +79,7 @@
          <div class="alert alert-warning mb-0">{{ __('Nombre maximal de contrôles personnalisés atteint : supprimez-en un pour en ajouter un autre.', 'configurationglpiauto') }}</div>
       {% elseif can_edit %}
          <h4 id="cga-custom-check-form"><i class="ti {{ edited ? 'ti-pencil' : 'ti-plus' }} me-1" aria-hidden="true"></i>{{ edited ? __('Modifier le contrôle %s', 'configurationglpiauto')|format(edited.name) : __('Ajouter un contrôle', 'configurationglpiauto') }}</h4>
-         <form method="post" action="{{ action }}">
+         <form method="post" action="{{ action }}" data-cga-keep="custom-check">
             <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
             {% if edited %}<input type="hidden" name="custom_check[id]" value="{{ edited.id }}">{% endif %}
             <div class="row g-3">

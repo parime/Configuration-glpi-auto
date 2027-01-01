@@ -17,11 +17,18 @@
 <details class="card mt-3 cga-fold" id="cga-custom">
   {% include '@configurationglpiauto/_fold_summary.html.twig' with {icon: 'ti-list-check', title: __('Contrôles personnalisés', 'configurationglpiauto'), rows: custom_checks.rows, badge: custom_checks.rows is empty ? ['neutral', __('Aucun', 'configurationglpiauto')] : null} only %}
   <div class="card-body">
+     {% if custom_checks.rows is not empty %}
      <div class="d-flex flex-wrap gap-2 mb-3">
         <a href="{{ custom_checks.settings_url }}" class="btn btn-sm btn-outline-secondary"><i class="ti ti-settings me-1" aria-hidden="true"></i>{{ __('Ouvrir les réglages', 'configurationglpiauto') }}</a>
      </div>
+     {% endif %}
     {% if custom_checks.rows is empty %}
-      <p class="text-muted mb-0">{{ __('Aucun contrôle personnalisé actif. Vous pouvez surveiller vos propres règles à partir d\'une recherche enregistrée de GLPI ou d\'une valeur de configuration : ajoutez-les dans les réglages.', 'configurationglpiauto') }}</p>
+      {% include '@configurationglpiauto/_empty_list.html.twig' with {
+         text: __('Aucun contrôle personnalisé actif. Vous pouvez surveiller vos propres règles à partir d\'une recherche enregistrée de GLPI ou d\'une valeur de configuration : ajoutez-les dans les réglages.', 'configurationglpiauto'),
+         url: can_fix ? custom_checks.settings_url : null,
+         label: __('Ouvrir les réglages', 'configurationglpiauto'),
+         icon: 'ti-settings',
+      } only %}
     {% else %}
       <p class="text-muted">{{ __('Vos propres règles. Les nombres sont comptés avec vos droits : une autre personne peut voir un résultat différent.', 'configurationglpiauto') }}</p>
       {% include '@configurationglpiauto/audit/_control_rows.html.twig' with {rows: custom_checks.rows, testid: 'custom-controls'} only %}

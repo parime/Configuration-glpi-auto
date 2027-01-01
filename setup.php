@@ -86,6 +86,8 @@ function plugin_init_configurationglpiauto(): void
     if (str_contains((string) ($_SERVER['REQUEST_URI'] ?? ''), '/configurationglpiauto/front/')) {
         $PLUGIN_HOOKS[Hooks::ADD_CSS]['configurationglpiauto'][] = 'css/plugin-screens.css';
         $PLUGIN_HOOKS[Hooks::ADD_JAVASCRIPT]['configurationglpiauto'][] = 'js/scroll-tables.js';
+        // Saisie rendue quand GLPI refuse un formulaire du plugin.
+        $PLUGIN_HOOKS[Hooks::ADD_JAVASCRIPT]['configurationglpiauto'][] = 'js/form-draft.js';
     }
 
     Plugin::registerClass(ConfigurationProfile::class);

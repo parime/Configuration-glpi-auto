@@ -131,7 +131,12 @@
       {% endif %}
       <h4><i class="ti ti-database me-1"></i>{{ __('Dates gardées en base', 'configurationglpiauto') }}</h4>
       {% if eol.cache is empty %}
-        <p class="text-muted">{{ __('Aucune date pour l\'instant.', 'configurationglpiauto') }}</p>
+        {% include '@configurationglpiauto/_empty_list.html.twig' with {
+           text: __('Aucune date pour l\'instant.', 'configurationglpiauto'),
+           url: can_fix and eol.offline ? settings_url.eol : null,
+           label: __('Importer un fichier de dates', 'configurationglpiauto'),
+           icon: 'ti-file-import',
+        } only %}
       {% else %}
         <div class="table-responsive">
           <table class="table table-sm table-striped">

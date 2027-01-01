@@ -84,7 +84,12 @@
          {% endfor %}
       </div>
    {% else %}
-      <p class="mb-2"><i class="ti ti-target-off me-1" aria-hidden="true"></i>{{ __('Aucun défi en cours pour vos groupes.', 'configurationglpiauto') }}</p>
+      {% include '@configurationglpiauto/_empty_list.html.twig' with {
+         text: __('Aucun défi en cours pour vos groupes.', 'configurationglpiauto'),
+         url: challenges.new_url,
+         label: __('Préparer un défi', 'configurationglpiauto'),
+         icon: 'ti-plus',
+      } only %}
    {% endif %}
    <p class="small text-body-secondary mt-2 mb-2">
       {{ __('Tickets attribués au groupe ou à ses membres actuels, comptés une seule fois ; tickets supprimés, fusionnés ou en doublon exclus. Jours entiers, fuseau %s. Valeurs arrondies au dixième inférieur.', 'configurationglpiauto')|format(challenges.zone) }}

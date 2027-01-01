@@ -97,6 +97,7 @@ final class KnowledgePage
                 'max_nodes'    => TreeBuilder::MAX_NODES,
                 'article_url'  => KnowbaseItem::getFormURL(),
                 'knowbase_url' => KnowbaseItem::getSearchURL(),
+                'create_url'   => KnowbaseItem::canCreate() ? KnowbaseItem::getFormURL() : null,
                 'settings_url' => ConfigSettings::canView() ? ConfigSettings::url(ConfigSettings::TAB_KNOWLEDGE) : null,
             ]];
         }

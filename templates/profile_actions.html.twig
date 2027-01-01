@@ -21,6 +21,16 @@
 } %}
 {# Issue #495 : l'assistant, l'audit, l'historique, le plan d'adressage et les imports de tickets
    sont des onglets (UsageTabs) : restent ici les actions propres à la liste des profils. #}
+{% if is_empty %}
+<div class="mb-3">
+   {% include '@configurationglpiauto/_empty_list.html.twig' with {
+      text: __('Aucun profil pour le moment. L\'assistant configure GLPI pas à pas, même sans profil.', 'configurationglpiauto'),
+      url: wizard_url,
+      label: __('Ouvrir l\'assistant', 'configurationglpiauto'),
+      icon: 'ti-wand',
+   } only %}
+</div>
+{% endif %}
 {% if blueprint_url or add_url %}
 <div class="mb-3 d-flex flex-wrap gap-2">
    {% if blueprint_url %}

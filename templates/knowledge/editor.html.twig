@@ -53,7 +53,7 @@
       {% if edited or parent %}
          {% include '@configurationglpiauto/knowledge/_step_form.html.twig' %}
       {% endif %}
-      <form method="post" action="{{ action }}" class="card{{ edited or parent ? ' mt-3' : '' }}">
+      <form method="post" action="{{ action }}" class="card{{ edited or parent ? ' mt-3' : '' }}" data-cga-keep="guide-header">
          <input type="hidden" name="_glpi_csrf_token" value="{{ token }}">
          <input type="hidden" name="id" value="{{ guide.id }}">
          <div class="card-header"><h3 class="card-title"><i class="ti ti-id me-2" aria-hidden="true"></i>{{ __('Présentation du parcours', 'configurationglpiauto') }}</h3></div>

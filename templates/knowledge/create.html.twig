@@ -20,7 +20,7 @@
    <nav class="mb-3" aria-label="{{ __('Retour', 'configurationglpiauto') }}">
       <a class="text-decoration-underline" href="{{ guides_url }}"><i class="ti ti-arrow-left me-1" aria-hidden="true"></i>{{ __('Tous les parcours', 'configurationglpiauto') }}</a>
    </nav>
-   <form method="post" action="{{ action }}" class="card">
+   <form method="post" action="{{ action }}" class="card" data-cga-keep="guide">
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
       <div class="card-header"><h2 class="card-title"><i class="ti ti-route me-2" aria-hidden="true"></i>{{ __('Nouveau parcours guidé', 'configurationglpiauto') }}</h2></div>
       <div class="card-body">

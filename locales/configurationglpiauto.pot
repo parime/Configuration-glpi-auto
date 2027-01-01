@@ -13323,10 +13323,6 @@ msgid ""
 msgstr ""
 
 #: templates/spaces/index.html.twig
-msgid "Aucun espace pour le moment."
-msgstr ""
-
-#: templates/spaces/index.html.twig
 msgid ""
 "Choisissez un service et une entité, adaptez les textes proposés, "
 "enregistrez le brouillon, puis publiez-le. Rien n'est créé dans GLPI avant "
@@ -17452,4 +17448,41 @@ msgstr ""
 
 #: templates/wizard.html.twig
 msgid "À corriger"
+msgstr ""
+
+#: templates/profile_actions.html.twig
+msgid ""
+"Aucun profil pour le moment. L'assistant configure GLPI pas à pas, même sans "
+"profil."
+msgstr ""
+
+#: templates/spaces/index.html.twig
+msgid ""
+"Aucun espace pour le moment. Choisissez un service et une entité : vous "
+"relirez tout avant la création."
+msgstr ""
+
+#: templates/spaces/index.html.twig
+msgid ""
+"Aucun espace pour le moment. Votre profil permet seulement de les consulter."
+msgstr ""
+
+#: templates/knowledge/map.html.twig
+msgid "Écrire un article"
+msgstr ""
+
+#: templates/audit.html.twig
+msgid "Importer un fichier de dates"
+msgstr ""
+
+#: templates/team/_challenges.html.twig
+msgid "Préparer un défi"
+msgstr ""
+
+#: public/js/form-draft.js:194
+msgid "Votre saisie est conservée : corrigez-la, puis envoyez de nouveau."
+msgstr ""
+
+#: public/js/form-draft.js:196
+msgid "Choisissez de nouveau les fichiers : le navigateur ne les garde pas."
 msgstr ""

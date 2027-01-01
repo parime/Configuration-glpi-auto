@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Configurationglpiauto\Tests\Integration;
 
 use Glpi\Application\View\TemplateRenderer;
+use GlpiPlugin\Configurationglpiauto\ConfigSettings;
 use GlpiPlugin\Configurationglpiauto\WizardResult;
 use PHPUnit\Framework\TestCase;
 
@@ -84,6 +85,37 @@ final class ScreenErgonomicsTest extends TestCase
         self::assertStringContainsString('bg-green-subtle', $summary(['ok']));
         self::assertStringContainsString('bg-secondary-subtle', $summary(['unverifiable']));
         self::assertStringNotContainsString('bg-green-subtle', $summary(['unverifiable']));
+    }
+
+    /** Un élément refusé reste ouvert, pour que la saisie y revienne ; un élément accepté se referme. */
+    public function testARefusedChangeStaysOpen(): void
+    {
+        $challenge = ['save_challenge' => '1', 'challenge_id' => '12'];
+        $check = ['save_custom_check' => '1', 'custom_check' => ['id' => 'a b']];
+
+        unset($_SESSION['MESSAGE_AFTER_REDIRECT']);
+        self::assertSame('', ConfigSettings::editedQuery($challenge));
+        $_SESSION['MESSAGE_AFTER_REDIRECT'] = [ERROR => ['Refusé']];
+        self::assertSame('&challenge=12', ConfigSettings::editedQuery($challenge));
+        self::assertSame('&custom_check=a%20b', ConfigSettings::editedQuery($check));
+        self::assertSame('', ConfigSettings::editedQuery(['save_challenge' => '1', 'challenge_id' => '0']));
+        self::assertSame('', ConfigSettings::editedQuery(['save_custom_check' => '1', 'custom_check' => ['name' => 'x']]));
+        self::assertSame('', ConfigSettings::editedQuery(['save_eol' => '1']));
+    }
+
+    public function testAnEmptyListOffersItsButtonOnlyWithTheRight(): void
+    {
+        $list = ['guides' => [], 'create_url' => '/nouveau', 'audience_all' => 1];
+        $editor = self::render('knowledge/guides', $list + ['can_create' => true]);
+        self::assertStringContainsString('data-cga-empty-list', $editor);
+        self::assertSame(1, substr_count($editor, 'href="/nouveau"'));
+        $reader = self::render('knowledge/guides', $list + ['can_create' => false]);
+        self::assertStringContainsString('data-cga-empty-list', $reader);
+        self::assertStringNotContainsString('/nouveau', $reader);
+
+        $profiles = ['blueprint_url' => null, 'add_url' => null, 'wizard_url' => '/assistant'];
+        self::assertStringContainsString('href="/assistant"', self::render('profile_actions', $profiles + ['is_empty' => true]));
+        self::assertStringNotContainsString('href="/assistant"', self::render('profile_actions', $profiles + ['is_empty' => false]));
     }
 
     /** @param array<string, mixed> $params */
