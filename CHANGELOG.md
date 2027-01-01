@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.64.0] - 2027-01-01
+
 ### Changed
 
 - **Restauration d'une sauvegarde ou d'un Blueprint.** Chaque réglage porte le nom que lui donne l'assistant,
