@@ -1,0 +1,102 @@
+{#
+ # -------------------------------------------------------------------------
+ # Configuration GLPI Auto plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/Configuration-glpi-auto
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #687 : groupes des responsables des normes actives, donnés par GRC Manager
+   (GrcmanagerManagerGroups::viewData()). Les champs appartiennent au formulaire
+   « cga-manager-groups-form », placé après celui de l'assistant : « Terminer » ne les envoie pas.
+   Variables : manager_groups, can_update. #}
+{% set editable = can_update and manager_groups.can_create %}
+{% set form_id = 'cga-manager-groups-form' %}
+<section id="cga-manager-groups" aria-labelledby="cga-manager-groups-title" class="mb-3">
+  <h4 class="mb-1" id="cga-manager-groups-title" tabindex="-1">
+    <i class="ti ti-users-group me-1" aria-hidden="true"></i>{{ __('Groupes des responsables (GRC Manager)', 'configurationglpiauto') }}
+  </h4>
+  <p class="text-muted small mb-2">{{ __('GRC Manager prévient ces groupes et leur donne accès aux documents qui les concernent : un groupe pour chaque responsable des normes que vous suivez.', 'configurationglpiauto') }}</p>
+
+  {% if manager_groups.notices is not empty %}
+    <div class="alert alert-{{ manager_groups.notices|filter(n => not n.ok)|length > 0 ? 'warning' : 'success' }} d-block" role="status">
+      <ul class="mb-0 ps-3">
+        {% for notice in manager_groups.notices %}<li>{{ notice.text }}</li>{% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
+  {% if manager_groups.roles|filter(r => r.filled and r.is_empty)|length > 0 %}
+    <div class="alert alert-warning d-block" id="cga-manager-groups-empty">
+      <i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('Un groupe vide ne prévient personne : ajoutez ses membres.', 'configurationglpiauto') }}
+    </div>
+  {% endif %}
+
+  {% if manager_groups.missing > 0 and not editable %}
+    <div class="alert alert-info d-block">
+      <i class="ti ti-lock me-1" aria-hidden="true"></i>{{ __('Votre profil ne permet pas de créer ces groupes. Il faut le droit de créer des groupes dans GLPI et celui de modifier les réglages de GRC Manager : demandez à un administrateur.', 'configurationglpiauto') }}
+    </div>
+  {% endif %}
+
+  <ul class="list-group mb-2">
+    {% for role in manager_groups.roles %}
+      {% set field = 'cga-manager-group-' ~ loop.index %}
+      <li class="list-group-item" data-cga-role="{{ role.slot }}">
+        <div class="row g-2 align-items-center">
+          {% if role.filled %}
+            <div class="col-12 col-md-5"><i class="ti ti-circle-check text-success me-1" aria-hidden="true"></i><strong>{{ role.label }}</strong></div>
+            <div class="col-12 col-md-7 d-flex flex-wrap align-items-center gap-2">
+              {% if role.members_url %}
+                <span class="text-break">{{ role.group_name }}</span>
+                {% if role.is_empty %}<span class="badge bg-warning-subtle text-warning-emphasis">{{ __('Aucun membre', 'configurationglpiauto') }}</span>{% endif %}
+                <a href="{{ role.members_url }}" target="_blank" rel="noopener" class="text-decoration-underline" aria-label="{{ (role.is_empty ? __('Ajouter les membres : %s (nouvel onglet)', 'configurationglpiauto') : __('Voir les membres : %s (nouvel onglet)', 'configurationglpiauto'))|format(role.group_name) }}">{{ role.is_empty ? __('Ajouter les membres', 'configurationglpiauto') : __('Voir les membres', 'configurationglpiauto') }}<i class="ti ti-external-link ms-1" aria-hidden="true"></i></a>
+              {% else %}
+                <span class="text-muted">{{ __('Groupe déjà choisi dans GRC Manager', 'configurationglpiauto') }}</span>
+              {% endif %}
+            </div>
+          {% elseif editable %}
+            <div class="col-12 col-md-5">
+              <div class="form-check mb-0">
+                <input type="checkbox" form="{{ form_id }}" name="manager_groups[{{ role.slot }}][checked]" value="1" class="form-check-input cga-manager-group-check" id="{{ field }}" {{ role.checked ? 'checked' : '' }}>
+                <label class="form-check-label" for="{{ field }}"><strong>{{ role.label }}</strong></label>
+              </div>
+            </div>
+            <div class="col-12 col-md-7">
+              <label class="form-label small mb-1" for="{{ field }}-name">{{ __('Nom du groupe', 'configurationglpiauto') }}<span class="visually-hidden"> : {{ role.label }}</span></label>
+              <input type="text" form="{{ form_id }}" name="manager_groups[{{ role.slot }}][name]" id="{{ field }}-name" class="form-control" maxlength="255" value="{{ role.name }}" aria-describedby="{{ field }}-help">
+              <input type="hidden" form="{{ form_id }}" name="manager_groups[{{ role.slot }}][accepted]" value="{{ role.existing_id }}">
+              <div class="small text-muted mt-1" id="{{ field }}-help">
+                {% if role.existing_id > 0 %}
+                  <div><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('Le groupe « %s » existe déjà : il sera utilisé, sans en créer un second.', 'configurationglpiauto')|format(role.name) }}</div>
+                {% endif %}
+                {% if role.covered %}
+                  <div>{{ __('Facultatif : un autre groupe de responsables répond déjà de ce rôle.', 'configurationglpiauto') }}</div>
+                {% endif %}
+              </div>
+            </div>
+          {% else %}
+            <div class="col-12"><i class="ti ti-circle-dashed text-muted me-1" aria-hidden="true"></i><strong>{{ role.label }}</strong> <span class="text-muted">({{ __('aucun groupe', 'configurationglpiauto') }})</span></div>
+          {% endif %}
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+
+  {% if manager_groups.missing > 0 and editable %}
+    <p class="small text-muted mb-2">{{ __('Les groupes sont créés dans l\'entité « %s » et valent aussi pour ses sous-entités. Ils sont vides au départ : vous ajouterez leurs membres ensuite.', 'configurationglpiauto')|format(manager_groups.entity) }}</p>
+    <button type="submit" form="{{ form_id }}" name="create_manager_groups" value="1" class="btn btn-primary" id="cga-manager-groups-submit">
+      <i class="ti ti-users-plus me-1" aria-hidden="true"></i>{{ __('Créer les groupes cochés', 'configurationglpiauto') }}
+    </button>
+    <p class="small text-muted mt-2 mb-0">{{ __('Ce bouton crée seulement ces groupes, tout de suite. « Terminer », à la fin de l\'assistant, ne les crée pas.', 'configurationglpiauto') }}</p>
+    <div class="alert alert-info d-block mt-2 mb-0" id="cga-manager-groups-sent" role="status" hidden>{{ __('Le résultat s\'affiche dans un nouvel onglet. Vos autres choix de l\'assistant sont conservés ici.', 'configurationglpiauto') }}</div>
+  {% elseif manager_groups.missing == 0 %}
+    <p class="small text-muted mb-0">{{ __('Chaque responsable a son groupe. Pour en changer, ouvrez les réglages de GRC Manager.', 'configurationglpiauto') }}</p>
+  {% endif %}
+</section>

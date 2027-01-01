@@ -337,6 +337,22 @@ l'audit n'a rien trouvé à signaler dans GLPI. Le texte officiel de chaque mesu
 d'origine. Si le modèle d'e-mail de l'audit existait déjà avant la mise à jour, ajoutez-y la balise
 `##problem.references##` pour y voir les mesures.
 
+**Groupes des responsables (avec GRC Manager 2.132.0 ou plus)** : GRC Manager prévient des groupes de
+responsables (RSSI, DPO, qualité, environnement...) selon les normes que vous suivez. L'étape 14 montre
+ceux qui n'ont pas encore de groupe.
+
+1. Laissez cochés les rôles voulus. Un rôle dont un autre groupe répond déjà est facultatif : il n'est
+   pas coché.
+2. Changez le nom d'un groupe si besoin. Si un groupe du même nom existe, l'étape le dit et l'utilise,
+   sans en créer un second.
+3. Cliquez sur « Créer les groupes cochés ». Les groupes sont créés tout de suite ; « Terminer » ne les
+   crée pas. Avec GLPI 12, votre mot de passe peut être demandé.
+4. Cliquez sur « Ajouter les membres » en face de chaque groupe : un groupe vide ne prévient personne.
+
+Il faut le droit de créer des groupes dans GLPI et celui de modifier les réglages de GRC Manager. Un groupe
+déjà choisi dans GRC Manager n'est jamais remplacé. Le déploiement direct d'un Blueprint ne crée que le
+groupe RSSI, et seulement si son récapitulatif l'annonce.
+
 ![Étape 14 : Réglages généraux GLPI](screenshots/14-reglages-generaux.png)
 
 ### Étape 15 : Général & Outils
@@ -981,6 +997,21 @@ export the table as CSV or JSON to prepare a review. These mappings are indicati
 compliance, and "No finding" only means that the audit found nothing to report in GLPI. Read the official
 text of each measure in the original document. If the audit e-mail template already existed before the
 update, add the `##problem.references##` tag to it to see the measures there.
+
+**Manager groups (with GRC Manager 2.132.0 or later)**: GRC Manager notifies groups of managers (CISO, DPO,
+quality, environment...) depending on the standards you follow. Step 14 shows those that have no group yet.
+
+1. Keep the roles you want ticked. A role already answered for by another group is optional: it is not
+   ticked.
+2. Change the name of a group if needed. If a group with the same name exists, the step says so and uses
+   it, without creating a second one.
+3. Click "Create the ticked groups". The groups are created at once; "Finish" does not create them. With
+   GLPI 12, your password may be requested.
+4. Click "Add members" next to each group: an empty group notifies nobody.
+
+You need the right to create groups in GLPI and the right to change the GRC Manager settings. A group
+already chosen in GRC Manager is never replaced. Deploying a Blueprint directly only creates the CISO group,
+and only if its summary says so.
 
 ![Étape 14 : Réglages généraux GLPI](screenshots/14-reglages-generaux.png)
 

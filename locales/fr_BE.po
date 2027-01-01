@@ -17212,3 +17212,107 @@ msgstr "Votre saisie est conservée : corrigez-la, puis envoyez de nouveau."
 
 msgid "Choisissez de nouveau les fichiers : le navigateur ne les garde pas."
 msgstr "Choisissez de nouveau les fichiers : le navigateur ne les garde pas."
+
+msgid "Groupes des responsables (GRC Manager)"
+msgstr "Groupes des responsables (GRC Manager)"
+
+msgid "GRC Manager prévient ces groupes et leur donne accès aux documents qui les concernent : un groupe pour chaque responsable des normes que vous suivez."
+msgstr "GRC Manager prévient ces groupes et leur donne accès aux documents qui les concernent : un groupe pour chaque responsable des normes que vous suivez."
+
+msgid "Un groupe vide ne prévient personne : ajoutez ses membres."
+msgstr "Un groupe vide ne prévient personne : ajoutez ses membres."
+
+msgid "Votre profil ne permet pas de créer ces groupes. Il faut le droit de créer des groupes dans GLPI et celui de modifier les réglages de GRC Manager : demandez à un administrateur."
+msgstr "Votre profil ne permet pas de créer ces groupes. Il faut le droit de créer des groupes dans GLPI et celui de modifier les réglages de GRC Manager : demandez à un administrateur."
+
+msgid "Aucun membre"
+msgstr "Aucun membre"
+
+#, php-format
+msgid "Ajouter les membres : %s (nouvel onglet)"
+msgstr "Ajouter les membres : %s (nouvel onglet)"
+
+#, php-format
+msgid "Voir les membres : %s (nouvel onglet)"
+msgstr "Voir les membres : %s (nouvel onglet)"
+
+msgid "Ajouter les membres"
+msgstr "Ajouter les membres"
+
+msgid "Voir les membres"
+msgstr "Voir les membres"
+
+msgid "Groupe déjà choisi dans GRC Manager"
+msgstr "Groupe déjà choisi dans GRC Manager"
+
+msgid "Nom du groupe"
+msgstr "Nom du groupe"
+
+#, php-format
+msgid "Le groupe « %s » existe déjà : il sera utilisé, sans en créer un second."
+msgstr "Le groupe « %s » existe déjà : il sera utilisé, sans en créer un second."
+
+msgid "Facultatif : un autre groupe de responsables répond déjà de ce rôle."
+msgstr "Facultatif : un autre groupe de responsables répond déjà de ce rôle."
+
+msgid "aucun groupe"
+msgstr "aucun groupe"
+
+#, php-format
+msgid "Les groupes sont créés dans l'entité « %s » et valent aussi pour ses sous-entités. Ils sont vides au départ : vous ajouterez leurs membres ensuite."
+msgstr "Les groupes sont créés dans l'entité « %s » et valent aussi pour ses sous-entités. Ils sont vides au départ : vous ajouterez leurs membres ensuite."
+
+msgid "Créer les groupes cochés"
+msgstr "Créer les groupes cochés"
+
+msgid "Ce bouton crée seulement ces groupes, tout de suite. « Terminer », à la fin de l'assistant, ne les crée pas."
+msgstr "Ce bouton crée seulement ces groupes, tout de suite. « Terminer », à la fin de l'assistant, ne les crée pas."
+
+msgid "Le résultat s'affiche dans un nouvel onglet. Vos autres choix de l'assistant sont conservés ici."
+msgstr "Le résultat s'affiche dans un nouvel onglet. Vos autres choix de l'assistant sont conservés ici."
+
+msgid "Chaque responsable a son groupe. Pour en changer, ouvrez les réglages de GRC Manager."
+msgstr "Chaque responsable a son groupe. Pour en changer, ouvrez les réglages de GRC Manager."
+
+msgid "Créez d'abord le groupe RSSI ci-dessus : une revue activée sans lui n'est attribuée à personne."
+msgstr "Créez d'abord le groupe RSSI ci-dessus : une revue activée sans lui n'est attribuée à personne."
+
+#, php-format
+msgid "%d à créer, à l'étape 14, par « Créer les groupes cochés », et non par « Terminer »."
+msgstr "%d à créer, à l'étape 14, par « Créer les groupes cochés », et non par « Terminer »."
+
+msgid "Ouvrir l'étape 14"
+msgstr "Ouvrir l'étape 14"
+
+#, php-format
+msgid "Groupes des responsables de GRC Manager encore à créer : %d."
+msgstr "Groupes des responsables de GRC Manager encore à créer : %d."
+
+msgid "Cochez au moins un rôle."
+msgstr "Cochez au moins un rôle."
+
+#, php-format
+msgid "groupe « %s » créé et déclaré dans GRC Manager."
+msgstr "groupe « %s » créé et déclaré dans GRC Manager."
+
+#, php-format
+msgid "groupe « %s » existant repris et déclaré dans GRC Manager."
+msgstr "groupe « %s » existant repris et déclaré dans GRC Manager."
+
+#, php-format
+msgid "un groupe « %s » existe déjà. Validez de nouveau pour l'utiliser, ou changez le nom."
+msgstr "un groupe « %s » existe déjà. Validez de nouveau pour l'utiliser, ou changez le nom."
+
+#, php-format
+msgid "un groupe « %s » existe déjà et votre profil ne permet pas de l'utiliser. Changez le nom."
+msgstr "un groupe « %s » existe déjà et votre profil ne permet pas de l'utiliser. Changez le nom."
+
+msgid "un groupe est déjà choisi, il n'a pas été remplacé."
+msgstr "un groupe est déjà choisi, il n'a pas été remplacé."
+
+msgid "donnez un nom au groupe."
+msgstr "donnez un nom au groupe."
+
+#, php-format
+msgid "groupe « %s » non créé : votre profil ne le permet pas."
+msgstr "groupe « %s » non créé : votre profil ne le permet pas."

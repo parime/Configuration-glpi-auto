@@ -9,6 +9,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Groupes des responsables de GRC Manager** (étape 14 de l'assistant) : RSSI, DPO, qualité, environnement et
+  autres responsables des normes que vous suivez. La liste et les noms viennent de GRC Manager ; cochez les rôles,
+  changez un nom si besoin, puis « Créer les groupes cochés ». Un groupe déjà choisi n'est pas remplacé et un groupe
+  du même nom est repris, sans doublon. Des liens mènent ensuite à l'ajout des membres, et un groupe vide est
+  signalé. Demande GRC Manager 2.132.0 ou plus ; sans lui, ou avec une version plus ancienne, rien ne change. (#687)
+
+### Changed
+
+- Avec GRC Manager 2.132.0 ou plus, l'option « groupe RSSI » est remplacée par cette liste, qui comprend le RSSI.
+  « Terminer » et la configuration express ne créent donc plus ce groupe. Un Blueprint qui le demande le crée
+  toujours, comme l'annonce le récapitulatif du déploiement. (#687)
+
 ## [1.65.0] - 2027-01-01
 
 - Publiée dans le catalogue de la marketplace GLPI (`configurationglpiauto.xml`).

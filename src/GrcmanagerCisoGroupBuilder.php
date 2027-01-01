@@ -30,6 +30,10 @@ use Group;
  * `plugin:grcmanager`, clé `ciso_groups_id`), écrite par l'API Config du cœur.
  *
  * Idempotent et non destructif : un groupe RSSI déjà choisi dans GRC Manager n'est jamais remplacé.
+ *
+ * Issue #687 : avec un GRC Manager qui donne la liste de ses responsables, le RSSI fait partie de cette
+ * liste (GrcmanagerManagerGroups) et la création passe par lui ; front/wizard.php n'appelle alors build()
+ * que pour un Blueprint qui demande ce groupe.
  */
 class GrcmanagerCisoGroupBuilder
 {
@@ -45,6 +49,9 @@ class GrcmanagerCisoGroupBuilder
     {
         if (empty($config->fields['grcmanager_ciso_group_enabled']) || !self::isGrcmanagerActive()) {
             return 0;
+        }
+        if (GrcmanagerManagerGroups::isAvailable()) {
+            return GrcmanagerManagerGroups::createCiso() ? 1 : 0;
         }
         $current = \Config::getConfigurationValues(self::CONFIG_CONTEXT, [self::CONFIG_KEY]);
         if ((int) ($current[self::CONFIG_KEY] ?? 0) > 0) {

@@ -17486,3 +17486,160 @@ msgstr ""
 #: public/js/form-draft.js:196
 msgid "Choisissez de nouveau les fichiers : le navigateur ne les garde pas."
 msgstr ""
+
+#: templates/wizard.html.twig
+#, php-format
+msgid "Groupes des responsables de GRC Manager encore à créer : %d."
+msgstr ""
+
+#: templates/wizard.html.twig
+msgid "Ouvrir l'étape 14"
+msgstr ""
+
+#: templates/wizard.html.twig
+msgid ""
+"Créez d'abord le groupe RSSI ci-dessus : une revue activée sans lui n'est "
+"attribuée à personne."
+msgstr ""
+
+#: templates/wizard.html.twig templates/wizard_manager_groups.html.twig
+msgid "Groupes des responsables (GRC Manager)"
+msgstr ""
+
+#: templates/wizard.html.twig
+#, php-format
+msgid ""
+"%d à créer, à l'étape 14, par « Créer les groupes cochés », et non par « "
+"Terminer »."
+msgstr ""
+
+#: templates/wizard_manager_groups.html.twig
+msgid ""
+"GRC Manager prévient ces groupes et leur donne accès aux documents qui les "
+"concernent : un groupe pour chaque responsable des normes que vous suivez."
+msgstr ""
+
+#: templates/wizard_manager_groups.html.twig
+msgid "Un groupe vide ne prévient personne : ajoutez ses membres."
+msgstr ""
+
+#: templates/wizard_manager_groups.html.twig
+msgid ""
+"Votre profil ne permet pas de créer ces groupes. Il faut le droit de créer "
+"des groupes dans GLPI et celui de modifier les réglages de GRC Manager : "
+"demandez à un administrateur."
+msgstr ""
+
+#: templates/wizard_manager_groups.html.twig
+msgid "Aucun membre"
+msgstr ""
+
+#: templates/wizard_manager_groups.html.twig
+#, php-format
+msgid "Ajouter les membres : %s (nouvel onglet)"
+msgstr ""
+
+#: templates/wizard_manager_groups.html.twig
+#, php-format
+msgid "Voir les membres : %s (nouvel onglet)"
+msgstr ""
+
+#: templates/wizard_manager_groups.html.twig
+msgid "Ajouter les membres"
+msgstr ""
+
+#: templates/wizard_manager_groups.html.twig
+msgid "Voir les membres"
+msgstr ""
+
+#: templates/wizard_manager_groups.html.twig
+msgid "Groupe déjà choisi dans GRC Manager"
+msgstr ""
+
+#: templates/wizard_manager_groups.html.twig
+msgid "Nom du groupe"
+msgstr ""
+
+#: templates/wizard_manager_groups.html.twig
+#, php-format
+msgid ""
+"Le groupe « %s » existe déjà : il sera utilisé, sans en créer un second."
+msgstr ""
+
+#: templates/wizard_manager_groups.html.twig
+msgid "Facultatif : un autre groupe de responsables répond déjà de ce rôle."
+msgstr ""
+
+#: templates/wizard_manager_groups.html.twig
+msgid "aucun groupe"
+msgstr ""
+
+#: templates/wizard_manager_groups.html.twig
+#, php-format
+msgid ""
+"Les groupes sont créés dans l'entité « %s » et valent aussi pour ses sous-"
+"entités. Ils sont vides au départ : vous ajouterez leurs membres ensuite."
+msgstr ""
+
+#: templates/wizard_manager_groups.html.twig
+msgid "Créer les groupes cochés"
+msgstr ""
+
+#: templates/wizard_manager_groups.html.twig
+msgid ""
+"Ce bouton crée seulement ces groupes, tout de suite. « Terminer », à la fin "
+"de l'assistant, ne les crée pas."
+msgstr ""
+
+#: templates/wizard_manager_groups.html.twig
+msgid ""
+"Le résultat s'affiche dans un nouvel onglet. Vos autres choix de l'assistant"
+" sont conservés ici."
+msgstr ""
+
+#: templates/wizard_manager_groups.html.twig
+msgid ""
+"Chaque responsable a son groupe. Pour en changer, ouvrez les réglages de GRC"
+" Manager."
+msgstr ""
+
+#: src/GrcmanagerManagerGroups.php:233
+msgid "Cochez au moins un rôle."
+msgstr ""
+
+#: src/GrcmanagerManagerGroups.php:250
+#, php-format
+msgid "groupe « %s » créé et déclaré dans GRC Manager."
+msgstr ""
+
+#: src/GrcmanagerManagerGroups.php:251
+#, php-format
+msgid "groupe « %s » existant repris et déclaré dans GRC Manager."
+msgstr ""
+
+#: src/GrcmanagerManagerGroups.php:253
+#, php-format
+msgid ""
+"un groupe « %s » existe déjà. Validez de nouveau pour l'utiliser, ou changez"
+" le nom."
+msgstr ""
+
+#: src/GrcmanagerManagerGroups.php:254
+#, php-format
+msgid ""
+"un groupe « %s » existe déjà et votre profil ne permet pas de l'utiliser. "
+"Changez le nom."
+msgstr ""
+
+#: src/GrcmanagerManagerGroups.php:255
+msgid "un groupe est déjà choisi, il n'a pas été remplacé."
+msgstr ""
+
+#: src/GrcmanagerManagerGroups.php:256
+msgid "donnez un nom au groupe."
+msgstr ""
+
+#: src/GrcmanagerManagerGroups.php:257
+#, php-format
+msgid "groupe « %s » non créé : votre profil ne le permet pas."
+msgstr ""

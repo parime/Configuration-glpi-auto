@@ -44,6 +44,10 @@
       <ul class="mb-3 cga-columns">
         {% for line in wizard_result %}<li>{{ line }}</li>{% endfor %}
       </ul>
+      {% if manager_groups|default(null) and manager_groups.pending > 0 %}
+        <p class="mb-2">{{ __('Groupes des responsables de GRC Manager encore à créer : %d.', 'configurationglpiauto')|format(manager_groups.pending) }}
+          <a href="{{ manager_groups.url }}" class="text-decoration-underline">{{ __('Ouvrir l\'étape 14', 'configurationglpiauto') }}</a></p>
+      {% endif %}
       {% if audit_url|default(null) %}
         <p class="mb-0">{{ __('Étape suivante : vérifier le résultat et ce qui reste à régler.', 'configurationglpiauto') }}
           <a href="{{ audit_url }}" class="btn btn-sm btn-primary ms-1"><i class="ti ti-shield-check me-1" aria-hidden="true"></i>{{ __('Ouvrir l\'audit', 'configurationglpiauto') }}</a></p>
@@ -1275,18 +1279,26 @@
         {# Issue #339 : visible uniquement si le plugin jumeau GRC Manager est installé ET activé. #}
         {% if grcmanager_plugin_active %}
           <hr class="my-3">
+          {# Issue #687 : le RSSI fait partie de la liste quand GRC Manager la donne. #}
+          {% if manager_groups|default(null) %}
+            {{ include('@configurationglpiauto/wizard_manager_groups.html.twig', {manager_groups: manager_groups, can_update: can_update}, with_context = false) }}
+          {% else %}
           <div class="form-check form-switch mb-1">
             <input type="hidden" name="grcmanager_ciso_group_enabled" value="0">
             <input type="checkbox" name="grcmanager_ciso_group_enabled" value="1" class="form-check-input" id="cga-grcmanager-ciso-group-enabled" {{ config.grcmanager_ciso_group_enabled|default(0) ? 'checked' : '' }}>
             <label class="form-check-label" for="cga-grcmanager-ciso-group-enabled">{{ __('Plugin GRC Manager détecté : créer le groupe "RSSI" et le déclarer dans GRC Manager', 'configurationglpiauto') }}</label>
           </div>
           <p class="text-muted small mb-2">{{ __('Ses membres liront les documents de tous les audits internes et les copies de quiz des formations. Sans effet si un groupe RSSI est déjà choisi dans la configuration de GRC Manager.', 'configurationglpiauto') }}</p>
+          {% endif %}
           <div class="form-check form-switch mb-1">
             <input type="hidden" name="grcmanager_periodic_reviews_enabled" value="0">
             <input type="checkbox" name="grcmanager_periodic_reviews_enabled" value="1" class="form-check-input" id="cga-grcmanager-periodic-reviews-enabled" {{ config.grcmanager_periodic_reviews_enabled|default(0) ? 'checked' : '' }}>
             <label class="form-check-label" for="cga-grcmanager-periodic-reviews-enabled">{{ __('Activer les revues périodiques du SMSI de GRC Manager', 'configurationglpiauto') }}</label>
           </div>
           <p class="text-muted small mb-2">{{ __('Droits d\'accès, comptes à privilèges, matrice des flux, registre des risques, tests de restauration et de continuité… : un ticket récurrent par revue, à la fréquence recommandée, attribué au groupe RSSI. Les revues déjà actives ne sont pas modifiées.', 'configurationglpiauto') }}</p>
+          {% if manager_groups|default(null) and manager_groups.ciso_missing %}
+            <p class="small mb-2"><i class="ti ti-alert-triangle text-warning me-1" aria-hidden="true"></i>{{ __('Créez d\'abord le groupe RSSI ci-dessus : une revue activée sans lui n\'est attribuée à personne.', 'configurationglpiauto') }}</p>
+          {% endif %}
           {% if grcmanager_risk_catalog_available %}
           <div class="form-check form-switch mb-1">
             <input type="hidden" name="grcmanager_risk_catalog_enabled" value="0">
@@ -2076,6 +2088,13 @@
               <button type="button" class="btn btn-sm btn-outline-secondary flex-shrink-0 cga-goto-step" data-goto="{{ row[1] }}" aria-label="{{ __('Modifier : %s', 'configurationglpiauto')|format(row[2]) }}">{{ __('Modifier', 'configurationglpiauto') }}</button>
             </li>
           {% endfor %}
+          {% if manager_groups|default(null) and manager_groups.pending > 0 %}
+            <li class="list-group-item d-flex align-items-start gap-2">
+              <div class="flex-fill"><strong>{{ __('Groupes des responsables (GRC Manager)', 'configurationglpiauto') }} :</strong>
+                {{ __('%d à créer, à l\'étape 14, par « Créer les groupes cochés », et non par « Terminer ».', 'configurationglpiauto')|format(manager_groups.pending) }}</div>
+              <button type="button" class="btn btn-sm btn-outline-secondary flex-shrink-0 cga-goto-step" data-goto="14">{{ __('Ouvrir l\'étape 14', 'configurationglpiauto') }}</button>
+            </li>
+          {% endif %}
           {% if docker_inventory %}
             <li class="list-group-item">
               <strong>{{ __('Inventaire Docker', 'configurationglpiauto') }} :</strong>
@@ -2126,6 +2145,13 @@
         </button>
       </div>
     </form>
+
+    {% if manager_groups|default(null) %}
+      {# Issue #687 : ses champs sont à l'étape 14 (attribut « form »). #}
+      <form method="post" action="{{ config('root_doc') }}/plugins/configurationglpiauto/front/wizard.php" id="cga-manager-groups-form">
+        <input type="hidden" name="_glpi_csrf_token" value="{{ manager_groups_csrf_token }}">
+      </form>
+    {% endif %}
 
   </div>
 </div>
@@ -4603,6 +4629,39 @@
     radio.addEventListener('change', function () { applyProfileDefaults(radio.value); });
   });
 
-  showStep(1);
+  // Issue #687 : les groupes des responsables ont leur propre envoi. Si l'assistant a déjà des choix en
+  // cours, le résultat s'ouvre dans un nouvel onglet pour ne pas les perdre.
+  var managerGroupsForm = document.getElementById('cga-manager-groups-form');
+  var managerGroupsSubmit = document.getElementById('cga-manager-groups-submit');
+  if (managerGroupsForm && managerGroupsSubmit) {
+    var managerGroupChecks = Array.prototype.slice.call(document.querySelectorAll('.cga-manager-group-check'));
+    var wizardChanged = false;
+    var noteChange = function (event) {
+      // Seulement les gestes de la personne : le script de la page émet aussi des « change ».
+      if (event.isTrusted && !event.target.closest('#cga-manager-groups')) {
+        wizardChanged = true;
+      }
+    };
+    wizardForm.addEventListener('change', noteChange);
+    wizardForm.addEventListener('input', noteChange);
+    var refreshManagerGroups = function () {
+      managerGroupsSubmit.disabled = !managerGroupChecks.some(function (check) { return check.checked; });
+    };
+    managerGroupChecks.forEach(function (check) { check.addEventListener('change', refreshManagerGroups); });
+    refreshManagerGroups();
+    managerGroupsForm.addEventListener('submit', function () {
+      managerGroupsForm.target = wizardChanged ? '_blank' : '';
+      document.getElementById('cga-manager-groups-sent').hidden = !wizardChanged;
+      // Après l'envoi seulement : un bouton désactivé ne serait pas transmis.
+      setTimeout(function () { managerGroupsSubmit.disabled = true; }, 0);
+    });
+  }
+
+  showStep({{ initial_step|default(1) }});
+  var anchored = window.location.hash === '#cga-manager-groups' ? document.getElementById('cga-manager-groups') : null;
+  if (anchored && currentStep > 1) {
+    anchored.scrollIntoView();
+    document.getElementById('cga-manager-groups-title').focus({ preventScroll: true });
+  }
 })();
 </script>

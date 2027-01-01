@@ -52,6 +52,7 @@ use GlpiPlugin\Configurationglpiauto\FuelCardFormBuilder;
 use GlpiPlugin\Configurationglpiauto\FurnitureRequestFormBuilder;
 use GlpiPlugin\Configurationglpiauto\GeneralSettingsBuilder;
 use GlpiPlugin\Configurationglpiauto\GrcmanagerCisoGroupBuilder;
+use GlpiPlugin\Configurationglpiauto\GrcmanagerManagerGroups;
 use GlpiPlugin\Configurationglpiauto\GrcmanagerPeriodicReviewBuilder;
 use GlpiPlugin\Configurationglpiauto\GrcmanagerRiskCatalogBuilder;
 use GlpiPlugin\Configurationglpiauto\HelpdeskFormBuilder;
@@ -390,6 +391,20 @@ function checkDeploymentRights(): array
 
 Session::checkRight(Config::$rightname, READ);
 
+// Issue #687 : groupes des responsables de GRC Manager, créés par le bouton de leur étape et jamais par
+// « Terminer ». GRC Manager contrôle les droits et les doublons de chaque groupe.
+if (isset($_POST['create_manager_groups'])) {
+    Session::checkRight(Config::$rightname, UPDATE);
+    $managerGroups = (array) ($_POST['manager_groups'] ?? []);
+    if (GrcmanagerManagerGroups::hasSelection($managerGroups)) {
+        // GLPI 12 : mot de passe à confirmer, puis GLPI rejoue cet envoi.
+        GrcmanagerManagerGroups::checkReAuthentication();
+    }
+    GrcmanagerManagerGroups::createFromForm($managerGroups);
+
+    Html::redirect(GrcmanagerManagerGroups::stepUrl());
+}
+
 if (isset($_POST['finish'])) {
     Session::checkRight(Config::$rightname, UPDATE);
 
@@ -445,6 +460,12 @@ if (isset($_POST['finish'])) {
     $referentialSets = empty($_POST['deploy_referentials']) ? [] : ReferentialSets::sanitize($config->fields[ReferentialSets::FIELD] ?? []);
     if (in_array('group', array_column($referentialSets, 'type'), true)) {
         ReAuth::confirmFor(Group::class);
+    }
+    // Issue #687 : quand GRC Manager donne la liste de ses responsables, l'assistant ne montre plus
+    // l'option « groupe RSSI » ; seul un Blueprint déployé, qui l'annonce dans son récapitulatif, la porte.
+    $cisoGroupRequested = !GrcmanagerManagerGroups::isAvailable() || !empty($_POST['grcmanager_ciso_group_enabled']);
+    if ($cisoGroupRequested && GrcmanagerManagerGroups::isCisoMissing()) {
+        GrcmanagerManagerGroups::checkReAuthentication();
     }
     // Fonctionnalité de Rollback (issue #114) : capture l'état COURANT (avant écrasement) comme
     // point d'historique automatique : voir ConfigHistory::captureAutomatic().
@@ -712,7 +733,7 @@ if (isset($_POST['finish'])) {
     $countryHolidaysCreated = (new CountryHolidayBuilder())->build($config, $countryByPath, $calendarIdByPath);
     $satisfactionSurveyCreated = (new SatisfactionSurveyBuilder())->build($config);
     $vipGroupCreated = (new VipBuilder())->build($config);
-    $grcmanagerCisoGroupSet = $canUpdateGrcmanagerConfig ? (new GrcmanagerCisoGroupBuilder())->build($config) : 0;
+    $grcmanagerCisoGroupSet = $canUpdateGrcmanagerConfig && $cisoGroupRequested ? (new GrcmanagerCisoGroupBuilder())->build($config) : 0;
     // Après le groupe RSSI, à qui les revues sont attribuées.
     $grcmanagerReviewsActivated = (new GrcmanagerPeriodicReviewBuilder())->build($config);
     // Droit de création du registre des risques vérifié par le builder.
@@ -1288,6 +1309,10 @@ foreach (Config::PRIORITY_LEVELS as $priority) {
         ? TwoFactorBuilder::RECOMMENDED_PROFILE_NAMES
         : TwoFactorBuilder::normalizeProfileNames($config->fields['twofa_profiles']),
     'vip_plugin_active' => VipBuilder::isThirdPartyPluginActive(),
+    'initial_step' => max(1, (int) ($_GET['step'] ?? 1)),
+    // Issue #687 : null sans GRC Manager, ou avec une version qui ne donne pas la liste de ses responsables.
+    'manager_groups' => GrcmanagerManagerGroups::viewData(),
+    'manager_groups_csrf_token' => Session::getNewCSRFToken(true),
     'grcmanager_plugin_active' => GrcmanagerCisoGroupBuilder::isGrcmanagerActive(),
     'grcmanager_risk_catalog_available' => GrcmanagerRiskCatalogBuilder::isAvailable(),
     'grcmanager_ai_risks_available' => GrcmanagerRiskCatalogBuilder::hasAiRisks(),
