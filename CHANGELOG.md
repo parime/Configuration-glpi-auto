@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.65.0] - 2027-01-01
+
 ## [1.64.0] - 2027-01-01
 
 - Publiée dans le catalogue de la marketplace GLPI (`configurationglpiauto.xml`).
